@@ -1,0 +1,325 @@
+<script>/*@inline basemaps/china.js*/</script>
+<script>/*@inline vendor/three.min.js*/</script>
+<script>
+/* Seedream 生成的无缝材质底图（512×512，JK 压缩后内联） */
+var ARTTEX = {
+  jade: "@image:tex/jade.jpg",
+  clay: "@image:tex/clay.jpg",
+  loess: "@image:tex/loess.jpg",
+  bronze: "@image:tex/bronze.jpg",
+  rammed: "@image:tex/rammed.jpg",
+  oracle: "@image:tex/oracle.jpg",
+  wood: "@image:tex/darkwood.jpg"
+};
+</script>
+<script>
+/* ============================================================
+   第二单元 六页互动课件
+   H0 首页 / H1 时空定位 / H2 南北农耕(3D) / H3 器物馆(3D)
+   H4 文明曙光 / H5 互动测评
+   ============================================================ */
+var PI = Math.PI;
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function svg(tag, attrs, parent) {
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, opt) {
+  opt = opt || {};
+  var t = svg('text', { x: x, y: y, 'text-anchor': opt.anchor || 'start' }, parent);
+  t.setAttribute('fill', opt.fill || '#55635C');
+  t.setAttribute('font-size', opt.size || 13);
+  t.setAttribute('font-weight', opt.weight || 500);
+  t.setAttribute('letter-spacing', opt.ls || 0);
+  t.textContent = s;
+  return t;
+}
+
+/* ---------- 程序纹理 ---------- */
+function makeTex(base, draw, w, h) {
+  var c = document.createElement('canvas');
+  c.width = w || 256; c.height = h || 256;
+  var x = c.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, c.width, c.height);
+  draw(x, c.width, c.height);
+  var t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+var TEX = {
+  wood: makeTex('#7C5B39', function (x, w, h) {
+    for (var i = 0; i < 90; i++) {
+      var px = Math.random() * w, a = 0.05 + Math.random() * 0.13;
+      x.strokeStyle = Math.random() > .5 ? 'rgba(255,235,205,' + a + ')' : 'rgba(60,38,18,' + a + ')';
+      x.lineWidth = 1 + Math.random() * 3;
+      x.beginPath(); x.moveTo(px, 0);
+      x.bezierCurveTo(px + 6, h * .35, px - 6, h * .7, px + 3, h);
+      x.stroke();
+    }
+  }),
+  thatch: makeTex('#BFA06A', function (x, w, h) {
+    for (var i = 0; i < 420; i++) {
+      var px = Math.random() * w, py = Math.random() * h, len = 8 + Math.random() * 26;
+      x.strokeStyle = ['rgba(226,206,160,.32)', 'rgba(150,122,72,.32)', 'rgba(108,86,48,.22)', 'rgba(238,224,188,.3)'][i % 4];
+      x.lineWidth = 1 + Math.random() * 1.8;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.random() * 4 - 2, py + len); x.stroke();
+    }
+  }, 512, 512),
+  clay: makeTex('#D6BB9C', function (x, w, h) {
+    for (var i = 0; i < 700; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(220,178,146,.35)' : 'rgba(133,90,60,.28)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 3, 1 + Math.random() * 2);
+    }
+  }),
+  earth: makeTex('#8D7B63', function (x, w, h) {
+    for (var i = 0; i < 600; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(120,104,84,.35)' : 'rgba(60,48,36,.3)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 4, 2 + Math.random() * 3);
+    }
+  }),
+  stone: makeTex('#8E8A80', function (x, w, h) {
+    for (var i = 0; i < 900; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(255,255,255,.14)' : 'rgba(40,38,34,.16)';
+      x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2);
+    }
+    for (var j = 0; j < 26; j++) {
+      x.strokeStyle = 'rgba(50,46,40,.16)'; x.lineWidth = 1;
+      x.beginPath(); var sx = Math.random() * w, sy = Math.random() * h;
+      x.moveTo(sx, sy); x.lineTo(sx + Math.random() * 40 - 20, sy + Math.random() * 40 - 20); x.stroke();
+    }
+  }),
+  bone: makeTex('#E8DFC8', function (x, w, h) {
+    for (var i = 0; i < 60; i++) {
+      x.strokeStyle = 'rgba(150,132,100,' + (0.05 + Math.random() * 0.12) + ')';
+      x.lineWidth = 1 + Math.random() * 1.4;
+      var y = Math.random() * h;
+      x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 8, w * .6, y - 8, w, y + 4); x.stroke();
+    }
+    for (var k = 0; k < 400; k++) {
+      x.fillStyle = 'rgba(120,100,70,.1)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2, 1);
+    }
+  }),
+  jade: makeTex('#A9C9AE', function (x, w, h) {
+    for (var i = 0; i < 40; i++) {
+      var g = x.createRadialGradient(Math.random() * w, Math.random() * h, 2, Math.random() * w, Math.random() * h, 40 + Math.random() * 70);
+      g.addColorStop(0, 'rgba(228,240,226,.28)');
+      g.addColorStop(1, 'rgba(228,240,226,0)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+    }
+    for (var j = 0; j < 22; j++) {
+      x.fillStyle = 'rgba(150,104,58,.22)';
+      x.beginPath();
+      x.ellipse(Math.random() * w, Math.random() * h, 4 + Math.random() * 22, 3 + Math.random() * 12, Math.random() * 3, 0, PI * 2);
+      x.fill();
+    }
+  }, 512, 512),
+  // 彩陶：仰韶 · 人面鱼纹（按实物矫正：口沿宽带 + 内壁黑彩）
+  pottery: makeTex('#C4703F', function (x, w, h) {
+    for (var i = 0; i < 500; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(214,140,96,.22)' : 'rgba(120,58,28,.16)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 6, 2 + Math.random() * 4);
+    }
+    // 口沿黑带（画布 y 与 UV 相反：v 0.60–0.72 → y 0.28–0.40）
+    x.fillStyle = '#2A2118';
+    x.fillRect(0, h * 0.300, w, h * 0.062);
+    // 内壁纹饰带
+    function face(cx, cy, r) {
+      x.strokeStyle = '#2A2118'; x.lineWidth = 3.2; x.fillStyle = 'rgba(42,33,24,.92)';
+      x.beginPath(); x.arc(cx, cy, r, 0, PI * 2); x.stroke();
+      x.beginPath(); x.arc(cx - r * .38, cy - r * .12, r * .13, 0, PI * 2); x.fill();
+      x.beginPath(); x.arc(cx + r * .38, cy - r * .12, r * .13, 0, PI * 2); x.fill();
+      x.beginPath(); x.moveTo(cx - r * .3, cy + r * .34);
+      x.quadraticCurveTo(cx, cy + r * .62, cx + r * .3, cy + r * .34); x.stroke();
+      x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx, cy - r * 1.85); x.stroke();
+    }
+    function fish(cx, cy, r) {
+      x.strokeStyle = '#2A2118'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(cx - r, cy); x.lineTo(cx, cy - r * .62); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r * .62); x.closePath(); x.stroke();
+      for (var i = -2; i <= 2; i++) {
+        x.beginPath(); x.moveTo(cx - r * .55 + i * r * .26, cy - r * .4);
+        x.lineTo(cx - r * .55 + i * r * .26, cy + r * .4); x.stroke();
+      }
+      x.beginPath(); x.moveTo(cx + r, cy); x.lineTo(cx + r * 1.7, cy - r * .4);
+      x.moveTo(cx + r, cy); x.lineTo(cx + r * 1.7, cy + r * .4); x.stroke();
+    }
+    for (var k = 0; k < 4; k++) {
+      var cx = w * (0.13 + k * 0.25);
+      face(cx, h * 0.235, 24);
+      fish(cx + w * 0.12, h * 0.170, 18);
+      fish(cx + w * 0.12, h * 0.298, 18);
+    }
+  }, 1024, 512)
+};
+var TEXG = {};
+function genTex(key) {
+  if (!window.ARTTEX || !ARTTEX[key]) return null;
+  var t = new THREE.TextureLoader().load(ARTTEX[key]);
+  t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+  if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+['jade', 'clay', 'loess', 'bronze', 'rammed', 'oracle', 'wood'].forEach(function (k) {
+  var q = genTex(k); if (q) TEXG[k] = q;
+});
+var TEXWAIT = [];
+function mat(tex, color, rough, rep) {
+  var t = tex.clone(); t.needsUpdate = true;
+  if (t.wrapS !== THREE.MirroredRepeatWrapping) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep[0], rep[1]);
+  if (!tex.image) TEXWAIT.push([tex, t]);   /* 图还没解码完：解码后把 image 补给它，否则永远是一块白 */
+  return new THREE.MeshStandardMaterial({ map: t, color: color || 0xffffff, roughness: rough == null ? .92 : rough, metalness: 0 });
+}
+function setBump(m, s) { if (m && m.map) { m.bumpMap = m.map; m.bumpScale = s == null ? .006 : s; } return m; }
+function syncTexWait() {
+  for (var i = TEXWAIT.length - 1; i >= 0; i--) {
+    var w = TEXWAIT[i];
+    if (w[0].image) { w[1].image = w[0].image; w[1].needsUpdate = true; TEXWAIT.splice(i, 1); }
+  }
+}
+var AOTEX = null;
+function aoTex() {
+  if (AOTEX) return AOTEX;
+  var c = document.createElement('canvas'); c.width = c.height = 256;
+  var x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 12, 128, 128, 126);
+  gr.addColorStop(0, 'rgba(34,48,38,.62)'); gr.addColorStop(.5, 'rgba(34,48,38,.26)'); gr.addColorStop(1, 'rgba(34,48,38,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+  AOTEX = new THREE.CanvasTexture(c); return AOTEX;
+}
+function aoDisc(g, rx, rz, y, op) {
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2),
+    new THREE.MeshBasicMaterial({ map: aoTex(), transparent: true, opacity: op == null ? .5 : op, depthWrite: false }));
+  m.rotation.x = -PI / 2; m.position.y = y == null ? 0.03 : y; m.renderOrder = 1;
+  g.add(m); return m;
+}
+var SMOKETEX = null;
+function smokeTex() {
+  if (SMOKETEX) return SMOKETEX;
+  var c = document.createElement('canvas'); c.width = c.height = 128;
+  var x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.45, 'rgba(246,246,242,.42)'); gr.addColorStop(1, 'rgba(240,240,236,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  SMOKETEX = new THREE.CanvasTexture(c); return SMOKETEX;
+}
+
+/* ---------- 光影预设 ---------- */
+var LIGHTS = [
+  { key: '暖阳', sky: '#F8FBF9', mid: '#E3EDE7', low: '#C9D9D0', sun: 0xFFF4E0, sunI: 2.1, hemi: 0.55, ground: 0x9FB3A8 },
+  { key: '黄昏', sky: '#FDF1E3', mid: '#F3DCC6', low: '#D9BFA8', sun: 0xFFB877, sunI: 2.4, hemi: 0.42, ground: 0xB79A80 },
+  { key: '阴雨', sky: '#EAF0F2', mid: '#DCE5E8', low: '#C3CFD4', sun: 0xE4EEF4, sunI: 1.0, hemi: 0.85, ground: 0x93A3A8 }
+];
+
+/* ---------- 3D 舞台工厂 ---------- */
+function Stage(canvas, opt) {
+  opt = opt || {};
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: !!opt.alpha });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (opt.alpha) renderer.setClearColor(0x000000, 0);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(opt.fov || 33, 16 / 9, 0.05, 400);
+  var hemi = new THREE.HemisphereLight(0xffffff, 0x9FB3A8, 0.55);
+  scene.add(hemi);
+  var sun = new THREE.DirectionalLight(0xFFF4E0, 2.1);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  var sc = sun.shadow.camera;
+  sc.left = -10; sc.right = 10; sc.top = 10; sc.bottom = -10; sc.near = 0.5; sc.far = 60;
+  sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+  scene.add(sun);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.28);
+  scene.add(fill);
+
+  var groundMat = new THREE.ShadowMaterial({ color: 0x24352C, opacity: 0.17 });
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), groundMat);
+  ground.rotation.x = -PI / 2;
+  ground.receiveShadow = true;
+  ground.visible = !opt.noGround;
+  scene.add(ground);
+
+  var pivot = new THREE.Group();
+  scene.add(pivot);
+
+  var st = {
+    renderer: renderer, scene: scene, camera: camera, pivot: pivot,
+    hemi: hemi, sun: sun, fill: fill, ground: ground, groundMat: groundMat,
+    yaw: -0.62, pitch: 0.2, dist: 12, targetY: 2, auto: true, dirty: true, li: 0,
+    shadowSize: opt.shadowSize || 10, canvas: canvas
+  };
+
+  st.applyLight = function (i) {
+    st.li = (i + LIGHTS.length) % LIGHTS.length;
+    var L = LIGHTS[st.li];
+    var g = document.createElement('canvas'); g.width = 4; g.height = 256;
+    var gx = g.getContext('2d'), grd = gx.createLinearGradient(0, 0, 0, 256);
+    grd.addColorStop(0, L.sky); grd.addColorStop(0.58, L.mid); grd.addColorStop(1, L.low);
+    gx.fillStyle = grd; gx.fillRect(0, 0, 4, 256);
+    var bg = new THREE.CanvasTexture(g);
+    if (THREE.SRGBColorSpace) bg.colorSpace = THREE.SRGBColorSpace;
+    if (!opt.alpha) scene.background = bg;
+    if (!opt.noFog) scene.fog = new THREE.Fog(new THREE.Color(L.low), 26, 90);
+    hemi.intensity = L.hemi; hemi.groundColor.setHex(L.ground);
+    sun.color.setHex(L.sun); sun.intensity = L.sunI;
+    sun.position.set(st.li === 1 ? 9 : 7, st.li === 1 ? 6 : 12, 8);
+    fill.intensity = st.li === 2 ? 0.5 : 0.28;
+    fill.position.set(-9, 6, -7);
+    groundMat.opacity = st.li === 2 ? 0.11 : 0.17;
+    st.dirty = true;
+  };
+
+  st.resize = function () {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    st.dirty = true;
+  };
+  st.render = function () {
+    pivot.rotation.y = st.yaw;
+    camera.position.set(0, st.targetY + st.pitch * st.dist * 0.42, st.dist);
+    camera.lookAt(0, st.targetY, 0);
+    var s = st.shadowSize;
+    sun.shadow.camera.left = -s * 1.6; sun.shadow.camera.right = s * 1.6;
+    sun.shadow.camera.top = s * 1.6; sun.shadow.camera.bottom = -s * 1.6;
+    sun.shadow.camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  };
+
+  // 拖动旋转 / 滚轮缩放
+  var last = null, DEG = 1;
+  canvas.addEventListener('pointerdown', function (e) {
+    last = [e.clientX, e.clientY];
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!last) return;
+    st.yaw += (e.clientX - last[0]) * 0.0085;
+    st.pitch = Math.max(-0.12, Math.min(0.78, st.pitch + (e.clientY - last[1]) * 0.004));
+    last = [e.clientX, e.clientY];
+    st.dirty = true;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { last = null; });
+  });
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    st.dist = Math.max(st.minDist || 3, Math.min(st.maxDist || 60, st.dist + e.deltaY * st.dist * 0.0012));
+    st.dirty = true;
+  }, { passive: false });
+
+  new ResizeObserver(function () { st.resize(); }).observe(canvas);
+  st.resize();
+  st.applyLight(0);
+  return st;
+}
+

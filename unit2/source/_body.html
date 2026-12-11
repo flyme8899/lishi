@@ -1,0 +1,322 @@
+<div class="app">
+  <header class="nav">
+    <div class="brand"><span class="logo">史</span><h1>第二单元 夏商周时期</h1></div>
+    <nav class="tabs" id="tabs">
+      <button data-i="0" aria-selected="true">00首页</button>
+      <button data-i="1" aria-selected="false">01时空定位</button>
+      <button data-i="2" aria-selected="false">02王朝更替</button>
+      <button data-i="3" aria-selected="false">03器物馆</button>
+      <button data-i="4" aria-selected="false">04制度变革</button>
+      <button data-i="5" aria-selected="false">05互动测评</button>
+    </nav>
+    <div class="pager"><button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button><button id="prev">‹</button><button id="next">›</button></div>
+  </header>
+
+  <main class="pages">
+
+    <!-- ============ H0 ============ -->
+    <section class="page on" id="p0">
+      <div class="left">
+        <span class="unit-chip"><i></i>第二单元 · 七年级上册</span>
+        <h2>夏商周时期：<br><em>王朝更替与制度变革</em></h2>
+        <p class="sub">奴隶制王朝的更替和向封建社会的过渡 · 约前 2070 — 前 221 年</p>
+        <div class="nums">
+          <div class="num"><b>前2070</b><span>夏 · 第一个王朝</span></div>
+          <div class="num"><b>前1046</b><span>西周 · 分封与礼乐</span></div>
+          <div class="num"><b>前356</b><span>商鞅变法 · 秦强</span></div>
+        </div>
+        <div class="chips">
+          <button data-go="1"><b>01</b>先排王朝顺序</button>
+          <button data-go="2"><b>02</b>再看王朝怎么换手</button>
+          <button data-go="4"><b>03</b>最后看制度怎么变</button>
+        </div>
+      </div>
+      <div class="right">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hintline">拖动可旋转 · 滚轮缩放</div>
+      </div>
+    </section>
+
+    <!-- ============ H1 ============ -->
+    <section class="page" id="p1">
+      <div class="bar">
+        <span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">六段王朝、十一处都邑，按先后钉在真实地形上</span>
+        <div class="acts"><span class="pill" style="cursor:default">点年代尺上的站点 · 或直接点都城</span></div>
+      </div>
+      <div class="body">
+        <div class="map-card">
+          <svg id="map-svg"></svg>
+          <div class="map-note">地图仅示意本单元都城位置<br>海岸线与河道为今貌，不画国界</div>
+          <div class="site-card" id="site-card">
+            <div class="k">当前站点</div>
+            <h3 id="sc-name">夏 · 二里头</h3>
+            <div class="yr" id="sc-year">约前 2070 — 前 1600</div>
+            <p id="sc-note"></p>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="hd"><h3>王朝与都城</h3><span>按时间先后等间距排列，不按年数比例</span></div>
+          <ol class="axis" id="axis"></ol>
+          <div class="legend">
+            <span><i style="background:var(--era0)"></i>夏</span>
+            <span><i style="background:var(--era1)"></i>商</span>
+            <span><i style="background:var(--era2)"></i>西周</span>
+            <span><i style="background:var(--era3)"></i>春秋</span>
+            <span><i style="background:var(--era4)"></i>战国</span>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/21</i></div>
+        <ul>
+          <li class="lv1" data-tt="夏的建立" data-go="st:0" data-k="约<b>公元前 2070 年</b>，<b>禹</b>建立夏王朝——中国历史上第一个奴隶制王朝。禹死后<b>启</b>继位，<b>世袭制代替禅让制</b>，“公天下”变成“家天下”。"><em>必记</em><p>夏 · 谁建、哪一年</p></li>
+          <li class="lv1" data-tt="商与西周" data-go="st:1" data-k="约<b>公元前 1600 年</b>，<b>汤</b>灭夏建商，后<b>盘庚迁殷</b>；<b>公元前 1046 年</b>，<b>周武王</b>牧野之战灭商，建西周，都<b>镐京</b>。"><em>必记</em><p>商、西周 · 谁灭谁</p></li>
+          <li class="lv2" data-tt="西周到东周" data-go="st:3" data-k="<b>前 771 年</b>犬戎攻破镐京，西周灭亡；<b>前 770 年</b>周平王东迁<b>洛邑</b>，东周开始。东周分<b>春秋</b>（前 770—前 476）与<b>战国</b>（前 475—前 221）。"><em>常考</em><p>西周怎么亡、东周怎么起</p></li>
+          <li class="lv3" data-tt="纪年易错" data-go="st:4" data-k="公元前的时间<b>数字越大越早</b>：前 2070 早于前 1600，前 1046 早于前 771。排序题先看“前”字，再倒着比大小。"><em>易错</em><p>公元前 谁更早</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H2 王朝更替 ============ -->
+    <section class="page" id="p2">
+      <div class="bar">
+        <span class="mark"></span><h2>王朝更替 · 八场大事</h2>
+        <span class="desc">夏亡于汤伐，商亡于牧野，周迁于洛邑——把八次换手在沙盘上推演一遍</span>
+        <div class="acts">
+          <button class="pill" id="ev-play">▶ 连播八场</button>
+          <button class="pill" id="ev-replay">重播本场</button>
+        </div>
+      </div>
+      <div class="ev-strip" id="ev-strip"></div>
+      <div class="ev-body">
+        <div class="ev-stage" id="ev-stage">
+          <canvas id="ev-cv"></canvas>
+          <div class="badge">中原沙盘 · 前 2070 — 前 221</div>
+          <div class="tools">
+            <button data-v="bird">俯瞰</button>
+            <button data-v="tilt" class="on">斜视</button>
+            <button data-v="spin">自动转</button>
+            <button data-v="reset">复位</button>
+          </div>
+          <div class="ev-legend">
+            <span><i style="background:#C8752B"></i>夏</span>
+            <span><i style="background:#2F6E62"></i>商</span>
+            <span><i style="background:#3A6EA5"></i>西周</span>
+            <span><i style="background:#6B7E8C"></i>东周</span>
+            <span><i style="background:#26221E"></i>秦</span>
+            <span><i style="background:#5C6B8A"></i>六国</span>
+            <span><i style="background:#9C8E7A"></i>已亡</span>
+          </div>
+          <div class="caption" id="ev-cap">拖动绕沙盘转 · 滚轮缩放</div>
+        </div>
+        <aside class="ev-side" id="ev-side"></aside>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/21</i></div>
+        <ul>
+          <li class="lv1" data-tt="王朝换手" data-go="ev:0" data-k="<b>前 2070 夏 → 前 1600 商 → 前 1046 西周 → 前 771 西周亡 → 前 770 东周 → 前 221 秦统一</b>。五次换手里，三次靠战争（汤灭夏、牧野、秦灭六国），两次靠迁都（盘庚迁殷、平王东迁）。"><em>必记</em><p>五步换手 一口气排完</p></li>
+          <li class="lv2" data-tt="牧野之战" data-go="ev:3" data-k="<b>公元前 1046 年</b>，<b>周武王</b>联合各部落在<b>牧野</b>（朝歌郊外）与商军决战，商军<b>阵前倒戈</b>，商朝灭亡，西周建立，都<b>镐京</b>。"><em>常考</em><p>牧野 谁打谁、哪一年</p></li>
+          <li class="lv3" data-tt="西周之亡" data-go="ev:5" data-k="<b>前 841 年</b>国人暴动，周厉王逃亡，西周从此转衰；<b>前 771 年</b>犬戎攻陷镐京，西周灭亡；<b>前 770 年</b>平王东迁洛邑，东周（春秋）开始。两个年份只差一年，别写成同一年。"><em>易错</em><p>前 771 与 前 770 差在哪</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H3 ============ -->
+    <section class="page" id="p3">
+      <div class="bar">
+        <span class="mark"></span><h2>器物馆</h2>
+        <span class="desc">五件器物，一条青铜时代的技术与权力线索</span>
+        <div class="acts"><span class="pill" style="cursor:default">拖动旋转 · 滚轮缩放</span></div>
+      </div>
+      <div class="body">
+        <div class="stage-card">
+          <div class="stage-bg"></div>
+          <canvas id="art-canvas"></canvas>
+          <div class="art-badge" id="art-badge">司母戊鼎</div>
+          <div class="art-tools">
+            <button data-act="auto" class="on">自动旋转</button>
+            <button data-act="light">光影 · 展柜</button>
+            <button data-act="reset">复位</button>
+          </div>
+          <div class="art-scale"><i></i><span>10 cm 参照</span></div>
+        </div>
+        <div class="art-side">
+          <div class="art-list" id="art-list"></div>
+          <div class="art-detail">
+            <div class="k">器物档案</div>
+            <h3 id="ad-name">司母戊鼎</h3>
+            <div class="meta" id="ad-meta"></div>
+            <dl>
+              <dt>年代</dt><dd id="ad-year"></dd>
+              <dt>出土</dt><dd id="ad-site"></dd>
+              <dt>尺寸</dt><dd id="ad-size"></dd>
+              <dt>看点</dt><dd id="ad-look"></dd>
+            </dl>
+            <div class="quote" id="ad-quote"></div>
+          </div>
+          <div class="art-detail k8c">
+            <div class="k">第 8 课 · 科技与文化</div>
+            <h3>器物之外，还有天文、医学与诗</h3>
+            <ul class="rows">
+              <li><em>天文历法</em><span>商朝甲骨有许多日食、月食记载；《诗经》记前 776 年日食；夏朝可能有历法，商朝历法渐完备（大月 30、小月 29，闰年加一月），甲骨文已有干支纪日；战国时期已把一年分为二十四节气。</span></li>
+              <li><em>医学</em><span>战国名医扁鹊发明切脉诊法，望、闻、问、切沿用至今；《黄帝内经》于战国问世，是中医理论的奠基之作。</span></li>
+              <li><em>文字</em><span>商朝有字甲骨约 15 万片，单字 4400 个以上，已识 1500 个以上；甲骨文具备象形、会意、形声、指事，是汉字发展的重要阶段。</span></li>
+              <li><em>诗文</em><span>《诗经》305 篇，分风、雅、颂，是我国现存第一部诗歌总集；屈原创楚辞，《离骚》为代表作——两者是我国古典诗歌的两大源头。</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/21</i></div>
+        <ul>
+          <li class="lv1" data-tt="司母戊鼎" data-go="art:0" data-k="<b>司母戊鼎</b>（有学者称后母戊鼎），商后期，河南安阳武官村出土，重 <b>832.84 千克</b>，是世界上出土<b>最重</b>的青铜器之一。用<b>泥范铸造法</b>分铸合铸。"><em>必记</em><p>最重的青铜器 多重</p></li>
+          <li class="lv1" data-tt="四羊方尊" data-go="art:1" data-k="<b>四羊方尊</b>，商后期，<b>湖南宁乡</b>出土（1938 年），四角各铸一羊，肩部四龙缠绕，是<b>青铜礼器</b>中的精品。"><em>必记</em><p>四羊方尊 哪里出的</p></li>
+          <li class="lv1" data-tt="甲骨文" data-go="art:3" data-k="<b>甲骨文</b>是商朝刻在<b>龟甲和兽骨</b>上的文字，<b>1899 年王懿荣</b>最早发现，出土地以<b>殷墟</b>为最多。已发现单字约 <b>4500</b> 个，已识读约 <b>1500</b> 个，是我国已发现的古代文字中<b>年代最早、体系较为完整</b>的文字。"><em>必记</em><p>甲骨文 刻在哪、谁发现</p></li>
+          <li class="lv2" data-tt="青铜与礼" data-go="art:2" data-k="青铜器不是日用品，是<b>礼器</b>：鼎的大小、数量对应等级（天子九鼎、诸侯七鼎）。<b>利簋</b>铭文记“武王征商，唯甲子朝”，是牧野之战的第一手证据。"><em>常考</em><p>青铜器 为什么是礼器</p></li>
+          <li class="lv2" data-tt="天文历法与医学" data-go="page:3" data-k="商朝甲骨有<b>日食、月食</b>记载；商朝历法完备（大月 30、小月 29，闰年加一月），甲骨文有<b>干支纪日</b>；战国已有<b>二十四节气</b>。战国<b>扁鹊</b>发明<b>切脉诊法</b>，“望、闻、问、切”沿用至今；《<b>黄帝内经</b>》是中医理论奠基之作。"><em>常考</em><p>科技 历法与医学</p></li>
+          <li class="lv1" data-tt="诗经与楚辞" data-go="page:3" data-k="《<b>诗经</b>》305 篇，分<b>风、雅、颂</b>，是我国现存第一部诗歌总集；战国<b>屈原</b>创<b>楚辞</b>，代表作《<b>离骚</b>》。两者是我国古典诗歌的两大源头。"><em>必记</em><p>《诗经》·《离骚》</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H4 ============ -->
+    <section class="page" id="p4">
+      <div class="bar">
+        <span class="mark"></span><h2>制度与思想 · 四幕</h2>
+        <span class="desc">同一块土地：怎么管、怎么争、怎么改、怎么想</span>
+        <div class="acts">
+          <button class="pill on" id="act0">第一幕 · 分封</button>
+          <button class="pill" id="act1">第二幕 · 争霸</button>
+          <button class="pill" id="act2">第三幕 · 变法</button>
+          <button class="pill" id="act3">第四幕 · 百家</button>
+        </div>
+      </div>
+      <div class="body act-body">
+        <div class="act on" id="act-a">
+          <div class="act-left"><svg id="pyramid-svg"></svg></div>
+          <div class="act-right">
+            <div class="k">西周 · 分封制</div>
+            <h3>把天下切成一块一块，交给亲戚和功臣</h3>
+            <p class="lead">“封建亲戚，以藩屏周”——周王把土地和人民分给宗亲、功臣、先代贵族，让他们建立诸侯国，拱卫王室。</p>
+            <ul class="rows">
+              <li><em>对象</em><span>宗亲（鲁、晋、燕）、功臣（齐·姜尚）、先代贵族（宋）</span></li>
+              <li><em>义务</em><span>镇守疆土 · 随从作战 · 交纳贡赋 · 朝觐述职</span></li>
+              <li><em>权利</em><span>在封国内再分封、设官、收税、组建军队</span></li>
+              <li><em>作用</em><span>稳定周初政治、加强统治、扩大统治范围</span></li>
+            </ul>
+            <div class="quote">分封制靠血缘维系；几代之后血缘变淡，诸侯就各自为政——这正是春秋争霸的起点。</div>
+          </div>
+        </div>
+        <div class="act" id="act-b">
+          <div class="act-left wide">
+            <div class="hegemon" id="hegemon-line"></div>
+            <div class="hg-foot">前 770 平王东迁 → 前 476 春秋结束 · 王室衰微，诸侯以“尊王攘夷”争当霸主</div>
+          </div>
+          <div class="act-right">
+            <div class="k">春秋 · 争霸</div>
+            <h3>周王还在，但说话没人听了</h3>
+            <ul class="rows">
+              <li><em>根源</em><span>铁制农具与牛耕出现 → 生产力提高 → 诸侯实力超过王室</span></li>
+              <li><em>旗号</em><span>“尊王攘夷”——尊奉周王，抵御戎狄，实则扩张自己</span></li>
+              <li><em>首霸</em><span>齐桓公任用管仲改革，葵丘会盟，成为第一个霸主</span></li>
+              <li><em>转折</em><span>前 632 城濮之战，晋文公“退避三舍”大败楚军</span></li>
+              <li><em>影响</em><span>诸侯国数量减少，出现局部统一；华夏族与周边民族交融</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="act" id="act-c">
+          <div class="act-left wide">
+            <div class="reform" id="reform-box"></div>
+          </div>
+          <div class="act-right">
+            <div class="k">战国 · 变法</div>
+            <h3>谁改得彻底，谁就活到最后</h3>
+            <ul class="rows">
+              <li><em>背景</em><span>铁器牛耕推广 → 井田制瓦解 → 新兴地主阶级壮大</span></li>
+              <li><em>时间</em><span>公元前 356 年，秦孝公任用商鞅变法</span></li>
+              <li><em>水利</em><span>公元前 256 年，秦蜀郡守李冰修都江堰</span></li>
+              <li><em>结果</em><span>秦国国力大增，为统一六国奠定基础</span></li>
+            </ul>
+            <div class="quote">变法的实质：废分封、行县制，把权力从贵族手里收归国君。</div>
+          </div>
+        </div>
+        <div class="act" id="act-d">
+          <div class="act-left wide">
+            <div class="sc-head"><i>百家争鸣</i><b>同一个问题：天下乱了，怎么办？</b><span>九位代表人物 · 儒道墨法兵</span></div>
+            <div class="schools" id="schools-box"></div>
+            <div class="hg-foot">前 770 — 前 221 · 旧制度瓦解，“学在官府”被打破，私学勃兴　|　九宫格为总览，鼠标悬停放大，点任一卡看全图</div>
+          </div>
+          <div class="act-right">
+            <div class="k">春秋战国 · 百家争鸣</div>
+            <h3>礼崩乐坏之后，诸子都在回答同一个问题：怎么办？</h3>
+            <ul class="rows">
+              <li><em>老子</em><span>道家创始人，思想核心是“道”；主张“无为而治”，认为事物都有对立面并能互相转化。</span></li>
+              <li><em>孔子</em><span>儒家创始人，思想核心是“仁”；政治主张“为政以德”，教育主张“有教无类”“因材施教”。</span></li>
+              <li><em>战国诸子</em><span>孟子“仁政”“民贵君轻”，荀子“礼治”，墨子“兼爱”“非攻”，庄子“顺应自然”，韩非“以法治国”。</span></li>
+              <li><em>兵家</em><span>春秋末期孙武著《孙子兵法》，奠定了我国古代军事理论的基础。</span></li>
+            </ul>
+            <ul class="rows">
+              <li><em>考法</em><span>“学派—人物—核心主张”的对应是最常见题型：先记核心词，再记人。</span></li>
+              <li><em>必背</em><span>孔子：核心“仁”、为政以德、有教无类、因材施教，言论收在《论语》。</span></li>
+              <li><em>对照</em><span>儒倡德治、法倡法治、道倡无为、墨倡兼爱——同一乱世，四种开法。</span></li>
+            </ul>
+            <div class="quote">百家争鸣是我国古代第一次思想文化发展的高峰，为古代思想文化的发展奠定基础，对后世影响深远。</div>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/21</i></div>
+        <ul>
+          <li class="lv1" data-tt="分封制" data-go="act:0" data-k="目的：<b>稳定周初政治，巩固统治</b>。对象：<b>宗亲、功臣、先代贵族</b>。义务：<b>交纳贡赋、服从调兵、朝觐述职</b>。作用：加强统治、扩大疆域，但后期诸侯割据。"><em>必记</em><p>分封制 分给谁、换什么</p></li>
+          <li class="lv2" data-tt="春秋争霸" data-go="act:1" data-k="<b>齐桓公</b>用管仲改革，打出“<b>尊王攘夷</b>”旗号，葵丘会盟成为首霸；<b>晋文公</b>在<b>城濮之战</b>（前 632）“退避三舍”败楚。影响：局部统一、民族交融。"><em>常考</em><p>谁第一个称霸</p></li>
+          <li class="lv1" data-tt="商鞅变法" data-go="act:2" data-k="<b>前 356 年</b>，秦孝公任用<b>商鞅</b>。政治：<b>确立县制</b>、废世袭特权、改革户籍、严明法度；经济：<b>废井田、允许土地买卖</b>、奖励耕织、统一度量衡；军事：<b>奖励军功</b>。作用：国力大增，为统一奠定基础。"><em>必记</em><p>商鞅变法 三条线</p></li>
+          <li class="lv2" data-tt="都江堰" data-go="act:2" data-k="<b>公元前 256 年</b>，秦国蜀郡守<b>李冰</b>主持修建，在<b>岷江</b>上。由<b>鱼嘴</b>（分水）、<b>飞沙堰</b>（泄洪排沙）、<b>宝瓶口</b>（引水）组成，使成都平原成为“天府之国”。"><em>常考</em><p>都江堰 谁修的、怎么分水</p></li>
+          <li class="lv1" data-tt="孔子与百家" data-go="act:3" data-k="<b>老子</b>：道家创始人，核心是“<b>道</b>”，主张<b>无为而治</b>。 <b>孔子</b>：儒家创始人，核心是“<b>仁</b>”，政治主张<b>为政以德</b>，教育主张<b>有教无类</b>、<b>因材施教</b>，言论辑成《<b>论语</b>》。战国：<b>孟子</b>“仁政”、<b>荀子</b>“礼治”、<b>墨子</b>“兼爱”“非攻”、<b>庄子</b>“顺应自然”、<b>韩非</b>“以法治国”。<b>孙武</b>《孙子兵法》。"><em>必记</em><p>孔子“仁”与百家主张</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H5 ============ -->
+    <section class="page" id="p5">
+      <div class="bar">
+        <span class="mark"></span><h2>互动测评</h2>
+        <span class="desc">8 题，每题只有一个是正确答案</span>
+        <div class="acts"><span class="pill" style="cursor:default" id="q-total">共 8 题</span></div>
+      </div>
+      <div class="body">
+        <div class="quiz-wrap">
+          <div class="q-head">
+            <span class="idx" id="q-idx">第 1 / 8 题</span>
+            <div class="q-bar"><i id="q-bar" style="width:0%"></i></div>
+          </div>
+          <div id="q-body">
+            <p class="q-text" id="q-text"></p>
+            <div class="q-opts" id="q-opts"></div>
+            <div class="q-fb" id="q-fb"></div>
+          </div>
+          <div class="q-land" id="q-land" style="display:none">
+            <b id="q-score">0 / 6</b>
+            <span id="q-say"></span>
+            <button id="q-again" style="margin-top:14px;border:0;background:var(--green);color:#fff;
+              font-size:14px;padding:11px 26px;border-radius:9px;cursor:pointer;font-weight:600">再来一遍</button>
+          </div>
+          <div class="q-foot">
+            <span class="score">已答对 <b id="q-right">0</b> 题</span>
+            <button id="q-next" disabled>下一题</button>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/21</i></div>
+        <ul>
+          <li class="lv1" data-tt="时间线" data-go="page:1" data-k="前 2070 夏 → 前 1600 商 → 前 1046 西周 → 前 771 西周亡 → 前 770 东周（春秋）→ 前 475 战国 → 前 221 秦统一。"><em>时间线</em><p>王朝顺序 一口气背完</p></li>
+          <li class="lv3" data-tt="易混①" data-go="act:0" data-k="<b>分封制</b>＝西周，靠血缘、封土地、诸侯世袭；<b>郡县制</b>＝秦，靠官僚、由国君任免。一个分权，一个集权。"><em>易混①</em><p>分封 ≠ 郡县</p></li>
+          <li class="lv3" data-tt="易混②" data-go="act:1" data-k="<b>春秋五霸</b>是争霸的诸侯（齐桓、晋文…），<b>战国七雄</b>是七个大国（齐楚秦燕赵魏韩）。春秋讲“争霸”，战国讲“兼并”。"><em>易混②</em><p>五霸 ≠ 七雄</p></li>
+          <li class="lv4" data-tt="答题模板" data-k="材料题三步：<b>找信息</b>（时间 / 人物 / 制度）→ <b>对结论</b>（教材原句）→ <b>说作用</b>（巩固统治 / 发展经济 / 促进统一）。"><em>答题</em><p>材料题 三步走</p></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
