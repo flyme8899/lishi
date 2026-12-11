@@ -19,7 +19,7 @@ jobs:
 
       - name: Download and unpack courseware
         run: |
-          curl -L --fail --retry 3 --retry-delay 3 -o /tmp/courseware.zip "https://aka.doubaocdn.com/s/UAV3l1YJUP"
+          curl -L --fail --retry 3 --retry-delay 3 -o /tmp/courseware.zip "https://aka.doubaocdn.com/s/JykmYlN1ym"
           ls -lh /tmp/courseware.zip
           unzip -o /tmp/courseware.zip -d .
           ls -lh unit1/index.html unit2/index.html
