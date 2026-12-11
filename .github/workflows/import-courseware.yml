@@ -1,0 +1,37 @@
+name: Import courseware
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and unpack courseware
+        run: |
+          curl -L --fail --retry 3 --retry-delay 3 -o /tmp/courseware.zip "https://aka.doubaocdn.com/s/UAV3l1YJUP"
+          ls -lh /tmp/courseware.zip
+          unzip -o /tmp/courseware.zip -d .
+          ls -lh unit1/index.html unit2/index.html
+
+      - name: Commit courseware
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add unit1 and unit2 courseware"
+            git push
+          fi
