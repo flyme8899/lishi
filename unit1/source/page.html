@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一单元 史前时期：原始社会与中华文明的起源 · 互动课件</title>
+<style>
+  :root{
+    --bg:#EDF2EF; --surface:#FFFFFF; --ink:#1E2A24; --ink2:#55635C; --ink3:#8A968F;
+    --line:#DDE5E0; --green:#16A06A; --green-soft:#E4F4EC; --warm:#C8752B; --warm-soft:#FBEFE3;
+    --era0:#6E7F76; --era1:#16A06A; --era2:#B4692B;
+    --night:#0C1713;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); overflow:hidden;
+    font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p,ol,ul{margin:0;padding:0;}
+  button{font-family:inherit;}
+
+  /* ================= 顶栏 ================= */
+  .app{height:100vh;display:flex;flex-direction:column;}
+  main{flex:1;min-height:0;position:relative;overflow:hidden;}
+  .nav{height:58px;flex:none;display:flex;align-items:center;gap:18px;padding:0 22px;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20;}
+  .brand{display:flex;align-items:center;gap:9px;}
+  .brand .logo{width:28px;height:28px;border-radius:7px;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:700;}
+  .brand h1{font-size:16px;font-weight:700;letter-spacing:.4px;white-space:nowrap;}
+  .tabs{display:flex;gap:2px;margin:0 auto;}
+  .tabs button{border:0;background:transparent;color:var(--ink3);font-size:12.5px;font-weight:500;
+    padding:8px 12px;border-radius:7px;cursor:pointer;white-space:nowrap;letter-spacing:.2px;}
+  .tabs button:hover{background:#F1F5F2;color:var(--ink2);}
+  .tabs button[aria-selected="true"]{background:var(--green);color:#fff;font-weight:600;
+    box-shadow:0 3px 10px rgba(22,160,106,.28);}
+  .nav .pager{display:flex;align-items:center;gap:6px;color:var(--ink3);font-size:12px;}
+  .nav .pager button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);
+    background:#fff;color:var(--ink2);cursor:pointer;font-size:13px;line-height:1;}
+  .pages{position:relative;flex:1;min-height:0;}
+  .page{position:absolute;inset:0;display:none;}
+  .page.on{display:flex;}
+
+  /* ================= H0 首页 ================= */
+  #p0{background:radial-gradient(120% 100% at 78% 30%,#1B3A2E 0%,#0E211B 45%,#0A1512 100%);color:#fff;}
+  #p0 .left{width:52%;padding:0 0 0 6vw;display:flex;flex-direction:column;justify-content:center;gap:18px;z-index:2;}
+  .unit-chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    border:1px solid rgba(255,255,255,.22);border-radius:100px;padding:6px 14px;
+    font-size:13px;letter-spacing:2px;color:rgba(255,255,255,.78);}
+  .unit-chip i{width:6px;height:6px;border-radius:50%;background:#5BD39B;display:block;}
+  #p0 h2{font-size:62px;line-height:1.14;font-weight:800;letter-spacing:2px;}
+  #p0 h2 em{font-style:normal;color:#7BE0B4;}
+  #p0 .sub{font-size:16px;color:rgba(255,255,255,.6);letter-spacing:1px;}
+  #p0 .nums{display:flex;gap:38px;margin-top:6px;}
+  #p0 .num b{display:block;font-size:30px;font-weight:700;color:#C8F4DC;letter-spacing:0;}
+  #p0 .num span{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1px;}
+  #p0 .chips{display:flex;gap:10px;margin-top:14px;}
+  #p0 .chips button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);
+    color:#fff;font-size:13px;padding:11px 18px;border-radius:9px;cursor:pointer;letter-spacing:.5px;}
+  #p0 .chips button:hover{background:rgba(123,224,180,.16);border-color:#7BE0B4;}
+  #p0 .chips button b{color:#7BE0B4;font-weight:600;margin-right:6px;}
+  #p0 .right{flex:1;position:relative;}
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  #p0 .hintline{position:absolute;right:26px;bottom:20px;font-size:12px;color:rgba(255,255,255,.34);letter-spacing:1px;}
+
+  /* ================= 通用页面标题条 ================= */
+  .bar{flex:none;display:flex;align-items:center;gap:12px;padding:12px 22px 10px;}
+  .bar .mark{width:8px;height:8px;border-radius:50%;background:var(--green);}
+  .bar h2{font-size:17px;font-weight:700;letter-spacing:.5px;}
+  .bar .desc{font-size:12.5px;color:var(--ink3);}
+  .bar .acts{margin-left:auto;display:flex;gap:8px;}
+  .pill{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;
+    font-size:12.5px;padding:9px 13px;cursor:pointer;white-space:nowrap;}
+  .pill.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;}
+
+  /* ================= 考点带 ================= */
+  .kp{flex:none;margin:6px 22px 8px;display:flex;align-items:stretch;
+    background:linear-gradient(180deg,#FAFCF7,#F3F7EE);border:1px solid #E2EADD;
+    border-radius:12px;overflow:hidden;}
+  .kp-h{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:#ECF3E4;border-right:1px solid #E2EADD;}
+  .kp-h b{font-size:12.5px;color:#3B5B45;letter-spacing:2px;font-weight:700;}
+  .kp-h span{font-size:9px;color:#8CA391;letter-spacing:1px;}
+  .kp ul{flex:1;display:flex;align-items:stretch;list-style:none;margin:0;padding:0;}
+  .kp li{flex:1;min-width:0;padding:8px 12px;border-right:1px dashed #E2EADD;display:flex;gap:7px;align-items:flex-start;}
+  .kp li:last-child{border-right:0;}
+  .kp li em{flex:none;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.5px;
+    padding:2px 5px;border-radius:4px;margin-top:1px;white-space:nowrap;}
+  .kp li p{margin:0;font-size:12.2px;line-height:1.52;color:#3F5148;}
+  .kp li p b{color:#20463A;font-weight:700;}
+  .kp .lv1 em{background:#DCEFE1;color:#2A6A44;}
+  .kp .lv2 em{background:#FBEDD3;color:#8A5814;}
+  .kp .lv3 em{background:#FBE5DF;color:#9C4030;}
+  .kp .lv4 em{background:#E5EDF7;color:#33587A;}
+  .kp li{cursor:pointer;position:relative;transition:background .14s;}
+  .kp li:hover{background:rgba(255,255,255,.9);}
+  .kp li.open{background:#fff;box-shadow:inset 0 0 0 1px #D7E5DA;border-radius:8px;}
+  .kp li.done em::after{content:'✓';margin-left:3px;font-size:9px;}
+  .kp li p::after{content:' ⌄';color:#9CB2A3;font-size:9px;letter-spacing:0;}
+  .kp li.open p::after{content:' ⌃';}
+  .kp-n{font-style:normal;font-size:9px;color:#93A99A;letter-spacing:0;margin-top:1px;}
+  .kp-pop{position:fixed;z-index:95;width:404px;max-width:46vw;background:#15251E;color:#EEF4EF;
+    border-radius:11px;padding:11px 15px 12px;box-shadow:0 16px 38px rgba(8,24,16,.34);
+    font-size:12.8px;line-height:1.75;opacity:0;transform:translateY(8px);
+    transition:opacity .16s,transform .16s;pointer-events:none;}
+  .kp-pop.on{opacity:1;transform:none;pointer-events:auto;}
+  .kp-pop .tt{font-size:10px;letter-spacing:2.4px;color:#7FB694;margin-bottom:5px;}
+  .kp-pop b{color:#BEE6C9;font-weight:700;}
+  .kp-pop .go{display:none;margin-top:8px;font-size:11.5px;color:#CDEBD8;
+    border-bottom:1px dashed #4F7A61;cursor:pointer;letter-spacing:.3px;}
+  .kp-pop .go:hover{color:#fff;border-bottom-color:#9BC9AD;}
+  .kp-pop::after{content:'';position:absolute;left:var(--ax,50%);bottom:-4px;width:10px;height:10px;
+    background:#15251E;transform:translateX(-50%) rotate(45deg);border-radius:1px;}
+  .kp-pop.up::after{bottom:auto;top:-4px;}
+  .q-rev{display:inline-block;margin-left:14px;font-size:12.5px;color:#2C7A55;
+    border-bottom:1px dashed #A9C9B8;cursor:pointer;}
+  .q-rev:hover{color:#16A06A;border-bottom-color:#16A06A;}
+  body.nokp .kp{display:none;}
+  .nav .pager #kp-toggle{width:auto;height:26px;padding:0 10px;font-size:12px;line-height:24px;
+    border-radius:6px;letter-spacing:.5px;}
+
+  /* ================= H1 时空定位 ================= */
+  #p1{flex-direction:column;padding-bottom:12px;}
+  #p1 .body{flex:1;min-height:0;display:flex;gap:14px;padding:0 22px;}
+  .map-card{flex:1;min-width:0;background:var(--surface);border-radius:14px;position:relative;
+    box-shadow:0 2px 8px rgba(20,40,30,.06);overflow:hidden;}
+  #map-svg{width:100%;height:100%;display:block;}
+  .site-card{position:absolute;right:18px;bottom:18px;width:408px;background:rgba(255,255,255,.95);
+    border:1px solid var(--line);border-radius:12px;padding:15px 18px 16px;box-shadow:0 6px 22px rgba(20,40,30,.1);}
+  .site-card .k{font-size:11.5px;letter-spacing:2px;color:var(--ink3);}
+  .site-card h3{font-size:26px;font-weight:700;margin:3px 0 2px;letter-spacing:.5px;}
+  .site-card .yr{font-size:13px;color:var(--green);font-weight:600;}
+  .site-card .yr b{font-size:15px;}
+  .site-card p{font-size:13px;line-height:1.6;color:var(--ink2);margin-top:8px;}
+  /* H1 左上：时期展示图 */
+  .era-card{position:absolute;left:15px;top:14px;width:clamp(270px,17vw,330px);z-index:3;background:rgba(252,253,250,.96);
+    border:1px solid #E3EBE5;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(20,40,30,.13);}
+  .era-hint{padding:6px 10px 7px;border-bottom:1px solid #EDF2EE;background:#F8FBF8;
+    font-size:10.4px;line-height:1.5;color:#6C7D72;letter-spacing:.2px;}
+  .era-hint b{color:#2F6A4A;}
+  .era-pic{position:relative;width:100%;aspect-ratio:4/3;background:#E8E2D4;}
+  .era-slide{position:absolute;inset:0;display:none;}
+  .era-slide.on{display:block;}
+  .era-slide img{display:block;width:100%;height:100%;object-fit:cover;}
+  .era-slide span{position:absolute;left:9px;bottom:9px;background:rgba(18,38,29,.76);color:#F2F8F4;
+    font-size:10px;letter-spacing:.3px;padding:3px 8px;border-radius:4px;}
+  .era-caps{padding:7px 10px 8px;background:#FBFDFA;}
+  .era-cap{font-size:10.8px;line-height:1.55;color:#3F5148;letter-spacing:.2px;}
+  .station-tip{position:absolute;left:15px;bottom:15px;z-index:3;max-width:430px;
+    background:rgba(18,38,29,.84);color:#F2F8F4;border-left:3px solid #7BE0B4;
+    border-radius:0 9px 9px 0;padding:8px 13px 9px;box-shadow:0 4px 16px rgba(10,25,18,.22);}
+  .station-tip b{font-size:17px;letter-spacing:.5px;}
+  .station-tip span{margin-left:9px;font-size:11.5px;color:#9FE8C6;font-weight:600;}
+  .station-tip p{margin:3px 0 0;font-size:11.2px;line-height:1.5;color:#D8E8DE;}
+
+  .axis-card{width:432px;flex:none;background:var(--surface);border-radius:14px;display:flex;flex-direction:column;
+    box-shadow:0 2px 8px rgba(20,40,30,.06);padding:16px 18px 10px;}
+  .axis-card .hd{display:flex;align-items:baseline;gap:8px;}
+  .axis-card .hd h3{font-size:15px;font-weight:700;}
+  .axis-card .hd span{font-size:11.5px;color:var(--ink3);}
+  .axis{list-style:none;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;
+    margin-top:8px;position:relative;padding-left:6px;}
+  .axis::before{content:"";position:absolute;left:178px;top:9px;bottom:9px;width:2px;background:var(--line);border-radius:2px;}
+  .axis li{position:relative;display:flex;align-items:center;height:26px;cursor:pointer;opacity:.42;transition:opacity .18s;}
+  .axis li.on{opacity:1;}
+  .axis li .y{width:170px;text-align:right;font-size:11.5px;color:var(--ink3);padding-right:26px;letter-spacing:0;}
+  .axis li .dot{position:absolute;left:172px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;
+    box-shadow:0 0 0 2px transparent;transform:translateX(0);}
+  .axis li .n{padding-left:24px;font-size:13.5px;font-weight:600;color:var(--ink2);}
+  .axis li.cur .dot{width:16px;height:16px;left:169px;box-shadow:0 0 0 4px rgba(22,160,106,.16);}
+  .axis li.cur .n{font-size:15px;color:var(--ink);}
+  .axis li:hover{opacity:.85;}
+  .legend{display:flex;gap:16px;padding:8px 2px 2px;border-top:1px solid var(--line);margin-top:6px;}
+  .legend span{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:6px;}
+  .legend i{width:9px;height:9px;border-radius:50%;display:block;}
+  .map-note{position:absolute;right:16px;top:14px;font-size:11px;color:var(--ink3);text-align:right;line-height:1.6;}
+
+  /* ================= H2 南北对比 ================= */
+  #p2{flex-direction:column;padding-bottom:12px;}
+  #p2 .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 22px;}
+  .card{min-height:0;display:flex;flex-direction:column;background:var(--surface);border-radius:14px;
+    padding:12px 14px 10px;box-shadow:0 2px 8px rgba(20,40,30,.06);}
+  .card-h{flex:none;}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:5px;margin-bottom:5px;}
+  .tag.wet{color:#0F7A63;background:#E2F3EE;}
+  .tag.dry{color:#A5691F;background:var(--warm-soft);}
+  .card-h h3{font-size:20px;font-weight:700;letter-spacing:.3px;}
+  .card-h h3 small{font-size:12.5px;font-weight:500;color:var(--ink3);margin-left:8px;}
+  .meta{margin-top:6px;font-size:12px;color:var(--ink2);display:flex;gap:22px;}
+  .meta em{font-style:normal;color:var(--ink3);}
+  .view{position:relative;flex:1;min-height:0;margin-top:9px;border-radius:10px;overflow:hidden;
+    background:linear-gradient(180deg,#F8FBF9 0%,#E3EDE7 62%,#CFDDD5 100%);cursor:grab;touch-action:none;}
+  .view:active{cursor:grabbing;}
+  .view canvas{display:block;width:100%;height:100%;}
+  .badge{position:absolute;left:12px;top:12px;z-index:2;background:rgba(22,160,106,.92);color:#fff;
+    font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;pointer-events:none;}
+  .view[data-dry] .badge{background:rgba(200,117,43,.92);}
+  .tools{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:6px;}
+  .tools button{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.75);
+    background:rgba(255,255,255,.82);backdrop-filter:blur(4px);color:var(--ink2);
+    font-size:12px;font-weight:500;padding:7px 9px;border-radius:7px;cursor:pointer;}
+  .tools button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;}
+  .caption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 14px 10px;
+    font-size:12.5px;font-weight:600;letter-spacing:.6px;color:#F2F7F4;
+    background:linear-gradient(180deg,rgba(24,40,33,0) 0%,rgba(24,40,33,.62) 55%,rgba(24,40,33,.78) 100%);
+    pointer-events:none;}
+  .note{flex:none;margin-top:9px;font-size:12.5px;line-height:1.55;color:var(--ink2);display:flex;gap:7px;}
+  .note s{text-decoration:none;color:var(--green);font-weight:700;flex:none;}
+  .tip{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:3;font-size:11.5px;
+    color:rgba(255,255,255,.9);background:rgba(24,40,33,.5);padding:5px 10px;border-radius:20px;
+    pointer-events:none;opacity:0;transition:opacity .4s;}
+  .view.show-tip .tip{opacity:1;}
+
+  /* ================= H3 器物馆 ================= */
+  #p3{flex-direction:column;padding-bottom:12px;}
+  #p3 .body{flex:1;min-height:0;display:flex;gap:14px;padding:0 22px;}
+  .stage-card{flex:1;min-width:0;background:var(--surface);border-radius:14px;position:relative;overflow:hidden;
+    box-shadow:0 2px 8px rgba(20,40,30,.06);}
+  #art-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;}
+  #art-canvas:active{cursor:grabbing;}
+  .stage-bg{position:absolute;inset:0;background:linear-gradient(180deg,#F9FBF8 0%,#E8F0EA 58%,#D2DFD7 100%);}
+  .art-badge{position:absolute;left:16px;top:14px;font-size:12.5px;font-weight:600;color:#0F7A63;
+    background:rgba(228,244,236,.92);border:1px solid #BFE6D6;padding:7px 12px;border-radius:7px;pointer-events:none;}
+  .art-tools{position:absolute;right:12px;top:12px;display:flex;gap:6px;}
+  .art-tools button{border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.85);
+    color:var(--ink2);font-size:12px;padding:7px 10px;border-radius:7px;cursor:pointer;}
+  .art-tools button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;}
+  .art-scale{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;gap:8px;
+    font-size:11.5px;color:var(--ink3);pointer-events:none;}
+  .art-scale i{display:block;height:8px;border-left:2px solid var(--ink3);border-right:2px solid var(--ink3);
+    border-bottom:2px solid var(--ink3);width:110px;}
+  .art-side{width:392px;flex:none;display:flex;flex-direction:column;gap:10px;min-height:0;}
+  .art-list{background:var(--surface);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;
+    box-shadow:0 2px 8px rgba(20,40,30,.06);}
+  .art-list button{display:flex;align-items:center;gap:10px;border:0;background:transparent;text-align:left;
+    padding:9px 10px;border-radius:9px;cursor:pointer;color:var(--ink2);font-size:13.5px;}
+  .art-list button:hover{background:#F3F7F4;}
+  .art-list button.on{background:var(--green-soft);color:#0F6B4C;font-weight:600;}
+  .art-list .no{width:22px;height:22px;border-radius:50%;background:#EDF2EF;color:var(--ink3);
+    font-size:11px;display:grid;place-items:center;flex:none;}
+  .art-list button.on .no{background:var(--green);color:#fff;}
+  .art-detail{flex:1;min-height:0;background:var(--surface);border-radius:14px;padding:16px 18px;
+    box-shadow:0 2px 8px rgba(20,40,30,.06);overflow:hidden;}
+  .art-detail .k{font-size:11.5px;letter-spacing:2px;color:var(--ink3);}
+  .art-detail h3{font-size:23px;font-weight:700;margin:4px 0 3px;letter-spacing:.4px;}
+  .art-detail .meta{font-size:12.5px;color:var(--green);font-weight:600;margin-bottom:10px;}
+  .art-detail dl{display:grid;grid-template-columns:74px 1fr;gap:7px 10px;font-size:12.5px;line-height:1.55;}
+  .art-detail dt{color:var(--ink3);}
+  .art-detail dd{margin:0;color:var(--ink2);}
+  .art-detail .quote{margin-top:10px;padding:10px 12px;background:#F4F8F5;border-left:3px solid var(--green);
+    border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.6;color:var(--ink2);}
+
+  /* ================= H4 文明曙光 ================= */
+  #p4{flex-direction:column;padding-bottom:13px;}
+  #p4 .body{flex:1;min-height:0;padding:0 22px;display:flex;}
+  .city-card{flex:1;position:relative;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+    background:linear-gradient(rgba(253,254,252,.62),rgba(245,250,246,.7)),
+      #FBFCFA url("@image:tex/paper.jpg") center/cover no-repeat;
+    box-shadow:0 3px 14px rgba(20,40,30,.07),inset 0 0 0 1px #E9F1EB;}
+  .cg{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;z-index:1;}
+  .cg:before{content:"";position:absolute;left:50%;top:18px;bottom:14px;width:1px;
+    background:linear-gradient(180deg,transparent,#E2EBE5 14%,#E2EBE5 86%,transparent);}
+  .site{padding:10px 26px 6px;display:flex;flex-direction:column;min-width:0;}
+  .site .hd{display:flex;align-items:baseline;gap:10px;}
+  .site h3{font-size:24px;font-weight:700;letter-spacing:1.6px;color:#1B2A22;margin:0;}
+  .site .yr{font-size:12.5px;color:#8A968F;letter-spacing:.3px;}
+  .site .rg{margin-left:auto;font-size:11px;padding:3.5px 11px;border-radius:100px;letter-spacing:.7px;white-space:nowrap;}
+  .site.lz .rg{color:#684779;background:#F3ECF8;border:1px solid #E4D5ED;}
+  .site.ts .rg{color:#8A6224;background:#FBF2E4;border:1px solid #F0DFC4;}
+  .site .sub{font-size:13px;color:#77857D;margin:6px 0 10px;letter-spacing:.2px;}
+  .plan{position:relative;flex:none;height:clamp(280px,calc(100vh - 590px),426px);border-radius:12px;overflow:hidden;background:#FEFEFC;
+    box-shadow:inset 0 0 0 1px #E7EFE9,0 1px 3px rgba(30,50,40,.045);}
+  .plan:after{content:"";position:absolute;inset:8px;border:1px solid #F2F6F3;border-radius:7px;pointer-events:none;}
+  .plan svg{display:block;width:100%;height:100%;}
+  .plan .tag{position:absolute;right:15px;bottom:8px;font-size:10px;color:#B4BFB8;letter-spacing:.7px;}
+  .ev{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+  .ev i{display:flex;gap:9px;font-style:normal;font-size:13.2px;line-height:1.45;color:#3E4E46;}
+  .ev i b{flex:none;width:18px;height:18px;border-radius:5px;font-size:10.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;margin-top:1.5px;}
+  .site.lz .ev i b{background:#F1EAF7;color:#7B5A90;}
+  .site.ts .ev i b{background:#FBF0E0;color:#A9762F;}
+  .ev i s{text-decoration:none;color:#7E8C84;}
+  .read{display:flex;align-items:baseline;gap:8px;margin-top:12px;padding-top:11px;border-top:1px dashed #E2EAE4;}
+  .read em{font-style:normal;font-size:12.5px;color:#8A968F;letter-spacing:.7px;}
+  .read b{font-size:32px;font-weight:700;line-height:1;letter-spacing:.5px;}
+  .site.lz .read b{color:#5A3D6E;}
+  .site.ts .read b{color:#875620;}
+  .read i{font-style:normal;font-size:13px;color:#6C7A72;}
+  .read s{text-decoration:none;font-size:12.2px;color:#96A49C;margin-left:4px;}
+  .chain{padding:12px 0 2px;}
+  .chain .row{display:flex;align-items:center;gap:7px;}
+  .chain .row span{flex:1;text-align:center;font-size:13px;font-weight:600;color:#2F463A;background:#F2F8F4;
+    border:1px solid #E1EBE4;border-radius:9px;padding:9px 4px;letter-spacing:.3px;}
+  .chain .row u{text-decoration:none;color:#B6C8BC;font-size:14px;line-height:1;}
+  .chain p{margin:8px 0 0;font-size:12.6px;color:#78867E;letter-spacing:.2px;}
+  .bench{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    padding:12px 26px 14px;border-top:1px solid #EAF1EC;
+    background:linear-gradient(180deg,rgba(252,254,252,.45),rgba(235,245,239,.85));}
+  .bench>div{display:flex;flex-direction:column;gap:4px;}
+  .bench em{font-style:normal;font-size:10.5px;color:#96A49C;letter-spacing:2px;}
+  .bench p{margin:0;display:flex;align-items:center;gap:7px;font-size:12.6px;color:#33423A;}
+  .bench p b{font-weight:500;}
+  .bench u{text-decoration:none;flex:none;width:5px;height:5px;border-radius:2px;}
+  .bench u.l{background:#8E6BA0;}
+  .bench u.t{background:#C79A63;}
+  .bench>div:last-child{background:#EDF7F0;border-radius:10px;padding:8px 12px;margin:-8px 0 -8px 0;}
+  .bench>div:last-child p b{font-weight:600;color:#1F5A3D;}
+
+
+  /* —— H4 第三步：远古传说（配图 + 读图栏） —— */
+  .legend-wrap{display:none;height:100%;padding:12px 16px 11px;flex-direction:column;gap:10px;}
+  .legend-wrap.on{display:flex;}
+  .lg-top{flex:none;display:flex;align-items:center;gap:14px;}
+  .lg-tabs{display:flex;gap:4px;background:#F2F6F3;border:1px solid #E3EBE5;border-radius:9px;padding:4px;}
+  .lg-tabs button{border:0;background:transparent;color:#5E6E64;font-size:12.5px;padding:6px 18px;border-radius:6px;cursor:pointer;font-family:inherit;font-weight:600;letter-spacing:.5px;}
+  .lg-tabs button:hover{background:#E6F1EA;}
+  .lg-tabs button.on{background:#2F6A4A;color:#fff;}
+  .lg-hint{font-size:11.5px;color:#8A968F;letter-spacing:.3px;}
+  .lg-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(350px,.8fr);gap:11px;}
+  .lg-pic{position:relative;min-height:0;border-radius:14px;overflow:hidden;background:#F7F2E6;border:1px solid #E7DFC8;box-shadow:0 2px 10px rgba(60,45,20,.06);}
+  .lg-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;}
+  .lg-pic img.on{display:block;}
+  .lg-side{min-height:0;background:rgba(255,253,246,.95);border:1px solid #E7DFC8;border-radius:14px;padding:16px 18px 14px;display:flex;flex-direction:column;}
+  .lg-side-in{display:none;flex-direction:column;height:100%;}
+  .lg-side-in.on{display:flex;}
+  .lg-side-h{flex:none;display:flex;align-items:baseline;gap:9px;margin-bottom:13px;}
+  .lg-side-h em{font-style:normal;font-size:10.2px;letter-spacing:1.6px;color:#8A6A3E;background:#F6ECD9;border:1px solid #EBD9B8;border-radius:100px;padding:2.5px 8px;align-self:center;}
+  .lg-side-h b{font-size:22px;color:#22352A;letter-spacing:1.2px;}
+  .lg-lead{flex:none;margin:0 0 8px;padding:7px 10px;background:#F8F4E7;border-left:2px solid #C9A24A;
+    border-radius:0 6px 6px 0;font-size:12px;line-height:1.65;color:#5E6A5B;}
+  .lg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;}
+  .lg-steps li{display:flex;gap:10px;}
+  .lg-steps i{flex:none;width:21px;height:21px;border-radius:50%;background:#F2E6CF;color:#7A5A2E;font-style:normal;font-size:10.5px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px;}
+  .lg-steps b{font-size:14.5px;color:#2F463A;letter-spacing:.3px;}
+  .lg-steps p{margin:2px 0 0;font-size:12.4px;line-height:1.6;color:#5E6E64;}
+  .lg-task{flex:none;margin-top:9px;background:#F2F8F4;border:1px solid #DDEAE0;border-radius:8px;padding:8px 10px;}
+  .lg-task b{font-size:11px;color:#1F5A3D;letter-spacing:1px;}
+  .lg-task p{margin:3px 0 0;font-size:11.5px;line-height:1.55;color:#3F5148;}
+  .lg-warn{flex:none;margin-top:8px;padding:7px 10px;border-radius:8px;background:#FBE9E4;border:1px solid #F0D2C8;font-size:11.5px;line-height:1.5;color:#8A3E2E;}
+  .lg-warn b{color:#9C4030;margin-right:6px;}
+  .lg-key{flex:none;margin-top:12px;padding:8px 10px;border-radius:8px;background:#FBF1E4;border:1px solid #F0DFC6;font-size:12.2px;line-height:1.5;color:#8A6224;letter-spacing:.3px;}
+  .lg-evi{flex:none;background:#EDF7F0;border:1px dashed #CFE2D5;border-radius:9px;padding:7px 12px;font-size:11.2px;line-height:1.5;color:#3F5A4B;}
+  .lg-evi b{color:#1F5A3D;margin-right:7px;}
+
+  /* ================= H5 测评 ================= */
+  #p5{flex-direction:column;padding-bottom:12px;}
+  #p5 .body{flex:1;min-height:0;padding:0 22px;display:flex;flex-direction:column;gap:12px;justify-content:center;}
+  .quiz-wrap{flex:none;background:var(--surface);border-radius:14px;padding:26px 40px;max-width:1320px;
+    margin:0 auto;width:100%;
+    box-shadow:0 2px 8px rgba(20,40,30,.06);display:flex;flex-direction:column;}
+  .q-head{display:flex;align-items:center;gap:12px;flex:none;}
+  .q-head .idx{font-size:12.5px;color:var(--ink3);letter-spacing:2px;}
+  .q-bar{flex:1;height:5px;background:#EDF2EF;border-radius:3px;overflow:hidden;}
+  .q-bar i{display:block;height:100%;background:var(--green);border-radius:3px;transition:width .3s;}
+  .q-text{font-size:26px;line-height:1.5;font-weight:600;margin:18px 0 22px;flex:none;letter-spacing:.3px;}
+  .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:none;max-width:1180px;}
+  .q-opt{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);background:#fff;
+    border-radius:10px;padding:20px 20px;font-size:16.5px;color:var(--ink);cursor:pointer;text-align:left;
+    transition:all .15s;}
+  .q-opt:hover{border-color:#B9D9C9;background:#F7FBF9;}
+  .q-opt .k{width:26px;height:26px;border-radius:6px;background:#F1F5F2;color:var(--ink3);font-size:13px;
+    display:grid;place-items:center;flex:none;font-weight:600;}
+  .q-opt.right{border-color:var(--green);background:var(--green-soft);}
+  .q-opt.right .k{background:var(--green);color:#fff;}
+  .q-opt.wrong{border-color:#D96A4A;background:#FBEDE8;}
+  .q-opt.wrong .k{background:#D96A4A;color:#fff;}
+  .q-fb{flex:none;margin-top:18px;font-size:13.5px;line-height:1.65;color:var(--ink2);min-height:44px;}
+  .q-fb b{color:var(--ink);}
+  .q-foot{flex:none;display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:12px;}
+  .q-foot .score{font-size:13px;color:var(--ink3);letter-spacing:.5px;}
+  .q-foot .score b{color:var(--green);font-size:17px;}
+  .q-foot button{margin-left:auto;border:0;background:var(--green);color:#fff;font-size:14px;
+    padding:11px 26px;border-radius:9px;cursor:pointer;font-weight:600;letter-spacing:.5px;}
+  .q-foot button[disabled]{background:#CBD8D1;cursor:default;}
+  .q-land{display:flex;align-items:center;justify-content:center;flex:1;flex-direction:column;gap:8px;}
+  .q-land b{font-size:46px;color:var(--green);letter-spacing:2px;}
+  .q-land span{font-size:14px;color:var(--ink2);}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="nav">
+    <div class="brand"><span class="logo">史</span><h1>第一单元 史前时期</h1></div>
+    <nav class="tabs" id="tabs">
+      <button data-i="0" aria-selected="true">H0 单元首页</button>
+      <button data-i="1" aria-selected="false">H1 时空定位</button>
+      <button data-i="2" aria-selected="false">H2 南北农耕</button>
+      <button data-i="3" aria-selected="false">H3 器物馆</button>
+      <button data-i="4" aria-selected="false">H4 文明曙光</button>
+      <button data-i="5" aria-selected="false">H5 互动测评</button>
+    </nav>
+    <div class="pager"><button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button><button id="prev">‹</button><button id="next">›</button></div>
+  </header>
+
+  <main class="pages">
+
+    <!-- ============ H0 ============ -->
+    <section class="page on" id="p0">
+      <div class="left">
+        <span class="unit-chip"><i></i>第一单元 · 七年级上册</span>
+        <h2 style="font-size:56px;letter-spacing:1px">史前时期：<br><em>原始社会与<br>中华文明的起源</em></h2>
+        <p class="sub">从打制石器到早期国家 · 一条走了 170 万年的路</p>
+        <div class="nums">
+          <div class="num"><b>170万</b><span>年前 · 元谋人</span></div>
+          <div class="num"><b>1万</b><span>年前 · 农业起源</span></div>
+          <div class="num"><b>5000</b><span>年 · 早期国家</span></div>
+        </div>
+        <div class="chips">
+          <button data-go="1"><b>01</b>先看清他们在哪</button>
+          <button data-go="2"><b>02</b>再看他们怎么住</button>
+          <button data-go="4"><b>03</b>最后看文明怎么来</button>
+        </div>
+      </div>
+      <div class="right">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hintline">拖动可旋转 · 滚轮缩放</div>
+      </div>
+    </section>
+
+    <!-- ============ H1 ============ -->
+    <section class="page" id="p1">
+      <div class="bar">
+        <span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">把 170 万年压进一张地图和一根年代尺</span>
+        <div class="acts"><span class="pill" style="cursor:default">点年代尺上的站点 · 或直接点遗址点</span></div>
+      </div>
+      <div class="body">
+        <div class="map-card">
+          <svg id="map-svg"></svg>
+          <div class="map-note">地图仅示意本单元遗址位置<br>海岸线与河道为今貌，不画国界</div>
+          <div class="era-card" id="era-card">
+            <div class="era-hint"><b>点年代尺或遗址</b> · 看对应复原图</div>
+            <div class="era-pic">
+              <div class="era-slide on" data-st-slide="0"><img src="@image:tex/gen/st/st-00.jpg" alt="元谋人"></div>
+              <div class="era-slide" data-st-slide="1"><img src="@image:tex/gen/st/st-01.jpg" alt="蓝田人"></div>
+              <div class="era-slide" data-st-slide="2"><img src="@image:tex/gen/st/st-02.jpg" alt="郧县人"></div>
+              <div class="era-slide" data-st-slide="3"><img src="@image:tex/gen/st/st-03.jpg" alt="北京人"></div>
+              <div class="era-slide" data-st-slide="4"><img src="@image:tex/gen/st/st-04.jpg" alt="山顶洞人"></div>
+              <div class="era-slide" data-st-slide="5"><img src="@image:tex/gen/st/st-05.jpg" alt="早期农业出现"></div>
+              <div class="era-slide" data-st-slide="6"><img src="@image:tex/gen/st/st-06.jpg" alt="河姆渡遗址"></div>
+              <div class="era-slide" data-st-slide="7"><img src="@image:tex/gen/st/st-07.jpg" alt="半坡遗址"></div>
+              <div class="era-slide" data-st-slide="8"><img src="@image:tex/gen/st/st-08.jpg" alt="牛河梁遗址"></div>
+              <div class="era-slide" data-st-slide="9"><img src="@image:tex/gen/st/st-09.jpg" alt="良渚古城"></div>
+              <div class="era-slide" data-st-slide="10"><img src="@image:tex/gen/st/st-10.jpg" alt="陶寺古城"></div>
+            </div>
+            <div class="era-caps"><div class="era-cap" id="era-cap">云南元谋 · 打制石器 · 早期人类</div></div>
+          </div>
+          <div class="station-tip" id="station-tip">
+            <b id="sc-name">元谋人</b><span id="sc-year">距今约 170 万年</span>
+            <p id="sc-note"></p>
+          </div>
+        </div>
+        <div class="axis-card">
+          <div class="hd"><h3>遗址与年代</h3><span>按时间先后等间距排列，不按年数比例</span></div>
+          <ol class="axis" id="axis"></ol>
+          <div class="legend">
+            <span><i style="background:var(--era0)"></i>旧石器时代</span>
+            <span><i style="background:var(--era1)"></i>新石器时代</span>
+            <span><i style="background:var(--era2)"></i>文明起源</span>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/19</i></div>
+        <ul>
+          <li class="lv1" data-tt="元谋人" data-go="st:0" data-k="距今约 <b>170 万年</b>，云南元谋。我国境内目前已知最早的古人类之一，能制作和使用石器。"><em>必记</em><p>元谋人 · 距今约？万年</p></li>
+          <li class="lv2" data-tt="年代尺" data-go="st:3" data-k="<b>北京人</b>约 70 万—20 万年（北京周口店）；<b>山顶洞人</b>约 3 万年（周口店龙骨山顶部洞穴）。年代尺题按先后排序，不要按“远近”随意写。"><em>常考</em><p>北京人、山顶洞人 各多少年</p></li>
+          <li class="lv3" data-tt="用火两段" data-go="st:4" data-k="北京人“<b>会使用火、保存火种</b>”→ 山顶洞人“<b>可能人工取火</b>”。两级不能互相顶替。"><em>易错</em><p>用火两段 谁到谁</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H2 ============ -->
+    <section class="page" id="p2">
+      <div class="bar">
+        <span class="mark"></span><h2>南北农耕 · 住下来的两种办法</h2>
+        <span class="desc">同样的定居，南方架起来、北方挖下去</span>
+        <div class="acts">
+          <button class="pill on" id="tab-house">民居建筑 3D 对比</button>
+          <button class="pill" id="tab-tool">生产方式对比</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="card">
+          <div class="card-h">
+            <span class="tag wet">长江流域 · 水乡水田（稻作农耕）</span>
+            <h3>河姆渡文化<small>浙江余姚 · 距今约 7000 年</small></h3>
+            <div class="meta"><span><em>主要作物：</em>水稻</span><span><em>主要家畜：</em>猪、狗为主</span></div>
+          </div>
+          <div class="view" id="view-wet" data-kind="wet">
+            <canvas></canvas>
+            <div class="badge">干栏式房屋 3D 模型（江南水乡干栏）</div>
+            <div class="tools">
+              <button data-act="auto" class="on">自动旋转中</button>
+              <button data-act="light">光影 · 暖阳</button>
+              <button data-act="roof">掀顶看室内</button>
+              <button data-act="reset">视角复位</button>
+            </div>
+            <div class="tip">拖动转一圈 · 可掀顶看室内</div>
+            <div class="caption">下层架空防潮 · 上层通风住人 · 榫卯木构连接</div>
+          </div>
+          <div class="note"><s>◎</s><span>木桩把居住面架空，通风防潮、避虫兽；构件以榫卯相连，适应南方潮湿多雨的气候。</span></div>
+        </section>
+        <section class="card">
+          <div class="card-h">
+            <span class="tag dry">黄河流域 · 黄土高原（干旱多风）</span>
+            <h3>半坡遗址<small>陕西西安 · 距今约 6000 年</small></h3>
+            <div class="meta"><span><em>主要作物：</em>粟、黍</span><span><em>主要家畜：</em>猪、狗</span></div>
+          </div>
+          <div class="view" id="view-dry" data-kind="dry">
+            <canvas></canvas>
+            <div class="badge">半地穴式房屋 3D 模型 · 下挖约 1 米</div>
+            <div class="tools">
+              <button data-act="auto" class="on">自动旋转中</button>
+              <button data-act="light">光影 · 暖阳</button>
+              <button data-act="roof">掀顶看室内</button>
+              <button data-act="reset">视角复位</button>
+            </div>
+            <div class="tip">屋顶可以掀开看室内</div>
+            <div class="caption">坑深下挖防风 · 室内火塘采暖 · 草泥双坡屋顶</div>
+          </div>
+          <div class="note"><s>◎</s><span>向下挖坑约 1 米挡风保暖，室内设火塘取暖，屋顶覆草泥；与南方的干栏式形成鲜明对照。</span></div>
+        </section>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/19</i></div>
+        <ul>
+          <li class="lv1" data-tt="河姆渡 / 半坡" data-go="roof" data-k="<b>河姆渡</b>（浙江余姚，约 7000 年）种水稻、住干栏式；<b>半坡</b>（陕西西安，约 6000 年）种粟黍、住半地穴式。"><em>必记</em><p>南稻北粟 谁种什么</p></li>
+          <li class="lv2" data-tt="房屋 = 气候的答案" data-go="roof" data-k="<b>干栏式</b>架空、下层防潮防虫兽 ↔ 南方潮湿多雨；<b>半地穴式</b>挖坑挡风、室内设火塘 ↔ 北方干燥寒冷。答“因地制宜”必须点出气候。"><em>必答</em><p>房屋为什么长这样</p></li>
+          <li class="lv1" data-tt="新石器时代" data-k="<b>定居聚落 + 磨制石器 + 制陶 + 饲养家畜</b>。四件同时出现，才是新石器时代的定居农业；缺一件就要打问号。"><em>必记</em><p>新石器四件套 哪四件</p></li>
+          <li class="lv3" data-tt="易错" data-go="art:0" data-k="<b>打制石器</b>＝旧石器时代（北京人砍砸器）；<b>磨制石器</b>＝新石器时代。彩陶是半坡的名片，但制陶并非半坡独有。"><em>易错</em><p>打制 ≠ 磨制 别写反</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H3 ============ -->
+    <section class="page" id="p3">
+      <div class="bar">
+        <span class="mark"></span><h2>器物馆</h2>
+        <span class="desc">五件器物，五种技术台阶：打→磨→钻孔→制陶→琢玉</span>
+        <div class="acts"><span class="pill" style="cursor:default">拖动旋转 · 滚轮缩放</span></div>
+      </div>
+      <div class="body">
+        <div class="stage-card">
+          <div class="stage-bg"></div>
+          <canvas id="art-canvas"></canvas>
+          <div class="art-badge" id="art-badge">打制石器 · 砍砸器</div>
+          <div class="art-tools">
+            <button data-act="auto" class="on">自动旋转</button>
+            <button data-act="light">光影 · 展柜</button>
+            <button data-act="reset">复位</button>
+          </div>
+          <div class="art-scale"><i></i><span>10 cm 参照</span></div>
+        </div>
+        <div class="art-side">
+          <div class="art-list" id="art-list"></div>
+          <div class="art-detail">
+            <div class="k">器物档案</div>
+            <h3 id="ad-name">打制石器 · 砍砸器</h3>
+            <div class="meta" id="ad-meta"></div>
+            <dl>
+              <dt>年代</dt><dd id="ad-year"></dd>
+              <dt>出土</dt><dd id="ad-site"></dd>
+              <dt>尺寸</dt><dd id="ad-size"></dd>
+              <dt>看点</dt><dd id="ad-look"></dd>
+            </dl>
+            <div class="quote" id="ad-quote"></div>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/19</i></div>
+        <ul>
+          <li class="lv1" data-tt="技术台阶" data-go="art:0" data-k="<b>打制 → 磨制 → 钻孔 → 制陶 → 琢玉</b>，一步一个时代：打制＝旧石器，磨制＝新石器，琢玉＝礼制与阶层。"><em>必记</em><p>技术台阶 五级排序</p></li>
+          <li class="lv2" data-tt="由物推人" data-go="art:4" data-k="磨制石器 → 农业定居；陶器 → 储存与炊煮；玉器 → 礼制与阶层分化。先问“它能干什么”，再问“说明社会怎样”。"><em>常考</em><p>由物推人 怎么推</p></li>
+          <li class="lv4" data-tt="模板" data-k="“<b>考古发现是了解史前社会历史的重要依据</b>。”——材料题结论句，前面一定要带上具体器物名和它的用途。"><em>模板</em><p>材料题的落点句</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H4 ============ -->
+    <section class="page" id="p4">
+      <div class="bar">
+        <span class="mark"></span><h2>文明曙光 · 从古城到传说</h2>
+        <span class="desc">城墙、墓葬、传说，三条线索指向早期国家与华夏初祖</span>
+        <div class="acts">
+          <button class="pill on" id="c-step0">第一步 · 看城</button>
+          <button class="pill" id="c-step1">第二步 · 看墓</button>
+          <button class="pill" id="c-step2">第三步 · 看传说</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="city-card">
+          <div class="cg" id="city-grid"></div>
+          <div class="bench" id="city-bench"></div>
+          <div class="legend-wrap" id="legend-wrap">
+            <div class="lg-top">
+              <div class="lg-tabs">
+                <button data-lg="0" class="on">炎黄联盟</button>
+                <button data-lg="1">禅让制</button>
+              </div>
+              <div class="lg-hint">看图抓主线：战争 → 联盟 → 华夏族　/　首领 → 推举 → 禅让</div>
+            </div>
+            <div class="lg-stage">
+              <div class="lg-pic">
+                <img data-lg-img="0" class="on" src="@image:tex/gen/legend-yh.jpg" alt="炎黄联盟示意图">
+                <img data-lg-img="1" src="@image:tex/gen/legend-rx.jpg" alt="禅让制示意图">
+              </div>
+              <aside class="lg-side">
+                <div class="lg-side-in on" data-lg-side="0">
+                  <div class="lg-side-h"><em>传说一</em><b>炎黄联盟</b></div>
+                  <p class="lg-lead">传说记忆：阪泉、涿鹿两战后，炎黄部落结成联盟，逐步形成华夏族。</p>
+                  <ol class="lg-steps">
+                    <li><i>1</i><div><b>阪泉之战</b><p>黄帝联合部落击败炎帝；炎帝归顺，两部结成联盟。</p></div></li>
+                    <li><i>2</i><div><b>涿鹿之战</b><p>炎黄联军在涿鹿击败蚩尤，声势大振，部落归附。</p></div></li>
+                    <li><i>3</i><div><b>华夏族</b><p>部落在长期交融中形成华夏族；炎黄被尊为人文初祖。</p></div></li>
+                  </ol>
+                  <div class="lg-key">一条线：战争 → 联盟 → 华夏族</div>
+                  <div class="lg-warn"><b>易错</b> 阪泉＝黄帝胜炎帝；涿鹿＝炎黄胜蚩尤，别写反。</div>
+                  <div class="lg-task"><b>读图任务</b><p>① 阪泉、涿鹿两战，分别谁胜？② 华夏族由哪些部落交融而成？③ 为什么炎黄被称为“人文初祖”？</p></div>
+                </div>
+                <div class="lg-side-in" data-lg-side="1">
+                  <div class="lg-side-h"><em>传说二</em><b>禅让制</b></div>
+                  <p class="lg-lead">传说记忆：尧、舜、禹以贤德被推举，首领之位传贤不传子。</p>
+                  <ol class="lg-steps">
+                    <li><i>1</i><div><b>传贤不传子</b><p>首领年老时，推举贤德之人做继承人，不传给儿子。</p></div></li>
+                    <li><i>2</i><div><b>尧 → 舜</b><p>尧年老时推举舜，看重他的德行与才能。</p></div></li>
+                    <li><i>3</i><div><b>舜 → 禹</b><p>舜定刑法、完善制度、派禹治水；禹疏导治水，三过家门而不入。</p></div></li>
+                  </ol>
+                  <div class="lg-key">传贤不传子，不是世袭</div>
+                  <div class="lg-warn"><b>易错</b> 禅让是推举贤德之人，不是父子相传。</div>
+                  <div class="lg-task"><b>读图任务</b><p>① 禅让的标准是什么？② 尧、舜、禹各做了什么事？③ 禅让和世袭有什么不同？</p></div>
+                </div>
+              </aside>
+            </div>
+            <div class="lg-evi"><b>考古互证</b> 牛河梁 5800—5000 年 · 良渚 5300—4300 年 · 陶寺 4300—4000 年：与传说时代大致同时，但不能一一对应到具体人物。</div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/19</i></div>
+        <ul>
+          <li class="lv1" data-tt="两座城" data-go="step:0" data-k="<b>良渚</b>（浙江余杭，约 5300—4300 年）内城约 <b>300 万 m²</b>、有大型水利系统；<b>陶寺</b>（山西襄汾，约 4300—4000 年）城址约 <b>280 万 m²</b>，有宫城与观象台。"><em>必记</em><p>良渚、陶寺 各多少年、多大</p></li>
+          <li class="lv2" data-tt="常考" data-go="step:1" data-k="仰韶晚期、大汶口晚期墓葬随葬品悬殊 → <b>贫富分化</b>；良渚、陶寺大墓与小墓的差别 → <b>阶级分化</b>；城墙、宫殿、水利 → <b>早期国家</b>（有人能组织大批劳动力）。两条证据链别混着用。"><em>常考</em><p>两条证据链 别混</p></li>
+          <li class="lv1" data-tt="炎黄" data-go="step:2" data-k="五六千年前，黄河流域：<b>阪泉之战</b>（黄帝胜炎帝）→ <b>涿鹿之战</b>（炎黄联盟胜蚩尤）→ 华夏族。炎帝、黄帝被尊为中华民族的<b>人文初祖</b>。"><em>必记</em><p>炎黄联盟 两战一族</p></li>
+          <li class="lv2" data-tt="禅让" data-go="step:2" data-k="<b>尧→舜→禹</b>，首领传位给贤德之人，称为<b>禅让制</b>；禹治水采用疏导，三过家门而不入。"><em>必记</em><p>禅让 传贤不传子</p></li>
+          <li class="lv4" data-tt="结论" data-k="距今 <b>5000 多年</b>，中华文明进入早期国家阶段——良渚、陶寺是实物实证；黄河、长江、西辽河各具特色，交流融合，<b>多元一体</b>。"><em>结论</em><p>文明社会 从哪年起算</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ H5 ============ -->
+    <section class="page" id="p5">
+      <div class="bar">
+        <span class="mark"></span><h2>互动测评</h2>
+        <span class="desc">10 题，每题只有一个是正确答案</span>
+        <div class="acts"><span class="pill" style="cursor:default" id="q-total">共 10 题</span></div>
+      </div>
+      <div class="body">
+        <div class="quiz-wrap">
+          <div class="q-head">
+            <span class="idx" id="q-idx">第 1 / 10 题</span>
+            <div class="q-bar"><i id="q-bar" style="width:0%"></i></div>
+          </div>
+          <div id="q-body">
+            <p class="q-text" id="q-text"></p>
+            <div class="q-opts" id="q-opts"></div>
+            <div class="q-fb" id="q-fb"></div>
+          </div>
+          <div class="q-land" id="q-land" style="display:none">
+            <b id="q-score">0 / 6</b>
+            <span id="q-say"></span>
+            <button id="q-again" style="margin-top:14px;border:0;background:var(--green);color:#fff;
+              font-size:14px;padding:11px 26px;border-radius:9px;cursor:pointer;font-weight:600">再来一遍</button>
+          </div>
+          <div class="q-foot">
+            <span class="score">已答对 <b id="q-right">0</b> 题</span>
+            <button id="q-next" disabled>下一题</button>
+          </div>
+        </div>
+      </div>
+      <div class="kp">
+        <div class="kp-h"><b>考点</b><span>中考</span><i class="kp-n">0/19</i></div>
+        <ul>
+          <li class="lv1" data-tt="时间线" data-go="page:1" data-k="170 万 → 70 万—20 万 → 3 万 → 1 万 → 7000 → 6000 → 5800—5000 → 5300—4300 → 4300—4000 年。九个节点按顺序背，考试只考先后。"><em>时间线</em><p>万年时间线 一口气背完</p></li>
+          <li class="lv3" data-tt="易混①" data-go="st:4" data-k="北京人“<b>使用火、保存火种</b>”≠ 山顶洞人“<b>可能人工取火</b>”。"><em>易混①</em><p>用火两段 别串行</p></li>
+          <li class="lv3" data-tt="易混②" data-go="roof" data-k="河姆渡＝<b>稻＋干栏</b>；半坡＝<b>粟＋半地穴</b>。两者同属新石器时代，不分先后高低。"><em>易混②</em><p>河姆渡 / 半坡 各是什么</p></li>
+          <li class="lv4" data-tt="答题模板" data-k="<b>找信息</b>（时间 / 地点 / 器物）→ <b>对结论</b>（教材原句）→ <b>说说明</b>（说明了什么）。三步都写出来才给满分。"><em>答题</em><p>材料题 三步走</p></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>/*@inline basemaps/china.js*/</script>
+<script>/*@inline vendor/three.min.js*/</script>
+<script>
+/* Seedream 生成的无缝材质底图（512×512，JK 压缩后内联） */
+var ARTTEX = {
+  jade: "@image:tex/jade.jpg",
+  stone: "@image:tex/flint.jpg",
+  bone: "@image:tex/bone.jpg",
+  polished: "@image:tex/greenstone.jpg",
+  clay: "@image:tex/clay.jpg",
+  wood: "@image:tex/wood.jpg",
+  thatch: "@image:tex/thatch.jpg",
+  loess: "@image:tex/loess.jpg",
+  timber: "@image:tex/timber.jpg"
+};
+</script>
+<script>
+/* ============================================================
+   第一单元 六页互动课件
+   H0 首页 / H1 时空定位 / H2 南北农耕(3D) / H3 器物馆(3D)
+   H4 文明曙光 / H5 互动测评
+   ============================================================ */
+var PI = Math.PI;
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function svg(tag, attrs, parent) {
+  var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, opt) {
+  opt = opt || {};
+  var t = svg('text', { x: x, y: y, 'text-anchor': opt.anchor || 'start' }, parent);
+  t.setAttribute('fill', opt.fill || '#55635C');
+  t.setAttribute('font-size', opt.size || 13);
+  t.setAttribute('font-weight', opt.weight || 500);
+  t.setAttribute('letter-spacing', opt.ls || 0);
+  t.textContent = s;
+  return t;
+}
+
+/* ---------- 程序纹理 ---------- */
+function makeTex(base, draw, w, h) {
+  var c = document.createElement('canvas');
+  c.width = w || 256; c.height = h || 256;
+  var x = c.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, c.width, c.height);
+  draw(x, c.width, c.height);
+  var t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+var TEX = {
+  wood: makeTex('#7C5B39', function (x, w, h) {
+    for (var i = 0; i < 90; i++) {
+      var px = Math.random() * w, a = 0.05 + Math.random() * 0.13;
+      x.strokeStyle = Math.random() > .5 ? 'rgba(255,235,205,' + a + ')' : 'rgba(60,38,18,' + a + ')';
+      x.lineWidth = 1 + Math.random() * 3;
+      x.beginPath(); x.moveTo(px, 0);
+      x.bezierCurveTo(px + 6, h * .35, px - 6, h * .7, px + 3, h);
+      x.stroke();
+    }
+  }),
+  thatch: makeTex('#BFA06A', function (x, w, h) {
+    for (var i = 0; i < 420; i++) {
+      var px = Math.random() * w, py = Math.random() * h, len = 8 + Math.random() * 26;
+      x.strokeStyle = ['rgba(226,206,160,.32)', 'rgba(150,122,72,.32)', 'rgba(108,86,48,.22)', 'rgba(238,224,188,.3)'][i % 4];
+      x.lineWidth = 1 + Math.random() * 1.8;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.random() * 4 - 2, py + len); x.stroke();
+    }
+  }, 512, 512),
+  clay: makeTex('#D6BB9C', function (x, w, h) {
+    for (var i = 0; i < 700; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(220,178,146,.35)' : 'rgba(133,90,60,.28)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 3, 1 + Math.random() * 2);
+    }
+  }),
+  earth: makeTex('#8D7B63', function (x, w, h) {
+    for (var i = 0; i < 600; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(120,104,84,.35)' : 'rgba(60,48,36,.3)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 4, 2 + Math.random() * 3);
+    }
+  }),
+  stone: makeTex('#8E8A80', function (x, w, h) {
+    for (var i = 0; i < 900; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(255,255,255,.14)' : 'rgba(40,38,34,.16)';
+      x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2);
+    }
+    for (var j = 0; j < 26; j++) {
+      x.strokeStyle = 'rgba(50,46,40,.16)'; x.lineWidth = 1;
+      x.beginPath(); var sx = Math.random() * w, sy = Math.random() * h;
+      x.moveTo(sx, sy); x.lineTo(sx + Math.random() * 40 - 20, sy + Math.random() * 40 - 20); x.stroke();
+    }
+  }),
+  bone: makeTex('#E8DFC8', function (x, w, h) {
+    for (var i = 0; i < 60; i++) {
+      x.strokeStyle = 'rgba(150,132,100,' + (0.05 + Math.random() * 0.12) + ')';
+      x.lineWidth = 1 + Math.random() * 1.4;
+      var y = Math.random() * h;
+      x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(w * .3, y + 8, w * .6, y - 8, w, y + 4); x.stroke();
+    }
+    for (var k = 0; k < 400; k++) {
+      x.fillStyle = 'rgba(120,100,70,.1)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2, 1);
+    }
+  }),
+  jade: makeTex('#A9C9AE', function (x, w, h) {
+    for (var i = 0; i < 40; i++) {
+      var g = x.createRadialGradient(Math.random() * w, Math.random() * h, 2, Math.random() * w, Math.random() * h, 40 + Math.random() * 70);
+      g.addColorStop(0, 'rgba(228,240,226,.28)');
+      g.addColorStop(1, 'rgba(228,240,226,0)');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+    }
+    for (var j = 0; j < 22; j++) {
+      x.fillStyle = 'rgba(150,104,58,.22)';
+      x.beginPath();
+      x.ellipse(Math.random() * w, Math.random() * h, 4 + Math.random() * 22, 3 + Math.random() * 12, Math.random() * 3, 0, PI * 2);
+      x.fill();
+    }
+  }, 512, 512),
+  // 彩陶：仰韶 · 人面鱼纹（按实物矫正：口沿宽带 + 内壁黑彩）
+  pottery: makeTex('#C4703F', function (x, w, h) {
+    for (var i = 0; i < 500; i++) {
+      x.fillStyle = Math.random() > .5 ? 'rgba(214,140,96,.22)' : 'rgba(120,58,28,.16)';
+      x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 6, 2 + Math.random() * 4);
+    }
+    // 口沿黑带（画布 y 与 UV 相反：v 0.60–0.72 → y 0.28–0.40）
+    x.fillStyle = '#2A2118';
+    x.fillRect(0, h * 0.300, w, h * 0.062);
+    // 内壁纹饰带
+    function face(cx, cy, r) {
+      x.strokeStyle = '#2A2118'; x.lineWidth = 3.2; x.fillStyle = 'rgba(42,33,24,.92)';
+      x.beginPath(); x.arc(cx, cy, r, 0, PI * 2); x.stroke();
+      x.beginPath(); x.arc(cx - r * .38, cy - r * .12, r * .13, 0, PI * 2); x.fill();
+      x.beginPath(); x.arc(cx + r * .38, cy - r * .12, r * .13, 0, PI * 2); x.fill();
+      x.beginPath(); x.moveTo(cx - r * .3, cy + r * .34);
+      x.quadraticCurveTo(cx, cy + r * .62, cx + r * .3, cy + r * .34); x.stroke();
+      x.beginPath(); x.moveTo(cx, cy - r); x.lineTo(cx, cy - r * 1.85); x.stroke();
+    }
+    function fish(cx, cy, r) {
+      x.strokeStyle = '#2A2118'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(cx - r, cy); x.lineTo(cx, cy - r * .62); x.lineTo(cx + r, cy); x.lineTo(cx, cy + r * .62); x.closePath(); x.stroke();
+      for (var i = -2; i <= 2; i++) {
+        x.beginPath(); x.moveTo(cx - r * .55 + i * r * .26, cy - r * .4);
+        x.lineTo(cx - r * .55 + i * r * .26, cy + r * .4); x.stroke();
+      }
+      x.beginPath(); x.moveTo(cx + r, cy); x.lineTo(cx + r * 1.7, cy - r * .4);
+      x.moveTo(cx + r, cy); x.lineTo(cx + r * 1.7, cy + r * .4); x.stroke();
+    }
+    for (var k = 0; k < 4; k++) {
+      var cx = w * (0.13 + k * 0.25);
+      face(cx, h * 0.235, 24);
+      fish(cx + w * 0.12, h * 0.170, 18);
+      fish(cx + w * 0.12, h * 0.298, 18);
+    }
+  }, 1024, 512)
+};
+var TEXG = {};
+function genTex(key) {
+  if (!window.ARTTEX || !ARTTEX[key]) return null;
+  var t = new THREE.TextureLoader().load(ARTTEX[key]);
+  t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+  if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+['jade', 'stone', 'bone', 'polished', 'clay', 'wood', 'thatch', 'loess', 'timber'].forEach(function (k) {
+  var q = genTex(k); if (q) TEXG[k] = q;
+});
+var TEXWAIT = [];
+function mat(tex, color, rough, rep) {
+  var t = tex.clone(); t.needsUpdate = true;
+  if (t.wrapS !== THREE.MirroredRepeatWrapping) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep[0], rep[1]);
+  if (!tex.image) TEXWAIT.push([tex, t]);   /* 图还没解码完：解码后把 image 补给它，否则永远是一块白 */
+  return new THREE.MeshStandardMaterial({ map: t, color: color || 0xffffff, roughness: rough == null ? .92 : rough, metalness: 0 });
+}
+function setBump(m, s) { if (m && m.map) { m.bumpMap = m.map; m.bumpScale = s == null ? .006 : s; } return m; }
+function syncTexWait() {
+  for (var i = TEXWAIT.length - 1; i >= 0; i--) {
+    var w = TEXWAIT[i];
+    if (w[0].image) { w[1].image = w[0].image; w[1].needsUpdate = true; TEXWAIT.splice(i, 1); }
+  }
+}
+var AOTEX = null;
+function aoTex() {
+  if (AOTEX) return AOTEX;
+  var c = document.createElement('canvas'); c.width = c.height = 256;
+  var x = c.getContext('2d'), gr = x.createRadialGradient(128, 128, 12, 128, 128, 126);
+  gr.addColorStop(0, 'rgba(34,48,38,.62)'); gr.addColorStop(.5, 'rgba(34,48,38,.26)'); gr.addColorStop(1, 'rgba(34,48,38,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+  AOTEX = new THREE.CanvasTexture(c); return AOTEX;
+}
+function aoDisc(g, rx, rz, y, op) {
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2),
+    new THREE.MeshBasicMaterial({ map: aoTex(), transparent: true, opacity: op == null ? .5 : op, depthWrite: false }));
+  m.rotation.x = -PI / 2; m.position.y = y == null ? 0.03 : y; m.renderOrder = 1;
+  g.add(m); return m;
+}
+var SMOKETEX = null;
+function smokeTex() {
+  if (SMOKETEX) return SMOKETEX;
+  var c = document.createElement('canvas'); c.width = c.height = 128;
+  var x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, 'rgba(255,255,255,.85)'); gr.addColorStop(.45, 'rgba(246,246,242,.42)'); gr.addColorStop(1, 'rgba(240,240,236,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  SMOKETEX = new THREE.CanvasTexture(c); return SMOKETEX;
+}
+
+/* ---------- 光影预设 ---------- */
+var LIGHTS = [
+  { key: '暖阳', sky: '#F8FBF9', mid: '#E3EDE7', low: '#C9D9D0', sun: 0xFFF4E0, sunI: 2.1, hemi: 0.55, ground: 0x9FB3A8 },
+  { key: '黄昏', sky: '#FDF1E3', mid: '#F3DCC6', low: '#D9BFA8', sun: 0xFFB877, sunI: 2.4, hemi: 0.42, ground: 0xB79A80 },
+  { key: '阴雨', sky: '#EAF0F2', mid: '#DCE5E8', low: '#C3CFD4', sun: 0xE4EEF4, sunI: 1.0, hemi: 0.85, ground: 0x93A3A8 }
+];
+
+/* ---------- 3D 舞台工厂 ---------- */
+function Stage(canvas, opt) {
+  opt = opt || {};
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: !!opt.alpha });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  if (opt.alpha) renderer.setClearColor(0x000000, 0);
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(opt.fov || 33, 16 / 9, 0.05, 400);
+  var hemi = new THREE.HemisphereLight(0xffffff, 0x9FB3A8, 0.55);
+  scene.add(hemi);
+  var sun = new THREE.DirectionalLight(0xFFF4E0, 2.1);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  var sc = sun.shadow.camera;
+  sc.left = -10; sc.right = 10; sc.top = 10; sc.bottom = -10; sc.near = 0.5; sc.far = 60;
+  sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
+  scene.add(sun);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.28);
+  scene.add(fill);
+
+  var groundMat = new THREE.ShadowMaterial({ color: 0x24352C, opacity: 0.17 });
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), groundMat);
+  ground.rotation.x = -PI / 2;
+  ground.receiveShadow = true;
+  ground.visible = !opt.noGround;
+  scene.add(ground);
+
+  var pivot = new THREE.Group();
+  scene.add(pivot);
+
+  var st = {
+    renderer: renderer, scene: scene, camera: camera, pivot: pivot,
+    hemi: hemi, sun: sun, fill: fill, ground: ground, groundMat: groundMat,
+    yaw: -0.62, pitch: 0.2, dist: 12, targetY: 2, auto: true, dirty: true, li: 0,
+    shadowSize: opt.shadowSize || 10, canvas: canvas
+  };
+
+  st.applyLight = function (i) {
+    st.li = (i + LIGHTS.length) % LIGHTS.length;
+    var L = LIGHTS[st.li];
+    var g = document.createElement('canvas'); g.width = 4; g.height = 256;
+    var gx = g.getContext('2d'), grd = gx.createLinearGradient(0, 0, 0, 256);
+    grd.addColorStop(0, L.sky); grd.addColorStop(0.58, L.mid); grd.addColorStop(1, L.low);
+    gx.fillStyle = grd; gx.fillRect(0, 0, 4, 256);
+    var bg = new THREE.CanvasTexture(g);
+    if (THREE.SRGBColorSpace) bg.colorSpace = THREE.SRGBColorSpace;
+    if (!opt.alpha) scene.background = bg;
+    if (!opt.noFog) scene.fog = new THREE.Fog(new THREE.Color(L.low), 26, 90);
+    hemi.intensity = L.hemi; hemi.groundColor.setHex(L.ground);
+    sun.color.setHex(L.sun); sun.intensity = L.sunI;
+    sun.position.set(st.li === 1 ? 9 : 7, st.li === 1 ? 6 : 12, 8);
+    fill.intensity = st.li === 2 ? 0.5 : 0.28;
+    fill.position.set(-9, 6, -7);
+    groundMat.opacity = st.li === 2 ? 0.11 : 0.17;
+    st.dirty = true;
+  };
+
+  st.resize = function () {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    st.dirty = true;
+  };
+  st.render = function () {
+    pivot.rotation.y = st.yaw;
+    camera.position.set(0, st.targetY + st.pitch * st.dist * 0.42, st.dist);
+    camera.lookAt(0, st.targetY, 0);
+    var s = st.shadowSize;
+    sun.shadow.camera.left = -s * 1.6; sun.shadow.camera.right = s * 1.6;
+    sun.shadow.camera.top = s * 1.6; sun.shadow.camera.bottom = -s * 1.6;
+    sun.shadow.camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  };
+
+  // 拖动旋转 / 滚轮缩放
+  var last = null, DEG = 1;
+  canvas.addEventListener('pointerdown', function (e) {
+    last = [e.clientX, e.clientY];
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!last) return;
+    st.yaw += (e.clientX - last[0]) * 0.0085;
+    st.pitch = Math.max(-0.12, Math.min(0.78, st.pitch + (e.clientY - last[1]) * 0.004));
+    last = [e.clientX, e.clientY];
+    st.dirty = true;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+    canvas.addEventListener(ev, function () { last = null; });
+  });
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    st.dist = Math.max(st.minDist || 3, Math.min(st.maxDist || 60, st.dist + e.deltaY * st.dist * 0.0012));
+    st.dirty = true;
+  }, { passive: false });
+
+  new ResizeObserver(function () { st.resize(); }).observe(canvas);
+  st.resize();
+  st.applyLight(0);
+  return st;
+}
+
+/* ---------- H0 首页：夜场干栏式 ---------- */
+function initHero() {
+  if (initHero.done) return; initHero.done = true;
+  var st = Stage($('#hero-canvas'), { alpha: true, fov: 32, noGround: true });
+  var model = buildHemudu({ ground: false });
+  model.position.x = -0.55;
+  st.pivot.add(model);
+  st.yaw = 0.92; st.pitch = 0.16; st.dist = 14.7; st.targetY = 1.95;
+  st.auto = true; st.rotSpeed = 0.14;
+  st.scene.fog = new THREE.Fog(0x0C1713, 22, 46);
+  st.hemi.intensity = 0.42; st.hemi.color.setHex(0xA8DCC8); st.hemi.groundColor.setHex(0x0E1C16);
+  st.sun.intensity = 2.6; st.sun.color.setHex(0xFFD9A8); st.sun.position.set(6, 8, 9);
+  st.fill.intensity = 0.55; st.fill.color.setHex(0x8FE0BC); st.fill.position.set(-9, 5, 4);
+  st.dirty = true;
+  HERO = st;
+  reg(0, st);
+}
+var HERO = null;
+/* ---------- 河姆渡：干栏式（密桩 · 深檐 · 木骨泥墙 · 二层挑出） ---------- */
+function buildHemudu(opt) {
+  opt = opt || {};
+  var g = new THREE.Group();
+  var ROOF = [], CUT = [];
+  var WX = 4.24, WZ = 2.34, FL = 1.62, WH = 1.46;
+  var TOP = FL + WH, RIDGE = TOP + 0.6, ANG = 0.452, SL = 2.94;
+
+  var T = {
+    wood: setBump(mat(TEXG.timber || TEX.wood, 0xFAF0DE, .86, [1.8, 1.2]), .004),
+    woodD: setBump(mat(TEXG.timber || TEX.wood, 0xDCBB96, .9, [1.6, 1.4]), .005),
+    plank: setBump(mat(TEXG.timber || TEX.wood, 0xF4E6CE, .9, [5, 1.6]), .004),
+    mud: setBump(mat(TEXG.loess || TEX.clay, 0xF6EEDC, .96, [2.6, 1.4]), .01),
+    stone: mat(TEXG.stone || TEX.stone, 0xC6C0B2, .95, [1, 1]),
+    ground: mat(TEXG.loess || TEX.clay, 0xEDE3CB, .98, [5, 5])
+  };
+  /* 掀顶只让屋顶与近侧墙淡出，材质必须独立，不能与木构共用 */
+  var R = {
+    wood: T.wood.clone(),
+    woodD: T.woodD.clone(),
+    thatch: setBump(mat(TEXG.thatch || TEX.thatch, 0xFDF8EC, .98, [3.2, 1]), .006),
+    thatchB: setBump(mat(TEXG.thatch || TEX.thatch, 0xF0DEBB, .98, [3.2, 1]), .006),
+    thatchC: setBump(mat(TEXG.thatch || TEX.thatch, 0xE4D0A6, .98, [3.8, 1.2]), .006),
+    rope: mat(TEXG.thatch || TEX.thatch, 0x8E6C3C, .94, [2, 1])
+  };
+  var FM = T.mud.clone(), FW = T.woodD.clone(), FP = T.plank.clone();
+
+  function put(m, shadow) {
+    m.castShadow = shadow !== false; m.receiveShadow = true; g.add(m); return m;
+  }
+  function box(w, h, d, m, x, y, z, rx, ry, rz) {
+    var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    b.position.set(x, y, z);
+    if (rx) b.rotation.x = rx; if (ry) b.rotation.y = ry; if (rz) b.rotation.z = rz;
+    return put(b);
+  }
+  function cyl(rt, rb, h, seg, m, x, y, z) {
+    var c = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), m);
+    c.position.set(x, y, z); return put(c);
+  }
+  function inst(geo, m, list, shadow) {
+    var im = new THREE.InstancedMesh(geo, m, list.length), o = new THREE.Object3D();
+    list.forEach(function (v, i) {
+      o.position.set(v[0], v[1], v[2]);
+      o.rotation.set(v[3] || 0, v[4] || 0, v[5] || 0);
+      o.scale.set(v[6] == null ? 1 : v[6], v[7] == null ? 1 : v[7], v[8] == null ? 1 : v[8]);
+      o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    });
+    im.instanceMatrix.needsUpdate = true;
+    im.castShadow = shadow !== false; im.receiveShadow = true;
+    g.add(im); return im;
+  }
+  function jar(x, y, z, r, h, tint) {
+    var body = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), mat(TEXG.clay || TEX.clay, tint || 0xB9713F, .9));
+    body.scale.set(1, h / (r * 2), 1);
+    body.position.set(x, y + h / 2, z); put(body);
+    var neck = new THREE.Mesh(new THREE.CylinderGeometry(r * .52, r * .62, h * .2, 16), mat(TEXG.clay || TEX.clay, 0xA2653B, .92));
+    neck.position.set(x, y + h * .93, z); put(neck);
+    var lip = new THREE.Mesh(new THREE.TorusGeometry(r * .55, r * .085, 8, 18), mat(TEXG.clay || TEX.clay, 0x8E5B33, .95));
+    lip.rotation.x = PI / 2; lip.position.set(x, y + h * 1.02, z); put(lip);
+  }
+
+  /* —— 河岸地面 —— */
+  if (opt.ground !== false) {
+    var patch = new THREE.Mesh(new THREE.CircleGeometry(3.35, 56), T.ground);
+    patch.rotation.x = -PI / 2; patch.scale.set(1, 1, 0.86);
+    patch.position.y = 0.02; patch.receiveShadow = true; g.add(patch);
+    aoDisc(g, 3.5, 3.0, 0.035, .46);
+    var stones = [];
+    for (var i = 0; i < 13; i++) {
+      var a = i / 13 * PI * 2 + 0.35, r = 2.6 + (i % 4) * 0.28;
+      stones.push([Math.cos(a) * r, 0.1, Math.sin(a) * r * 0.86, 0, a, 0, 1, .55, 1]);
+    }
+    inst(new THREE.SphereGeometry(0.14, 8, 6), T.stone, stones, false);
+  }
+
+  /* —— 木桩阵 + 础石 —— */
+  var SX = [-2.16, -1.08, 0, 1.08, 2.16], SZ = [-1.32, 0, 1.32];
+  var posts = [], feet = [];
+  SX.forEach(function (x) {
+    SZ.forEach(function (z) { posts.push([x, 0.76, z]); feet.push([x, 0.1, z]); });
+  });
+  inst(new THREE.CylinderGeometry(0.068, 0.088, 1.5, 10), T.woodD, posts);
+  inst(new THREE.CylinderGeometry(0.15, 0.18, 0.1, 10), T.stone, feet, false);
+  var hoops = [];
+  SX.forEach(function (x) { SZ.forEach(function (z) { hoops.push([x, 1.36, z, -PI / 2, 0, 0]); }); });
+  inst(new THREE.TorusGeometry(0.082, 0.014, 6, 12), T.woodD, hoops, false);
+
+  /* —— 纵横拉结梁 —— */
+  [0.46, 1.12].forEach(function (y) {
+    SZ.forEach(function (z) { box(4.56, 0.08, 0.08, T.woodD, 0, y, z); });
+    SX.forEach(function (x) { box(0.08, 0.08, 2.78, T.woodD, x, y, 0); });
+  });
+
+  /* —— 楼板：挑出梁 + 企口板 —— */
+  for (var j = -1.72; j <= 1.73; j += 0.344) box(4.86, 0.075, 0.075, T.woodD, 0, 1.5, j);
+  var planks = [];
+  for (var k = 0; k < 15; k++) planks.push([-2.26 + k * 0.323, FL - 0.036, 0]);
+  inst(new THREE.BoxGeometry(0.305, 0.072, 3.44), T.plank, planks);
+
+  /* —— 墙身：木骨泥墙（后墙、左墙保留；前墙、右墙可透视） —— */
+  box(WX, WH, 0.09, T.mud, 0, FL + WH / 2, -WZ / 2);
+  box(0.09, WH, WZ, T.mud, -WX / 2, FL + WH / 2, 0);
+  CUT.push(box(1.64, WH, 0.09, FM, -1.30, FL + WH / 2, WZ / 2));
+  CUT.push(box(1.64, WH, 0.09, FM, 1.30, FL + WH / 2, WZ / 2));
+  CUT.push(box(0.96, 0.33, 0.09, FM, 0, FL + 1.295, WZ / 2));
+  CUT.push(box(0.09, WH, WZ, FM, WX / 2, FL + WH / 2, 0));
+
+  var vs = [], vsF = [];
+  [-2.10, -1.58, -1.06, -0.47, 0.47, 1.06, 1.58, 2.10].forEach(function (x) {
+    vsF.push([x, FL + WH / 2, WZ / 2]);
+  });
+  [-2.10, -1.58, -1.06, -0.52, 0, 0.52, 1.06, 1.58, 2.10].forEach(function (x) {
+    vs.push([x, FL + WH / 2, -WZ / 2]);
+  });
+  [-1.15, -0.58, 0, 0.58, 1.15].forEach(function (z) {
+    vs.push([-WX / 2, FL + WH / 2, z]);
+    vsF.push([WX / 2, FL + WH / 2, z]);
+  });
+  inst(new THREE.BoxGeometry(0.115, WH, 0.135), T.woodD, vs);
+  CUT.push(inst(new THREE.BoxGeometry(0.115, WH, 0.135), FW, vsF));
+
+  [FL + 0.42, FL + 0.98].forEach(function (y) {
+    box(WX + 0.06, 0.055, 0.05, T.woodD, 0, y, -WZ / 2);
+    box(0.05, 0.055, WZ + 0.04, T.woodD, -WX / 2, y, 0);
+    CUT.push(box(WX + 0.06, 0.055, 0.05, FW, 0, y, WZ / 2));
+    CUT.push(box(0.05, 0.055, WZ + 0.04, FW, WX / 2, y, 0));
+  });
+
+  /* —— 山墙（重算 UV，让夯土纹理不被拉花） —— */
+  [-WX / 2, WX / 2].forEach(function (x) {
+    var s = new THREE.Shape();
+    s.moveTo(-WZ / 2, 0); s.lineTo(WZ / 2, 0); s.lineTo(0, 0.6); s.closePath();
+    var geo = new THREE.ShapeGeometry(s);
+    var uv = geo.attributes.uv, pos = geo.attributes.position;
+    for (var i2 = 0; i2 < uv.count; i2++) {
+      uv.setXY(i2, (pos.getX(i2) + WZ / 2) / WZ * 2.2, pos.getY(i2) / 0.6 * 1.1);
+    }
+    uv.needsUpdate = true;
+    var m = new THREE.Mesh(geo, x > 0 ? FM : T.mud);
+    m.rotation.y = x > 0 ? PI / 2 : -PI / 2;
+    m.position.set(x, TOP, 0);
+    if (x > 0) CUT.push(put(m)); else put(m);
+  });
+
+  /* —— 屋顶：五层草顶叠铺，每缝压一道草卷 —— */
+  [-1, 1].forEach(function (sd) {
+    var rows = 7, rowL = SL / rows;
+    for (var i3 = 0; i3 < rows; i3++) {
+      var d = rowL * (i3 + 0.5);
+      var off = (rows - 1 - i3) * 0.024;
+      var y = RIDGE - d * Math.sin(ANG) + off * Math.cos(ANG);
+      var z = sd * (d * Math.cos(ANG) + off * Math.sin(ANG));
+      var mm = i3 % 3 === 1 ? R.thatchB : (i3 % 3 === 2 ? R.thatchC : R.thatch);
+      var m2 = new THREE.Mesh(new THREE.BoxGeometry(5.52 - (i3 % 2) * 0.035, 0.092, rowL + 0.21), mm);
+      m2.position.set((i3 % 2) * 0.017 - 0.008, y, z);
+      m2.rotation.x = sd * (ANG + (i3 % 2 ? 0.008 : -0.007));
+      m2.castShadow = true; m2.receiveShadow = true; g.add(m2); ROOF.push(m2);
+      if (i3 < rows - 1) {
+        var dd = rowL * (i3 + 1);
+        var roll = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 5.52, 9), R.thatchB);
+        roll.rotation.z = PI / 2;
+        roll.position.set(0, RIDGE - dd * Math.sin(ANG) + 0.036, sd * dd * Math.cos(ANG));
+        roll.castShadow = true; g.add(roll); ROOF.push(roll);
+      }
+    }
+  });
+  ROOF.push(box(5.6, 0.1, 0.32, R.woodD, 0, RIDGE + 0.03, 0));
+  var cap = [];
+  for (var c = 0; c < 30; c++) cap.push([-2.72 + c * 0.187, RIDGE + 0.12, (c % 3 - 1) * 0.02, 0, 0, (c % 5 - 2) * 0.05]);
+  ROOF.push(inst(new THREE.BoxGeometry(0.24, 0.16, 0.36), R.thatchB, cap, false));
+  for (var rt = 0; rt < 8; rt++) {
+    var rope = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.017, 6, 16), R.rope);
+    rope.rotation.y = PI / 2;
+    rope.position.set(-2.4 + rt * 0.69, RIDGE + 0.085, 0);
+    rope.castShadow = true; g.add(rope); ROOF.push(rope);
+  }
+
+  [-2.76, 2.76].forEach(function (x) {
+    [-1, 1].forEach(function (sd) {
+      var d = SL / 2;
+      var b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, SL + 0.04), R.wood);
+      b.position.set(x, RIDGE - d * Math.sin(ANG), sd * d * Math.cos(ANG));
+      b.rotation.x = sd * ANG; b.castShadow = true;
+      g.add(b); ROOF.push(b);
+    });
+  });
+
+  [-1, 1].forEach(function (sd) {
+    var yE = RIDGE - SL * Math.sin(ANG), zE = sd * SL * Math.cos(ANG);
+    var roll2 = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 5.58, 8), R.thatchB);
+    roll2.rotation.z = PI / 2; roll2.position.set(0, yE - 0.02, zE);
+    roll2.castShadow = true; g.add(roll2); ROOF.push(roll2);
+    var fr = [];
+    for (var f = 0; f < 104; f++) {
+      fr.push([-2.76 + f * 0.0535, yE - 0.12, zE + sd * (0.02 + (f % 4) * 0.012),
+        sd * (0.06 + (f % 3) * 0.05), 0, (f % 5 - 2) * 0.05]);
+    }
+    ROOF.push(inst(new THREE.BoxGeometry(0.028, 0.13, 0.032), R.thatchB, fr, false));
+  });
+
+  for (var rx2 = -2.4; rx2 <= 2.41; rx2 += 0.6) {
+    [-1, 1].forEach(function (sd) {
+      var d = SL / 2;
+      var r2 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, SL + 0.08), R.woodD);
+      r2.position.set(rx2, RIDGE - d * Math.sin(ANG) - 0.075, sd * d * Math.cos(ANG));
+      r2.rotation.x = sd * ANG; r2.castShadow = true;
+      g.add(r2); ROOF.push(r2);
+    });
+  }
+
+  /* —— 门：门框、门槛、半开门板 —— */
+  CUT.push(box(0.98, 0.075, 0.16, FW, 0, FL + 1.14, WZ / 2));
+  CUT.push(box(0.94, 0.06, 0.24, FW, 0, FL + 0.035, WZ / 2 + 0.05));
+  CUT.push(box(0.88, 1.06, 0.045, FP, -0.58, FL + 0.55, WZ / 2 - 0.18, 0, -0.4, 0));
+
+  /* —— 室内：睡台、草席、陶器 —— */
+  box(1.92, 0.11, 0.84, T.plank, -0.42, FL + 0.06, -0.62);
+  box(1.66, 0.025, 0.68, R.thatchB, -0.42, FL + 0.13, -0.62);
+  jar(1.52, FL, -0.62, 0.19, 0.4, 0xB9713F);
+  jar(1.66, FL, 0.14, 0.15, 0.31, 0xA8683A);
+  cyl(0.17, 0.13, 0.09, 16, mat(TEXG.clay || TEX.clay, 0xC08050, .9), -1.52, FL + 0.045, 0.6);
+
+  /* —— 独木梯 —— */
+  var lad = new THREE.Group();
+  lad.position.set(-1.52, 0.02, 2.34); lad.rotation.x = -0.34;
+  var lg = new THREE.Mesh(new THREE.BoxGeometry(0.19, 1.78, 0.08), T.woodD);
+  lg.position.y = 0.89; lg.castShadow = true; lg.receiveShadow = true; lad.add(lg);
+  for (var s2 = 0; s2 < 5; s2++) {
+    var st2 = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.035, 0.11), T.wood);
+    st2.position.set(0, 0.26 + s2 * 0.32, 0.01);
+    st2.castShadow = true; st2.receiveShadow = true; lad.add(st2);
+  }
+  g.add(lad);
+
+  /* —— 栏杆 —— */
+  var bal = [];
+  function railLine(ax, az, bx, bz) {
+    var dx = bx - ax, dz = bz - az, L = Math.sqrt(dx * dx + dz * dz);
+    var cx = (ax + bx) / 2, cz = (az + bz) / 2, ry = Math.atan2(dx, dz);
+    box(0.06, 0.06, L, T.woodD, cx, FL + 0.5, cz, 0, ry, 0);
+    box(0.05, 0.05, L, T.woodD, cx, FL + 0.26, cz, 0, ry, 0);
+    var n = Math.max(2, Math.round(L / 0.3));
+    for (var q = 0; q <= n; q++) {
+      var t = q / n;
+      bal.push([ax + dx * t, FL + 0.25, az + dz * t]);
+    }
+  }
+  railLine(-2.34, 1.72, -1.94, 1.72);
+  railLine(-1.12, 1.72, 2.34, 1.72);
+  railLine(-2.34, -1.7, -2.34, 1.72);
+  railLine(2.34, -1.7, 2.34, 1.72);
+  inst(new THREE.BoxGeometry(0.035, 0.5, 0.035), T.woodD, bal, false);
+  [[-2.34, 1.72], [2.34, 1.72], [-2.34, -1.7], [2.34, -1.7], [-1.94, 1.72], [-1.12, 1.72]].forEach(function (p) {
+    box(0.075, 0.56, 0.075, T.woodD, p[0], FL + 0.28, p[1]);
+  });
+
+  /* —— 屋外生活痕迹 —— */
+  jar(2.86, 0.06, 1.3, 0.24, 0.5, 0xB9713F);
+  jar(-2.92, 0.06, 0.95, 0.2, 0.42, 0xA8683A);
+  for (var w2 = 0; w2 < 5; w2++) {
+    var lg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.075, 0.95, 8), T.woodD);
+    lg2.rotation.z = PI / 2; lg2.rotation.y = 0.07 * (w2 - 2);
+    lg2.position.set(2.72, 0.1 + w2 * 0.14, -0.62 + (w2 % 2) * 0.16);
+    put(lg2);
+  }
+
+  /* —— 竹席、木桨、吊陶罐、稻束 —— */
+  var MATM = mat(TEXG.thatch || TEX.thatch, 0xD9C08F, .96, [9, 5]);
+  box(2.05, 0.018, 1.06, MATM, 1.02, FL + 0.014, 0.74);
+  box(1.5, 0.018, 0.72, MATM, -1.45, FL + 0.014, 0.96, 0, 0.06, 0);
+
+  var pad = new THREE.Group();
+  pad.position.set(2.2, 0.03, 1.02); pad.rotation.set(0.06, -0.62, 0.16);
+  var psh = new THREE.Mesh(new THREE.BoxGeometry(0.052, 1.2, 0.028), T.woodD);
+  psh.position.y = 0.6; pad.add(psh);
+  var pbl = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.44, 0.024), T.wood);
+  pbl.position.set(0, 0.24, 0.002); pad.add(pbl);
+  var pgr = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.1, 0.032), T.woodD);
+  pgr.position.y = 1.16; pad.add(pgr);
+  pad.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.add(pad);
+
+  var hang = new THREE.Group();
+  hang.position.set(-0.62, 1.5, 1.66);
+  var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.34, 5), R.rope);
+  cord.position.y = -0.17; hang.add(cord);
+  var hpot = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 12), mat(TEXG.clay || TEX.clay, 0xA9683C, .9));
+  hpot.scale.set(1, 0.82, 1); hpot.position.y = -0.46; hang.add(hpot);
+  var hlip = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.014, 8, 16), mat(TEXG.clay || TEX.clay, 0x8E5B33, .95));
+  hlip.rotation.x = PI / 2; hlip.position.y = -0.33; hang.add(hlip);
+  hang.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  g.add(hang);
+
+  [[1.92, -1.28, 0.2], [2.18, -1.02, -0.35], [-2.42, -0.86, 0.5]].forEach(function (b2) {
+    var bun = new THREE.Group();
+    bun.position.set(b2[0], 0.02, b2[1]); bun.rotation.y = b2[2];
+    for (var q3 = 0; q3 < 5; q3++) {
+      var st3 = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.52, 5), R.rope);
+      st3.position.set((q3 - 2) * 0.036, 0.26, (q3 % 2) * 0.03);
+      st3.rotation.z = (q3 - 2) * 0.1; bun.add(st3);
+    }
+    var tie = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.012, 6, 12), T.woodD);
+    tie.rotation.x = PI / 2; tie.position.y = 0.2; bun.add(tie);
+    bun.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    g.add(bun);
+  });
+
+  g.userData.roof = ROOF;
+  g.userData.cut = CUT;
+  return g;
+}
+
+/* ---------- 半坡：半地穴式（下挖半米 · 门道 · 草泥锥顶 · 室内火塘） ---------- */
+function buildBanpo() {
+  var g = new THREE.Group();
+  var ROOF = [];
+  var PIT = -0.95, R = 2.55, TOP = 0.38, DP = 0.52;
+  var AR = 2.82, AH = 1.5, AY = 0.38;
+
+  var T = {
+    loess: mat(TEXG.loess || TEX.clay, 0xF7EEDA, .95, [2.2, 1.1]),
+    loessG: mat(TEXG.loess || TEX.clay, 0xEADFC4, .98, [5, 5]),
+    wood: mat(TEXG.timber || TEX.wood, 0xE2C6A2, .9, [1.4, 1.2]),
+    stone: mat(TEXG.stone || TEX.stone, 0xBAB4A7, .95, [1, 1]),
+    dark: new THREE.MeshStandardMaterial({ color: 0x2C231A, roughness: 1 })
+  };
+  var R2 = {
+    wood: T.wood.clone(),
+    thatch: setBump(mat(TEXG.thatch || TEX.thatch, 0xFEF8EA, .98, [9.5, 3.2]), .0028),
+    thatchB: setBump(mat(TEXG.thatch || TEX.thatch, 0xEDDAB2, .98, [9.5, 3.2]), .0028)
+  };
+  R2.rib = setBump(mat(TEXG.thatch || TEX.thatch, 0xCEB488, .98, [2.4, 1.1]), .01);
+  var wallMat = setBump(mat(TEXG.loess || TEX.clay, 0xF0E2C6, .96, [13, 2.2]), .014);
+  wallMat.side = THREE.DoubleSide;
+
+  function put(m, shadow) {
+    m.castShadow = shadow !== false; m.receiveShadow = true; g.add(m); return m;
+  }
+  function box(w, h, d, m, x, y, z, rx, ry, rz) {
+    var b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+    b.position.set(x, y, z);
+    if (rx) b.rotation.x = rx; if (ry) b.rotation.y = ry; if (rz) b.rotation.z = rz;
+    return put(b);
+  }
+  function inst(geo, m, list, shadow) {
+    var im = new THREE.InstancedMesh(geo, m, list.length), o = new THREE.Object3D();
+    list.forEach(function (v, i) {
+      o.position.set(v[0], v[1], v[2]);
+      o.rotation.set(v[3] || 0, v[4] || 0, v[5] || 0);
+      o.scale.set(v[6] == null ? 1 : v[6], v[7] == null ? 1 : v[7], v[8] == null ? 1 : v[8]);
+      o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    });
+    im.instanceMatrix.needsUpdate = true;
+    im.castShadow = shadow !== false; im.receiveShadow = true;
+    g.add(im); return im;
+  }
+
+  /* —— 地面：黄土台地，穴口与门道处断开 —— */
+  aoDisc(g, 4.6, 4.2, 0.03, .42);
+  var ring = new THREE.Mesh(
+    new THREE.RingGeometry(R + 0.06, 30, 96), T.loessG);
+  ring.rotation.x = -PI / 2; ring.position.y = 0.02; ring.receiveShadow = true; g.add(ring);
+  var fl2 = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.1, 64), T.loess);
+  fl2.position.y = PIT - 0.05; fl2.receiveShadow = true; g.add(fl2);
+
+  /* —— 穴壁 + 地上矮墙（一体，门洞处断开） —— */
+  var wl = new THREE.Mesh(
+    new THREE.CylinderGeometry(R + 0.06, R, TOP - PIT, 64, 1, true, DP, PI * 2 - DP * 2), wallMat);
+  wl.position.y = (TOP + PIT) / 2; wl.castShadow = true; wl.receiveShadow = true; g.add(wl);
+  var bposts = [];
+  for (var bp = 0; bp < 10; bp++) {
+    var ab = bp / 10 * PI * 2 + 0.16;
+    if (Math.abs(Math.atan2(Math.sin(ab), Math.cos(ab))) < 0.62) continue;
+    bposts.push([Math.sin(ab) * (R + 0.035), (TOP + PIT) / 2, Math.cos(ab) * (R + 0.035), 0, ab, 0]);
+  }
+  inst(new THREE.BoxGeometry(0.072, TOP - PIT - 0.04, 0.05), T.wood, bposts);
+  var rim = new THREE.Mesh(new THREE.TorusGeometry(R + 0.06, 0.062, 8, 72, PI * 2 - DP * 2), T.loess);
+  rim.rotation.set(-PI / 2, 0, DP - PI / 2); rim.position.y = TOP;
+  rim.castShadow = true; g.add(rim);
+
+  /* —— 门道：斜坡 + 侧壁 + 踏台 —— */
+  var rampRun = 1.55, rampRise = -PIT + 0.02;
+  var rAng = Math.atan2(rampRise, rampRun);
+  var rampLen = Math.sqrt(rampRun * rampRun + rampRise * rampRise);
+  var rp = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.1, rampLen), T.loess);
+  rp.position.set(0, (PIT + 0.02) / 2, R + rampRun / 2); rp.rotation.x = -rAng;
+  rp.castShadow = true; rp.receiveShadow = true; g.add(rp);
+  for (var st = 0; st < 4; st++) {
+    var rt = 0.18 + st * 0.22;
+    box(0.86, 0.05, 0.22, T.loess, 0, PIT + rampRise * rt + 0.05, R + rampRun * (1 - rt));
+  }
+
+  /* —— 屋顶：草泥锥顶，三层草束叠铺 + 径向草束 —— */
+  function coneR(y) { return AR * (1 - (y - AY) / AH); }
+  var main = new THREE.Mesh(new THREE.ConeGeometry(AR, AH, 64, 1, true), R2.thatch);
+  main.position.y = AY + AH / 2; main.castShadow = true; main.receiveShadow = true;
+  g.add(main); ROOF.push(main);
+  [[0.22, 0.50], [0.48, 0.76], [0.74, 1.02], [1.00, 1.28], [1.26, 1.54]].forEach(function (b, i3) {
+    var y0 = b[0], y1 = b[1];
+    var bm = new THREE.Mesh(
+      new THREE.CylinderGeometry(coneR(y1) + 0.032, coneR(y0) + 0.032, y1 - y0 + 0.03, 64, 1, true),
+      R2.thatch);
+    bm.position.y = (y0 + y1) / 2; bm.castShadow = true; bm.receiveShadow = true;
+    g.add(bm); ROOF.push(bm);
+  });
+  var eave = new THREE.Mesh(new THREE.TorusGeometry(AR + 0.02, 0.092, 10, 84), R2.thatchB);
+  eave.rotation.x = PI / 2; eave.position.y = AY - 0.02;
+  eave.castShadow = true; g.add(eave); ROOF.push(eave);
+  var band = new THREE.Mesh(new THREE.CylinderGeometry(AR + 0.055, AR + 0.075, 0.15, 64, 1, true), R2.thatch);
+  band.position.y = AY - 0.075; band.castShadow = true; g.add(band); ROOF.push(band);
+  var fr = [];
+  for (var f2 = 0; f2 < 72; f2++) {
+    var af = f2 / 72 * PI * 2;
+    fr.push([Math.sin(af) * (AR + 0.03), AY - 0.12, Math.cos(af) * (AR + 0.03), 0, af, 0.1]);
+  }
+  ROOF.push(inst(new THREE.BoxGeometry(0.026, 0.13, 0.032), R2.thatchB, fr, false));
+  var SLANT = Math.sqrt(AR * AR + AH * AH);
+  for (var rb = 0; rb < 18; rb++) {
+    var gr = new THREE.Group(); gr.rotation.y = rb / 18 * PI * 2;
+    var rib = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.032, SLANT - 0.44), R2.rib);
+    rib.position.set(0, AY + AH / 2 + 0.052, AR / 2);
+    rib.rotation.x = Math.atan2(AH, AR);
+    rib.receiveShadow = true;
+    gr.add(rib); g.add(gr); ROOF.push(rib);
+  }
+
+  var holeY = AY + AH;
+  var hrim = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.052, 8, 26), R2.rib);
+  hrim.rotation.x = PI / 2; hrim.position.y = holeY - 0.16; hrim.castShadow = true;
+  g.add(hrim); ROOF.push(hrim);
+  var hr = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 8, 20), R2.wood);
+  hr.rotation.x = PI / 2; hr.position.y = holeY - 0.04; g.add(hr); ROOF.push(hr);
+
+  /* —— 门框与草帘 —— */
+  var doorH = TOP - PIT - 0.04;
+  [-1, 1].forEach(function (sx2) {
+    box(0.08, doorH, 0.11, T.wood, sx2 * 0.55, (PIT + TOP) / 2, R + 0.005);
+  });
+  box(1.18, 0.085, 0.13, T.wood, 0, TOP - 0.02, R + 0.005);
+  var door = new THREE.Mesh(new THREE.BoxGeometry(0.9, doorH, 0.07), T.dark);
+  door.position.set(0, (PIT + TOP) / 2, R + 0.015); g.add(door);
+  var awn = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.07, 0.62), R2.thatchB);
+  awn.position.set(0, 0.56, R + 0.36); awn.rotation.x = -0.22; awn.castShadow = true; g.add(awn);
+  box(1.3, 0.06, 0.06, T.wood, 0, 0.5, R + 0.06);
+  box(0.38, 0.5, 0.024, R2.thatchB, 0.34, TOP - 0.32, R - 0.04, 0, -0.14, 0.03);
+
+  /* —— 屋顶通气孔冒出的炊烟 —— */
+  for (var sk = 0; sk < 3; sk++) {
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: smokeTex(), transparent: true, opacity: [.2, .12, .07][sk], depthWrite: false
+    }));
+    sp.position.set(0.1 + sk * 0.1, holeY + 0.36 + sk * 0.52, 0.06 - sk * 0.05);
+    sp.scale.set(0.5 + sk * 0.34, 0.62 + sk * 0.4, 1);
+    g.add(sp);
+  }
+
+  /* —— 室内木骨：四柱 + 环梁 —— */
+  var postH = 0.88 - PIT;
+  [0.79, 2.36, 3.93, 5.5].forEach(function (a2) {
+    var p = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.088, postH, 10), T.wood);
+    p.position.set(Math.sin(a2) * 0.95, PIT + postH / 2, Math.cos(a2) * 0.95);
+    p.castShadow = true; p.receiveShadow = true; g.add(p);
+  });
+  var beamR = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.042, 8, 40), T.wood);
+  beamR.rotation.x = PI / 2; beamR.position.y = 0.88;
+  beamR.castShadow = true; g.add(beamR);
+
+  /* —— 火塘 —— */
+  var hearth = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.62, 0.14, 24), T.dark);
+  hearth.position.y = PIT + 0.07; put(hearth);
+  var ash = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.03, 20),
+    new THREE.MeshStandardMaterial({ color: 0x9A8B78, roughness: 1 }));
+  ash.position.y = PIT + 0.15; g.add(ash);
+  var sstones = [];
+  for (var k2 = 0; k2 < 9; k2++) {
+    var ak = k2 / 9 * PI * 2;
+    sstones.push([Math.cos(ak) * 0.58, PIT + 0.16, Math.sin(ak) * 0.58, 0, ak, 0, 1, .7, 1]);
+  }
+  inst(new THREE.SphereGeometry(0.09, 8, 6), T.stone, sstones, false);
+  var ember = new THREE.Mesh(new THREE.CircleGeometry(0.32, 24),
+    new THREE.MeshStandardMaterial({ color: 0xFF8A3C, emissive: 0xFF5A12, emissiveIntensity: 3.2, roughness: 1 }));
+  ember.rotation.x = -PI / 2; ember.position.y = PIT + 0.17; g.add(ember);
+  var fire = new THREE.PointLight(0xFF8A3C, 1.9, 5.4, 2);
+  fire.position.set(0, PIT + 0.42, 0); scene_fire.push(fire); g.add(fire);
+
+  /* —— 室内陈设 —— */
+  box(1.62, 0.2, 0.68, T.loess, 0.15, PIT + 0.1, -1.42);
+  box(1.4, 0.025, 0.54, R2.thatchB, 0.15, PIT + 0.21, -1.42);
+  function jarAt(x, z, r, h, tint, y0) {
+    var b0 = y0 == null ? PIT : y0;
+    var body = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), mat(TEXG.clay || TEX.clay, tint, .9));
+    body.scale.set(1, h / (r * 2), 1); body.position.set(x, b0 + h / 2, z); put(body);
+    var lip = new THREE.Mesh(new THREE.TorusGeometry(r * .5, r * .085, 8, 18), mat(TEXG.clay || TEX.clay, 0x8E5B33, .95));
+    lip.rotation.x = PI / 2; lip.position.set(x, b0 + h * .98, z); put(lip);
+  }
+  jarAt(-1.62, -1.2, 0.21, 0.44, 0xB9713F);
+  jarAt(-1.86, -0.66, 0.15, 0.32, 0xA8683A);
+  jarAt(-1.48, 1.16, 0.17, 0.36, 0xB9713F);
+  /* 石磨盘 + 磨棒 */
+  box(0.56, 0.07, 0.36, T.stone, 1.52, PIT + 0.06, -0.95, 0, 0.3, 0);
+  var mull = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.34, 10), T.stone);
+  mull.rotation.z = PI / 2; mull.rotation.y = 0.3;
+  mull.position.set(1.52, PIT + 0.14, -0.95); put(mull);
+  /* 柴堆 */
+  for (var w3 = 0; w3 < 4; w3++) {
+    var lg3 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.8, 8), T.wood);
+    lg3.rotation.z = PI / 2; lg3.rotation.y = 0.09 * (w3 - 1.5);
+    lg3.position.set(-0.35, PIT + 0.12 + w3 * 0.12, 1.66);
+    put(lg3);
+  }
+
+  /* —— 屋外 —— */
+  jarAt(2.55, 1.95, 0.26, 0.52, 0xB9713F, 0.02);
+  jarAt(2.95, 1.25, 0.2, 0.42, 0xA8683A, 0.02);
+  for (var w4 = 0; w4 < 5; w4++) {
+    var lg4 = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.075, 0.95, 8), T.wood);
+    lg4.rotation.z = PI / 2; lg4.rotation.y = 0.08 * (w4 - 2);
+    lg4.position.set(-3.3, 0.09 + w4 * 0.14, 0.9 + (w4 % 2) * 0.16);
+    put(lg4);
+  }
+  var tuft = [];
+  [[-4.2, 1.1], [4.0, -1.3], [-3.5, -3.2], [3.6, 2.5]].forEach(function (p2) {
+    for (var q2 = 0; q2 < 7; q2++) {
+      tuft.push([p2[0] + (q2 % 3) * 0.11 - 0.11, 0.15, p2[1] + (q2 % 2) * 0.12 - 0.06,
+        0.1 * (q2 % 3 - 1), 0, 0.14 * (q2 % 2 - 0.5)]);
+    }
+  });
+  inst(new THREE.ConeGeometry(0.032, 0.32, 5), mat(TEX.thatch, 0xABA774, .95, [1, 1]), tuft, false);
+
+  box(0.96, 0.07, 0.34, T.stone, 0, 0.025, R + 0.32, 0, 0, 0);
+  g.userData.roof = ROOF;
+  g.userData.wall = wallMat;
+  return g;
+}
+
+var scene_fire = [];
+
+/* ---------- H2 装配 ---------- */
+function setupHouse(view) {
+  var st = Stage(view.querySelector('canvas'), { fov: 33, shadowSize: 6 });
+  var kind = view.dataset.kind;
+  var model = kind === 'wet' ? buildHemudu() : buildBanpo();
+  st.pivot.add(model);
+  if (kind === 'wet') { st.yaw = -0.62; st.pitch = 0.17; st.dist = 12.4; st.targetY = 1.5; }
+  else { st.yaw = 0.18; st.pitch = 0.16; st.dist = 9.7; st.targetY = 0.62; }
+  st.minDist = 5; st.maxDist = 22;
+  var INIT = { yaw: st.yaw, pitch: st.pitch, dist: st.dist };
+  if (model.userData.wall) { model.userData.wall.transparent = true; model.userData.wall.opacity = 0.96; }
+
+  var btnAuto = view.querySelector('[data-act="auto"]');
+  var btnLight = view.querySelector('[data-act="light"]');
+  var btnReset = view.querySelector('[data-act="reset"]');
+  btnAuto.addEventListener('click', function () {
+    st.auto = !st.auto;
+    btnAuto.classList.toggle('on', st.auto);
+    btnAuto.textContent = st.auto ? '自动旋转中' : '已暂停';
+  });
+  btnLight.addEventListener('click', function () {
+    st.applyLight(st.li + 1);
+    btnLight.textContent = '光影 · ' + LIGHTS[st.li].key;
+  });
+  btnReset.addEventListener('click', function () {
+    st.yaw = INIT.yaw; st.pitch = INIT.pitch; st.dist = INIT.dist; st.dirty = true;
+  });
+
+  var btnRoof = view.querySelector('[data-act="roof"]');
+  var badge = view.querySelector('.badge'), badge0 = badge ? badge.textContent : '';
+  if (btnRoof && model.userData.roof) {
+    var solid = true;
+    var reveal = new THREE.PointLight(0xFFF6E8, 0, 9, 2);
+    reveal.position.set(0, 4.6, 2.6);
+    st.scene.add(reveal);
+    btnRoof.addEventListener('click', function () {
+      solid = !solid;
+      model.userData.roof.forEach(function (m) {
+        if (m.userData.y0 == null) m.userData.y0 = m.position.y;
+        m.position.y = m.userData.y0 + (solid ? 0 : 0.92);
+        m.castShadow = solid;
+      });
+      (model.userData.cut || []).forEach(function (m) { m.visible = solid; });
+      reveal.intensity = solid ? 0 : 2.2;
+      if (model.userData.wall) { model.userData.wall.opacity = solid ? 0.96 : 0.55; model.userData.wall.depthWrite = solid; }
+      st.pitch = solid ? INIT.pitch : 0.62;
+      btnRoof.textContent = solid ? '掀顶看室内' : '恢复屋顶';
+      if (badge) badge.textContent = solid ? badge0 : '掀顶视图 · 穴壁半透明，居住面低于地面约 1 米';
+      btnRoof.classList.toggle('on', !solid);
+      st.dirty = true;
+    });
+  }
+  view.classList.add('show-tip');
+  setTimeout(function () { view.classList.remove('show-tip'); }, 3600);
+  return st;
+}
+var H2DONE = false;
+function initH2() {
+  if (H2DONE) return; H2DONE = true;
+  st2wet = setupHouse($('#view-wet'));
+  st2dry = setupHouse($('#view-dry'));
+  reg(2, st2wet); reg(2, st2dry);
+}
+var st2wet = null, st2dry = null;
+/* ---------- H3 器物（按实物矫正比例，单位 cm） ---------- */
+/* 打制面：按位置做确定性抖动（同一坐标位移相同，不会撕裂），配 flatShading 出现剥片疤 */
+function knap(geo, amp) {
+  var pos = geo.attributes.position;
+  for (var i = 0; i < pos.count; i++) {
+    var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    var h = Math.sin(x * 1.7 + 0.9) * Math.cos(y * 1.31 + 2.1) * Math.sin(z * 1.93 + 4.2)
+      + 0.45 * Math.sin(x * 3.4 - 1.1) * Math.sin(y * 3.7 + 0.4) * Math.cos(z * 3.1 + 1.7);
+    var k = 1 + h * amp;
+    pos.setXYZ(i, x * k, y * k, z * k);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function buildChop() {                       // 砍砸器 约 12 cm：一侧压出刃缘，其余留石皮
+  var g = new THREE.Group();
+  var geo = knap(new THREE.IcosahedronGeometry(5.7, 2), 0.16);
+  var pos = geo.attributes.position;
+  for (var i = 0; i < pos.count; i++) {
+    var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+    if (x > 2.9) pos.setX(i, 2.9 + (x - 2.9) * 0.18);    // 刃缘一侧压薄
+    if (y > 3.6) pos.setY(i, 3.6 + (y - 3.6) * 0.34);    // 顶面略平
+    if (z < -3.2) pos.setZ(i, -3.2 + (z + 3.2) * 0.55);  // 背面稍平
+    if (y < -2.9) pos.setY(i, -2.9 + (y + 2.9) * 0.18);  // 底面压平，让器物坐得住
+  }
+  geo.computeVertexNormals();
+  var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    map: (TEXG.stone || TEX.stone).clone(), color: 0xF3EBD9, roughness: .95, metalness: 0, flatShading: true
+  }));
+  m.material.map.wrapS = m.material.map.wrapT = THREE.MirroredRepeatWrapping;
+  m.material.map.repeat.set(1.7, 1.7);
+  m.scale.set(1.08, .74, .95); m.rotation.set(.18, .5, .16);
+  m.castShadow = m.receiveShadow = true; g.add(m);
+  return g;
+}
+
+function buildNeedle() {                     // 骨针 长 8.2 cm：通体磨光、针孔在粗端
+  var g = new THREE.Group();
+  var m = new THREE.MeshStandardMaterial({ map: (TEXG.bone || TEX.bone).clone(), color: 0xFFFCF2, roughness: .38, metalness: .04 });
+  var prof = [[0, 0], [.045, .05], [.07, .6], [.095, 1.8], [.118, 3.6], [.135, 5.2],
+    [.15, 6.2], [.168, 6.66], [.178, 6.95]];
+  var pts = prof.map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+  var body = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), m);
+  body.castShadow = true; body.receiveShadow = true; g.add(body);
+  // 针尾扁头：真孔，能透光
+  var hs = new THREE.Shape(), hw = .34, hy0 = 6.62, hy1 = 8.18, rr = .16;
+  hs.moveTo(-hw + rr, hy0);
+  hs.lineTo(hw - rr, hy0); hs.quadraticCurveTo(hw, hy0, hw, hy0 + rr);
+  hs.lineTo(hw, hy1 - rr); hs.quadraticCurveTo(hw, hy1, hw - rr, hy1);
+  hs.lineTo(-hw + rr, hy1); hs.quadraticCurveTo(-hw, hy1, -hw, hy1 - rr);
+  hs.lineTo(-hw, hy0 + rr); hs.quadraticCurveTo(-hw, hy0, -hw + rr, hy0);
+  var hh = new THREE.Path();
+  hh.absarc(0, 7.6, .105, 0, PI * 2, true);
+  hs.holes.push(hh);
+  var hg = new THREE.ExtrudeGeometry(hs, {
+    depth: .27, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 2, curveSegments: 16
+  });
+  hg.translate(0, 0, -.135);
+  var headp = new THREE.Mesh(hg, m);
+  headp.castShadow = true; headp.receiveShadow = true; g.add(headp);
+  return g;
+}
+
+function buildAxe() {                        // 磨制石斧：头 12 cm、柄 30 cm，绳索绑缚
+  var g = new THREE.Group();
+  var s = new THREE.Shape();
+  s.moveTo(-8.6, -4.3);
+  s.bezierCurveTo(-9.9, -2.2, -9.9, 2.2, -8.6, 4.3);      // 刃缘外弧
+  s.bezierCurveTo(-6.6, 4.85, -4.4, 4.1, -2.2, 3.5);
+  s.lineTo(1.7, 2.6); s.lineTo(1.7, -2.6); s.lineTo(-2.2, -3.5);
+  s.bezierCurveTo(-4.4, -4.1, -6.6, -4.85, -8.6, -4.3);
+  s.closePath();
+  var geo = new THREE.ExtrudeGeometry(s, {
+    depth: 1.7, bevelEnabled: true, bevelSize: .34, bevelThickness: .32, bevelSegments: 2, curveSegments: 10
+  });
+  geo.translate(0, 0, -.85);
+  var head = new THREE.Mesh(geo, mat(TEXG.polished || TEX.stone, 0xCFD2C8, .46, [.075, .075]));
+  head.castShadow = head.receiveShadow = true; g.add(head);
+  var hp = head.geometry.attributes.position;   // 刃部再压薄一点
+  for (var i = 0; i < hp.count; i++) {
+    var x = hp.getX(i);
+    if (x < -7.4) hp.setZ(i, hp.getZ(i) * .45);
+  }
+  head.geometry.computeVertexNormals();
+  var curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(3.1, -15.2, .1), new THREE.Vector3(2.85, -8, .18),
+    new THREE.Vector3(2.7, 0, .12), new THREE.Vector3(3.0, 8, -.05), new THREE.Vector3(3.5, 15.4, -.2)
+  ]);
+  var haft = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .92, 12, false), mat(TEXG.wood || TEX.wood, 0xF2E4D2, .88, [1.1, 1.6]));
+  haft.castShadow = haft.receiveShadow = true; g.add(haft);
+  var wedge = new THREE.Mesh(new THREE.BoxGeometry(.5, .7, .3), mat(TEX.wood, 0xB08A5E, .9));
+  wedge.position.set(2.95, 3.2, 0); wedge.rotation.z = .08; g.add(wedge);
+  function wrap(y0, y1, r, turns, cx) {
+    var pts = [], n = Math.round(turns * 26);
+    for (var j = 0; j <= n; j++) {
+      var t = j / n, a = t * turns * PI * 2;
+      pts.push(new THREE.Vector3(cx + Math.cos(a) * r, y0 + (y1 - y0) * t, Math.sin(a) * r));
+    }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, .125, 6, false);
+  }
+  var cord = mat(TEX.thatch, 0x9E7A4E, .96, [1, 1]);
+  [[-3.35, -1.55, 2.30], [1.55, 3.35, 2.38]].forEach(function (w) {
+    var m2 = new THREE.Mesh(wrap(w[0], w[1], 1.62, 3, w[2]), cord);
+    m2.castShadow = true; g.add(m2);
+  });
+  return g;
+}
+
+/* 彩陶盆专用纹样：口沿黑带 + 内壁四组人面鱼纹 + 网纹 */
+function basinTex() {
+  var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  var x = c.getContext('2d');
+  var T = new THREE.CanvasTexture(c);
+  if (THREE.SRGBColorSpace) T.colorSpace = THREE.SRGBColorSpace;
+  var INK = '#2A2118';
+  function slip() {
+    x.fillStyle = '#D8A377'; x.fillRect(0, 0, 1024, 512);
+    for (var i = 0; i < 240; i++) {
+      var gx = Math.random() * 1024, gy = Math.random() * 512, gr = 3 + Math.random() * 24;
+      x.fillStyle = 'rgba(' + (Math.random() > .5 ? '186,132,92' : '240,206,172') + ',' + (.05 + Math.random() * .10) + ')';
+      x.beginPath(); x.arc(gx, gy, gr, 0, Math.PI * 2); x.fill();
+    }
+  }
+  function face(cx, cy, r) {
+    x.strokeStyle = INK; x.fillStyle = INK; x.lineWidth = 4; x.lineCap = 'round';
+    x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+    x.beginPath(); x.arc(cx, cy, r * .82, 0, Math.PI * 2); x.stroke();
+    [-1, 1].forEach(function (sd) {
+      x.beginPath(); x.moveTo(cx + sd * r * .62, cy - r * .17);
+      x.quadraticCurveTo(cx + sd * r * .36, cy - r * .40, cx + sd * r * .12, cy - r * .17); x.stroke();
+      x.beginPath(); x.arc(cx + sd * r * .36, cy - r * .26, r * .075, 0, Math.PI * 2); x.fill();
+    });
+    x.beginPath(); x.moveTo(cx, cy - r * .18); x.lineTo(cx, cy + r * .16); x.stroke();
+    x.beginPath(); x.moveTo(cx - r * .12, cy + r * .38);
+    x.quadraticCurveTo(cx, cy + r * .54, cx + r * .12, cy + r * .38); x.stroke();
+    x.beginPath(); x.moveTo(cx - r * 1.32, cy - r * .78); x.lineTo(cx - r * .95, cy);
+    x.lineTo(cx - r * 1.32, cy + r * .78); x.closePath(); x.stroke();
+    x.beginPath(); x.moveTo(cx + r * 1.32, cy - r * .78); x.lineTo(cx + r * .95, cy);
+    x.lineTo(cx + r * 1.32, cy + r * .78); x.closePath(); x.stroke();
+    x.beginPath(); x.moveTo(cx, cy - r * 1.02); x.lineTo(cx, cy - r * 1.42); x.stroke();
+  }
+  function fish(cx, cy, r, flip) {
+    x.strokeStyle = INK; x.lineWidth = 3.4; x.lineCap = 'round';
+    var d = flip ? -1 : 1;
+    x.beginPath(); x.moveTo(cx - r * d, cy);
+    x.quadraticCurveTo(cx, cy - r * .72, cx + r * d, cy);
+    x.quadraticCurveTo(cx, cy + r * .72, cx - r * d, cy); x.closePath(); x.stroke();
+    for (var i = -2; i <= 2; i++) {
+      x.beginPath(); x.moveTo(cx + i * r * .3 * d, cy - r * .40);
+      x.lineTo(cx + i * r * .3 * d, cy + r * .40); x.stroke();
+    }
+    x.beginPath(); x.moveTo(cx + r * d, cy); x.lineTo(cx + r * 1.6 * d, cy - r * .5);
+    x.lineTo(cx + r * 1.6 * d, cy + r * .5); x.closePath(); x.stroke();
+    x.beginPath(); x.arc(cx - r * .62 * d, cy - r * .1, r * .1, 0, Math.PI * 2); x.fill();
+  }
+  function net(cx, cy, r) {
+    x.strokeStyle = INK; x.lineWidth = 2.2;
+    for (var i = -2; i <= 2; i++) {
+      x.beginPath(); x.moveTo(cx - r, cy + i * r * .5); x.lineTo(cx + r, cy + i * r * .5); x.stroke();
+      x.beginPath(); x.moveTo(cx + i * r * .5, cy - r); x.lineTo(cx + i * r * .5, cy + r); x.stroke();
+    }
+  }
+  function paint() {
+    x.fillStyle = INK; x.fillRect(0, 512 * .437, 1024, 512 * .031);
+    x.save();
+    x.translate(0, 256); x.scale(1, -1);
+    for (var k = 0; k < 4; k++) {
+      var cx = 1024 * (.125 + k * .25);
+      face(cx, 512 * .250, 38);
+      fish(cx - 76, 512 * .178, 23, true);
+      fish(cx + 78, 512 * .322, 23, false);
+      net(cx + 116, 512 * .172, 24);
+    }
+    x.restore();
+  }
+  function draw() { slip(); paint(); T.needsUpdate = true; }
+  draw();
+  if (window.ARTTEX && ARTTEX.clay) {
+    var im = new Image();
+    im.onload = function () {
+      x.drawImage(im, 0, 0, 1024, 512);
+      x.fillStyle = 'rgba(255,240,220,.18)'; x.fillRect(0, 0, 1024, 512);
+      paint(); T.needsUpdate = true;
+    };
+    im.src = ARTTEX.clay;
+  }
+  return T;
+}
+
+function buildBasin() {                      // 人面鱼纹彩陶盆：口径 39.8、高 16.5
+  var g = new THREE.Group();
+  var k = 16.5 / 14.6;
+  var prof = [[0, 0], [7, 0], [11, 0.5], [14.5, 1.8], [17.4, 4.2], [18.9, 7.2], [19.7, 10.6],
+    [19.9, 13.4], [19.15, 14.45], [18.35, 14.05], [17.6, 10.5], [15.4, 6.4], [12.0, 3.4], [7.6, 1.9], [0, 1.7]];
+  var pts = prof.map(function (p) { return new THREE.Vector2(p[0], p[1] * k); });
+  var geo = new THREE.LatheGeometry(pts, 96);
+  var m = new THREE.MeshStandardMaterial({
+    map: basinTex(), color: 0xffffff, roughness: .8, metalness: 0, side: THREE.DoubleSide
+  });
+  m.map.needsUpdate = true;
+  if (THREE.SRGBColorSpace) m.map.colorSpace = THREE.SRGBColorSpace;
+  var bowl = new THREE.Mesh(geo, m);
+  bowl.castShadow = true; bowl.receiveShadow = true; g.add(bowl);
+  var lip = new THREE.Mesh(new THREE.TorusGeometry(19.2, .16, 8, 96), mat(TEXG.clay || TEX.pottery, 0xE8C6A4, .8));
+  lip.rotation.x = PI / 2; lip.position.y = 14.42 * k; lip.castShadow = true; g.add(lip);
+  var inner = new THREE.PointLight(0xFFF6E8, 190, 45, 2);
+  inner.position.set(0, 5.4, 0.6);
+  g.add(inner);
+  return g;
+}
+
+/* 神人兽面纹：良渚玉琮四面的刻线纹样（示意性复原） */
+function congTex() {
+  return new THREE.CanvasTexture((function () {
+    var c = document.createElement('canvas'); c.width = 1024; c.height = 300;
+    var x = c.getContext('2d');
+    x.clearRect(0, 0, 1024, 300);
+    var INK = 'rgba(38,74,54,.80)', HI = 'rgba(238,250,242,.40)';
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    var cxm = 512;
+    function line(pts, w, col) {
+      x.strokeStyle = col || INK; x.lineWidth = (w || 4) * 1.45;
+      x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]);
+      x.stroke();
+    }
+    function arc(cx, cy, r, a0, a1, w, col) {
+      x.strokeStyle = col || INK; x.lineWidth = (w || 4) * 1.45;
+      x.beginPath(); x.arc(cx, cy, r, a0, a1); x.stroke();
+    }
+    // —— 上：神人 ——
+    line([[cxm - 150, 40], [cxm - 108, 66], [cxm - 54, 76]], 4);
+    line([[cxm - 96, 26], [cxm - 62, 58], [cxm - 20, 70]], 4);
+    line([[cxm, 18], [cxm, 56], [cxm, 70]], 4);
+    line([[cxm + 96, 26], [cxm + 62, 58], [cxm + 20, 70]], 4);
+    line([[cxm + 150, 40], [cxm + 108, 66], [cxm + 54, 76]], 4);
+    // 脸的轮廓（倒梯形）
+    line([[cxm - 120, 78], [cxm + 120, 78], [cxm + 96, 132], [cxm - 96, 132], [cxm - 120, 78]], 5);
+    // 眼
+    [cxm - 52, cxm + 52].forEach(function (ex) {
+      arc(ex, 96, 20, 0, Math.PI * 2, 4.4);
+      arc(ex, 96, 8, 0, Math.PI * 2, 3);
+    });
+    // 鼻与嘴
+    line([[cxm, 100], [cxm, 120]], 4.4);
+    line([[cxm - 26, 126], [cxm, 132], [cxm + 26, 126]], 4.4);
+    // 两侧的羽状饰
+    [-1, 1].forEach(function (sd) {
+      line([[cxm + sd * 128, 84], [cxm + sd * 168, 70], [cxm + sd * 178, 96]], 3.4);
+      line([[cxm + sd * 130, 110], [cxm + sd * 170, 118]], 3.4);
+    });
+    // —— 下：兽面 ——
+    line([[cxm - 170, 176], [cxm - 120, 156], [cxm - 66, 160]], 4);
+    line([[cxm + 170, 176], [cxm + 120, 156], [cxm + 66, 160]], 4);
+    [-1, 1].forEach(function (sd) {
+      arc(cxm + sd * 82, 196, 34, 0, Math.PI * 2, 4.6);
+      arc(cxm + sd * 82, 196, 14, 0, Math.PI * 2, 3.6);
+      // 獠牙
+      line([[cxm + sd * 66, 232], [cxm + sd * 58, 262], [cxm + sd * 44, 236]], 4);
+    });
+    line([[cxm, 164], [cxm, 226]], 5);                 // 鼻梁
+    line([[cxm - 30, 226], [cxm, 236], [cxm + 30, 226]], 4.4);
+    // 阔嘴与齿
+    arc(cxm, 226, 86, Math.PI * .12, Math.PI * .88, 5);
+    for (var i = -2; i <= 2; i++) line([[cxm + i * 32, 268], [cxm + i * 32, 250]], 3.6);
+    // 浅色提亮（模拟磨光凸棱）
+    x.globalCompositeOperation = 'source-over';
+    line([[cxm - 120, 76], [cxm + 120, 76]], 1.6, HI);
+    line([[cxm - 170, 174], [cxm + 170, 174]], 1.6, HI);
+    return c;
+  })(), 1024, 300);
+}
+
+function buildCong() {                       // 玉琮：高 8.8、射径 17.6，四节、外方内圆
+  var g = new THREE.Group();
+  var W = 17.6, H = 8.8, R = 5.4;
+  var s = new THREE.Shape();
+  s.moveTo(-W / 2, -W / 2); s.lineTo(W / 2, -W / 2); s.lineTo(W / 2, W / 2); s.lineTo(-W / 2, W / 2); s.closePath();
+  var holeP = new THREE.Path();
+  holeP.absarc(0, 0, R, 0, PI * 2, true);
+  s.holes.push(holeP);
+  var geo = new THREE.ExtrudeGeometry(s, {
+    depth: H, bevelEnabled: true, bevelSize: .1, bevelThickness: .22, bevelSegments: 2, curveSegments: 32
+  });
+  geo.translate(0, 0, -H / 2);
+  geo.rotateX(-PI / 2);
+  // 顶点色：上下略深的玉色渐变，代替会接缝的贴图
+  var pos = geo.attributes.position, cols = [];
+  for (var i = 0; i < pos.count; i++) {
+    var t = Math.min(1, Math.max(0, (pos.getY(i) + H / 2) / H));
+    var d = .84 + t * .20;
+    cols.push(d, d, d);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  var jmap = TEXG.jade ? TEXG.jade.clone() : null;
+  if (jmap) { jmap.repeat.set(.06, .06); jmap.needsUpdate = true; }
+  var jm = new THREE.MeshStandardMaterial({
+    map: jmap, color: 0xffffff, vertexColors: true, roughness: .3, metalness: 0, envMapIntensity: .6
+  });
+  var body = new THREE.Mesh(geo, jm);
+  body.castShadow = true; body.receiveShadow = true; g.add(body);
+  // 上下射
+  [-1, 1].forEach(function (sd) {
+    var collar = new THREE.Mesh(new THREE.CylinderGeometry(R + 1.0, R + 1.15, 1.0, 44, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xA6C3AC, roughness: .32, metalness: 0, side: THREE.DoubleSide }));
+    collar.position.y = sd * (H / 2 + 0.3); collar.castShadow = true; g.add(collar);
+  });
+  // 分节凹槽
+  [-2.2, 0, 2.2].forEach(function (y) {
+    var ring = new THREE.Mesh(new THREE.BoxGeometry(W + .22, .11, W + .22),
+      new THREE.MeshStandardMaterial({ color: 0x4A6A54, roughness: .52 }));
+    ring.position.y = y; g.add(ring);
+  });
+  // 四面神人兽面纹
+  var tx = congTex();
+  if (THREE.SRGBColorSpace) tx.colorSpace = THREE.SRGBColorSpace;
+  var decal = new THREE.MeshStandardMaterial({
+    map: tx, transparent: true, opacity: .92, roughness: .45, metalness: 0,
+    depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2
+  });
+  var faces = [
+    [0, 0, W / 2 + .12, 0], [0, 0, -W / 2 - .12, PI],
+    [W / 2 + .12, 0, 0, PI / 2], [-W / 2 - .12, 0, 0, -PI / 2]
+  ];
+  faces.forEach(function (f) {
+    var pl = new THREE.Mesh(new THREE.PlaneGeometry(W - 1.1, 4.3), decal);
+    pl.position.set(f[0], 0, f[2]); pl.rotation.y = f[3];
+    g.add(pl);
+  });
+  return g;
+}
+
+var ART = [
+  {
+    name: '打制石器 · 砍砸器', badge: '打制石器 · 砍砸器',
+    meta: '旧石器时代 · 北京人遗址（距今约 70 万—20 万年）',
+    year: '距今约 70 万—20 万年', site: '北京周口店龙骨山', size: '长约 12 厘米',
+    look: '两面打击，刃缘曲折锋利，便于砍砸、切割；器形不规整，是"打"出来的。',
+    quote: '打制石器是旧石器时代最基本的工具，北京人就用它砍砸兽骨、切割兽肉。',
+    build: buildChop
+  },
+  {
+    name: '骨针', badge: '骨针 · 山顶洞人',
+    meta: '山顶洞人遗址（距今约 3 万年）',
+    year: '距今约 3 万年', site: '北京周口店山顶洞', size: '长 8.2 厘米，针孔细小',
+    look: '针身磨制光滑、针尖锐利，顶端钻出细孔——说明已掌握磨光和钻孔技术。',
+    quote: '骨针用来缝制兽皮衣服，山顶洞人已经懂得御寒，也有了爱美意识。',
+    build: buildNeedle
+  },
+  {
+    name: '磨制石斧', badge: '磨制石器 · 石斧',
+    meta: '新石器时代 · 原始农业时期',
+    year: '距今约 1 万—4000 年', site: '各地新石器时代遗址', size: '斧头长约 12 厘米，木柄约 30 厘米',
+    look: '通体磨光、刃部精细，装上木柄并用绳索绑缚，砍伐效率远高于打制石器。',
+    quote: '磨制石斧能砍倒树木、开垦耕地，是原始农业"刀耕火种"的关键工具。',
+    build: buildAxe
+  },
+  {
+    name: '人面鱼纹彩陶盆', badge: '彩陶 · 人面鱼纹盆',
+    meta: '半坡遗址（距今约 6000 年）· 仰韶文化',
+    year: '距今约 6000 年', site: '陕西西安半坡', size: '口径 39.8 厘米，高 16.5 厘米',
+    look: '细泥红陶，口沿绘黑彩宽带，内壁画人面与鱼纹；多作为儿童瓮棺的棺盖。',
+    quote: '人面与鱼纹的组合，反映半坡人对鱼的崇拜，也说明彩陶工艺已经相当成熟。',
+    build: buildBasin
+  },
+  {
+    name: '玉琮', badge: '玉礼器 · 玉琮',
+    meta: '良渚古城（距今约 5300—4300 年）',
+    year: '距今约 5300—4300 年', site: '浙江余杭瑶山、反山', size: '高 8.8 厘米，射径 17.6 厘米',
+    look: '外方内圆，四角分节，刻神人兽面纹；琢玉需要专门的技艺和大量工时。',
+    quote: '玉琮是祭祀用的礼器，只出现在贵族大墓里——玉器成了身份和权力的标志。',
+    build: buildCong
+  }
+];
+
+var H3DONE = false, st3 = null, artCur = -1;
+function initH3() {
+  if (H3DONE) return; H3DONE = true;
+  st3 = Stage($('#art-canvas'), { fov: 30, noFog: true, shadowSize: 24 });
+  var topLight = new THREE.DirectionalLight(0xffffff, 0.75);
+  topLight.position.set(0, 9, 5);
+  st3.scene.add(topLight);
+  st3.topLight = topLight;
+  st3.hemi.intensity = 1.15;
+  var ap0 = st3.applyLight;
+  st3.applyLight = function (i) {
+    ap0(i);
+    st3.sun.position.set(3.2, 17, 6.2);
+    st3.dirty = true;
+  };
+  ap0(st3.li);
+  st3.minDist = 8; st3.maxDist = 260;
+  st3.auto = true;
+  var list = $('#art-list');
+  ART.forEach(function (a, i) {
+    var b = document.createElement('button');
+    b.innerHTML = '<span class="no">' + (i + 1) + '</span>' + a.name;
+    b.addEventListener('click', function () { pickArt(i); });
+    list.appendChild(b);
+  });
+  var btnAuto = document.querySelector('#p3 [data-act="auto"]');
+  var btnLight = document.querySelector('#p3 [data-act="light"]');
+  var btnReset = document.querySelector('#p3 [data-act="reset"]');
+  btnAuto.addEventListener('click', function () {
+    st3.auto = !st3.auto;
+    btnAuto.classList.toggle('on', st3.auto);
+    btnAuto.textContent = st3.auto ? '自动旋转' : '已暂停';
+  });
+  btnLight.addEventListener('click', function () {
+    st3.applyLight(st3.li + 1);
+    btnLight.textContent = '光影 · ' + ['展柜', '侧光', '散射'][st3.li];
+  });
+  btnReset.addEventListener('click', function () { if (artCur >= 0) pickArt(artCur, true); });
+  pickArt(0);
+  requestAnimationFrame(function () { pickArt(0, true); });
+  reg(3, st3);
+}
+
+function pickArt(i, keep) {
+  artCur = i;
+  var a = ART[i];
+  $$('#art-list button').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+  $('#art-badge').textContent = a.badge;
+  $('#ad-name').textContent = a.name;
+  $('#ad-meta').textContent = a.meta;
+  $('#ad-year').textContent = a.year;
+  $('#ad-site').textContent = a.site;
+  $('#ad-size').textContent = a.size;
+  $('#ad-look').textContent = a.look;
+  $('#ad-quote').textContent = a.quote;
+
+  if (st3.pivot.children.length) st3.pivot.remove(st3.pivot.children[0]);
+  var m = a.build();
+  st3.pivot.add(m);
+
+  var box = new THREE.Box3().setFromObject(m);
+  var size = box.getSize(new THREE.Vector3());
+  var ctr = box.getCenter(new THREE.Vector3());
+  m.position.x -= ctr.x;
+  m.position.z -= ctr.z;
+  box.setFromObject(m);
+  var r = Math.max(size.x, size.y, size.z) * 0.5;
+  var asp = st3.camera.aspect || 1.7;
+  var dist = Math.max(size.y, size.x / asp) / 2 / Math.tan(st3.camera.fov * PI / 360) * 1.7;
+  st3.targetY = (box.min.y + box.max.y) / 2;
+  st3.dist = dist;
+  st3.minDist = dist * 0.4; st3.maxDist = dist * 2.4;
+  st3.pitch = size.y > size.x * 0.8 ? 0.14 : 0.52;
+  st3.shadowSize = r * 1.4;
+  st3.ground.position.y = box.min.y - 0.02;
+  st3.groundMat.opacity = 0.18;
+  // 接触阴影：贴底的一圈软影，避免"悬空"观感
+  if (!st3.contact) {
+    var cc = document.createElement('canvas'); cc.width = cc.height = 128;
+    var cg = cc.getContext('2d');
+    var rg = cg.createRadialGradient(64, 64, 2, 64, 64, 63);
+    rg.addColorStop(0, 'rgba(38,50,42,.55)');
+    rg.addColorStop(.52, 'rgba(38,50,42,.20)');
+    rg.addColorStop(1, 'rgba(38,50,42,0)');
+    cg.fillStyle = rg; cg.fillRect(0, 0, 128, 128);
+    var ctex = new THREE.CanvasTexture(cc);
+    st3.contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: ctex, transparent: true, depthWrite: false, opacity: .9 }));
+    st3.contact.rotation.x = -PI / 2;
+    st3.scene.add(st3.contact);
+  }
+  st3.contact.position.set(0, box.min.y - 0.01, 0);
+  st3.contact.scale.set((box.max.x - box.min.x) * 1.22, (box.max.z - box.min.z) * 1.22, 1);
+  if (!keep) { st3.yaw = 0.5; }
+  else { st3.yaw = 0.5; }
+  st3.camera.near = Math.max(0.05, dist * 0.02);
+  st3.camera.updateProjectionMatrix();
+  // 真实比例尺：按物体中心处的像素/厘米换算
+  var ch = st3.canvas.clientHeight || 760;
+  var ppc = ch / (2 * st3.dist * Math.tan(st3.camera.fov * PI / 360));
+  var cand = [1, 2, 5, 10, 20, 50], cm = 1;
+  cand.forEach(function (c) { if (c * ppc <= 210) cm = c; });
+  var bar = $('.art-scale i'), lab = $('.art-scale span');
+  if (bar) bar.style.width = Math.max(4, cm * ppc).toFixed(1) + 'px';
+  if (lab) lab.textContent = cm + ' cm 参照';
+  st3.dirty = true;
+}
+
+/* ---------- H1 时空定位 ---------- */
+var MAPB = [99, 22, 124, 43];
+var ERA = ['#6E7F76', '#16A06A', '#B4692B'];
+var STATIONS = [
+  { name: '元谋人', year: '距今约 170 万年', era: 0, note: '我国境内目前已知最早的古人类之一，发现于云南元谋；已能制作和使用石器。' },
+  { name: '蓝田人', year: '距今约 160 万年', era: 0, note: '发现于陕西蓝田，是我国境内重要的早期人类化石之一。' },
+  { name: '郧县人', year: '距今约 100 万年', era: 0, note: '发现于湖北郧阳，说明早期人类在我国的活动范围已相当广阔。' },
+  { name: '北京人', year: '距今约 70 万—20 万年', era: 0, note: '使用打制石器，会使用火并长时间保存火种，过群居生活。' },
+  { name: '山顶洞人', year: '距今约 3 万年', era: 0, note: '掌握磨光和钻孔技术，能缝制衣服，已有爱美意识。' },
+  { name: '早期农业出现', year: '距今约 1 万年', era: 1, note: '长江中下游开始种稻、黄河中上游开始种粟黍，人类由采集渔猎转向定居农耕。' },
+  { name: '河姆渡遗址', year: '距今约 7000 年', era: 1, note: '浙江余姚，干栏式建筑、种植水稻、饲养猪、狗，长江流域稻作农业的代表。' },
+  { name: '半坡遗址', year: '距今约 6000 年', era: 1, note: '陕西西安，半地穴式房屋、种植粟黍、制作彩陶，黄河流域旱作农业的代表。' },
+  { name: '牛河梁遗址', year: '距今约 5800—5000 年', era: 1, note: '辽宁朝阳，红山文化的积石冢、祭坛和女神庙，说明社会分化已经出现。' },
+  { name: '良渚古城', year: '距今约 5300—4300 年', era: 2, note: '浙江余杭，内城约 300 万平方米，有大型水利系统和贵族墓地，出现阶级分化。' },
+  { name: '陶寺古城', year: '距今约 4300—4000 年', era: 2, note: '山西襄汾，城址约 280 万平方米，有宫城和观象台，是早期国家的代表。' }
+];
+var SITES = [
+  { label: '元谋人', at: [101.65, 25.73], era: 0, from: 0, dx: 36, dy: 16, anchor: 'start' },
+  { label: '蓝田人', at: [109.32, 34.15], era: 0, from: 1, dx: -30, dy: -32, nx: -24, ny: -26, anchor: 'end' },
+  { label: '郧县人', at: [110.82, 32.83], era: 0, from: 2, dx: 34, dy: 34, nx: 28, ny: 6, anchor: 'start' },
+  { label: '周口店', at: [115.93, 39.68], era: 0, from: 3, dx: -32, dy: -12, anchor: 'end' },
+  { label: '河姆渡', at: [121.34, 30.05], era: 1, from: 6, dx: 32, dy: 12, anchor: 'start' },
+  { label: '半坡', at: [109.05, 34.27], era: 1, from: 7, dx: 40, dy: -34, nx: 22, ny: 30, anchor: 'start' },
+  { label: '牛河梁', at: [119.50, 41.30], era: 1, from: 8, dx: 32, dy: 14, anchor: 'start' },
+  { label: '良渚', at: [119.98, 30.40], era: 2, from: 9, dx: -30, dy: 48, anchor: 'end' },
+  { label: '陶寺', at: [111.50, 35.88], era: 2, from: 10, dx: 34, dy: 4, anchor: 'start' }
+];
+var state = { cur: 0 };
+
+function buildAxis() {
+  var ol = $('#axis');
+  ol.innerHTML = '';
+  STATIONS.forEach(function (s, i) {
+    var li = document.createElement('li');
+    li.className = (i <= state.cur ? 'on' : '') + (i === state.cur ? ' cur' : '');
+    var dot = document.createElement('span');
+    dot.className = 'dot'; dot.style.background = ERA[s.era];
+    var y = document.createElement('span'); y.className = 'y'; y.textContent = s.year;
+    var n = document.createElement('span'); n.className = 'n'; n.textContent = s.name;
+    li.appendChild(y); li.appendChild(dot); li.appendChild(n);
+    li.addEventListener('click', function () { setStation(i); });
+    ol.appendChild(li);
+  });
+}
+var CAPS = [
+  '云南元谋 · 打制石器 · 早期人类',
+  '陕西蓝田 · 打制石器 · 早期人类化石',
+  '湖北郧阳 · 头骨化石 · 汉江流域',
+  '北京周口店 · 使用火 · 保存火种',
+  '北京周口店 · 磨光钻孔 · 缝制衣服',
+  '长江稻作 · 黄河粟作 · 定居生活',
+  '浙江余姚 · 干栏式房屋 · 水稻',
+  '陕西西安 · 半地穴式房屋 · 粟黍',
+  '辽宁朝阳 · 积石冢 · 祭坛 · 玉器',
+  '浙江余杭 · 古城水利 · 玉琮玉钺',
+  '山西襄汾 · 宫城 · 观象台'
+];
+function setStation(i) {
+  state.cur = Math.max(0, Math.min(STATIONS.length - 1, i));
+  buildAxis();
+  drawMap();
+  var s = STATIONS[state.cur];
+  $('#sc-name').textContent = s.name;
+  $('#sc-year').textContent = s.year;
+  $('#sc-note').textContent = s.note;
+  $('#era-cap').textContent = CAPS[state.cur];
+  $$('[data-st-slide]').forEach(function (sl) { sl.classList.toggle('on', +sl.dataset.stSlide === state.cur); });
+}
+function drawMap() {
+  var card = $('#map-svg').parentElement, w = card.clientWidth, h = card.clientHeight;
+  if (!w || !h) return;
+  var S = $('#map-svg');
+  S.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  S.innerHTML = '';
+
+  var padL = 34, padR = 26, padT = 58, padB = 96;
+  var mw = w - padL - padR, mh = h - padT - padB;
+  var b = MAPB, kx = Math.cos((b[1] + b[3]) / 2 * PI / 180);
+  var sc = Math.min(mw / ((b[2] - b[0]) * kx), mh / (b[3] - b[1]));
+  var ox = padL + (mw - (b[2] - b[0]) * kx * sc) / 2;
+  var oy = padT + (mh - (b[3] - b[1]) * sc) / 2;
+  function X(lon) { return ox + (lon - b[0]) * kx * sc; }
+  function Y(lat) { return oy + (b[3] - lat) * sc; }
+
+  var B = (window.GEO_BASEMAPS || {})['china'];
+  var gLand = svg('g', {}, S);
+  if (B) {
+    // 地形底图：ETOPO1 混合高程（70–140°E / 3–55°N），裁到当前视窗
+    var fb = B.bounds;
+    var img = svg('image', {
+      x: X(fb[0]), y: Y(fb[3]),
+      width: (fb[2] - fb[0]) * kx * sc, height: (fb[3] - fb[1]) * sc,
+      preserveAspectRatio: 'none'
+    }, gLand);
+    img.setAttribute('href', B.image);
+    img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', B.image);
+    // 纸感罩色：压住地形饱和，让点和字浮起来
+    svg('rect', { x: 0, y: 0, width: w, height: h, fill: '#F8FAF5', opacity: .46 }, gLand);
+    // 海岸线（数据是折线，只描边不填充）
+    var dp = B.coast.map(function (ring) {
+      var d = '';
+      for (var i = 0; i < ring.length; i++) d += (i ? 'L' : 'M') + X(ring[i][0]).toFixed(1) + ',' + Y(ring[i][1]).toFixed(1);
+      return d;
+    }).join(' ');
+    svg('path', { d: dp, fill: 'none', stroke: '#7FA6AC', 'stroke-width': 1.15, opacity: .85, 'stroke-linejoin': 'round' }, gLand);
+    // 湖泊：只勾边
+    var dl = B.lakes.map(function (ring) {
+      var d = '';
+      for (var i = 0; i < ring.length; i++) d += (i ? 'L' : 'M') + X(ring[i][0]).toFixed(1) + ',' + Y(ring[i][1]).toFixed(1);
+      return d + 'Z';
+    }).join(' ');
+    svg('path', { d: dl, fill: '#CFE2EA', opacity: .55, stroke: '#9FC3D0', 'stroke-width': .8 }, gLand);
+    // 黄河、长江
+    [['黄河', 107.2, 37.5], ['长江', 111.6, 29.3]].forEach(function (p) {
+      var t = svg('text', { x: X(p[1]), y: Y(p[2]), fill: '#5E8CA0', 'font-size': 12.5, 'font-style': 'italic', 'text-anchor': 'middle' }, gLand);
+      t.textContent = p[0];
+    });
+  }
+
+  // 遗址点
+  var gSites = svg('g', {}, S);
+  SITES.forEach(function (s, k) {
+    var px = X(s.at[0]) + (s.nx || 0), py = Y(s.at[1]) + (s.ny || 0);
+    var on = state.cur >= s.from;
+    var g = svg('g', { opacity: on ? 1 : 0.42 }, gSites);
+    if (s.nx || s.ny || Math.abs(s.dy) > 24) {
+      svg('line', {
+        x1: px + (s.nx ? -s.nx * 0.25 : 0), y1: py + (s.ny ? -s.ny * 0.25 : 0),
+        x2: px + s.dx * 0.7, y2: py + s.dy * 0.7, stroke: '#BFCEC5', 'stroke-width': 1.2
+      }, g);
+    }
+    if (state.cur === s.from) {
+      var halo = svg('circle', { cx: px, cy: py, r: 20, fill: ERA[s.era], opacity: .16 }, g);
+      var an = svg('animate', { attributeName: 'r', values: '16;26;16', dur: '2.4s', repeatCount: 'indefinite' }, halo);
+    }
+    svg('circle', { cx: px, cy: py, r: 6.5, fill: ERA[s.era], stroke: '#fff', 'stroke-width': 2.6 }, g);
+    var label = svg('text', {
+      x: px + s.dx, y: py + s.dy + 5,
+      'text-anchor': s.anchor, fill: on ? '#2A3A32' : '#9AA8A0',
+      'font-size': 13.5, 'font-weight': state.cur === s.from ? 700 : 600,
+      stroke: '#F7FAF4', 'stroke-width': 2.8, 'paint-order': 'stroke', 'stroke-linejoin': 'round'
+    }, g);
+    label.textContent = s.label;
+  });
+
+  // 时间轴注记
+  svg('text', { x: padL - 8, y: 30, fill: '#8A968F', 'font-size': 12 }, S).textContent = '遗址位置按今县市示意';
+}
+
+/* ---------- H4 文明曙光 ---------- */
+var cityStep = 0;
+var SITE = {
+  lz: {
+    name: '良渚古城', yr: '距今约 5300—4300 年', rg: '长江下游',
+    sub: '浙江余杭 · 内城约 300 万 m² · 当时中国最大的城址',
+    ev: [
+      ['内城约 300 万 m²，', '约合 4 个故宫，是当时中国最大的城址'],
+      ['城墙周长约 6 公里，', '城外还有多条水坝组成的水利系统'],
+      ['反山、瑶山贵族墓', '随葬成组玉琮、玉钺、玉璧'],
+      ['玉器只出现在少数大墓，', '玉成了身份与权力的标志']
+    ],
+    read: ['内城面积', '300', '万 m²', '≈ 4 个故宫'],
+    chain: ['大规模城墙', '统一水利', '宫殿与高台'],
+    cap: '三样东西同时出现 —— 说明已经有人能组织大批劳动力'
+  },
+  ts: {
+    name: '陶寺古城', yr: '距今约 4300—4000 年', rg: '黄河中游',
+    sub: '山西襄汾 · 城址约 280 万 m² · 有宫城、仓储区与观象台',
+    ev: [
+      ['城址约 280 万 m²，', '有宫城、仓储区和手工业作坊区'],
+      ['观象台由 13 根夯土柱组成，', '观测日出方位，定节气、排历法'],
+      ['大墓随葬陶鼓、石磬、', '彩绘陶器，成套礼乐器'],
+      ['小墓几乎没有随葬品，', '贵贱之别已经形成']
+    ],
+    read: ['城址面积', '280', '万 m²', '有宫城、仓储、墓区'],
+    chain: ['夯土城址', '宫城', '观象台'],
+    cap: '城、宫、观象台同时出现 —— 早期国家已经形成'
+  }
+};
+function siteCard(k) {
+  var d = SITE[k];
+  var sec = document.createElement('section');
+  sec.className = 'site ' + k;
+  var ev = d.ev.map(function (t, i) {
+    return '<i><b>' + (i + 1) + '</b><span>' + t[0] + (t[1] ? '<s>' + t[1] + '</s>' : '') + '</span></i>';
+  }).join('');
+  var ch = d.chain.map(function (t) { return '<span>' + t + '</span>'; }).join('<u>›</u>');
+  sec.innerHTML =
+    '<div class="hd"><h3>' + d.name + '</h3><span class="yr">' + d.yr + '</span><span class="rg">' + d.rg + '</span></div>' +
+    '<div class="sub">' + d.sub + '</div>' +
+    '<div class="plan"><svg data-plan="' + k + '" viewBox="0 0 860 420" preserveAspectRatio="xMidYMid meet"></svg>' +
+    '<span class="tag">平面示意图 · 未按比例</span></div>' +
+    '<div class="ev">' + ev + '</div>' +
+    '<div class="read"><em>' + d.read[0] + '</em><b>' + d.read[1] + '</b><i>' + d.read[2] + '</i><s>' + d.read[3] + '</s></div>' +
+    '<div class="chain"><div class="row">' + ch + '</div><p>' + d.cap + '</p></div>';
+  return sec;
+}
+function benchHTML() {
+  var cells = [
+    ['城 址', 'l', '300 万 m²（内城）', 't', '280 万 m²（城址）'],
+    ['核心工程', 'l', '大型水利系统', 't', '观象台 13 柱'],
+    ['墓葬差别', 'l', '玉琮、玉钺只在大墓', 't', '礼乐器只在大墓'],
+    ['共同指向', 'l', '有人能调度大批劳动力', 't', '早期国家已经形成']
+  ];
+  return cells.map(function (c) {
+    return '<div><em>' + c[0] + '</em>' +
+      '<p><u class="' + c[1] + '"></u><b>' + c[2] + '</b></p>' +
+      '<p><u class="' + c[3] + '"></u><b>' + c[4] + '</b></p></div>';
+  }).join('');
+}
+function setLegend(k) {
+  k = Math.max(0, Math.min(1, k));
+  $$('.lg-tabs button').forEach(function (b) { b.classList.toggle('on', +b.dataset.lg === k); });
+  $$('[data-lg-img]').forEach(function (im) { im.classList.toggle('on', +im.dataset.lgImg === k); });
+  $$('[data-lg-side]').forEach(function (sd) { sd.classList.toggle('on', +sd.dataset.lgSide === k); });
+}
+function drawCity() {
+  var grid = $('#city-grid'), bench = $('#city-bench'), lg = $('#legend-wrap');
+  if (!grid) return;
+  if (cityStep === 2) {
+    grid.style.display = 'none'; bench.style.display = 'none';
+    if (lg) lg.classList.add('on');
+    return;
+  }
+  grid.style.display = ''; bench.style.display = '';
+  if (lg) lg.classList.remove('on');
+  grid.innerHTML = ''; bench.innerHTML = '';
+  if (cityStep === 0) {
+    grid.appendChild(siteCard('lz'));
+    grid.appendChild(siteCard('ts'));
+    bench.innerHTML = benchHTML();
+  } else {
+    grid.appendChild(tombCard('lz'));
+    grid.appendChild(tombCard('ts'));
+    bench.innerHTML = benchTombHTML();
+  }
+  $$('#city-grid svg').forEach(function (s) {
+    var k = s.getAttribute('data-plan');
+    if (k === 'lz') planLZ(s);
+    else if (k === 'ts') planTS(s);
+    else if (k === 'lz-t') tombPlan(s, 'lz');
+    else if (k === 'ts-t') tombPlan(s, 'ts');
+  });
+}
+/* 图样填充（同一 SVG 内 id 唯一，两个面板各用前缀） */
+function pat(S, id, color, gap, angle) {
+  var d = svg('defs', {}, S);
+  var p = svg('pattern', {
+    id: id, width: gap, height: gap, patternUnits: 'userSpaceOnUse',
+    patternTransform: 'rotate(' + angle + ')'
+  }, d);
+  svg('line', { x1: 0, y1: 0, x2: 0, y2: gap, stroke: color, 'stroke-width': 1.05 }, p);
+}
+function gridBg(G, color) {
+  for (var x = 0; x < 900; x += 30) svg('line', { x1: x, y1: 0, x2: x, y2: 430, stroke: color, 'stroke-width': 1 }, G);
+  for (var y = 0; y < 430; y += 30) svg('line', { x1: 0, y1: y, x2: 900, y2: y, stroke: color, 'stroke-width': 1 }, G);
+}
+function north(S, x, y, color) {
+  svg('g', {}, S);
+  var g = svg('g', {}, S);
+  svg('path', { d: 'M' + x + ',' + y + ' l-7,19 l7,-5 l7,5 z', fill: color, opacity: .8 }, g);
+  svg('line', { x1: x, y1: y + 15, x2: x, y2: y + 44, stroke: color, 'stroke-width': 1.2, opacity: .45 }, g);
+  svg('text', { x: x, y: y + 62, 'text-anchor': 'middle', fill: color, 'font-size': 13, 'font-weight': 600, opacity: .75 }, g).textContent = 'N';
+}
+function legend(S, x, y, rows, color) {
+  var h = 34 + rows.length * 26;
+  var g = svg('g', {}, S);
+  svg('rect', { x: x, y: y, width: 200, height: h, rx: 9, fill: '#FFFFFF', stroke: '#E7EEE8', 'stroke-width': 1 }, g);
+  svg('text', { x: x + 16, y: y + 22, fill: color, 'font-size': 13.5, 'font-weight': 700, 'letter-spacing': 2 }, g).textContent = '图 例';
+  rows.forEach(function (r, i) {
+    var yy = y + 46 + i * 26;
+    if (r[0] === 'hatch') svg('rect', { x: x + 16, y: yy - 9, width: 24, height: 13, fill: 'url(#' + r[1] + ')', stroke: r[2], 'stroke-width': 1 }, g);
+    else if (r[0] === 'line') svg('line', { x1: x + 16, y1: yy - 2, x2: x + 40, y2: yy - 2, stroke: r[1], 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+    else if (r[0] === 'dia') svg('path', { d: 'M' + (x + 28) + ',' + (yy - 9) + ' l8,8 l-8,8 l-8,-8 z', fill: r[1], stroke: r[2], 'stroke-width': 1.1 }, g);
+    else svg('rect', { x: x + 16, y: yy - 9, width: 24, height: 13, rx: 2, fill: r[1], stroke: r[2], 'stroke-width': 1 }, g);
+    svg('text', { x: x + 50, y: yy + 1, fill: '#5A6A61', 'font-size': 13.5 }, g).textContent = r[3];
+  });
+}
+/* —— 良渚 —— */
+function planLZ(S) {
+  pat(S, 'lzH', '#B99EC8', 7, 45);
+  pat(S, 'lzC', '#9C74AE', 9, 18);
+  var G = svg('g', {}, S);
+  gridBg(G, '#F5F8F5');
+  var C1 = '#8E6BA0', C2 = '#B79CC6', C3 = '#6E5B78';
+  function T(x, y, t, col, anchor, w, sz, halo) {
+    var a = { x: x, y: y, 'text-anchor': anchor || 'start', fill: col || C3, 'font-size': sz || 12.5, 'font-weight': w || 500 };
+    if (halo) { a.stroke = '#FCFDFC'; a['stroke-width'] = 3.4; a['paint-order'] = 'stroke'; a['stroke-linejoin'] = 'round'; }
+    svg('text', a, G).textContent = t;
+  }
+  // 水利系统（城外西北：一条溪流 + 三道坝）
+  svg('path', { d: 'M27,30 C19,58 33,86 23,126', fill: 'none', stroke: '#C3DFEA', 'stroke-width': 5, 'stroke-linecap': 'round' }, G);
+  [50, 80, 110].forEach(function (y) {
+    svg('line', { x1: 11, y1: y, x2: 41, y2: y, stroke: '#5FA8C4', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: .92 }, G);
+  });
+  '水利系统'.split('').forEach(function (ch, i) {
+    svg('text', { x: 21, y: 162 + i * 15, 'text-anchor': 'middle', fill: '#4E8296', 'font-size': 12, 'font-weight': 600 }, G).textContent = ch;
+  });
+  // 外郭
+  svg('rect', { x: 36, y: 26, width: 486, height: 388, rx: 8, fill: '#FCFAFF', stroke: C2, 'stroke-width': 1.5, 'stroke-dasharray': '10 7' }, G);
+  // 内城城墙（壁带填充）
+  svg('rect', { x: 96, y: 62, width: 350, height: 316, fill: 'url(#lzH)', stroke: C1, 'stroke-width': 1.6 }, G);
+  svg('rect', { x: 112, y: 78, width: 318, height: 284, fill: '#FDFBFE', stroke: '#C9B5D4', 'stroke-width': 1 }, G);
+  // 城门（四门豁口）
+  [[190, 70, 0], [190, 370, 0], [104, 220, 1], [438, 220, 1]].forEach(function (g) {
+    var w = g[2] ? 24 : 20, h = g[2] ? 20 : 24;
+    svg('rect', { x: g[0] - w / 2, y: g[1] - h / 2, width: w, height: h, fill: '#FDFBFE' }, G);
+    svg('line', { x1: g[0] - (g[2] ? 0 : 9), y1: g[1] - (g[2] ? 9 : 0), x2: g[0] + (g[2] ? 0 : 9), y2: g[1] + (g[2] ? 9 : 0), stroke: C1, 'stroke-width': 1.4 }, G);
+  });
+  // 城内河道（自北门入、南门出）
+  svg('path', { d: 'M190,8 C190,60 184,110 188,168 C192,236 190,300 190,412', fill: 'none', stroke: '#9ECEDF', 'stroke-width': 6.5, 'stroke-linecap': 'round', opacity: .9 }, G);
+  svg('path', { d: 'M190,214 C214,226 226,232 240,240', fill: 'none', stroke: '#9ECEDF', 'stroke-width': 4.5, 'stroke-linecap': 'round', opacity: .65 }, G);
+  // 宫殿区（莫角山）
+  svg('rect', { x: 206, y: 150, width: 132, height: 96, rx: 3, fill: '#EADFF0', stroke: C1, 'stroke-width': 1.4 }, G);
+  [-1, 0, 1].forEach(function (d, i) {
+    svg('circle', { cx: 272 + d * 34, cy: 198 + (i === 1 ? -14 : 0), r: 6.5, fill: '#8E6BA0', opacity: .5 }, G);
+  });
+  // 城内台地
+  svg('rect', { x: 236, y: 282, width: 116, height: 58, rx: 2, fill: '#F8F3FB', stroke: '#DCCDE6', 'stroke-width': 1.1, 'stroke-dasharray': '5 4' }, G);
+  svg('rect', { x: 374, y: 102, width: 56, height: 68, rx: 2, fill: '#F8F3FB', stroke: '#DCCDE6', 'stroke-width': 1.1, 'stroke-dasharray': '5 4' }, G);
+  svg('rect', { x: 374, y: 262, width: 56, height: 78, rx: 2, fill: '#F8F3FB', stroke: '#DCCDE6', 'stroke-width': 1.1, 'stroke-dasharray': '5 4' }, G);
+  T(240, 274, '台地', '#9C8AA6', 'start', 500, 12.5, 1);
+  // 反山墓地
+  svg('path', { d: 'M150,294 l10,10 l-10,10 l-10,-10 z', fill: '#C9AFD6', stroke: C1, 'stroke-width': 1.4 }, G);
+  T(150, 336, '反山 · 贵族墓地', C3, 'middle', 700, 14, 1);
+  // 瑶山（城外东南）
+  svg('path', { d: 'M556,330 l10,10 l-10,10 l-10,-10 z', fill: '#E4D3ED', stroke: C1, 'stroke-width': 1.4 }, G);
+  T(574, 346, '瑶山 · 祭坛墓地', C3, 'start', 500, 13.5, 1);
+  svg('line', { x1: 522, y1: 340, x2: 544, y2: 340, stroke: C2, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, G);
+  // 标签
+  T(40, 20, '外郭（外城）', C3, 'start', 500, 14, 1);
+  T(271, 54, '内城城墙', C3, 'middle', 700, 14, 1);
+  T(346, 202, '宫殿区（莫角山）', C3, 'start', 500, 14, 1);
+  legend(G, 600, 96, [
+    ['hatch', 'lzH', C1, '城墙（夯土）'],
+    ['line', '#8FC6D8', '', '河道'],
+    ['box', '#C9AFD6', C1, '宫殿台基'],
+    ['dia', '#C9AFD6', C1, '贵族墓地']
+  ], '#7B5A90');
+  north(G, 812, 34, '#7B5A90');
+  T(812, 404, '约 1 : 20000', '#B9C4BD', 'middle', 400, 11);
+}
+/* —— 陶寺 —— */
+function planTS(S) {
+  pat(S, 'tsH', '#D2AC7E', 7, 45);
+  pat(S, 'tsC', '#B07C46', 9, 18);
+  var G = svg('g', {}, S);
+  gridBg(G, '#F7F9F6');
+  var C1 = '#B07C46', C2 = '#D9BC93', C3 = '#6E5637';
+  function T(x, y, t, col, anchor, w, sz, halo) {
+    var a = { x: x, y: y, 'text-anchor': anchor || 'start', fill: col || C3, 'font-size': sz || 12.5, 'font-weight': w || 500 };
+    if (halo) { a.stroke = '#FCFDFC'; a['stroke-width'] = 3.4; a['paint-order'] = 'stroke'; a['stroke-linejoin'] = 'round'; }
+    svg('text', a, G).textContent = t;
+  }
+  // 观象台（南垣外，13 根夯土柱）
+  svg('path', { d: 'M100,410 a70,32 0 0 1 140,0', fill: 'none', stroke: '#E4CFAE', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }, G);
+  for (var i = 0; i < 13; i++) {
+    var a = Math.PI * (0.045 + i * 0.076);
+    var px = 170 - Math.cos(a) * 70, py = 410 - Math.sin(a) * 32;
+    svg('rect', { x: px - 3, y: py - 24, width: 6, height: 24, rx: .8, fill: '#C08A56', opacity: .95 }, G);
+  }
+  svg('line', { x1: 170, y1: 410, x2: 250, y2: 380, stroke: '#E8B75E', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', opacity: .9 }, G);
+  svg('circle', { cx: 250, cy: 380, r: 4, fill: '#E8B75E', opacity: .85 }, G);
+  T(262, 384, '观象台 · 13 根夯土柱', '#8A6A44', 'start', 700, 14, 1);
+  // 城址
+  svg('rect', { x: 56, y: 30, width: 460, height: 320, fill: 'url(#tsH)', stroke: C1, 'stroke-width': 1.6 }, G);
+  svg('rect', { x: 72, y: 46, width: 428, height: 288, fill: '#FEFBF6', stroke: '#E0C9A6', 'stroke-width': 1 }, G);
+  // 城门
+  [[286, 38, 0], [286, 342, 0], [64, 190, 1], [508, 190, 1]].forEach(function (g) {
+    var w = g[2] ? 24 : 20, h = g[2] ? 20 : 24;
+    svg('rect', { x: g[0] - w / 2, y: g[1] - h / 2, width: w, height: h, fill: '#FEFBF6' }, G);
+    svg('line', { x1: g[0] - (g[2] ? 0 : 8), y1: g[1] - (g[2] ? 8 : 0), x2: g[0] + (g[2] ? 0 : 8), y2: g[1] + (g[2] ? 8 : 0), stroke: C1, 'stroke-width': 1.3 }, G);
+  });
+  // 宫城（带墙）
+  svg('rect', { x: 108, y: 66, width: 220, height: 168, rx: 3, fill: 'url(#tsH)', stroke: C1, 'stroke-width': 1.5 }, G);
+  svg('rect', { x: 120, y: 78, width: 196, height: 144, rx: 2, fill: '#FAF1E2', stroke: '#E0C9A6', 'stroke-width': 1 }, G);
+  svg('rect', { x: 138, y: 96, width: 130, height: 88, rx: 3, fill: '#F2E0C2', stroke: C1, 'stroke-width': 1.3 }, G);
+  T(203, 148, '宫殿', '#6E5637', 'middle', 700, 12);
+  // 仓储区（小方格群）
+  for (var r = 0; r < 3; r++) for (var c2 = 0; c2 < 4; c2++) {
+    svg('rect', { x: 360 + c2 * 25, y: 100 + r * 25, width: 16, height: 16, rx: 2, fill: '#F2DFC4', stroke: '#C79A63', 'stroke-width': 1 }, G);
+  }
+  // 手工业作坊区
+  svg('rect', { x: 356, y: 210, width: 118, height: 110, rx: 3, fill: 'url(#tsC)', stroke: C1, 'stroke-width': 1.3, opacity: .9 }, G);
+  // 大墓
+  [0, 1, 2].forEach(function (i) {
+    svg('path', { d: 'M' + (196 + i * 30) + ',300 l8,8 l-8,8 l-8,-8 z', fill: '#C9A97A', stroke: '#8E6B3C', 'stroke-width': 1.2 }, G);
+  });
+  var L = T;
+  L(60, 22, '城址（夯土城墙）', C3, 'start', 500, 14, 1);
+  L(108, 58, '宫城', '#6E5637', 'start', 700, 14, 1);
+  L(356, 92, '仓储区', C3, 'start', 500, 14, 1);
+  L(356, 202, '手工业作坊区', C3, 'start', 500, 14, 1);
+  L(196, 328, '大墓', '#6E5637', 'middle', 700, 12.5, 1);
+  legend(G, 600, 96, [
+    ['hatch', 'tsH', C1, '城墙（夯土）'],
+    ['box', '#F2DFC4', '#C79A63', '仓储区'],
+    ['box', '#C9A97A', '#8E6B3C', '大墓'],
+    ['box', '#C08A56', '#8E6B3C', '夯土柱']
+  ], '#A9762F');
+  north(G, 812, 34, '#A9762F');
+  T(812, 404, '约 1 : 20000', '#BFC4B6', 'middle', 400, 11);
+}
+/* —— 第二步：看墓 —— */
+function tombCard(k) {
+  var d = SITE[k];
+  var lz = k === 'lz';
+  var items = lz ? ['玉琮', '玉钺', '玉璧'] : ['陶鼓', '石磬', '彩绘陶器'];
+  var sec = document.createElement('section');
+  sec.className = 'site ' + k;
+  sec.innerHTML =
+    '<div class="hd"><h3>' + d.name + ' · 墓葬</h3><span class="yr">' + d.yr +
+    '</span><span class="rg">' + (lz ? '玉器随葬' : '礼乐器随葬') + '</span></div>' +
+    '<div class="sub">' + (lz ? '反山、瑶山墓地 · 大墓与小墓的差别' : '陶寺墓地 · 大墓与小墓的差别') + '</div>' +
+    '<div class="plan"><svg data-plan="' + k + '-t" viewBox="0 0 860 420" preserveAspectRatio="xMidYMid meet"></svg>' +
+    '<span class="tag">墓葬平剖面示意 · 未按比例</span></div>' +
+    '<div class="ev">' +
+    '<i><b>1</b><span>大墓有棺有椁、二层台，<s>墓室长 3 米以上</s></span></i>' +
+    '<i><b>2</b><span>随葬' + items.join('、') + '，<s>成套出现</s></span></i>' +
+    '<i><b>3</b><span>小墓仅容一身，<s>几乎没有随葬品</s></span></i>' +
+    '<i><b>4</b><span>同一片墓地，<s>死后待遇已分等级</s></span></i>' +
+    '</div>' +
+    '<div class="read"><em>大墓随葬品</em><b>' + (lz ? '数十至上百件' : '成套礼器') + '</b><s>小墓几乎为零</s></div>' +
+    '<div class="chain"><div class="row"><span>' + items[0] + '</span><u>›</u><span>' + items[1] + '</span><u>›</u><span>' + items[2] +
+    '</span></div><p>' + (lz ? '玉礼器只随葬在少数大墓 —— 阶级分化已经出现'
+      : '礼乐器只随葬在大墓 —— 贵贱之别已经形成') + '</p></div>';
+  return sec;
+}
+function benchTombHTML() {
+  var cells = [
+    ['墓 室', 'l', '长 3 米以上，有椁有棺', 't', '大型墓，成套礼乐器'],
+    ['随葬品', 'l', '玉琮、玉钺、玉璧', 't', '陶鼓、石磬、彩绘陶'],
+    ['小 墓', 'l', '仅容一身，无随葬品', 't', '仅容一身，无随葬品'],
+    ['读出来的事', 'l', '玉 = 身份与权力', 't', '礼乐 = 等级秩序']
+  ];
+  return cells.map(function (c) {
+    return '<div><em>' + c[0] + '</em>' +
+      '<p><u class="' + c[1] + '"></u><b>' + c[2] + '</b></p>' +
+      '<p><u class="' + c[3] + '"></u><b>' + c[4] + '</b></p></div>';
+  }).join('');
+}
+function tombPlan(S, k) {
+  var lz = k === 'lz';
+  var C1 = lz ? '#8E6BA0' : '#B07C46';
+  var C2 = lz ? '#E6D9EE' : '#F0DFC6';
+  var INK = lz ? '#6E5B78' : '#6E5637';
+  pat(S, k + 'T', lz ? '#C9B5D4' : '#D9BC93', 8, 45);
+  var G = svg('g', {}, S);
+  gridBg(G, '#F6F8F5');
+  function T(x, y, t, col, anchor, w, sz) {
+    svg('text', { x: x, y: y, 'text-anchor': anchor || 'start', fill: col || INK, 'font-size': sz || 12.5, 'font-weight': w || 500 }, G).textContent = t;
+  }
+  // 大墓：竖穴土坑 + 二层台 + 椁 + 棺
+  svg('rect', { x: 62, y: 60, width: 360, height: 296, rx: 4, fill: 'url(#' + k + 'T)', stroke: C1, 'stroke-width': 1.7 }, G);
+  svg('rect', { x: 82, y: 80, width: 320, height: 256, rx: 3, fill: '#FFFFFF', stroke: C2, 'stroke-width': 1.2 }, G);
+  svg('rect', { x: 106, y: 104, width: 272, height: 208, rx: 3, fill: 'none', stroke: lz ? '#B79CC6' : '#C79A63', 'stroke-width': 1.3, 'stroke-dasharray': '7 5' }, G);
+  svg('rect', { x: 146, y: 124, width: 96, height: 168, rx: 3, fill: lz ? '#E3D3EC' : '#EFD9BA', stroke: C1, 'stroke-width': 1.5 }, G);
+  svg('rect', { x: 160, y: 138, width: 68, height: 140, rx: 3, fill: 'none', stroke: lz ? '#C9AFD6' : '#D8BC97', 'stroke-width': 1.2 }, G);
+  T(194, 214, '棺', INK, 'middle', 700, 14);
+  T(194, 100, '椁', INK, 'middle', 700, 12.5);
+  T(116, 330, '二层台', '#8A968F', 'start', 500, 12.5);
+  T(66, 44, lz ? '贵族大墓 · 反山 M12 一类' : '大型墓 · 成套礼乐器', INK, 'start', 600);
+  // 随葬品
+  var items = lz ? [['玉琮', '#D8E9DB', '#4E7A5B'], ['玉钺', '#CBDECF', '#4E7A5B'], ['玉璧', '#E2EFE5', '#4E7A5B']]
+    : [['陶鼓', '#D08A5A', '#8B4A26'], ['石磬', '#C9CDD2', '#6B7785'], ['彩绘陶', '#C4703F', '#7E3F1C']];
+  items.forEach(function (it, i) {
+    var ix = 252, iy = 120 + i * 60;
+    svg('rect', { x: ix, y: iy, width: 32, height: 32, rx: 4, fill: it[1], stroke: it[2], 'stroke-width': 1.5 }, G);
+    T(ix + 42, iy + 22, it[0], INK, 'start', 500, 12);
+  });
+  // 小墓
+  svg('rect', { x: 452, y: 150, width: 150, height: 110, rx: 4, fill: 'url(#' + k + 'T)', stroke: C1, 'stroke-width': 1.5, opacity: .7 }, G);
+  svg('rect', { x: 466, y: 164, width: 122, height: 82, rx: 3, fill: '#FFFFFF', stroke: C2, 'stroke-width': 1 }, G);
+  T(527, 212, '无随葬品', '#9AA49D', 'middle', 400, 12);
+  T(452, 138, '平民小墓', INK, 'start', 600);
+  T(452, 282, '仅容一身', '#8A968F', 'start', 400, 11.5);
+  // 对比箭头
+  svg('path', { d: 'M430,206 l22,0', stroke: '#C2CEC6', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, G);
+  svg('path', { d: 'M452,202 l7,4 l-7,4 z', fill: '#C2CEC6' }, G);
+  // 尺度条
+  svg('line', { x1: 62, y1: 390, x2: 152, y2: 390, stroke: '#B9C4BD', 'stroke-width': 1.8 }, G);
+  svg('line', { x1: 62, y1: 385, x2: 62, y2: 395, stroke: '#B9C4BD', 'stroke-width': 1.5 }, G);
+  svg('line', { x1: 152, y1: 385, x2: 152, y2: 395, stroke: '#B9C4BD', 'stroke-width': 1.5 }, G);
+  T(107, 408, '约 1 米', '#A9B5AE', 'middle', 500, 12);
+  legend(G, 632, 150, [
+    ['hatch', k + 'T', C1, '填土'],
+    ['box', '#FFFFFF', C1, '墓室'],
+    ['box', items[0][1], items[0][2], items[0][0]],
+    ['box', items[1][1], items[1][2], items[1][0]]
+  ], INK);
+  north(G, 812, 40, INK);
+}
+
+/* ---------- H5 测评 ---------- */
+var QUIZ = [
+  { q: '我国境内目前已知最早的古人类之一是', o: ['北京人', '元谋人', '山顶洞人', '半坡人'], k: 1, w: '元谋人距今约 170 万年，是我国境内目前已知最早的古人类之一。' },
+  { q: '北京人遗址中发现厚达数米的灰烬层，这说明北京人', o: ['会制作磨制石器', '会使用火并长时间保存火种', '会建造干栏式房屋', '已经学会人工取火'], k: 1, w: '灰烬层说明北京人不仅使用火，还能长时间保存火种；磨制石器与干栏式房屋出现得更晚。' },
+  { q: '与北京人相比，山顶洞人的进步主要表现在', o: ['仍以采集、渔猎为生', '掌握磨光和钻孔技术，会缝制衣服', '过着群居生活', '使用打制石器'], k: 1, w: '山顶洞人已掌握磨光和钻孔技术，会用骨针缝制衣服，有了爱美意识。' },
+  { q: '下列各项中，不属于原始农业兴起和发展重要标志的是', o: ['农作物种植', '家畜饲养', '磨制石器的发展', '铁制农具的使用'], k: 3, w: '铁制农具出现于春秋时期，不属于原始农业的标志。' },
+  { q: '河姆渡人建造干栏式房屋，主要是为了适应', o: ['北方寒冷干燥的气候', '南方潮湿多雨的环境', '高原地形崎岖的条件', '草原游牧的生活'], k: 1, w: '干栏式房屋下层架空，可以通风防潮、避虫兽，适应南方潮湿多雨、水网密布的环境。' },
+  { q: '良渚古城贵族大墓随葬大量玉器，平民小墓几乎没有随葬品，这说明当时', o: ['手工业十分发达', '已经出现阶级分化', '人人平等', '农业生产落后'], k: 1, w: '随葬品的巨大差别，反映墓主人生前地位悬殊，说明当时已出现阶级分化。' },
+  { q: '被后人尊称为中华民族“人文初祖”的是', o: ['炎帝和黄帝', '尧和舜', '禹和启', '蚩尤'], k: 0, w: '炎帝、黄帝被尊为中华民族的人文初祖，海内外华人常以“炎黄子孙”自称。' },
+  { q: '尧、舜、禹时期，首领传位给贤德之人，这种制度是', o: ['世袭制', '禅让制', '分封制', '郡县制'], k: 1, w: '禅让制是原始社会末期部落联盟推举首领的制度，特点是传贤不传子。' },
+  { q: '半坡居民主要种植的农作物是', o: ['水稻', '粟', '小麦', '玉米'], k: 1, w: '半坡遗址位于陕西西安，距今约 6000 年，主要种植粟、黍，属于黄河流域旱作农业。' },
+  { q: '陶寺古城遗址位于', o: ['浙江余杭', '山西襄汾', '湖北郧阳', '云南元谋'], k: 1, w: '陶寺古城位于山西襄汾，距今约 4300—4000 年，有宫城、大墓和观象台，是早期国家的重要实证。' }
+];
+var REVIEW = [{ p: 1, a: 'st:0', t: '第1页 · 元谋人' }, { p: 1, a: 'st:3', t: '第1页 · 北京人用火' },
+  { p: 1, a: 'st:4', t: '第1页 · 山顶洞人' }, { p: 2, a: '', t: '第2页 · 原始农业' },
+  { p: 2, a: 'roof', t: '第2页 · 干栏式房屋' }, { p: 4, a: 'step:1', t: '第4页 · 良渚大墓' }];
+var qs = { i: 0, right: 0, done: false };
+
+function initQuiz() {
+  if (initQuiz.done) return; initQuiz.done = true;
+  $('#q-total').textContent = '共 ' + QUIZ.length + ' 题';
+  $('#q-next').addEventListener('click', function () { nextQ(); });
+  $('#q-again').addEventListener('click', function () {
+    qs = { i: 0, right: 0, done: false };
+    $('#q-land').style.display = 'none';
+    $('#q-body').style.display = '';
+    $('.q-foot').style.display = '';
+    renderQ();
+  });
+  renderQ();
+}
+function renderQ() {
+  var q = QUIZ[qs.i];
+  $('#q-idx').textContent = '第 ' + (qs.i + 1) + ' / ' + QUIZ.length + ' 题';
+  $('#q-bar').style.width = (qs.i / QUIZ.length * 100) + '%';
+  $('#q-right').textContent = qs.right;
+  $('#q-text').textContent = q.q;
+  $('#q-fb').innerHTML = '';
+  $('#q-fb').className = 'q-fb';
+  $('#q-next').disabled = true;
+  $('#q-next').textContent = qs.i === QUIZ.length - 1 ? '看结果' : '下一题';
+  var box = $('#q-opts');
+  box.innerHTML = '';
+  q.o.forEach(function (o, k) {
+    var b = document.createElement('button');
+    b.className = 'q-opt';
+    b.innerHTML = '<i>' + 'ABCD'[k] + '</i><span>' + o + '</span>';
+    b.addEventListener('click', function () { answerQ(k, b); });
+    box.appendChild(b);
+  });
+}
+function answerQ(k, el) {
+  var q = QUIZ[qs.i];
+  $$('#q-opts .q-opt').forEach(function (b, j) {
+    b.disabled = true;
+    if (j === q.k) b.classList.add('right');
+  });
+  if (k === q.k) {
+    qs.right++;
+    $('#q-fb').innerHTML = '<b style="color:#16A06A">✓ 答对了</b>　' + q.w;
+  } else {
+    el.classList.add('wrong');
+    var rv = REVIEW[qs.i];
+    $('#q-fb').innerHTML = '<b style="color:#C0442F">✗ 再想一想</b>　' + q.w +
+      '<a class="q-rev" data-i="' + qs.i + '">回看 ' + (rv ? rv.t : '') + ' →</a>';
+  }
+  $('#q-fb').classList.add('on');
+  $('#q-right').textContent = qs.right;
+  $('#q-next').disabled = false;
+}
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.q-rev');
+  if (!a) return;
+  var i = +a.getAttribute('data-i'), r = REVIEW[i];
+  if (!r) return;
+  go(r.p);
+  if (r.a) setTimeout(function () { kpAct(r.a); }, 260);
+});
+function nextQ() {
+  if (qs.i < QUIZ.length - 1) { qs.i++; renderQ(); return; }
+  $('#q-body').style.display = 'none';
+  $('.q-foot').style.display = 'none';
+  $('#q-bar').style.width = '100%';
+  $('#q-land').style.display = '';
+  $('#q-score').textContent = qs.right + ' / ' + QUIZ.length;
+  $('#q-say').textContent = qs.right >= 5 ? '整单元的主干知识都通了。'
+    : qs.right >= 3 ? '主干抓住了，错的那两处回去看一眼时间线。'
+      : '先把"时间—地点—证据"三件事串起来，再做一遍。';
+}
+
+/* ---------- H2 生产方式对比 ---------- */
+function initToolTab() {
+  if (initToolTab.done) return;
+  initToolTab.done = 1;
+  var cmp = document.createElement('div');
+  cmp.id = 'cmp';
+  cmp.style.cssText = 'display:none;grid-column:1/-1;align-self:start;background:#fff;border-radius:14px;padding:26px 30px;' +
+    'box-shadow:0 1px 2px rgba(16,32,24,.04),0 8px 24px rgba(16,32,24,.05);border:1px solid #E6EDE7;overflow:auto';
+  cmp.innerHTML =
+    '<table style="width:100%;border-collapse:collapse;font-size:15px;color:#33443B;table-layout:fixed">' +
+    '<thead><tr>' +
+    '<th style="text-align:left;padding:12px 14px;font-size:13px;color:#8A968F;font-weight:600;width:170px">对比项</th>' +
+    '<th style="text-align:left;padding:12px 14px;color:#1E7A5E;font-size:16px">河姆渡 · 长江流域</th>' +
+    '<th style="text-align:left;padding:12px 14px;color:#9C5A21;font-size:16px">半坡 · 黄河流域</th></tr></thead><tbody>' +
+    [['主要作物', '水稻', '粟、黍'],
+    ['主要家畜', '猪、狗为主', '猪、狗'],
+    ['房屋形式', '干栏式：木桩架空、上层住人', '半地穴式：向下挖坑、室内火塘'],
+    ['农具', '骨耜、磨制石器', '磨制石器（石铲、石刀）'],
+    ['适应环境', '潮湿多雨、水网密布', '干旱少雨、黄土深厚'],
+    ['共同点', '都已从事原始农业、定居成聚落，都使用磨制石器和陶器', '']].map(function (r) {
+      return '<tr style="border-top:1px solid #EDF2EE">' +
+        '<td style="padding:13px 14px;color:#6C7A72;font-weight:600;background:#FAFCFA">' + r[0] + '</td>' +
+        (r[2] === '' ? '<td colspan="2" style="padding:13px 14px;color:#33443B">' + r[1] + '</td>'
+          : '<td style="padding:13px 14px">' + r[1] + '</td><td style="padding:13px 14px">' + r[2] + '</td>') +
+        '</tr>';
+    }).join('') + '</tbody></table>' +
+    '<div style="margin-top:20px;padding:16px 18px;border-radius:10px;background:#F5F9F6;border-left:3px solid #16A06A;' +
+    'font-size:14px;line-height:1.7;color:#3B4740">' +
+    '<b>同一个问题，两种答法：</b>南方湿热、水网密布 → 把房子<b>架起来</b>；北方干冷、黄土深厚 → 把房子<b>挖下去</b>。' +
+    '两种房屋都服务于同一件事 —— 定居下来，守着田地过日子。</div>';
+  $('#p2 .grid').appendChild(cmp);
+
+  $('#tab-house').addEventListener('click', function () {
+    cmp.style.display = 'none';
+    $$('#p2 .grid > section.card').forEach(function (c) { c.style.display = ''; });
+    $('#tab-house').classList.add('on'); $('#tab-tool').classList.remove('on');
+  });
+  $('#tab-tool').addEventListener('click', function () {
+    cmp.style.display = '';
+    $$('#p2 .grid > section.card').forEach(function (c) { c.style.display = 'none'; });
+    $('#tab-tool').classList.add('on'); $('#tab-house').classList.remove('on');
+  });
+}
+
+/* ---------- 路由 ---------- */
+var cur = 0;
+var PAGE_NAMES = ['首页', '时空定位', '南北农耕', '器物馆', '文明曙光', '互动测评'];
+var liveStages = {};
+
+function reg(i, st) { if (!st) return; (liveStages[i] = liveStages[i] || []).push(st); }
+
+function buildTabs() {
+  var nav = $('#tabs');
+  nav.innerHTML = '';
+  PAGE_NAMES.forEach(function (n, i) {
+    var b = document.createElement('button');
+    b.innerHTML = '<em>' + (i < 10 ? '0' + i : i) + '</em>' + n;
+    b.addEventListener('click', function () { go(i); });
+    nav.appendChild(b);
+  });
+}
+
+function go(i) {
+  cur = Math.max(0, Math.min(PAGE_NAMES.length - 1, i));
+  if (window.__kpClose) window.__kpClose();
+  $$('.page').forEach(function (p, k) { p.classList.toggle('on', k === cur); });
+  $$('#tabs button').forEach(function (b, k) { b.classList.toggle('on', k === cur); });
+  $('#prev').disabled = cur === 0;
+  $('#next').disabled = cur === PAGE_NAMES.length - 1;
+  if (cur === 0) initHero();
+  if (cur === 1) { if (!buildAxis.done) { buildAxis(); buildAxis.done = 1; } setStation(state.cur); }
+  if (cur === 2) { initH2(); initToolTab(); }
+  if (cur === 3) initH3();
+  if (cur === 4) drawCity();
+  if (cur === 5) initQuiz();
+  var arr = liveStages[cur] || [];
+  arr.forEach(function (st) { if (st && st.resize) setTimeout(function () { st.resize(); }, 60); });
+  document.title = '第一单元 史前时期 · ' + PAGE_NAMES[cur];
+}
+
+/* ---------- 主循环 ---------- */
+var lastT = 0;
+function frame(t) {
+  var dt = lastT ? Math.min(0.06, (t - lastT) / 1000) : 0.016;
+  lastT = t;
+  if (TEXWAIT.length) syncTexWait();
+  var arr = liveStages[cur] || [];
+  arr.forEach(function (st) {
+    if (st.auto) { st.yaw += dt * (st.rotSpeed || 0.22); st.dirty = true; }
+    if (st.dirty) { st.render(); st.dirty = false; }
+  });
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 启动 ---------- */
+function boot() {
+  buildTabs();
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+  });
+  $$('.lg-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { setLegend(+b.dataset.lg); });
+  });
+  ['c-step0', 'c-step1', 'c-step2'].forEach(function (id, i) {
+    $('#' + id).addEventListener('click', function () {
+      cityStep = i;
+      ['c-step0', 'c-step1', 'c-step2'].forEach(function (x, j) {
+        $('#' + x).classList.toggle('on', j === i);
+      });
+      drawCity();
+    });
+  });
+  window.addEventListener('resize', function () {
+    if (cur === 1) drawMap();
+    if (cur === 4) drawCity();
+  });
+  go(0);
+  requestAnimationFrame(frame);
+}
+/* ---------- 考点：点开答案 · 跳到证据 ---------- */
+function kpAct(a) {
+  if (!a) return;
+  var m = a.split(':');
+  if (m[0] === 'st') { go(1); setStation(+m[1]); }
+  else if (m[0] === 'roof') {
+    go(2);
+    setTimeout(function () {
+      $$('[data-act="roof"]').forEach(function (b) {
+        if (b.textContent.indexOf('恢复') < 0) b.click();
+      });
+    }, 160);
+  }
+  else if (m[0] === 'art') { go(3); pickArt(+m[1]); }
+  else if (m[0] === 'step') { go(4); setTimeout(function () { $('#c-step' + m[1]).click(); }, 160); }
+  else if (m[0] === 'page') { go(+m[1]); }
+}
+function kpCount() {
+  var n = $$('.kp li.done').length;
+  $$('.kp-n').forEach(function (el) { el.textContent = n + '/' + $$('.kp li').length; });
+}
+(function () {
+  var pop = document.createElement('div');
+  pop.className = 'kp-pop'; pop.id = 'kp-pop';
+  pop.innerHTML = '<div class="tt" id="kp-tt"></div><div id="kp-tx"></div>' +
+    '<a class="go" id="kp-go">查看证据 →</a>';
+  document.body.appendChild(pop);
+  var cur = null;
+  function place(li) {
+    var r = li.getBoundingClientRect();
+    var pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = Math.min(Math.max(12, r.left + r.width / 2 - pw / 2), innerWidth - pw - 12);
+    var above = r.top - ph - 10;
+    var top = above > 8 ? above : r.bottom + 10;
+    pop.classList.toggle('up', above <= 8);
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    pop.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+  }
+  function close() {
+    pop.classList.remove('on');
+    if (cur) cur.classList.remove('open');
+    cur = null;
+  }
+  window.__kpClose = close;
+  document.addEventListener('click', function (e) {
+    var li = e.target && e.target.closest ? e.target.closest('.kp li') : null;
+    if (li) {
+      e.stopPropagation();
+      if (cur === li) { close(); return; }
+      if (cur) cur.classList.remove('open');
+      cur = li; li.classList.add('open');
+      $('#kp-tt').textContent = li.querySelector('em').textContent + ' · ' + li.getAttribute('data-tt');
+      $('#kp-tx').innerHTML = li.getAttribute('data-k');
+      var g = li.getAttribute('data-go');
+      var ge = $('#kp-go');
+      ge.style.display = g ? 'inline-block' : 'none';
+      ge.onclick = function (ev) { ev.stopPropagation(); kpAct(g); close(); };
+      pop.classList.add('on');
+      place(li);
+      if (!li.classList.contains('done')) { li.classList.add('done'); kpCount(); }
+      return;
+    }
+    if (pop.classList.contains('on') && !(e.target.closest && e.target.closest('#kp-pop'))) close();
+  }, true);
+  window.addEventListener('resize', function () { if (cur) place(cur); });
+})();
+document.getElementById('kp-toggle').addEventListener('click', function () {
+  if (window.__kpClose) window.__kpClose();
+  var off = document.body.classList.toggle('nokp');
+  this.classList.toggle('on', !off);
+  this.textContent = off ? '考点·隐' : '考点';
+});
+boot();
+</script>
+</body>
+</html>
