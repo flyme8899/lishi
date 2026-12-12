@@ -1879,5 +1879,63 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
 })();
 
 </script>
+
+<style id="content-font-fixes">
+  #p5 .ba-timeline{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:8px 17px 0!important;flex:none!important;justify-content:initial!important;}
+  #p5 .ba-timeline div{grid-template-columns:30px 1fr!important;gap:5px!important;padding:3px 0!important;}
+  #p5 .ba-timeline b,#p5 .ba-timeline span{font-size:13px!important;}
+  </style>
+<script id="content-font-floor">
+(function(){
+  var FLOOR = 10.5;
+  var applying = false;
+  function apply(){
+    if (applying) return;
+    var c = document.getElementById('canvas');
+    if (!c) return;
+    var s = c.getBoundingClientRect().width / 1920;
+    if (!s) return;
+    applying = true;
+    var target = (FLOOR / s).toFixed(2) + 'px';
+    var els = document.querySelectorAll('.page *');
+    var raise = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var hasText = false;
+      for (var j = 0; j < el.childNodes.length; j++) {
+        var n = el.childNodes[j];
+        if (n.nodeType === 3 && n.textContent.trim().length) { hasText = true; break; }
+      }
+      if (!hasText) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      if (!el.dataset.ufsOrig) el.dataset.ufsOrig = cs.fontSize;
+      var fs = parseFloat(el.dataset.ufsOrig);
+      if (fs && fs * s < FLOOR) raise.push(el);
+    }
+    for (var k = 0; k < els.length; k++) {
+      var e = els[k];
+      if (e.dataset.ufsSet === '1' && raise.indexOf(e) < 0) {
+        e.style.fontSize = '';
+        e.dataset.ufsSet = '';
+      }
+    }
+    for (var m = 0; m < raise.length; m++) {
+      raise[m].style.fontSize = target;
+      raise[m].dataset.ufsSet = '1';
+    }
+    applying = false;
+  }
+  var timer;
+  function schedule(){ clearTimeout(timer); timer = setTimeout(apply, 90); }
+  window.addEventListener('resize', schedule);
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.addEventListener('click', schedule); });
+  var root = document.getElementById('canvas') || document.body;
+  new MutationObserver(schedule).observe(root, {subtree:true, attributes:true, attributeFilter:['class'], childList:true});
+  setTimeout(apply, 300);
+})();
+</script>
 </body>
 </html>

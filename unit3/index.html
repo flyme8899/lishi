@@ -1880,5 +1880,72 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   drawEH(); drawSilk(); renderSilkRoute(); renderCulture(0);
 })();
 </script>
+
+<style id="content-font-fixes">
+  #p3 .p3-conclusion-footer{position:absolute;left:30px;right:30px;bottom:4px;margin:0!important;padding:5px 0 0!important;border-top:1px dashed rgba(199,180,147,.7);font-size:15.5px!important;line-height:1.45!important;color:#6b6256!important;background:transparent!important;z-index:6;}
+  #p3 .chain-compare{padding:8px 10px!important;}
+  #p3 .cmp-row{padding:3px 0!important;}
+  #p3 .cmp-thread{margin-top:5px!important;padding-top:4px!important;gap:3px!important;}
+  #p3 .cmp-summary{margin-top:4px!important;padding:4px 6px!important;}
+  #p3 .cmp-warn{margin-top:2px!important;}
+  #p3 .cmp-quote{margin-top:4px!important;padding:3px 0 3px 8px!important;}
+  </style>
+<script id="content-font-floor">
+(function(){
+  function detachP3Conclusion(){
+    var p = document.querySelector('#p3 .chain-compare > p');
+    if (p) { p.className = 'p3-conclusion-footer'; document.getElementById('p3').appendChild(p); }
+  }
+  detachP3Conclusion();
+  var FLOOR = 10.5;
+  var applying = false;
+  function apply(){
+    if (applying) return;
+    var c = document.getElementById('canvas');
+    if (!c) return;
+    var s = c.getBoundingClientRect().width / 1920;
+    if (!s) return;
+    applying = true;
+    var target = (FLOOR / s).toFixed(2) + 'px';
+    var els = document.querySelectorAll('.page *');
+    var raise = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var hasText = false;
+      for (var j = 0; j < el.childNodes.length; j++) {
+        var n = el.childNodes[j];
+        if (n.nodeType === 3 && n.textContent.trim().length) { hasText = true; break; }
+      }
+      if (!hasText) continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) continue;
+      if (!el.dataset.ufsOrig) el.dataset.ufsOrig = cs.fontSize;
+      var fs = parseFloat(el.dataset.ufsOrig);
+      if (fs && fs * s < FLOOR) raise.push(el);
+    }
+    for (var k = 0; k < els.length; k++) {
+      var e = els[k];
+      if (e.dataset.ufsSet === '1' && raise.indexOf(e) < 0) {
+        e.style.fontSize = '';
+        e.dataset.ufsSet = '';
+      }
+    }
+    for (var m = 0; m < raise.length; m++) {
+      raise[m].style.fontSize = target;
+      raise[m].dataset.ufsSet = '1';
+    }
+    applying = false;
+  }
+  var timer;
+  function schedule(){ clearTimeout(timer); timer = setTimeout(apply, 90); }
+  window.addEventListener('resize', schedule);
+  document.querySelectorAll('#tabs button').forEach(function(b){ b.addEventListener('click', schedule); });
+  var root = document.getElementById('canvas') || document.body;
+  new MutationObserver(schedule).observe(root, {subtree:true, attributes:true, attributeFilter:['class'], childList:true});
+  setTimeout(apply, 300);
+})();
+</script>
 </body>
 </html>
