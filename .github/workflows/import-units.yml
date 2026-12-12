@@ -1,0 +1,38 @@
+name: Import units from CDN
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-units.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download single-file decks
+        run: |
+          mkdir -p unit4
+          curl -L --fail --retry 3 --retry-delay 2 -o unit1/index.html "https://aka.doubaocdn.com/s/hNp7hAUJCD"
+          curl -L --fail --retry 3 --retry-delay 2 -o unit2/index.html "https://aka.doubaocdn.com/s/K9GUjQpgJl"
+          curl -L --fail --retry 3 --retry-delay 2 -o unit4/index.html "https://aka.doubaocdn.com/s/6xNX6lskKr"
+          curl -L --fail --retry 3 --retry-delay 2 -o unit1/preview.jpg "https://aka.doubaocdn.com/s/K8K3CM7ODU"
+          curl -L --fail --retry 3 --retry-delay 2 -o unit2/preview.jpg "https://aka.doubaocdn.com/s/4kIcn3xUs4"
+          curl -L --fail --retry 3 --retry-delay 2 -o unit4/preview.jpg "https://aka.doubaocdn.com/s/Te20d3eqfs"
+
+      - name: Commit imported files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add unit1/index.html unit1/preview.jpg unit2/index.html unit2/preview.jpg unit4/index.html unit4/preview.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update unit 1/2 and add unit 4"
+          git push
