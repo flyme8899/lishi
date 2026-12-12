@@ -1,3 +1,4 @@
+# trigger font sync
 name: Sync unit font update
 on:
   push:
