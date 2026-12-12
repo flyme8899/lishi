@@ -1882,7 +1882,22 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
 </script>
 
 <style id="content-font-fixes">
-  #p3 .p3-conclusion-footer{position:absolute;left:30px;right:30px;bottom:4px;margin:0!important;padding:5px 0 0!important;border-top:1px dashed rgba(199,180,147,.7);font-size:15.5px!important;line-height:1.45!important;color:#6b6256!important;background:transparent!important;z-index:6;}
+  #p3 .p3-footer{position:absolute;left:30px;right:27%;bottom:6px;border-top:1px dashed rgba(199,180,147,.7);padding:2px 10px 1px;background:#f7f2e7;border-radius:6px;z-index:8;}
+  #p3 .p3-footer-main,#p3 .p3-footer-concl{display:block;margin:0!important;padding:0!important;border:0!important;background:transparent!important;font-size:10.5px!important;line-height:1.0!important;}
+  #p3 .p3-footer-main{color:var(--bronze)!important;margin-bottom:2px!important;}
+  #p3 .p3-footer-concl{color:#6b6256!important;}
+  #p5 .eh-art-copy{width:38%!important;}
+
+  /* p5 dense cards: 10.4px body, keep card content visible */
+  #p5 .silk-info, #p5 .silk-info *, #p5 .silk-exchange, #p5 .silk-exchange *{font-size:14.77px!important;line-height:1.45!important;}
+  #p5 .silk-info h3, #p5 .silk-exchange h3{font-size:19px!important;line-height:1.2!important;}
+  #p5 .culture-intro, #p5 .culture-intro *, #p5 .culture-detail, #p5 .culture-detail *{font-size:14.77px!important;line-height:1.45!important;}
+  #p5 .culture-intro h3, #p5 .culture-detail h3{font-size:19px!important;line-height:1.2!important;}
+  #p5 .silk-grid{grid-template-columns:1fr 600px!important;}
+  #p5 .culture-grid{grid-template-columns:420px 1fr!important;}
+  #p5 .culture-left{grid-template-rows:130px 1fr!important;}
+  #p5 .cd-note{position:relative;top:-4px;}
+  #p3 .cd-note{margin-top:2px!important;padding-top:4px!important;position:relative!important;top:-9px!important;}
   #p3 .chain-compare{padding:8px 10px!important;}
   #p3 .cmp-row{padding:3px 0!important;}
   #p3 .cmp-thread{margin-top:5px!important;padding-top:4px!important;gap:3px!important;}
@@ -1892,11 +1907,22 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   </style>
 <script id="content-font-floor">
 (function(){
-  function detachP3Conclusion(){
-    var p = document.querySelector('#p3 .chain-compare > p');
-    if (p) { p.className = 'p3-conclusion-footer'; document.getElementById('p3').appendChild(p); }
+  function detachP3Footer(){
+    var page = document.getElementById('p3'); if (!page) return;
+    var old = page.querySelector('.p3-footer'); if (old) old.remove();
+    var main = page.querySelector('.cmp-mainline');
+    var p = page.querySelector('.p3-conclusion-footer') || (function(){
+      var a = page.querySelectorAll('.chain-compare > p');
+      for (var i=0;i<a.length;i++) if (a[i].textContent.indexOf('结论')>=0) return a[i];
+      return null;
+    })();
+    if (!main && !p) return;
+    var f = document.createElement('div'); f.className = 'p3-footer';
+    if (main) { main.className = 'p3-footer-main'; f.appendChild(main); }
+    if (p) { p.className = 'p3-footer-concl'; f.appendChild(p); }
+    page.appendChild(f);
   }
-  detachP3Conclusion();
+  detachP3Footer();
   var FLOOR = 10.5;
   var applying = false;
   function apply(){
@@ -1906,11 +1932,13 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     var s = c.getBoundingClientRect().width / 1920;
     if (!s) return;
     applying = true;
-    var target = (FLOOR / s).toFixed(2) + 'px';
+    var target = Math.min(FLOOR / s, 14.8).toFixed(2) + 'px';
     var els = document.querySelectorAll('.page *');
     var raise = [];
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      var pg = el.closest ? el.closest('.page') : null;
+      var floor = FLOOR;
       var hasText = false;
       for (var j = 0; j < el.childNodes.length; j++) {
         var n = el.childNodes[j];
@@ -1923,7 +1951,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
       if (r.width < 2 || r.height < 2) continue;
       if (!el.dataset.ufsOrig) el.dataset.ufsOrig = cs.fontSize;
       var fs = parseFloat(el.dataset.ufsOrig);
-      if (fs && fs * s < FLOOR) raise.push(el);
+      if (fs && fs * s < floor) { el.dataset.ufsFloor = floor; raise.push(el); }
     }
     for (var k = 0; k < els.length; k++) {
       var e = els[k];
@@ -1933,7 +1961,8 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
       }
     }
     for (var m = 0; m < raise.length; m++) {
-      raise[m].style.fontSize = target;
+      var fl = parseFloat(raise[m].dataset.ufsFloor || FLOOR);
+      raise[m].style.fontSize = Math.min(fl / s, 14.8).toFixed(2) + 'px';
       raise[m].dataset.ufsSet = '1';
     }
     applying = false;
