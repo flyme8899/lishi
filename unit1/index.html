@@ -372,7 +372,7 @@
   --p5-paper:#F3EBDC; --p5-surface:#FFFBF2; --p5-ink:#211C16; --p5-ink2:#5C503F; --p5-ink3:#8C7D67;
   --p5-line:#D8C8AE; --p5-red:#A8402D; --p5-gold:#C6A15B; --p5-green:#4E6B52;
   --p5-sans:"PingFang SC","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif; --p5-serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
-  position:absolute; inset:0; display:none; flex-direction:column; padding:18px 28px 22px; top:58px;
+  position:absolute; inset:0; display:none; flex-direction:column; padding:18px 28px 22px; top:var(--nav-h)!important;
   color:var(--p5-ink); font-family:var(--p5-sans); overflow:hidden;
   background:
     radial-gradient(1200px 480px at 78% -10%, rgba(198,161,91,.14), transparent 62%),
@@ -482,20 +482,202 @@
   #p5 .rv-compare{font-size:11.8px;} #p5 .rv-compare th,#p5 .rv-compare td{padding:6px 8px;}
 }
 </style>
+
+<style id="unified-nav-style">
+/* ===== 统一导航：四个单元共用 ===== */
+.nav{
+  flex:none!important;
+  display:grid!important;
+  align-items:center!important;
+  background:linear-gradient(180deg,#243129 0%,#1C261F 100%)!important;
+  border-bottom:1px solid rgba(198,161,91,.30)!important;
+  box-shadow:0 1px 0 rgba(0,0,0,.18)!important;
+  position:relative!important;
+  z-index:40!important;
+  color:#F4EBDD!important;
+}
+.nav .brand{
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  flex:none!important;
+}
+.nav .brand .logo{
+  flex:none!important;
+  display:grid!important;
+  place-items:center!important;
+  background:#C6A15B!important;
+  color:#1C261F!important;
+  font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+}
+.nav .brand h1,
+.nav .brand b{
+  margin:0!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  letter-spacing:.6px!important;
+  color:#F4EBDD!important;
+  white-space:nowrap!important;
+}
+.nav .brand small{display:none!important;}
+.nav .tabs{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+}
+.nav .tabs::-webkit-scrollbar{display:none!important;}
+.nav .tabs button{
+  flex:none!important;
+  border:0!important;
+  background:transparent!important;
+  color:#C9BDAA!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  font-weight:500!important;
+  line-height:1!important;
+  letter-spacing:.2px!important;
+  white-space:nowrap!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease!important;
+}
+.nav .tabs button:hover{
+  background:rgba(255,255,255,.08)!important;
+  color:#F4EBDD!important;
+}
+.nav .tabs button.on,
+.nav .tabs button[aria-selected="true"]{
+  background:#C6A15B!important;
+  color:#1C261F!important;
+  font-weight:700!important;
+}
+.nav .tabs button em{display:none!important;}
+.nav .pager{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  margin:0!important;
+  color:#C9BDAA!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  letter-spacing:.2px!important;
+}
+.nav .pager button{
+  border:1px solid rgba(198,161,91,.42)!important;
+  background:rgba(255,255,255,.03)!important;
+  color:#E8DCC7!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  line-height:1!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-shadow:none!important;
+}
+.nav .pager button:hover{background:rgba(198,161,91,.16)!important;}
+.nav .pager button:disabled{opacity:.35!important;cursor:default!important;}
+.nav .pager #kp-toggle{
+  width:auto!important;
+  letter-spacing:.5px!important;
+}
+.nav .pager #kp-toggle.on{
+  background:#A8402D!important;
+  border-color:#A8402D!important;
+  color:#fff!important;
+}
+.nav .pager #prev,
+.nav .pager #next{
+  line-height:1!important;
+  padding-bottom:2px!important;
+}
+.nav .pager #pager{
+  display:inline-block!important;
+  text-align:center!important;
+  font-variant-numeric:tabular-nums!important;
+  letter-spacing:1px!important;
+  color:#C9BDAA!important;
+}
+
+/* 单元 1/2：随视口缩放，与 1920 设计稿同比例 */
+:root{--nav-h:clamp(56px,5.4167vw,104px);}
+.nav{
+  height:var(--nav-h)!important;
+  grid-template-columns:clamp(300px,21.875vw,420px) minmax(0,1fr) clamp(210px,15.36vw,295px)!important;
+  gap:clamp(10px,1.15vw,22px)!important;
+  padding:0 clamp(18px,1.875vw,36px)!important;
+}
+.nav .brand{gap:clamp(9px,.9vw,17px)!important;}
+.nav .brand .logo{
+  width:clamp(36px,2.8125vw,54px)!important;
+  height:clamp(36px,2.8125vw,54px)!important;
+  border-radius:clamp(6px,.52vw,10px)!important;
+  font-size:clamp(21px,1.615vw,31px)!important;
+}
+.nav .brand h1,.nav .brand b{font-size:clamp(16px,1.25vw,24px)!important;}
+.nav .tabs{gap:clamp(3px,.31vw,6px)!important;}
+.nav .tabs button{
+  height:clamp(34px,2.604vw,50px)!important;
+  padding:0 clamp(11px,.9375vw,18px)!important;
+  border-radius:clamp(6px,.52vw,10px)!important;
+  font-size:clamp(12px,.9375vw,18px)!important;
+}
+.nav .pager{
+  gap:clamp(6px,.47vw,9px)!important;
+  font-size:clamp(11px,.885vw,17px)!important;
+}
+.nav .pager button{
+  height:clamp(30px,2.344vw,45px)!important;
+  min-width:clamp(30px,2.344vw,45px)!important;
+  padding:0 clamp(7px,.625vw,12px)!important;
+  border-radius:clamp(6px,.52vw,10px)!important;
+  font-size:clamp(11px,.885vw,17px)!important;
+}
+.nav .pager #kp-toggle{
+  padding:0 clamp(10px,.885vw,17px)!important;
+  font-size:clamp(11px,.833vw,16px)!important;
+}
+.nav .pager #prev,.nav .pager #next{font-size:clamp(16px,1.2vw,23px)!important;}
+.nav .pager #pager{min-width:clamp(48px,3.7vw,71px)!important;}
+@media (max-width:900px){
+  :root{--nav-h:64px;}
+  .nav{grid-template-columns:auto minmax(0,1fr) auto!important;gap:8px!important;padding:0 12px!important;}
+  .nav .brand{gap:8px!important;}
+  .nav .brand h1,.nav .brand b{font-size:14px!important;max-width:170px!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+  .nav .brand .logo{width:30px!important;height:30px!important;font-size:18px!important;border-radius:6px!important;}
+  .nav .tabs{justify-content:flex-start!important;}
+  .nav .tabs button{font-size:11.5px!important;padding:0 8px!important;height:31px!important;}
+  .nav .pager #pager{display:none!important;}
+  .nav .pager #kp-toggle{padding:0 9px!important;}
+}
+</style>
 </head>
 <body>
 <div class="app">
-  <header class="nav">
+    <header class="nav">
     <div class="brand"><span class="logo">史</span><h1>第一单元 史前时期</h1></div>
     <nav class="tabs" id="tabs">
-      <button data-i="0" aria-selected="true">H0 单元首页</button>
-      <button data-i="1" aria-selected="false">H1 时空定位</button>
-      <button data-i="2" aria-selected="false">H2 南北农耕</button>
-      <button data-i="3" aria-selected="false">H3 器物馆</button>
-      <button data-i="4" aria-selected="false">H4 文明曙光</button>
-      <button data-i="5" aria-selected="false">05 文明图鉴</button>
+      <button data-i="0" class="on" aria-selected="true">单元首页</button>
+      <button data-i="1" aria-selected="false">时空定位</button>
+      <button data-i="2" aria-selected="false">南北农耕</button>
+      <button data-i="3" aria-selected="false">器物馆</button>
+      <button data-i="4" aria-selected="false">文明曙光</button>
+      <button data-i="5" aria-selected="false">文明图鉴</button>
     </nav>
-    <div class="pager"><button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button><button id="prev">‹</button><button id="next">›</button></div>
+    <div class="pager">
+      <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
+      <button id="prev" title="上一页">‹</button>
+      <span id="pager">00 / 05</span>
+      <button id="next" title="下一页">›</button>
+    </div>
   </header>
 
   <main class="pages">
@@ -2878,7 +3060,7 @@ function initToolTab() {
 
 /* ---------- 路由 ---------- */
 var cur = 0;
-var PAGE_NAMES = ['首页', '时空定位', '南北农耕', '器物馆', '文明曙光', '文明图鉴'];
+var PAGE_NAMES = ['单元首页', '时空定位', '南北农耕', '器物馆', '文明曙光', '文明图鉴'];
 var liveStages = {};
 
 function reg(i, st) { if (!st) return; (liveStages[i] = liveStages[i] || []).push(st); }
@@ -2888,7 +3070,9 @@ function buildTabs() {
   nav.innerHTML = '';
   PAGE_NAMES.forEach(function (n, i) {
     var b = document.createElement('button');
-    b.innerHTML = '<em>' + (i < 10 ? '0' + i : i) + '</em>' + n;
+    b.textContent = n;
+    b.setAttribute('data-i', i);
+    b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
     b.addEventListener('click', function () { go(i); });
     nav.appendChild(b);
   });
@@ -2898,9 +3082,10 @@ function go(i) {
   cur = Math.max(0, Math.min(PAGE_NAMES.length - 1, i));
   if (window.__kpClose) window.__kpClose();
   $$('.page').forEach(function (p, k) { p.classList.toggle('on', k === cur); });
-  $$('#tabs button').forEach(function (b, k) { b.classList.toggle('on', k === cur); });
+  $$('#tabs button').forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
   $('#prev').disabled = cur === 0;
   $('#next').disabled = cur === PAGE_NAMES.length - 1;
+  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 05';
   if (cur === 0 && $('#hero-canvas')) initHero();
   if (cur === 1) { if (!buildAxis.done) { buildAxis(); buildAxis.done = 1; } setStation(state.cur); }
   if (cur === 2) { initH2(); initToolTab(); }

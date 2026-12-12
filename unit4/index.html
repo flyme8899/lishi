@@ -58,7 +58,7 @@
   .pager #kp-toggle.on{background:var(--red);border-color:var(--red);color:#fff;}
 
   /* ============ 页面骨架 ============ */
-  .page{position:absolute;inset:74px 0 0;z-index:2;display:none;flex-direction:column;
+  .page{position:absolute;inset:104px 0 0;z-index:2;display:none;flex-direction:column;
     gap:14px;padding:18px 30px 22px;}
   .page.on{display:flex;}
   .bar{height:54px;flex:none;display:flex;align-items:baseline;gap:12px;position:relative;}
@@ -475,7 +475,7 @@
   .culture-world b{color:var(--bronze);}
 
   /* ============ 考点面板 ============ */
-  #kp-panel{position:absolute;z-index:20;top:74px;right:0;bottom:0;width:392px;padding:24px 24px 26px;
+  #kp-panel{position:absolute;z-index:20;top:104px;right:0;bottom:0;width:392px;padding:24px 24px 26px;
     background:linear-gradient(180deg,rgba(30,24,17,.985),rgba(23,18,13,.985));color:#EFE2CB;
     transform:translateX(104%);transition:transform .28s ease;overflow:auto;border-left:1px solid rgba(198,161,91,.3);}
   #kp-panel.open{transform:none;}
@@ -810,27 +810,186 @@
   .blend-flow i{font-style:normal;text-align:center;font-size:14px;color:var(--bronze);}
 
 </style>
+
+<style id="unified-nav-style">
+/* ===== 统一导航：四个单元共用 ===== */
+.nav{
+  flex:none!important;
+  display:grid!important;
+  align-items:center!important;
+  background:linear-gradient(180deg,#243129 0%,#1C261F 100%)!important;
+  border-bottom:1px solid rgba(198,161,91,.30)!important;
+  box-shadow:0 1px 0 rgba(0,0,0,.18)!important;
+  position:relative!important;
+  z-index:40!important;
+  color:#F4EBDD!important;
+}
+.nav .brand{
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  flex:none!important;
+}
+.nav .brand .logo{
+  flex:none!important;
+  display:grid!important;
+  place-items:center!important;
+  background:#C6A15B!important;
+  color:#1C261F!important;
+  font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+}
+.nav .brand h1,
+.nav .brand b{
+  margin:0!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  font-weight:700!important;
+  line-height:1.2!important;
+  letter-spacing:.6px!important;
+  color:#F4EBDD!important;
+  white-space:nowrap!important;
+}
+.nav .brand small{display:none!important;}
+.nav .tabs{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:none!important;
+}
+.nav .tabs::-webkit-scrollbar{display:none!important;}
+.nav .tabs button{
+  flex:none!important;
+  border:0!important;
+  background:transparent!important;
+  color:#C9BDAA!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  font-weight:500!important;
+  line-height:1!important;
+  letter-spacing:.2px!important;
+  white-space:nowrap!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:background .18s ease,color .18s ease!important;
+}
+.nav .tabs button:hover{
+  background:rgba(255,255,255,.08)!important;
+  color:#F4EBDD!important;
+}
+.nav .tabs button.on,
+.nav .tabs button[aria-selected="true"]{
+  background:#C6A15B!important;
+  color:#1C261F!important;
+  font-weight:700!important;
+}
+.nav .tabs button em{display:none!important;}
+.nav .pager{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  margin:0!important;
+  color:#C9BDAA!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  letter-spacing:.2px!important;
+}
+.nav .pager button{
+  border:1px solid rgba(198,161,91,.42)!important;
+  background:rgba(255,255,255,.03)!important;
+  color:#E8DCC7!important;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif!important;
+  line-height:1!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-shadow:none!important;
+}
+.nav .pager button:hover{background:rgba(198,161,91,.16)!important;}
+.nav .pager button:disabled{opacity:.35!important;cursor:default!important;}
+.nav .pager #kp-toggle{
+  width:auto!important;
+  letter-spacing:.5px!important;
+}
+.nav .pager #kp-toggle.on{
+  background:#A8402D!important;
+  border-color:#A8402D!important;
+  color:#fff!important;
+}
+.nav .pager #prev,
+.nav .pager #next{
+  line-height:1!important;
+  padding-bottom:2px!important;
+}
+.nav .pager #pager{
+  display:inline-block!important;
+  text-align:center!important;
+  font-variant-numeric:tabular-nums!important;
+  letter-spacing:1px!important;
+  color:#C9BDAA!important;
+}
+
+/* 单元 3/4：1920×1080 设计稿尺寸，与 1/2 的视口缩放同比例 */
+.nav{
+  height:104px!important;
+  grid-template-columns:420px minmax(0,1fr) 295px!important;
+  gap:22px!important;
+  padding:0 36px!important;
+}
+.nav .brand{gap:17px!important;}
+.nav .brand .logo{
+  width:54px!important;
+  height:54px!important;
+  border-radius:10px!important;
+  font-size:31px!important;
+}
+.nav .brand h1,.nav .brand b{font-size:24px!important;}
+.nav .tabs{gap:6px!important;}
+.nav .tabs button{
+  height:50px!important;
+  padding:0 18px!important;
+  border-radius:10px!important;
+  font-size:18px!important;
+}
+.nav .pager{gap:9px!important;font-size:17px!important;}
+.nav .pager button{
+  height:45px!important;
+  min-width:45px!important;
+  padding:0 12px!important;
+  border-radius:10px!important;
+  font-size:17px!important;
+}
+.nav .pager #kp-toggle{padding:0 17px!important;font-size:16px!important;}
+.nav .pager #prev,.nav .pager #next{font-size:23px!important;}
+.nav .pager #pager{min-width:71px!important;}
+</style>
 </head>
 <body>
 <div id="viewport">
   <div id="canvas">
-    <header class="nav">
-      <div class="brand"><span class="logo">晋</span><div><b>第四单元 三国两晋南北朝</b><small>政权分立与民族交融</small></div></div>
-      <nav class="tabs" id="tabs">
-        <button data-i="0" class="on">00 首页</button>
-        <button data-i="1">01 时空定位</button>
-        <button data-i="2">02 三国鼎立</button>
-        <button data-i="3">03 西晋·内迁</button>
-        <button data-i="4">04 东晋南朝</button>
-        <button data-i="5">05 北朝·文化</button>
-      </nav>
-      <div class="pager">
-        <button id="kp-toggle" class="on" title="显示/隐藏本页考点">考点</button>
-        <button id="prev" title="上一页">‹</button>
-        <span id="pager">00 / 05</span>
-        <button id="next" title="下一页">›</button>
-      </div>
-    </header>
+      <header class="nav">
+    <div class="brand"><span class="logo">晋</span><h1>第四单元 三国两晋南北朝</h1></div>
+    <nav class="tabs" id="tabs">
+      <button data-i="0" class="on" aria-selected="true">单元首页</button>
+      <button data-i="1" aria-selected="false">时空定位</button>
+      <button data-i="2" aria-selected="false">三国鼎立</button>
+      <button data-i="3" aria-selected="false">西晋·内迁</button>
+      <button data-i="4" aria-selected="false">东晋南朝</button>
+      <button data-i="5" aria-selected="false">北朝·文化</button>
+    </nav>
+    <div class="pager">
+      <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
+      <button id="prev" title="上一页">‹</button>
+      <span id="pager">00 / 05</span>
+      <button id="next" title="下一页">›</button>
+    </div>
+  </header>
 
     <main id="pages">
       <!-- ================= 00 首页 ================= -->
@@ -1132,7 +1291,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   function go(i){
     i=Math.max(0,Math.min(TOTAL-1,i)); cur=i;
     $$('.page').forEach(function(p,k){p.classList.toggle('on',k===i);});
-    $$('#tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i);});
+    $$('#tabs button').forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
     $('#pager').textContent=String(i).padStart(2,'0')+' / 05';
     setKP(i);
     if(i===1) drawP1();
