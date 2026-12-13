@@ -1,17 +1,19 @@
 # 七年级上册历史互动课件
 
-2024 年秋季人教版《中国历史》七年级上册第一至第四单元的六页互动课件。四个单元都做成了**单文件 HTML**，下载后可直接用浏览器打开，不需要安装环境。
+2024 年秋季人教版《中国历史》七年级上册第一至第四单元的六页互动课件。四个单元都能构建为**单文件 HTML**，下载后直接用浏览器打开，不需要安装环境。
 
 仓库地址：<https://github.com/flyme8899/lishi>
 
 ## 单元一览
 
-| 单元 | 内容 | 成品 | 源码 |
+| 单元 | 内容 | 成品（CDN） | 源码 |
 |---|---|---|---|
 | 第一单元 | 史前时期：原始社会与中华文明的起源 | [unit1/index.html](unit1/index.html) | [unit1/source/page.html](unit1/source/page.html) |
 | 第二单元 | 夏商周时期：奴隶制王朝的更替和向封建社会的过渡 | [unit2/index.html](unit2/index.html) | [unit2/source](unit2/source) |
-| 第三单元 | 秦汉时期：统一多民族封建国家的建立和巩固 | [unit3/index.html](unit3/index.html) | 单文件成品 |
-| 第四单元 | 三国两晋南北朝时期：政权分立与民族交融 | [unit4/index.html](unit4/index.html) | 单文件成品 |
+| 第三单元 | 秦汉时期：统一多民族封建国家的建立和巩固 | <https://aka.doubaocdn.com/s/Cqy6pMLjnr> | [unit3/source](unit3/source) |
+| 第四单元 | 三国两晋南北朝时期：政权分立与民族交融 | <https://aka.doubaocdn.com/s/X8dNGJk5fO> | [unit4/source](unit4/source) |
+
+第三、四单元仓库里只保留源码，成品通过上面的 CDN 链接发布。
 
 ## 整合站点
 
@@ -19,14 +21,10 @@
 
 ## 直接使用
 
-- 点击上表“成品”进入文件页，再点 **Download raw file** 下载。
-- 或用 Raw 链接：
-  - 第一单元：<https://raw.githubusercontent.com/flyme8899/lishi/main/unit1/index.html>
-  - 第二单元：<https://raw.githubusercontent.com/flyme8899/lishi/main/unit2/index.html>
-  - 第三单元：<https://raw.githubusercontent.com/flyme8899/lishi/main/unit3/index.html>
-  - 第四单元：<https://raw.githubusercontent.com/flyme8899/lishi/main/unit4/index.html>
+- 第一、二单元：点开 `unit*/index.html`，再点 **Download raw file**。
+- 第三、四单元：直接用上表 CDN 链接。
 - 建议使用电脑浏览器，窗口 1600×900 或 1920×1080，横屏展示。
-- GitHub 不会直接渲染 HTML 页面，下载后用 Chrome / Edge 打开即可。
+- GitHub 不会直接渲染 HTML 页面。
 
 ## 页面预览
 
@@ -50,34 +48,42 @@
 
 ### 第一单元
 
-`unit1/source/page.html` 是源文件，`unit1/source/tex/` 是页面引用的纹理与教学配图。源文件中的图片以 `@image:` 占位，需用内联脚本把图片嵌入后生成 `index.html`。如果只是上课使用，直接打开 `unit1/index.html` 即可。
-
-第 05 页已由互动测评改为教材内容“史前时期 · 文明图鉴”，用古人类演化、原始农耕、文明曙光三个展柜梳理本单元知识。
+`unit1/source/page.html` 是源文件，`unit1/source/tex/` 是页面引用的纹理与教学配图（图片以 `@image:` 占位，需内联后生成成品）。
 
 ### 第二单元
 
-`unit2/source/` 保留了拼装源码：
+`unit2/source/` 保留拼装源码：
 
 ```bash
 cd unit2/source
 python3 build.py
 ```
 
-会生成 `page.html`。最终交付的 `unit2/index.html` 已把图片、样式和脚本全部内联。
+### 第三、四单元
 
-第 05 页已由互动测评改为教材内容“夏商周 · 文明图鉴”，用王朝更替、制度变革、青铜·甲骨·百家三个展柜梳理本单元知识。
+两个单元已由成品反解为可重建的源码，结构相同：
 
-### 第三单元
+```
+unit3/source/
+├── page.html      # 页面模板，图片位置为 @@TEX001@@ 这类占位标记
+├── assets.json    # 占位标记 → tex 文件、MIME 类型；含原成品 sha256
+├── tex/           # 23 张原始素材（第四单元 13 张）
+└── build.py       # 构建脚本
+```
 
-`unit3/index.html` 是已内联图片、样式和脚本的单文件成品，包含秦统一、汉武帝推恩令、东汉兴衰、丝绸之路与秦汉科技文化等互动页面。
+```bash
+cd unit3/source
+python3 build.py     # 生成 unit3/index.html，并自动比对 sha256
+```
 
-### 第四单元
+构建脚本会校验产物哈希；如与原成品不一致会直接报错。
 
-`unit4/index.html` 是已内联图片、样式和脚本的单文件成品，包含三国鼎立、西晋短暂统一、东晋南朝江南开发、北魏孝文帝改革与民族交融、三国两晋南北朝科技文化等互动页面。
+第 05 页均为教材内容“文明图鉴”（第一单元为史前时期，第二单元为夏商周），不是互动测评。
 
 ## 版本记录
 
-- **2026-12-14**：第一、二单元成品回退到 Blender 重建前版本（原程序化 3D 模型，器物馆为民居、器物手写几何）；同轮新增 `portal/index.html` 整合站点源码。
+- **2026-12-14**：第三、四单元反解为源码，仓库只留源码、成品改为 CDN 发布；新增 `portal/index.html` 整合站点源码。
+- **2026-12-14**：第一、二单元回退到 Blender 重建前版本（原程序化 3D 模型）。
 - **2026-12-13**：第一、二单元曾改为 Blender 重建模型（器物馆十件器物、两座民居、沙盘城池），该版成品保留在提交 `c6afcd5`，可随时取回对照。
 
 ## 说明
