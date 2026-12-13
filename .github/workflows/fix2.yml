@@ -13,15 +13,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: rebuild unit2 source
         run: |
-          curl -fL -o unit2/index.html https://aka.doubaocdn.com/s/zOzNU6nj4T
+          curl -fsSL -o unit2/index.html https://raw.githubusercontent.com/flyme8899/lishi/b161e9c6d254116c74f37fd819aa20679f2661d9/unit2/index.html
+          ls -l unit2/index.html
           sha256sum unit2/index.html
           python3 tools/split12.py
           sed -i '/unit2\/source\/page.html/d' .gitignore
+          ls -l unit2/source
       - name: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short | head -20
-          git commit -m "补上第二单元 page.html（解除 gitignore），清理旧源文件" || echo "nothing to commit"
+          git commit -m "补上第二单元 page.html（解除 gitignore），同步图片外置源码" || echo "nothing to commit"
           git push
