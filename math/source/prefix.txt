@@ -1,0 +1,384 @@
+  <script>
+  (function(){
+    'use strict';
+    var NS = 'http://www.w3.org/2000/svg';
+    var M = '−';
+    function $(s, r){ return (r || document).querySelector(s); }
+    function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+    function el(tag, attrs){
+      var e = document.createElementNS(NS, tag);
+      if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+    function txt(x, y, str, o){
+      o = o || {};
+      var t = el('text', { x: x, y: y, 'text-anchor': o.anchor || 'middle' });
+      t.setAttribute('font-size', o.size || 20);
+      t.setAttribute('fill', o.fill || '#5A5242');
+      if (o.weight) t.setAttribute('font-weight', o.weight);
+      if (o.num !== false) t.setAttribute('font-family', 'Georgia,"Times New Roman",serif');
+      if (o.opacity != null) t.setAttribute('opacity', o.opacity);
+      t.textContent = str;
+      return t;
+    }
+    function line(x1, y1, x2, y2, o){
+      o = o || {};
+      var a = { x1: x1, y1: y1, x2: x2, y2: y2, stroke: o.stroke || '#C7B493', 'stroke-width': o.w || 1.5 };
+      if (o.dash) a['stroke-dasharray'] = o.dash;
+      if (o.cap) a['stroke-linecap'] = o.cap;
+      if (o.opacity != null) a.opacity = o.opacity;
+      return el('line', a);
+    }
+    function rect(x, y, w, h, o){
+      o = o || {};
+      var a = { x: x, y: y, width: w, height: h, fill: o.fill || 'none', stroke: o.stroke || 'none', 'stroke-width': o.w || 1.5 };
+      if (o.rx) a.rx = o.rx;
+      if (o.dash) a['stroke-dasharray'] = o.dash;
+      if (o.opacity != null) a.opacity = o.opacity;
+      return el('rect', a);
+    }
+    function circle(cx, cy, r, o){
+      o = o || {};
+      var a = { cx: cx, cy: cy, r: r, fill: o.fill || '#A8402D', stroke: o.stroke || '#FFFCF4', 'stroke-width': o.w || 2.5 };
+      if (o.opacity != null) a.opacity = o.opacity;
+      return el('circle', a);
+    }
+    function path(d, o){
+      o = o || {};
+      var a = { d: d, fill: o.fill || 'none', stroke: o.stroke || 'none', 'stroke-width': o.w || 2 };
+      if (o.dash) a['stroke-dasharray'] = o.dash;
+      if (o.opacity != null) a.opacity = o.opacity;
+      return el('path', a);
+    }
+    function fmt(v){
+      var s = String(Math.round(v * 1000) / 1000);
+      if (s.indexOf('.') >= 0) s = s.replace(/\.?0+$/, '');
+      if (s === '-0') s = '0';
+      return s.replace('-', M);
+    }
+    function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+    var activeSvg = null;
+    function view(svg, baseW){
+      var r = svg.getBoundingClientRect();
+      var W = baseW || 1800;
+      var H = (r.width > 40 && r.height > 40) ? Math.round(W * r.height / r.width) : Math.round(W * 0.4);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      svg.textContent = '';
+      activeSvg = svg;
+      return { W: W, H: H };
+    }
+    /* ===== 根号：自绘钩与横线（不依赖字体里的根号字形） ===== */
+    var RADRE = /([√∛])(?:\(([^()]{1,16})\)|((?:\u2212|-)?[0-9][0-9./]{0,10}|[a-zA-Z]))/g;
+    var _mctx = null, _mw = null;
+    function mctx(){
+      if (!_mctx) _mctx = document.createElement('canvas').getContext('2d');
+      return _mctx;
+    }
+    function fontAscent(elm){
+      try {
+        var cs = getComputedStyle(elm);
+        var c = mctx();
+        c.font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' +
+          cs.fontSize + ' ' + (cs.fontFamily || 'serif');
+        var m = c.measureText('国9');
+        if (m.fontBoundingBoxAscent > 0) return m.fontBoundingBoxAscent;
+      } catch (e) {}
+      return null;
+    }
+    function inkAscCanvas(elm, text){
+      try {
+        var cs = getComputedStyle(elm);
+        var c = mctx();
+        c.font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' +
+          cs.fontSize + ' ' + (cs.fontFamily || 'serif');
+        var m = c.measureText(text);
+        if (m.actualBoundingBoxAscent > 0) return m.actualBoundingBoxAscent;
+      } catch (e) {}
+      return null;
+    }
+    function inkTopOffset(elm, text){
+      try {
+        var cs = getComputedStyle(elm);
+        var c = mctx();
+        c.font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' +
+          cs.fontSize + ' ' + (cs.fontFamily || 'serif');
+        var m = c.measureText(text);
+        if (m.fontBoundingBoxAscent > 0 && m.actualBoundingBoxAscent > 0) {
+          return Math.max(0, m.fontBoundingBoxAscent - m.actualBoundingBoxAscent - 0.5);
+        }
+      } catch (e) {}
+      return null;
+    }
+    function keepSpace(str){
+      return String(str).replace(/^ +/, function(m){ return new Array(m.length + 1).join('\u00A0'); })
+        .replace(/ +$/, function(m){ return new Array(m.length + 1).join('\u00A0'); });
+    }
+    function copyOpt(o){
+      var c = {}, k;
+      for (k in o) c[k] = o[k];
+      c.anchor = 'start';
+      return c;
+    }
+    function measureW(str, o){
+      if (!str) return 0;
+      var fs = o.size || 20, w = 0;
+      if (activeSvg) {
+        var t = txt(0, -9999, str, o);
+        activeSvg.appendChild(t);
+        try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+        activeSvg.removeChild(t);
+      }
+      if (!w || !isFinite(w)) {
+        try {
+          var c = mctx();
+          var fam = o.num === false ? (o.font || '"Songti SC","Source Han Serif SC",serif')
+            : 'Georgia,"Times New Roman",serif';
+          c.font = (o.weight || 400) + ' ' + fs + 'px ' + fam;
+          w = c.measureText(str).width;
+        } catch (e2) { w = 0; }
+      }
+      if (!w) w = str.length * fs * 0.56;
+      return w;
+    }
+    /* 一段根号：钩（下折→长斜→顶端）+ 横线，横线正好盖住被开方数 */
+    function inkAscent(str, fs, weight){
+      try {
+        var c = mctx();
+        c.font = (weight || 400) + ' ' + fs + 'px Georgia,"Times New Roman",serif';
+        var m = c.measureText(str);
+        if (m.actualBoundingBoxAscent > 0) return m.actualBoundingBoxAscent;
+      } catch (e) {}
+      return fs * (/^[a-z]/.test(str.replace(/^[\u2212-]/, '')) ? 0.58 : 0.72);
+    }
+    function inkAscSvg(str, o){
+      var fs = (o && o.size) || 20, s = String(str || '');
+      var alpha = /^[a-zA-Z]/.test(s);
+      var asc = inkAscent(s, fs, o && o.weight);
+      if (!alpha) {
+        var floor = s.indexOf('/') >= 0 ? fs * 0.80 : fs * 0.72;
+        if (asc < floor) asc = floor;
+      }
+      return asc;
+    }
+    function radPath(x, y, fs, color, wRad, lower, wTxt, o){
+      var hookW = fs * 0.58, pad = fs * 0.05;
+      var _asc = inkAscSvg(wTxt || '', o || { size: fs });
+      if (/[²³]/.test(wTxt || '')) _asc = Math.max(_asc, fs * 0.92);
+      var barY = y - Math.max(_asc, fs * 0.30) - Math.max(1.6, fs * 0.055);
+      var sw = Math.max(1.2, fs * 0.05);
+      var d = 'M' + x.toFixed(1) + ',' + (y - fs * 0.44).toFixed(1) +
+        ' L' + (x + fs * 0.15).toFixed(1) + ',' + (y - fs * 0.55).toFixed(1) +
+        ' L' + (x + fs * 0.31).toFixed(1) + ',' + (y + fs * 0.10).toFixed(1) +
+        ' L' + (x + hookW).toFixed(1) + ',' + barY.toFixed(1) +
+        ' L' + (x + hookW + sw * 1.6).toFixed(1) + ',' + barY.toFixed(1);
+      var g = el('g', {});
+      g.appendChild(el('path', { d: d, fill: 'none', stroke: color, 'stroke-width': sw,
+        'stroke-linecap': 'butt', 'stroke-linejoin': 'miter' }));
+      g.appendChild(el('line', { x1: (x + hookW + sw * 0.6).toFixed(1), y1: barY.toFixed(1),
+        x2: (x + hookW + pad + wRad).toFixed(1), y2: barY.toFixed(1),
+        stroke: color, 'stroke-width': sw, 'stroke-linecap': 'butt' }));
+      return { g: g, hookW: hookW, pad: pad, barY: barY, sw: sw };
+    }
+    /* 带根号的 SVG 文字：自动排字、画钩、画横线、排根指数 */
+    function rtext(x, y, str, o){
+      o = o || {};
+      var s = String(str);
+      if (s.indexOf('√') < 0 && s.indexOf('∛') < 0) return txt(x, y, s, o);
+      var fs = o.size || 20, color = o.fill || '#5A5242';
+      var hookW = fs * 0.58, pad = fs * 0.05;
+      var segs = [], last = 0, m, total = 0;
+      RADRE.lastIndex = 0;
+      while ((m = RADRE.exec(s))) {
+        if (m.index > last) {
+          var a = keepSpace(s.slice(last, m.index)), wa = measureW(a, o);
+          segs.push({ k: 's', s: a, w: wa }); total += wa;
+        }
+        var rad = m[2] != null ? ('(' + m[2] + ')') : m[3];
+        var wr = measureW(rad, o);
+        segs.push({ k: 'r', s: rad, w: wr, cube: m[1] === '∛' });
+        total += hookW + pad + wr;
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) {
+        var b = keepSpace(s.slice(last)), wb = measureW(b, o);
+        segs.push({ k: 's', s: b, w: wb }); total += wb;
+      }
+      if (!segs.length) return txt(x, y, s, o);
+      var anchor = o.anchor || 'middle';
+      var cur = anchor === 'start' ? x : (anchor === 'end' ? x - total : x - total / 2);
+      var g = el('g', {});
+      if (o.opacity != null) g.setAttribute('opacity', o.opacity);
+      segs.forEach(function(sg){
+        if (sg.k === 's') {
+          g.appendChild(txt(cur, y, sg.s, copyOpt(o)));
+          cur += sg.w;
+        } else {
+          var lower = /^[a-z]/.test(sg.s.replace(/^[\u2212-]/, ''));
+          var r = radPath(cur, y, fs, color, sg.w, lower, sg.s, o);
+          g.appendChild(r.g);
+          if (sg.cube) {
+            g.appendChild(txt(cur + fs * 0.05, r.barY - fs * 0.06, '3',
+              { anchor: 'start', size: Math.round(fs * 0.56), fill: color, weight: o.weight }));
+          }
+          g.appendChild(txt(cur + hookW + pad, y, sg.s, copyOpt(o)));
+          cur += hookW + pad + sg.w;
+        }
+      });
+      return g;
+    }
+    /* HTML 里的根号：字体根号字形换成同款自绘钩 */
+    function hookSvg(){
+      var hv = document.createElementNS(NS, 'svg');
+      hv.setAttribute('class', 'rh');
+      hv.setAttribute('viewBox', '0 0 100 100');
+      hv.setAttribute('preserveAspectRatio', 'none');
+      var hp = document.createElementNS(NS, 'path');
+      hp.setAttribute('d', 'M0,54 L26,44 L52,100 L92,0 L100,0');
+      hp.setAttribute('fill', 'none');
+      hp.setAttribute('stroke', 'currentColor');
+      hp.setAttribute('stroke-width', '1.6');
+      hp.setAttribute('vector-effect', 'non-scaling-stroke');
+      hp.setAttribute('stroke-linejoin', 'miter');
+      hp.setAttribute('stroke-linecap', 'butt');
+      hv.appendChild(hp);
+      return { svg: hv, path: hp };
+    }
+    function fixRadDom(){
+      var root = document.getElementById('canvas');
+      if (!root) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+      var list = [], n;
+      while ((n = walker.nextNode())) list.push(n);
+      var fresh = [];
+      list.forEach(function(node){
+        var p = node.parentNode;
+        if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName)) return;
+        if (p.namespaceURI && p.namespaceURI.indexOf('svg') >= 0) return;
+        if (p.closest && p.closest('.rad')) return;
+        var str = node.nodeValue;
+        if (!str || str.indexOf('√') < 0 && str.indexOf('∛') < 0) return;
+        RADRE.lastIndex = 0;
+        if (!RADRE.test(str)) return;
+        RADRE.lastIndex = 0;
+        var frag = document.createDocumentFragment(), last = 0, m;
+        while ((m = RADRE.exec(str))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(str.slice(last, m.index)));
+          var sp = document.createElement('span');
+          sp.className = 'rad';
+          if (m[1] === '∛') {
+            var ix = document.createElement('i');
+            ix.className = 'rix';
+            ix.textContent = '3';
+            sp.appendChild(ix);
+          }
+          var hk = hookSvg();
+          sp.appendChild(hk.svg);
+          var rd = document.createElement('span');
+          rd.className = 'rb';
+          rd.textContent = m[2] != null ? m[2] : m[3];
+          sp.appendChild(rd);
+          sp.__radRef = { rb: rd, path: hk.path, svg: hk.svg };
+          fresh.push(sp.__radRef);
+          frag.appendChild(sp);
+          last = m.index + m[0].length;
+        }
+        if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+        p.replaceChild(frag, node);
+      });
+      refreshRadMetrics();
+    }
+    /* 用真实基线定位根号横线：先读几何，再统一写样式 */
+    function refreshRadMetrics(){
+      var cvs = document.getElementById('canvas');
+      if (!cvs) return;
+      var box = cvs.getBoundingClientRect();
+      var sc = box.width / 1920;
+      if (!(sc > 0)) sc = 1;
+      var list = $$('.page.on .rad', cvs);
+      var datas = [];
+      list.forEach(function(sp){
+        var it = sp.__radRef;
+        if (!it || !it.rb || !it.svg) return;
+        var b = it.rb;
+        var bs = document.createElement('span');
+        bs.style.cssText = 'display:inline-block;width:0;height:0;padding:0;border:0;';
+        sp.insertBefore(bs, b);
+        var baseY = bs.getBoundingClientRect().bottom;
+        sp.removeChild(bs);
+        var rbTop = b.getBoundingClientRect().top;
+        datas.push({ it: it, fs: parseFloat(getComputedStyle(b).fontSize) || 16,
+          raw: b.textContent || '', ascPx: (baseY - rbTop) / sc });
+      });
+      datas.forEach(function(d){
+        var it = d.it, b = it.rb, fs = d.fs, raw = d.raw;
+        var alpha = /^[a-zA-Z]/.test(raw);
+        var asc = inkAscCanvas(b, raw);
+        if (asc == null) asc = fs * (alpha ? 0.52 : 0.72);
+        if (!alpha) {
+          var floor = raw.indexOf('/') >= 0 ? fs * 0.80 : fs * 0.72;
+          if (asc < floor) asc = floor;
+        }
+        var gap = Math.max(1.5, fs * 0.05);
+        var toBar = d.ascPx - asc - gap;          /* 基线到横线，CSS 像素 */
+        if (!isFinite(toBar)) toBar = fs * 0.78;
+        it.svg.style.height = ((d.ascPx - toBar) + fs * 0.14).toFixed(1) + 'px';
+        b.style.setProperty('--radtop', toBar.toFixed(1) + 'px');
+        var wBar = Math.max(1.1, fs * 0.05);
+        it.path.setAttribute('stroke-width', wBar.toFixed(2));
+        b.style.setProperty('--radw', wBar.toFixed(2) + 'px');
+      });
+    }
+    function fixRadSvg(svg){
+      /* 用自绘钩替换字体根号字形：钩顶折出一小截横线，横线再接过去，不留缝 */
+      if (!svg) return;
+      var texts = Array.prototype.slice.call(svg.querySelectorAll('text'));
+      for (var i = 0; i < texts.length; i++) {
+        var t = texts[i];
+        if (t.__rad) continue;
+        t.__rad = 1;
+        var str = t.textContent || '';
+        if (str.indexOf('√') < 0 && str.indexOf('∛') < 0) continue;
+        RADRE.lastIndex = 0;
+        if (!RADRE.test(str)) continue;
+        var x = parseFloat(t.getAttribute('x') || 0);
+        var y = parseFloat(t.getAttribute('y') || 0);
+        var fs = parseFloat(t.getAttribute('font-size') || 18);
+        var o = {
+          size: fs,
+          fill: t.getAttribute('fill') || '#5A5242',
+          anchor: t.getAttribute('text-anchor') || 'middle',
+          weight: t.getAttribute('font-weight') || null,
+          opacity: t.getAttribute('opacity') || null
+        };
+        if (t.getAttribute('font-family')) o.num = false;
+        var g;
+        try { g = rtext(x, y, str, o); } catch (e) { continue; }
+        var p = t.parentNode;
+        if (!p) continue;
+        p.insertBefore(g, t);
+        p.removeChild(t);
+      }
+    }
+
+    /* 翻页/缩放后重算根号横线位置（本脚本与页面脚本不在同一作用域，用事件驱动） */
+    function scheduleRadFit(){
+      function fitSvg(){
+        try {
+          var pgs = document.querySelectorAll('.page.on svg');
+          for (var i = 0; i < pgs.length; i++) fixRadSvg(pgs[i]);
+        } catch (e) {}
+      }
+      setTimeout(function(){ try { fixRadDom(); } catch (e) {} fitSvg(); try { refreshRadMetrics(); } catch (e) {} }, 60);
+      setTimeout(fitSvg, 260);
+      setTimeout(function(){ try { refreshRadMetrics(); } catch (e) {} }, 260);
+    }
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if (t && t.closest && t.closest('#tabs button,#pg-prev,#pg-next,.cover-btns button')) scheduleRadFit();
+    }, true);
+    document.addEventListener('keydown', function(e){
+      if (/^(ArrowLeft|ArrowRight|PageUp|PageDown|Home|End)$/.test(e.key)) scheduleRadFit();
+    }, true);
+    window.addEventListener('resize', scheduleRadFit);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleRadFit);
+    else scheduleRadFit();
