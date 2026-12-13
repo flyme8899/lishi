@@ -8,10 +8,14 @@
 
 | 单元 | 内容 | 成品 | 源码 |
 |---|---|---|---|
-| 第一单元 | 史前时期：原始社会与中华文明的起源 | [unit1/index.html](unit1/index.html) | [unit1/source](unit1/source) |
+| 第一单元 | 史前时期：原始社会与中华文明的起源 | [unit1/index.html](unit1/index.html) | [unit1/source/page.html](unit1/source/page.html) |
 | 第二单元 | 夏商周时期：奴隶制王朝的更替和向封建社会的过渡 | [unit2/index.html](unit2/index.html) | [unit2/source](unit2/source) |
 | 第三单元 | 秦汉时期：统一多民族封建国家的建立和巩固 | [unit3/index.html](unit3/index.html) | 单文件成品 |
 | 第四单元 | 三国两晋南北朝时期：政权分立与民族交融 | [unit4/index.html](unit4/index.html) | 单文件成品 |
+
+## 整合站点
+
+`portal/index.html` 是全册入口页源码（七上／七下／八上／八下四个学段框架，已做单元与课时入口）。
 
 ## 直接使用
 
@@ -70,6 +74,11 @@ python3 build.py
 ### 第四单元
 
 `unit4/index.html` 是已内联图片、样式和脚本的单文件成品，包含三国鼎立、西晋短暂统一、东晋南朝江南开发、北魏孝文帝改革与民族交融、三国两晋南北朝科技文化等互动页面。
+
+## 版本记录
+
+- **2026-12-14**：第一、二单元成品回退到 Blender 重建前版本（原程序化 3D 模型，器物馆为民居、器物手写几何）；同轮新增 `portal/index.html` 整合站点源码。
+- **2026-12-13**：第一、二单元曾改为 Blender 重建模型（器物馆十件器物、两座民居、沙盘城池），该版成品保留在提交 `c6afcd5`，可随时取回对照。
 
 ## 说明
 
