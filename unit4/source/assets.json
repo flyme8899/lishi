@@ -1,0 +1,70 @@
+{
+ "source_sha256": "f4a2650e54559595f56790fc70acb0d3da152187362e2f672a487f84c433fe15",
+ "assets": [
+  {
+   "tok": "@@TEX001@@",
+   "file": "001.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX002@@",
+   "file": "002.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX003@@",
+   "file": "003.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX004@@",
+   "file": "004.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX005@@",
+   "file": "005.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX006@@",
+   "file": "006.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX007@@",
+   "file": "007.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX008@@",
+   "file": "008.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX009@@",
+   "file": "009.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX010@@",
+   "file": "010.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX011@@",
+   "file": "011.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX012@@",
+   "file": "012.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX013@@",
+   "file": "013.jpg",
+   "mime": "jpeg"
+  }
+ ]
+}

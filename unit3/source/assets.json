@@ -1,0 +1,120 @@
+{
+ "source_sha256": "9c1870cd32c4cb47f472adcaee64495a2b196f936b16d6455c90eb5be3a8174e",
+ "assets": [
+  {
+   "tok": "@@TEX001@@",
+   "file": "001.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX002@@",
+   "file": "002.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX003@@",
+   "file": "003.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX004@@",
+   "file": "004.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX005@@",
+   "file": "005.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX006@@",
+   "file": "006.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX007@@",
+   "file": "007.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX008@@",
+   "file": "008.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX009@@",
+   "file": "009.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX010@@",
+   "file": "010.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX011@@",
+   "file": "011.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX012@@",
+   "file": "012.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX013@@",
+   "file": "013.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX014@@",
+   "file": "014.png",
+   "mime": "png"
+  },
+  {
+   "tok": "@@TEX015@@",
+   "file": "015.png",
+   "mime": "png"
+  },
+  {
+   "tok": "@@TEX016@@",
+   "file": "016.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX017@@",
+   "file": "017.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX018@@",
+   "file": "018.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX019@@",
+   "file": "019.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX020@@",
+   "file": "020.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX021@@",
+   "file": "021.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX022@@",
+   "file": "022.jpg",
+   "mime": "jpeg"
+  },
+  {
+   "tok": "@@TEX023@@",
+   "file": "023.jpg",
+   "mime": "jpeg"
+  }
+ ]
+}
