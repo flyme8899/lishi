@@ -60,6 +60,8 @@ idxpath.write_text("\n".join(idx), encoding="utf-8")
 # ===== 五章六页课件（原成品）挂入站点 =====
 import shutil
 chsrc = glob.glob(str(base.parent / "地理第*课件" / "*六页课件.html"))
+if not chsrc:  # 在仓库里：五章源课件放在 source/decks/
+    chsrc = glob.glob(str(base / "decks" / "*.html"))
 CN = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5}
 CHMAP = {}
 for f in chsrc:
