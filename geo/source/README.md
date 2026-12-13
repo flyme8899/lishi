@@ -14,7 +14,7 @@
 | `portal.html` | 门户源文件（册次 → 章 → 课时、搜索过滤、hash 路由），构建时复制为 `index.html` |
 | `build.py` | 构建脚本：node 解析 `lessons.js` → 逐节注入 → 输出 `site/01.html`…`15.html`，另生成 `catalog.html`、复制门户与五章课件 |
 | `decks/` | 五章章级课件源文件（第一至第五章六页课件），构建时按“第X章”中文数字映射复制为 `ch1.html`…`ch5.html` |
-| `unit_lessons.js` | 历史单元总结数据，**不参与当前构建**，仅留档 |
+| `decks/assets/` | 章课件配图与地形模型（44 件，约 8.6MB）：原 `media.doubao.com` 热链已下载入库并压缩（图片最长边 1280/贴图 2048），课件以相对路径 `assets/…` 引用，构建时复制到成品 `geo/assets/`，离线可用 |
 
 ## 重建步骤
 

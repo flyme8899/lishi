@@ -74,6 +74,12 @@ for i, f in enumerate(chsrc, 1):
     shutil.copyfile(f, outdir / ("ch%d.html" % i))
     print("  ch%d <- %s (%d KB)" % (i, f.split("/")[-1], __import__("os").path.getsize(f)//1024))
 
+# 章课件本地资源（原 media.doubao.com 热链已入库压缩，离线可用）
+deck_assets = base / "decks" / "assets"
+if deck_assets.is_dir():
+    shutil.copytree(deck_assets, outdir / "assets", dirs_exist_ok=True)
+    print("  assets <-", len(list(deck_assets.iterdir())), "files")
+
 (outdir / "index.html").write_text((base / "portal.html").read_text(encoding="utf-8"), encoding="utf-8")
 print("built:", len(files), "lessons +", len(chsrc), "chapter decks + portal")
 for f in files:
