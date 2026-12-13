@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第6课 战国时期的社会变革 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#A9793F;--unit-soft:#F2E5C9">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-05.html">‹ 第5课</a>
+      <div class="lesson-chip"><b>第06课</b><span>战国时期的社会变革</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第二单元 · 夏商周时期：奴隶制王朝的更替和向封建社会的过渡</div>
+          <h1>战国时期的<br><em>社会变革</em></h1>
+          <p class="keyq">战国七雄怎样形成？商鞅变法为什么能让秦国迅速强大，并最终统一六国？</p>
+          <div class="cover-tags"><span>战国七雄</span><span>商鞅变法</span><span>都江堰</span></div>
+          <div class="cover-stats"><div class="stat"><b>前475</b><span>战国开始</span></div><div class="stat"><b>前356</b><span>商鞅变法</span></div><div class="stat"><b>前256</b><span>都江堰修建</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit2.jpg" alt="战国城邑与青铜礼制" style="object-position:center">
+          <div class="cover-badge"><span>第 06 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">06</div>
+          <div class="cover-caption">
+            <b>战国城邑与青铜礼制</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 前475 — 前256</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">七雄格局</span></div>
+                <h3>三家分晋与田氏代齐</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">春秋的霸主政治，演变为战国七雄的兼并战争。</p>
+                <ul><li>韩、赵、魏三家分晋；田氏取代姜姓齐国。</li><li>齐、楚、燕、韩、赵、魏、秦七雄并立。</li><li>战争规模扩大，统一趋势日益明显。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>商鞅变法内容</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>战国七雄</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">商鞅变法</span></div>
+                <h3>秦国崛起的制度密码</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">商鞅变法从经济、军事、政治三方面重塑秦国。</p>
+                <ul><li>经济：废井田、开阡陌，奖励耕织。</li><li>军事：奖励军功，按军功授爵。</li><li>政治：推行县制，统一度量衡，什伍连坐。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>都江堰</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>商鞅变法</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">经济与统一</span></div>
+                <h3>铁器牛耕与都江堰</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">生产力提高和水利建设，为统一战争提供物质基础。</p>
+                <ul><li>铁制农具、牛耕进一步推广。</li><li>都江堰使成都平原成为沃野。</li><li>各国变法，封建制度逐步确立。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>战国七雄</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>都江堰</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>战国时期，七雄并立、兼并战争不断；商鞅变法使秦国后来居上，铁器牛耕和水利建设则为统一提供了物质基础。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 变法精神</div>
+            <div class="quote">治世不一道，便国不法古。</div>
+            <div class="cite">—— 《史记·商君列传》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“不一道”指治理国家不必沿袭一种方法，“不法古”指不必照搬古制。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>商鞅在秦孝公支持下变法，废井田、奖励耕战、推行县制。</p></div></div><div class="step"><span class="n">03</span><div><h4>看结果</h4><p>秦国国力增强，为统一六国奠定基础。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>商鞅变法顺应了战国时期社会转型的需要，是秦国强大的关键；但变法也触动了旧贵族利益。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;商鞅变法：&lt;/b&gt;使秦国成为战国后期最富强的诸侯国。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="商鞅变法" style="background-image:url('../assets/img/gallery-v2/lesson-06-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>商鞅变法</h3>
+                    <div class="sub">前356年 · 秦国</div>
+                  </div>
+                  <div class="g-text">
+                    <p>废井田、奖励耕战、推行县制，秦国迅速强大。</p>
+                    <ul><li>奖励军功</li><li>推行县制</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>商鞅变法：</b>使秦国成为战国后期最富强的诸侯国。</p>
+                  <div class="side-exam"><b>考点</b><span>商鞅变法内容</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;都江堰：&lt;/b&gt;至今仍在发挥作用，体现古代水利科学的高超水平。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="都江堰" style="background-image:url('../assets/img/gallery-v2/lesson-06-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>都江堰</h3>
+                    <div class="sub">前256年 · 成都平原</div>
+                  </div>
+                  <div class="g-text">
+                    <p>李冰主持修建，分水泄洪、灌溉良田。</p>
+                    <ul><li>水利工程</li><li>天府之国</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>都江堰：</b>至今仍在发挥作用，体现古代水利科学的高超水平。</p>
+                  <div class="side-exam"><b>考点</b><span>都江堰</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;长平之战：&lt;/b&gt;战国后期转折点，秦统一之势不可逆转。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="长平之战" style="background-image:url('../assets/img/gallery-v2/lesson-06-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>长平之战</h3>
+                    <div class="sub">前260年 · 秦赵</div>
+                  </div>
+                  <div class="g-text">
+                    <p>秦军大败赵军，东方六国再难单独抗秦。</p>
+                    <ul><li>规模最大</li><li>统一前奏</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>长平之战：</b>战国后期转折点，秦统一之势不可逆转。</p>
+                  <div class="side-exam"><b>考点</b><span>战国七雄</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>商鞅变法内容</span><span>都江堰</span><span>战国七雄</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">战国时期的社会变革</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="格"><h4>格局</h4><ul><li>三家分晋</li><li>田氏代齐</li><li>七雄并立</li><li>兼并战争</li></ul></div><div class="branch" data-word="变"><h4>变法</h4><ul><li>商鞅变法</li><li>废井田</li><li>奖励耕战</li><li>推行县制</li></ul></div><div class="branch" data-word="经"><h4>经济</h4><ul><li>铁器牛耕</li><li>都江堰</li><li>封建制度</li><li>统一趋势</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>前475</b><span>七雄并立</span></div><div class="bt"><b>前356</b><span>商鞅变法</span></div><div class="bt"><b>前354—前341</b><span>桂陵、马陵之战</span></div><div class="bt"><b>前260</b><span>长平之战</span></div><div class="bt"><b>前256</b><span>都江堰</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>战国七雄：齐、楚、燕、韩、赵、魏、秦。</p></div><div class="must-item"><span class="n">02</span><p>商鞅变法使秦国国力大增，为统一六国奠定基础。</p></div><div class="must-item"><span class="n">03</span><p>都江堰由李冰主持修建，使成都平原成为“天府之国”。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>商鞅变法内容</li><li>都江堰</li><li>战国七雄</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>在地图上圈出七雄都城，按方位说出各国的位置。</li><li>用“经济—军事—政治”三个词概括商鞅变法的内容。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>战国时期，七雄并立、兼并战争不断；商鞅变法使秦国后来居上，铁器牛耕和水利建设则为统一提供了物质基础。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit2.jpg" alt="战国城邑与青铜礼制"><span>战国城邑与青铜礼制 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-07.html"><span class="k">下一课</span><b>第7课 百家争鸣</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":6,"title":"战国时期的社会变革","map":{"region":"china","view":[103,28,123,42],"points":[{"name":"咸阳","label":"咸阳","at":[108.71,34.33],"side":"left","tier":"capital"},{"name":"新郑","label":"新郑","at":[113.72,34.38],"side":"bottom","tier":"capital"},{"name":"邯郸","label":"邯郸","at":[114.49,36.62],"side":"right","tier":"capital"},{"name":"大梁","label":"大梁","at":[114.31,34.8],"side":"right","tier":"capital"},{"name":"郢","label":"郢","at":[112.19,30.35],"side":"bottom","tier":"capital"},{"name":"蓟","label":"蓟","at":[116.4,39.9],"side":"right","tier":"capital"},{"name":"临淄","label":"临淄","at":[118.3,36.83],"side":"right","tier":"capital"},{"name":"长平","label":"长平","at":[112.92,35.8],"side":"left","tier":"battle"},{"name":"都江堰","label":"都江堰","at":[103.61,31.0],"side":"left","tier":"site"}]},"timeline":[{"year":"前475","name":"七雄并立","p":3,"detail":"三家分晋、田氏代齐，形成齐、楚、燕、韩、赵、魏、秦七雄并立局面。","bullets":["诸侯国数量进一步减少","兼并战争更加激烈"]},{"year":"前356","name":"商鞅变法","p":0,"detail":"秦孝公任用商鞅变法，秦国国力迅速增强。","bullets":["废井田、开阡陌","奖励耕织、奖励军功","推行县制、统一度量衡"]},{"year":"前354—前341","name":"桂陵、马陵之战","p":3,"detail":"齐魏交战，孙膑用“围魏救赵”等战术击败魏军。","bullets":["魏国霸权衰落","齐国成为东方强国"]},{"year":"前260","name":"长平之战","p":7,"detail":"秦军在长平大败赵军，东方六国再无力单独抗秦。","bullets":["战国后期规模最大的战役","为秦统一奠定军事基础"]},{"year":"前256","name":"都江堰","p":8,"detail":"李冰主持修建都江堰，使成都平原成为“天府之国”。","bullets":["分水、泄洪、灌溉","体现古代水利智慧"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

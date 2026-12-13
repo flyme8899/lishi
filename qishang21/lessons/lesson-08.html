@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第8课 夏商周时期的科技与文化 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#A9793F;--unit-soft:#F2E5C9">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-07.html">‹ 第7课</a>
+      <div class="lesson-chip"><b>第08课</b><span>夏商周时期的科技与文化</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第二单元 · 夏商周时期：奴隶制王朝的更替和向封建社会的过渡</div>
+          <h1>夏商周时期的<br><em>科技与文化</em></h1>
+          <p class="keyq">青铜器怎样铸造？甲骨文记载了什么？夏商周的科技与文化，为什么能成为中华文明的重要源头？</p>
+          <div class="cover-tags"><span>青铜器</span><span>甲骨文</span><span>礼乐文明</span></div>
+          <div class="cover-stats"><div class="stat"><b>后母戊鼎</b><span>最重青铜器</span></div><div class="stat"><b>甲骨文</b><span>体系完整</span></div><div class="stat"><b>三星堆</b><span>多元一体</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit2.jpg" alt="青铜铸造与礼制" style="object-position:center">
+          <div class="cover-badge"><span>第 08 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">08</div>
+          <div class="cover-caption">
+            <b>青铜铸造与礼制</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 后母戊鼎 — 三星堆</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">青铜文明</span></div>
+                <h3>泥范铸造与礼器</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">青铜器既是生产技术的结晶，也是政治等级和礼制的象征。</p>
+                <ul><li><b>后母戊鼎</b>是目前已知最重的青铜器。</li><li><b>四羊方尊</b>造型精美，体现高超铸造工艺。</li><li>青铜礼器按等级使用，鼎、簋数量有严格规定。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>泥范铸造</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>青铜器</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">甲骨文</span></div>
+                <h3>刻在龟甲兽骨上的历史</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">甲骨文是商朝人占卜、记事的文字，也是研究商朝历史的第一手材料。</p>
+                <ul><li>1899年王懿荣发现甲骨文。</li><li>造字方法：象形、指事、会意、形声。</li><li>我国已发现年代最早、体系较为完整的文字。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>甲骨文地位</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>甲骨文</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">科技文化</span></div>
+                <h3>天文、医学与文学</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">夏商周时期，天文历法、医学和文学都取得重要成就。</p>
+                <ul><li>甲骨文中有日食、月食记录。</li><li>扁鹊总结望、闻、问、切四诊法。</li><li>《诗经》《楚辞》奠定中国文学传统。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>礼乐等级</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>礼乐文明</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>青铜器、甲骨文和礼乐制度，共同构成夏商周文明的三大标识；它们证明中华文明在早期就已达到高度发达的水平。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 典册</div>
+            <div class="quote">惟殷先人，有册有典。</div>
+            <div class="cite">—— 《尚书·多士》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“册”“典”指简册、典籍，说明商朝已有文字记录。</p></div></div><div class="step"><span class="n">02</span><div><h4>对考古</h4><p>甲骨文、青铜铭文印证了商朝的文字使用。</p></div></div><div class="step"><span class="n">03</span><div><h4>得结论</h4><p>商朝不仅有文字，而且有较为成熟的记史传统。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>甲骨文和青铜铭文证明，商朝已经进入有文字记载的文明阶段。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;后母戊鼎：&lt;/b&gt;巨大的体量和复杂工艺，说明商朝青铜铸造水平极高。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="后母戊鼎" style="background-image:url('../assets/img/gallery-v2/lesson-08-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>后母戊鼎</h3>
+                    <div class="sub">商朝 · 青铜礼器</div>
+                  </div>
+                  <div class="g-text">
+                    <p>目前已知最重的青铜器，采用泥范铸造法。</p>
+                    <ul><li>泥范铸造</li><li>礼器等级</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>后母戊鼎：</b>巨大的体量和复杂工艺，说明商朝青铜铸造水平极高。</p>
+                  <div class="side-exam"><b>考点</b><span>泥范铸造</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;甲骨文：&lt;/b&gt;我国已发现年代最早、体系较为完整的文字，是汉字的重要源头。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="甲骨文" style="background-image:url('../assets/img/gallery-v2/lesson-08-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>甲骨文</h3>
+                    <div class="sub">商朝 · 文字</div>
+                  </div>
+                  <div class="g-text">
+                    <p>刻在龟甲兽骨上的占卜记录，体系较为完整。</p>
+                    <ul><li>象形指事</li><li>会意形声</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>甲骨文：</b>我国已发现年代最早、体系较为完整的文字，是汉字的重要源头。</p>
+                  <div class="side-exam"><b>考点</b><span>甲骨文地位</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;三星堆：&lt;/b&gt;说明中华文明起源多元，古蜀文明是重要组成部分。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="三星堆" style="background-image:url('../assets/img/gallery-v2/lesson-08-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>三星堆</h3>
+                    <div class="sub">四川广汉 · 青铜文明</div>
+                  </div>
+                  <div class="g-text">
+                    <p>青铜面具、神树等造型独特，显示古蜀文明的辉煌。</p>
+                    <ul><li>古蜀文明</li><li>多元一体</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>三星堆：</b>说明中华文明起源多元，古蜀文明是重要组成部分。</p>
+                  <div class="side-exam"><b>考点</b><span>礼乐等级</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>泥范铸造</span><span>甲骨文地位</span><span>礼乐等级</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">夏商周时期的科技与文化</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="青"><h4>青铜</h4><ul><li>后母戊鼎</li><li>四羊方尊</li><li>泥范铸造</li><li>礼器等级</li></ul></div><div class="branch" data-word="文"><h4>文字</h4><ul><li>甲骨文</li><li>象形指事</li><li>会意形声</li><li>汉字源头</li></ul></div><div class="branch" data-word="文"><h4>文化</h4><ul><li>天文历法</li><li>扁鹊四诊</li><li>诗经楚辞</li><li>礼乐文明</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>商朝</b><span>青铜器</span></div><div class="bt"><b>商朝</b><span>甲骨文</span></div><div class="bt"><b>商周</b><span>天文历法</span></div><div class="bt"><b>西周</b><span>礼乐文明</span></div><div class="bt"><b>战国</b><span>曾侯乙编钟</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>后母戊鼎是目前已知最重的青铜器，商朝采用泥范铸造法。</p></div><div class="must-item"><span class="n">02</span><p>甲骨文是我国已发现年代最早、体系较为完整的文字。</p></div><div class="must-item"><span class="n">03</span><p>青铜礼器和礼乐制度，是西周维护等级秩序的重要工具。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>泥范铸造</li><li>甲骨文地位</li><li>礼乐等级</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>从后母戊鼎、四羊方尊、三星堆青铜面具中任选一件，写一段文物解说。</li><li>用四个字概括甲骨文的造字方法，并各举一个例子。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>青铜器、甲骨文和礼乐制度，共同构成夏商周文明的三大标识；它们证明中华文明在早期就已达到高度发达的水平。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit2.jpg" alt="青铜铸造与礼制"><span>青铜铸造与礼制 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-09.html"><span class="k">下一课</span><b>第9课 秦统一中国</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":8,"title":"夏商周时期的科技与文化","map":{"region":"china","view":[104,28,122,40],"points":[{"name":"殷墟","label":"殷墟","at":[114.3,36.13],"side":"right","tier":"site"},{"name":"镐京","label":"镐京","at":[108.75,34.22],"side":"left","tier":"capital"},{"name":"洛邑","label":"洛邑","at":[112.45,34.62],"side":"left","tier":"capital"},{"name":"三星堆","label":"三星堆","at":[104.2,31.0],"side":"left","tier":"site"},{"name":"随州","label":"随州","at":[113.4,31.7],"side":"right","tier":"site"}]},"timeline":[{"year":"商朝","name":"青铜器","p":0,"detail":"商朝青铜铸造业发达，后母戊鼎、四羊方尊是代表。","bullets":["采用泥范铸造法","青铜礼器象征等级与权力"]},{"year":"商朝","name":"甲骨文","p":0,"detail":"商朝人把占卜内容刻在龟甲、兽骨上，形成甲骨文。","bullets":["象形、指事、会意、形声等造字方法","我国已发现年代最早、体系较为完整的文字"]},{"year":"商周","name":"天文历法","p":2,"detail":"甲骨文中已有日食、月食记录，历法逐渐完善。","bullets":["重视观察天象","历法服务于农业和祭祀"]},{"year":"西周","name":"礼乐文明","p":1,"detail":"青铜礼器与礼乐制度结合，维护贵族等级秩序。","bullets":["鼎、簋等礼器有严格等级","礼乐相配，规范政治与生活"]},{"year":"战国","name":"曾侯乙编钟","p":4,"detail":"湖北随州出土的曾侯乙编钟，展示先秦音乐的高超水平。","bullets":["规模宏大、音域宽广","体现青铜铸造与音乐成就"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

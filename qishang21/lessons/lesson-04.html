@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第4课 夏商西周王朝的更替 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#A9793F;--unit-soft:#F2E5C9">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-03.html">‹ 第3课</a>
+      <div class="lesson-chip"><b>第04课</b><span>夏商西周王朝的更替</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第二单元 · 夏商周时期：奴隶制王朝的更替和向封建社会的过渡</div>
+          <h1>夏商西周<br><em>王朝的更替</em></h1>
+          <p class="keyq">夏、商、西周怎样相继更替？分封制为什么能维系西周统治，又埋下了什么隐患？</p>
+          <div class="cover-tags"><span>世袭制</span><span>分封制</span><span>礼乐制</span></div>
+          <div class="cover-stats"><div class="stat"><b>约前2070</b><span>夏朝建立</span></div><div class="stat"><b>约前1600</b><span>商朝建立</span></div><div class="stat"><b>前1046</b><span>武王伐纣</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit2.jpg" alt="青铜礼制与王朝都城" style="object-position:center">
+          <div class="cover-badge"><span>第 04 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">04</div>
+          <div class="cover-caption">
+            <b>青铜礼制与王朝都城</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 约前2070 — 前1046</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">王朝更替</span></div>
+                <h3>夏—商—西周</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">三个王朝相继更替，制度与文化不断积累。</p>
+                <ul><li>夏：约前2070年建立，世袭制代替禅让制。</li><li>商：约前1600年建立，盘庚迁殷，青铜器和甲骨文发达。</li><li>西周：前1046年建立，分封制与礼乐制维系统治。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>世袭制代替禅让制</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>世袭制</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">制度创新</span></div>
+                <h3>世袭·分封·礼乐</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">世袭制确立王位传承，分封制扩展统治，礼乐制维护等级。</p>
+                <ul><li><b>世袭制</b>：王位在一家一姓中传承。</li><li><b>分封制</b>：授民授疆土，诸侯承担义务。</li><li><b>礼乐制</b>：用礼仪和音乐区分等级、规范行为。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>分封制义务</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>分封制</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">历史影响</span></div>
+                <h3>分封制的两面</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">分封制扩大了西周统治范围，但诸侯势力壮大后也会威胁王室。</p>
+                <ul><li>前期：稳定统治，开发边疆。</li><li>后期：诸侯争霸，王室衰微。</li><li>前771年西周灭亡，前770年东周开始。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>前771西周灭亡</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>礼乐制</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>夏商西周以世袭制、分封制和礼乐制为骨架，把早期国家从部落联盟推进到较成熟的王朝统治。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 家天下</div>
+            <div class="quote">夏传子，家天下。</div>
+            <div class="cite">—— 《三字经》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“传子”指王位传给儿子，“家天下”指王位在一家一姓中传承。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>禹死后，启继承王位，世袭制代替禅让制。</p></div></div><div class="step"><span class="n">03</span><div><h4>看影响</h4><p>世袭制成为此后历代王朝承袭的基本制度。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>世袭制取代禅让制，标志着“公天下”向“家天下”的转变，是早期国家形成的重要标志。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;夏：&lt;/b&gt;中国历史上第一个王朝，世袭制由此确立。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="夏 · 世袭" style="background-image:url('../assets/img/gallery-v2/lesson-04-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>夏 · 世袭</h3>
+                    <div class="sub">约前2070年</div>
+                  </div>
+                  <div class="g-text">
+                    <p>禹建夏，启继位，世袭制代替禅让制。</p>
+                    <ul><li>第一个王朝</li><li>家天下</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>夏：</b>中国历史上第一个王朝，世袭制由此确立。</p>
+                  <div class="side-exam"><b>考点</b><span>世袭制代替禅让制</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;商：&lt;/b&gt;青铜器和甲骨文，是商朝高度文明的证据。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="商 · 青铜" style="background-image:url('../assets/img/gallery-v2/lesson-04-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>商 · 青铜</h3>
+                    <div class="sub">约前1600年</div>
+                  </div>
+                  <div class="g-text">
+                    <p>盘庚迁殷，青铜器与甲骨文成为商文明的名片。</p>
+                    <ul><li>殷墟</li><li>甲骨文</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>商：</b>青铜器和甲骨文，是商朝高度文明的证据。</p>
+                  <div class="side-exam"><b>考点</b><span>分封制义务</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;西周：&lt;/b&gt;分封制扩大统治，也埋下诸侯坐大的隐患。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="西周 · 分封" style="background-image:url('../assets/img/gallery-v2/lesson-04-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>西周 · 分封</h3>
+                    <div class="sub">前1046年</div>
+                  </div>
+                  <div class="g-text">
+                    <p>分封宗亲功臣，以礼乐维系等级。</p>
+                    <ul><li>授民授疆土</li><li>礼乐等级</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>西周：</b>分封制扩大统治，也埋下诸侯坐大的隐患。</p>
+                  <div class="side-exam"><b>考点</b><span>前771西周灭亡</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>世袭制代替禅让制</span><span>分封制义务</span><span>前771西周灭亡</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">夏商西周王朝的更替</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="夏"><h4>夏</h4><ul><li>约前2070</li><li>禹建夏</li><li>启继位</li><li>世袭制</li></ul></div><div class="branch" data-word="商"><h4>商</h4><ul><li>约前1600</li><li>汤灭夏</li><li>盘庚迁殷</li><li>青铜、甲骨</li></ul></div><div class="branch" data-word="西"><h4>西周</h4><ul><li>前1046</li><li>武王伐纣</li><li>分封制</li><li>礼乐制</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>约前2070</b><span>夏朝建立</span></div><div class="bt"><b>约前1600</b><span>商汤灭夏</span></div><div class="bt"><b>前1046</b><span>武王伐纣</span></div><div class="bt"><b>西周</b><span>分封制</span></div><div class="bt"><b>前771</b><span>西周灭亡</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>约前2070年禹建立夏朝，启继位，世袭制代替禅让制。</p></div><div class="must-item"><span class="n">02</span><p>西周实行分封制，诸侯要服从周王、镇守疆土、随从作战、交纳贡赋。</p></div><div class="must-item"><span class="n">03</span><p>前771年西周灭亡，前770年平王东迁，东周开始。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>世袭制代替禅让制</li><li>分封制义务</li><li>前771西周灭亡</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>画一张“天子—诸侯—卿大夫—士”的等级示意图。</li><li>用两句话说明分封制前期和后期的不同作用。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>夏商西周以世袭制、分封制和礼乐制为骨架，把早期国家从部落联盟推进到较成熟的王朝统治。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit2.jpg" alt="青铜礼制与王朝都城"><span>青铜礼制与王朝都城 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-05.html"><span class="k">下一课</span><b>第5课 动荡变化中的春秋时期</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":4,"title":"夏商西周王朝的更替","map":{"region":"china","view":[105,28,122,40],"points":[{"name":"阳城","label":"阳城","at":[113.05,34.45],"side":"bottom","tier":"capital"},{"name":"殷墟","label":"殷墟","at":[114.3,36.13],"side":"right","tier":"capital"},{"name":"镐京","label":"镐京","at":[108.75,34.22],"side":"left","tier":"capital"},{"name":"洛邑","label":"洛邑","at":[112.45,34.62],"side":"left","tier":"capital"}]},"timeline":[{"year":"约前2070","name":"夏朝建立","p":0,"detail":"禹建立夏朝，这是中国历史上第一个王朝。","bullets":["启继承王位，世袭制代替禅让制","建立军队、刑法、监狱"]},{"year":"约前1600","name":"商汤灭夏","p":1,"detail":"汤灭夏建立商朝，后来盘庚迁都到殷。","bullets":["商朝青铜器、甲骨文高度发展","纣王暴政，社会矛盾尖锐"]},{"year":"前1046","name":"武王伐纣","p":2,"detail":"周武王在牧野之战中击败商军，建立西周，定都镐京。","bullets":["商朝灭亡","西周开始分封诸侯"]},{"year":"西周","name":"分封制","p":3,"detail":"周王把土地和人民分给宗亲、功臣，建立诸侯国。","bullets":["诸侯要服从周王、镇守疆土、随从作战、交纳贡赋","形成天子—诸侯—卿大夫—士的等级"]},{"year":"前771","name":"西周灭亡","p":2,"detail":"犬戎攻破镐京，西周灭亡。","bullets":["周王室衰微","前770年平王东迁洛邑，东周开始"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

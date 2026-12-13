@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3课 中华文明的起源 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#A8402D;--unit-soft:#F0DCD3">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-02.html">‹ 第2课</a>
+      <div class="lesson-chip"><b>第03课</b><span>中华文明的起源</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第一单元 · 史前时期：原始社会与中华文明的起源</div>
+          <h1>中华文明的<br><em>起源</em></h1>
+          <p class="keyq">良渚、陶寺等古城遗址说明了什么？炎黄传说与考古发现，怎样共同讲述中华文明的起源？</p>
+          <div class="cover-tags"><span>良渚古城</span><span>陶寺古城</span><span>炎黄禅让</span></div>
+          <div class="cover-stats"><div class="stat"><b>5000多年</b><span>中华文明史</span></div><div class="stat"><b>5300—4300年前</b><span>良渚古城</span></div><div class="stat"><b>4300—4000年前</b><span>陶寺古城</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-lesson03.jpg" alt="良渚古城与玉琮" style="object-position:center">
+          <div class="cover-badge"><span>第 03 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">03</div>
+          <div class="cover-caption">
+            <b>良渚古城与玉琮</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 5000多年 — 4300—4000年前</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">文明标准</span></div>
+                <h3>城市、阶级与国家</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">大型城址、宫殿、水利和高等级墓葬，是早期国家出现的重要标志。</p>
+                <ul><li><b>良渚</b>：长江下游，水利系统、玉琮玉钺、阶级分化。</li><li><b>陶寺</b>：黄河中游，城墙、宫殿、观象台。</li><li>距今5000多年，中华大地上已经出现早期国家。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>良渚—长江下游</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>良渚古城</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">多元一体</span></div>
+                <h3>各区域文明交相辉映</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">黄河、长江、辽河等区域各自发展，又不断交流融合。</p>
+                <ul><li>良渚、陶寺、红山等区域文明各具特色。</li><li>中原地区吸收各地文明要素，逐渐崛起。</li><li>中华文明起源呈现<b>多元一体</b>的格局。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>陶寺—黄河中游</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>陶寺古城</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">传说与史实</span></div>
+                <h3>炎黄记忆与禅让</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">传说保留历史记忆，考古发现提供实物证据，二者需要互证。</p>
+                <ul><li>炎黄联盟、涿鹿之战，反映华夏族形成的过程。</li><li>禅让体现推举贤能，但不等同于后世的民主选举。</li><li>大禹治水体现先民与自然斗争的精神。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>多元一体</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>炎黄禅让</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>中华文明在黄河、长江、辽河等区域多元兴起；良渚、陶寺等古城证明5000多年文明史，炎黄传说与考古发现共同构成早期国家的记忆。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">教材结论 · 文明起源</div>
+            <div class="quote">中华文明的起源和初步发展具有多元一体的特征。</div>
+            <div class="cite">—— 2024统编版《中国历史》七年级上册第3课</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>找证据</h4><p>良渚、陶寺、红山等遗址分布在不同区域。</p></div></div><div class="step"><span class="n">02</span><div><h4>看联系</h4><p>各区域之间存在玉器、陶器、青铜等文化交流。</p></div></div><div class="step"><span class="n">03</span><div><h4>得结论</h4><p>多元起源，逐渐汇聚为以中原为引领的文明格局。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>中华文明不是单一地点、单一时间突然出现的，而是多区域长期交流融合的结果。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;良渚：&lt;/b&gt;证明长江下游在5000多年前已进入文明社会。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="良渚古城" style="background-image:url('../assets/img/gallery-v2/lesson-03-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>良渚古城</h3>
+                    <div class="sub">长江下游 · 5000年前</div>
+                  </div>
+                  <div class="g-text">
+                    <p>水利系统、内城、宫殿区和玉琮玉钺，显示王权与等级。</p>
+                    <ul><li>玉琮</li><li>早期国家</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>良渚：</b>证明长江下游在5000多年前已进入文明社会。</p>
+                  <div class="side-exam"><b>考点</b><span>良渚—长江下游</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;陶寺：&lt;/b&gt;黄河中游文明进程的重要证据，与良渚遥相呼应。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="陶寺古城" style="background-image:url('../assets/img/gallery-v2/lesson-03-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>陶寺古城</h3>
+                    <div class="sub">黄河中游 · 4000年前</div>
+                  </div>
+                  <div class="g-text">
+                    <p>城墙、宫殿、观象台，反映黄河中游早期国家的出现。</p>
+                    <ul><li>观象台</li><li>礼器</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>陶寺：</b>黄河中游文明进程的重要证据，与良渚遥相呼应。</p>
+                  <div class="side-exam"><b>考点</b><span>陶寺—黄河中游</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;传说：&lt;/b&gt;有历史影子，但要与考古发现相互印证。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="炎黄与禅让" style="background-image:url('../assets/img/gallery-v2/lesson-03-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>炎黄与禅让</h3>
+                    <div class="sub">传说时代 · 华夏记忆</div>
+                  </div>
+                  <div class="g-text">
+                    <p>炎黄联盟、涿鹿之战、尧舜禹禅让，构成华夏族起源的记忆。</p>
+                    <ul><li>人文初祖</li><li>选贤与能</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>传说：</b>有历史影子，但要与考古发现相互印证。</p>
+                  <div class="side-exam"><b>考点</b><span>多元一体</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>良渚—长江下游</span><span>陶寺—黄河中游</span><span>多元一体</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">中华文明的起源</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="考"><h4>考古</h4><ul><li>良渚古城</li><li>陶寺古城</li><li>红山文化</li><li>二里头</li></ul></div><div class="branch" data-word="特"><h4>特征</h4><ul><li>多元起源</li><li>交流融合</li><li>中原崛起</li><li>多元一体</li></ul></div><div class="branch" data-word="传"><h4>传说</h4><ul><li>炎黄联盟</li><li>涿鹿之战</li><li>禅让</li><li>大禹治水</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>约5300—4300年前</b><span>良渚古城</span></div><div class="bt"><b>约4300—4000年前</b><span>陶寺古城</span></div><div class="bt"><b>约4000多年前</b><span>炎黄联盟</span></div><div class="bt"><b>尧舜禹时期</b><span>禅让</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>良渚古城距今约5300—4300年，证明长江下游已出现早期国家。</p></div><div class="must-item"><span class="n">02</span><p>陶寺古城是黄河中游早期国家的重要证据。</p></div><div class="must-item"><span class="n">03</span><p>中华文明起源具有多元一体的特征。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>良渚—长江下游</li><li>陶寺—黄河中游</li><li>多元一体</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>从良渚或陶寺任选一处，用“城市、阶级、权力”三个词写一段解说。</li><li>画一条时间轴，标出良渚、陶寺、炎黄、禅让的大致时间。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>中华文明在黄河、长江、辽河等区域多元兴起；良渚、陶寺等古城证明5000多年文明史，炎黄传说与考古发现共同构成早期国家的记忆。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-lesson03.jpg" alt="良渚古城与玉琮"><span>良渚古城与玉琮 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-04.html"><span class="k">下一课</span><b>第4课 夏商西周王朝的更替</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":3,"title":"中华文明的起源","map":{"region":"china","view":[108,28,122,42],"points":[{"name":"良渚","label":"良渚","at":[120.0,30.4],"side":"right","tier":"site"},{"name":"陶寺","label":"陶寺","at":[111.5,35.88],"side":"left","tier":"site"},{"name":"二里头","label":"二里头","at":[112.69,34.7],"side":"bottom","tier":"site"},{"name":"涿鹿","label":"涿鹿","at":[115.2,40.4],"side":"right","tier":"battle"}]},"timeline":[{"year":"约5300—4300年前","name":"良渚古城","p":0,"detail":"浙江余杭，出现大型水利系统、内城、外城和宫殿区。","bullets":["玉琮、玉钺象征等级与权力","墓葬分化明显，已出现早期国家"]},{"year":"约4300—4000年前","name":"陶寺古城","p":1,"detail":"山西襄汾，城墙、宫殿区、观象台等遗迹并存。","bullets":["黄河中游的早期国家","朱书符号、铜器、礼器反映文明发展"]},{"year":"约4000多年前","name":"炎黄联盟","p":3,"detail":"黄帝与炎帝结成联盟，后又打败蚩尤，华夏族逐渐形成。","bullets":["阪泉之战、涿鹿之战","后人尊崇炎帝、黄帝为中华民族人文初祖"]},{"year":"尧舜禹时期","name":"禅让","p":1,"detail":"部落联盟首领由推举产生，尧传舜、舜传禹。","bullets":["“天下为公，选贤与能”","大禹治水，三过家门而不入"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

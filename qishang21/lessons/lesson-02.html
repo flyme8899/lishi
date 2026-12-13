@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2课 原始农业与史前社会 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#A8402D;--unit-soft:#F0DCD3">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-01.html">‹ 第1课</a>
+      <div class="lesson-chip"><b>第02课</b><span>原始农业与史前社会</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第一单元 · 史前时期：原始社会与中华文明的起源</div>
+          <h1>原始农业与<br><em>史前社会</em></h1>
+          <p class="keyq">农业起源怎样改变史前人类的生活？河姆渡、半坡等聚落，又如何呈现出南北不同的文化面貌？</p>
+          <div class="cover-tags"><span>河姆渡</span><span>半坡</span><span>仰韶</span></div>
+          <div class="cover-stats"><div class="stat"><b>约1万年</b><span>农业起源</span></div><div class="stat"><b>约7000年</b><span>河姆渡聚落</span></div><div class="stat"><b>约6000年</b><span>半坡聚落</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit1.jpg" alt="史前稻作聚落" style="object-position:center">
+          <div class="cover-badge"><span>第 02 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">02</div>
+          <div class="cover-caption">
+            <b>史前稻作聚落</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 约1万年 — 约6000年</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">农业革命</span></div>
+                <h3>从迁徙到定居</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">农业起源使人类从依赖自然采集，转向主动生产食物。</p>
+                <ul><li>长江流域以<b>水稻</b>为主，黄河流域以<b>粟、黍</b>为主。</li><li>磨制石器、陶器、家畜饲养和定居聚落同时出现。</li><li>农业成为中华文明起源的重要基础。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>南稻北粟</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>河姆渡</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">南北聚落</span></div>
+                <h3>河姆渡与半坡</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">一南一北，两处聚落呈现出不同的建筑、作物与生活器具。</p>
+                <ul><li>河姆渡：<b>干栏式建筑</b>、水稻、骨耜、木结构水井。</li><li>半坡：<b>半地穴式房屋</b>、粟、彩陶、纺轮。</li><li>差异来自气候、地形和作物结构，不是水平高低。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>干栏式 vs 半地穴</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>半坡</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">社会变化</span></div>
+                <h3>私有制与阶级萌芽</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">生产发展带来剩余产品，墓葬差异透露社会分化的信息。</p>
+                <ul><li>仰韶彩陶、玉器等手工业进步。</li><li>大汶口墓葬随葬品多寡悬殊。</li><li>私有制、阶级分化，为早期国家产生准备条件。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>私有制萌芽</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>仰韶</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>农业起源使人类定居下来，聚落、陶器、家畜和贫富分化随之出现，为中华文明的形成奠定了物质基础。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 农业起源</div>
+            <div class="quote">古之人民皆食禽兽肉。至于神农，人民众多，禽兽不足，于是神农因天之时，分地之利，制耒耜，教民农作。</div>
+            <div class="cite">—— 《白虎通·号》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读故事</h4><p>神农教民农作，反映古人把农业起源归于圣王传说。</p></div></div><div class="step"><span class="n">02</span><div><h4>对考古</h4><p>河姆渡、半坡遗址出土的稻、粟、农具，才是直接证据。</p></div></div><div class="step"><span class="n">03</span><div><h4>作判断</h4><p>传说有历史影子，但不能替代考古实证。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>农业起源是真实的历史过程；传说反映古人的记忆，考古发现提供实证。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;河姆渡：&lt;/b&gt;长江下游稻作农业的代表，建筑与农具都适应水乡环境。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="河姆渡" style="background-image:url('../assets/img/gallery-v2/lesson-02-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>河姆渡</h3>
+                    <div class="sub">长江下游 · 稻作</div>
+                  </div>
+                  <div class="g-text">
+                    <p>干栏式建筑适应南方潮湿环境，骨耜用于翻土。</p>
+                    <ul><li>水稻</li><li>干栏式建筑</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>河姆渡：</b>长江下游稻作农业的代表，建筑与农具都适应水乡环境。</p>
+                  <div class="side-exam"><b>考点</b><span>南稻北粟</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;半坡：&lt;/b&gt;黄河中游粟作农业的代表，彩陶是重要的文化标识。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="半坡" style="background-image:url('../assets/img/gallery-v2/lesson-02-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>半坡</h3>
+                    <div class="sub">黄河中游 · 粟作</div>
+                  </div>
+                  <div class="g-text">
+                    <p>半地穴式房屋保暖，彩陶纹饰生动，反映定居生活。</p>
+                    <ul><li>粟</li><li>彩陶</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>半坡：</b>黄河中游粟作农业的代表，彩陶是重要的文化标识。</p>
+                  <div class="side-exam"><b>考点</b><span>干栏式 vs 半地穴</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;大汶口：&lt;/b&gt;从墓葬差异看社会分化，是文明起源的重要线索。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="大汶口" style="background-image:url('../assets/img/gallery-v2/lesson-02-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>大汶口</h3>
+                    <div class="sub">黄河下游 · 分化</div>
+                  </div>
+                  <div class="g-text">
+                    <p>墓葬随葬品差异，说明私有制和社会分化已经出现。</p>
+                    <ul><li>私有制萌芽</li><li>阶级分化</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>大汶口：</b>从墓葬差异看社会分化，是文明起源的重要线索。</p>
+                  <div class="side-exam"><b>考点</b><span>私有制萌芽</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>南稻北粟</span><span>干栏式 vs 半地穴</span><span>私有制萌芽</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">原始农业与史前社会</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="农"><h4>农业</h4><ul><li>约1万年</li><li>水稻、粟黍</li><li>磨制石器</li><li>家畜、陶器</li></ul></div><div class="branch" data-word="聚"><h4>聚落</h4><ul><li>河姆渡：干栏式</li><li>半坡：半地穴</li><li>南北差异</li><li>定居生活</li></ul></div><div class="branch" data-word="社"><h4>社会</h4><ul><li>剩余产品</li><li>私有制</li><li>阶级分化</li><li>国家起源</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>约1万年前</b><span>农业起源</span></div><div class="bt"><b>约7000年前</b><span>河姆渡聚落</span></div><div class="bt"><b>约7000—5000年前</b><span>仰韶文化</span></div><div class="bt"><b>约6000年前</b><span>半坡聚落</span></div><div class="bt"><b>约5900—4400年前</b><span>大汶口文化</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>约1万年前，长江流域栽培水稻，黄河流域栽培粟、黍。</p></div><div class="must-item"><span class="n">02</span><p>河姆渡住干栏式建筑、种水稻；半坡住半地穴式房屋、种粟。</p></div><div class="must-item"><span class="n">03</span><p>大汶口墓葬差异说明私有制和阶级分化已经出现。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>南稻北粟</li><li>干栏式 vs 半地穴</li><li>私有制萌芽</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>在图上比较河姆渡与半坡的位置、作物和房屋。</li><li>用一句话解释“农业起源为什么是文明起源的基础”。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>农业起源使人类定居下来，聚落、陶器、家畜和贫富分化随之出现，为中华文明的形成奠定了物质基础。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit1.jpg" alt="史前稻作聚落"><span>史前稻作聚落 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-03.html"><span class="k">下一课</span><b>第3课 中华文明的起源</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":2,"title":"原始农业与史前社会","map":{"region":"china","view":[103,25,123,41],"points":[{"name":"河姆渡","label":"河姆渡","at":[121.35,29.96],"side":"right","tier":"site"},{"name":"半坡","label":"半坡","at":[109.05,34.27],"side":"left","tier":"site"},{"name":"仰韶","label":"仰韶","at":[111.78,34.72],"side":"top","tier":"site"},{"name":"大汶口","label":"大汶口","at":[117.1,35.95],"side":"right","tier":"site"},{"name":"长江下游","label":"长江下游","at":[120.2,30.5],"side":"bottom","tier":"site"},{"name":"黄河中游","label":"黄河中游","at":[111.0,35.0],"side":"left","tier":"site"}]},"timeline":[{"year":"约1万年前","name":"农业起源","p":5,"detail":"长江流域栽培水稻，黄河流域栽培粟、黍，先民开始定居。","bullets":["我国是世界上农业起源地之一","磨制石器、陶器、家畜饲养随之出现"]},{"year":"约7000年前","name":"河姆渡聚落","p":0,"detail":"浙江余姚，长江下游典型的稻作聚落。","bullets":["干栏式建筑、木结构水井","种植水稻，使用骨耜，制作陶器和玉器"]},{"year":"约7000—5000年前","name":"仰韶文化","p":2,"detail":"黄河中游，以彩陶为显著特征。","bullets":["粟作农业","聚落规模扩大，出现公共墓地"]},{"year":"约6000年前","name":"半坡聚落","p":1,"detail":"陕西西安，黄河中游典型的粟作聚落。","bullets":["半地穴式圆形房屋","彩陶、纺轮、骨针，种植粟"]},{"year":"约5900—4400年前","name":"大汶口文化","p":3,"detail":"黄河下游，墓葬随葬品出现明显差异。","bullets":["私有制萌芽","阶级分化逐渐出现"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

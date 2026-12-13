@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9课 秦统一中国 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#3E6378;--unit-soft:#DDE8ED">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-08.html">‹ 第8课</a>
+      <div class="lesson-chip"><b>第09课</b><span>秦统一中国</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第三单元 · 秦汉时期：统一多民族封建国家的建立和巩固</div>
+          <h1>秦统一中国</h1>
+          <p class="keyq">秦为什么能灭六国、完成统一？统一后，秦始皇用什么制度把庞大帝国组织起来？</p>
+          <div class="cover-tags"><span>灭六国</span><span>中央集权</span><span>统一措施</span></div>
+          <div class="cover-stats"><div class="stat"><b>前221</b><span>秦统一</span></div><div class="stat"><b>36郡</b><span>郡县制</span></div><div class="stat"><b>15年</b><span>秦朝国祚</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit3.jpg" alt="秦帝国城邑与长城" style="object-position:center">
+          <div class="cover-badge"><span>第 09 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">09</div>
+          <div class="cover-caption">
+            <b>秦帝国城邑与长城</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><div class="map-tools" id="route-tools"></div><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            <div class="conquest" id="conquest"></div>
+            
+        <div class="route-foot" id="route-foot" style="display:none">
+          <button id="route-prev">‹ 上一站</button>
+          <button id="route-next">下一站 ›</button>
+          <button id="route-all">全线</button>
+          <button id="route-start">回到起点</button>
+          <span class="pos" id="route-pos">第 1 / 1 站</span>
+        </div>
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 前221 — 15年</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">统一原因</span></div>
+                <h3>为什么是秦国</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">商鞅变法奠定国力基础，地理优势与正确策略加速统一。</p>
+                <ul><li>商鞅变法使秦国经济、军事实力最强。</li><li>秦国地处关中，进可攻、退可守。</li><li>采取远交近攻、各个击破的策略。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>前221</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>灭六国</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">制度创新</span></div>
+                <h3>中央集权体系</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">皇帝制度、三公九卿和郡县制，构成秦朝的政治骨架。</p>
+                <ul><li>皇帝总揽全国军政大权。</li><li>中央设丞相、太尉、御史大夫。</li><li>地方推行郡县制，郡县长官由朝廷任免。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>郡县制</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>中央集权</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">巩固统一</span></div>
+                <h3>车同轨、书同文</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">统一文字、货币、度量衡，修驰道、开灵渠、筑长城。</p>
+                <ul><li>以小篆为统一文字。</li><li>统一货币为圆形方孔半两钱。</li><li>统一度量衡，修驰道，开灵渠，筑长城。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>小篆与半两钱</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>统一措施</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>秦的统一，不只是疆域合一，更是制度、文字、货币、度量衡的全面整合；中央集权制度由此奠定两千年帝制的基本框架。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 大一统</div>
+            <div class="quote">海内为郡县，法令由一统。</div>
+            <div class="cite">—— 《史记·秦始皇本纪》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“郡县”指地方行政制度，“一统”指法令统一。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>秦在地方推行郡县制，郡县长官由中央任免。</p></div></div><div class="step"><span class="n">03</span><div><h4>看影响</h4><p>中央集权加强，统一多民族国家得以巩固。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>郡县制使中央直接控制地方，是秦朝巩固统一的关键制度；它取代分封制，影响此后两千多年。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;皇帝制度：&lt;/b&gt;皇权至上、皇位世袭，构成秦朝政治的核心。">
+              <div class="g-img g-display-img"><img src="../assets/img/gallery-v2/lesson-09-1.jpg" alt="皇帝制度"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>皇帝制度</h3>
+                    <div class="sub">中央集权 · 至高无上</div>
+                  </div>
+                  <div class="g-text">
+                    <p>嬴政自称始皇帝，总揽全国军政大权。</p>
+                    <ul><li>皇帝独尊</li><li>三公九卿</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>皇帝制度：</b>皇权至上、皇位世袭，构成秦朝政治的核心。</p>
+                  <div class="side-exam"><b>考点</b><span>前221</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;郡县制：&lt;/b&gt;打破血缘分封，强化中央对地方的控制。">
+              <div class="g-img g-display-img"><img src="../assets/img/gallery-v2/lesson-09-2.jpg" alt="郡县制"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>郡县制</h3>
+                    <div class="sub">地方治理 · 中央任免</div>
+                  </div>
+                  <div class="g-text">
+                    <p>郡县长官由朝廷任免，不再世袭。</p>
+                    <ul><li>中央控制地方</li><li>取代分封</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>郡县制：</b>打破血缘分封，强化中央对地方的控制。</p>
+                  <div class="side-exam"><b>考点</b><span>郡县制</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;统一措施：&lt;/b&gt;让庞大帝国真正连成一体，影响深远。">
+              <div class="g-img g-display-img"><img src="../assets/img/gallery-v2/lesson-09-3.jpg" alt="统一度量衡"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>统一度量衡</h3>
+                    <div class="sub">经济整合 · 半两钱</div>
+                  </div>
+                  <div class="g-text">
+                    <p>统一文字、货币、度量衡，促进各地经济文化交流。</p>
+                    <ul><li>小篆</li><li>半两钱</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>统一措施：</b>让庞大帝国真正连成一体，影响深远。</p>
+                  <div class="side-exam"><b>考点</b><span>小篆与半两钱</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>前221</span><span>郡县制</span><span>小篆与半两钱</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">秦统一中国</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="统"><h4>统一</h4><ul><li>前230灭韩</li><li>前228灭赵</li><li>前225灭魏</li><li>前223灭楚</li><li>前222灭燕</li><li>前221灭齐</li></ul></div><div class="branch" data-word="制"><h4>制度</h4><ul><li>皇帝制度</li><li>三公九卿</li><li>郡县制</li><li>中央集权</li></ul></div><div class="branch" data-word="巩"><h4>巩固</h4><ul><li>统一文字</li><li>统一货币</li><li>统一度量衡</li><li>驰道、灵渠、长城</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>前230</b><span>灭韩</span></div><div class="bt"><b>前228</b><span>灭赵</span></div><div class="bt"><b>前225</b><span>灭魏</span></div><div class="bt"><b>前223</b><span>灭楚</span></div><div class="bt"><b>前222</b><span>灭燕</span></div><div class="bt"><b>前221</b><span>灭齐、统一</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>前221年秦灭齐，完成统一，建立中国历史上第一个统一多民族封建国家。</p></div><div class="must-item"><span class="n">02</span><p>秦朝在地方推行郡县制，郡县长官由朝廷任免。</p></div><div class="must-item"><span class="n">03</span><p>秦统一文字、货币、度量衡，巩固了国家统一。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>前221</li><li>郡县制</li><li>小篆与半两钱</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>按顺序说出秦灭六国的顺序，并在地图上指认各国都城。</li><li>用“皇帝—中央—地方”三级结构，画出秦朝的政治体制。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>秦的统一，不只是疆域合一，更是制度、文字、货币、度量衡的全面整合；中央集权制度由此奠定两千年帝制的基本框架。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit3.jpg" alt="秦帝国城邑与长城"><span>秦帝国城邑与长城 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-10.html"><span class="k">下一课</span><b>第10课 秦末农民大起义</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":9,"title":"秦统一中国","map":{"region":"china","view":[103,28,123,42],"points":[{"name":"咸阳","label":"咸阳","at":[108.71,34.33],"side":"left","tier":"capital"},{"name":"新郑","label":"韩","at":[113.72,34.38],"side":"bottom","tier":"capital"},{"name":"邯郸","label":"赵","at":[114.49,36.62],"side":"right","tier":"capital"},{"name":"大梁","label":"魏","at":[114.31,34.8],"side":"right","tier":"capital"},{"name":"郢","label":"楚","at":[112.19,30.35],"side":"bottom","tier":"capital"},{"name":"蓟","label":"燕","at":[116.4,39.9],"side":"right","tier":"capital"},{"name":"临淄","label":"齐","at":[118.3,36.83],"side":"right","tier":"capital"}],"route":{"order":[0,1,2,3,4,5,6],"color":"#A8402D","label":"灭国路线"},"conquest":true,"states":[{"name":"韩","p":1},{"name":"赵","p":2},{"name":"魏","p":3},{"name":"楚","p":4},{"name":"燕","p":5},{"name":"齐","p":6}]},"timeline":[{"year":"前230","name":"灭韩","p":1,"detail":"秦军攻占新郑，韩国灭亡。","bullets":["秦统一战争的第一站","秦据中原腹地"]},{"year":"前228","name":"灭赵","p":2,"detail":"秦军攻破邯郸，赵王被俘。","bullets":["赵国主力被消灭","秦势力进入河北"]},{"year":"前225","name":"灭魏","p":3,"detail":"秦军引黄河水灌大梁，魏国灭亡。","bullets":["魏国都城被毁","秦控制中原"]},{"year":"前223","name":"灭楚","p":4,"detail":"秦将王翦率军攻破楚都，楚国灭亡。","bullets":["秦得长江中下游","南方大部归秦"]},{"year":"前222","name":"灭燕","p":5,"detail":"秦军攻占蓟，燕国灭亡。","bullets":["秦势力进入东北","燕王喜被俘"]},{"year":"前221","name":"灭齐、统一","p":6,"detail":"秦军攻入临淄，齐国灭亡，秦完成统一。","bullets":["建立中国历史上第一个统一多民族封建国家","嬴政自称“始皇帝”"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

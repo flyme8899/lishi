@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第14课 丝绸之路的开通与经营西域 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#3E6378;--unit-soft:#DDE8ED">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-13.html">‹ 第13课</a>
+      <div class="lesson-chip"><b>第14课</b><span>丝绸之路的开通与经营西域</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第三单元 · 秦汉时期：统一多民族封建国家的建立和巩固</div>
+          <h1>丝绸之路的开通<br><em>与经营西域</em></h1>
+          <p class="keyq">张骞怎样“凿空”西域？陆上丝绸之路和海上丝绸之路，怎样把中国与世界连接起来？</p>
+          <div class="cover-tags"><span>张骞</span><span>丝绸之路</span><span>西域都护</span></div>
+          <div class="cover-stats"><div class="stat"><b>前138</b><span>第一次出使</span></div><div class="stat"><b>前119</b><span>第二次出使</span></div><div class="stat"><b>前60</b><span>西域都护</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit3.jpg" alt="丝路商队与长城" style="object-position:center">
+          <div class="cover-badge"><span>第 14 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">14</div>
+          <div class="cover-caption">
+            <b>丝路商队与长城</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><div class="map-tools" id="route-tools"></div><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+        <div class="route-foot" id="route-foot" style="display:none">
+          <button id="route-prev">‹ 上一站</button>
+          <button id="route-next">下一站 ›</button>
+          <button id="route-all">全线</button>
+          <button id="route-start">回到起点</button>
+          <span class="pos" id="route-pos">第 1 / 1 站</span>
+        </div>
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 前138 — 前60</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">凿空西域</span></div>
+                <h3>张骞两次出使</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">张骞出使西域，被称为“凿空”，打开了中原与西域交往的大门。</p>
+                <ul><li>前138年第一次出使，被匈奴扣留十余年。</li><li>前119年第二次出使，发展友好关系。</li><li>汉朝了解西域，西域各国也了解汉朝。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>前138张骞出使</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>张骞</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">陆上丝路</span></div>
+                <h3>长安—西域—欧洲</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">丝绸之路是古代东西方经济文化交流的重要通道。</p>
+                <ul><li>路线：长安—河西走廊—西域—中亚—西亚—欧洲。</li><li>中国输出丝绸、瓷器、茶叶；输入良种马、香料、玻璃。</li><li>丝绸之路促进中外文明交流。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>长安—西域—欧洲</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>丝绸之路</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">经营西域</span></div>
+                <h3>西域都护与海上丝路</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">西汉设西域都护，海上丝绸之路也逐步开通。</p>
+                <ul><li>前60年设西域都护，西域正式归属中央。</li><li>班超经营西域，甘英到达波斯湾。</li><li>海上丝路从东南沿海通往印度半岛南端和锡兰。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>前60西域都护</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>西域都护</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>张骞“凿空”西域，陆上丝绸之路连接长安与地中海世界；海上丝绸之路从东南沿海通向印度洋，中国从此更紧密地进入世界文明网络。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 凿空</div>
+            <div class="quote">然张骞凿空，其后使往者皆称博望侯。</div>
+            <div class="cite">—— 《史记·大宛列传》</div>
+            
+            <div class="source-img">
+              <img src="../assets/img/sea-silk.jpg" alt="汉代海船与港口（艺术复原）">
+              <div class="cap"><b>汉代海船与港口（艺术复原）</b>艺术复原 · 非史料原图</div>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“凿空”指张骞第一次打通中原通往西域的道路。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>张骞两次出使，促进汉朝与西域的交往。</p></div></div><div class="step"><span class="n">03</span><div><h4>看影响</h4><p>丝绸之路开通，东西方物产、文化、宗教相互交流。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>张骞出使西域是丝绸之路开通的关键；丝绸之路不仅是商路，也是文明交流之路。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;张骞：&lt;/b&gt;打开中原与西域交往的大门，为丝绸之路开通奠定基础。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="张骞出使" style="background-image:url('../assets/img/gallery-v2/lesson-14-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>张骞出使</h3>
+                    <div class="sub">前138、前119</div>
+                  </div>
+                  <div class="g-text">
+                    <p>两次出使西域，持汉节不失，被称为“凿空”。</p>
+                    <ul><li>凿空西域</li><li>友好交往</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>张骞：</b>打开中原与西域交往的大门，为丝绸之路开通奠定基础。</p>
+                  <div class="side-exam"><b>考点</b><span>前138张骞出使</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;陆上丝路：&lt;/b&gt;连接中国与中亚、西亚、欧洲，是古代最重要的国际商路。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="陆上丝路" style="background-image:url('../assets/img/gallery-v2/lesson-14-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>陆上丝路</h3>
+                    <div class="sub">长安—西域—欧洲</div>
+                  </div>
+                  <div class="g-text">
+                    <p>丝绸、瓷器西传，良种马、香料、玻璃东来。</p>
+                    <ul><li>长安起点</li><li>河西走廊</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>陆上丝路：</b>连接中国与中亚、西亚、欧洲，是古代最重要的国际商路。</p>
+                  <div class="side-exam"><b>考点</b><span>长安—西域—欧洲</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;海上丝路：&lt;/b&gt;与陆上丝路互为补充，扩大了中国与东南亚、南亚的交往。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="海上丝路" style="background-image:url('../assets/img/gallery-v2/lesson-14-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>海上丝路</h3>
+                    <div class="sub">东南沿海—印度洋</div>
+                  </div>
+                  <div class="g-text">
+                    <p>从番禺、合浦出发，经南海、马六甲，到印度半岛南端和锡兰。</p>
+                    <ul><li>番禺、合浦</li><li>马六甲</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>海上丝路：</b>与陆上丝路互为补充，扩大了中国与东南亚、南亚的交往。</p>
+                  <div class="side-exam"><b>考点</b><span>前60西域都护</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>前138张骞出使</span><span>长安—西域—欧洲</span><span>前60西域都护</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">丝绸之路的开通与经营西域</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="凿"><h4>凿空</h4><ul><li>前138第一次</li><li>前119第二次</li><li>持汉节不失</li><li>了解西域</li></ul></div><div class="branch" data-word="陆"><h4>陆路</h4><ul><li>长安</li><li>河西走廊</li><li>西域</li><li>中亚、西亚、欧洲</li></ul></div><div class="branch" data-word="海"><h4>海路与治理</h4><ul><li>番禺、合浦</li><li>马六甲</li><li>西域都护</li><li>班超、甘英</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>前138</b><span>张骞第一次出使</span></div><div class="bt"><b>前119</b><span>张骞第二次出使</span></div><div class="bt"><b>前119年后</b><span>陆上丝绸之路</span></div><div class="bt"><b>汉武帝时</b><span>海上丝绸之路</span></div><div class="bt"><b>前60</b><span>西域都护</span></div><div class="bt"><b>73—102</b><span>班超经营西域</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>前138年张骞第一次出使西域，被称为“凿空”。</p></div><div class="must-item"><span class="n">02</span><p>陆上丝绸之路从长安经河西走廊、西域，通往中亚、西亚和欧洲。</p></div><div class="must-item"><span class="n">03</span><p>前60年西汉设西域都护，标志西域正式归属中央政权。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>前138张骞出使</li><li>长安—西域—欧洲</li><li>前60西域都护</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>在地图上分别描出陆上丝路和海上丝路，标出起点和终点。</li><li>从“物产、技术、宗教”三个角度，举例说明丝绸之路的文化交流。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>张骞“凿空”西域，陆上丝绸之路连接长安与地中海世界；海上丝绸之路从东南沿海通向印度洋，中国从此更紧密地进入世界文明网络。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit3.jpg" alt="丝路商队与长城"><span>丝路商队与长城 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-15.html"><span class="k">下一课</span><b>第15课 秦汉时期的科技与文化</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":14,"title":"丝绸之路的开通与经营西域","map":{"region":"eurasia","view":[10,0,125,52],"points":[{"name":"长安","label":"长安","at":[108.94,34.34],"side":"right","tier":"capital"},{"name":"敦煌","label":"敦煌","at":[94.66,40.14],"side":"top","tier":"pass"},{"name":"疏勒","label":"疏勒","at":[75.99,39.47],"side":"left","tier":"site"},{"name":"安息","label":"安息","at":[51.4,35.6],"side":"left","tier":"capital"},{"name":"大秦","label":"大秦","at":[12.5,41.9],"side":"right","tier":"capital"},{"name":"番禺","label":"番禺","at":[113.26,23.13],"side":"right","tier":"site"},{"name":"马六甲","label":"马六甲","at":[102.25,2.2],"side":"left","tier":"pass"},{"name":"锡兰","label":"锡兰","at":[80.7,7.7],"side":"right","tier":"site"},{"name":"印度半岛南端","label":"印度半岛南端","at":[77.5,8.1],"side":"left","tier":"site"}],"routes":{"land":{"label":"陆上丝路","order":[0,1,2,3,4],"color":"#A8402D"},"sea":{"label":"海上丝路","order":[5,6,7,8],"color":"#3E6378"}}},"timeline":[{"year":"前138","name":"张骞第一次出使","p":0,"detail":"张骞从长安出发，欲联络大月氏夹击匈奴，途中被匈奴扣留十余年。","bullets":["持汉节不失","了解西域山川、物产和风俗"]},{"year":"前119","name":"张骞第二次出使","p":0,"detail":"张骞再次出使西域，发展汉朝与西域各国的友好关系。","bullets":["西域各国纷纷与汉朝交往","为丝绸之路开通奠定基础"]},{"year":"前119年后","name":"陆上丝绸之路","p":1,"detail":"从长安经河西走廊、西域，通往中亚、西亚，直到欧洲。","bullets":["丝绸、瓷器西传","良种马、香料、玻璃东来"]},{"year":"汉武帝时","name":"海上丝绸之路","p":5,"detail":"从东南沿海出发，经南海、马六甲海峡，到印度半岛南端和锡兰。","bullets":["番禺、合浦是重要港口","促进中国与东南亚、南亚交往"]},{"year":"前60","name":"西域都护","p":2,"detail":"西汉设置西域都护，管理西域事务。","bullets":["标志西域正式归属中央政权","丝绸之路更加畅通"]},{"year":"73—102","name":"班超经营西域","p":2,"detail":"班超经营西域三十余年，重新打通丝绸之路。","bullets":["派甘英出使大秦","甘英到达波斯湾"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

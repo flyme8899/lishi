@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第18课 东晋南朝政治和江南地区开发 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#6D4C5A;--unit-soft:#EEE0E4">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-17.html">‹ 第17课</a>
+      <div class="lesson-chip"><b>第18课</b><span>东晋南朝政治和江南地区开发</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第四单元 · 三国两晋南北朝时期：政权分立与民族交融</div>
+          <h1>东晋南朝政治<br><em>和江南地区开发</em></h1>
+          <p class="keyq">东晋南朝的政治有什么特点？江南地区为什么能得到开发，开发又带来了什么影响？</p>
+          <div class="cover-tags"><span>东晋</span><span>南朝</span><span>江南开发</span></div>
+          <div class="cover-stats"><div class="stat"><b>317</b><span>东晋建立</span></div><div class="stat"><b>420</b><span>南朝开始</span></div><div class="stat"><b>六朝</b><span>建康</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/jiangnan.jpg" alt="江南水田与建康城" style="object-position:center">
+          <div class="cover-badge"><span>第 18 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">18</div>
+          <div class="cover-caption">
+            <b>江南水田与建康城</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 317 — 六朝</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">东晋政治</span></div>
+                <h3>士族与皇权</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">东晋是在士族支持下建立的，形成“王与马共天下”的格局。</p>
+                <ul><li>司马睿依靠王导、王敦建立东晋。</li><li>士族门阀掌握大量土地和人口。</li><li>祖逖北伐，但未得到充分支持。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>317东晋建立</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>东晋</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">南朝更替</span></div>
+                <h3>宋齐梁陈</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">南朝政权更替频繁，但都定都建康，江南相对安定。</p>
+                <ul><li>420年刘裕建宋。</li><li>宋、齐、梁、陈四朝相继。</li><li>政权更替伴随士族衰落和寒人崛起。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>宋齐梁陈</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>南朝</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">江南开发</span></div>
+                <h3>从“蛮荒”到“沃野”</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">北方人口南迁、自然条件优越、社会安定，共同推动江南开发。</p>
+                <ul><li>原因：劳动力、技术、自然条件、社会安定。</li><li>表现：农业、手工业、商业发展，建康繁荣。</li><li>影响：为经济重心南移奠定基础。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>江南开发原因</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>江南开发</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>东晋南朝时期，北方人口大量南迁，江南得到大规模开发；这为中国经济重心逐渐南移奠定了基础。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 江南变化</div>
+            <div class="quote">江南之为国盛矣……地广野丰，民勤本业，一岁或稔，则数郡忘饥。</div>
+            <div class="cite">—— 《宋书》</div>
+            
+            <div class="source-img">
+              <img src="../assets/img/jiangnan.jpg" alt="江南水田与建康（艺术复原）">
+              <div class="cap"><b>江南水田与建康（艺术复原）</b>艺术复原 · 非史料原图</div>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“地广野丰”“数郡忘饥”写江南物产丰富、农业丰收。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>北方人口南迁，带来劳动力和先进技术。</p></div></div><div class="step"><span class="n">03</span><div><h4>看变化</h4><p>江南从相对落后变为富庶地区，为经济重心南移奠基。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>江南开发不是自然发生的，而是北人南迁、技术传播、社会安定和统治者重视共同作用的结果。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;东晋：&lt;/b&gt;皇权与士族共治，政治腐败但江南相对安定。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="东晋" style="background-image:url('../assets/img/gallery-v2/lesson-18-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>东晋</h3>
+                    <div class="sub">317年 · 建康</div>
+                  </div>
+                  <div class="g-text">
+                    <p>司马睿建立东晋，士族门阀势力强大。</p>
+                    <ul><li>王与马共天下</li><li>偏安江南</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>东晋：</b>皇权与士族共治，政治腐败但江南相对安定。</p>
+                  <div class="side-exam"><b>考点</b><span>317东晋建立</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;南朝：&lt;/b&gt;政权更替频繁，但江南经济持续发展。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="南朝" style="background-image:url('../assets/img/gallery-v2/lesson-18-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>南朝</h3>
+                    <div class="sub">宋齐梁陈</div>
+                  </div>
+                  <div class="g-text">
+                    <p>420年刘裕建宋，南朝四朝相继，都定都建康。</p>
+                    <ul><li>宋齐梁陈</li><li>建康</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>南朝：</b>政权更替频繁，但江南经济持续发展。</p>
+                  <div class="side-exam"><b>考点</b><span>宋齐梁陈</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;江南开发：&lt;/b&gt;为中国经济重心南移奠定基础。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="江南开发" style="background-image:url('../assets/img/gallery-v2/lesson-18-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>江南开发</h3>
+                    <div class="sub">北人南迁 · 经济上升</div>
+                  </div>
+                  <div class="g-text">
+                    <p>劳动力、技术、自然条件和社会安定共同推动江南开发。</p>
+                    <ul><li>北人南迁</li><li>建康繁荣</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>江南开发：</b>为中国经济重心南移奠定基础。</p>
+                  <div class="side-exam"><b>考点</b><span>江南开发原因</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>317东晋建立</span><span>宋齐梁陈</span><span>江南开发原因</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">东晋南朝政治和江南地区开发</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="东"><h4>东晋</h4><ul><li>317建立</li><li>建康</li><li>王与马共天下</li><li>祖逖北伐</li></ul></div><div class="branch" data-word="南"><h4>南朝</h4><ul><li>420刘裕建宋</li><li>宋齐梁陈</li><li>建康</li><li>士族衰落</li></ul></div><div class="branch" data-word="江"><h4>江南</h4><ul><li>北人南迁</li><li>技术传播</li><li>社会安定</li><li>经济重心南移</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>317</b><span>东晋建立</span></div><div class="bt"><b>东晋</b><span>王与马共天下</span></div><div class="bt"><b>420</b><span>刘裕建宋</span></div><div class="bt"><b>南朝</b><span>江南开发</span></div><div class="bt"><b>南朝</b><span>建康繁荣</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>317年司马睿建立东晋，定都建康，形成“王与马共天下”局面。</p></div><div class="must-item"><span class="n">02</span><p>420年刘裕建立宋，此后宋、齐、梁、陈四朝合称南朝。</p></div><div class="must-item"><span class="n">03</span><p>江南开发的原因：北人南迁、自然条件优越、社会安定、统治者重视。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>317东晋建立</li><li>宋齐梁陈</li><li>江南开发原因</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>用思维导图整理江南开发的原因和表现。</li><li>结合地图，说说建康为什么能成为南朝的政治经济中心。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>东晋南朝时期，北方人口大量南迁，江南得到大规模开发；这为中国经济重心逐渐南移奠定了基础。</p></div>
+              <div class="board-visual"><img src="../assets/img/jiangnan.jpg" alt="江南水田与建康城"><span>江南水田与建康城 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-19.html"><span class="k">下一课</span><b>第19课 北朝政治和北方民族大交融</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":18,"title":"东晋南朝政治和江南地区开发","map":{"region":"china","view":[105,22,122,36],"points":[{"name":"建康","label":"建康","at":[118.78,32.06],"side":"right","tier":"capital"},{"name":"京口","label":"京口","at":[119.45,32.2],"side":"right","tier":"site"},{"name":"荆州","label":"荆州","at":[112.19,30.35],"side":"left","tier":"site"},{"name":"益州","label":"益州","at":[104.07,30.67],"side":"left","tier":"site"},{"name":"岭南","label":"岭南","at":[113.26,23.13],"side":"bottom","tier":"site"}]},"timeline":[{"year":"317","name":"东晋建立","p":0,"detail":"司马睿在建康称帝，建立东晋。","bullets":["偏安江南","北方陷入十六国混战"]},{"year":"东晋","name":"王与马共天下","p":0,"detail":"王导、王敦等士族支持司马睿，士族门阀势力强大。","bullets":["士族与皇权共治","政治腐败、内争不断"]},{"year":"420","name":"刘裕建宋","p":0,"detail":"刘裕取代东晋，建立宋，南朝开始。","bullets":["宋、齐、梁、陈相继","都定都建康"]},{"year":"南朝","name":"江南开发","p":2,"detail":"北方人口南迁，带来劳动力、技术和生产经验。","bullets":["江南自然条件优越","社会相对安定，统治者重视"]},{"year":"南朝","name":"建康繁荣","p":0,"detail":"建康成为南方政治、经济、文化中心。","bullets":["农业、手工业、商业发展","江南经济地位上升"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

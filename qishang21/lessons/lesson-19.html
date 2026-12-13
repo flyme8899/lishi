@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第19课 北朝政治和北方民族大交融 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#6D4C5A;--unit-soft:#EEE0E4">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-18.html">‹ 第18课</a>
+      <div class="lesson-chip"><b>第19课</b><span>北朝政治和北方民族大交融</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第四单元 · 三国两晋南北朝时期：政权分立与民族交融</div>
+          <h1>北朝政治<br><em>和北方民族大交融</em></h1>
+          <p class="keyq">北魏孝文帝为什么要迁都洛阳、推行汉化改革？这些改革怎样促进北方民族大交融？</p>
+          <div class="cover-tags"><span>孝文帝改革</span><span>迁都洛阳</span><span>民族交融</span></div>
+          <div class="cover-stats"><div class="stat"><b>439</b><span>北魏统一北方</span></div><div class="stat"><b>494</b><span>迁都洛阳</span></div><div class="stat"><b>577</b><span>北周统一北方</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/xiaowen.jpg" alt="孝文帝朝会" style="object-position:center">
+          <div class="cover-badge"><span>第 19 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">19</div>
+          <div class="cover-caption">
+            <b>孝文帝朝会</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><div class="map-tools" id="route-tools"></div><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+        <div class="route-foot" id="route-foot" style="display:none">
+          <button id="route-prev">‹ 上一站</button>
+          <button id="route-next">下一站 ›</button>
+          <button id="route-all">全线</button>
+          <button id="route-start">回到起点</button>
+          <span class="pos" id="route-pos">第 1 / 1 站</span>
+        </div>
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 439 — 577</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">北魏崛起</span></div>
+                <h3>统一北方</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">439年北魏统一北方，结束十六国混战，北方逐渐稳定。</p>
+                <ul><li>鲜卑拓跋部建立北魏。</li><li>定都平城，后迁洛阳。</li><li>统一北方，促进经济恢复。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>439北魏统一</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>孝文帝改革</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">孝文帝改革</span></div>
+                <h3>迁都与汉化</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">孝文帝改革是北魏政治史上最重要的事件。</p>
+                <ul><li>494年迁都洛阳。</li><li>说汉语、穿汉服、改汉姓、通婚。</li><li>用汉制、学汉礼，加速封建化。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>494迁都洛阳</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>迁都洛阳</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">民族交融</span></div>
+                <h3>从冲突到融合</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">北方各族在长期杂居、通婚、交往中逐渐交融。</p>
+                <ul><li>民族差异逐渐缩小。</li><li>生产生活方式相互影响。</li><li>为隋唐统一多民族国家的发展奠定基础。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>汉化措施</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>民族交融</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>北魏统一北方后，孝文帝以迁都和汉化改革推动民族交融；北方民族大交融，为隋唐大一统和繁荣准备了条件。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 汉化改革</div>
+            <div class="quote">今欲断诸北语，一从正音。</div>
+            <div class="cite">—— 《魏书·咸阳王禧传》</div>
+            
+            <div class="source-img">
+              <img src="../assets/img/xiaowen.jpg" alt="孝文帝朝会（艺术复原）">
+              <div class="cap"><b>孝文帝朝会（艺术复原）</b>艺术复原 · 非史料原图</div>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“断诸北语”指停止使用鲜卑语，“正音”指汉语。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>孝文帝推行说汉语、穿汉服、改汉姓等汉化措施。</p></div></div><div class="step"><span class="n">03</span><div><h4>看影响</h4><p>改革促进民族交融，也加速北魏封建化。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>孝文帝改革以制度和文化认同为纽带，推动北方民族大交融，但改革也带来统治集团内部矛盾。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;迁都：&lt;/b&gt;为汉化改革创造地理和政治条件。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="迁都洛阳" style="background-image:url('../assets/img/gallery-v2/lesson-19-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>迁都洛阳</h3>
+                    <div class="sub">494年 · 孝文帝</div>
+                  </div>
+                  <div class="g-text">
+                    <p>从平城迁到洛阳，加强对黄河流域的控制。</p>
+                    <ul><li>平城→洛阳</li><li>摆脱旧贵族</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>迁都：</b>为汉化改革创造地理和政治条件。</p>
+                  <div class="side-exam"><b>考点</b><span>439北魏统一</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;汉化：&lt;/b&gt;加速北魏封建化，促进民族交融。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="汉化措施" style="background-image:url('../assets/img/gallery-v2/lesson-19-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>汉化措施</h3>
+                    <div class="sub">语言、服饰、姓氏、婚姻</div>
+                  </div>
+                  <div class="g-text">
+                    <p>说汉语、穿汉服、改汉姓、通婚、用汉制、学汉礼。</p>
+                    <ul><li>说汉语</li><li>改汉姓</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>汉化：</b>加速北魏封建化，促进民族交融。</p>
+                  <div class="side-exam"><b>考点</b><span>494迁都洛阳</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;民族交融：&lt;/b&gt;为隋唐统一多民族国家的繁荣奠定基础。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="民族大交融" style="background-image:url('../assets/img/gallery-v2/lesson-19-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>民族大交融</h3>
+                    <div class="sub">北方各族 · 隋唐基础</div>
+                  </div>
+                  <div class="g-text">
+                    <p>长期杂居、通婚、交往，民族差异逐渐缩小。</p>
+                    <ul><li>杂居通婚</li><li>隋唐基础</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>民族交融：</b>为隋唐统一多民族国家的繁荣奠定基础。</p>
+                  <div class="side-exam"><b>考点</b><span>汉化措施</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>439北魏统一</span><span>494迁都洛阳</span><span>汉化措施</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">北朝政治和北方民族大交融</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="北"><h4>北朝</h4><ul><li>439北魏统一</li><li>平城</li><li>494迁洛阳</li><li>北魏分裂</li></ul></div><div class="branch" data-word="改"><h4>改革</h4><ul><li>说汉语</li><li>穿汉服</li><li>改汉姓</li><li>通婚、汉制</li></ul></div><div class="branch" data-word="交"><h4>交融</h4><ul><li>杂居</li><li>通婚</li><li>文化认同</li><li>隋唐基础</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>439</b><span>北魏统一北方</span></div><div class="bt"><b>494</b><span>迁都洛阳</span></div><div class="bt"><b>孝文帝</b><span>汉化改革</span></div><div class="bt"><b>北魏后期</b><span>北魏分裂</span></div><div class="bt"><b>577</b><span>北周统一北方</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>439年北魏统一北方，定都平城。</p></div><div class="must-item"><span class="n">02</span><p>494年孝文帝迁都洛阳，推行说汉语、穿汉服、改汉姓等汉化措施。</p></div><div class="must-item"><span class="n">03</span><p>北方民族大交融为隋唐统一多民族国家的繁荣奠定基础。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>439北魏统一</li><li>494迁都洛阳</li><li>汉化措施</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>在地图上画出北魏从平城迁都洛阳的路线。</li><li>用“迁都—汉化—交融”三个词，写一段孝文帝改革的评价。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>北魏统一北方后，孝文帝以迁都和汉化改革推动民族交融；北方民族大交融，为隋唐大一统和繁荣准备了条件。</p></div>
+              <div class="board-visual"><img src="../assets/img/xiaowen.jpg" alt="孝文帝朝会"><span>孝文帝朝会 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-20.html"><span class="k">下一课</span><b>第20课 三国两晋南北朝时期的科技与文化</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":19,"title":"北朝政治和北方民族大交融","map":{"region":"china","view":[105,32,120,42],"points":[{"name":"平城","label":"平城","at":[113.3,40.08],"side":"top","tier":"capital"},{"name":"洛阳","label":"洛阳","at":[112.45,34.62],"side":"left","tier":"capital"},{"name":"邺城","label":"邺城","at":[114.35,36.33],"side":"right","tier":"capital"},{"name":"长安","label":"长安","at":[108.94,34.34],"side":"left","tier":"capital"},{"name":"武川","label":"武川","at":[111.45,41.1],"side":"left","tier":"site"}],"route":{"order":[0,1],"color":"#6D4C5A","label":"迁都路线"}},"timeline":[{"year":"439","name":"北魏统一北方","p":0,"detail":"北魏太武帝统一北方，结束十六国混战。","bullets":["定都平城","北方相对稳定"]},{"year":"494","name":"迁都洛阳","p":1,"detail":"孝文帝把都城从平城迁到洛阳，便于学习中原文化。","bullets":["加强对黄河流域的控制","摆脱鲜卑旧贵族阻力"]},{"year":"孝文帝","name":"汉化改革","p":1,"detail":"说汉语、穿汉服、改汉姓、通婚、用汉制、学汉礼。","bullets":["促进民族交融","加速北魏封建化"]},{"year":"北魏后期","name":"北魏分裂","p":2,"detail":"北魏分裂为东魏、西魏，后来演变为北齐、北周。","bullets":["邺城、长安成为东西政权中心","北方再次陷入分裂"]},{"year":"577","name":"北周统一北方","p":3,"detail":"北周灭北齐，统一北方，为隋朝统一奠定基础。","bullets":["北周国力增强","为隋唐统一创造条件"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

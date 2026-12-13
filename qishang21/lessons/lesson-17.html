@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第17课 西晋的短暂统一和北方各族的内迁 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#6D4C5A;--unit-soft:#EEE0E4">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-16.html">‹ 第16课</a>
+      <div class="lesson-chip"><b>第17课</b><span>西晋的短暂统一和北方各族的内迁</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第四单元 · 三国两晋南北朝时期：政权分立与民族交融</div>
+          <h1>西晋的短暂统一<br><em>和北方各族的内迁</em></h1>
+          <p class="keyq">西晋为什么统一短暂？八王之乱和北方各族内迁，怎样改变了中国北方的民族格局？</p>
+          <div class="cover-tags"><span>八王之乱</span><span>五胡内迁</span><span>316</span></div>
+          <div class="cover-stats"><div class="stat"><b>266</b><span>西晋建立</span></div><div class="stat"><b>280</b><span>统一全国</span></div><div class="stat"><b>316</b><span>西晋灭亡</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit4.jpg" alt="西晋城邑与北方山川" style="object-position:center">
+          <div class="cover-badge"><span>第 17 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">17</div>
+          <div class="cover-caption">
+            <b>西晋城邑与北方山川</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 266 — 316</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">短暂统一</span></div>
+                <h3>从三国到西晋</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">西晋统一结束了三国分裂，但统治集团迅速腐化。</p>
+                <ul><li>266年司马炎建立西晋。</li><li>280年灭吴，统一全国。</li><li>统治腐朽，社会矛盾尖锐。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>280统一</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>八王之乱</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">八王之乱</span></div>
+                <h3>皇族内战</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">八王之乱耗尽西晋国力，北方陷入动荡。</p>
+                <ul><li>皇族争夺中央权力。</li><li>战争持续十六年。</li><li>人口大量南迁，推动江南开发。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>八王之乱</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>五胡内迁</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">民族内迁</span></div>
+                <h3>五胡与民族交融</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">北方各族内迁，既带来冲突，也促进民族交融。</p>
+                <ul><li>匈奴、鲜卑、羯、氐、羌等族内迁。</li><li>与汉族杂居，学习农耕和汉文化。</li><li>民族交融为隋唐统一多民族国家发展奠定基础。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>316西晋灭亡</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>316</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>西晋结束三国分裂，却因统治腐朽和八王之乱迅速衰亡；北方各族内迁，在冲突与交往中推动民族交融。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">史料 · 西晋腐朽</div>
+            <div class="quote">时天下荒馑，百姓饿死，帝曰：何不食肉糜？</div>
+            <div class="cite">—— 《晋书·惠帝纪》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读故事</h4><p>百姓饿死，皇帝却问为什么不吃肉粥，说明其完全不了解民生。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>西晋统治集团腐朽，八王之乱又加重灾难。</p></div></div><div class="step"><span class="n">03</span><div><h4>看结果</h4><p>社会矛盾激化，西晋迅速走向灭亡。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>西晋的短命，根本原因是统治集团腐朽、内乱消耗国力，而非单纯外族进攻。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;西晋：&lt;/b&gt;统一短暂，却为江南开发与民族迁徙埋下伏笔。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="西晋统一" style="background-image:url('../assets/img/gallery-v2/lesson-17-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>西晋统一</h3>
+                    <div class="sub">266—280</div>
+                  </div>
+                  <div class="g-text">
+                    <p>司马炎建立西晋，280年灭吴，结束三国鼎立。</p>
+                    <ul><li>266建立</li><li>280统一</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>西晋：</b>统一短暂，却为江南开发与民族迁徙埋下伏笔。</p>
+                  <div class="side-exam"><b>考点</b><span>280统一</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;八王之乱：&lt;/b&gt;西晋由盛转衰的转折点。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="八王之乱" style="background-image:url('../assets/img/gallery-v2/lesson-17-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>八王之乱</h3>
+                    <div class="sub">291—306</div>
+                  </div>
+                  <div class="g-text">
+                    <p>皇族争夺皇位，内战持续十六年，国力耗尽。</p>
+                    <ul><li>皇族内战</li><li>人口南迁</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>八王之乱：</b>西晋由盛转衰的转折点。</p>
+                  <div class="side-exam"><b>考点</b><span>八王之乱</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;内迁：&lt;/b&gt;冲突与交融并存，为北朝民族大交融奠基。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="五胡内迁" style="background-image:url('../assets/img/gallery-v2/lesson-17-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>五胡内迁</h3>
+                    <div class="sub">匈奴、鲜卑、羯、氐、羌</div>
+                  </div>
+                  <div class="g-text">
+                    <p>北方各族内迁，与汉族杂居，民族交融加深。</p>
+                    <ul><li>民族杂居</li><li>交融加深</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>内迁：</b>冲突与交融并存，为北朝民族大交融奠基。</p>
+                  <div class="side-exam"><b>考点</b><span>316西晋灭亡</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>280统一</span><span>八王之乱</span><span>316西晋灭亡</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">西晋的短暂统一和北方各族的内迁</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="统"><h4>统一</h4><ul><li>266建立</li><li>280灭吴</li><li>三国结束</li><li>统一短暂</li></ul></div><div class="branch" data-word="内"><h4>内乱</h4><ul><li>统治腐朽</li><li>八王之乱</li><li>人口南迁</li><li>国力耗尽</li></ul></div><div class="branch" data-word="内"><h4>内迁</h4><ul><li>匈奴</li><li>鲜卑、羯</li><li>氐、羌</li><li>民族交融</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>266</b><span>西晋建立</span></div><div class="bt"><b>280</b><span>统一全国</span></div><div class="bt"><b>291—306</b><span>八王之乱</span></div><div class="bt"><b>316</b><span>西晋灭亡</span></div><div class="bt"><b>西晋</b><span>北方各族内迁</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>266年司马炎建立西晋，280年灭吴统一全国。</p></div><div class="must-item"><span class="n">02</span><p>八王之乱持续十六年，是西晋衰亡的重要原因。</p></div><div class="must-item"><span class="n">03</span><p>316年西晋灭亡，北方进入十六国时期，南方建立东晋。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>280统一</li><li>八王之乱</li><li>316西晋灭亡</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>在地图上画出北方各族内迁的大致方向。</li><li>用“统一—内乱—灭亡”三个词概括西晋的历史。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>西晋结束三国分裂，却因统治腐朽和八王之乱迅速衰亡；北方各族内迁，在冲突与交往中推动民族交融。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit4.jpg" alt="西晋城邑与北方山川"><span>西晋城邑与北方山川 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-18.html"><span class="k">下一课</span><b>第18课 东晋南朝政治和江南地区开发</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":17,"title":"西晋的短暂统一和北方各族的内迁","map":{"region":"china","view":[103,30,120,43],"points":[{"name":"洛阳","label":"洛阳","at":[112.45,34.62],"side":"right","tier":"capital"},{"name":"长安","label":"长安","at":[108.94,34.34],"side":"left","tier":"capital"},{"name":"建康","label":"建康","at":[118.78,32.06],"side":"right","tier":"capital"},{"name":"平城","label":"平城","at":[113.3,40.08],"side":"top","tier":"site"},{"name":"武川","label":"武川","at":[111.45,41.1],"side":"left","tier":"site"},{"name":"天水","label":"天水","at":[105.72,34.58],"side":"left","tier":"site"}]},"timeline":[{"year":"266","name":"西晋建立","p":0,"detail":"司马炎取代曹魏，建立西晋，定都洛阳。","bullets":["司马氏掌握曹魏大权","为统一准备条件"]},{"year":"280","name":"统一全国","p":2,"detail":"西晋灭吴，结束三国鼎立，短暂统一全国。","bullets":["三国分裂结束","统一局面只维持很短时间"]},{"year":"291—306","name":"八王之乱","p":0,"detail":"西晋皇族争夺皇位，爆发长达十六年的内战。","bullets":["社会经济遭到严重破坏","北方人口大量南迁"]},{"year":"316","name":"西晋灭亡","p":1,"detail":"内迁各族起兵，攻占长安，西晋灭亡。","bullets":["北方进入十六国时期","南方建立东晋"]},{"year":"西晋","name":"北方各族内迁","p":4,"detail":"匈奴、鲜卑、羯、氐、羌等族内迁，与汉族杂居。","bullets":["民族交融加深","也带来新的社会矛盾"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

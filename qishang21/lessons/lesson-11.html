@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11课 西汉建立和“文景之治” · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#3E6378;--unit-soft:#DDE8ED">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-10.html">‹ 第10课</a>
+      <div class="lesson-chip"><b>第11课</b><span>西汉建立和“文景之治”</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第三单元 · 秦汉时期：统一多民族封建国家的建立和巩固</div>
+          <h1>西汉建立和<br><em>“文景之治”</em></h1>
+          <p class="keyq">西汉初年为什么必须休养生息？文帝、景帝采取了哪些措施，形成了“文景之治”？</p>
+          <div class="cover-tags"><span>休养生息</span><span>三十税一</span><span>郡国并行</span></div>
+          <div class="cover-stats"><div class="stat"><b>前202</b><span>西汉建立</span></div><div class="stat"><b>十五税一</b><span>汉高祖</span></div><div class="stat"><b>三十税一</b><span>文帝</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit3.jpg" alt="西汉长安与关中" style="object-position:center">
+          <div class="cover-badge"><span>第 11 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">11</div>
+          <div class="cover-caption">
+            <b>西汉长安与关中</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 前202 — 三十税一</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">汉初困境</span></div>
+                <h3>经济凋敝与匈奴威胁</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">秦末战乱使人口锐减、经济残破，西汉初年必须恢复生产。</p>
+                <ul><li>土地荒芜，百姓流亡。</li><li>匈奴南下，边境不宁。</li><li>诸侯王坐大，中央权威受限。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>前202西汉建立</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>休养生息</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">休养生息</span></div>
+                <h3>轻徭薄赋</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">汉高祖到文帝、景帝，持续推行休养生息政策。</p>
+                <ul><li>士兵还乡、释放奴婢。</li><li>轻徭薄赋：十五税一→三十税一。</li><li>以农为本，提倡节俭，减轻刑罚。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>十五税一→三十税一</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>三十税一</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">文景之治</span></div>
+                <h3>治世与隐忧</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">文景时期社会安定、经济恢复，但王国和匈奴问题仍未解决。</p>
+                <ul><li>百姓负担减轻，人口增长。</li><li>府库充盈，国力增强。</li><li>郡国并行、匈奴威胁，为汉武帝留下难题。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>文景之治</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>郡国并行</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>西汉初年以“休养生息”恢复国力，文景时期形成治世；但王国问题与匈奴威胁，仍在等待汉武帝解决。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">诏令史料 · 以农为本</div>
+            <div class="quote">夫农，天下之本也。</div>
+            <div class="cite">—— 汉文帝诏令（据《汉书》整理）</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“本”指根本，说明农业被视为国家经济的基础。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>文帝、景帝以农为本，减轻赋税，鼓励农耕。</p></div></div><div class="step"><span class="n">03</span><div><h4>看结果</h4><p>农业恢复，社会稳定，形成“文景之治”。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>重农政策适应了汉初恢复经济的需要，是“文景之治”出现的重要原因。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;休养生息：&lt;/b&gt;让百姓从战乱中恢复，是汉初政策的基调。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="休养生息" style="background-image:url('../assets/img/gallery-v2/lesson-11-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>休养生息</h3>
+                    <div class="sub">汉高祖 · 恢复经济</div>
+                  </div>
+                  <div class="g-text">
+                    <p>士兵还乡、释放奴婢、轻徭薄赋，恢复农业生产。</p>
+                    <ul><li>十五税一</li><li>鼓励农耕</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>休养生息：</b>让百姓从战乱中恢复，是汉初政策的基调。</p>
+                  <div class="side-exam"><b>考点</b><span>前202西汉建立</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;文景之治：&lt;/b&gt;中国古代著名的治世，为汉武帝积累国力。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="文景之治" style="background-image:url('../assets/img/gallery-v2/lesson-11-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>文景之治</h3>
+                    <div class="sub">文帝、景帝</div>
+                  </div>
+                  <div class="g-text">
+                    <p>三十税一、提倡节俭、减轻刑罚，社会安定。</p>
+                    <ul><li>三十税一</li><li>以农为本</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>文景之治：</b>中国古代著名的治世，为汉武帝积累国力。</p>
+                  <div class="side-exam"><b>考点</b><span>十五税一→三十税一</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;郡国并行：&lt;/b&gt;暂时稳定了统治，却埋下王国割据的隐患。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="郡国并行" style="background-image:url('../assets/img/gallery-v2/lesson-11-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>郡国并行</h3>
+                    <div class="sub">西汉初年 · 隐患</div>
+                  </div>
+                  <div class="g-text">
+                    <p>中央设郡县，又分封同姓王，诸侯势力逐渐膨胀。</p>
+                    <ul><li>郡国并行</li><li>七国之乱</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>郡国并行：</b>暂时稳定了统治，却埋下王国割据的隐患。</p>
+                  <div class="side-exam"><b>考点</b><span>文景之治</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>前202西汉建立</span><span>十五税一→三十税一</span><span>文景之治</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">西汉建立和“文景之治”</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="背"><h4>背景</h4><ul><li>秦末战乱</li><li>经济凋敝</li><li>匈奴威胁</li><li>王国问题</li></ul></div><div class="branch" data-word="措"><h4>措施</h4><ul><li>士兵还乡</li><li>释放奴婢</li><li>十五税一</li><li>三十税一</li></ul></div><div class="branch" data-word="结"><h4>结果</h4><ul><li>社会安定</li><li>经济恢复</li><li>国力增强</li><li>隐忧仍在</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>前202</b><span>西汉建立</span></div><div class="bt"><b>汉高祖</b><span>休养生息</span></div><div class="bt"><b>文帝、景帝</b><span>文景之治</span></div><div class="bt"><b>前154</b><span>七国之乱</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>前202年刘邦建立西汉，定都长安。</p></div><div class="must-item"><span class="n">02</span><p>汉高祖实行十五税一；文帝、景帝减为三十税一，形成“文景之治”。</p></div><div class="must-item"><span class="n">03</span><p>西汉初年郡国并行，诸侯王势力膨胀，最终引发七国之乱。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>前202西汉建立</li><li>十五税一→三十税一</li><li>文景之治</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>用表格列出汉高祖、文帝、景帝恢复经济的措施。</li><li>说说“文景之治”为什么不是没有隐忧的太平盛世。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>西汉初年以“休养生息”恢复国力，文景时期形成治世；但王国问题与匈奴威胁，仍在等待汉武帝解决。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit3.jpg" alt="西汉长安与关中"><span>西汉长安与关中 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-12.html"><span class="k">下一课</span><b>第12课 大一统王朝的巩固</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":11,"title":"西汉建立和“文景之治”","map":{"region":"china","view":[105,30,118,40],"points":[{"name":"长安","label":"长安","at":[108.94,34.34],"side":"left","tier":"capital"},{"name":"洛阳","label":"洛阳","at":[112.45,34.62],"side":"right","tier":"capital"},{"name":"雁门","label":"雁门","at":[112.43,39.32],"side":"right","tier":"pass"},{"name":"代","label":"代","at":[114.2,40.1],"side":"right","tier":"site"}]},"timeline":[{"year":"前202","name":"西汉建立","p":0,"detail":"刘邦建立西汉，定都长安。","bullets":["社会经济凋敝","匈奴威胁北方"]},{"year":"汉高祖","name":"休养生息","p":0,"detail":"士兵还乡、释放奴婢、轻徭薄赋，恢复农业生产。","bullets":["十五税一","鼓励农耕"]},{"year":"文帝、景帝","name":"文景之治","p":0,"detail":"三十税一、以农为本、提倡节俭、减轻刑罚。","bullets":["社会安定","经济恢复，国力增强"]},{"year":"前154","name":"七国之乱","p":1,"detail":"诸侯王势力膨胀，威胁中央；景帝平定七国之乱。","bullets":["郡国并行埋下隐患","中央集权仍需加强"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

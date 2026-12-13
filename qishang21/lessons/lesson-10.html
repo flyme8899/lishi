@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第10课 秦末农民大起义 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#3E6378;--unit-soft:#DDE8ED">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-09.html">‹ 第9课</a>
+      <div class="lesson-chip"><b>第10课</b><span>秦末农民大起义</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第三单元 · 秦汉时期：统一多民族封建国家的建立和巩固</div>
+          <h1>秦末农民<br><em>大起义</em></h1>
+          <p class="keyq">强大的秦朝为什么迅速灭亡？陈胜、吴广起义和楚汉之争，怎样改变了历史走向？</p>
+          <div class="cover-tags"><span>大泽乡</span><span>巨鹿之战</span><span>楚汉之争</span></div>
+          <div class="cover-stats"><div class="stat"><b>前209</b><span>大泽乡起义</span></div><div class="stat"><b>前207</b><span>秦朝灭亡</span></div><div class="stat"><b>前202</b><span>西汉建立</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit3.jpg" alt="秦末城邑与战场" style="object-position:center">
+          <div class="cover-badge"><span>第 10 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">10</div>
+          <div class="cover-caption">
+            <b>秦末城邑与战场</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><div class="map-tools" id="route-tools"></div><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+        <div class="route-foot" id="route-foot" style="display:none">
+          <button id="route-prev">‹ 上一站</button>
+          <button id="route-next">下一站 ›</button>
+          <button id="route-all">全线</button>
+          <button id="route-start">回到起点</button>
+          <span class="pos" id="route-pos">第 1 / 1 站</span>
+        </div>
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 前209 — 前202</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">秦的暴政</span></div>
+                <h3>统一背后的代价</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">繁重赋役、严苛刑罚和思想控制，使社会矛盾不断激化。</p>
+                <ul><li>修长城、驰道、阿房宫、骊山陵，徭役沉重。</li><li>刑罚严苛，一人犯法、邻里连坐。</li><li>焚书坑儒，压制不同思想。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>前209大泽乡</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>大泽乡</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">农民起义</span></div>
+                <h3>王侯将相宁有种乎</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">陈胜、吴广起义揭开反秦序幕，各地纷纷响应。</p>
+                <ul><li>前209年，大泽乡起义。</li><li>建立“张楚”政权。</li><li>虽失败，但沉重打击秦朝统治。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>巨鹿之战</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>巨鹿之战</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">秦亡与楚汉</span></div>
+                <h3>从巨鹿到长安</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">项羽消灭秦军主力，刘邦先入咸阳；楚汉之争后刘邦建立西汉。</p>
+                <ul><li>巨鹿之战：项羽以少胜多。</li><li>刘邦约法三章，争取民心。</li><li>刘邦善用人才，最终获胜。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>秦亡根本原因</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>楚汉之争</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>秦的暴政激化矛盾，农民起义推翻秦朝；楚汉之争后，刘邦建立西汉，历史进入休养生息的新阶段。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 反抗精神</div>
+            <div class="quote">王侯将相宁有种乎！</div>
+            <div class="cite">—— 《史记·陈涉世家》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原句</h4><p>这句话否定王侯将相天生高贵，表达反抗精神。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>陈胜、吴广在大泽乡起义，号召戍卒反抗秦朝。</p></div></div><div class="step"><span class="n">03</span><div><h4>看影响</h4><p>起义虽失败，但揭开反秦序幕，鼓舞各地响应。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>这句话成为中国古代农民起义的著名口号，体现了反抗暴政、追求平等的精神。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;大泽乡：&lt;/b&gt;揭开反秦序幕，说明秦的暴政已失去民心。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="大泽乡起义" style="background-image:url('../assets/img/gallery-v2/lesson-10-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>大泽乡起义</h3>
+                    <div class="sub">前209年 · 陈胜吴广</div>
+                  </div>
+                  <div class="g-text">
+                    <p>中国历史上第一次农民大起义，建立“张楚”政权。</p>
+                    <ul><li>王侯将相宁有种乎</li><li>张楚</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>大泽乡：</b>揭开反秦序幕，说明秦的暴政已失去民心。</p>
+                  <div class="side-exam"><b>考点</b><span>前209大泽乡</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;巨鹿之战：&lt;/b&gt;秦朝军事力量崩溃的关键一战。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="巨鹿之战" style="background-image:url('../assets/img/gallery-v2/lesson-10-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>巨鹿之战</h3>
+                    <div class="sub">前207年 · 项羽</div>
+                  </div>
+                  <div class="g-text">
+                    <p>项羽破釜沉舟，以少胜多，消灭秦军主力。</p>
+                    <ul><li>破釜沉舟</li><li>秦军主力被歼</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>巨鹿之战：</b>秦朝军事力量崩溃的关键一战。</p>
+                  <div class="side-exam"><b>考点</b><span>巨鹿之战</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;楚汉之争：&lt;/b&gt;胜负不仅靠军事，更靠民心与用人。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="楚汉之争" style="background-image:url('../assets/img/gallery-v2/lesson-10-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>楚汉之争</h3>
+                    <div class="sub">前206—前202</div>
+                  </div>
+                  <div class="g-text">
+                    <p>刘邦善用人才、争取民心，最终战胜项羽。</p>
+                    <ul><li>约法三章</li><li>善用人才</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>楚汉之争：</b>胜负不仅靠军事，更靠民心与用人。</p>
+                  <div class="side-exam"><b>考点</b><span>秦亡根本原因</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>前209大泽乡</span><span>巨鹿之战</span><span>秦亡根本原因</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">秦末农民大起义</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="原"><h4>原因</h4><ul><li>赋役沉重</li><li>刑罚严苛</li><li>焚书坑儒</li><li>社会矛盾</li></ul></div><div class="branch" data-word="过"><h4>过程</h4><ul><li>大泽乡起义</li><li>张楚政权</li><li>巨鹿之战</li><li>刘邦入咸阳</li></ul></div><div class="branch" data-word="结"><h4>结果</h4><ul><li>秦朝灭亡</li><li>楚汉之争</li><li>刘邦获胜</li><li>西汉建立</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>前209</b><span>大泽乡起义</span></div><div class="bt"><b>前207</b><span>巨鹿之战</span></div><div class="bt"><b>前207</b><span>刘邦入咸阳</span></div><div class="bt"><b>前206—前202</b><span>楚汉之争</span></div><div class="bt"><b>前202</b><span>西汉建立</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>前209年陈胜、吴广在大泽乡起义，是中国历史上第一次农民大起义。</p></div><div class="must-item"><span class="n">02</span><p>巨鹿之战中项羽以少胜多，消灭秦军主力。</p></div><div class="must-item"><span class="n">03</span><p>秦朝灭亡的根本原因是秦的暴政，不是某一战役。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>前209大泽乡</li><li>巨鹿之战</li><li>秦亡根本原因</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>用时间轴标出大泽乡起义、巨鹿之战、秦亡、西汉建立。</li><li>从“民心、人才、策略”三个角度，分析刘邦为什么能战胜项羽。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>秦的暴政激化矛盾，农民起义推翻秦朝；楚汉之争后，刘邦建立西汉，历史进入休养生息的新阶段。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit3.jpg" alt="秦末城邑与战场"><span>秦末城邑与战场 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-11.html"><span class="k">下一课</span><b>第11课 西汉建立和“文景之治”</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":10,"title":"秦末农民大起义","map":{"region":"china","view":[107,29,121,38],"points":[{"name":"大泽乡","label":"大泽乡","at":[117.02,33.64],"side":"right","tier":"site"},{"name":"巨鹿","label":"巨鹿","at":[115.0,37.2],"side":"top","tier":"battle"},{"name":"咸阳","label":"咸阳","at":[108.71,34.33],"side":"left","tier":"capital"},{"name":"沛县","label":"沛县","at":[116.94,34.72],"side":"right","tier":"site"}],"route":{"order":[0,1,2],"color":"#A8402D","label":"反秦路线"}},"timeline":[{"year":"前209","name":"大泽乡起义","p":0,"detail":"陈胜、吴广率戍卒在大泽乡起义，提出“王侯将相宁有种乎”。","bullets":["中国历史上第一次农民大起义","建立“张楚”政权"]},{"year":"前207","name":"巨鹿之战","p":1,"detail":"项羽率军以少胜多，消灭秦军主力。","bullets":["破釜沉舟","秦军主力被歼"]},{"year":"前207","name":"刘邦入咸阳","p":2,"detail":"刘邦率军进入咸阳，秦朝灭亡。","bullets":["秦王子婴投降","刘邦“约法三章”"]},{"year":"前206—前202","name":"楚汉之争","p":3,"detail":"刘邦与项羽争夺天下，最终刘邦获胜。","bullets":["刘邦善用人才、重视关中","项羽刚愎自用、失去民心"]},{"year":"前202","name":"西汉建立","p":2,"detail":"刘邦建立西汉，定都长安。","bullets":["汉初经济凋敝","推行休养生息政策"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

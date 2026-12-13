@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第5课 动荡变化中的春秋时期 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#A9793F;--unit-soft:#F2E5C9">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-04.html">‹ 第4课</a>
+      <div class="lesson-chip"><b>第05课</b><span>动荡变化中的春秋时期</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第二单元 · 夏商周时期：奴隶制王朝的更替和向封建社会的过渡</div>
+          <h1>动荡变化中的<br><em>春秋时期</em></h1>
+          <p class="keyq">春秋时期为什么会出现诸侯争霸？铁制农具和牛耕的推广，又怎样改变了社会？</p>
+          <div class="cover-tags"><span>诸侯争霸</span><span>铁器牛耕</span><span>民族交融</span></div>
+          <div class="cover-stats"><div class="stat"><b>前770</b><span>东周开始</span></div><div class="stat"><b>前7世纪</b><span>齐桓公首霸</span></div><div class="stat"><b>前476</b><span>春秋结束</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit2.jpg" alt="春秋城邑与礼制" style="object-position:center">
+          <div class="cover-badge"><span>第 05 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">05</div>
+          <div class="cover-caption">
+            <b>春秋城邑与礼制</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 前770 — 前476</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">王室衰微</span></div>
+                <h3>礼崩乐坏</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">平王东迁后，周王室的土地、人口和军力不断削弱。</p>
+                <ul><li>诸侯不再完全听从周王。</li><li>“尊王攘夷”成为争霸口号。</li><li>战争频繁，但也推动区域统一。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>尊王攘夷</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>诸侯争霸</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">争霸与交融</span></div>
+                <h3>谁主中原</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">齐、晋、楚、吴、越相继争霸，民族交往也在战争中加深。</p>
+                <ul><li>齐桓公：尊王攘夷，葵丘会盟。</li><li>晋文公：城濮之战，退避三舍。</li><li>楚庄王：问鼎中原；吴越：卧薪尝胆。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>城濮之战</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>铁器牛耕</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">生产力</span></div>
+                <h3>铁器与牛耕</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">生产工具进步，是春秋社会变化的根本动力。</p>
+                <ul><li>铁制农具比青铜工具更坚硬、更锋利。</li><li>牛耕提高耕作效率，私田大量开垦。</li><li>井田制瓦解，封建生产关系萌芽。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>铁器牛耕</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>民族交融</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>春秋时期，周王室衰微、诸侯争霸，战争与交融并存；铁器牛耕的推广，则从根本上推动社会转型。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">文献史料 · 礼乐秩序</div>
+            <div class="quote">天下有道，则礼乐征伐自天子出；天下无道，则礼乐征伐自诸侯出。</div>
+            <div class="cite">—— 《论语·季氏》</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读原文</h4><p>“天子出”指周王掌握礼乐征伐大权，“诸侯出”指诸侯僭越。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>平王东迁后，周王室衰微，齐桓公、晋文公等相继争霸。</p></div></div><div class="step"><span class="n">03</span><div><h4>得结论</h4><p>这句话概括了春秋时期礼乐秩序瓦解、权力下移的趋势。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>春秋时期，周天子权威衰落，诸侯成为实际的政治主导力量，社会进入大动荡、大变革阶段。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;齐桓公：&lt;/b&gt;“尊王攘夷”既争霸，也在客观上维护了中原秩序。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="齐桓公首霸" style="background-image:url('../assets/img/gallery-v2/lesson-05-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>齐桓公首霸</h3>
+                    <div class="sub">尊王攘夷 · 葵丘会盟</div>
+                  </div>
+                  <div class="g-text">
+                    <p>任用管仲改革，以“尊王攘夷”为旗号，成为第一个霸主。</p>
+                    <ul><li>管仲改革</li><li>葵丘会盟</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>齐桓公：</b>“尊王攘夷”既争霸，也在客观上维护了中原秩序。</p>
+                  <div class="side-exam"><b>考点</b><span>尊王攘夷</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;晋文公：&lt;/b&gt;城濮之战是春秋争霸的关键战役。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="晋文公" style="background-image:url('../assets/img/gallery-v2/lesson-05-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>晋文公</h3>
+                    <div class="sub">城濮之战 · 退避三舍</div>
+                  </div>
+                  <div class="g-text">
+                    <p>在城濮击败楚军，成为中原霸主。</p>
+                    <ul><li>城濮之战</li><li>退避三舍</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>晋文公：</b>城濮之战是春秋争霸的关键战役。</p>
+                  <div class="side-exam"><b>考点</b><span>城濮之战</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;生产力：&lt;/b&gt;铁器牛耕是春秋社会变化的根本动力。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="铁器牛耕" style="background-image:url('../assets/img/gallery-v2/lesson-05-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>铁器牛耕</h3>
+                    <div class="sub">生产力变革</div>
+                  </div>
+                  <div class="g-text">
+                    <p>铁农具和牛耕推广，私田开垦，井田制走向瓦解。</p>
+                    <ul><li>铁农具</li><li>牛耕</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>生产力：</b>铁器牛耕是春秋社会变化的根本动力。</p>
+                  <div class="side-exam"><b>考点</b><span>铁器牛耕</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>尊王攘夷</span><span>城濮之战</span><span>铁器牛耕</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">动荡变化中的春秋时期</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="政"><h4>政治</h4><ul><li>平王东迁</li><li>王室衰微</li><li>诸侯争霸</li><li>礼崩乐坏</li></ul></div><div class="branch" data-word="争"><h4>争霸</h4><ul><li>齐桓公</li><li>晋文公</li><li>楚庄王</li><li>吴越</li></ul></div><div class="branch" data-word="经"><h4>经济</h4><ul><li>铁制农具</li><li>牛耕</li><li>私田</li><li>井田制瓦解</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>前770</b><span>平王东迁</span></div><div class="bt"><b>前7世纪</b><span>齐桓公首霸</span></div><div class="bt"><b>前632</b><span>城濮之战</span></div><div class="bt"><b>前6世纪</b><span>楚庄王问鼎</span></div><div class="bt"><b>春秋后期</b><span>吴越争霸</span></div><div class="bt"><b>春秋时期</b><span>铁器牛耕</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>前770年平王东迁，周王室衰微，诸侯争霸。</p></div><div class="must-item"><span class="n">02</span><p>齐桓公以“尊王攘夷”为旗号，成为春秋第一个霸主。</p></div><div class="must-item"><span class="n">03</span><p>铁制农具和牛耕推广，推动井田制瓦解和社会转型。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>尊王攘夷</li><li>城濮之战</li><li>铁器牛耕</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>在地图上按时间顺序连线：洛邑—临淄—城濮—郢—姑苏。</li><li>用一句话解释“尊王攘夷”为什么能帮助齐桓公称霸。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>春秋时期，周王室衰微、诸侯争霸，战争与交融并存；铁器牛耕的推广，则从根本上推动社会转型。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit2.jpg" alt="春秋城邑与礼制"><span>春秋城邑与礼制 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-06.html"><span class="k">下一课</span><b>第6课 战国时期的社会变革</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":5,"title":"动荡变化中的春秋时期","map":{"region":"china","view":[105,28,123,41],"points":[{"name":"洛邑","label":"洛邑","at":[112.45,34.62],"side":"left","tier":"capital"},{"name":"临淄","label":"临淄","at":[118.3,36.83],"side":"right","tier":"capital"},{"name":"绛","label":"绛","at":[111.5,35.7],"side":"left","tier":"capital"},{"name":"城濮","label":"城濮","at":[115.5,35.3],"side":"bottom","tier":"battle"},{"name":"郢","label":"郢","at":[112.19,30.35],"side":"bottom","tier":"capital"},{"name":"姑苏","label":"姑苏","at":[120.62,31.3],"side":"right","tier":"capital"},{"name":"会稽","label":"会稽","at":[120.58,30.0],"side":"right","tier":"capital"},{"name":"中原","label":"中原","at":[113.5,34.5],"side":"top","tier":"site"}]},"timeline":[{"year":"前770","name":"平王东迁","p":0,"detail":"周平王迁都洛邑，周王室衰微，诸侯势力上升。","bullets":["礼乐征伐自诸侯出","诸侯争霸局面逐渐形成"]},{"year":"前7世纪","name":"齐桓公首霸","p":1,"detail":"齐桓公任用管仲改革，打出“尊王攘夷”旗号，在葵丘会盟。","bullets":["发展生产、整顿军队","成为春秋时期第一个霸主"]},{"year":"前632","name":"城濮之战","p":3,"detail":"晋文公在城濮击败楚军，成为中原霸主。","bullets":["晋国国力强盛","楚庄王后来问鼎中原"]},{"year":"前6世纪","name":"楚庄王问鼎","p":4,"detail":"楚庄王向周王室询问九鼎大小轻重，显露取代周王的野心。","bullets":["楚国势力深入中原","周天子权威进一步下降"]},{"year":"春秋后期","name":"吴越争霸","p":5,"detail":"吴王夫差、越王勾践相继争霸，战争向长江下游扩展。","bullets":["卧薪尝胆","诸侯国数量减少，统一趋势出现"]},{"year":"春秋时期","name":"铁器牛耕","p":7,"detail":"铁制农具和牛耕逐渐推广，生产力显著提高。","bullets":["井田制逐渐瓦解","私田出现，新兴地主阶级成长"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

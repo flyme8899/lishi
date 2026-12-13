@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13课 东汉的兴衰 · 七年级上册历史</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="mobile-hint" id="mobile-hint">
+  <span>16:9 投屏课件，建议横屏全屏观看</span>
+  <button id="mobile-fs">横屏全屏</button>
+  <button id="mobile-close" aria-label="关闭提示">×</button>
+</div>
+<div id="viewport">
+  <div id="canvas" style="--unit:#3E6378;--unit-soft:#DDE8ED">
+    <header class="nav">
+      <div class="brand"><div class="logo">史</div><div><b>七年级上册 · 21课时</b><small>2024 统编版 · 中国历史</small></div></div>
+      <a class="home-link" href="../qishang.html">← 七上目录</a>
+      <a class="home-link" href="lesson-12.html">‹ 第12课</a>
+      <div class="lesson-chip"><b>第13课</b><span>东汉的兴衰</span></div>
+      <nav class="tabs"><button data-p="0" class="on">封面</button><button data-p="1">时空定位</button><button data-p="2">核心知识</button><button data-p="3">史料研读</button><button data-p="4">本课图鉴</button><button data-p="5">板书作业</button></nav>
+      <div class="pager"><button id="prev-page" title="上一页">‹</button><span id="counter">01 / 06</span><button id="next-page" title="下一页">›</button><button id="fs">全屏</button></div>
+    </header>
+    
+    <section class="page on" id="p1">
+      <div class="cover">
+        <div class="cover-main">
+          <div class="eyebrow">2024 统编版 · 中国历史 · 七年级上册</div>
+          <div class="unit-line">第三单元 · 秦汉时期：统一多民族封建国家的建立和巩固</div>
+          <h1>东汉的兴衰</h1>
+          <p class="keyq">东汉为什么能出现“光武中兴”，又为什么在中后期走向衰亡？</p>
+          <div class="cover-tags"><span>光武中兴</span><span>外戚宦官</span><span>黄巾起义</span></div>
+          <div class="cover-stats"><div class="stat"><b>25</b><span>东汉建立</span></div><div class="stat"><b>184</b><span>黄巾起义</span></div><div class="stat"><b>220</b><span>东汉灭亡</span></div></div>
+          <div class="cover-actions">
+            <button onclick="document.querySelector('.tabs button[data-p=\'1\']').click()"><b>02</b> 进入时空定位</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'2\']').click()"><b>03</b> 查看核心知识</button>
+            <button onclick="document.querySelector('.tabs button[data-p=\'4\']').click()"><b>05</b> 本课图鉴</button>
+          </div>
+        </div>
+        <div class="cover-visual">
+          <img src="../assets/img/hero-unit3.jpg" alt="东汉洛阳与中原" style="object-position:center">
+          <div class="cover-badge"><span>第 13 课</span><span>教材核心 · 单屏课件</span></div>
+          <div class="cover-watermark">13</div>
+          <div class="cover-caption">
+            <b>东汉洛阳与中原</b>
+            <em>艺术复原 · 非史料原图 · 图源：AI 生成，仅作教学情境示意</em>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p2">
+      <div class="page-head"><span class="mark"></span><h2>时空定位</h2>
+        <span class="desc">真实地形沙盘 · 历史路线为示意</span>
+        <div class="head-right"><span class="chip"><b>读图</b> 点年代尺或地图站点，切换事件</span></div>
+      </div>
+      <div class="page-body">
+        <div class="time-grid">
+          <div class="card map-card">
+            <div class="card-head"><h3>真实地形沙盘</h3><span class="sub">现代地形 · 不画国界</span></div>
+            <div class="map-stage">
+              <svg id="map" viewBox="0 0 1000 620" aria-label="历史地图示意"></svg>
+              <div class="map-legend">
+                <span><i style="background:#A8402D"></i>事件站点</span>
+                <span><i style="background:#8B6848"></i>战役 / 关隘</span>
+                <span><i style="background:#7D6B52"></i>都城 / 遗址</span>
+              </div>
+              <div class="map-note">真实地形沙盘：现代地形，不画国界；历史路线为示意。</div>
+              <div class="map-scale"><div class="bar"></div>历史路线示意 · 非现代国界</div>
+            </div>
+            
+            
+          </div>
+          <div class="card tl-card">
+            <div class="card-head"><h3>时间轴</h3><span class="sub">点击事件，地图同步定位</span></div>
+            <div class="tl-list" id="tl-list"></div>
+            <div class="tl-detail" id="tl-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p3">
+      <div class="page-head"><span class="mark"></span><h2>核心知识</h2>
+        <span class="desc">三条主线：先定位，再理解，最后形成联系</span>
+        <div class="head-right"><span class="chip"><b>本课</b> 25 — 220</span></div>
+      </div>
+      <div class="page-body">
+        <div class="core-wrap">
+          <div class="core-grid">
+            <article class="card core-card" data-idx="01">
+              <div class="core-left">
+                <div class="idx">01<span class="tag">光武中兴</span></div>
+                <h3>东汉的建立与恢复</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">刘秀吸取西汉末年教训，调整统治政策，出现“光武中兴”。</p>
+                <ul><li>释放奴婢，减轻赋税。</li><li>合并郡县，裁减官员，惩处贪官。</li><li>允许北方各族内迁，缓和民族矛盾。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>25年东汉建立</span></div>
+                <div class="core-ask"><b>想一想</b><span>它为什么会在此时出现？</span></div>
+                <div class="core-tags"><span>光武中兴</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="02">
+              <div class="core-left">
+                <div class="idx">02<span class="tag">政治腐朽</span></div>
+                <h3>外戚与宦官</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">皇帝年幼、继位频繁，外戚和宦官交替专权。</p>
+                <ul><li>外戚依仗太后掌权。</li><li>宦官依靠皇帝近侍专权。</li><li>党锢之祸使政治更加黑暗。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>184年黄巾起义</span></div>
+                <div class="core-ask"><b>想一想</b><span>它怎样改变当时的社会？</span></div>
+                <div class="core-tags"><span>外戚宦官</span></div>
+              </div>
+            </article>
+            <article class="card core-card" data-idx="03">
+              <div class="core-left">
+                <div class="idx">03<span class="tag">黄巾起义</span></div>
+                <h3>东汉的崩溃</h3>
+              </div>
+              <div class="core-mid">
+                <p class="lead">黄巾起义虽被镇压，但东汉统治根基已被摧毁。</p>
+                <ul><li>184年，张角领导起义。</li><li>口号：“苍天已死，黄天当立”。</li><li>州牧割据，东汉名存实亡。</li></ul>
+              </div>
+              <div class="core-right">
+                <div class="core-kw"><b>考点</b><span>光武中兴措施</span></div>
+                <div class="core-ask"><b>想一想</b><span>它对后世留下什么影响？</span></div>
+                <div class="core-tags"><span>黄巾起义</span></div>
+              </div>
+            </article></div>
+          <div class="core-thread"><span class="lab">主线</span><p>东汉在光武帝时期恢复元气，但外戚宦官交替专权、黄巾起义和州牧割据，最终使王朝走向灭亡。</p></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p4">
+      <div class="page-head"><span class="mark"></span><h2>史料研读</h2>
+        <span class="desc">读懂材料 · 联系课文 · 形成结论</span>
+        <div class="head-right"><span class="chip"><b>方法</b> 论从史出</span></div>
+      </div>
+      <div class="page-body">
+        <div class="source-grid">
+          <div class="card source-card">
+            <div class="source-label">史料 · 黄巾口号</div>
+            <div class="quote">苍天已死，黄天当立，岁在甲子，天下大吉。</div>
+            <div class="cite">—— 黄巾军口号（据《后汉书》整理）</div>
+            
+            <div class="source-emblem">
+              <b>史</b>
+              <span>史料是历史的证据</span>
+              <i>读材料 · 辨真伪 · 作解释</i>
+            </div>
+          </div>
+          <div class="card source-work">
+            <div class="card-head"><h3>三步读史料</h3><span class="sub">先看材料，再看结论</span></div>
+            <div class="steps"><div class="step"><span class="n">01</span><div><h4>读口号</h4><p>“苍天”指东汉，“黄天”指起义军理想中的新秩序。</p></div></div><div class="step"><span class="n">02</span><div><h4>联课文</h4><p>184年，张角领导黄巾起义，席卷全国。</p></div></div><div class="step"><span class="n">03</span><div><h4>看结果</h4><p>起义被镇压，但东汉统治由此瓦解。</p></div></div></div>
+            <div class="source-questions">
+              <div class="lab">读史三问</div>
+              <div class="q"><b>01</b><span>这段材料是谁写的？写给他的读者什么信息？<em>先看作者、出处与写作对象</em></span></div>
+              <div class="q"><b>02</b><span>材料中的关键信息，能和课文哪些史实对应？<em>圈出时间、人物、制度、事件</em></span></div>
+              <div class="q"><b>03</b><span>据此可以得出什么结论？还需要补充什么证据？<em>结论要有材料支撑，并说明证据边界</em></span></div>
+            </div>
+            <div class="answer-wrap">
+              <div class="lab">结论提示</div>
+              <div class="answer" id="answer"><b>结论：</b>口号反映民众对东汉腐朽统治的不满；黄巾起义是东汉由衰亡走向崩溃的转折点。</div>
+              <button class="reveal" id="reveal">点此揭示</button>
+              <p class="answer-note">先写出自己的判断，再对照提示补充证据。</p>
+            </div>
+            <div class="method-note">提示：先让学生用自己的话说材料，再对照结论；不要用结论替代阅读过程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p5">
+      <div class="page-head"><span class="mark"></span><h2>本课图鉴</h2>
+        <span class="desc">三件“教材物证”，图文一体看考点</span>
+        <div class="head-right"><span class="chip"><b>图鉴</b> 文物 / 场景 / 制度</span></div>
+      </div>
+      <div class="page-body">
+        <div class="gallery-wrap">
+          <div class="gallery-grid">
+            <article class="card g-card g-display" data-focus="&lt;b&gt;光武中兴：&lt;/b&gt;东汉初年社会安定、经济恢复的局面。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="光武中兴" style="background-image:url('../assets/img/gallery-v2/lesson-13-sheet.jpg');background-position:0% 50%"><span class="num">01</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>光武中兴</h3>
+                    <div class="sub">25年 · 刘秀</div>
+                  </div>
+                  <div class="g-text">
+                    <p>释放奴婢、减轻赋税、合并郡县、惩处贪官。</p>
+                    <ul><li>释放奴婢</li><li>减轻赋税</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>光武中兴：</b>东汉初年社会安定、经济恢复的局面。</p>
+                  <div class="side-exam"><b>考点</b><span>25年东汉建立</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;外戚宦官：&lt;/b&gt;皇帝年幼、皇权旁落，是东汉政治腐朽的根源之一。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="外戚宦官" style="background-image:url('../assets/img/gallery-v2/lesson-13-sheet.jpg');background-position:50% 50%"><span class="num">02</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>外戚宦官</h3>
+                    <div class="sub">中后期 · 政治腐朽</div>
+                  </div>
+                  <div class="g-text">
+                    <p>外戚与宦官交替专权，党锢之祸迫害正直官员。</p>
+                    <ul><li>交替专权</li><li>党锢之祸</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>外戚宦官：</b>皇帝年幼、皇权旁落，是东汉政治腐朽的根源之一。</p>
+                  <div class="side-exam"><b>考点</b><span>184年黄巾起义</span></div>
+                </div>
+              </div>
+            </article>
+            <article class="card g-card g-display" data-focus="&lt;b&gt;黄巾起义：&lt;/b&gt;虽失败，但使东汉名存实亡。">
+              <div class="g-img g-display-img g-sheet" role="img" aria-label="黄巾起义" style="background-image:url('../assets/img/gallery-v2/lesson-13-sheet.jpg');background-position:100% 50%"><span class="num">03</span><span class="g-art">艺术复原 · 非史料原图</span></div>
+              <div class="g-body">
+                <div class="g-main">
+                  <div class="g-title">
+                    <h3>黄巾起义</h3>
+                    <div class="sub">184年 · 张角</div>
+                  </div>
+                  <div class="g-text">
+                    <p>“苍天已死，黄天当立”，起义沉重打击东汉统治。</p>
+                    <ul><li>张角</li><li>州牧割据</li></ul>
+                  </div>
+                </div>
+                <div class="g-side">
+                  <div class="lab">图鉴解读</div>
+                  <p><b>黄巾起义：</b>虽失败，但使东汉名存实亡。</p>
+                  <div class="side-exam"><b>考点</b><span>光武中兴措施</span></div>
+                </div>
+              </div>
+            </article></div>
+          <div class="exam-strip"><span class="lab">考点一句话</span><div class="items"><span>25年东汉建立</span><span>184年黄巾起义</span><span>光武中兴措施</span></div></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="page" id="p6">
+      <div class="page-head"><span class="mark"></span><h2>板书与作业</h2>
+        <span class="desc">一页带走：结构、必背、任务</span>
+        <div class="head-right"><span class="chip"><b>作业</b> 可当堂完成</span></div>
+      </div>
+      <div class="page-body">
+        <div class="board-grid">
+          <div class="card board-card">
+            <div class="board-center">东汉的兴衰</div>
+            <div class="board-line"></div>
+            <div class="branches"><div class="branch" data-word="兴"><h4>兴起</h4><ul><li>25年刘秀称帝</li><li>定都洛阳</li><li>光武中兴</li><li>释放奴婢</li></ul></div><div class="branch" data-word="衰"><h4>衰败</h4><ul><li>外戚专权</li><li>宦官专权</li><li>党锢之祸</li><li>政治腐朽</li></ul></div><div class="branch" data-word="崩"><h4>崩溃</h4><ul><li>184黄巾起义</li><li>州牧割据</li><li>220曹丕建魏</li><li>东汉灭亡</li></ul></div></div>
+            <div class="board-timeline">
+              <div class="lab">年代尺</div>
+              <div class="bt-items"><div class="bt"><b>25</b><span>东汉建立</span></div><div class="bt"><b>光武帝</b><span>光武中兴</span></div><div class="bt"><b>中后期</b><span>外戚宦官专权</span></div><div class="bt"><b>184</b><span>黄巾起义</span></div><div class="bt"><b>220</b><span>东汉灭亡</span></div></div>
+            </div>
+            <div class="board-tip">留白处可随堂板书补充</div>
+          </div>
+          <div class="board-right">
+            <div class="card must-card">
+              <div class="card-head"><h3>必须记住</h3><span class="sub">考前一眼</span></div>
+              <div class="must-item"><span class="n">01</span><p>25年刘秀建立东汉，定都洛阳，出现“光武中兴”。</p></div><div class="must-item"><span class="n">02</span><p>东汉中后期外戚与宦官交替专权，政治腐朽。</p></div><div class="must-item"><span class="n">03</span><p>184年张角领导黄巾起义，沉重打击东汉统治。</p></div>
+              <div class="key-card"><h4>考点速记</h4><ul><li>25年东汉建立</li><li>184年黄巾起义</li><li>光武中兴措施</li></ul></div>
+              <div class="task-card"><h4>课堂任务</h4><ol><li>用时间轴标出东汉建立、光武中兴、黄巾起义、东汉灭亡。</li><li>比较“文景之治”和“光武中兴”的措施，找出共同点。</li></ol></div>
+              <div class="mini-thread"><b>一句话主线</b><p>东汉在光武帝时期恢复元气，但外戚宦官交替专权、黄巾起义和州牧割据，最终使王朝走向灭亡。</p></div>
+              <div class="board-visual"><img src="../assets/img/hero-unit3.jpg" alt="东汉洛阳与中原"><span>东汉洛阳与中原 · 艺术复原</span></div>
+              <a class="next-card" href="lesson-14.html"><span class="k">下一课</span><b>第14课 丝绸之路的开通与经营西域</b><span class="arrow">→</span></a>
+              <a class="back-home" href="../qishang.html">← 返回七上目录</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>window.LESSON = {"id":13,"title":"东汉的兴衰","map":{"region":"china","view":[108,29,120,38],"points":[{"name":"洛阳","label":"洛阳","at":[112.45,34.62],"side":"right","tier":"capital"},{"name":"南阳","label":"南阳","at":[112.53,33.0],"side":"left","tier":"site"},{"name":"巨鹿","label":"巨鹿","at":[115.03,37.22],"side":"right","tier":"site"},{"name":"陈留","label":"陈留","at":[114.57,34.57],"side":"right","tier":"site"}]},"timeline":[{"year":"25","name":"东汉建立","p":0,"detail":"刘秀称帝，定都洛阳，史称东汉。","bullets":["刘秀就是汉光武帝","西汉宗室后裔"]},{"year":"光武帝","name":"光武中兴","p":0,"detail":"释放奴婢、减轻赋税、合并郡县、裁减官员、惩处贪官。","bullets":["社会安定，经济恢复","允许北方各族内迁"]},{"year":"中后期","name":"外戚宦官专权","p":0,"detail":"皇帝年幼，外戚与宦官交替专权，政治日益腐朽。","bullets":["党锢之祸","正直官员遭到迫害"]},{"year":"184","name":"黄巾起义","p":2,"detail":"张角领导黄巾起义，提出“苍天已死，黄天当立”。","bullets":["沉重打击东汉统治","州牧割据，东汉名存实亡"]},{"year":"220","name":"东汉灭亡","p":0,"detail":"曹丕建魏，东汉灭亡，历史进入三国时期。","bullets":["州牧割据","统一多民族国家进入政权分立阶段"]}]};</script>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>
