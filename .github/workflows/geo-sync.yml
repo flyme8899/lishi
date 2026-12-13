@@ -1,0 +1,32 @@
+name: geo-sync
+
+on:
+  push:
+    branches: [geo-portal]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: geo-portal
+      - name: Fetch full source bundle
+        run: |
+          set -e
+          curl -fSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/tXV4Z02YUx" -o /tmp/geo.zip
+          unzip -oq /tmp/geo.zip -d .
+          cd geo
+          sha256sum -c SHA256SUMS
+          ls -l source source/decks
+      - name: Commit
+        run: |
+          git config user.name "geo-sync-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A geo
+          git commit -m "geo: 上传完整源码（含五章源课件与校验）[skip ci]" || echo "nothing to commit"
+          git push
