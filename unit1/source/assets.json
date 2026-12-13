@@ -1,0 +1,155 @@
+{
+ "source_sha256": "5b57621d3bf523a7352ad80184bd155b63a5cddd7b6bf5c129b7db7c3ab152cd",
+ "assets": [
+  {
+   "tok": "@@TEX001@@",
+   "file": "tex/p001.jpg",
+   "mime": "image/jpeg",
+   "sha256": "e2c92c4c45fb252fb8fe945a8b4471970e0524eb8f554db40b70329e3d23409a"
+  },
+  {
+   "tok": "@@TEX002@@",
+   "file": "tex/p002.jpg",
+   "mime": "image/jpeg",
+   "sha256": "79f92bace8c9e45d8c4ad6b4116474ea29386d9522573f727a190d9893005ba3"
+  },
+  {
+   "tok": "@@TEX003@@",
+   "file": "tex/p003.jpg",
+   "mime": "image/jpeg",
+   "sha256": "22c80f658cff977d03f07cbabb50472a1d0515b38f3201c8189a7537b339352d"
+  },
+  {
+   "tok": "@@TEX004@@",
+   "file": "tex/p004.jpg",
+   "mime": "image/jpeg",
+   "sha256": "b206eb21d6e3b9ad64c7e0e72f820dc79039dce0bd6df99bae70ee77ef9051ea"
+  },
+  {
+   "tok": "@@TEX005@@",
+   "file": "tex/p005.jpg",
+   "mime": "image/jpeg",
+   "sha256": "3dd7985a1fcb70d90b5fa40b4403bd2b87dd94d3fdb8de4ee256e922428c15f9"
+  },
+  {
+   "tok": "@@TEX006@@",
+   "file": "tex/p006.jpg",
+   "mime": "image/jpeg",
+   "sha256": "d02eac4e385a36d64a7f73c01ffd6697afaedf4117693cd08de6dae80a88ea93"
+  },
+  {
+   "tok": "@@TEX007@@",
+   "file": "tex/p007.jpg",
+   "mime": "image/jpeg",
+   "sha256": "2685f2d138bae71a4d60c65574c8fdfedeeae8c546d785eb1e0bbc02f55d5192"
+  },
+  {
+   "tok": "@@TEX008@@",
+   "file": "tex/p008.jpg",
+   "mime": "image/jpeg",
+   "sha256": "d2d57fd38e729ca84566110ea5e00a4276d99532085c5ecf712b52b01220e77f"
+  },
+  {
+   "tok": "@@TEX009@@",
+   "file": "tex/p009.jpg",
+   "mime": "image/jpeg",
+   "sha256": "8f5d1208e9d87d3325d22f42ca7ebe8cd5d707fa5b258750c4d2839c41d27fcc"
+  },
+  {
+   "tok": "@@TEX010@@",
+   "file": "tex/p010.jpg",
+   "mime": "image/jpeg",
+   "sha256": "2d4b357acfefbc6efaa101620d6b398a5b76d62d1eada9ac710eaff65c222672"
+  },
+  {
+   "tok": "@@TEX011@@",
+   "file": "tex/p011.jpg",
+   "mime": "image/jpeg",
+   "sha256": "e05b0572f70341b0e1bb3a58a38d725eefcbfe41cb0bc268663c9635b275c17c"
+  },
+  {
+   "tok": "@@TEX012@@",
+   "file": "tex/p012.jpg",
+   "mime": "image/jpeg",
+   "sha256": "878aa702379eb7c4b7d69cceda8bdc8cec5d6f9084b87f8f5130410285e57719"
+  },
+  {
+   "tok": "@@TEX013@@",
+   "file": "tex/p013.jpg",
+   "mime": "image/jpeg",
+   "sha256": "a51243a04089cb7768712787bdf56c1535d6467d32e4b53e9259b0fe8875da75"
+  },
+  {
+   "tok": "@@TEX014@@",
+   "file": "tex/p014.jpg",
+   "mime": "image/jpeg",
+   "sha256": "665cb3dd39b5a3f30de51c5e26bfbc816cfe0293107329f6951c9036d8d3f739"
+  },
+  {
+   "tok": "@@TEX015@@",
+   "file": "tex/p015.jpg",
+   "mime": "image/jpeg",
+   "sha256": "831c50c7ea414c9c727df3cbd0f82d86f7a809e393b90a9637d970269db2766c"
+  },
+  {
+   "tok": "@@TEX016@@",
+   "file": "tex/p016.jpg",
+   "mime": "image/jpeg",
+   "sha256": "c5b92991972c3038eba08fa2cc0f3465e88ff948705075cd4b9e64129c3194fe"
+  },
+  {
+   "tok": "@@TEX017@@",
+   "file": "tex/p017.jpg",
+   "mime": "image/jpeg",
+   "sha256": "013f150c17dc123440dac8970d662de67f859bcfa80eaa010bc0aafbc16e4793"
+  },
+  {
+   "tok": "@@TEX018@@",
+   "file": "tex/p018.jpg",
+   "mime": "image/jpeg",
+   "sha256": "e718d984f1bf1092c6be043acb45fade69a77e903f43ac108c2bb4841e3e2bb7"
+  },
+  {
+   "tok": "@@TEX019@@",
+   "file": "tex/p019.jpg",
+   "mime": "image/jpeg",
+   "sha256": "715826de7c99dc11feccaefa6bfddad8783f195b29adad2d6a8d85cacd15380a"
+  },
+  {
+   "tok": "@@TEX020@@",
+   "file": "tex/p020.jpg",
+   "mime": "image/jpeg",
+   "sha256": "ced6178aac141b0b5718cc52430d3426ad1914966d99756edaf4d2af9b6435fe"
+  },
+  {
+   "tok": "@@TEX021@@",
+   "file": "tex/p021.jpg",
+   "mime": "image/jpeg",
+   "sha256": "0f3c041929c47de5fc8388c55f257d5847d5b1e5ecedd8e9a462df7327d03907"
+  },
+  {
+   "tok": "@@TEX022@@",
+   "file": "tex/p022.jpg",
+   "mime": "image/jpeg",
+   "sha256": "c6aef63d9682e1c560f090ba116aa5aa48211147b4b5e71d22bac158019bf20d"
+  },
+  {
+   "tok": "@@TEX023@@",
+   "file": "tex/p023.jpg",
+   "mime": "image/jpeg",
+   "sha256": "2a594760353b65153cc293f5e48893aa0918514d1d3ecbc1442e551f1728fb47"
+  },
+  {
+   "tok": "@@TEX024@@",
+   "file": "tex/p024.jpg",
+   "mime": "image/jpeg",
+   "sha256": "20b524d1a1bbb5898f1656b2ba57a26fc47a5a0b5ea7c55ae2d293ec72b041a6"
+  },
+  {
+   "tok": "@@TEX025@@",
+   "file": "tex/p025.jpg",
+   "mime": "image/jpeg",
+   "sha256": "3e86c49846a7736e6e67e8a650619427f06cd0bf5771f9b3dad3a131ca8ca5b7"
+  }
+ ]
+}
