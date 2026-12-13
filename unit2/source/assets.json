@@ -1,5 +1,5 @@
 {
- "source_sha256": "16c043c134cf2373a952f8b781d279bbba69bf9feba97031cceb877959d45e91",
+ "source_sha256": "2b29aea9812993edcffbf57f7b07087392e1bb1c31fed5b4ac86b9e10c56ecbe",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -192,6 +192,102 @@
    "file": "tex/p032.jpg",
    "mime": "image/jpeg",
    "sha256": "6c710dbb646217d17bb99f02cc82af329e4677ca04ba3921751db55a18b079e4"
+  },
+  {
+   "tok": "@@MOD001@@",
+   "file": "models/simuwu-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "e7108201e89ba08776269f9a5de404f0d6d14df1d59f81968cae4bca3c20b53a"
+  },
+  {
+   "tok": "@@MOD002@@",
+   "file": "models/siyang-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "c3e942c53a33f5537d9ead6815cd7a3e069936a5174be0aad304ba36ce0fd5b3"
+  },
+  {
+   "tok": "@@MOD003@@",
+   "file": "models/ligui-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "973d72c13a61e29a257dbc335828e52cb67d807404b554c54ad3c0a898cd0428"
+  },
+  {
+   "tok": "@@MOD004@@",
+   "file": "models/oracle-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "01f9b5fb90aca9d6fc339e10959729a95f9eca9933b2b92e32cc6ef85892d549"
+  },
+  {
+   "tok": "@@MOD005@@",
+   "file": "models/mask-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "a62b4030b4572189b8098f871e768a87c98207b6cd3cb86cac3d2fe085c320a4"
+  },
+  {
+   "tok": "@@MOD006@@",
+   "file": "models/ding-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "86d6d993239f8d07eb9a1533f6ab80947278b9f652589de9a6072a4da2f43f68"
+  },
+  {
+   "tok": "@@MOD007@@",
+   "file": "models/dujiangyan-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "45ef8701603515294f0f988bc28d645aa8e431faedcc371252d2f9d8d5d5de81"
+  },
+  {
+   "tok": "@@MOD008@@",
+   "file": "models/cities/erlitou-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "d10ec7a2963f4a1d6614a9531bcfde467d4ff21be65d1e4070185e9906d90a1c"
+  },
+  {
+   "tok": "@@MOD009@@",
+   "file": "models/cities/yinxu-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "360c472a6b4540f5dfd4dc0e1527fda6dc4d09592f546093f1bd40c3b2124989"
+  },
+  {
+   "tok": "@@MOD010@@",
+   "file": "models/cities/haojing-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "9b8bdbbd821021e454ece7e61f3ef285614289c8e8085605053d26c696846a58"
+  },
+  {
+   "tok": "@@MOD011@@",
+   "file": "models/cities/luoyi-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "951589399ae435b74a31fa95567a9a833b063b25e1b6a4c3cb22af93cbe86264"
+  },
+  {
+   "tok": "@@MOD012@@",
+   "file": "models/cities/linzi-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "88fe975a779450233318bb440c08a8aa9854b009480cc7323ab58791997e3614"
+  },
+  {
+   "tok": "@@MOD013@@",
+   "file": "models/cities/handan-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "fc5f96a59d87431e09fa872c39f9e0b6c1cb7a6dad06283b45bd11254ec4f223"
+  },
+  {
+   "tok": "@@MOD014@@",
+   "file": "models/cities/yingdu-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "e7d14cf85d9ab01a7d545a058839e18fc3ff4c3a51210a57ccdee3b2e34cba66"
+  },
+  {
+   "tok": "@@MOD015@@",
+   "file": "models/cities/xianyang-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "6052cd29f2866d5c077c28159b09b4253f9dd7a091f0c045400ecf98ce944253"
+  },
+  {
+   "tok": "@@MOD016@@",
+   "file": "models/cities/jicheng-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "8213bf88bfb5d17e28f5653a6a0af176f9ea29b18f029cb807351509a158cad3"
   }
  ]
 }
