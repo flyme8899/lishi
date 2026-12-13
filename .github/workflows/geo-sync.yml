@@ -1,0 +1,38 @@
+name: geo-sync
+
+on:
+  push:
+    branches: [geo-portal]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: geo-portal
+      - name: Fetch pages
+        run: |
+          set -e
+          base="https://kcn2wqsricw5.doubao.link/app/app_17kx4uw1sz4"
+          mkdir -p geo
+          curl -fsSL "$base" -o geo/index.html
+          for n in 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15; do
+            curl -fsSL "$base/$n" -o "geo/$n.html"
+          done
+          for n in 1 2 3 4 5; do
+            curl -fsSL "$base/ch$n" -o "geo/ch$n.html"
+          done
+          curl -fsSL "$base/catalog" -o geo/catalog.html
+          ls -l geo
+      - name: Commit
+        run: |
+          git config user.name "geo-sync-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geo
+          git commit -m "geo: sync 地理小册 files [skip ci]" || echo "nothing to commit"
+          git push
