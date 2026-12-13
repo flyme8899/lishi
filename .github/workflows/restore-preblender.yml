@@ -1,0 +1,26 @@
+name: restore-preblender
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-preblender.yml'
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          mkdir -p portal
+          curl -fL -o unit1/index.html 'https://aka.doubaocdn.com/s/DZX5uCGvak'
+          curl -fL -o unit2/index.html 'https://aka.doubaocdn.com/s/zOzNU6nj4T'
+          curl -fL -o portal/index.html 'https://aka.doubaocdn.com/s/r1po5dylYf'
+          ls -l unit1/index.html unit2/index.html portal/index.html
+      - name: commit
+        run: |
+          git config user.name 'restore-bot'
+          git config user.email 'restore-bot@users.noreply.github.com'
+          git add unit1/index.html unit2/index.html portal/index.html
+          git commit -m 'restore(unit1,unit2): 回退到 Blender 重建前版本；新增整合站点源码' || echo 'no change'
+          git push
