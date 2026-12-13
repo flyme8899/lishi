@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 import json, html
-BASE = 'https://kcn2wqsricw5.doubao.link/app/'
+# 本地课时链接：build.py 把 33 份课时生成到 source/，门户页在 math/，
+# 故相对链接为 source/<课时文件>。第 6 章文件名用简称，与 L1..L8 的 short 一致。
+SHORT6 = {'6.2':'线段射线直线','6.3':'线段比较','6.4':'线段和差','6.5':'角的度量',
+          '6.6':'角比较','6.7':'角平分线','6.8':'余角补角'}
+from urllib.parse import quote as _quote
+def lesson_href(no, title):
+    short = SHORT6.get(no, title)
+    return 'source/' + _quote('%s %s·互动课件.html' % (no, short))
 CH = [
  dict(no=1, name='有理数', sub='从自然数到有理数，建立数轴与绝对值的直观', app='app_17kuun5reum',
       pts=['正数与负数：用正负数表示相反意义的量', '有理数＝整数＋分数，可写成有限小数或循环小数', '数轴三要素：原点、正方向、单位长度', '绝对值是到原点的距离，永远不为负', '比较大小：数轴上右边的数总比左边大'],
@@ -42,13 +49,13 @@ for i,c in enumerate(CH):
       <span class="cnum">{len(c['lessons'])} 课时</span></button>''')
 cards = []
 for i,c in enumerate(CH):
-    L = ''.join(f'''<a class="ls" href="{BASE}{app}" target="_blank" rel="noopener">
+    L = ''.join(f'''<a class="ls" href="{lesson_href(no,title)}" target="_blank" rel="noopener">
         <span class="lno">{no}</span><span class="lt">{html.escape(title)}</span>
         <span class="lgo">打开 →</span></a>''' for no,title,app in c['lessons'])
     cards.append(f'''<section class="panel{' on' if i==0 else ''}" data-i="{i}">
       <div class="phead">
         <div class="ptitle"><b>第{c['no']}章</b><h2>{c['name']}</h2></div>
-        <div class="pact"><a class="unit" href="{BASE}{c['app']}" target="_blank" rel="noopener">整章单元课件 →</a>
+        <div class="pact"><span class="unit">本章课时见下方 ↓</span>
         <span class="pnote">{len(c['lessons'])} 个课时 · 每课 6 页</span></div>
       </div>
       <p class="psub">{c['sub']}</p>
@@ -117,7 +124,7 @@ footer{{flex:none;height:52px;display:flex;align-items:center;gap:18px;padding:0
 footer .dot{{width:5px;height:5px;border-radius:50%;background:#C9A227}}
 </style></head><body>
 <div id="stage">
-  <header><a class="back" href="https://kcn2wqsricw5.doubao.link/app/app_17kw4gbx08v" target="_blank" rel="noopener">← 课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
+  <header><a class="back" href="shelf.html" target="_blank" rel="noopener">← 课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
     <div class="meta"><b>6</b> 个单元 · <b>{total}</b> 个课时 · 每课 6 页 · 点卡片新标签打开</div></header>
   <main><nav>{''.join(rail)}</nav>{''.join(cards)}</main>
   <footer><span>浙教版 2024 秋版 · 七年级上册</span><span class="dot"></span>

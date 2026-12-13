@@ -4,8 +4,6 @@ import os, subprocess, json, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.environ.get('INLINE_PY') or os.path.join(ROOT, 'tools', 'inline.py')
-if not os.path.exists(SKILL):
-    SKILL = os.path.expanduser('~/.doubao/agent_mode/workspace/.skills/interactive-teaching/scripts/inline.py')
 
 HEAD = open(os.path.join(ROOT, 'head_base.html'), encoding='utf-8').read()
 PREFIX = open(os.path.join(ROOT, 'prefix.txt'), encoding='utf-8').read()

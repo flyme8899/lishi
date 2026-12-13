@@ -1,6 +1,13 @@
 # -*- coding: utf-8 -*-
 import base64, html, os
-BASE='https://kcn2wqsricw5.doubao.link/app/'
+# 本地课时链接：build.py 把 33 份课时生成到 source/，门户页在 math/，
+# 故相对链接为 source/<课时文件>。第 6 章文件名用简称，与 L1..L8 的 short 一致。
+SHORT6 = {'6.2':'线段射线直线','6.3':'线段比较','6.4':'线段和差','6.5':'角的度量',
+          '6.6':'角比较','6.7':'角平分线','6.8':'余角补角'}
+from urllib.parse import quote as _quote
+def lesson_href(no, title):
+    short = SHORT6.get(no, title)
+    return 'source/' + _quote('%s %s·互动课件.html' % (no, short))
 CH=[
  dict(no=1,name='有理数',sub='从自然数到有理数，建立数轴与绝对值的直观',app='app_17kuun5reum',
    pts='正负数 · 数轴 · 绝对值',
@@ -29,7 +36,7 @@ if not os.path.exists(_cover_path):
     if os.path.exists(_b64):
         open(_cover_path, 'wb').write(base64.b64decode(''.join(open(_b64, encoding='utf-8').read().split())))
 cover_src = ('data:image/jpeg;base64,%s' % base64.b64encode(open(_cover_path, 'rb').read()).decode()) \
-    if os.path.exists(_cover_path) else 'https://aka.doubaocdn.com/s/NNbpj1wBje'
+    if os.path.exists(_cover_path) else ''  # 封面由 img/hero_s.jpg.b64 本地解码，不再外链
 
 board=''.join(f'''<a class="pb-row" href="#unit-{c['no']}" data-unit="{c['no']}">
   <span class="pb-no">{c['no']:02d}</span>
@@ -50,7 +57,7 @@ units=''
 for c in CH:
     cards=''
     for no,title,app in c['ls']:
-        cards+=f'''<a class="lesson-card" href="{BASE}{app}" data-app="{app}" data-title="{no} {html.escape(title)}">
+        cards+=f'''<a class="lesson-card" href="{lesson_href(no,title)}" data-href="{lesson_href(no,title)}" data-title="{no} {html.escape(title)}">
           <span class="thumb"><span class="no">{no}</span></span>
           <span class="lc-body"><span class="lc-kicker">第{c['no']}章 · 课时</span><b>{html.escape(title)}</b>
             <span class="lc-tags"><i>探究</i><i>例题</i><i>练习</i><i>小测</i></span></span>
@@ -58,7 +65,7 @@ for c in CH:
     units+=f'''<section class="unit-section" id="unit-{c['no']}">
       <div class="unit-head"><span class="unit-no">{c['no']:02d}</span>
         <div class="unit-title"><div class="ut-row"><b>第{c['no']}章 · {c['name']}</b>
-          <a class="unit-btn" href="{BASE}{c['app']}" data-app="{c['app']}" data-title="第{c['no']}章 {c['name']} · 整章课件">整章单元课件 →</a></div>
+          <a class="unit-btn" href="#unit-{c['no']}">本章 {len(c['ls'])} 个课时 ↓</a></div>
           <span class="unit-sub">{c['sub']}</span></div>
         <div class="unit-act"><span class="unit-count">{len(c['ls'])} 个课时</span></div></div>
       <div class="lesson-grid">{cards}</div></section>'''
@@ -219,10 +226,10 @@ document.addEventListener('click',function(e){{
   var t=e.target.closest('[data-view]'); if(t){{e.preventDefault();show(t.dataset.view);return;}}
   var s=e.target.closest('[data-scroll]'); if(s){{document.getElementById(s.dataset.scroll).scrollIntoView({{behavior:'smooth'}});return;}}
   var j=e.target.closest('.uj'); if(j){{document.getElementById(j.dataset.target).scrollIntoView({{behavior:'smooth'}});return;}}
-  var card=e.target.closest('.lesson-card,.unit-btn'); if(card){{e.preventDefault();openLesson(card.dataset.app,card.dataset.title);return;}}
+  var card=e.target.closest('.lesson-card,.unit-btn'); if(card){{e.preventDefault();openLesson(card.dataset.href,card.dataset.title);return;}}
 }});
 var lv=document.getElementById('lesson-view'),fr=document.getElementById('lesson-frame'),ext=document.getElementById('lv-ext');
-function openLesson(app,title){{ext.href='https://kcn2wqsricw5.doubao.link/app/'+app;fr.src=ext.href;
+function openLesson(href,title){{ext.href=href;fr.src=href;
   document.getElementById('lv-title').textContent=title;lv.classList.add('on');}}
 document.getElementById('lv-back').addEventListener('click',function(){{lv.classList.remove('on');fr.src='about:blank';}});
 document.addEventListener('keydown',function(e){{if(e.key==='Escape'&&lv.classList.contains('on')){{lv.classList.remove('on');fr.src='about:blank';}}}});

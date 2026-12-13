@@ -3,7 +3,7 @@ BOOKS = [
  dict(tag='七上', name='七年级上册', state='已上线', on=True,
       data='6 个单元 · 33 个课时 · 每课 6 页',
       chips=['有理数','有理数的运算','实数','代数式','一元一次方程','图形的初步知识'], desc='有理数、有理数的运算、实数、代数式、一元一次方程、图形的初步知识',
-      url='https://kcn2wqsricw5.doubao.link/app/app_17kvrsxr428', act='进入课件库 →'),
+      url='index.html', act='进入数学小册 →'),
  dict(tag='七下', name='七年级下册', state='位置预留', on=False,
       data='待制作',
       chips=[], desc='位置已留好，教材内容与课时清单确认后按同一套模板制作', url='', act='待制作'),
