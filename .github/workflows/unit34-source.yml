@@ -1,0 +1,25 @@
+name: unit34-source
+on:
+  push:
+    paths:
+      - '.github/workflows/unit34-source.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch-src
+        run: |
+          curl -fL -o /tmp/src34.tgz 'https://aka.doubaocdn.com/s/qctYYyv06f'
+          tar xzf /tmp/src34.tgz -C .
+          du -sh unit3/source unit4/source
+      - name: commit
+        run: |
+          git config user.name 'source-bot'
+          git config user.email 'source-bot@users.noreply.github.com'
+          git rm -q unit3/index.html unit4/index.html || true
+          git add unit3/source unit4/source
+          git commit -m 'feat(unit3,unit4): 补齐可重建源码，仓库只保留源码' || echo 'no change'
+          git push
