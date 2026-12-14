@@ -1417,6 +1417,17 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
     var root = null, ready = false, t0 = 0, phaseCb = null, lastPhase = '';
     var coverPivot = null, droplet = null, bubbles = null, stain = null, paper = null, onion = null;
     var dropperG = null, bulbG = null, liquidMat = null;   // 程序化滴管（原点=管尖）
+    var bottleG = null;                                    // 程序化碘液瓶（原点=瓶底中心）
+    var tweeG = null, tweeArms = [], tweeBridge = null, tweeGap = 0.012;  // 程序化镊子（原点=两尖中点）
+    function setGap(g) {                                   // 镊子开合：两臂内侧面间距 g
+      tweeGap = g;
+      tweeArms.forEach(function (arm) {
+        var side = arm.userData.side;
+        arm.position.z = side * (g / 2 + 0.0023);
+        arm.rotation.x = side * (0.018 + g * 0.55);        // 柄端外张，夹紧时近乎平行
+      });
+      if (tweeBridge) tweeBridge.scale.y = g + 0.010;      // 柄端连接桥随开合伸缩
+    }
     var specBase = new THREE.Color(0xB07A99);
 
     function fit() {
@@ -1484,8 +1495,8 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       if (dropperG) dropperG.visible = (step === 1 || step === 5);
       show('drop', step >= 1 && step <= 4);
       show('spec', step >= 2);
-      show('twee', step === 2 || step === 3 || step === 4);
-      show('bottle', step === 5);
+      if (tweeG) tweeG.visible = (step === 2 || step === 3 || step === 4);
+      if (bottleG) bottleG.visible = (step === 5);
       if (onion) onion.visible = (step === 2);
       if (coverPivot) coverPivot.visible = (step === 0 || step >= 4);
       if (droplet) droplet.visible = false;
@@ -1493,10 +1504,8 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       if (stain) stain.visible = false;
       if (paper) paper.visible = false;
       /* 复位 */
-      off('gauze', 0, 0, 0); off('twee', 0, 0, 0);
+      off('gauze', 0, 0, 0);
       off('spec', SPEC.x, SPEC.y, SPEC.z);
-      if (parts.bottle) parts.bottle.forEach(function (g) { g.position.set(0.52, 0.075, 0); g.rotation.z = 0; });
-      if (N.BottleCap) N.BottleCap.position.set(0.10, -0.06, 0);   // 瓶盖已取下放在瓶旁
       if (parts.spec) parts.spec.forEach(function (g) { g.scale.setScalar(1); g.rotation.y = 0; });
       if (parts.drop) parts.drop.forEach(function (g) { g.scale.setScalar(1); });
       if (bulbG) bulbG.scale.set(1, 1, 1);
@@ -1511,8 +1520,12 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
           }
         });
       });
-      /* 镊子尖端烘焙中心约 (0.20, 0.133, -0.02)，按目标尖端位置反算偏移 */
-      function tweeTip(x, y, z) { off('twee', x - 0.20, y - 0.133, (z == null ? SPEC.z : z) + 0.02); }
+      /* 程序化镊子原点即两尖中点，尖端直接对准目标点；柄向右上倾斜 */
+      function tweeTip(x, y, z) {
+        if (!tweeG) return;
+        tweeG.position.set(x, y, z == null ? SPEC.z : z);
+        tweeG.rotation.z = -0.20;
+      }
 
       if (step === 0) {                       /* 擦：先擦载玻片，再擦放在台面上的盖玻片 */
         if (coverPivot) coverPivot.position.set(0.27, -0.012, 0);   // 盖玻片平放在台面上，不悬空
@@ -1550,11 +1563,13 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
         off('spec', sx, sy, SPEC.z);
         if (parts.spec) parts.spec.forEach(function (g) { g.scale.setScalar(0.8); });
         tweeTip(sx + away * 0.16, sy + 0.012 + away * 0.07, SPEC.z);
+        setGap(0.030 - 0.026 * seg(ph, 0.0, 0.12) + 0.028 * away);  // 撕取时夹紧，松开时张开撤走
         phase(ph < 0.12 ? '取：刀片划小块，镊子撕取内表皮' : (dip < 1 ? '取：把内表皮浸入水滴' : '取：松开镊子，表皮留在水滴中'));
       } else if (step === 3) {                /* 展：镊子尖贴着标本轻拨，标本由皱缩摊开 */
         var ex = seg(ph, 0.08, 0.88);
         var a = ph * Math.PI * 4;
         tweeTip(SPEC.x + Math.cos(a) * 0.04, 0.034, SPEC.z + Math.sin(a) * 0.04);
+        setGap(0.016 + Math.sin(a * 2) * 0.004);           // 展平时尖端微张轻拨
         if (parts.spec) parts.spec.forEach(function (g) {
           var sc = 0.8 + 0.2 * ex;
           g.scale.set(sc, 1, sc);
@@ -1574,7 +1589,9 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
           }
           var ex2 = coverPivot.position.x + 0.22 * Math.cos(ang);
           var ey2 = coverPivot.position.y + 0.22 * Math.sin(ang);
-          tweeTip(ex2, ey2 + 0.006, SPEC.z);
+          var rel = seg(ph, 0.92, 1);                      // 放平后松开镊子并抬起
+          tweeTip(ex2 + rel * 0.03, ey2 + 0.006 + rel * 0.035, SPEC.z);
+          setGap(0.005 + 0.027 * rel);
           phase(approach < 1 ? '盖：镊子夹起盖玻片，一侧先接触水滴' :
             (k < 0.98 ? '盖：缓缓放下另一侧，赶走空气' : '盖：放平——没有气泡 ✓'));
         } else {
@@ -1583,7 +1600,9 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
             coverPivot.rotation.z = 0;
             coverPivot.position.y = COVER_FIN.y + 0.13 * (1 - dropK);
           }
-          tweeTip(COVER_FIN.x + 0.10, coverPivot.position.y + 0.012, SPEC.z);
+          var relF = seg(ph, 0.56, 0.72);
+          tweeTip(COVER_FIN.x + 0.10 + relF * 0.03, coverPivot.position.y + 0.012 + relF * 0.035, SPEC.z);
+          setGap(0.005 + 0.027 * relF);
           if (bubbles && dropK > 0.92) {
             bubbles.visible = true;
             bubbles.scale.setScalar(Math.max(0.01, seg(ph, 0.52, 0.72)));
@@ -1745,6 +1764,142 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       dropperG.visible = false;
       r.add(dropperG);
 
+      /* 程序化碘液瓶：棕色玻璃瓶身/瓶肩/瓶颈/瓶口唇边，内装碘液液面，
+         曲面标签写「碘液」，瓶盖取下放在瓶旁。替代 GLB 无颈圆柱+平面标签。 */
+      (parts.bottle || []).forEach(function (g) { g.visible = false; });
+      bottleG = new THREE.Group();
+      bottleG.position.set(0.52, -0.0175, 0);              // 瓶底落在台面上
+      var amberPts = [[0.001, 0.003], [0.038, 0.003], [0.048, 0.005], [0.052, 0.013],
+        [0.0525, 0.032], [0.0525, 0.088], [0.050, 0.102], [0.042, 0.114], [0.032, 0.122],
+        [0.027, 0.129], [0.026, 0.142], [0.0295, 0.146], [0.0295, 0.154], [0.026, 0.158],
+        [0.0225, 0.158], [0.0225, 0.147]].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+      var amber = new THREE.Mesh(new THREE.LatheGeometry(amberPts, 48),
+        new THREE.MeshStandardMaterial({ color: 0x9A5A18, roughness: 0.08, metalness: 0,
+          transparent: true, opacity: 0.50, side: THREE.DoubleSide, depthWrite: false }));
+      amber.renderOrder = 3;
+      bottleG.add(amber);
+      var iodPts = [[0.001, 0.007], [0.044, 0.007], [0.048, 0.015], [0.048, 0.078],
+        [0.001, 0.078]].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+      var iodine = new THREE.Mesh(new THREE.LatheGeometry(iodPts, 40),
+        new THREE.MeshStandardMaterial({ color: 0x5E3208, roughness: 0.25, metalness: 0,
+          transparent: true, opacity: 0.97 }));
+      iodine.renderOrder = 1;
+      bottleG.add(iodine);
+      var iodTop = new THREE.Mesh(new THREE.CircleGeometry(0.048, 40),
+        new THREE.MeshStandardMaterial({ color: 0x8A5518, roughness: 0.12, metalness: 0 }));
+      iodTop.rotation.x = -Math.PI / 2; iodTop.position.y = 0.0785;
+      bottleG.add(iodTop);
+      var baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.049, 0.0035, 10, 48),
+        new THREE.MeshStandardMaterial({ color: 0x7A4410, roughness: 0.15, metalness: 0,
+          transparent: true, opacity: 0.75 }));
+      baseRing.rotation.x = Math.PI / 2; baseRing.position.y = 0.009;
+      bottleG.add(baseRing);
+      var bhl2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0532, 0.0532, 0.068, 16, 1, true, 0.55, 0.34),
+        new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.30,
+          side: THREE.DoubleSide, depthWrite: false }));
+      bhl2.position.y = 0.055; bhl2.renderOrder = 4;
+      bottleG.add(bhl2);
+      var nhl = new THREE.Mesh(new THREE.CylinderGeometry(0.0272, 0.0272, 0.030, 12, 1, true, 0.5, 0.42),
+        new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.35,
+          side: THREE.DoubleSide, depthWrite: false }));
+      nhl.position.y = 0.134; nhl.renderOrder = 4;
+      bottleG.add(nhl);
+      var labCanvas = document.createElement('canvas');
+      labCanvas.width = 256; labCanvas.height = 192;
+      var lc = labCanvas.getContext('2d');
+      lc.fillStyle = '#F3EAD2'; lc.fillRect(0, 0, 256, 192);
+      lc.fillStyle = '#A93428'; lc.fillRect(0, 0, 256, 26);
+      lc.strokeStyle = '#8A6A3A'; lc.lineWidth = 4; lc.strokeRect(6, 6, 244, 180);
+      lc.fillStyle = '#3A2A14'; lc.textAlign = 'center';
+      lc.font = 'bold 76px "PingFang SC","Microsoft YaHei",sans-serif';
+      lc.fillText('碘液', 128, 112);
+      lc.font = '24px sans-serif'; lc.fillStyle = '#6A5636';
+      lc.fillText('IODINE', 128, 148);
+      lc.font = '20px "PingFang SC","Microsoft YaHei",sans-serif';
+      lc.fillText('染色用', 128, 176);
+      var labTex = new THREE.CanvasTexture(labCanvas);
+      labTex.colorSpace = THREE.SRGBColorSpace;
+      var label = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.0538, 0.0538, 0.060, 32, 1, true, -0.68, 1.36),
+        new THREE.MeshStandardMaterial({ map: labTex, roughness: 0.8, metalness: 0 }));
+      label.position.y = 0.052;
+      bottleG.add(label);
+      /* 瓶盖：深色胶木盖，滚花防滑纹，取下放在瓶旁台面上 */
+      var capG = new THREE.Group();
+      capG.position.set(0.115, 0, 0.035);
+      var capMat = new THREE.MeshStandardMaterial({ color: 0x2A2320, roughness: 0.45, metalness: 0.05 });
+      var capBody = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.034, 0.034, 40), capMat);
+      capBody.position.y = 0.017;
+      capG.add(capBody);
+      var capTop = new THREE.Mesh(new THREE.CircleGeometry(0.027, 40),
+        new THREE.MeshStandardMaterial({ color: 0x3A322C, roughness: 0.35, metalness: 0.05 }));
+      capTop.rotation.x = -Math.PI / 2; capTop.position.y = 0.0342;
+      capG.add(capTop);
+      var capBevel = new THREE.Mesh(new THREE.TorusGeometry(0.0305, 0.0028, 10, 44), capMat);
+      capBevel.rotation.x = Math.PI / 2; capBevel.position.y = 0.033;
+      capG.add(capBevel);
+      for (var ci = 0; ci < 28; ci++) {
+        var rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.0035, 0.026, 0.0026), capMat);
+        var ca = ci / 28 * Math.PI * 2;
+        rib2.position.set(Math.sin(ca) * 0.0342, 0.016, Math.cos(ca) * 0.0342);
+        rib2.rotation.y = ca;
+        capG.add(rib2);
+      }
+      bottleG.add(capG);
+      bottleG.visible = false;
+      r.add(bottleG);
+
+      /* 程序化镊子：两片锥形不锈钢臂（尖细柄宽）、外侧防滑横纹、内侧尖端垫、
+         柄端连接桥。原点在两尖中点，开合由 setGap 控制，尖端与夹持物对位。
+         替代 GLB 两臂交叉成 X、尖端互不对位的烘焙模型。 */
+      (parts.twee || []).forEach(function (g) { g.visible = false; });
+      tweeG = new THREE.Group();
+      var steel = new THREE.MeshStandardMaterial({ color: 0xC7CDD4, roughness: 0.32, metalness: 0.85 });
+      var steelDark = new THREE.MeshStandardMaterial({ color: 0x8E959E, roughness: 0.5, metalness: 0.8 });
+      var armShape = new THREE.Shape();
+      armShape.moveTo(-0.0035, 0);
+      armShape.lineTo(0.0035, 0);
+      armShape.lineTo(0.0055, 0.035);
+      armShape.lineTo(0.0080, 0.090);
+      armShape.lineTo(0.0105, 0.150);
+      armShape.lineTo(0.0100, 0.210);
+      armShape.lineTo(0.0085, 0.250);
+      armShape.quadraticCurveTo(0.0085, 0.260, 0, 0.260);
+      armShape.quadraticCurveTo(-0.0085, 0.260, -0.0085, 0.250);
+      armShape.lineTo(-0.0100, 0.210);
+      armShape.lineTo(-0.0105, 0.150);
+      armShape.lineTo(-0.0080, 0.090);
+      armShape.lineTo(-0.0055, 0.035);
+      armShape.closePath();
+      var armGeo = new THREE.ExtrudeGeometry(armShape,
+        { depth: 0.0046, bevelEnabled: true, bevelThickness: 0.0011, bevelSize: 0.0011, bevelSegments: 2, steps: 1 });
+      armGeo.translate(0, 0, -0.0023);
+      [-1, 1].forEach(function (side) {
+        var arm = new THREE.Group();
+        arm.userData.side = side;
+        arm.add(new THREE.Mesh(armGeo, steel));
+        for (var gi = 0; gi < 6; gi++) {                 // 握持区防滑横纹（外侧面）
+          var grip = new THREE.Mesh(new THREE.BoxGeometry(0.0165, 0.0032, 0.0018), steelDark);
+          grip.position.set(0, 0.132 + gi * 0.0125, side * 0.0032);
+          arm.add(grip);
+        }
+        var groove = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.150, 0.0009), steelDark);
+        groove.position.set(0, 0.150, side * 0.0028);    // 臂面中心凹槽
+        arm.add(groove);
+        var pad = new THREE.Mesh(new THREE.BoxGeometry(0.0068, 0.030, 0.0016), steelDark);
+        pad.position.set(0, 0.016, -side * 0.0031);      // 内侧尖端夹持垫
+        arm.add(pad);
+        tweeArms.push(arm);
+        tweeG.add(arm);
+      });
+      tweeBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 1, 20), steel);
+      tweeBridge.rotation.x = Math.PI / 2;
+      tweeBridge.position.y = 0.254;
+      tweeG.add(tweeBridge);
+      setGap(tweeGap);
+      tweeG.visible = false;
+      r.add(tweeG);
+
       api.add(r);
       api.target([0, 0, 0.10]);
       api.view({ theta: 0.62, phi: 1.02, dist: 2.55 });
@@ -1785,6 +1940,10 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
           dropperVis: dropperG ? dropperG.visible : null,
           dropperPos: dropperG ? dropperG.position.toArray() : null,
           dropletPos: droplet ? droplet.position.toArray() : null,
+          bottleVis: bottleG ? bottleG.visible : null,
+          tweeVis: tweeG ? tweeG.visible : null,
+          tweePos: tweeG ? tweeG.position.toArray() : null,
+          tweeGap: tweeGap,
           specScale: parts.spec && parts.spec[0] ? parts.spec[0].scale.toArray() : null };
       }
     };
