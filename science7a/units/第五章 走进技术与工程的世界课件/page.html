@@ -1930,8 +1930,8 @@ window.Dujiang3D = (function () {
     baoping: { c: [0.29, 0.06, 0.34],    theta: 0.35, phi: 0.92, dist: 1.65, ring: 0.34 }
   };
   var FULL = { theta: 0.58, phi: 0.94, dist: 4.55, target: [-0.05, 0.0, -0.05] };
-  function path(pts, y) {
-    var v = pts.map(function (p) { return new THREE.Vector3(p[0], y, p[1]); });
+  function path(pts) {   /* pts: [x, y, z]，y 沿程贴水面高程（模型米制 ×0.001） */
+    var v = pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); });
     var cum = [0];
     for (var i = 1; i < v.length; i++) cum.push(cum[i - 1] + v[i].distanceTo(v[i - 1]));
     return { v: v, cum: cum, len: cum[cum.length - 1],
@@ -1967,11 +1967,17 @@ window.Dujiang3D = (function () {
     pulse.rotation.x = Math.PI / 2; pulse.renderOrder = 5; root.add(pulse);
 
     /* 水流粒子：上游来水在鱼嘴按比例分入内江/外江（枯 6∶4、丰 4∶6） */
+    /* 路径中心线/高程按模型 channels 水带实测：粒子贴水面 +3m，不再恒高悬空穿堤穿岩 */
     var PATHS = {
-      up: path([[-0.25, -1.78], [-0.25, -1.30], [-0.25, -0.96]], 0.082),
-      inner: path([[-0.20, -0.96], [-0.13, -0.55], [-0.10, -0.20], [0.02, -0.02], [0.22, 0.16], [0.38, 0.38], [0.75, 0.75], [1.30, 1.30]], 0.078),
-      outer: path([[-0.34, -0.96], [-0.48, -0.55], [-0.58, -0.05], [-0.60, 0.55], [-0.52, 1.15], [-0.45, 1.78]], 0.078),
-      spill: path([[-0.10, -0.06], [-0.30, 0.02], [-0.55, 0.18]], 0.072)
+      up: path([[-0.354, 0.070, -1.80], [-0.330, 0.066, -1.50], [-0.300, 0.063, -1.28], [-0.262, 0.061, -1.10], [-0.254, 0.061, -1.005]]),
+      inner: path([[-0.254, 0.061, -1.005], [-0.150, 0.060, -0.96], [-0.083, 0.060, -0.90], [-0.052, 0.058, -0.60],
+        [-0.040, 0.057, -0.40], [-0.030, 0.055, -0.22], [-0.012, 0.054, -0.04], [0.080, 0.053, 0.14],
+        [0.210, 0.051, 0.30], [0.380, 0.050, 0.38], [0.620, 0.048, 0.45], [0.920, 0.046, 0.51],
+        [1.250, 0.044, 0.56], [1.580, 0.043, 0.62]]),
+      outer: path([[-0.254, 0.061, -1.005], [-0.360, 0.060, -0.96], [-0.400, 0.059, -0.90], [-0.465, 0.057, -0.65],
+        [-0.495, 0.055, -0.35], [-0.525, 0.053, -0.05], [-0.555, 0.050, 0.30], [-0.570, 0.048, 0.70],
+        [-0.575, 0.045, 1.10], [-0.585, 0.043, 1.50], [-0.590, 0.042, 1.85]]),
+      spill: path([[-0.060, 0.055, -0.07], [-0.200, 0.056, -0.045], [-0.320, 0.056, -0.02], [-0.450, 0.054, 0.02], [-0.530, 0.052, 0.06]])
     };
     function makeFlow(count, color, size) {
       var geo = new THREE.BufferGeometry();
@@ -1981,12 +1987,12 @@ window.Dujiang3D = (function () {
       pts.renderOrder = 4; pts.frustumCulled = false; root.add(pts);
       return pts;
     }
-    var N = 850, flow = makeFlow(N, 0xBFE8F5, 0.022);
+    var N = 850, flow = makeFlow(N, 0xBFE8F5, 0.013);
     var particles = [];
-    for (var i = 0; i < N; i++) particles.push({ s: Math.random(), inner: Math.random() < 0.6, jitter: (Math.random() - 0.5) * 0.05 });
-    var NS = 160, spill = makeFlow(NS, 0xD8B878, 0.02);
+    for (var i = 0; i < N; i++) particles.push({ s: Math.random(), inner: Math.random() < 0.6, jitter: (Math.random() - 0.5) * 0.02 });
+    var NS = 160, spill = makeFlow(NS, 0xD8B878, 0.012);
     var spillP = [];
-    for (var j = 0; j < NS; j++) spillP.push({ s: Math.random(), jitter: (Math.random() - 0.5) * 0.04 });
+    for (var j = 0; j < NS; j++) spillP.push({ s: Math.random(), jitter: (Math.random() - 0.5) * 0.016 });
     var tmp = new THREE.Vector3();
 
     B3D.load(window.B3D_ASSETS.dujiang, function (model) {
@@ -2016,14 +2022,14 @@ window.Dujiang3D = (function () {
 
     function applyState() {
       if (water) {
-        water.position.y = st.wet ? 13 : 0;          /* 模型原始单位（×0.001 后约 1.3 cm 视觉） */
+        water.position.y = st.wet ? 7 : 0;           /* 模型原始单位；+7m 不穿索桥桥面（桥面约 60m） */
         water.material.opacity = st.wet ? 0.94 : 0.80;
         water.material.color.setHex(st.wet ? 0x1F6E99 : 0x3590B8);
       }
       var share = st.wet ? 0.4 : 0.6;
       particles.forEach(function (p, i) { p.inner = (i / N) < share; });
       spill.visible = st.wet;
-      flow.material.size = st.wet ? 0.027 : 0.022;
+      flow.material.size = st.wet ? 0.016 : 0.013;
       if (st.zoom && FOCUS[st.focus]) {
         var f = FOCUS[st.focus];
         api.view({ theta: f.theta, phi: f.phi, dist: f.dist, target: f.c });
@@ -2057,7 +2063,7 @@ window.Dujiang3D = (function () {
         if (p.s > 1) p.s -= 1;
         if (p.s < 0.22) PATHS.up.at(p.s / 0.22, tmp);
         else (p.inner ? PATHS.inner : PATHS.outer).at((p.s - 0.22) / 0.78, tmp);
-        pos.setXYZ(i, tmp.x + p.jitter, tmp.y + (st.wet ? 0.012 : 0), tmp.z + p.jitter * 0.6);
+        pos.setXYZ(i, tmp.x + p.jitter, tmp.y + (st.wet ? 0.006 : 0), tmp.z + p.jitter * 0.6);
       }
       pos.needsUpdate = true;
       if (spill.visible) {
@@ -2065,7 +2071,7 @@ window.Dujiang3D = (function () {
         for (var j = 0; j < NS; j++) {
           var q = spillP[j]; q.s += dt * 0.16; if (q.s > 1) q.s -= 1;
           PATHS.spill.at(q.s, tmp);
-          sp2.setXYZ(j, tmp.x + q.jitter, tmp.y + 0.012, tmp.z + q.jitter * 0.6);
+          sp2.setXYZ(j, tmp.x + q.jitter, tmp.y + 0.004, tmp.z + q.jitter * 0.6);
         }
         sp2.needsUpdate = true;
       }
