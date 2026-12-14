@@ -1,17 +1,17 @@
 
   /* ================= 第5页：科学实验室 ================= */
-  var LAB = { state:{sel:-1, step:0} };
+  var LAB = { state:{sel:-1, step:0, quiz:false} };
   var LAB_TILES = [
     {n:'酒精灯', u:'加热用，外焰温度最高', t:'酒精不超过灯壶容积的 2/3、不少于 1/4；用灯帽盖灭，不能用嘴吹。',
       d:function(g){ alcoholLamp(g,0,0,{fuel:0.55}); }, k:0.9},
     {n:'托盘天平', u:'称量物体的质量', t:'左物右码；称量前先调平衡，被测质量不能超过量程。',
       d:function(g){ balance(g,0,0,{tilt:0}); }, k:0.44},
     {n:'量筒', u:'量取液体的体积', t:'不能加热、不能作反应容器；读数时视线与凹液面最低处相平。',
-      d:function(g){ cylinder(g,0,0,{capacity:100,volume:55,height:240}); }, k:0.76},
+      d:function(g){ cylinder(g,0,0,{capacity:100,volume:55,height:224}); }, k:0.76},
     {n:'烧杯', u:'盛放、加热液体', t:'加热时下面垫陶土网，使受热均匀；不能直接用火焰加热。',
       d:function(g){ beaker(g,0,0,{capacity:500,volume:260,step:100}); }, k:0.6},
     {n:'温度计', u:'测量温度', t:'玻璃泡全部浸入液体，不碰容器壁和底，不能拿出液体读数。',
-      d:function(g){ thermometer(g,0,0,{min:-20,max:110,minor:1,major:20,value:62,height:230}); }, k:0.76, oy:26},
+      d:function(g){ thermometer(g,0,0,{min:-20,max:110,minor:1,major:20,value:62,height:208}); }, k:0.76, oy:26},
     {n:'铁架台', u:'固定和支持仪器', t:'铁夹夹持试管，铁圈上放陶土网；夹持要牢固，重心要稳。',
       d:function(g){ ironStand(g,0,0,{height:250,ringY:150,clampY:230,gauze:true}); }, k:0.68}
   ];
@@ -25,7 +25,7 @@
       var tile = document.createElement('div');
       tile.className = 'tile'; tile.dataset.i = i;
       tile.style.cssText = 'display:flex;flex-direction:column;align-items:center;background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;padding:6px 6px 8px;cursor:pointer;overflow:hidden;';
-      var head = document.createElement('div');
+      var head = document.createElement('div'); head.className = 'tile-name';
       head.style.cssText = 'font-size:16.2px;font-weight:700;color:var(--c-ink);align-self:flex-start;padding-left:4px;';
       head.textContent = it.n;
       var sv = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -33,7 +33,7 @@
       var g = document.createElementNS('http://www.w3.org/2000/svg','g');
       g.setAttribute('transform','translate(180,'+(206-(it.oy||0))+') scale('+it.k+')');
       sv.appendChild(g); it.d(g);
-      var use = document.createElement('div');
+      var use = document.createElement('div'); use.className = 'tile-use';
       use.style.cssText = 'font-size:13.6px;color:var(--c-ink2);text-align:center;line-height:1.5;';
       use.textContent = it.u;
       tile.appendChild(head); tile.appendChild(sv); tile.appendChild(use);
@@ -113,12 +113,18 @@
       t.style.background = on ? '#E9F6F8' : '#FBFDFE';
       t.style.borderColor = on ? '#16909F' : 'var(--c-line)';
       t.style.boxShadow = on ? '0 0 0 2px #A9D3DB inset' : 'none';
+      var hide = s.quiz && !on;
+      Array.prototype.forEach.call(t.children, function(c){
+        if(c.className === 'tile-name' || c.className === 'tile-use')
+          c.style.visibility = hide ? 'hidden' : 'visible';
+      });
     });
+    $('#lab-quiz').textContent = s.quiz ? '显示全部名称' : '遮住名称认一认';
     var it = LAB_TILES[s.sel];
     $('#lab-foot').innerHTML = it
       ? '<b style="color:var(--c-teal);">'+it.n+'</b>　'+it.t
       : '酒精灯用于加热；托盘天平用于称质量；量筒量液体体积；烧杯盛放和加热液体；温度计测温度；铁架台固定和支持仪器。';
-    $('#lab-chip').textContent = it ? it.n : '点器材看用途';
+    $('#lab-chip').textContent = it ? it.n : (s.quiz ? '这是什么器材？点它揭晓' : '点器材看用途');
     var hints = ['第 1 步：认一认常用器材，说一说用途','第 2 步：看图找标志，说说它提醒什么','第 3 步：意外发生了，先做什么'];
     $('#lab-hint').textContent = hints[s.step];
     $('#lab-step').textContent = (s.step+1)+' / 3';
@@ -129,4 +135,5 @@
   });
   $('#lab-prev').addEventListener('click',function(){ LAB.state.step = Math.max(0,LAB.state.step-1); drawP5(); });
   $('#lab-next').addEventListener('click',function(){ LAB.state.step = Math.min(2,LAB.state.step+1); drawP5(); });
-  $('#lab-reset').addEventListener('click',function(){ LAB.state.sel = -1; LAB.state.step = 0; drawP5(); });
+  $('#lab-reset').addEventListener('click',function(){ LAB.state.sel = -1; LAB.state.step = 0; LAB.state.quiz = false; drawP5(); });
+  $('#lab-quiz').addEventListener('click',function(){ LAB.state.quiz = !LAB.state.quiz; LAB.state.sel = -1; drawP5(); });

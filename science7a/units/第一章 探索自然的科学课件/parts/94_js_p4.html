@@ -50,10 +50,13 @@
     // 温度计位置
     var ty = s.mode===1 ? 630 : (s.mode===2 ? 545 : TMP.ty);
     var txNow = s.mode===2 ? 735 : TMP.tx;
-    var val = s.mode===2 ? Math.max(0,s.t-8) : s.t;
+    var val = s.mode===2 ? Math.max(0,s.t-8) : (s.mode===1 ? s.t+4 : s.t);
     thermometer(svg, txNow, ty, {min:-20, max:110, minor:1, major:20, value:val, height:400});
 
     if(s.mode===0){
+      var colTop = (ty-40) - (val+20)/130*((ty-40)-(ty-390));
+      el('line',{x1:txNow+52,y1:colTop,x2:txNow+150,y2:colTop,style:'stroke:#16909F;stroke-width:2px;stroke-dasharray:7 5'},svg);
+      txt(svg,txNow+158,colTop+6,'视线与液柱顶端相平','sv-note',{'font-size':15.1,style:'fill:#0B5A68'});
       el('circle',{cx:txNow,cy:ty,r:19,style:'fill:none;stroke:#16909F;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
       txt(svg,txNow+130,ty+96,'玻璃泡全部浸入水中','sv-label',{'text-anchor':'middle','font-size':17.3,style:'fill:#0B5A68'});
       txt(svg,txNow+130,ty+122,'不碰杯壁、不碰杯底','sv-note',{'text-anchor':'middle','font-size':15.1});
@@ -80,12 +83,13 @@
     // 示数
     txt(svg,150,116,'示数','sv-label',{'text-anchor':'end','font-size':16.2});
     txt(svg,150,146,(s.shaken?'35.0':'36.8')+' ℃','sv-num',{'text-anchor':'end','font-size':26,style:'fill:'+(s.shaken?'#4B6472':'#0B5A68')});
-    el('path',{d:'M 156 158 L 224 '+(s.shaken?292:258),style:'stroke:'+(s.shaken?'#8FA5B0':'#16909F')+';stroke-width:1.6px;stroke-dasharray:5 4'},svg);
+    el('path',{d:'M 156 158 L 224 '+(s.shaken?330:284),style:'stroke:'+(s.shaken?'#8FA5B0':'#16909F')+';stroke-width:1.6px;stroke-dasharray:5 4'},svg);
     // 缩口
     el('circle',{cx:cx,cy:cy-80,r:21,style:'fill:none;stroke:#C2761A;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
     el('path',{d:'M '+(cx-24)+' '+(cy-86)+' L 152 '+(cy-108),style:'stroke:#C2761A;stroke-width:1.8px'},svg);
     txt(svg,148,cy-112,'缩口','sv-label',{'text-anchor':'end','font-size':18,style:'fill:#9A5B0B'});
     txt(svg,148,cy-88,'液柱只升不降','sv-note',{'text-anchor':'end','font-size':14.6});
+    $('#cli-shake').textContent = s.shaken ? '夹在腋下测一次（3–5 分钟）' : '甩一甩体温计';
     $('#cli-note').innerHTML = s.shaken
       ? '<b style="color:#0B5A68;">已甩到 35 ℃ 以下</b>，可以把体温计夹在腋下 3–5 分钟后读数。'
       : '夹在腋下 3–5 分钟后读数为 36.8 ℃；离开人体，液柱在缩口处断开，示数不回落。下次使用前要甩一甩。';

@@ -2,7 +2,7 @@
   /* ================= 第2页：长度测量 ================= */
   var LEN = {
     true_len:3.72, unit:88, rx:150, ry:510, len:10,
-    INIT:{div:0.1,left:0}, state:{div:0.1,left:0,step:0}
+    INIT:{div:0.1,left:0,len:3.72}, state:{div:0.1,left:0,step:0,quiz:false}
   };
   var LSTEPS = [
     {hint:'第 1 步：先看量程和分度值', div:0.1, left:0},
@@ -45,20 +45,25 @@
 
     // 端点读数
     pillText(svg,x1,338, s.left===0?'0':fmt(s.left,2)+' cm','#4B6472','#F2F7F9');
-    pillText(svg,x2,338, fmt(s.left+LEN.true_len,2)+' cm','#0B5A68','#DCF0F3');
+    pillText(svg,x2,338, s.quiz?'右端 ？ cm':fmt(s.left+LEN.true_len,2)+' cm','#0B5A68','#DCF0F3');
 
     // 刻度尺
     ruler(svg,RX,RY,{length:L,unit:U,minor:m});
     txt(svg,RX-18,RY+124,'分度值 '+(s.div<1?'1 mm':'1 cm')+'　　量程 0–'+L+' cm','sv-note',{'font-size':17.3});
 
     // 读数
-    $('#len-val').innerHTML = fmt(md.val,md.dec);
-    $('#len-big').textContent = fmt(md.val,md.dec);
+    $('#len-val').innerHTML = s.quiz ? '？' : fmt(md.val,md.dec);
+    $('#len-big').textContent = s.quiz ? '？' : fmt(md.val,md.dec);
     $('#len-chip').innerHTML = '分度值 <b>'+(s.div<1?'1 mm':'1 cm')+'</b>';
-    $('#len-split').innerHTML = '准确值 <b style="font-family:var(--num);font-size:17px;">'+fmt(md.acc,md.dec)+'</b> cm'+
+    $('#len-split').innerHTML = s.quiz
+      ? '先自己读：准确值读到'+(s.div<1?'毫米':'厘米')+'，再估读一位。<br><span style="color:#8A6A20;">读完点“揭晓读数”对一对，估读位差 0.01–0.02 都算合理。</span>'
+      : '准确值 <b style="font-family:var(--num);font-size:17px;">'+fmt(md.acc,md.dec)+'</b> cm'+
       '　＋　估读 <b style="font-family:var(--num);font-size:17px;">'+fmt(md.est,md.dec)+'</b> cm<br>'+
       '<span style="color:#8A6A20;">'+(s.div<1?'1 mm 能确定到毫米，毫米的下一位要估读一位':'1 cm 只能确定到厘米，厘米的下一位要估读一位')+'</span>';
-    $('#len-foot').innerHTML = s.left===0
+    $('#len-quiz').textContent = s.quiz ? '揭晓读数' : '先估后读';
+    $('#len-foot').innerHTML = s.quiz
+      ? '拖动教科书、换分度值、换起点都可以；读数时视线要与尺面垂直。'
+      : s.left===0
       ? '零刻线对准物体左端，右端对着 '+fmt(md.val,md.dec)+' cm；读数时视线要与尺面垂直。'
       : '起点在 '+fmt(s.left,2)+' cm 处：读数＝右端示数 '+fmt(s.left+LEN.true_len,2)+' cm − 左端示数 '+fmt(s.left,2)+' cm ＝ '+fmt(md.val,md.dec)+' cm。';
     $('#len-step').textContent = (s.step+1)+' / 5';
@@ -75,23 +80,24 @@
     }
     g.addEventListener('pointerdown',function(ev){
       ev.preventDefault();
-      g.style.cursor = 'grabbing';
       var startCm = toCm(ev), startLeft = s.left;
-      g.setPointerCapture(ev.pointerId);
+      var maxLeft = Math.min(6, 9.9 - LEN.true_len);
       function move(e2){
-        s.left = Math.max(0, Math.min(6, round(startLeft + toCm(e2) - startCm, 0.05)));
+        s.left = Math.max(0, Math.min(maxLeft, round(startLeft + toCm(e2) - startCm, 0.05)));
         drawP2();
       }
-      function up(){ g.removeEventListener('pointermove',move); g.removeEventListener('pointerup',up); g.removeEventListener('pointercancel',up); drawP2(); }
-      g.addEventListener('pointermove',move);
-      g.addEventListener('pointerup',up);
-      g.addEventListener('pointercancel',up);
+      function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); drawP2(); }
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
+      window.addEventListener('pointercancel',up);
     });
   }
 
   /* 放大镜：把末端所在的那一段放大 */
   function drawLenInset(svg, s, X0, Y0, W, H){
-    var div = s.div, a = div < 1 ? 3.5 : 2.0, b = 4.0, edge = LEN.true_len;
+    var div = s.div, edge = s.left + LEN.true_len;
+    var accAbs = div < 1 ? Math.floor(edge*10+1e-9)/10 : Math.floor(edge+1e-9);
+    var a = div < 1 ? accAbs - 0.2 : accAbs - 1, b = div < 1 ? accAbs + 0.3 : accAbs + 1;
     var sx = function(cm){ return X0 + 100 + (cm-a)/(b-a)*(W-190); };
     el('rect',{x:X0,y:Y0,width:W,height:H,rx:14,style:'fill:#FFFFFF;stroke:#CFE0E8'},svg);
     txt(svg,X0+22,Y0+32,'估读：把末端这一段放大看','sv-pill',{'font-size':17});
@@ -110,17 +116,18 @@
     var ex = sx(edge);
     el('line',{x1:ex,y1:ty+18,x2:ex,y2:ty-88,style:'stroke:#C2761A;stroke-width:4px'},svg);
     el('path',{d:'M '+(ex-10)+' '+(ty-88)+' L '+(ex+10)+' '+(ty-88)+' L '+ex+' '+(ty-72)+' Z',style:'fill:#C2761A'},svg);
-    // 准确值 / 估读
-    var acc = div < 1 ? Math.floor(edge*10)/10 : Math.floor(edge);
-    var bx1 = sx(a), bx2 = sx(acc), bx3 = sx(edge);
-    if(acc > a + 1e-9){
+    // 准确值 / 估读（quiz 时只留刻度与末端，让学生自己读）
+    var md = lenModel(), bx1 = sx(a), bx2 = sx(accAbs), bx3 = sx(edge);
+    if(!s.quiz){
       el('line',{x1:bx1,y1:ty-56,x2:bx2,y2:ty-56,style:'stroke:#16909F;stroke-width:3px'},svg);
-      txt(svg,(bx1+bx2)/2,ty-64,'准确值 '+fmt(acc, div<1?1:0)+' cm','sv-label',{'text-anchor':'middle','font-size':17,style:'fill:#0B5A68'});
+      txt(svg,(bx1+bx2)/2,ty-64,'准确到 '+fmt(accAbs, div<1?1:0)+' cm','sv-label',{'text-anchor':'middle','font-size':17,style:'fill:#0B5A68'});
+      el('line',{x1:bx2,y1:ty-104,x2:bx3,y2:ty-104,style:'stroke:#C2761A;stroke-width:3px'},svg);
+      txt(svg,bx3+16,ty-110,'估读 '+fmt(edge-accAbs, div<1?2:1)+' cm','sv-label',{'text-anchor':'start','font-size':17,style:'fill:#9A5B0B'});
+      txt(svg,X0+W-22,ty-84,'长度 '+fmt(md.val, md.dec)+' cm','sv-num',{'text-anchor':'end','font-size':22,style:'fill:#1F3A47'});
+    } else {
+      txt(svg,X0+W-22,ty-84,'长度 ？ cm','sv-num',{'text-anchor':'end','font-size':22,style:'fill:#1F3A47'});
     }
-    el('line',{x1:bx2,y1:ty-104,x2:bx3,y2:ty-104,style:'stroke:#C2761A;stroke-width:3px'},svg);
-    txt(svg,bx3+16,ty-110,'估读 '+fmt(edge-acc, div<1?2:1)+' cm','sv-label',{'text-anchor':'start','font-size':17,style:'fill:#9A5B0B'});
-    txt(svg,X0+W-22,ty-84,'读数 '+fmt(edge, div<1?2:1)+' cm','sv-num',{'text-anchor':'end','font-size':22,style:'fill:#1F3A47'});
-    txt(svg,X0+22,Y0+H-18, div<1 ? '一格只有 1 mm，1 mm 以下的那一位，是把一格分成 10 份“看”出来的——这就是估读。' : '一格是 1 cm，厘米以下的那一位只能估：读数 3.7 cm，末位 0.7 已经是估读。','sv-note',{'font-size':16.2});
+    txt(svg,X0+22,Y0+H-18, div<1 ? '一格只有 1 mm，1 mm 以下的那一位，是把一格分成 10 份“看”出来的——这就是估读。' : '一格是 1 cm，厘米以下的那一位只能估：读到 '+fmt(md.val,1)+' cm 时，末位已经是估读。','sv-note',{'font-size':16.2});
   }
 
   function pillText(parent,x,y,text,color,bg){
@@ -138,7 +145,18 @@
   }
   $('#len-prev').addEventListener('click',function(){ lenGo(LEN.state.step-1); });
   $('#len-next').addEventListener('click',function(){ lenGo(LEN.state.step+1); });
-  $('#len-reset').addEventListener('click',function(){ LEN.state.div = LEN.INIT.div; LEN.state.left = LEN.INIT.left; LEN.state.step = 0; drawP2(); });
+  $('#len-reset').addEventListener('click',function(){ LEN.state.div = LEN.INIT.div; LEN.state.left = LEN.INIT.left; LEN.state.step = 0; LEN.state.quiz = false; LEN.true_len = LEN.INIT.len; drawP2(); });
+  $('#len-quiz').addEventListener('click',function(){
+    if(LEN.state.quiz){ LEN.state.quiz = false; }
+    else {
+      LEN.state.quiz = true;
+      // 换一本长度随机的教科书（避开整毫米，估读位才有得估）
+      var v; do { v = Math.round((2.13 + Math.random()*4.6)*100)/100; } while(Math.abs(v*10-Math.round(v*10))<1e-9);
+      LEN.true_len = v;
+      LEN.state.left = Math.min(LEN.state.left, Math.max(0, 9.9 - v));
+    }
+    drawP2();
+  });
   $('#len-div').addEventListener('click',function(e){
     var b = e.target.closest('button'); if(!b) return;
     LEN.state.div = +b.dataset.v; drawP2();

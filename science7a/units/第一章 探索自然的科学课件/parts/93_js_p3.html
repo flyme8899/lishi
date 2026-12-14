@@ -11,8 +11,6 @@
     {hint:'第 4 步：记下 V₁，再把石块放入', eye:0, in:1, V:50},
     {hint:'第 5 步：V石 = V₂ − V₁', eye:0, in:1, V:50}
   ];
-  function volY(v){ return (VOL.y - 34) - v/VOL.cap*VOL.H; }
-  function volPxPerML(){ return VOL.H/VOL.cap; }
 
   function drawP3(){
     var s = VOL.state, svg = $('#vol-svg'); if(!svg) return;
@@ -49,7 +47,7 @@
       el('line',{x1:x+6,y1:Ym,x2:x+hw+2,y2:yw,style:'stroke:#C2761A;stroke-width:2.5px'},svg);
     }
     drawEye(svg, ex, ey);
-    txt(svg, ex, ey-38, kind, 'sv-pill', {'text-anchor':'middle','font-size':19, style:'fill:'+(kind==='平视'?'#0B5A68':'#9A5B0B')});
+    txt(svg, ex, Math.max(28,ey-38), kind, 'sv-pill', {'text-anchor':'middle','font-size':19, style:'fill:'+(kind==='平视'?'#0B5A68':'#9A5B0B')});
     el('line',{x1:x+hw+40,y1:yw,x2:x+hw+62,y2:yw,style:'stroke:'+cMain+';stroke-width:3px'},svg);
     el('circle',{cx:x+hw+68,cy:yw,r:5,style:'fill:'+cMain},svg);
     el('line',{x1:x+hw+68,y1:yw-6,x2:x+hw+68,y2:yw-18,style:'stroke:'+cMain+';stroke-width:2px'},svg);
@@ -107,17 +105,16 @@
     }
     hd.addEventListener('pointerdown',function(ev){
       ev.preventDefault();
-      hd.setPointerCapture(ev.pointerId);
       function move(e2){
         var yy = toY(e2);
         var v = (y0 - yy)/pxml;
         s.V = Math.max(30, Math.min(88, Math.round(v)));
         drawP3();
       }
-      function up(){ hd.removeEventListener('pointermove',move); hd.removeEventListener('pointerup',up); hd.removeEventListener('pointercancel',up); drawP3(); }
-      hd.addEventListener('pointermove',move);
-      hd.addEventListener('pointerup',up);
-      hd.addEventListener('pointercancel',up);
+      function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); drawP3(); }
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
+      window.addEventListener('pointercancel',up);
     });
   }
   function drawEye(g,x,y){

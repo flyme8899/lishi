@@ -17,11 +17,6 @@
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
   function round(v,step){ return Math.round(v/step)*step; }
-  function toast(msg){
-    var t = $('#toast'); if(!t) return;
-    t.textContent = msg; t.classList.add('on');
-    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1900);
-  }
   function setSeg(box,value){
     $$('button',box).forEach(function(b){
       var v = b.dataset.v;

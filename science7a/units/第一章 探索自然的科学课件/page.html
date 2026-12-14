@@ -133,11 +133,6 @@
   .sv-pill{font-size:17.3px;font-weight:600;fill:var(--c-teal);}
   .on-dark{fill:#EAF4F7;}
 
-  .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:9;opacity:0;
-    background:rgba(12,42,54,.92);color:#F0F9FB;font-size:16.2px;padding:10px 20px;border-radius:22px;
-    transition:.22s;pointer-events:none;}
-  .toast.on{opacity:1;transform:translate(-50%,0);}
-
   /* ========== 现象照片 ========== */
   .ph{position:relative;display:block;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;
     background:#0E2B36;cursor:pointer;height:168px;}
@@ -384,6 +379,7 @@
           <div class="seg" id="len-div"><span class="lb">分度值</span><button data-v="0.1" class="on">1 mm</button><button data-v="1">1 cm</button></div>
           <div class="seg" id="len-start"><span class="lb">起点</span><button data-v="0" class="on">零刻线对齐</button><button data-v="2">从 2 cm 起</button></div>
           <div class="stepbox"><button class="btn" id="len-prev">上一步</button><span class="num" id="len-step">1 / 5</span><button class="btn" id="len-next">下一步</button></div>
+          <button class="btn" id="len-quiz">先估后读</button>
           <button class="btn" id="len-reset">重置</button>
         </div>
       </section>
@@ -582,6 +578,7 @@
         <div class="ctrl">
           <div class="hint" id="lab-hint">第 1 步：认一认常用器材，说一说用途</div>
           <div class="stepbox"><button class="btn" id="lab-prev">上一步</button><span class="num" id="lab-step">1 / 3</span><button class="btn" id="lab-next">下一步</button></div>
+          <button class="btn" id="lab-quiz">遮住名称认一认</button>
           <button class="btn" id="lab-reset">重置</button>
         </div>
       </section>
@@ -704,7 +701,6 @@
       <div id="kp-head"><b id="kp-title">考点</b><span id="kp-sub"></span><button id="kp-close" aria-label="关闭">✕</button></div>
       <div id="kp-body"></div>
     </aside>
-    <div class="toast" id="toast"></div>
   </div>
 </div>
 
@@ -727,11 +723,6 @@
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
   function round(v,step){ return Math.round(v/step)*step; }
-  function toast(msg){
-    var t = $('#toast'); if(!t) return;
-    t.textContent = msg; t.classList.add('on');
-    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1900);
-  }
   function setSeg(box,value){
     $$('button',box).forEach(function(b){
       var v = b.dataset.v;
@@ -801,6 +792,241 @@
     if(b) go(+b.dataset.go);
   });
   setKP(0);
+
+
+  /* ================= 器材工厂（SVG 程序化绘制，刻度与读数严格对齐） =================
+     约定：ruler 的 (x,y) 是 0 刻线在尺面顶边的位置；其余器材的 (x,y) 是底座中心
+     （thermometer 例外：(x,y) 是玻璃泡中心）。所有刻度线位置由量程线性映射，
+     液柱/液面顶端与对应刻度同高，学生可以直接对着刻度读数。 */
+  var AP = {ink:'#26343C', glass:'rgba(234,244,248,.55)', water:'#8FCBEF', water2:'#5FA8D8',
+            hot:'#F26B1D', tick:'#4B6472'};
+  function apWater(g,x1,x2,yTop,yBot){
+    el('path',{d:'M '+x1+' '+yTop+' L '+x2+' '+yTop+' L '+x2+' '+yBot+' L '+x1+' '+yBot+' Z',
+      style:'fill:'+AP.water+';opacity:.75'},g);
+    el('line',{x1:x1,y1:yTop,x2:x2,y2:yTop,style:'stroke:'+AP.hot+';stroke-width:3px'},g);
+  }
+
+  /* 刻度尺：length cm，unit 每厘米像素，minor 每厘米小格数（10=1mm 分度，1=1cm 分度） */
+  function ruler(g,x,y,o){
+    var L=o.length, U=o.unit, minor=o.minor||10, W=L*U;
+    el('rect',{x:x-26,y:y,width:W+74,height:96,rx:6,
+      style:'fill:#F7F3DC;stroke:'+AP.ink+';stroke-width:3px'},g);
+    el('line',{x1:x-26,y1:y+78,x2:x+W+48,y2:y+78,style:'stroke:#8FB6C4;stroke-width:2px'},g);
+    for(var cm=0;cm<=L;cm++){
+      var cx=x+cm*U;
+      el('line',{x1:cx,y1:y,x2:cx,y2:y+38,style:'stroke:'+AP.ink+';stroke-width:3px'},g);
+      txt(g,cx,y+66,String(cm),'sv-num',{'text-anchor':'middle','font-size':24,style:'fill:'+AP.tick});
+      if(minor>1 && cm<L) for(var k=1;k<minor;k++){
+        var mx=cx+k*U/minor, h=(k*2===minor)?26:16;
+        el('line',{x1:mx,y1:y,x2:mx,y2:y+h,style:'stroke:'+AP.ink+';stroke-width:2px'},g);
+      }
+    }
+    txt(g,x+W+24,y+66,'cm','sv-num',{'font-size':22,style:'fill:'+AP.tick});
+  }
+
+  /* 量筒芯：底座底边 y，0 刻度在 y-pad，量程顶刻度再往上 height。
+     返回凹液面最低处的纵坐标 reading。stone>0 时画石块（drop=1 浸没，0 悬吊）。 */
+  function cylinderCore(g,x,y,o){
+    var cap=o.capacity, H=o.height, hw=o.hw||34, pad=o.pad||34;
+    var y0=y-pad, yTop=y0-H, rim=yTop-20;
+    var Y=function(v){ return y0 - v/cap*H; };
+    var level=o.volume+(o.drop?o.stone:0), ym=Y(level);
+    // 底座与筒身
+    el('path',{d:'M '+(x-hw-26)+' '+y+' L '+(x+hw+26)+' '+y+' L '+(x+hw+14)+' '+(y-14)+
+      ' L '+(x-hw-14)+' '+(y-14)+' Z',style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:3px'},g);
+    el('path',{d:'M '+(x-hw-12)+' '+rim+' L '+(x-hw)+' '+rim+' L '+(x-hw)+' '+(y-14)+
+      ' L '+(x+hw)+' '+(y-14)+' L '+(x+hw)+' '+rim+' L '+(x+hw+12)+' '+rim,
+      style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:3px'},g);
+    // 水（凹液面：边缘高、中心最低，中心即读数位置）
+    el('path',{d:'M '+(x-hw+3)+' '+(ym-7)+' Q '+x+' '+(ym+7)+' '+(x+hw-3)+' '+(ym-7)+
+      ' L '+(x+hw-3)+' '+(y-17)+' L '+(x-hw+3)+' '+(y-17)+' Z',
+      style:'fill:'+AP.water+';opacity:.8'},g);
+    el('path',{d:'M '+(x-hw+3)+' '+(ym-7)+' Q '+x+' '+(ym+7)+' '+(x+hw-3)+' '+(ym-7),
+      style:'fill:none;stroke:'+AP.hot+';stroke-width:3.5px'},g);
+    // 石块与细线
+    if(o.stone){
+      var sy=o.drop ? y-40 : ym-58;
+      el('line',{x1:x+6,y1:rim-90,x2:x+6,y2:sy-14,style:'stroke:#8298A4;stroke-width:2px'},g);
+      el('path',{d:'M '+(x-26)+' '+sy+' q 4 -20 30 -20 q 24 0 26 16 q 2 18 -20 22 q -30 5 -36 -18 Z',
+        style:'fill:#8A9BA6;stroke:'+AP.ink+';stroke-width:2.5px'},g);
+      el('path',{d:'M '+(x-14)+' '+(sy-10)+' q 12 -6 24 0',style:'fill:none;stroke:#C7D3DB;stroke-width:3px'},g);
+    }
+    // 刻度（右侧）：1 mL 小格、5 中格、10 长格带数字
+    for(var v=0;v<=cap;v+=1){
+      var ty=Y(v), major=v%10===0, mid=v%5===0;
+      if(!major && H/cap<2.2 && !mid) continue;
+      el('line',{x1:x+hw-(major?24:(mid?17:11)),y1:ty,x2:x+hw,y2:ty,
+        style:'stroke:'+AP.ink+';stroke-width:'+(major?2.6:1.6)+'px'},g);
+      if(major && v>0) txt(g,x+hw+10,ty+8,String(v),'sv-num',{'font-size':24,style:'fill:'+AP.tick});
+    }
+    txt(g,x+hw+10,rim+6,'mL','sv-num',{'font-size':22,style:'fill:'+AP.tick});
+    el('line',{x1:x-hw+9,y1:rim+26,x2:x-hw+9,y2:y-34,style:'stroke:#FFFFFF;stroke-width:6px;opacity:.55;stroke-linecap:round'},g);
+    return {reading:ym};
+  }
+  function cylinder(g,x,y,o){
+    return cylinderCore(g,x,y,{capacity:o.capacity,volume:o.volume,height:o.height,pad:26});
+  }
+  function immersedSolid(g,x,y,o){
+    return cylinderCore(g,x,y,{capacity:o.capacity,volume:o.water,stone:o.solid,drop:o.drop,
+      height:o.height,pad:34});
+  }
+
+  /* 烧杯：底边 y，宽 216 高 300；0 在 y-14，量程刻度在 y-254，液面与刻度同高 */
+  function beaker(g,x,y,o){
+    var cap=o.capacity, step=o.step||100, hw=108, top=y-300;
+    var Y=function(v){ return (y-14) - v/cap*240; };
+    el('path',{d:'M '+(x-hw-16)+' '+top+' L '+(x-hw)+' '+(top+10)+' L '+(x-hw)+' '+(y-12)+
+      ' Q '+(x-hw)+' '+y+' '+(x-hw+14)+' '+y+' L '+(x+hw-14)+' '+y+
+      ' Q '+(x+hw)+' '+y+' '+(x+hw)+' '+(y-12)+' L '+(x+hw)+' '+(top+10)+' L '+(x+hw+16)+' '+top,
+      style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:3px'},g);
+    apWater(g,x-hw+3,x+hw-3,Y(o.volume),y-4);
+    for(var v=step;v<=cap;v+=step){
+      var ty=Y(v);
+      el('line',{x1:x-hw+22,y1:ty,x2:x-hw+58,y2:ty,style:'stroke:'+AP.ink+';stroke-width:3px'},g);
+      txt(g,x-hw+68,ty+8,v+(v===cap?' mL':''),'sv-num',{'font-size':23,style:'fill:'+AP.tick});
+    }
+    el('line',{x1:x-hw+14,y1:top+30,x2:x-hw+14,y2:y-40,style:'stroke:#FFFFFF;stroke-width:7px;opacity:.6;stroke-linecap:round'},g);
+  }
+
+  /* 温度计：(x,y) 玻璃泡中心；液柱顶端与 value 刻度同高。
+     clinical 时玻璃泡拉长、缩口在 y-80，甩后（value<=min）液柱在缩口处断开。 */
+  function thermometer(g,x,y,o){
+    var min=o.min,max=o.max,minor=o.minor,major=o.major,H=o.height,cli=!!o.clinical;
+    var yBot=cli?y-111:y-40, yTop=cli?y-H+10:y-H+10;
+    var Y=function(v){ return yBot - (v-min)/(max-min)*(yBot-yTop); };
+    var tw=cli?15:13, tubeTop=yTop-26;
+    // 玻璃泡 + 管身
+    if(cli){
+      el('path',{d:'M '+(x-tw)+' '+(y-72)+' L '+(x-tw)+' '+(tubeTop+14)+
+        ' Q '+(x-tw)+' '+tubeTop+' '+x+' '+tubeTop+' Q '+(x+tw)+' '+tubeTop+' '+(x+tw)+' '+(tubeTop+14)+
+        ' L '+(x+tw)+' '+(y-72)+' Q '+(x+tw)+' '+(y-44)+' '+(x+9)+' '+(y-30)+
+        ' L '+(x+9)+' '+(y+22)+' Q '+(x+9)+' '+(y+36)+' '+x+' '+(y+36)+
+        ' Q '+(x-9)+' '+(y+36)+' '+(x-9)+' '+(y+22)+' L '+(x-9)+' '+(y-30)+
+        ' Q '+(x-tw)+' '+(y-44)+' '+(x-tw)+' '+(y-72)+' Z',
+        style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:3px'},g);
+      // 缩口（管身内收）
+      el('path',{d:'M '+(x-tw)+' '+(y-88)+' q 9 4 9 8 q 0 4 -9 8 M '+(x+tw)+' '+(y-88)+' q -9 4 -9 8 q 0 4 9 8',
+        style:'fill:none;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    } else {
+      el('path',{d:'M '+(x-tw)+' '+(y-16)+' L '+(x-tw)+' '+(tubeTop+14)+
+        ' Q '+(x-tw)+' '+tubeTop+' '+x+' '+tubeTop+' Q '+(x+tw)+' '+tubeTop+' '+(x+tw)+' '+(tubeTop+14)+
+        ' L '+(x+tw)+' '+(y-16)+' Q '+(x+tw+2)+' '+(y+16)+' '+x+' '+(y+20)+
+        ' Q '+(x-tw-2)+' '+(y+16)+' '+(x-tw)+' '+(y-16)+' Z',
+        style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:3px'},g);
+    }
+    el('circle',{cx:x,cy:tubeTop-12,r:9,style:'fill:none;stroke:'+AP.ink+';stroke-width:3px'},g);
+    // 毛细管与液柱
+    el('line',{x1:x,y1:tubeTop+8,x2:x,y2:cli?y+30:y+14,style:'stroke:#7FA6B8;stroke-width:3px'},g);
+    var val=Math.max(min,Math.min(max,o.value)), vy=Y(val);
+    var colBot=cli?y+32:y+16;
+    if(cli && o.value<=min+1e-9){
+      // 甩后：液柱退回缩口以下，缩口上方留一小段断开的残柱
+      el('rect',{x:x-4.5,y:y-72,width:9,height:colBot-(y-72),rx:4,style:'fill:'+AP.hot},g);
+      el('rect',{x:x-4.5,y:y-96,width:9,height:10,rx:3,style:'fill:'+AP.hot},g);
+    } else {
+      el('rect',{x:x-4.5,y:vy,width:9,height:colBot-vy,rx:4,style:'fill:'+AP.hot},g);
+    }
+    // 刻度（右侧）
+    var n=Math.round((max-min)/minor);
+    for(var i=0;i<=n;i++){
+      var v=min+i*minor, ty=Y(v);
+      var isMajor=Math.abs(v/major-Math.round(v/major))<1e-6;
+      var isMid=!isMajor && Math.abs(v/(major/2)-Math.round(v/(major/2)))<1e-6;
+      el('line',{x1:x+tw+4,y1:ty,x2:x+tw+4+(isMajor?30:(isMid?20:12)),y2:ty,
+        style:'stroke:'+AP.ink+';stroke-width:'+(isMajor?3:1.6)+'px'},g);
+      if(isMajor) txt(g,x+tw+42,ty+9,String(Math.round(v)),'sv-num',{'font-size':26,style:'fill:'+AP.tick});
+    }
+    return {valueY:vy};
+  }
+
+  /* 酒精灯（盖着灯帽）：底边 y，fuel 0–1 */
+  function alcoholLamp(g,x,y,o){
+    var fuel=o.fuel||0.55, bodyTop=y-98, bodyBot=y-8;
+    el('path',{d:'M '+(x-86)+' '+(y-64)+' L '+(x-34)+' '+bodyTop+' L '+(x+34)+' '+bodyTop+
+      ' L '+(x+86)+' '+(y-64)+' L '+(x+58)+' '+bodyBot+' L '+(x-58)+' '+bodyBot+' Z',
+      style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:3px'},g);
+    var fy=bodyBot-fuel*(bodyBot-bodyTop-14);
+    el('path',{d:'M '+(x-72)+' '+fy+' L '+(x+72)+' '+fy+' L '+(x+58)+' '+bodyBot+' L '+(x-58)+' '+bodyBot+' Z',
+      style:'fill:'+AP.water+';opacity:.8'},g);
+    el('line',{x1:x-72,y1:fy,x2:x+72,y2:fy,style:'stroke:'+AP.hot+';stroke-width:3px'},g);
+    el('rect',{x:x-58,y:y-8,width:116,height:8,rx:3,style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    // 灯芯（浸在酒精里）
+    el('path',{d:'M '+(x+8)+' '+(bodyTop-16)+' q 4 44 -6 66 q -8 18 8 24',
+      style:'fill:none;stroke:#C9B18C;stroke-width:9px;stroke-linecap:round'},g);
+    el('rect',{x:x-30,y:bodyTop-26,width:60,height:28,rx:4,style:'fill:#F3E9D2;stroke:'+AP.ink+';stroke-width:3px'},g);
+    el('path',{d:'M '+(x-14)+' '+(bodyTop-26)+' q 4 -10 14 -10 q 10 0 14 10 Z',style:'fill:#3A3A3A'},g);
+    // 灯帽
+    el('path',{d:'M '+(x-40)+' '+(bodyTop-24)+' L '+(x-40)+' '+(bodyTop-74)+
+      ' Q '+(x-40)+' '+(bodyTop-112)+' '+x+' '+(bodyTop-112)+
+      ' Q '+(x+40)+' '+(bodyTop-112)+' '+(x+40)+' '+(bodyTop-74)+' L '+(x+40)+' '+(bodyTop-24),
+      style:'fill:rgba(234,244,248,.45);stroke:'+AP.ink+';stroke-width:3px'},g);
+  }
+
+  /* 托盘天平：底边 y，tilt 梁倾斜像素（0=平衡） */
+  function balance(g,x,y,o){
+    var tilt=o.tilt||0, beamY=y-302;
+    el('path',{d:'M '+(x-190)+' '+y+' L '+(x+190)+' '+y+' L '+(x+168)+' '+(y-26)+' L '+(x-168)+' '+(y-26)+' Z',
+      style:'fill:#DCE8DC;stroke:'+AP.ink+';stroke-width:3px'},g);
+    el('rect',{x:x-9,y:beamY,width:18,height:y-26-beamY,style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:3px'},g);
+    // 游码标尺
+    el('rect',{x:x-240,y:y-128,width:480,height:34,style:'fill:#2E3B44;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    for(var i=0;i<=5;i++){
+      var sx=x-200+i*80;
+      el('line',{x1:sx,y1:y-128,x2:sx,y2:y-110,style:'stroke:#FFFFFF;stroke-width:2.4px'},g);
+      txt(g,sx,y-100,String(i),'sv-num',{'text-anchor':'middle','font-size':19,style:'fill:#FFFFFF'});
+    }
+    el('rect',{x:x-214,y:y-134,width:26,height:46,rx:3,style:'fill:#F3E9D2;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    // 横梁与指针
+    el('line',{x1:x-330,y1:beamY-tilt,x2:x+330,y2:beamY+tilt,style:'stroke:'+AP.ink+';stroke-width:6px;stroke-linecap:round'},g);
+    el('path',{d:'M '+(x-22)+' '+(beamY-58)+' L '+(x+22)+' '+(beamY-58)+' L '+(x+12)+' '+(beamY-6)+' L '+(x-12)+' '+(beamY-6)+' Z',
+      style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    el('line',{x1:x,y1:beamY-54,x2:x+tilt*0.4,y2:y-140,style:'stroke:'+AP.hot+';stroke-width:4px'},g);
+    [-288,288].forEach(function(dx){
+      var py=beamY+(dx<0?-tilt:tilt);
+      el('line',{x1:x+dx,y1:py,x2:x+dx,y2:py+34,style:'stroke:'+AP.ink+';stroke-width:3px'},g);
+      el('ellipse',{cx:x+dx,cy:py+44,rx:100,ry:17,style:'fill:#3A4650;stroke:'+AP.ink+';stroke-width:3px'},g);
+      el('ellipse',{cx:x+dx,cy:py+40,rx:85,ry:12,style:'fill:#55636E'},g);
+    });
+  }
+
+  /* 铁架台：底边 y，rod 高 height，铁圈/铁夹高度 ringY/clampY（自底边量） */
+  function ironStand(g,x,y,o){
+    var H=o.height||250, rodX=x-128;
+    el('path',{d:'M '+(x-196)+' '+y+' L '+(x+196)+' '+y+' L '+(x+196)+' '+(y-24)+
+      ' L '+(x+60)+' '+(y-24)+' L '+(x+44)+' '+(y-12)+' L '+(x-120)+' '+(y-12)+
+      ' L '+(x-136)+' '+(y-24)+' L '+(x-196)+' '+(y-24)+' Z',
+      style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:3px'},g);
+    el('rect',{x:rodX-6,y:y-H,width:12,height:H-12,style:'fill:#C7D3DB;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    function boss(by){
+      el('rect',{x:rodX-24,y:by-17,width:48,height:34,rx:8,style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:2.8px'},g);
+      el('circle',{cx:rodX,cy:by,r:7,style:'fill:#8A9BA6;stroke:'+AP.ink+';stroke-width:2.2px'},g);
+      el('line',{x1:rodX-24,y1:by,x2:rodX-52,y2:by,style:'stroke:'+AP.ink+';stroke-width:5px;stroke-linecap:round'},g);
+      el('circle',{cx:rodX-58,cy:by,r:9,style:'fill:#EDF3F6;stroke:'+AP.ink+';stroke-width:2.6px'},g);
+    }
+    // 铁圈 + 陶土网
+    var ry=y-(o.ringY||150);
+    boss(ry);
+    el('line',{x1:rodX+24,y1:ry,x2:x+30,y2:ry,style:'stroke:'+AP.ink+';stroke-width:6px'},g);
+    el('ellipse',{cx:x+96,cy:ry,rx:128,ry:24,style:'fill:rgba(234,244,248,.5);stroke:'+AP.ink+';stroke-width:3px'},g);
+    if(o.gauze){
+      for(var i=-3;i<=3;i++)
+        el('line',{x1:x+96+i*34,y1:ry-20,x2:x+96+i*34,y2:ry+20,style:'stroke:#9FB6C1;stroke-width:1.8px'},g);
+      [-12,0,12].forEach(function(dy){
+        el('line',{x1:x-24,y1:ry+dy,x2:x+216,y2:ry+dy,style:'stroke:#9FB6C1;stroke-width:1.8px'},g);
+      });
+      el('ellipse',{cx:x+96,cy:ry,rx:64,ry:15,style:'fill:#F3E9D2;stroke:#C9B18C;stroke-width:2.4px'},g);
+    }
+    // 铁夹夹试管
+    var cy=y-(o.clampY||230);
+    boss(cy);
+    el('line',{x1:rodX+24,y1:cy,x2:x+66,y2:cy,style:'stroke:'+AP.ink+';stroke-width:6px'},g);
+    el('path',{d:'M '+(x+66)+' '+(cy-16)+' q 30 -8 44 6 M '+(x+66)+' '+(cy+16)+' q 30 8 44 -6',
+      style:'fill:none;stroke:'+AP.ink+';stroke-width:5px;stroke-linecap:round'},g);
+    el('path',{d:'M '+(x+96)+' '+(cy-13)+' L '+(x+196)+' '+(cy-13)+' L '+(x+196)+' '+(cy+13)+' L '+(x+96)+' '+(cy+13),
+      style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:2.8px'},g);
+    el('path',{d:'M '+(x+96)+' '+(cy-13)+' Q '+(x+78)+' '+cy+' '+(x+96)+' '+(cy+13),
+      style:'fill:'+AP.glass+';stroke:'+AP.ink+';stroke-width:2.8px'},g);
+  }
 
 
   /* ================= 第1页：科学并不神秘 ================= */
@@ -972,7 +1198,7 @@
   /* ================= 第2页：长度测量 ================= */
   var LEN = {
     true_len:3.72, unit:88, rx:150, ry:510, len:10,
-    INIT:{div:0.1,left:0}, state:{div:0.1,left:0,step:0}
+    INIT:{div:0.1,left:0,len:3.72}, state:{div:0.1,left:0,step:0,quiz:false}
   };
   var LSTEPS = [
     {hint:'第 1 步：先看量程和分度值', div:0.1, left:0},
@@ -1015,20 +1241,25 @@
 
     // 端点读数
     pillText(svg,x1,338, s.left===0?'0':fmt(s.left,2)+' cm','#4B6472','#F2F7F9');
-    pillText(svg,x2,338, fmt(s.left+LEN.true_len,2)+' cm','#0B5A68','#DCF0F3');
+    pillText(svg,x2,338, s.quiz?'右端 ？ cm':fmt(s.left+LEN.true_len,2)+' cm','#0B5A68','#DCF0F3');
 
     // 刻度尺
     ruler(svg,RX,RY,{length:L,unit:U,minor:m});
     txt(svg,RX-18,RY+124,'分度值 '+(s.div<1?'1 mm':'1 cm')+'　　量程 0–'+L+' cm','sv-note',{'font-size':17.3});
 
     // 读数
-    $('#len-val').innerHTML = fmt(md.val,md.dec);
-    $('#len-big').textContent = fmt(md.val,md.dec);
+    $('#len-val').innerHTML = s.quiz ? '？' : fmt(md.val,md.dec);
+    $('#len-big').textContent = s.quiz ? '？' : fmt(md.val,md.dec);
     $('#len-chip').innerHTML = '分度值 <b>'+(s.div<1?'1 mm':'1 cm')+'</b>';
-    $('#len-split').innerHTML = '准确值 <b style="font-family:var(--num);font-size:17px;">'+fmt(md.acc,md.dec)+'</b> cm'+
+    $('#len-split').innerHTML = s.quiz
+      ? '先自己读：准确值读到'+(s.div<1?'毫米':'厘米')+'，再估读一位。<br><span style="color:#8A6A20;">读完点“揭晓读数”对一对，估读位差 0.01–0.02 都算合理。</span>'
+      : '准确值 <b style="font-family:var(--num);font-size:17px;">'+fmt(md.acc,md.dec)+'</b> cm'+
       '　＋　估读 <b style="font-family:var(--num);font-size:17px;">'+fmt(md.est,md.dec)+'</b> cm<br>'+
       '<span style="color:#8A6A20;">'+(s.div<1?'1 mm 能确定到毫米，毫米的下一位要估读一位':'1 cm 只能确定到厘米，厘米的下一位要估读一位')+'</span>';
-    $('#len-foot').innerHTML = s.left===0
+    $('#len-quiz').textContent = s.quiz ? '揭晓读数' : '先估后读';
+    $('#len-foot').innerHTML = s.quiz
+      ? '拖动教科书、换分度值、换起点都可以；读数时视线要与尺面垂直。'
+      : s.left===0
       ? '零刻线对准物体左端，右端对着 '+fmt(md.val,md.dec)+' cm；读数时视线要与尺面垂直。'
       : '起点在 '+fmt(s.left,2)+' cm 处：读数＝右端示数 '+fmt(s.left+LEN.true_len,2)+' cm − 左端示数 '+fmt(s.left,2)+' cm ＝ '+fmt(md.val,md.dec)+' cm。';
     $('#len-step').textContent = (s.step+1)+' / 5';
@@ -1045,23 +1276,24 @@
     }
     g.addEventListener('pointerdown',function(ev){
       ev.preventDefault();
-      g.style.cursor = 'grabbing';
       var startCm = toCm(ev), startLeft = s.left;
-      g.setPointerCapture(ev.pointerId);
+      var maxLeft = Math.min(6, 9.9 - LEN.true_len);
       function move(e2){
-        s.left = Math.max(0, Math.min(6, round(startLeft + toCm(e2) - startCm, 0.05)));
+        s.left = Math.max(0, Math.min(maxLeft, round(startLeft + toCm(e2) - startCm, 0.05)));
         drawP2();
       }
-      function up(){ g.removeEventListener('pointermove',move); g.removeEventListener('pointerup',up); g.removeEventListener('pointercancel',up); drawP2(); }
-      g.addEventListener('pointermove',move);
-      g.addEventListener('pointerup',up);
-      g.addEventListener('pointercancel',up);
+      function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); drawP2(); }
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
+      window.addEventListener('pointercancel',up);
     });
   }
 
   /* 放大镜：把末端所在的那一段放大 */
   function drawLenInset(svg, s, X0, Y0, W, H){
-    var div = s.div, a = div < 1 ? 3.5 : 2.0, b = 4.0, edge = LEN.true_len;
+    var div = s.div, edge = s.left + LEN.true_len;
+    var accAbs = div < 1 ? Math.floor(edge*10+1e-9)/10 : Math.floor(edge+1e-9);
+    var a = div < 1 ? accAbs - 0.2 : accAbs - 1, b = div < 1 ? accAbs + 0.3 : accAbs + 1;
     var sx = function(cm){ return X0 + 100 + (cm-a)/(b-a)*(W-190); };
     el('rect',{x:X0,y:Y0,width:W,height:H,rx:14,style:'fill:#FFFFFF;stroke:#CFE0E8'},svg);
     txt(svg,X0+22,Y0+32,'估读：把末端这一段放大看','sv-pill',{'font-size':17});
@@ -1080,17 +1312,18 @@
     var ex = sx(edge);
     el('line',{x1:ex,y1:ty+18,x2:ex,y2:ty-88,style:'stroke:#C2761A;stroke-width:4px'},svg);
     el('path',{d:'M '+(ex-10)+' '+(ty-88)+' L '+(ex+10)+' '+(ty-88)+' L '+ex+' '+(ty-72)+' Z',style:'fill:#C2761A'},svg);
-    // 准确值 / 估读
-    var acc = div < 1 ? Math.floor(edge*10)/10 : Math.floor(edge);
-    var bx1 = sx(a), bx2 = sx(acc), bx3 = sx(edge);
-    if(acc > a + 1e-9){
+    // 准确值 / 估读（quiz 时只留刻度与末端，让学生自己读）
+    var md = lenModel(), bx1 = sx(a), bx2 = sx(accAbs), bx3 = sx(edge);
+    if(!s.quiz){
       el('line',{x1:bx1,y1:ty-56,x2:bx2,y2:ty-56,style:'stroke:#16909F;stroke-width:3px'},svg);
-      txt(svg,(bx1+bx2)/2,ty-64,'准确值 '+fmt(acc, div<1?1:0)+' cm','sv-label',{'text-anchor':'middle','font-size':17,style:'fill:#0B5A68'});
+      txt(svg,(bx1+bx2)/2,ty-64,'准确到 '+fmt(accAbs, div<1?1:0)+' cm','sv-label',{'text-anchor':'middle','font-size':17,style:'fill:#0B5A68'});
+      el('line',{x1:bx2,y1:ty-104,x2:bx3,y2:ty-104,style:'stroke:#C2761A;stroke-width:3px'},svg);
+      txt(svg,bx3+16,ty-110,'估读 '+fmt(edge-accAbs, div<1?2:1)+' cm','sv-label',{'text-anchor':'start','font-size':17,style:'fill:#9A5B0B'});
+      txt(svg,X0+W-22,ty-84,'长度 '+fmt(md.val, md.dec)+' cm','sv-num',{'text-anchor':'end','font-size':22,style:'fill:#1F3A47'});
+    } else {
+      txt(svg,X0+W-22,ty-84,'长度 ？ cm','sv-num',{'text-anchor':'end','font-size':22,style:'fill:#1F3A47'});
     }
-    el('line',{x1:bx2,y1:ty-104,x2:bx3,y2:ty-104,style:'stroke:#C2761A;stroke-width:3px'},svg);
-    txt(svg,bx3+16,ty-110,'估读 '+fmt(edge-acc, div<1?2:1)+' cm','sv-label',{'text-anchor':'start','font-size':17,style:'fill:#9A5B0B'});
-    txt(svg,X0+W-22,ty-84,'读数 '+fmt(edge, div<1?2:1)+' cm','sv-num',{'text-anchor':'end','font-size':22,style:'fill:#1F3A47'});
-    txt(svg,X0+22,Y0+H-18, div<1 ? '一格只有 1 mm，1 mm 以下的那一位，是把一格分成 10 份“看”出来的——这就是估读。' : '一格是 1 cm，厘米以下的那一位只能估：读数 3.7 cm，末位 0.7 已经是估读。','sv-note',{'font-size':16.2});
+    txt(svg,X0+22,Y0+H-18, div<1 ? '一格只有 1 mm，1 mm 以下的那一位，是把一格分成 10 份“看”出来的——这就是估读。' : '一格是 1 cm，厘米以下的那一位只能估：读到 '+fmt(md.val,1)+' cm 时，末位已经是估读。','sv-note',{'font-size':16.2});
   }
 
   function pillText(parent,x,y,text,color,bg){
@@ -1108,7 +1341,18 @@
   }
   $('#len-prev').addEventListener('click',function(){ lenGo(LEN.state.step-1); });
   $('#len-next').addEventListener('click',function(){ lenGo(LEN.state.step+1); });
-  $('#len-reset').addEventListener('click',function(){ LEN.state.div = LEN.INIT.div; LEN.state.left = LEN.INIT.left; LEN.state.step = 0; drawP2(); });
+  $('#len-reset').addEventListener('click',function(){ LEN.state.div = LEN.INIT.div; LEN.state.left = LEN.INIT.left; LEN.state.step = 0; LEN.state.quiz = false; LEN.true_len = LEN.INIT.len; drawP2(); });
+  $('#len-quiz').addEventListener('click',function(){
+    if(LEN.state.quiz){ LEN.state.quiz = false; }
+    else {
+      LEN.state.quiz = true;
+      // 换一本长度随机的教科书（避开整毫米，估读位才有得估）
+      var v; do { v = Math.round((2.13 + Math.random()*4.6)*100)/100; } while(Math.abs(v*10-Math.round(v*10))<1e-9);
+      LEN.true_len = v;
+      LEN.state.left = Math.min(LEN.state.left, Math.max(0, 9.9 - v));
+    }
+    drawP2();
+  });
   $('#len-div').addEventListener('click',function(e){
     var b = e.target.closest('button'); if(!b) return;
     LEN.state.div = +b.dataset.v; drawP2();
@@ -1132,8 +1376,6 @@
     {hint:'第 4 步：记下 V₁，再把石块放入', eye:0, in:1, V:50},
     {hint:'第 5 步：V石 = V₂ − V₁', eye:0, in:1, V:50}
   ];
-  function volY(v){ return (VOL.y - 34) - v/VOL.cap*VOL.H; }
-  function volPxPerML(){ return VOL.H/VOL.cap; }
 
   function drawP3(){
     var s = VOL.state, svg = $('#vol-svg'); if(!svg) return;
@@ -1170,7 +1412,7 @@
       el('line',{x1:x+6,y1:Ym,x2:x+hw+2,y2:yw,style:'stroke:#C2761A;stroke-width:2.5px'},svg);
     }
     drawEye(svg, ex, ey);
-    txt(svg, ex, ey-38, kind, 'sv-pill', {'text-anchor':'middle','font-size':19, style:'fill:'+(kind==='平视'?'#0B5A68':'#9A5B0B')});
+    txt(svg, ex, Math.max(28,ey-38), kind, 'sv-pill', {'text-anchor':'middle','font-size':19, style:'fill:'+(kind==='平视'?'#0B5A68':'#9A5B0B')});
     el('line',{x1:x+hw+40,y1:yw,x2:x+hw+62,y2:yw,style:'stroke:'+cMain+';stroke-width:3px'},svg);
     el('circle',{cx:x+hw+68,cy:yw,r:5,style:'fill:'+cMain},svg);
     el('line',{x1:x+hw+68,y1:yw-6,x2:x+hw+68,y2:yw-18,style:'stroke:'+cMain+';stroke-width:2px'},svg);
@@ -1228,17 +1470,16 @@
     }
     hd.addEventListener('pointerdown',function(ev){
       ev.preventDefault();
-      hd.setPointerCapture(ev.pointerId);
       function move(e2){
         var yy = toY(e2);
         var v = (y0 - yy)/pxml;
         s.V = Math.max(30, Math.min(88, Math.round(v)));
         drawP3();
       }
-      function up(){ hd.removeEventListener('pointermove',move); hd.removeEventListener('pointerup',up); hd.removeEventListener('pointercancel',up); drawP3(); }
-      hd.addEventListener('pointermove',move);
-      hd.addEventListener('pointerup',up);
-      hd.addEventListener('pointercancel',up);
+      function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); drawP3(); }
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
+      window.addEventListener('pointercancel',up);
     });
   }
   function drawEye(g,x,y){
@@ -1317,10 +1558,13 @@
     // 温度计位置
     var ty = s.mode===1 ? 630 : (s.mode===2 ? 545 : TMP.ty);
     var txNow = s.mode===2 ? 735 : TMP.tx;
-    var val = s.mode===2 ? Math.max(0,s.t-8) : s.t;
+    var val = s.mode===2 ? Math.max(0,s.t-8) : (s.mode===1 ? s.t+4 : s.t);
     thermometer(svg, txNow, ty, {min:-20, max:110, minor:1, major:20, value:val, height:400});
 
     if(s.mode===0){
+      var colTop = (ty-40) - (val+20)/130*((ty-40)-(ty-390));
+      el('line',{x1:txNow+52,y1:colTop,x2:txNow+150,y2:colTop,style:'stroke:#16909F;stroke-width:2px;stroke-dasharray:7 5'},svg);
+      txt(svg,txNow+158,colTop+6,'视线与液柱顶端相平','sv-note',{'font-size':15.1,style:'fill:#0B5A68'});
       el('circle',{cx:txNow,cy:ty,r:19,style:'fill:none;stroke:#16909F;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
       txt(svg,txNow+130,ty+96,'玻璃泡全部浸入水中','sv-label',{'text-anchor':'middle','font-size':17.3,style:'fill:#0B5A68'});
       txt(svg,txNow+130,ty+122,'不碰杯壁、不碰杯底','sv-note',{'text-anchor':'middle','font-size':15.1});
@@ -1347,12 +1591,13 @@
     // 示数
     txt(svg,150,116,'示数','sv-label',{'text-anchor':'end','font-size':16.2});
     txt(svg,150,146,(s.shaken?'35.0':'36.8')+' ℃','sv-num',{'text-anchor':'end','font-size':26,style:'fill:'+(s.shaken?'#4B6472':'#0B5A68')});
-    el('path',{d:'M 156 158 L 224 '+(s.shaken?292:258),style:'stroke:'+(s.shaken?'#8FA5B0':'#16909F')+';stroke-width:1.6px;stroke-dasharray:5 4'},svg);
+    el('path',{d:'M 156 158 L 224 '+(s.shaken?330:284),style:'stroke:'+(s.shaken?'#8FA5B0':'#16909F')+';stroke-width:1.6px;stroke-dasharray:5 4'},svg);
     // 缩口
     el('circle',{cx:cx,cy:cy-80,r:21,style:'fill:none;stroke:#C2761A;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
     el('path',{d:'M '+(cx-24)+' '+(cy-86)+' L 152 '+(cy-108),style:'stroke:#C2761A;stroke-width:1.8px'},svg);
     txt(svg,148,cy-112,'缩口','sv-label',{'text-anchor':'end','font-size':18,style:'fill:#9A5B0B'});
     txt(svg,148,cy-88,'液柱只升不降','sv-note',{'text-anchor':'end','font-size':14.6});
+    $('#cli-shake').textContent = s.shaken ? '夹在腋下测一次（3–5 分钟）' : '甩一甩体温计';
     $('#cli-note').innerHTML = s.shaken
       ? '<b style="color:#0B5A68;">已甩到 35 ℃ 以下</b>，可以把体温计夹在腋下 3–5 分钟后读数。'
       : '夹在腋下 3–5 分钟后读数为 36.8 ℃；离开人体，液柱在缩口处断开，示数不回落。下次使用前要甩一甩。';
@@ -1378,18 +1623,18 @@
 
 
   /* ================= 第5页：科学实验室 ================= */
-  var LAB = { state:{sel:-1, step:0} };
+  var LAB = { state:{sel:-1, step:0, quiz:false} };
   var LAB_TILES = [
     {n:'酒精灯', u:'加热用，外焰温度最高', t:'酒精不超过灯壶容积的 2/3、不少于 1/4；用灯帽盖灭，不能用嘴吹。',
       d:function(g){ alcoholLamp(g,0,0,{fuel:0.55}); }, k:0.9},
     {n:'托盘天平', u:'称量物体的质量', t:'左物右码；称量前先调平衡，被测质量不能超过量程。',
       d:function(g){ balance(g,0,0,{tilt:0}); }, k:0.44},
     {n:'量筒', u:'量取液体的体积', t:'不能加热、不能作反应容器；读数时视线与凹液面最低处相平。',
-      d:function(g){ cylinder(g,0,0,{capacity:100,volume:55,height:240}); }, k:0.76},
+      d:function(g){ cylinder(g,0,0,{capacity:100,volume:55,height:224}); }, k:0.76},
     {n:'烧杯', u:'盛放、加热液体', t:'加热时下面垫陶土网，使受热均匀；不能直接用火焰加热。',
       d:function(g){ beaker(g,0,0,{capacity:500,volume:260,step:100}); }, k:0.6},
     {n:'温度计', u:'测量温度', t:'玻璃泡全部浸入液体，不碰容器壁和底，不能拿出液体读数。',
-      d:function(g){ thermometer(g,0,0,{min:-20,max:110,minor:1,major:20,value:62,height:230}); }, k:0.76, oy:26},
+      d:function(g){ thermometer(g,0,0,{min:-20,max:110,minor:1,major:20,value:62,height:208}); }, k:0.76, oy:26},
     {n:'铁架台', u:'固定和支持仪器', t:'铁夹夹持试管，铁圈上放陶土网；夹持要牢固，重心要稳。',
       d:function(g){ ironStand(g,0,0,{height:250,ringY:150,clampY:230,gauze:true}); }, k:0.68}
   ];
@@ -1403,7 +1648,7 @@
       var tile = document.createElement('div');
       tile.className = 'tile'; tile.dataset.i = i;
       tile.style.cssText = 'display:flex;flex-direction:column;align-items:center;background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;padding:6px 6px 8px;cursor:pointer;overflow:hidden;';
-      var head = document.createElement('div');
+      var head = document.createElement('div'); head.className = 'tile-name';
       head.style.cssText = 'font-size:16.2px;font-weight:700;color:var(--c-ink);align-self:flex-start;padding-left:4px;';
       head.textContent = it.n;
       var sv = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -1411,7 +1656,7 @@
       var g = document.createElementNS('http://www.w3.org/2000/svg','g');
       g.setAttribute('transform','translate(180,'+(206-(it.oy||0))+') scale('+it.k+')');
       sv.appendChild(g); it.d(g);
-      var use = document.createElement('div');
+      var use = document.createElement('div'); use.className = 'tile-use';
       use.style.cssText = 'font-size:13.6px;color:var(--c-ink2);text-align:center;line-height:1.5;';
       use.textContent = it.u;
       tile.appendChild(head); tile.appendChild(sv); tile.appendChild(use);
@@ -1491,12 +1736,18 @@
       t.style.background = on ? '#E9F6F8' : '#FBFDFE';
       t.style.borderColor = on ? '#16909F' : 'var(--c-line)';
       t.style.boxShadow = on ? '0 0 0 2px #A9D3DB inset' : 'none';
+      var hide = s.quiz && !on;
+      Array.prototype.forEach.call(t.children, function(c){
+        if(c.className === 'tile-name' || c.className === 'tile-use')
+          c.style.visibility = hide ? 'hidden' : 'visible';
+      });
     });
+    $('#lab-quiz').textContent = s.quiz ? '显示全部名称' : '遮住名称认一认';
     var it = LAB_TILES[s.sel];
     $('#lab-foot').innerHTML = it
       ? '<b style="color:var(--c-teal);">'+it.n+'</b>　'+it.t
       : '酒精灯用于加热；托盘天平用于称质量；量筒量液体体积；烧杯盛放和加热液体；温度计测温度；铁架台固定和支持仪器。';
-    $('#lab-chip').textContent = it ? it.n : '点器材看用途';
+    $('#lab-chip').textContent = it ? it.n : (s.quiz ? '这是什么器材？点它揭晓' : '点器材看用途');
     var hints = ['第 1 步：认一认常用器材，说一说用途','第 2 步：看图找标志，说说它提醒什么','第 3 步：意外发生了，先做什么'];
     $('#lab-hint').textContent = hints[s.step];
     $('#lab-step').textContent = (s.step+1)+' / 3';
@@ -1507,7 +1758,8 @@
   });
   $('#lab-prev').addEventListener('click',function(){ LAB.state.step = Math.max(0,LAB.state.step-1); drawP5(); });
   $('#lab-next').addEventListener('click',function(){ LAB.state.step = Math.min(2,LAB.state.step+1); drawP5(); });
-  $('#lab-reset').addEventListener('click',function(){ LAB.state.sel = -1; LAB.state.step = 0; drawP5(); });
+  $('#lab-reset').addEventListener('click',function(){ LAB.state.sel = -1; LAB.state.step = 0; LAB.state.quiz = false; drawP5(); });
+  $('#lab-quiz').addEventListener('click',function(){ LAB.state.quiz = !LAB.state.quiz; LAB.state.sel = -1; drawP5(); });
 
 
   /* ================= 第6页：像科学家那样探究 ================= */
@@ -1815,8 +2067,6 @@
 
   /* ================= 启动 ================= */
   go(0);
-  drawP1();
-  drawP2();
 })();
 </script>
 </body>
