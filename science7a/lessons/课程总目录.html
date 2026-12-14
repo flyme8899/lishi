@@ -488,6 +488,47 @@ body.gate-dismissed .course-gate{display:none!important;}
 .placeholder-note p{margin:10px 0 16px;color:#635847;font-size:14px;}
 .placeholder-note a{color:#0C6A7A;font-weight:700;text-decoration:none;}
 </style>
+
+<style>
+/* mobile-768: 手机适配（桌面不变）——目录卡片 1-2 列、触控 ≥44px、无横向溢出 */
+@media (max-width:768px){
+  html,body{overflow-x:clip;-webkit-text-size-adjust:100%;}
+  img{max-width:100%;}
+  .home-wrap,.portal-main{padding-left:14px;padding-right:14px;}
+  .lesson-grid,.lesson-grid.count-3,.lesson-grid.count-2{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .uw-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .grade-grid,.reserve-grid{grid-template-columns:1fr;}
+  .portal-intro h1{font-size:48px;}
+  .hero-left h1{font-size:34px;}
+  .qishang-page .hero-left h1{font-size:36px;}
+  .hero-desc,.portal-lead{font-size:14px;line-height:1.8;}
+  .lc-body{padding:12px 13px 11px;}
+  .lc-body p{font-size:13px;line-height:1.65;min-height:0;}
+  .lc-tags span{font-size:10.5px;padding:4px 7px;}
+  .lc-foot{font-size:11px;}
+  .gc-body p{font-size:12.5px;}
+  .filters button{min-height:44px;padding:10px 14px;font-size:13.5px;}
+  .search{width:100%;}
+  .search input{width:100%;max-width:none;min-height:44px;font-size:16px;padding:10px 14px;}
+  .grade-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;font-size:13px;}
+  .hero-actions a,.portal-actions a,.ph-actions a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;font-size:13.5px;}
+  .unit-jump{display:flex;overflow-x:auto;padding:8px 0;-webkit-overflow-scrolling:touch;}
+  .unit-jump .uj-item{flex:0 0 152px;min-height:48px;}
+  .unit-summary{min-height:44px;padding:10px 12px;font-size:12px;}
+  .breadcrumb a{display:inline-flex;align-items:center;min-height:44px;padding:10px 2px;}
+  .lesson-hud a,.lesson-hud span{display:inline-flex;align-items:center;min-height:44px;padding:10px 12px;font-size:12.5px;}
+  .mobile-rotate{min-height:44px;padding:10px 14px;font-size:12.5px;}
+  .gate-actions button{min-height:48px;font-size:15px;}
+  .gate-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:13px;}
+  .gate-desc{font-size:13.5px;}
+  .home-foot,.site-foot{font-size:11.5px;}
+}
+@media (max-width:560px){
+  .lesson-grid,.lesson-grid.count-3,.lesson-grid.count-2{grid-template-columns:1fr;}
+  .uw-grid{grid-template-columns:1fr 1fr;}
+  .thumb{height:170px;}
+}
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -844,14 +885,14 @@ body.gate-dismissed .course-gate{display:none!important;}
     <div class="gate-card">
       <div class="gate-kicker">手机端阅读</div>
       <h2 id="gate-title">课时课件</h2>
-      <p class="gate-desc" id="gate-desc">课件按 16:9 投屏设计，建议横屏全屏观看。</p>
+      <p class="gate-desc" id="gate-desc">已适配手机竖屏：单列排版，上下滑动阅读；也可横屏全屏观看。</p>
       <div class="gate-screens" id="gate-screens"></div>
       <div class="gate-actions">
         <button type="button" class="gate-primary" id="gate-landscape">横屏全屏打开</button>
-        <button type="button" class="gate-secondary" id="gate-portrait">竖屏预览</button>
+        <button type="button" class="gate-secondary" id="gate-portrait">竖屏打开</button>
         <a id="gate-back" href="#/qishang">← 返回目录</a>
       </div>
-      <p class="gate-note" id="gate-note">点击后若没有自动横屏，请把手机横过来。竖屏下整页会缩小，建议使用横屏。</p>
+      <p class="gate-note" id="gate-note">竖屏为单列适配排版；横屏可全屏观看 16:9 课件。</p>
     </div>
   </div>
   <button type="button" class="mobile-rotate" id="mobile-rotate">↻ 横屏</button>
@@ -893,11 +934,11 @@ body.gate-dismissed .course-gate{display:none!important;}
   function showGate(kind,n,d,backHref){
     document.body.classList.remove('gate-dismissed','portrait-preview');
     gateTitle.textContent=kind==='unit'?d.t:(d.code+' '+d.t);
-    gateDesc.textContent=kind==='unit'?'整章单元课件，按 16:9 投屏设计。手机竖屏会裁切，建议横屏全屏。':'单课时课件，按 16:9 投屏设计。手机竖屏会缩小，建议横屏全屏。';
+    gateDesc.textContent=kind==='unit'?'整章单元课件已适配手机竖屏：单列排版，上下滑动阅读；也可横屏全屏。':'单课时课件已适配手机竖屏：单列排版，上下滑动阅读；也可横屏全屏。';
     paintScreens(kind==='unit'?UNIT_SCREENS:(LESSON_SCREENS[d.code]||[]));
-    gatePortrait.style.display=kind==='unit'?'none':'inline-flex';
+    gatePortrait.style.display='';
     gateBack.setAttribute('href',backHref);
-    gate.classList.add('on');
+    if(window.innerWidth>768){ gate.classList.add('on'); } else { document.body.classList.add('gate-dismissed'); }
   }
   function enterLandscape(){
     var root=document.getElementById('view-lesson');
