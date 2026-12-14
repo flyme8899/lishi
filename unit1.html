@@ -1253,7 +1253,7 @@ function mat(tex, color, rough, rep) {
   if (t.wrapS !== THREE.MirroredRepeatWrapping) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   if (rep) t.repeat.set(rep[0], rep[1]);
   if (!tex.image) TEXWAIT.push([tex, t]);   /* 图还没解码完：解码后把 image 补给它，否则永远是一块白 */
-  return new THREE.MeshStandardMaterial({ map: t, color: color || 0xffffff, roughness: rough == null ? .92 : rough, metalness: 0 });
+  return new THREE.MeshStandardMaterial({ map: t, color: color || 0xffffff, roughness: rough == null ? .92 : rough, metalness: 0, envMapIntensity: .5 });
 }
 function setBump(m, s) { if (m && m.map) { m.bumpMap = m.map; m.bumpScale = s == null ? .006 : s; } return m; }
 function syncTexWait() {
@@ -1294,12 +1294,43 @@ var LIGHTS = [
   { key: '阴雨', sky: '#EAF0F2', mid: '#DCE5E8', low: '#C3CFD4', sun: 0xE4EEF4, sunI: 1.0, hemi: 0.85, ground: 0x93A3A8 }
 ];
 
+/* 环境反射（压暗的渐变天空+太阳光斑）：给青铜/玉/水面真实高光，不冲淡底色 */
+function stageEnv(renderer, L) {
+  var c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0, 0, 0, 256);
+  g.addColorStop(0, L.sky); g.addColorStop(.55, L.mid); g.addColorStop(1, L.low);
+  x.fillStyle = g; x.fillRect(0, 0, 512, 256);
+  x.fillStyle = 'rgba(18,26,22,.45)'; x.fillRect(0, 0, 512, 256);
+  var rg = x.createRadialGradient(150, 58, 4, 150, 58, 130);
+  rg.addColorStop(0, 'rgba(255,246,224,.95)');
+  rg.addColorStop(.35, 'rgba(255,240,210,.38)');
+  rg.addColorStop(1, 'rgba(255,240,210,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, 512, 256);
+  var rg2 = x.createRadialGradient(390, 90, 4, 390, 90, 110);
+  rg2.addColorStop(0, 'rgba(220,238,230,.4)');
+  rg2.addColorStop(1, 'rgba(220,238,230,0)');
+  x.fillStyle = rg2; x.fillRect(0, 0, 512, 256);
+  var t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+  try {
+    var pm = new THREE.PMREMGenerator(renderer);
+    pm.compileEquirectangularShader();
+    var env = pm.fromEquirectangular(t).texture;
+    pm.dispose(); t.dispose();
+    return env;
+  } catch (e) { return t; }
+}
+
 /* ---------- 3D 舞台工厂 ---------- */
 function Stage(canvas, opt) {
   opt = opt || {};
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: !!opt.alpha });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   if (opt.alpha) renderer.setClearColor(0x000000, 0);
@@ -1310,13 +1341,16 @@ function Stage(canvas, opt) {
   scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xFFF4E0, 2.1);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(2048, 2048);
   var sc = sun.shadow.camera;
   sc.left = -10; sc.right = 10; sc.top = 10; sc.bottom = -10; sc.near = 0.5; sc.far = 60;
   sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   scene.add(sun);
   var fill = new THREE.DirectionalLight(0xffffff, 0.28);
   scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xDCEEE6, 0.32);
+  rim.position.set(-6, 9, -10);
+  scene.add(rim);
 
   var groundMat = new THREE.ShadowMaterial({ color: 0x24352C, opacity: 0.17 });
   var ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), groundMat);
@@ -1330,7 +1364,7 @@ function Stage(canvas, opt) {
 
   var st = {
     renderer: renderer, scene: scene, camera: camera, pivot: pivot,
-    hemi: hemi, sun: sun, fill: fill, ground: ground, groundMat: groundMat,
+    hemi: hemi, sun: sun, fill: fill, rim: rim, ground: ground, groundMat: groundMat,
     yaw: -0.62, pitch: 0.2, dist: 12, targetY: 2, auto: true, dirty: true, li: 0,
     shadowSize: opt.shadowSize || 10, canvas: canvas
   };
@@ -1351,6 +1385,14 @@ function Stage(canvas, opt) {
     sun.position.set(st.li === 1 ? 9 : 7, st.li === 1 ? 6 : 12, 8);
     fill.intensity = st.li === 2 ? 0.5 : 0.28;
     fill.position.set(-9, 6, -7);
+    rim.intensity = st.li === 1 ? 0.42 : (st.li === 2 ? 0.18 : 0.32);
+    rim.color.setHex(st.li === 1 ? 0xFFC890 : 0xDCEEE6);
+    rim.position.set(st.li === 1 ? -8 : -6, 9, -10);
+    if (!opt.alpha) {
+      st._envCache = st._envCache || {};
+      if (!st._envCache[st.li]) st._envCache[st.li] = stageEnv(renderer, L);
+      scene.environment = st._envCache[st.li];
+    }
     groundMat.opacity = st.li === 2 ? 0.11 : 0.17;
     st.dirty = true;
   };
@@ -8629,10 +8671,159 @@ function loadModel(key) {
     }).then(function (g) { return g.scene; });
   return _modelCache[key];
 }
-function prepModel(scene) {
+/* ===== 材质精细化层（2026-12-15 精细化一轮）=====
+   GLB 多数材质粗糙度为默认 1.0（全哑光发灰）：按材质名给真实粗糙度、
+   铜锈/陶/石的粗糙度斑驳变化（程序化噪声 roughnessMap）、无 normalMap
+   的茅草/土墙/地面加微观凹凸、玉器清漆层、器物底部接触 AO。
+   青铜底色与金属度 0.05 不动（所有者已确认的中间调灰褐绿）。 */
+var _microNoise = null;
+function microNoiseTex() {
+  if (_microNoise) return _microNoise;
+  var S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+  var x = c.getContext('2d'), img = x.createImageData(S, S);
+  var seed = 20261215;
+  var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  var oct = [[4, .42], [8, .27], [16, .17], [32, .09], [64, .05]].map(function (o) {
+    var g = [], i;
+    for (i = 0; i < o[0] * o[0]; i++) g.push(rnd());
+    return { n: o[0], w: o[1], g: g };
+  });
+  function vnoise(o, u, v) {
+    var gx = u * o.n, gy = v * o.n;
+    var x0 = Math.floor(gx), y0 = Math.floor(gy);
+    var fx = gx - x0, fy = gy - y0;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var n = o.n;
+    var a = o.g[(y0 % n) * n + (x0 % n)], b = o.g[(y0 % n) * n + ((x0 + 1) % n)];
+    var d = o.g[((y0 + 1) % n) * n + (x0 % n)], e = o.g[((y0 + 1) % n) * n + ((x0 + 1) % n)];
+    return a + (b - a) * fx + (d - a) * fy + (a - b - d + e) * fx * fy;
+  }
+  for (var py = 0; py < S; py++) for (var px = 0; px < S; px++) {
+    var v = 0;
+    for (var k = 0; k < oct.length; k++) v += vnoise(oct[k], px / S, py / S) * oct[k].w;
+    var spk = ((px * 73 + py * 149) % 97) / 97;      /* 细颗粒 */
+    var val = Math.max(178, Math.min(255, 186 + v * 82 + (spk - .5) * 14));
+    var idx = (py * S + px) * 4;
+    img.data[idx] = img.data[idx + 1] = img.data[idx + 2] = val;
+    img.data[idx + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  var t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  _microNoise = t;
+  return t;
+}
+/* r=粗糙度（带 roughMap 时为乘子，实际约 r*0.86 斑驳变化）；env=环境反射强度 */
+var MAT_POLISH = {
+  bronze_patina: { r: .78, env: .55, roughMap: 1 },
+  taotie_relief: { r: .74, env: .6, roughMap: 1 },
+  kui_relief: { r: .76, env: .55, roughMap: 1 },
+  leaf_relief: { r: .76, env: .55, roughMap: 1 },
+  raised_warm: { r: .66, env: .65, roughMap: 1 },
+  recess_dark: { r: .88, env: .4, roughMap: 1 },
+  inscription_dark: { r: .85, env: .35 },
+  jade: { r: .38, env: .85, roughMap: 1, clearcoat: .45 },
+  cong_motif: { r: .42, env: .8, roughMap: 1, clearcoat: .35 },
+  terracotta: { r: .88, env: .35, roughMap: 1 },
+  basin_painting: { r: .8, env: .4, roughMap: 1 },
+  polished_stone: { r: .58, env: .55, roughMap: 1 },
+  flaked_stone: { r: .94, env: .3, roughMap: 1, bump: .02 },
+  bone: { r: .5, env: .6, roughMap: 1 },
+  aged_bone: { r: .78, env: .4, roughMap: 1 },
+  thatch: { r: .97, env: .25, bump: .05 },
+  woven: { r: .92, env: .3 },
+  wood: { r: .9, env: .35, roughMap: 1 },
+  planks: { r: .9, env: .35, roughMap: 1 },
+  mud: { r: .98, env: .2, bump: .04 },
+  clay: { r: .95, env: .25, bump: .03 },
+  earth: { r: .98, env: .2, bump: .045 },
+  loess: { r: .98, env: .2, bump: .04 },
+  green: { r: .94, env: .25, bump: .04 },
+  water: { r: .12, env: 1.15 },
+  bronze: { r: .55, env: .5 },
+  claywall: { r: .96, env: .22, bump: .035 },
+  field: { r: .97, env: .22, bump: .04 },
+  ground: { r: .98, env: .2, bump: .04 },
+  rammed: { r: .97, env: .22, bump: .04 },
+  road: { r: .96, env: .22, bump: .03 },
+  stone: { r: .92, env: .3, bump: .03 },
+  tile: { r: .78, env: .4, roughMap: 1 },
+  terrain_mat: { r: .97, env: .28 },
+  yuzui_mat: { r: .93, env: .3 },
+  jingangdi_mat: { r: .95, env: .28 },
+  feishayan_mat: { r: .93, env: .3 },
+  baopingkou_mat: { r: .97, env: .28 },
+  channels_mat: { r: .1, env: 1.15, emissive: 0x0B3548, emissiveI: .28 },
+  anlan_bridge_mat: { r: .87, env: .35 },
+  erwangmiao_mat: { r: .9, env: .3 }
+};
+function polishMaterial(src, ao) {
+  var name = (src.name || '').replace(/\.\d+$/, '');
+  var cfg = MAT_POLISH[name] || {};
+  var mat = src.clone();
+  if (cfg.clearcoat && THREE.MeshPhysicalMaterial) {
+    /* Physical.copy(标准材质) 会读 clearcoatNormalScale 等缺失字段而抛错，逐字段拷贝 */
+    var pm = new THREE.MeshPhysicalMaterial();
+    ['name', 'map', 'normalMap', 'roughnessMap', 'bumpMap', 'emissiveMap', 'aoMap',
+     'alphaMap', 'roughness', 'metalness', 'emissiveIntensity', 'envMapIntensity',
+     'transparent', 'opacity', 'side', 'flatShading', 'vertexColors', 'depthWrite',
+     'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits'].forEach(function (k) {
+      if (mat[k] !== undefined) pm[k] = mat[k];
+    });
+    if (mat.color) pm.color.copy(mat.color);
+    if (mat.emissive) pm.emissive.copy(mat.emissive);
+    if (mat.normalScale) pm.normalScale.copy(mat.normalScale);
+    pm.clearcoat = cfg.clearcoat;
+    pm.clearcoatRoughness = .38;
+    mat = pm;
+  }
+  if (cfg.r != null) mat.roughness = cfg.r;
+  mat.envMapIntensity = cfg.env != null ? cfg.env : .4;
+  if (cfg.roughMap && mat.map) mat.roughnessMap = microNoiseTex();
+  if (cfg.bump && !mat.normalMap) { mat.bumpMap = microNoiseTex(); mat.bumpScale = cfg.bump; }
+  if (cfg.emissive != null && mat.emissive) {
+    mat.emissive.setHex(cfg.emissive);
+    mat.emissiveIntensity = cfg.emissiveI || .3;
+  }
+  [mat.map, mat.normalMap].forEach(function (t) { if (t) t.anisotropy = 8; });
+  if (mat.normalMap && mat.normalScale) mat.normalScale.multiplyScalar(1.12);
+  if (ao) mat.vertexColors = true;
+  mat.needsUpdate = true;
+  return mat;
+}
+/* 器物接触 AO：底部渐暗 + 朝下表面微暗，解决"悬浮/发飘"；只烘一次 */
+function bakeContactAO(geo) {
+  if (!geo || geo.userData._aoBaked || geo.getAttribute('color')) return;
+  var pos = geo.getAttribute('position');
+  if (!pos) return;
+  geo.computeBoundingBox();
+  var bb = geo.boundingBox, h = (bb.max.y - bb.min.y) || 1;
+  var nor = geo.getAttribute('normal');
+  var cols = new Float32Array(pos.count * 3);
+  for (var i = 0; i < pos.count; i++) {
+    var t = (pos.getY(i) - bb.min.y) / h;
+    var u = Math.max(0, Math.min(1, t / 0.22));
+    var f = 0.8 + 0.2 * (u * u * (3 - 2 * u));
+    if (nor && nor.getY(i) < 0) f *= 1 + nor.getY(i) * 0.08;
+    cols[i * 3] = cols[i * 3 + 1] = cols[i * 3 + 2] = f;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  geo.userData._aoBaked = 1;
+}
+function prepModel(scene, opt) {
+  var ao = !!(opt && opt.ao);
   var o = scene.clone(true);
+  if (ao) o.traverse(function (m) { if (m.isMesh) bakeContactAO(m.geometry); });
+  var cache = {};
   o.traverse(function (m) {
-    if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
+    if (!m.isMesh) return;
+    m.castShadow = true; m.receiveShadow = true;
+    if (m.material && m.material.isMeshStandardMaterial) {
+      var key = m.material.uuid + (ao ? '|ao' : '');
+      if (!cache[key]) cache[key] = polishMaterial(m.material, ao);
+      m.material = cache[key];
+    }
   });
   return o;
 }
@@ -8645,7 +8836,7 @@ pickArt = function (i, keep) {
   if (!key) return;
   loadModel(key).then(function (scene) {
     if (artCur !== i) return;
-    var obj = prepModel(scene);
+    var obj = prepModel(scene, { ao: true });
     obj.scale.setScalar(100); /* 米 → 厘米，与原场景一致 */
     if (st3.pivot.children.length) st3.pivot.remove(st3.pivot.children[0]);
     st3.pivot.add(obj);

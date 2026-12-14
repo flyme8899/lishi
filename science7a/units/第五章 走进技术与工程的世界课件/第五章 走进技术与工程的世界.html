@@ -3651,6 +3651,7 @@ window.B3D = (function () {
       side: THREE.DoubleSide,
       vertexColors: !!vertexColors
     });
+    m.envMapIntensity = 0.30 + m.metalness * 0.75;
     if (md.alphaMode === 'BLEND') m.depthWrite = false;
     if (md.name) m.name = md.name;
     return m;
@@ -3715,6 +3716,33 @@ window.B3D = (function () {
     cb(build(parseGLB(arr.buffer)));
   }
 
+  /* 程序化环境反射：暗室 + 顶光窗/冷暖侧窗，经 PMREM 预过滤（镀铬/黄铜/水面真实反射） */
+  var ENV_TEX = null;
+  function envTex(renderer) {
+    if (ENV_TEX) return ENV_TEX;
+    try {
+      var pm = new THREE.PMREMGenerator(renderer);
+      var es = new THREE.Scene();
+      es.background = new THREE.Color(0x232c33);
+      function panel(w, h, r, g, b, x, y, z, rx, ry) {
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+        m.material.color.setRGB(r, g, b);
+        m.position.set(x, y, z);
+        if (rx) m.rotation.x = rx;
+        if (ry) m.rotation.y = ry;
+        es.add(m);
+      }
+      panel(6, 3, 5.0, 4.9, 4.6, 0, 4, 0, Math.PI / 2, 0);
+      panel(5, 2.4, 1.5, 1.8, 2.1, -5, 1.5, 0, 0, Math.PI / 2);
+      panel(5, 2.4, 2.0, 1.6, 1.1, 5, 1.2, 0, 0, -Math.PI / 2);
+      panel(9, 9, 0.30, 0.26, 0.20, 0, -3, 0, -Math.PI / 2, 0);
+      ENV_TEX = pm.fromScene(es, 0.04).texture;
+      pm.dispose();
+    } catch (e) { ENV_TEX = null; }
+    return ENV_TEX;
+  }
+
   /* 场景：轨道拖动/滚轮缩放、相机目标与机位平滑过渡、页面隐藏时停渲染 */
   function make(canvas, opts) {
     opts = opts || {};
@@ -3725,21 +3753,23 @@ window.B3D = (function () {
     renderer.toneMappingExposure = opts.exposure || 1.05;
     if (opts.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
     var scene = new THREE.Scene();
+    if (opts.env !== false) { var et = envTex(renderer); if (et) scene.environment = et; }
     if (opts.background !== undefined) scene.background = new THREE.Color(opts.background);
     var camera = new THREE.PerspectiveCamera(opts.fov || 38, 1.6, 0.01, 300);
-    scene.add(new THREE.HemisphereLight(0xe4f2ff, 0x3b2f1e, opts.hemi !== undefined ? opts.hemi : 1.15));
+    scene.add(new THREE.HemisphereLight(0xe4f2ff, 0x3b2f1e, opts.hemi !== undefined ? opts.hemi : 1.0));
     var key = new THREE.DirectionalLight(0xfff2dc, opts.key !== undefined ? opts.key : 1.5);
     key.position.set(3, 4.2, 4);
     if (opts.shadow) {
       key.castShadow = true;
-      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.mapSize.set(2048, 2048);
       key.shadow.camera.left = -1.6; key.shadow.camera.right = 1.6;
       key.shadow.camera.top = 1.8; key.shadow.camera.bottom = -0.6;
-      key.shadow.bias = -0.0004;
+      key.shadow.bias = -0.0002;
+      key.shadow.normalBias = 0.004;
     }
     scene.add(key);
     var fill = new THREE.DirectionalLight(0x9fd0ff, 0.55); fill.position.set(-4, -1, -3); scene.add(fill);
-    scene.add(new THREE.AmbientLight(0xffffff, opts.ambient !== undefined ? opts.ambient : 0.55));
+    scene.add(new THREE.AmbientLight(0xffffff, opts.ambient !== undefined ? opts.ambient : 0.42));
 
     var target = new THREE.Vector3(0, 0, 0), targetGoal = target.clone();
     var sph = { theta: 0.6, phi: 1.15, dist: 4 }, goal = { theta: 0.6, phi: 1.15, dist: 4 };
@@ -3886,7 +3916,7 @@ var CH5 = (function () {
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     draw(c.getContext('2d'), w, h);
     var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
     return t;
   }
   function ease(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
@@ -3918,10 +3948,10 @@ window.Chair3D = (function () {
     });
     meshTex.repeat.set(7, 9);
     var MAT = {
-      fabric: new THREE.MeshStandardMaterial({ map: fabric, roughness: 0.95 }),
+      fabric: new THREE.MeshStandardMaterial({ map: fabric, bumpMap: fabric, bumpScale: 0.15, roughness: 0.95, envMapIntensity: 0.3 }),
       mesh: new THREE.MeshStandardMaterial({ map: meshTex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide, roughness: 0.9 }),
-      frame: new THREE.MeshStandardMaterial({ color: 0x22333c, roughness: 0.45, metalness: 0.55 }),
-      chrome: new THREE.MeshStandardMaterial({ color: 0xc9d4da, roughness: 0.22, metalness: 0.9 }),
+      frame: new THREE.MeshStandardMaterial({ color: 0x22333c, roughness: 0.42, metalness: 0.55, envMapIntensity: 0.75 }),
+      chrome: new THREE.MeshStandardMaterial({ color: 0xd6dee3, roughness: 0.14, metalness: 0.95, envMapIntensity: 1.25 }),
       plastic: new THREE.MeshStandardMaterial({ color: 0x1d262c, roughness: 0.6 }),
       pad: new THREE.MeshStandardMaterial({ color: 0x33454f, roughness: 0.85 }),
       strong: new THREE.MeshStandardMaterial({ color: 0xB97213, roughness: 0.4, metalness: 0.5, emissive: 0x3a2403 }),
@@ -3952,6 +3982,8 @@ window.Chair3D = (function () {
         var side = new THREE.Vector3(-dir.z, 0, dir.x).multiplyScalar(off);
         wheel.position.copy(dir).multiplyScalar(0.325).add(side).setY(0.031);
         wheel.rotation.z = Math.PI / 2; wheel.rotation.y = -a; wheel.castShadow = true; base.add(wheel);
+        var hubcap = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.015, 18), MAT.chrome);
+        hubcap.position.copy(wheel.position); hubcap.rotation.copy(wheel.rotation); base.add(hubcap);
       });
     }
     var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.062, 0.07, 24), MAT.frame);
@@ -3985,6 +4017,19 @@ window.Chair3D = (function () {
     seat.position.set(0, 0.02, 0.01); upper.add(seat);
     var seatShell = CH5.roundedBox(0.47, 0.025, 0.45, 0.012, MAT.plastic);
     seatShell.position.set(0, -0.018, 0.005); upper.add(seatShell);
+    /* 座面缝线滚边（沿座垫上沿一圈深色包边） */
+    (function () {
+      var pts = [], W2 = 0.246, D2 = 0.236, R2 = 0.055;
+      [[W2 - R2, D2], [W2, D2 - R2], [W2, -(D2 - R2)], [W2 - R2, -D2],
+       [-(W2 - R2), -D2], [-W2, -(D2 - R2)], [-W2, D2 - R2], [-(W2 - R2), D2]].forEach(function (c) {
+        pts.push(new THREE.Vector3(c[0], 0, c[1]));
+      });
+      var piping = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.08), 72, 0.0045, 8, true),
+        new THREE.MeshStandardMaterial({ color: 0x1E4049, roughness: 0.85, envMapIntensity: 0.3 }));
+      piping.position.set(0, 0.040, 0.01);
+      upper.add(piping);
+    })();
 
     var arms = [];
     [-1, 1].forEach(function (s) {
@@ -4197,9 +4242,18 @@ window.Sanqiu3D = (function () {
       }
     });
     var board = CH5.roundedBox(3.35, 0.09, 2.35, 0.035,
-      new THREE.MeshStandardMaterial({ map: wood, roughness: 0.85 }));
+      new THREE.MeshStandardMaterial({ map: wood, bumpMap: wood, bumpScale: 0.15, roughness: 0.8, envMapIntensity: 0.35 }));
     board.position.y = -0.045; board.receiveShadow = true; root.add(board);
     var track = CH5.ringLine(R_E, 0x7A5A30, 0.75); track.position.y = 0.004; root.add(track);
+    /* 底板四角固定螺钉（实物教具细节） */
+    [[-1.55, -1.05], [1.55, -1.05], [-1.55, 1.05], [1.55, 1.05]].forEach(function (c) {
+      var screw = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 20),
+        new THREE.MeshStandardMaterial({ color: 0xB9C4CA, roughness: 0.3, metalness: 0.9, envMapIntensity: 1.0 }));
+      screw.position.set(c[0], 0.004, c[1]); root.add(screw);
+      var slot = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.003, 0.006),
+        new THREE.MeshStandardMaterial({ color: 0x4A545C, roughness: 0.6, metalness: 0.6 }));
+      slot.position.set(c[0], 0.0085, c[1]); slot.rotation.y = c[0] * c[1] * 2.3; root.add(slot);
+    });
     for (var mi = 0; mi < 12; mi++) {
       var ma = mi / 12 * Math.PI * 2;
       var mtick = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.012, 0.09),
@@ -4254,7 +4308,7 @@ window.Sanqiu3D = (function () {
     var earthGroup = new THREE.Group(); root.add(earthGroup);
     var earthTilt = new THREE.Group(); earthTilt.rotation.z = 23.5 * D2R; earthGroup.add(earthTilt);
     var earth = new THREE.Mesh(new THREE.SphereGeometry(0.155, 44, 30),
-      new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.65 }));
+      new THREE.MeshStandardMaterial({ map: earthTex, bumpMap: earthTex, bumpScale: 0.35, roughness: 0.58, envMapIntensity: 0.45 }));
     earth.castShadow = true; earthTilt.add(earth);
     var axis = CH5.tube(new THREE.Vector3(0, -0.24, 0), new THREE.Vector3(0, 0.24, 0), 0.006,
       new THREE.MeshStandardMaterial({ color: 0xE8B04B, roughness: 0.4, metalness: 0.6 }));
@@ -4271,7 +4325,7 @@ window.Sanqiu3D = (function () {
         g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 2 + Math.random() * 9, 0, 6.29); g.fill();
       }
     });
-    var moonMat = new THREE.MeshStandardMaterial({ map: moonTex, roughness: 0.95 });
+    var moonMat = new THREE.MeshStandardMaterial({ map: moonTex, bumpMap: moonTex, bumpScale: 0.5, roughness: 0.95, envMapIntensity: 0.3 });
     var moon = new THREE.Mesh(new THREE.SphereGeometry(0.058, 32, 22), moonMat);
     moon.castShadow = true; root.add(moon);
     var moonArm = CH5.tube(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.1, 0, 0), 0.009, metal);
@@ -4287,8 +4341,8 @@ window.Sanqiu3D = (function () {
     root.add(shadowSpot);
 
     /* 12∶1 齿轮副（板面左前）：主动轮 12 齿、从动轮 144 齿（齿形示意） */
-    var gearMat = new THREE.MeshStandardMaterial({ color: 0xD8A84B, roughness: 0.38, metalness: 0.75 });
-    var gearMat2 = new THREE.MeshStandardMaterial({ color: 0x9AB4C0, roughness: 0.38, metalness: 0.75 });
+    var gearMat = new THREE.MeshStandardMaterial({ color: 0xD8A84B, roughness: 0.32, metalness: 0.85, envMapIntensity: 1.1 });
+    var gearMat2 = new THREE.MeshStandardMaterial({ color: 0x9AB4C0, roughness: 0.32, metalness: 0.85, envMapIntensity: 1.1 });
     var bigGear = CH5.gear(0.27, 48, 0.045, gearMat, darkMetal);
     bigGear.position.set(-1.18, 0.035, 0.78); root.add(bigGear);
     var smallGear = CH5.gear(0.095, 12, 0.045, gearMat2, darkMetal);
@@ -4403,7 +4457,7 @@ window.Dujiang3D = (function () {
   function boot(canvas) {
     var st = { wet: false, focus: 'yuzui', zoom: true };
     var nodes = {}, water = null, ready = false;
-    var api = B3D.make(canvas, { fov: 38, minDist: 0.7, maxDist: 9, hemi: 1.05, key: 1.7, ambient: 0.5,
+    var api = B3D.make(canvas, { fov: 38, minDist: 0.7, maxDist: 9, hemi: 0.95, key: 1.7, ambient: 0.36,
       background: 0xdcecf3, onFrame: function (dt, t) { tick(dt, t); } });
     api.scene.fog = new THREE.Fog(0xdcecf3, 6.5, 13);
     api.view(FULL, true);
@@ -4437,11 +4491,21 @@ window.Dujiang3D = (function () {
         [-0.575, 0.045, 1.10], [-0.585, 0.043, 1.50], [-0.590, 0.042, 1.85]]),
       spill: path([[-0.060, 0.055, -0.07], [-0.200, 0.056, -0.045], [-0.320, 0.056, -0.02], [-0.450, 0.054, 0.02], [-0.530, 0.052, 0.06]])
     };
+    var flowDot = (function () {
+      var c = document.createElement('canvas'); c.width = c.height = 64;
+      var g = c.getContext('2d');
+      var rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rg.addColorStop(0, 'rgba(255,255,255,1)');
+      rg.addColorStop(0.45, 'rgba(255,255,255,.8)');
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    })();
     function makeFlow(count, color, size) {
       var geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
       var pts = new THREE.Points(geo, new THREE.PointsMaterial({
-        color: color, size: size, transparent: true, opacity: 0.9, depthWrite: false, sizeAttenuation: true }));
+        color: color, size: size, transparent: true, opacity: 0.9, depthWrite: false, sizeAttenuation: true, map: flowDot }));
       pts.renderOrder = 4; pts.frustumCulled = false; root.add(pts);
       return pts;
     }
@@ -4468,7 +4532,8 @@ window.Dujiang3D = (function () {
             o.material = o.material.clone();
             o.material.color = new THREE.Color(0x2E7FA8);
             o.material.transparent = true; o.material.opacity = 0.82;
-            o.material.roughness = 0.15; o.material.depthWrite = false;
+            o.material.roughness = 0.08; o.material.depthWrite = false;
+            o.material.envMapIntensity = 1.15;   /* 水面天光反射 */
             o.renderOrder = 2;
           }
         });
