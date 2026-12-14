@@ -496,6 +496,13 @@ body.nokp .kp{display:none;}
 .drift-tag{position:absolute;right:12px;top:10px;display:flex;gap:6px;}
 .drift-tag span{font-size:11.5px;color:#4A6878;background:rgba(255,255,255,.86);border-radius:6px;padding:4px 8px;}
 .drift-tag span.on{background:#1177A8;color:#fff;font-weight:700;}
+#drift-tag span{cursor:pointer;}
+#plate-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease;}
+#plate-overlay .plate-lab{font-size:5px;font-weight:800;fill:#5A3A12;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:1.1px;letter-spacing:.3px;}
+#plate-overlay .plate-mark{font-size:4.4px;font-weight:700;paint-order:stroke;stroke:rgba(255,255,255,.94);stroke-width:1px;}
+#hemi-ro{position:absolute;right:12px;bottom:10px;max-width:62%;font-size:12px;line-height:1.5;color:#0F3F58;
+  background:rgba(255,255,255,.92);border-radius:8px;padding:7px 11px;box-shadow:0 2px 10px rgba(16,45,60,.14);}
+#hemi-ro b{color:#0C6288;}
 
 /* 四大洋表格：不让数字折行 */
 .ocean-tbl th:nth-child(1),.ocean-tbl td:nth-child(1){white-space:nowrap;}
@@ -600,6 +607,8 @@ body.nokp .kp{display:none;}
             <button data-cam="west">西半球</button>
             <button data-cam="north">北半球</button>
             <button data-cam="south">南半球</button>
+            <button data-cam="land">陆半球</button>
+            <button data-cam="water">水半球</button>
           </div>
         </div>
       </div>
@@ -607,7 +616,8 @@ body.nokp .kp{display:none;}
         <section class="card">
           <div class="card-h"><span class="tag blue">第一节</span><h3>地球上的海陆<small>拖拽转动 · 滚轮缩放</small></h3></div>
           <div class="view grab" id="ocean-view"><canvas id="ocean-canvas"></canvas>
-            <div class="v-badge">拖拽转动 · 滚轮缩放</div></div>
+            <div class="v-badge">拖拽转动 · 滚轮缩放</div>
+            <div id="hemi-ro"></div></div>
         </section>
         <div class="right">
           <section class="card">
@@ -835,7 +845,7 @@ body.nokp .kp{display:none;}
       <div class="grid">
         <section class="card">
           <div class="card-h"><span class="tag blue">第五节</span><h3 id="drift-title">大陆在漂移<small>看七大洲怎么从一块分开</small></h3></div>
-          <div class="view" id="drift-view"><canvas class="geo-canvas" id="geo-canvas"></canvas><div class="map-stack" id="drift-map"><img class="map-layer" src="assets/eadd9aa771af.jpg" alt="" draggable="false"><img class="drift-layer" data-cont="antarctica" src="assets/378e73443c19.png" alt="" draggable="false"><img class="drift-layer" data-cont="asia" src="assets/643bae5531f6.png" alt="" draggable="false"><img class="drift-layer" data-cont="africa" src="assets/8bfba34a5900.png" alt="" draggable="false"><img class="drift-layer" data-cont="europe" src="assets/72b33e77e021.png" alt="" draggable="false"><img class="drift-layer" data-cont="namerica" src="assets/ea2016653dba.png" alt="" draggable="false"><img class="drift-layer" data-cont="samerica" src="assets/d05fc06e2b48.png" alt="" draggable="false"><img class="drift-layer" data-cont="oceania" src="assets/4702bd833bad.png" alt="" draggable="false"><div class="drift-tag" id="drift-tag"><span data-s="0" class="on">2 亿年前</span><span data-s="1">1 亿年前</span><span data-s="2">现在</span></div><div class="drift-cap" id="drift-cap">2 亿年前：各大洲连在一起，组成一块泛大陆</div></div></div>
+          <div class="view" id="drift-view"><canvas class="geo-canvas" id="geo-canvas"></canvas><div class="map-stack" id="drift-map"><img class="map-layer" src="assets/eadd9aa771af.jpg" alt="" draggable="false"><img class="drift-layer" data-cont="antarctica" src="assets/378e73443c19.png" alt="" draggable="false"><img class="drift-layer" data-cont="asia" src="assets/643bae5531f6.png" alt="" draggable="false"><img class="drift-layer" data-cont="africa" src="assets/8bfba34a5900.png" alt="" draggable="false"><img class="drift-layer" data-cont="europe" src="assets/72b33e77e021.png" alt="" draggable="false"><img class="drift-layer" data-cont="namerica" src="assets/ea2016653dba.png" alt="" draggable="false"><img class="drift-layer" data-cont="samerica" src="assets/d05fc06e2b48.png" alt="" draggable="false"><img class="drift-layer" data-cont="oceania" src="assets/4702bd833bad.png" alt="" draggable="false"><svg id="plate-overlay" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text class="plate-lab" x="265" y="38" text-anchor="middle">亚欧板块</text><text class="plate-lab" x="200" y="102" text-anchor="middle">非洲板块</text><text class="plate-lab" x="268" y="120" text-anchor="middle">印度洋板块</text><text class="plate-lab" x="28" y="108" text-anchor="middle">太平洋板块</text><text class="plate-lab" x="82" y="62" text-anchor="middle">美洲板块</text><text class="plate-lab" x="180" y="170" text-anchor="middle">南极洲板块</text><circle cx="264" cy="62" r="1.7" fill="#C9402C" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="268" y="59" text-anchor="start" fill="#C9402C">▲ 喜马拉雅 · 碰撞挤压</text><circle cx="220" cy="71" r="1.7" fill="#0C6288" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="224" y="73" text-anchor="start" fill="#0C6288">红海 · 张裂扩张</text><circle cx="217" cy="93" r="1.7" fill="#0C6288" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="221" y="97" text-anchor="start" fill="#0C6288">东非大裂谷 · 张裂</text><circle cx="196" cy="54" r="1.7" fill="#C9402C" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="196" y="50" text-anchor="middle" fill="#C9402C">地中海 · 挤压缩小</text></svg><div class="drift-tag" id="drift-tag"><span data-s="0" class="on">2 亿年前</span><span data-s="1">1 亿年前</span><span data-s="2">现在</span></div><div class="drift-cap" id="drift-cap">2 亿年前：各大洲连在一起，组成一块泛大陆</div></div></div>
         </section>
         <div class="right">
           <section class="card">
@@ -1122,7 +1132,9 @@ var S2 = (function () {
     east: [-2.97, -0.16],
     west: [0.17, -0.16],
     north: [0, 1.5708],
-    south: [0, -1.5708]
+    south: [0, -1.5708],
+    land: [-1.606, -0.82],   /* 陆半球中心约 47°N、2°E */
+    water: [1.545, 0.82]     /* 水半球中心约 47°S、178°W */
   };
 
   var sc1 = {
@@ -1172,6 +1184,7 @@ var S2 = (function () {
     setView: function (k) {
       var v = views[k];
       if (!v) return;
+      st.spin = false;   /* 选定半球后停转，读数与画面对应 */
       st.ry = v[0]; st.rx = v[1];
       this.t.ry = v[0]; this.t.rx = v[1];
     },
@@ -1489,6 +1502,16 @@ var S2 = (function () {
     var defs = document.createElementNS(NS, 'defs');
     svg.appendChild(defs);
 
+    /* 分层设色带（地形图常用：绿→黄→褐随海拔升高） */
+    [[0, 200, 'rgba(127,176,105,.20)'], [200, 500, 'rgba(196,205,130,.22)'],
+     [500, 1000, 'rgba(222,196,128,.24)'], [1000, 2200, 'rgba(190,150,105,.22)']]
+      .forEach(function (bd) {
+        el('rect', { x: padL, y: my(bd[1]), width: W - padR - padL, height: my(bd[0]) - my(bd[1]), fill: bd[2] }, svg);
+      });
+    txt(svg, W - padR - 4, my(1500) - 6, '分层设色：颜色越深，海拔越高', {
+      'font-size': 11.5, fill: '#8A6A3A', 'text-anchor': 'end', 'font-weight': 700
+    });
+
     /* 海拔网格 */
     [0, 200, 500, 1000, 1500].forEach(function (m) {
       var y = my(m);
@@ -1708,7 +1731,20 @@ var S2 = (function () {
     $$('#drift-tag span').forEach(function (sp) {
       sp.classList.toggle('on', +sp.getAttribute('data-s') === stage);
     });
+    /* 六大板块与碰撞/张裂标记：回到「现在」格局时显现 */
+    var po = document.getElementById('plate-overlay');
+    if (po) po.style.opacity = Math.max(0, Math.min(1, 1 - t * 1.7)).toFixed(2);
   }
+  /* 阶段标签点选：跳到该阶段并从该阶段继续自动演示 */
+  $$('#drift-tag span').forEach(function (sp) {
+    sp.title = '点选跳到这一阶段';
+    sp.addEventListener('click', function () {
+      var i = +sp.getAttribute('data-s');
+      if (driftTimer) { clearTimeout(driftTimer); driftTimer = null; }
+      driftPlaying = true;
+      driftLoop(i);
+    });
+  });
   function driftLoop(i) {
     if (!driftPlaying) return;
     var seq = [1, 0.5, 0];
@@ -2370,10 +2406,24 @@ var S2 = (function () {
   /* ============================================================
      视角按钮与页面进入
      ============================================================ */
+  var HEMI_RO = {
+    east:  '<b>东半球</b> 陆约 36% · 海约 64%',
+    west:  '<b>西半球</b> 陆约 18% · 海约 82%',
+    north: '<b>北半球</b> 陆约 39% · 海约 61%（陆地集中于此，海仍更多）',
+    south: '<b>南半球</b> 陆约 19% · 海约 81%',
+    land:  '<b>陆半球</b>（中心约 47°N、2°E）陆约 47% · 海约 53%——陆地最集中的半球，海洋仍占一半多',
+    water: '<b>水半球</b>（中心约 47°S、178°W）海约 89% · 陆约 11%'
+  };
+  function hemiRo(k) {
+    var ro = document.getElementById('hemi-ro');
+    if (ro) ro.innerHTML = HEMI_RO[k] || '';
+  }
+  hemiRo('east');
   $$('#p1-views button').forEach(function (b) {
     b.addEventListener('click', function () {
       var s = S2.list[1];
       if (s && s.setView) s.setView(b.dataset.cam);
+      hemiRo(b.dataset.cam);
       $$('#p1-views button').forEach(function (x) { x.classList.toggle('on', x === b); });
     });
   });
