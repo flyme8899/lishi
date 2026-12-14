@@ -43,9 +43,13 @@
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
   });
 
-/* ---------------- 蜡烛实验 ---------------- */
-  var lit = false, covered = false;
+/* ---------------- 蜡烛实验 ----------------
+     初始状态：无玻璃罩，蜡烛露在空气中。点“罩上玻璃罩”后玻璃罩
+     才从上方降下罩住两根蜡烛；罩到位后长蜡烛先熄灭冒烟。
+     重置 / 重新点燃时玻璃罩升起移走，回到无罩状态。 */
+  var lit = false, covered = false, cdTimer = null;
   function cdSet() {
+    var jar = $('#cdJar'); if (jar) jar.classList.toggle('on', covered);
     var on = lit && !covered;
     ['fl1', 'fl1b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = on ? '1' : '0'; });
     ['fl2', 'fl2b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = lit ? '1' : '0'; });
@@ -55,18 +59,30 @@
   $$('[data-act]').forEach(function (b) {
     b.addEventListener('click', function () {
       var a = b.dataset.act;
+      if (cdTimer) { clearTimeout(cdTimer); cdTimer = null; }
       if (a === 'light') {
-        lit = true; covered = false;
-        $('#cdObs').textContent = '两根蜡烛都正常燃烧。准备好后，点“罩上玻璃罩”。';
+        var wasCovered = covered;
+        covered = false; lit = false; cdSet();          /* 先移走玻璃罩 */
+        $('#cdObs').textContent = wasCovered ? '移走玻璃罩，重新点燃……' : '点燃蜡烛……';
+        cdTimer = setTimeout(function () {
+          cdTimer = null; lit = true; cdSet();
+          $('#cdObs').textContent = '两根蜡烛在空气中正常燃烧。准备好后，点“罩上玻璃罩”。';
+        }, wasCovered ? 700 : 150);
       } else if (a === 'cover') {
         if (!lit) { $('#cdObs').textContent = '请先点燃蜡烛，再罩上玻璃罩。'; return; }
-        covered = true;
-        $('#cdObs').textContent = '高的那根先熄灭，矮的还亮着——因为热的二氧化碳聚集在罩子上部。';
+        if (covered) return;
+        covered = true;                                  /* 玻璃罩降下（CSS 过渡） */
+        var jar = $('#cdJar'); if (jar) jar.classList.add('on');
+        $('#cdObs').textContent = '罩上玻璃罩，仔细观察：哪一根先熄灭？';
+        cdTimer = setTimeout(function () {               /* 罩到位后长蜡烛先熄 */
+          cdTimer = null; cdSet();
+          $('#cdObs').textContent = '高的那根先熄灭，矮的还亮着——因为热的二氧化碳聚集在罩子上部。';
+        }, 1600);
       } else {
         lit = false; covered = false;
-        $('#cdObs').textContent = '已重置。再点“点燃蜡烛”重新开始。';
+        $('#cdObs').textContent = '已重置，玻璃罩已移走。再点“点燃蜡烛”重新开始。';
+        cdSet();
       }
-      cdSet();
     });
   });
 
