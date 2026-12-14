@@ -411,6 +411,131 @@
     .p5table th{font-weight:600;color:var(--ink3);font-size:13.5px;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(122,96,60,.22);}
     .p5table td{padding:7px 8px;border-bottom:1px dashed rgba(122,96,60,.18);color:var(--ink2);line-height:1.5;}
     .p5table td b{color:var(--ink);}
+
+  /* ================= 手机适配（≤768px）：取消 1920 画布缩放，单列纵向滚动 ================= */
+  @media (max-width:768px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto;}
+    body{font-size:16px;-webkit-text-size-adjust:100%;}
+    img{max-width:100%;}
+    button{min-height:44px;touch-action:manipulation;}
+    #viewport{position:static;overflow:visible;background:none;}
+    #canvas{position:static;width:100%;height:auto;min-height:100dvh;overflow:visible;transform:none!important;box-shadow:none;}
+    /* 顶栏：品牌+翻页一行，页签整行横滑 */
+    .nav{position:sticky;top:0;height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding:8px 12px;}
+    .logo{width:36px;height:36px;font-size:20px;}
+    .brand b{font-size:17px;letter-spacing:1px;}
+    .brand small{display:none;}
+    .pager{margin-left:auto;gap:6px;font-size:14px;}
+    .pager button{min-width:44px;height:44px;}
+    .tabs{order:3;width:100%;margin-left:0;overflow-x:auto;gap:4px;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+    .tabs button{flex:none;font-size:15px;padding:10px 12px;}
+    /* 页面骨架 */
+    .page{position:static;inset:auto;padding:12px 12px 28px;gap:12px;}
+    .bar{height:auto;flex-wrap:wrap;gap:8px;}
+    .bar h2{font-size:24px;}
+    .bar .desc{font-size:15px;line-height:1.5;}
+    .bar .acts{margin-left:0;flex-wrap:wrap;}
+    .chip{font-size:13.5px;padding:7px 10px;}
+    .card{overflow:visible;}
+    .card-head{flex-wrap:wrap;padding:12px 14px 6px;}
+    .card-head h3{font-size:19px;}
+    .card-head .sub{margin-left:0;font-size:13.5px;}
+    .stage-foot,.hint-line{font-size:14px;padding-left:14px;padding-right:14px;}
+    .seg{margin-left:0;flex-wrap:wrap;}
+    .seg button{padding:10px 14px;font-size:15px;}
+    .btn{padding:12px 16px;font-size:16px;}
+    .card > svg{flex:none;width:100%;height:300px;}
+    /* 所有多列网格单列堆叠 */
+    .cover,.p1-grid,.p2-grid,.stage-grid,.p6-grid,.p7-grid,.p5-grid,.p6three,.wide-grid,
+    .row3,.row4,.p5-wrap,.cols,.cols-2,.cols-wide,.p5two,.p6-grid2,.kp-list,.options,
+    .idea,.keypts{grid-template-columns:1fr!important;}
+    .wide-grid,.p5-wrap{grid-template-rows:none;}
+    .p1-side,.p2-side,.side,.q-col,.stage-col{display:flex;flex-direction:column;gap:12px;}
+    .stack{display:flex;flex-direction:column;gap:12px;}
+    /* 封面 */
+    .cover{gap:18px;align-items:start;}
+    .cover-left{padding-left:0;}
+    .eyebrow{font-size:13px;letter-spacing:2px;}
+    .cover-ch{font-size:17px;}
+    .cover h1{font-size:46px;letter-spacing:3px;line-height:1.15;}
+    .cover-sub{font-size:17px;line-height:1.75;}
+    .stats{grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px;}
+    .stat b{font-size:28px;}
+    .stat span{font-size:14px;}
+    .cover-btns{flex-wrap:wrap;}
+    .cover-btns button{flex:1 1 140px;padding:13px 12px;font-size:16px;}
+    .hero-frame img{height:220px;}
+    .hero-caption{font-size:14px;}
+    .hero-caption b{font-size:17px;}
+    /* 正文与列表 */
+    .law{padding:2px 14px 12px;}
+    .law-item,.law.lg .law-item{font-size:17px;line-height:1.7;}
+    .note-band{margin:2px 12px 12px;padding:12px 14px;font-size:16px;}
+    .mini-note{font-size:14px;padding:7px 14px 10px;}
+    .fact{padding:0 12px 12px;}
+    .fact-row{grid-template-columns:76px 1fr;padding:12px 10px;min-height:48px;}
+    .fact-row b{font-size:16px;}
+    .fact-row span{font-size:15px;}
+    .use-row{grid-template-columns:80px 1fr;padding:10px 14px;}
+    .use-row b{font-size:16px;}
+    .use-row span{font-size:15px;}
+    .p2-steps{padding:14px 14px 10px;gap:12px;}
+    .p2-steps div{font-size:16px;}
+    .p2-compare div{grid-template-columns:64px 1fr;font-size:15px;}
+    .example-card p,.example-card .ans{font-size:15.5px;margin-left:14px;margin-right:14px;padding-left:0;padding-right:0;}
+    .example-card .ans{padding:9px 12px;}
+    .classify-out{padding:0 14px 12px;}
+    .num-chips,.term-row{padding:4px 12px 12px;}
+    .num-chips button,.term-row button{min-width:48px;padding:10px 14px;font-size:19px;}
+    .chain{height:auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;}
+    .chain .node{flex:1 1 28%;}
+    .chain .arrow{display:none;}
+    .p5chain{height:auto;}
+    .p5chain .chain5{grid-template-columns:1fr 1fr;padding:6px 12px 12px;}
+    .tree{padding:4px 12px 10px;}
+    .tree-row{grid-template-columns:1fr;gap:8px;padding:10px 0;}
+    .tree-row>b{justify-content:flex-start;padding:8px 12px;font-size:19px;}
+    .mind{padding:6px 14px 14px;}
+    .mind .row{grid-template-columns:76px 1fr;gap:8px;}
+    .mind .row .lb{font-size:16px;}
+    .mind .bx{font-size:15.5px;padding:8px 10px;}
+    .board4{grid-template-columns:1fr 1fr;padding:4px 14px 14px;}
+    .three-q{padding:0 14px 14px;}
+    .three-q div{font-size:16px;}
+    .warn,.hw,.rate,.q-guide{padding-left:14px;padding-right:14px;}
+    .warn div,.hw .grp p,.rate div,.q-guide div{font-size:15.5px;}
+    .formula,.big-eq{font-size:21px;overflow-x:auto;white-space:nowrap;padding:8px 4px;}
+    .kv{grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 12px 12px;}
+    .kv span{font-size:19px;word-break:break-all;}
+    .tag-row{padding:0 12px 12px;}
+    /* 表格：字号保底，超宽时表内横滑不撑页 */
+    .cmp,.p5table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:15px;}
+    .cmp th,.cmp td{padding:8px 6px;white-space:nowrap;}
+    .p5table th,.p5table td{white-space:nowrap;}
+    /* 图片卡纵排 */
+    .photo-card,.read-card{height:auto;flex-direction:column;}
+    .photo-card img,.read-card img{width:100%;height:170px;}
+    .result-strip{height:auto;flex-wrap:wrap;gap:8px;padding:14px 16px;}
+    .result-strip .ineq{font-size:30px;min-width:0;word-break:break-all;}
+    .result-strip .reason{font-size:16px;}
+    /* 小测 */
+    .q-card{padding:6px 14px 16px;}
+    .q-stem{font-size:20px;line-height:1.6;margin:10px 0 14px;}
+    .options{grid-auto-rows:auto;}
+    .opt{min-height:56px;padding:14px;font-size:19px;}
+    .q-explain{height:auto;min-height:0;padding:14px 16px;}
+    .q-explain p{font-size:17px;line-height:1.75;}
+    .kp-list{padding:2px 14px 14px;grid-template-rows:none;grid-auto-flow:row;}
+    .kp-list div{font-size:15.5px;}
+    .band{padding:2px 12px 12px;}
+    .band div{font-size:14.5px;padding:10px;}
+    .dots i{height:48px;}
+    .q-nav{flex-wrap:wrap;padding:10px 12px 14px;}
+    .q-nav .btn{flex:1 1 auto;}
+    .level{margin:0 12px 12px;font-size:15px;}
+    .q-target span{font-size:14px;padding:8px 10px;}
+    .explain p{font-size:15.5px;}
+  }
 </style>
 <style>
   .qa{padding:16px 2px 12px;border-top:1px dashed rgba(185,155,107,.4);}
@@ -436,6 +561,21 @@
   .kp-list div{justify-content:flex-start;gap:14px;}
   .kp-list div span{margin-left:0;}
   .kp-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;}
+  @media (max-width:768px){
+    .qa{padding:14px 14px 12px;}
+    .qa .qs{font-size:18px;line-height:1.65;}
+    .qa .reveal{min-height:48px;padding:12px 20px;font-size:16px;}
+    .qa .ans{font-size:17px;}
+    .q-hero{font-size:21px;line-height:1.65;}
+    .sub-q{font-size:16px;}
+    .num-big{font-size:42px;}
+    .law-item{font-size:17px;}
+    .warn>div span{font-size:15.5px;}
+    .mini-note{font-size:14.5px;}
+    .note-band{font-size:16px;}
+    .cmp th,.cmp td{font-size:15px;padding:8px 6px;}
+    .kp-wide{grid-template-columns:1fr;column-gap:0;}
+  }
 </style></head>
 <body>
 
@@ -605,6 +745,9 @@
     function view(svg, baseW){
       var r = svg.getBoundingClientRect();
       var W = baseW || 1800;
+      /* 手机：坐标宽随实宽收缩，图内文字不被压到不可读（桌面不变） */
+      if (window.innerWidth <= 768 && r.width > 40)
+        W = Math.max(520, Math.min(680, Math.round(r.width * 1.55)));
       var H = (r.width > 40 && r.height > 40) ? Math.round(W * r.height / r.width) : Math.round(W * 0.4);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.textContent = '';
@@ -836,7 +979,7 @@
       var cvs = document.getElementById('canvas');
       if (!cvs) return;
       var box = cvs.getBoundingClientRect();
-      var sc = box.width / 1920;
+      var sc = box.width / (cvs.offsetWidth || 1920);
       if (!(sc > 0)) sc = 1;
       var list = $$('.page.on .rad', cvs);
       var datas = [];
@@ -934,6 +1077,7 @@
     var ST = { k: 0, qi: 0, ans: [] };
 
     function scaleCanvas(){
+      if (window.innerWidth <= 768) { canvas.style.transform = 'none'; return; }
       var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
       canvas.style.transform = 'translate(' + Math.round((window.innerWidth - 1920 * s) / 2) + 'px,' +
         Math.round((window.innerHeight - 1080 * s) / 2) + 'px) scale(' + s + ')';
