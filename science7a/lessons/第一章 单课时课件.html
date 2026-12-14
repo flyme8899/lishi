@@ -3622,37 +3622,35 @@ text.bd-an-inner { font-size: var(--size-l4); }
       </div>
     </div>
     <div class="card">
-      <div class="card-head"><h3>实验装置与器材</h3><span class="desc">用身边的材料就能做</span></div>
+      <div class="card-head"><h3>实验演示：一次只动一个</h3><span class="desc">选研究问题 → 只调一个变量 → 释放计时</span></div>
       <div class="card-body">
-        <div class="flowlist" style="flex:none;">
-          <div class="f"><b>①</b><span>铁架台 + 细线 + 螺母（摆锤）</span></div>
-          <div class="f"><b>②</b><span>刻度尺（量摆长）</span></div>
-          <div class="f"><b>③</b><span>秒表（测 30 次全振动）</span></div>
-          <div class="f"><b>④</b><span>量角器（控制摆动幅度）</span></div>
+        <div class="seg" id="cvMode" style="align-self:center;">
+          <button data-m="L" class="on">研究摆长</button><button data-m="m">研究质量</button><button data-m="a">研究幅度</button>
         </div>
-        <div class="stagebox grow">
-          <svg viewBox="0 0 520 470" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0" y="0" width="520" height="470" fill="#FFFFFF"/>
-            <rect x="70" y="404" width="380" height="18" rx="5" fill="#8A9BA8"/>
-            <rect x="106" y="86" width="18" height="322" fill="#8A9BA8"/>
-            <rect x="106" y="86" width="300" height="16" rx="4" fill="#8A9BA8"/>
-            <path d="M180 300 Q330 340 480 300" fill="none" stroke="#B9C4CA" stroke-width="3" stroke-dasharray="8 7"/>
-            <g id="pend" style="transform-origin:330px 102px;">
-              <line x1="330" y1="102" x2="330" y2="330" stroke="#7A5A34" stroke-width="3.4"/>
-              <circle cx="330" cy="330" r="24" fill="#C8933E" stroke="#8A5E1E" stroke-width="3"/>
-              <animateTransform attributeName="transform" type="rotate" values="-8 330 102;8 330 102;-8 330 102" dur="2.6s" repeatCount="indefinite"/>
+        <div class="stagebox grow" style="position:relative;">
+          <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg">
+            <rect width="520" height="330" fill="#FFFFFF"/>
+            <rect x="70" y="296" width="380" height="16" rx="5" fill="#8A9BA8"/>
+            <rect x="106" y="36" width="16" height="264" fill="#8A9BA8"/>
+            <rect x="106" y="36" width="300" height="14" rx="4" fill="#8A9BA8"/>
+            <line x1="300" y1="50" x2="300" y2="300" stroke="#D5DEE3" stroke-width="2" stroke-dasharray="5 6"/>
+            <g id="cvPend">
+              <line id="cvString" x1="300" y1="50" x2="300" y2="170" stroke="#7A5A34" stroke-width="3.4"/>
+              <circle id="cvBob" cx="300" cy="170" r="18" fill="#C8933E" stroke="#8A5E1E" stroke-width="3"/>
             </g>
-            <g stroke="#0E6E7E" stroke-width="2.4">
-              <line x1="344" y1="102" x2="344" y2="330"/>
-              <line x1="336" y1="102" x2="352" y2="102"/><line x1="336" y1="330" x2="352" y2="330"/>
-            </g>
-            <text x="358" y="222" font-size="22" fill="#0E6E7E" font-family="sans-serif">摆长 L</text>
-            <text x="150" y="330" font-size="21" fill="#5A7180" font-family="sans-serif">摆锤</text>
-            <text x="106" y="70" font-size="21" fill="#5A7180" font-family="sans-serif">铁架台横杆</text>
-            <text x="250" y="452" font-size="21" fill="#5A7180" font-family="sans-serif">摆动幅度要小（小于 15°）</text>
+            <text id="cvLab" x="330" y="120" font-size="20" fill="#0E6E7E" font-family="sans-serif">摆长 L = 50 cm</text>
+            <text x="120" y="28" font-size="19" fill="#5A7180" font-family="sans-serif">铁架台</text>
           </svg>
+          <div id="cvRead" style="position:absolute;left:14px;bottom:12px;background:rgba(14,110,126,.92);color:#fff;border-radius:10px;padding:8px 14px;font-size:16px;">秒表 t = 0.0 s · 已摆 0 / 10 次</div>
         </div>
-        <div class="callout"><b>操作细节：</b>摆长要从悬点量到摆锤重心；每次都在同一位置由静止释放，不要给初速度。</div>
+        <div id="cvCtrls" style="display:flex;flex-direction:column;gap:7px;font-size:15.5px;"></div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button id="cvGo" style="border:0;background:var(--c-teal);color:#fff;border-radius:9px;padding:9px 20px;font-size:16px;font-weight:700;cursor:pointer;">释放并计时（测 10 次）</button>
+          <button id="cvRec" disabled style="border:1px solid var(--c-line2);background:#fff;border-radius:9px;padding:9px 16px;font-size:15.5px;cursor:pointer;opacity:.45;">记入记录</button>
+          <span id="cvHint" style="font-size:14.5px;color:#5A7180;">灰色变量被锁定保持不变——这就是控制变量。演示 1.5 倍速，秒表为模拟时间。</span>
+        </div>
+        <div id="cvLog" style="display:flex;gap:8px;flex-wrap:wrap;min-height:30px;"></div>
+        <div class="callout" id="cvConcl"><b>怎么做：</b>先选研究问题，只改变那一个变量，其余锁定；每次由静止释放，测 10 次全振动算周期。换一个值再测，比较周期变没变。</div>
       </div>
     </div>
   </div>
@@ -3968,6 +3966,92 @@ text.bd-an-inner { font-size: var(--size-l4); }
       $('#stepTip').innerHTML = TIPS[+b.dataset.s];
     });
   });
+
+  /* ---------- 控制变量单摆演示 ---------- */
+  (function(){
+    var mode='L', vals={L:50,m:60,a:10}, base={L:50,m:60,a:10};
+    var running=false, ts=0, last=0, done=false, logs={L:[],m:[],a:[]};
+    var DEF={L:{label:'摆长 L',unit:'cm',min:25,max:100,step:5},
+             m:{label:'摆锤质量 m',unit:'g',min:30,max:90,step:30},
+             a:{label:'摆动幅度 θ',unit:'°',min:5,max:15,step:5}};
+    function period(){ return 2*Math.PI*Math.sqrt((vals.L/100)/9.8); }
+    function draw(angle){
+      var len=vals.L*2.05, r=12+vals.m/10; /* L=100 时摆锤底 276，底座顶 296，不穿模 */
+      var g=$('#cvPend'); if(!g) return;
+      g.setAttribute('transform','rotate('+angle+' 300 50)');
+      var st=$('#cvString'); st.setAttribute('y2',50+len);
+      var bob=$('#cvBob'); bob.setAttribute('cy',50+len); bob.setAttribute('r',r);
+      $('#cvLab').textContent='摆长 L = '+vals.L+' cm · m = '+vals.m+' g · θ = '+vals.a+'°';
+    }
+    function ctrls(){
+      var html='';
+      ['L','m','a'].forEach(function(k){
+        var d=DEF[k], on=(k===mode);
+        html+='<label style="display:flex;align-items:center;gap:10px;'+(on?'':'opacity:.45;')+'">'
+          +'<span style="width:128px;font-weight:'+(on?'700':'400')+';">'+d.label+(on?'（改变）':'（锁定）')+'</span>'
+          +'<input type="range" data-k="'+k+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+vals[k]+'" '+(on&&!running?'':'disabled')+' style="flex:1;accent-color:var(--c-teal2);">'
+          +'<b style="width:76px;">'+vals[k]+' '+d.unit+'</b></label>';
+      });
+      $('#cvCtrls').innerHTML=html;
+      $$('#cvCtrls input').forEach(function(inp){
+        inp.addEventListener('input',function(){ vals[inp.dataset.k]=+inp.value; done=false; ts=0; paint(); });
+      });
+    }
+    function paint(){
+      ctrls(); draw(running?vals.a*Math.cos(2*Math.PI*ts/period()):vals.a);
+      var T=period();
+      $('#cvRead').textContent = done
+        ? '10 次总时间 t = '+(10*T).toFixed(1)+' s · 周期 T = '+T.toFixed(2)+' s'
+        : '秒表 t = '+ts.toFixed(1)+' s · 已摆 '+Math.min(10,Math.floor(ts/T))+' / 10 次';
+      var rec=$('#cvRec'); rec.disabled=!done; rec.style.opacity=done?'1':'.45';
+    }
+    function frame(now){
+      if(!running) return;
+      var dt=Math.min(.05,(now-last)/1000); last=now;
+      ts+=dt*1.5; /* 演示加速 ×1.5（×3 摆得过快失真），秒表显示模拟时间，与摆动同速 */
+      var T=period();
+      if(ts>=10*T){ ts=10*T; running=false; done=true; draw(vals.a); paint(); return; }
+      draw(vals.a*Math.cos(2*Math.PI*ts/T));
+      $('#cvRead').textContent='秒表 t = '+ts.toFixed(1)+' s · 已摆 '+Math.floor(ts/T)+' / 10 次';
+      requestAnimationFrame(frame);
+    }
+    $$('#cvMode button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(running) return;
+        mode=b.dataset.m;
+        $$('#cvMode button').forEach(function(x){x.classList.toggle('on',x===b);});
+        vals={L:base.L,m:base.m,a:base.a}; ts=0; done=false; paint(); logPaint();
+      });
+    });
+    $('#cvGo').addEventListener('click',function(){
+      if(running) return;
+      running=true; done=false; ts=0; last=performance.now(); ctrls();
+      requestAnimationFrame(frame);
+    });
+    function logPaint(){
+      $('#cvLog').innerHTML=logs[mode].map(function(r){
+        return '<span style="background:#EFF6F8;border:1px solid var(--c-line);border-radius:8px;padding:5px 11px;font-size:14.5px;">'
+          +DEF[mode].label+' '+r.v+' '+DEF[mode].unit+' → T = '+r.T.toFixed(2)+' s</span>';
+      }).join('');
+      var arr=logs[mode];
+      if(arr.length>=2){
+        var Ts=arr.map(function(r){return r.T;});
+        var spread=Math.max.apply(null,Ts)-Math.min.apply(null,Ts);
+        var msg = mode==='L'
+          ? '<b>结论：</b>摆长越长，周期越长——周期与摆长有关。'
+          : '<b>结论：</b>'+(mode==='m'?'改变摆锤质量，周期基本不变——周期与质量无关。':'幅度在 15° 以内改变，周期基本不变——小角度下周期与幅度无关。');
+        if(spread<0.03 && mode==='L') msg='<b>再试：</b>把摆长改得更大或更小，周期变化会更明显。';
+        $('#cvConcl').innerHTML=msg;
+      }
+    }
+    $('#cvRec').addEventListener('click',function(){
+      if(!done) return;
+      logs[mode].push({v:vals[mode],T:period()});
+      if(logs[mode].length>4) logs[mode].shift();
+      logPaint();
+    });
+    paint();
+  })();
 
   /* ---------------- 随堂练习 ---------------- */
   $$('.quiz').forEach(function (box) {
