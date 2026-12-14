@@ -11345,11 +11345,21 @@ var DUJ_CAPS = {
   terrain: '<b>真实地形</b> 岷江出山口实测地形（垂直夸张 1.6 倍）：鱼嘴分水、金刚堤、飞沙堰泄洪排沙、宝瓶口引水东入成都平原。工程位置为教学定位，非测绘坐标。'
 };
 var DUJ_STEPS = [
-  ['岷江来水', '岷江从西北山地冲出山口，水势湍急，还裹着大量泥沙。都江堰不筑高坝拦水，而是顺势把水“分开管”。', 'channels', [-220, 55, -1250], 9.5],
-  ['鱼嘴分水', '鱼嘴是伸入江心的分水堤，尖头迎着来水，把岷江劈成内江与外江。内江窄而深、外江宽而浅，形成“四六分水”：枯水期约六成水入内江灌溉，丰水期约六成走外江排洪。', 'yuzui', [-248, 47, -847], 6.5],
-  ['金刚堤截流', '鱼嘴向下游延伸为金刚堤，把内、外江彻底隔开，水只能各行其道，不能串流，内江水位由此被稳稳抬住。', 'jingangdi', [-305, 48, -421], 6.5],
-  ['飞沙堰泄洪排沙', '飞沙堰是内江侧的低堰：洪水时内江多余的水漫过堰顶泄回外江，裹挟的泥沙也随弯道环流被甩出内江——“低作堰”的妙处就在这里。', 'feishayan', [-221, 40, -66], 6.5],
-  ['宝瓶口引水', '宝瓶口是穿过离堆山体凿出的山口，口宽有限，像瓶口一样控制入水量。内江水由此东入成都平原，灌溉千里沃野。', 'baopingkou', [303, 64, 344], 8.5]
+  ['岷江来水', '特写上游：岷江冲出山口，水流湍急（条纹越密越快），黄褐色泥沙随水滚滚而下。都江堰不筑高坝拦水，而是顺势把水“分开管”。', 'channels', [-252, 62, -1280], 3.1, -0.32, 0.40,
+    ['trunk', 'trunkSed'],
+    [['岷江来水 · 挟带泥沙', [-252, 98, -1280], ''], ['水位标尺', [-138, 92, -1180], '']]],
+  ['鱼嘴分水', '特写鱼嘴尖：来水被劈成内江（右，窄而深）与外江（左，宽而浅）。切换枯水/丰水看“四六分水”怎样自动调节，泥沙多被甩向外江。', 'yuzui', [-248, 58, -830], 2.7, -0.12, 0.60,
+    ['trunk', 'trunkSed', 'neiHead', 'waiHead', 'neiSed', 'waiSed'],
+    [['鱼嘴尖', [-248, 96, -850], ''], ['内江 · 窄深 →', [55, 86, -500], ''], ['← 外江 · 宽浅', [-478, 84, -545], '']]],
+  ['金刚堤截流', '特写金刚堤：长堤把内、外江彻底隔开，水各行其道。内江弯道形成环流——表层清水趋向宝瓶口，底层泥沙被推向飞沙堰一侧。', 'jingangdi', [-290, 52, -420], 2.9, -0.55, 0.44,
+    ['neiHead', 'waiHead', 'vortex', 'vortexSed', 'waiSed'],
+    [['金刚堤', [-305, 92, -430], ''], ['弯道环流 · 底沙外推', [-105, 88, -235], 'sed'], ['内江', [165, 82, -185], ''], ['外江', [-545, 80, -165], '']]],
+  ['飞沙堰泄洪排沙', '特写飞沙堰：它是内江侧的低堰。切换丰水看洪水漫过堰顶泄回外江，泥沙随之被甩出内江；枯水时堰顶不溢，宝贵的水一滴不浪费。', 'feishayan', [-215, 50, -70], 2.7, 0.42, 0.46,
+    ['neiHead', 'spill', 'spillSed', 'waiTail', 'vortexSed'],
+    [['飞沙堰 · 低堰', [-215, 84, -66], ''], ['泄洪排沙 → 外江', [-445, 76, -58], 'sed'], ['内江来水', [70, 84, -170], '']]],
+  ['宝瓶口引水', '特写宝瓶口：山口口宽有限，像瓶口一样卡住入水量——清水受控东入成都平原，泥沙沉在口外，多余的水经飞沙堰泄回外江。', 'baopingkou', [300, 55, 335], 2.9, -0.85, 0.42,
+    ['bao', 'baoSed', 'spill'],
+    [['宝瓶口', [300, 98, 340], ''], ['受控入水 → 成都平原', [720, 78, 525], ''], ['多余水经飞沙堰泄回', [-30, 88, 30], 'wet']]]
 ];
 function dujDisposeViewer() {
   if (!_dujViewer) return;
@@ -11370,6 +11380,13 @@ function dujPanel(stage) {
     + '.duj-panel .duj-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:6px 9px;margin-top:7px}'
     + '.duj-panel .duj-bound{font-size:11px;color:#9A8F76;margin-top:7px;line-height:1.55}'
     + '.duj-panel input[type=range]{width:100%;accent-color:#2F5548}'
+    + '.duj-extra{margin-top:7px;background:#F7F3E6;border:1px solid #E0D4B2;border-radius:8px;padding:7px 9px}'
+    + '.duj-bar-row{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11.5px}'
+    + '.duj-bar-row span{width:52px;text-align:right;color:#5A6A5E}'
+    + '.duj-bar{flex:1;height:11px;background:#E7E0CC;border-radius:6px;overflow:hidden}'
+    + '.duj-bar i{display:block;height:100%;border-radius:6px;transition:width .8s ease}'
+    + '.duj-season{display:flex;gap:5px;margin:2px 0 5px}'
+    + '.duj-lab.sed{border-color:#D8B078;color:#9A6218}'
     + '.duj-lab{position:absolute;background:rgba(255,255,255,.92);border:1px solid #9FB9C6;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:700;color:#2A6A8C;pointer-events:none;z-index:4;white-space:nowrap}'
     + '@media (max-width:700px){.duj-panel{width:196px;font-size:11.5px}}';
   document.head.appendChild(style);
@@ -11401,11 +11418,11 @@ function dujMakeViewer(stage, mode) {
   stage.appendChild(cv);
   var st = Stage(cv, { fov: 38, shadowSize: 30 });
   st.applyLight(0);
-  st.auto = false; st.minDist = 3; st.maxDist = 40;
-  st.yaw = -0.5; st.pitch = 0.55; st.dist = 15; st.targetY = 0.5;
+  st.auto = false; st.minDist = 1.4; st.maxDist = 40;
+  st.yaw = -0.32; st.pitch = 0.40; st.dist = 4.2; st.targetY = 0.2;
   if (mode === 'section') { st.yaw = 0.55; st.pitch = 0.5; st.dist = 9; st.targetY = 0.3; } /* 西南低角度看鱼嘴 */
   st.resize();
-  var v = { st: st, cv: cv, obj: null, raf: 0, tween: null, particles: [], curves: [], t0: performance.now(), clipL: -650, wetY: 0, cap: null, updateLabels: null };
+  var v = { st: st, cv: cv, obj: null, raf: 0, tween: null, particles: [], curves: [], t0: performance.now(), clipL: -650, wetY: 0, cap: null, updateLabels: null, season: 'dry', step: 0, labels: [], gauge: null, onStep: null };
   _dujViewer = v;
   if (mode === 'section') {
     st.renderer.localClippingEnabled = true;
@@ -11415,7 +11432,7 @@ function dujMakeViewer(stage, mode) {
     if (_dujViewer !== v) return;
     var now = performance.now();
     if (v.tween) {
-      var k = Math.min(1, (now - v.tween.t0) / 900);
+      var k = Math.min(1, (now - v.tween.t0) / 1150);
       var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       var a = v.tween.from, b = v.tween.to;
       st.yaw = a.yaw + (b.yaw - a.yaw) * e;
@@ -11428,10 +11445,17 @@ function dujMakeViewer(stage, mode) {
     }
     if (v.particles.length) {
       var tt = (now - v.t0) / 1000;
+      var _tan = new THREE.Vector3(), _pos = new THREE.Vector3(), _m4 = new THREE.Matrix4(), _zero = new THREE.Vector3();
       v.particles.forEach(function (p) {
         if (!p.mesh.visible) return;
-        var u = (p.off + tt * p.speed) % 1;
-        p.mesh.position.copy(p.curve.getPoint(u));
+        var mul = (v.season === 'wet' && (p.group === 'trunk' || p.group === 'wai' || p.group === 'spill')) ? 1.45 : 1;
+        var u = (p.off + tt * p.speed * mul) % 1;
+        p.curve.getPoint(u, _pos);
+        p.curve.getTangent(u, _tan);
+        var nx = -_tan.z, nz = _tan.x, nl = Math.hypot(nx, nz) || 1;
+        p.mesh.position.set(_pos.x + nx / nl * p.lat, _pos.y + p.dy, _pos.z + nz / nl * p.lat);
+        _m4.lookAt(_zero, _tan, THREE.Object3D.DEFAULT_UP);
+        p.mesh.quaternion.setFromRotationMatrix(_m4);
       });
     }
     if (v.plane && v.obj) { /* 剖切面固定在模型坐标系, 拖动旋转时切口不漂移 */
@@ -11440,6 +11464,18 @@ function dujMakeViewer(stage, mode) {
       if (v.cap) v.cap.position.z = v.obj.position.z + 0.0032 * v.clipL;
     }
     st.render();
+    if (v.labels.length && v.obj) {
+      var lw = stage.clientWidth, lh = stage.clientHeight;
+      v.labels.forEach(function (L) {
+        var vec = new THREE.Vector3(L.pt[0], L.pt[1], L.pt[2]);
+        v.obj.localToWorld(vec);
+        vec.project(st.camera);
+        var x = (vec.x * 0.5 + 0.5) * lw, y = (-vec.y * 0.5 + 0.5) * lh;
+        L.el.style.left = x + 'px'; L.el.style.top = y + 'px';
+        L.el.style.transform = 'translate(-50%,-140%)';
+        L.el.style.display = (vec.z < 1 && x > 40 && x < lw - 40 && y > 20 && y < lh - 8) ? 'block' : 'none';
+      });
+    }
     if (v.updateLabels) v.updateLabels();
     v.raf = requestAnimationFrame(loop);
   }
@@ -11487,30 +11523,70 @@ function dujMakeViewer(stage, mode) {
       dujHighlight(obj, 'yuzui');
     }
     if (mode === 'model') {
-      var mk = function (pts) {
-        return new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
+      var mk = function (pts, closed) {
+        return new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }), !!closed);
       };
-      var curves = [
-        mk([[-250, 74, -1750], [-248, 70, -1150], [-248, 66, -870]]),
-        mk([[-248, 64, -850], [-70, 60, -640], [90, 56, -330], [190, 52, 10], [300, 48, 340], [720, 44, 510], [1250, 42, 660]]),
-        mk([[-248, 62, -850], [-460, 56, -600], [-560, 50, -180], [-500, 44, 420], [-340, 42, 1150]])
-      ];
-      v.overflow = mk([[-90, 60, -66], [-221, 56, -66], [-420, 50, -60]]);
-      var pgeo = new THREE.SphereGeometry(15, 10, 8);
-      var pmat = new THREE.MeshStandardMaterial({ color: 0xEAF6FF, emissive: 0x2A6A8C, emissiveIntensity: 0.55, roughness: 0.3 });
-      curves.forEach(function (c, ci) {
-        for (var i = 0; i < 11; i++) {
-          var mesh = new THREE.Mesh(pgeo, pmat);
+      var vortexPts = [];
+      for (var vi = 0; vi < 12; vi++) {
+        var va = vi / 12 * Math.PI * 2;
+        vortexPts.push([-105 + Math.cos(va) * 145, 56, -235 + Math.sin(va) * 210]);
+      }
+      var FLOWS = {
+        trunk:    { curve: mk([[-265, 76, -1780], [-258, 72, -1400], [-252, 68, -1080], [-248, 65, -880]]), group: 'trunk', lat: 55 },
+        trunkSed: { curve: null, group: 'trunk', lat: 48, sed: 1 },
+        neiHead:  { curve: mk([[-248, 63, -860], [-120, 60, -700], [30, 57, -470], [150, 54, -200], [215, 52, 60], [300, 50, 340]]), group: 'nei', lat: 36 },
+        neiSed:   { curve: null, group: 'nei', lat: 30, sed: 1 },
+        waiHead:  { curve: mk([[-248, 62, -860], [-400, 58, -680], [-520, 54, -380], [-555, 50, -60]]), group: 'wai', lat: 46 },
+        waiSed:   { curve: null, group: 'wai', lat: 40, sed: 1 },
+        waiTail:  { curve: mk([[-555, 50, -60], [-520, 46, 420], [-420, 44, 900], [-345, 42, 1250]]), group: 'wai', lat: 46 },
+        spill:    { curve: mk([[-55, 58, -66], [-215, 55, -66], [-430, 50, -58]]), group: 'spill', lat: 20 },
+        spillSed: { curve: null, group: 'spill', lat: 18, sed: 1 },
+        vortex:   { curve: mk(vortexPts, true), group: 'vortex', lat: 26 },
+        vortexSed:{ curve: null, group: 'vortex', lat: 40, sed: 1 },
+        bao:      { curve: mk([[180, 53, -20], [300, 50, 340], [620, 45, 490], [1050, 43, 620]]), group: 'bao', lat: 28 },
+        baoSed:   { curve: mk([[120, 49, -120], [215, 47, 130], [272, 46, 285]]), group: 'bao', lat: 30, sed: 1 }
+      };
+      FLOWS.trunkSed.curve = FLOWS.trunk.curve;
+      FLOWS.neiSed.curve = FLOWS.neiHead.curve;
+      FLOWS.waiSed.curve = FLOWS.waiHead.curve;
+      FLOWS.spillSed.curve = FLOWS.spill.curve;
+      FLOWS.vortexSed.curve = FLOWS.vortex.curve;
+      var COUNT = { trunk: 30, trunkSed: 18, neiHead: 22, neiSed: 6, waiHead: 22, waiSed: 14,
+        waiTail: 16, spill: 18, spillSed: 14, vortex: 16, vortexSed: 14, bao: 20, baoSed: 6 };
+      var SPEED = { trunk: 0.17, trunkSed: 0.15, neiHead: 0.115, neiSed: 0.10, waiHead: 0.115, waiSed: 0.105,
+        waiTail: 0.10, spill: 0.32, spillSed: 0.30, vortex: 0.13, vortexSed: 0.12, bao: 0.095, baoSed: 0.045 };
+      var wgeo = new THREE.BoxGeometry(5, 1.8, 32);
+      var sgeo = new THREE.BoxGeometry(8, 3.2, 13);
+      var wmat = new THREE.MeshBasicMaterial({ color: 0xCDEFF7, transparent: true, opacity: 0.88 });
+      var smat = new THREE.MeshBasicMaterial({ color: 0xC98F3D, transparent: true, opacity: 0.95 });
+      var seed = 7;
+      var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      Object.keys(FLOWS).forEach(function (key) {
+        var f = FLOWS[key], n = COUNT[key];
+        for (var i = 0; i < n; i++) {
+          var mesh = new THREE.Mesh(f.sed ? sgeo : wgeo, f.sed ? smat : wmat);
+          mesh.visible = false;
           obj.add(mesh);
-          v.particles.push({ mesh: mesh, curve: c, off: i / 11, speed: ci === 0 ? 0.10 : 0.075 });
+          v.particles.push({ mesh: mesh, curve: f.curve, flow: key, group: f.group,
+            off: i / n + rnd() * 0.4 / n, speed: SPEED[key] * (0.85 + rnd() * 0.3),
+            lat: (rnd() * 2 - 1) * f.lat, dy: f.sed ? -3.5 : 1.5 });
         }
       });
-      for (var j = 0; j < 6; j++) {
-        var om = new THREE.Mesh(pgeo, pmat);
-        om.visible = false;
-        obj.add(om);
-        v.particles.push({ mesh: om, curve: v.overflow, off: j / 6, speed: 0.22, overflow: true });
-      }
+      /* 水位标尺: 上游岸边标杆 + 红黄绿刻度带 (仅第 1 步显示) */
+      var gauge = new THREE.Group();
+      var pole = new THREE.Mesh(new THREE.BoxGeometry(7, 64, 7),
+        new THREE.MeshStandardMaterial({ color: 0xF2EDE0, roughness: 0.8 }));
+      pole.position.set(-138, 62, -1180);
+      gauge.add(pole);
+      [[88, 0xC0392B], [74, 0xE0A81C], [60, 0x2E7D52]].forEach(function (b) {
+        var band = new THREE.Mesh(new THREE.BoxGeometry(9, 7, 9),
+          new THREE.MeshBasicMaterial({ color: b[1] }));
+        band.position.set(-138, b[0], -1180);
+        gauge.add(band);
+      });
+      gauge.visible = false;
+      obj.add(gauge);
+      v.gauge = gauge;
       if (v.pendingStep != null) dujGoStep(v, v.pendingStep);
     }
     st.dirty = true;
@@ -11530,26 +11606,95 @@ function dujFly(v, center, dist, yaw, pitch) {
       px: -center[0] * s, py: 0, pz: -center[2] * s }
   };
 }
+function dujApplyFlow(v) {
+  var flows = DUJ_STEPS[v.step][7];
+  var wet = v.season === 'wet';
+  v.particles.forEach(function (p) {
+    var on = flows.indexOf(p.flow) >= 0;
+    if (on && p.group === 'nei' && wet) on = p.off < 0.68;
+    if (on && p.group === 'wai' && !wet) on = p.off < 0.62;
+    if (on && p.group === 'spill' && !wet) on = false; /* 枯水飞沙堰不溢 */
+    p.mesh.visible = on;
+  });
+  if (v.gauge) v.gauge.visible = (v.step === 0);
+  /* 标签锚定重建 (丰水专属标签随季节显隐) */
+  var stage = v.cv.parentNode;
+  v.labels.forEach(function (L) { L.el.remove(); });
+  v.labels = [];
+  DUJ_STEPS[v.step][8].forEach(function (d) {
+    if (d[2] === 'wet' && !wet) return;
+    var el = document.createElement('div');
+    el.className = 'duj-lab' + (d[2] === 'sed' ? ' sed' : '');
+    el.textContent = d[0];
+    el.style.display = 'none';
+    stage.appendChild(el);
+    v.labels.push({ el: el, pt: d[1] });
+  });
+}
 function dujGoStep(v, i) {
   var s = DUJ_STEPS[i];
+  v.step = i;
   if (!v.obj) { v.pendingStep = i; return; }
   dujHighlight(v.obj, s[2]);
-  dujFly(v, s[3], s[4], -0.45, 0.52);
-  v.particles.forEach(function (p) { if (p.overflow) p.mesh.visible = (i === 3); });
+  dujFly(v, s[3], s[4], s[5], s[6]);
+  dujApplyFlow(v);
+  if (v.onStep) v.onStep(i);
 }
 function dujModelPanel(stage, v) {
   var p = dujPanel(stage);
-  var html = '<h4>分步看 · 渠首怎样工作</h4><div class="duj-steps">';
+  var html = '<h4>分步特写 · 渠首怎样工作</h4><div class="duj-steps">';
   DUJ_STEPS.forEach(function (s, i) {
     html += '<button data-duj-step="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + (i + 1) + ' ' + s[0] + '</button>';
   });
   html += '</div><div class="duj-txt">' + DUJ_STEPS[0][1] + '</div>';
+  html += '<div class="duj-extra" data-duj-extra></div>';
   html += '<div class="duj-think"><b>想一想</b> 都江堰为什么不修一座大坝把水拦住？'
     + ' <button data-duj-reveal="1">看答案</button><div data-duj-ans="1" style="display:none">岷江水量大、泥沙多，筑坝拦水容易淤积溃决。李冰顺应地势分水、排沙、控量，让工程“无坝引水”，两千多年仍在发挥作用。</div></div>';
   html += '<div style="margin-top:7px"><b>记一记</b> 前 256 年李冰主持修建；鱼嘴分水、飞沙堰泄洪排沙、宝瓶口引水；成都平原成为“天府之国”。</div>';
-  html += '<div class="duj-bound">还原边界：真实 DEM 地形（垂直夸张 1.6 倍）；工程为放大示意体块，位置为教学定位；水流粒子为示意。</div>';
+  html += '<div class="duj-bound">还原边界：真实 DEM 地形（垂直夸张 1.6 倍）；工程为放大示意体块，位置为教学定位；蓝色条纹为水流、黄色颗粒为泥沙，均为原理示意。</div>';
   p.innerHTML = html;
   p.style.display = 'block';
+  var extra = p.querySelector('[data-duj-extra]');
+  function bar(label, pct, color) {
+    return '<div class="duj-bar-row"><span>' + label + '</span><div class="duj-bar"><i style="width:'
+      + pct + '%;background:' + color + '"></i></div><b>' + pct + '%</b></div>';
+  }
+  function seasonBtns() {
+    return '<div class="duj-season"><button data-duj-season="dry"'
+      + (v.season === 'dry' ? ' class="on"' : '') + '>枯水期</button>'
+      + '<button data-duj-season="wet"' + (v.season === 'wet' ? ' class="on"' : '') + '>丰水期</button></div>';
+  }
+  function renderExtra() {
+    var i = v.step, wet = v.season === 'wet', h = '';
+    if (i === 0) {
+      h = '<b>来水特写</b>' + bar('水势', 88, '#2A7FA8') + bar('含沙量', 76, '#C98F3D')
+        + '<div>山口水位标尺已立在岸边：水急、沙多，是都江堰要驯服的两件事。</div>';
+    } else if (i === 1) {
+      h = seasonBtns() + '<b>四六分水</b>'
+        + bar('内江', wet ? 40 : 60, '#2A7FA8') + bar('外江', wet ? 60 : 40, '#7FB0C2')
+        + '<div>' + (wet ? '丰水：外江宽断面过水暴涨，六成洪水走外江。'
+                         : '枯水：内江深槽引水占优，六成水入内江保灌溉。') + '</div>';
+    } else if (i === 2) {
+      h = '<b>环流排沙</b><div>弯道里表层水冲向凹岸（宝瓶口一侧），底层水带着泥沙流向凸岸（飞沙堰一侧）——看黄色颗粒怎样被环流推向堰口。</div>';
+    } else if (i === 3) {
+      h = seasonBtns() + (wet
+        ? '<b>丰水溢流</b><div>内江水位涨过堰顶，多余洪水漫堰泄回外江，泥沙一并甩出。</div>'
+        : '<b>枯水不溢</b><div>水位低于堰顶，一滴不泄，全部留给灌溉。切到丰水看溢流。</div>');
+    } else {
+      h = seasonBtns() + '<b>瓶口控量</b>' + bar('入水量', wet ? 62 : 45, '#2A7FA8')
+        + '<div>' + (wet ? '丰水时口宽卡住流量上限，多余水经飞沙堰泄回外江，平原不受涝。'
+                         : '枯水时深槽引水仍能过口，平原不受旱。') + '</div>';
+    }
+    extra.innerHTML = h;
+    extra.querySelectorAll('[data-duj-season]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        v.season = b.getAttribute('data-duj-season');
+        renderExtra();
+        if (v.obj) dujApplyFlow(v);
+      });
+    });
+  }
+  v.onStep = function () { renderExtra(); };
   p.querySelectorAll('[data-duj-step]').forEach(function (b) {
     b.addEventListener('click', function () {
       p.querySelectorAll('[data-duj-step]').forEach(function (x) { x.classList.remove('on'); });
@@ -11557,6 +11702,7 @@ function dujModelPanel(stage, v) {
       var i = +b.getAttribute('data-duj-step');
       p.querySelector('.duj-txt').textContent = DUJ_STEPS[i][1];
       dujGoStep(v, i);
+      renderExtra();
     });
   });
   var rv = p.querySelector('[data-duj-reveal]');
@@ -11564,6 +11710,7 @@ function dujModelPanel(stage, v) {
     p.querySelector('[data-duj-ans]').style.display = 'block';
     rv.style.display = 'none';
   });
+  renderExtra();
   dujGoStep(v, 0);
 }
 function dujSectionPanel(stage, v) {
