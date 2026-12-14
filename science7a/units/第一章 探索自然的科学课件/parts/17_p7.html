@@ -1,0 +1,70 @@
+      <!-- ================= 学习评价 ================= -->
+      <section class="page" id="p7">
+        <style>
+          .opt{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:12px;border:1px solid var(--c-line);background:#FBFDFE;cursor:pointer;font-size:16.4px;line-height:1.6;color:var(--c-ink);}
+          .opt:hover{border-color:#A9D3DB;}
+          .opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:#EDF5F8;color:var(--c-ink2);font-weight:700;font-size:14.6px;display:flex;align-items:center;justify-content:center;font-family:var(--num);}
+          .opt.right{background:#EAF7F1;border-color:#5FBF95;}
+          .opt.right .k{background:#2E9E71;color:#fff;}
+          .opt.wrong{background:#FDF1EF;border-color:#DFA79C;}
+          .opt.wrong .k{background:#B23A2C;color:#fff;}
+          .qcell{height:52px;border-radius:10px;border:1px solid var(--c-line);background:#FBFDFE;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:17px;font-weight:700;color:var(--c-ink2);cursor:pointer;}
+          .qcell.ok{background:#EAF7F1;border-color:#5FBF95;color:#1E7B57;}
+          .qcell.no{background:#FDF1EF;border-color:#DFA79C;color:#A33124;}
+          .qcell.cur{box-shadow:0 0 0 2px #16909F inset;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>学习评价</h2>
+          <span class="desc">8 道选择题，选完即时判断，看看这一章学得怎么样</span>
+          <div class="acts">
+            <span class="read"><span class="rn">得分</span><b id="qz-score">0</b><span class="ru">/ 8</span></span>
+            <span class="chip" id="qz-chip">已答 0 题</span>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:1180px 1fr;">
+          <div class="card">
+            <div class="card-head"><h3 id="qz-head">第 1 题</h3><span class="sub" id="qz-tag">估测</span></div>
+            <div class="card-body" style="padding:16px 18px;gap:10px;">
+              <div id="qz-stem" style="flex:none;font-size:17px;line-height:1.85;color:var(--c-ink);"></div>
+              <div id="qz-opts" style="flex:none;display:flex;flex-direction:column;gap:8px;"></div>
+              <div id="qz-fb" style="flex:none;min-height:104px;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.85;color:var(--c-ink2);background:#F6FAFC;border:1px solid var(--c-line);"></div>
+              <div id="qz-kp" style="flex:none;background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;padding:12px 16px;font-size:14.3px;line-height:1.9;color:var(--c-ink2);"></div>
+              <div id="qz-ask" style="flex:none;background:#F2FAFC;border:1px solid #C6E2E8;border-radius:12px;padding:12px 16px;font-size:14.3px;line-height:1.95;color:#0B5A68;"></div>
+              <div id="qz-ext" style="flex:none;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;padding:11px 15px;font-size:14.3px;line-height:1.9;color:#6B5518;"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>答题卡</h3><span class="sub">点题号可跳转</span></div>
+            <div class="card-body" style="gap:10px;">
+              <div id="qz-grid" style="flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+              <div id="qz-stat" style="flex:none;background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;padding:10px 14px;font-size:13.8px;line-height:1.9;color:var(--c-ink2);"></div>
+              <div style="flex:none;">
+                <div style="font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-bottom:5px;">本章知识点</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <span class="chip" style="font-size:13px;">科学就在身边</span>
+                  <span class="chip" style="font-size:13px;">认识不断更新</span>
+                  <span class="chip" style="font-size:13px;">长度与估读</span>
+                  <span class="chip" style="font-size:13px;">体积与排水法</span>
+                  <span class="chip" style="font-size:13px;">温度与体温计</span>
+                  <span class="chip" style="font-size:13px;">实验室安全</span>
+                  <span class="chip" style="font-size:13px;">探究六环节</span>
+                </div>
+              </div>
+              <div style="flex:1;min-height:0;background:#F6FAFC;border:1px solid var(--c-line);border-radius:12px;padding:10px 13px;font-size:13.8px;line-height:1.9;color:var(--c-ink2);">
+                <b style="color:var(--c-teal);">给老师的使用建议</b><br>
+                ① 先让学生独立选项，再点开即时判分，避免“先看答案”；<br>
+                ② 答错时点左侧知识卡，回到对应页（长度/体积/温度/实验室/探究）重做演示；<br>
+                ③ 第 3、5、8 题错误最集中，可让学生说清“为什么偏大”“缩口有什么用”“谁是对照组”；<br>
+                ④ 点“再做一次”清零重测，比较两次得分看进步。<br>
+                <b style="color:var(--c-teal);">本章要点</b>　科学探究从好奇开始，用测量收集数据，用证据检验猜想；长度、体积、温度都要先看量程和分度值，再按规范读数。
+              </div>
+              <button class="btn" id="qz-retry" style="flex:none;margin-top:auto;">再做一次</button>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="qz-hint">选一个选项，看看对不对</div>
+          <div class="stepbox"><button class="btn" id="qz-prev">上一题</button><span class="num" id="qz-step">1 / 8</span><button class="btn" id="qz-next">下一题</button></div>
+          <button class="btn" id="qz-reset">重做本题</button>
+        </div>
+      </section>

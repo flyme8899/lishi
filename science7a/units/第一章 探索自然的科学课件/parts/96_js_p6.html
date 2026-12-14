@@ -1,0 +1,173 @@
+
+  /* ================= 第6页：像科学家那样探究 ================= */
+  var INV = { state:{step:0, cs:0}, built:false };
+  var STEPS6 = [
+    {n:'提出问题', t:'从观察到的现象中找出可以研究的问题', q:'为什么…？…与…有什么关系？',
+     ask:['你看到了什么现象？','现象里哪个问题值得研究？','这个问题能用实验或测量回答吗？']},
+    {n:'建立猜想与假设', t:'依据已有知识和经验，对问题的答案作出猜测', q:'可能是…；如果…那么…',
+     ask:['你认为原因是什么？','这个猜测有什么依据？','如果换一个条件，结果会怎样？']},
+    {n:'制订计划', t:'设计怎么做：控制变量、设置对照、选定测量方法', q:'改变什么、保持什么不变、测什么',
+     ask:['要改变哪一个因素？','哪些条件必须保持相同？','用什么工具测、测几次、怎样记录？']},
+    {n:'搜集证据', t:'按计划实验、观察、测量，如实记录数据', q:'做实验、量数据、查资料',
+     ask:['观察到什么？测到多少？','数据记在表格还是图像里？','有没有异常的数据要复核？']},
+    {n:'分析证据得出结论', t:'比较、计算、画图，判断假设是否成立', q:'数据说明什么？假设成立吗？',
+     ask:['数据支持原来的猜想吗？','能归纳出什么规律？','结论在什么范围内成立？']},
+    {n:'表达交流', t:'用文字和图表说明过程与结论，接受质疑', q:'写报告、做汇报、参与讨论',
+     ask:['别人能按你的描述重复实验吗？','你的证据够充分吗？','别人提出质疑，你怎么回应？']}
+  ];
+  var CASES = [
+    {name:'青蒿素（屠呦呦）', bg:'20 世纪疟疾在全球肆虐，原有药物逐渐失效。屠呦呦从东晋《肘后备急方》中找到线索。',
+     steps:[
+      '怎样找到一种能有效治疗疟疾的药物？',
+      '青蒿可能有抗疟作用——依据《肘后备急方》：“青蒿一握，以水二升渍，绞取汁。”',
+      '不用水煎（高温会破坏有效成分），改用沸点 34.6 ℃ 的乙醚低温提取；再测定样品对疟原虫的抑制率。',
+      '经 190 次失败，1971 年 10 月，第 191 号样品对疟原虫的抑制率达到 100%。',
+      '青蒿中确实有抗疟有效成分：1972 年分离出结晶，测出分子式 C₁₅H₂₂O₅，命名为青蒿素。',
+      '公布结果：1986 年获新药证书，2001 年 WHO 推荐青蒿素联合疗法，2015 年获诺贝尔生理学或医学奖。'],
+     extra:{type:'text', text:'“青蒿一握，以水二升渍，绞取汁。”\n——《肘后备急方·治寒热诸疟方》\n\n从“绞取汁”想到：不能加热。猜想不是凭空来的，它来自文献中的证据。'},
+     data:['190 次失败','1971.10 抑制率 100%','分子式 C₁₅H₂₂O₅','2015 诺贝尔奖']},
+    {name:'手持小电扇不转', bg:'按下开关，小电扇的扇叶一动不动。生活中的小麻烦，也能走完一次完整的探究。',
+     steps:[
+      '按下开关，扇叶为什么不转？',
+      '可能是电池没电了（也可能是开关接触不良、扇叶被卡住）。',
+      '换上一节新电池再试，其他条件都不变——只改变“电池”这一个因素。',
+      '换新电池后，扇叶转动起来。',
+      '假设成立：扇叶不转的原因是电池没电。若换了电池仍不转，假设被否定，要提出新的假设。',
+      '把结论告诉同伴；还可以继续检验“开关接触不良”等其他可能。'],
+     extra:{type:'list', items:['只改变一个因素：换电池','其他条件相同：同一台电扇、同一位置','换后转 → 假设成立；仍不转 → 修改假设']},
+     data:['同一台电扇','同一位置','只换电池','换个假设']},
+    {name:'身高与脚印', bg:'警察常根据案发现场的脚印估计人的身高。这个关系可靠吗？用测量来检验。',
+     steps:[
+      '人的身高与脚印长度之间有什么关系？',
+      '身高越高，脚印越长；两者可能成比例。',
+      '选不同身高的人，用刻度尺量脚印长度（cm），再量身高（cm），记录数据并画图分析。',
+      '测得 8 组数据（见右图）：脚印 24.5~27.5 cm，身高 160~183 cm。',
+      '数据点大致落在一条直线附近：身高约是脚印长度的 6~7 倍（本组平均约 6.6 倍）。',
+      '说明测量误差与样本有限，结论只在所测范围内成立，还需要更多数据检验。'],
+     extra:{type:'scatter'}}
+  ];
+  function buildInv(){
+    if(INV.built) return;
+    var flow = $('#flow');
+    STEPS6.forEach(function(s,i){
+      var d = document.createElement('div');
+      d.className = 'fstep'; d.dataset.i = i;
+      d.innerHTML = '<span class="fn">'+['①','②','③','④','⑤','⑥'][i]+'</span><div><b>'+s.n+'</b><i>'+s.t+'</i></div><span class="tick">'+s.q+'</span>';
+      flow.appendChild(d);
+    });
+    var tip = document.createElement('div');
+    tip.style.cssText = 'flex:none;margin-top:2px;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.75;color:#6B5518;';
+    tip.innerHTML = '<b>注意</b>　六个环节是探究的一般过程，不是必须一次走完的流程：证据不支持假设时，要回到“建立猜想”重新设计计划；结论要能被他人的实验检验。';
+    flow.appendChild(tip);
+    var askBox = document.createElement('div');
+    askBox.id = 'inv-ask';
+    askBox.style.cssText = 'flex:none;margin-top:2px;background:#F2FAFC;border:1px solid #C6E2E8;border-radius:12px;padding:10px 14px;font-size:14.3px;line-height:1.8;color:#0B5A68;';
+    flow.appendChild(askBox);
+    var mapSv = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    mapSv.setAttribute('viewBox','0 0 1000 118');
+    mapSv.style.cssText = 'flex:none;width:100%;height:118px;margin-top:2px;';
+    flow.appendChild(mapSv);
+    var names = ['提出问题','猜想与假设','制订计划','搜集证据','得出结论','表达交流'];
+    names.forEach(function(n,i){
+      var bx = 8 + i*165;
+      el('rect',{x:bx,y:8,width:146,height:40,rx:10,style:'fill:'+(i===0?'#E1F1F4':'#F6FAFC')+';stroke:'+(i===0?'#16909F':'#DCE8EE')},mapSv);
+      txt(mapSv,bx+73,34,n,'sv-label',{'text-anchor':'middle','font-size':16.2,style:'fill:'+(i===0?'#0B5A68':'#4B6472')});
+      if(i<5){
+        el('path',{d:'M '+(bx+150)+' 28 l 10 0 m -6 -5 l 6 5 l -6 5',style:'stroke:#9FB6C1;stroke-width:2.2px;fill:none'},mapSv);
+      }
+    });
+    el('path',{d:'M 900 48 V 78 H 70 V 48',style:'stroke:#C2761A;stroke-width:2px;stroke-dasharray:6 5;fill:none'},mapSv);
+    el('path',{d:'M 70 58 l -5 10 l 10 0 Z',style:'fill:#C2761A'},mapSv);
+    txt(mapSv,485,102,'证据不支持假设 → 回到“猜想与假设”重新设计','sv-note',{'text-anchor':'middle','font-size':14.6,style:'fill:#9A5B0B'});
+    INV.built = true;
+  }
+  function drawP6(){
+    buildInv();
+    var s = INV.state, c = CASES[s.cs];
+    Array.prototype.forEach.call(document.querySelectorAll('#flow .fstep'), function(f,i){
+      f.classList.toggle('on', i === s.step);
+    });
+    setSeg($('#inv-seg'), s.cs);
+    $('#inv-title').textContent = c.name;
+    $('#inv-bg').textContent = c.bg;
+    $('#inv-now').innerHTML = '<div style="font-size:13px;color:#0B5A68;letter-spacing:1px;">'+['①','②','③','④','⑤','⑥'][s.step]+' '+STEPS6[s.step].n+'</div>'
+      + '<div style="font-size:15.3px;line-height:1.75;color:#123F45;margin-top:3px;">'+c.steps[s.step]+'</div>';
+    var ex = $('#inv-extra'); ex.textContent = '';
+    if(c.extra.type === 'scatter'){ ex.style.flex = '1'; drawScatter(ex); }
+    else {
+      ex.style.flex = 'none';
+      var box = document.createElement('div');
+      box.style.cssText = 'background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.85;color:var(--c-ink2);white-space:pre-line;' + (c.extra.type==='text' ? 'font-family:serif;font-size:14.6px;' : '');
+      box.textContent = c.extra.type === 'text' ? c.extra.text : c.extra.items.map(function(x){ return '· '+x; }).join('\n');
+      ex.appendChild(box);
+      if(c.data){
+        var gd = document.createElement('div');
+        gd.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;';
+        c.data.forEach(function(t){
+          var ch = document.createElement('div');
+          ch.style.cssText = 'background:#FFF8E2;border:1px solid #EBD79B;border-radius:10px;padding:7px 10px;font-size:13.6px;line-height:1.5;color:#6B5518;text-align:center;';
+          ch.textContent = t; gd.appendChild(ch);
+        });
+        ex.appendChild(gd);
+        var mp = document.createElement('div');
+        mp.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;';
+        c.steps.forEach(function(t, k){
+          var r = document.createElement('div');
+          var on = k === s.step;
+          r.style.cssText = 'display:flex;gap:8px;padding:6px 9px;border-radius:8px;font-size:13.3px;line-height:1.5;'
+            + (on ? 'background:#E9F6F8;box-shadow:0 0 0 1px #A9D3DB inset;' : '');
+          r.innerHTML = '<b style="flex:none;width:86px;color:'+(on?'#0B5A68':'#8397A1')+';">'+['①','②','③','④','⑤','⑥'][k]+' '+['提出问题','建立猜想','制订计划','搜集证据','得出结论','表达交流'][k]+'</b>'
+            + '<span style="color:'+(on?'#123F45':'#4B6472')+';flex:1;min-width:0;text-wrap:balance;">'+t+'</span>';
+          mp.appendChild(r);
+        });
+        ex.appendChild(mp);
+      }
+    }
+    var ab = $('#inv-ask');
+    if(ab) ab.innerHTML = '<b style="letter-spacing:.5px;">这一环节可以这样问</b>　'+STEPS6[s.step].ask.map(function(q){ return '· '+q; }).join('　');
+    $('#inv-chip').textContent = STEPS6[s.step].n;
+    $('#inv-hint').textContent = '第 '+(s.step+1)+' 步：'+STEPS6[s.step].n+'——'+STEPS6[s.step].t;
+    $('#inv-step').textContent = (s.step+1)+' / 6';
+  }
+  function drawScatter(host){
+    host.style.cssText = 'flex:1;min-height:0;background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 700 380'); svg.style.cssText = 'width:100%;height:100%;display:block;';
+    host.appendChild(svg);
+    var x0 = 70, x1 = 660, y0 = 330, y1 = 26;
+    function X(v){ return x0 + (v-24)/4*(x1-x0); }
+    function Y(v){ return y0 - (v-155)/35*(y0-y1); }
+    el('rect',{x:0,y:0,width:700,height:380,style:'fill:none'},svg);
+    // 网格
+    for(var g=155; g<=190; g+=5){
+      el('line',{x1:x0,y1:Y(g),x2:x1,y2:Y(g),style:'stroke:#E8F1F5;stroke-width:1px'},svg);
+      txt(svg,x0-10,Y(g)+4,String(g),'sv-note',{'text-anchor':'end','font-size':13});
+    }
+    for(var gx=24; gx<=28; gx+=1){
+      el('line',{x1:X(gx),y1:y1,x2:X(gx),y2:y0,style:'stroke:#E8F1F5;stroke-width:1px'},svg);
+      txt(svg,X(gx),y0+20,String(gx),'sv-note',{'text-anchor':'middle','font-size':13});
+    }
+    el('line',{x1:x0,y1:y0,x2:x1,y2:y0,style:'stroke:#9FB6C1;stroke-width:2px'},svg);
+    el('line',{x1:x0,y1:y0,x2:x0,y2:y1,style:'stroke:#9FB6C1;stroke-width:2px'},svg);
+    txt(svg,(x0+x1)/2,y0+48,'脚印长度 / cm','sv-label',{'text-anchor':'middle','font-size':14});
+    txt(svg,x0-46,(y0+y1)/2,'身高 / cm','sv-label',{'transform':'rotate(-90 '+(x0-46)+' '+((y0+y1)/2)+')','text-anchor':'middle','font-size':14});
+    var pts = [[24.5,160],[25.0,166],[25.4,168],[25.9,172],[26.3,175],[26.8,178],[27.2,181],[27.5,183]];
+    // 拟合线
+    el('line',{x1:X(24.4),y1:Y(159.6),x2:X(27.8),y2:Y(182.9),style:'stroke:#B97213;stroke-width:2.5px;stroke-dasharray:8 6'},svg);
+    pts.forEach(function(p){
+      el('circle',{cx:X(p[0]),cy:Y(p[1]),r:7,style:'fill:#16909F;stroke:#fff;stroke-width:2px'},svg);
+    });
+    txt(svg,X(26.9),Y(163),'大致成一条直线','sv-note',{'font-size':14,'text-anchor':'start','fill':'#9A5B0B'});
+    txt(svg,X(24.2),Y(188),'8 组测量数据','sv-label',{'font-size':14,'text-anchor':'start'});
+  }
+  $('#flow').addEventListener('click',function(e){
+    var f = e.target.closest('.fstep'); if(!f) return;
+    INV.state.step = +f.dataset.i; drawP6();
+  });
+  $('#inv-seg').addEventListener('click',function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    INV.state.cs = +b.dataset.v; drawP6();
+  });
+  $('#inv-prev').addEventListener('click',function(){ INV.state.step = Math.max(0,INV.state.step-1); drawP6(); });
+  $('#inv-next').addEventListener('click',function(){ INV.state.step = Math.min(5,INV.state.step+1); drawP6(); });
+  $('#inv-reset').addEventListener('click',function(){ INV.state.step = 0; INV.state.cs = 0; drawP6(); });

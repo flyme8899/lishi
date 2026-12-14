@@ -1,0 +1,54 @@
+      <!-- ================= P4 地球公转 ================= -->
+      <section class="page" id="p4">
+        <div class="bar">
+          <span class="mark"></span><h2>地球的公转：四季从哪里来</h2>
+          <span class="desc">地轴倾斜着绕太阳公转，太阳直射点在南北回归线之间往返</span>
+          <div class="acts"><span class="chip">第 2 节 · 二、三</span><span class="chip accent">3D 轨道</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.52fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>公转轨道与太阳直射点</h3><span class="sub" id="p4-read">6 月 22 日 · 直射 23.5°N</span></div>
+            <div class="stage"><canvas id="p4-cv"></canvas></div>
+            <div class="ctrl" style="height:72px;">
+              <div class="seg" id="p4-jq"><span class="lb">节气</span>
+                <button data-v="80">春分</button><button data-v="172" class="on">夏至</button><button data-v="266">秋分</button><button data-v="355">冬至</button>
+              </div>
+              <div class="slider"><span>日期</span><input type="range" id="p4-day" min="1" max="365" step="1" value="172"><span class="val" id="p4-dayv">6.22</span></div>
+              <button class="btn" id="p4-play">公转</button>
+            </div>
+            <div class="foot">轨道形状与天体大小已按教学需要调整；地轴始终倾斜 23.5°，北端指向北极星附近。</div>
+          </div>
+          <div class="grid" style="grid-template-rows:auto auto 1fr;gap:14px;">
+            <div class="card">
+              <div class="card-head"><h3>公转的基本数据</h3></div>
+              <div class="card-body" style="gap:6px;">
+                <table class="kv">
+                  <tr><th style="width:32%;">中心</th><td>太阳</td></tr>
+                  <tr><th>方向</th><td>自西向东（与自转同向）</td></tr>
+                  <tr><th>周期</th><td>约 365 天，即一年</td></tr>
+                  <tr><th>姿态</th><td>地轴倾斜，与轨道面夹角 66.5°</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>二分二至（北半球）</h3></div>
+              <div class="card-body" style="gap:6px;">
+                <table class="kv">
+                  <tr><th style="width:24%;">节气</th><th style="width:26%;">日期</th><th>太阳直射</th></tr>
+                  <tr><td>春分</td><td>3 月 21 日前后</td><td>赤道（0°）</td></tr>
+                  <tr><td>夏至</td><td>6 月 22 日前后</td><td>北回归线（23.5°N）</td></tr>
+                  <tr><td>秋分</td><td>9 月 23 日前后</td><td>赤道（0°）</td></tr>
+                  <tr><td>冬至</td><td>12 月 22 日前后</td><td>南回归线（23.5°S）</td></tr>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>为什么会有四季与杆影变化</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <p style="margin:0;font-size:15.8px;line-height:1.78;color:var(--c-ink2);">同样一束太阳光，<b>斜射</b>时分布到更大的地表面积，单位面积得到的太阳辐射比<b>直射</b>时少。地球倾斜着公转，各地太阳高度和日照时间随季节变化，于是有了四季。</p>
+                <div class="case"><b>杆影</b><span>一天中日出日落时杆影长、正午最短；一年中北半球中纬度正午杆影夏至最短、冬至最长。杆影方向与太阳方位相反。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

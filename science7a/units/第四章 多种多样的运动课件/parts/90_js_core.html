@@ -1,0 +1,89 @@
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n = document.createElementNS(SVGNS,tag);
+    for(var k in attrs){ if(attrs[k]!==undefined && attrs[k]!==null) n.setAttribute(k,attrs[k]); }
+    if(parent) parent.appendChild(n); return n;
+  }
+  function txt(parent,x,y,s,cls,attrs){
+    var n = el('text',Object.assign({x:x,y:y},attrs||{}),parent);
+    if(cls) n.setAttribute('class',cls);
+    n.textContent = s; return n;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
+  function round(v,step){ return Math.round(v/step)*step; }
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  }
+  function setSeg(box,value){
+    $$('button',box).forEach(function(b){
+      var v = b.dataset.v;
+      b.classList.toggle('on', v !== undefined && String(v) === String(value));
+    });
+  }
+
+  /* ================= 画布缩放 ================= */
+  function fitCanvas(){
+    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale('+s+')';
+    c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
+    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+  }
+  window.addEventListener('resize',fitCanvas); fitCanvas();
+
+  /* ================= 考点 ================= */
+var KP = {
+    0:{t:'第四章 学习地图',s:'四节 · 一条主线：运动',h:'<div class="kp-item"><b>一条主线</b><p>从<strong>最简单的机械运动</strong>出发（参照物 → 速度），把眼光抬向天空看<strong>地球的自转与公转</strong>，再放到<strong>日、地、月三者的相对运动</strong>（光的直线传播 → 日食月食），最后回到脚下，看<strong>板块的缓慢运动</strong>如何塑造山脉、裂谷与火山地震。</p></div><div class="kp-item"><b>四节内容</b><p>第1节 机械运动；第2节 地球的转动；第3节 日地月的相对运动；第4节 地球板块的缓慢运动。</p></div><div class="kp-item"><b>共同的科学方法</b><p>运动的描述都离不开<strong>参照物</strong>与<strong>相对性</strong>：说“快”要说相对于谁、在多长时间内走了多远；说“东升西落”要先分清是太阳动还是地球转。</p></div>'},
+    1:{t:'参照物与运动的相对性',s:'第1节 · 一',h:'<div class="kp-item"><b>机械运动</b><p>物体<strong>空间位置随时间</strong>发生变化的过程，叫机械运动。它是自然界中最简单、最基本的运动形式。</p></div><div class="kp-item"><b>参照物</b><p>判断一个物体是运动还是静止，先要选定一个<strong>标准物体</strong>作为参照，这个被选作标准的物体叫参照物。物体相对于参照物位置<strong>改变</strong>→运动；位置<strong>不变</strong>→静止。</p></div><div class="kp-item"><b>三条要点</b><p>① 参照物可以任意选，但<strong>不能选研究对象本身</strong>；② 选不同参照物，结论可能不同；③ 不特别说明时，默认以<strong>地面</strong>为参照物。</p></div><div class="kp-item"><b>运动的相对性</b><p>空中加油时，以受油机为参照物，加油机是<strong>静止</strong>的；以地面为参照物，两机都在高速飞行。空间交会对接（神舟八号与天宫一号，2011 年；天舟五号 2 小时快速交会）也是同样的道理。</p></div>'},
+    2:{t:'速度',s:'第1节 · 二、三',h:'<div class="kp-item"><b>比较快慢的两种方法</b><p>相同时间比<strong>路程</strong>，路程长者快；相同路程比<strong>时间</strong>，时间短者快。要完整描述快慢，必须同时考虑路程和时间。</p></div><div class="kp-item"><b>速度</b><p>路程与时间之比叫速度：<strong>υ＝s/t</strong>。数值上等于物体<strong>单位时间</strong>内通过的路程。国际单位 <strong>m/s</strong>，常用 km/h，<strong>1 m/s＝3.6 km/h</strong>。</p></div><div class="kp-item"><b>例题（羚羊与汽车）</b><p>羚羊 20 m/s；汽车 30 km/h＝30×1000 m÷3600 s≈8.33 m/s。因为 20＞8.33，所以羚羊快。也可把羚羊换算成 72 km/h 再比。</p></div><div class="kp-item"><b>匀速与变速</b><p>沿直线运动且<strong>相等时间内路程相等</strong>（速度不变）→匀速直线运动；相等时间内路程不等→变速直线运动。s-t 图像是<strong>过原点的倾斜直线</strong>表示匀速，直线越陡速度越大。</p></div>'},
+    3:{t:'地球的自转',s:'第2节 · 一',h:'<div class="kp-item"><b>自转</b><p>地球绕<strong>地轴</strong>不停地旋转。地轴是假想轴，北端指向<strong>北极星</strong>附近。方向<strong>自西向东</strong>；从北极上空看呈<strong>逆时针</strong>；周期 <strong>23 小时 56 分 4 秒</strong>。</p></div><div class="kp-item"><b>昼夜交替</b><p>太阳光只照亮地球的一半：被照亮的一半是<strong>昼半球</strong>，另一半是<strong>夜半球</strong>，分界线叫<strong>晨昏线</strong>。地球自西向东转，昼夜不断更替，周期约 <strong>24 小时</strong>（一天）。</p></div><div class="kp-item"><b>晨线昏线判读</b><p>顺着自转方向，由夜进入昼的是<strong>晨线</strong>（日出），由昼进入夜的是<strong>昏线</strong>（日落）。俯视图中“左夜右昼、自西向东”即可判断。</p></div><div class="kp-item"><b>时区与北京时间</b><p>全球按经度每 <strong>15°</strong> 划一个时区，共 24 个时区，相邻时区相差 <strong>1 小时</strong>，东边早西边晚。我国统一采用东八区区时，即<strong>北京时间</strong>。例：杭州 9 月 23 日 20:00 开幕，伦敦（中时区）为同日 <strong>12:00</strong>。</p></div>'},
+    4:{t:'地球的公转与四季',s:'第2节 · 二、三',h:'<div class="kp-item"><b>公转</b><p>地球沿近似圆形的轨道绕太阳转动，方向<strong>自西向东</strong>，周期约 <strong>365 天</strong>（一年）。地轴倾斜且北端始终指向北极星，地轴与公转轨道面夹角 <strong>66.5°</strong>（与轨道面垂线夹角 23.5°）。</p></div><div class="kp-item"><b>二分二至（北半球）</b><p>春分 3 月 21 日前后，太阳直射<strong>赤道</strong>；夏至 6 月 22 日前后，直射<strong>北回归线</strong>（23.5°N）；秋分 9 月 23 日前后，直射赤道；冬至 12 月 22 日前后，直射<strong>南回归线</strong>。直射点在南北回归线之间往返移动。</p></div><div class="kp-item"><b>四季成因</b><p>地球以倾斜姿态公转 → 各地<strong>太阳高度</strong>和<strong>日照时间</strong>随季节变化 → 单位面积获得的太阳辐射不同 → 四季更替。斜射时同样一束光分布到更大面积，单位面积得到的能量更少。</p></div><div class="kp-item"><b>正午太阳高度与杆影</b><p>一天中，日出、日落时杆影长，<strong>正午</strong>杆影最短；一年中正午杆影长短也在变化（夏至最短、冬至最长，北半球中纬度）。杆影方向与太阳方位相反。</p></div>'},
+    5:{t:'光的直线传播',s:'第3节 · 一',h:'<div class="kp-item"><b>光的直线传播</b><p>光在<strong>同一种均匀介质</strong>中沿直线传播。用带箭头的直线表示光的传播路径和方向，叫<strong>光线</strong>。影子、日食月食、小孔成像都是它的证据。</p></div><div class="kp-item"><b>小孔成像</b><p>墨翟（墨子）最早做小孔成像实验。像是<strong>倒立</strong>的实像，形状与<strong>孔的形状无关</strong>，只与物体形状有关；像的大小由物体到孔、孔到屏的距离决定：屏越远像越大。</p></div><div class="kp-item"><b>光速</b><p>光在真空中传播最快，<strong>c＝3×10⁸ m/s</strong>；空气中接近真空中的速度；水中约为真空中的 <strong>3/4</strong>；玻璃中更小。光年是长度（距离）单位。</p></div>'},
+    6:{t:'日食与月食',s:'第3节 · 二、三、四',h:'<div class="kp-item"><b>月球运动</b><p>月球不发光，反射太阳光；它绕地轴自转的同时绕地球公转，<strong>自转与公转周期相同</strong>，所以总是同一面（正面）朝向地球。</p></div><div class="kp-item"><b>日食</b><p>月球运行到<strong>太阳与地球之间</strong>，三者近似成一直线，月球挡住太阳光。发生在<strong>新月（初一）</strong>。本影区看到<strong>日全食</strong>，伪本影区看到<strong>日环食</strong>，半影区看到<strong>日偏食</strong>。</p></div><div class="kp-item"><b>月食</b><p>地球运行到<strong>太阳与月球之间</strong>，月球进入地球的影子。发生在<strong>满月（十五前后）</strong>。月球全部进入本影→<strong>月全食</strong>；部分进入本影→<strong>月偏食</strong>。因地球大气折射，月全食时月面呈暗弱的<strong>古铜色</strong>。</p></div><div class="kp-item"><b>为什么不是每月都有</b><p>月球轨道面（白道面）与地球轨道面（黄道面）有约 5° 的夹角，大多数月份朔望时三者并不严格共线，所以日食、月食不是每月都发生。</p></div>'},
+    7:{t:'地球板块的缓慢运动',s:'第4节 · 一、二、三',h:'<div class="kp-item"><b>大陆漂移学说</b><p>1912 年德国地球物理学家<strong>魏格纳</strong>提出：所有大陆曾经连成一片（<strong>泛大陆</strong>，约 3 亿年前），后来分裂、漂移成现在的样子。证据：非洲西海岸与南美洲东海岸轮廓吻合；地层、岩石构造遥相呼应；<strong>舌羊齿</strong>化石广泛分布；古气候证据。</p></div><div class="kp-item"><b>海底扩张学说</b><p>1960—1962 年<strong>赫斯</strong>等研究大洋中脊：越远离中脊，洋底岩石年龄越<strong>老</strong>；热的熔岩不断上涌，把老洋壳向两侧推开，洋壳像“传送带”一样运动。</p></div><div class="kp-item"><b>板块构造学说</b><p>岩石圈由<strong>六大板块</strong>拼合而成，漂浮在<strong>软流层</strong>上，不断碰撞与张裂。碰撞挤压→巨大山脉（<strong>喜马拉雅山脉</strong>）；张裂→裂谷与海洋（<strong>东非大裂谷、大西洋</strong>）。海岭、海沟、巨大山脉是板块分界线。</p></div><div class="kp-item"><b>火山与地震</b><p>板块碰撞和张裂产生火山活动与地震，因此它们集中分布在<strong>板块交界处</strong>。板块运动很慢，有的每年仅几毫米，人感觉不到，但长时间累积会大幅改变地表。</p></div>'},
+    8:{t:'学习评价',s:'8 题 · 即时反馈',h:'<div class="kp-item"><b>考查点</b><p>参照物与运动的相对性、速度公式与单位换算、s-t 图像判读、地球自转方向与昼夜交替、二分二至与四季成因、光的直线传播与小孔成像、日食月食的成因与类型、大陆漂移与板块构造。</p></div><div class="kp-item"><b>用法</b><p>点选项即时判对错并给理由；答完看总分，点“再做一次”重来。</p></div>'}
+  };
+  function setKP(i){
+    var k = KP[i] || KP[0];
+    $('#kp-title').textContent = k.t;
+    $('#kp-sub').textContent = k.s;
+    $('#kp-body').innerHTML = k.h;
+  }
+
+  var cur = 0, TOTAL = 9;
+  function go(i){
+    i = Math.max(0, Math.min(TOTAL-1,i)); cur = i;
+    $$('.page').forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    $$('#tabs button').forEach(function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+    var _lb=document.getElementById('p4-photo'); if(_lb) _lb.hidden=true;
+    $('#pager').textContent = String(i+1).padStart(2,'0') + ' / 09';
+    setKP(i);
+    $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on');
+    for(var k=1;k<=8;k++){ var f=window['drawP'+k]; if(k===i && typeof f==='function') f(); }
+  }
+  $$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ go(+b.dataset.i); }); });
+  $('#prev').addEventListener('click',function(){ go(cur-1); });
+  $('#next').addEventListener('click',function(){ go(cur+1); });
+  $('#kp-toggle').addEventListener('click',function(){
+    $('#kp-panel').classList.toggle('open'); this.classList.toggle('on');
+  });
+  $('#kp-close').addEventListener('click',function(){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); });
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    if(e.key==='Escape'){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); }
+  });
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(b) go(+b.dataset.go);
+  });
+  setKP(0);

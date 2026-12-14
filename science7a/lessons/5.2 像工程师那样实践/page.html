@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.2 像工程师那样实践 · 单课时课件</title>
+<style>/*@inline base.css*/</style>
+<style>
+  :root{
+    --c-ink:#122A36; --c-ink2:#4B6472; --c-ink3:#8397A1;
+    --c-card:#FFFFFF; --c-soft:#F5FAFC; --c-line:#DCE8EE; --c-line2:#BED4DE;
+    --c-teal:#0E6E7E; --c-teal2:#16909F; --c-teal-soft:#E1F1F4;
+    --c-blue:#2A6BA8; --c-blue-soft:#E7F0F9;
+    --c-amber:#B97213; --c-amber-soft:#FCF1DC;
+    --c-red:#B23A2C; --c-red-soft:#FBE7E3;
+    --c-green:#2C8355; --c-green-soft:#E3F2EA;
+    --c-violet:#5B4F9E;
+    --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --num:"DIN Alternate","Bahnschrift","Georgia","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{font-family:var(--font-sans);color:var(--c-ink);background:#08151B;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;color:inherit;}
+  #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1A3B47 0,#08151B 72%);}
+  #canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+    background:linear-gradient(165deg,#F9FDFE 0%,#EEF7FA 48%,#DFEEF5 100%);
+    box-shadow:0 30px 90px rgba(0,0,0,.55);}
+  #canvas::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 10% 6%,rgba(255,255,255,.8),transparent 36%),
+               radial-gradient(circle at 90% 92%,rgba(22,144,159,.12),transparent 44%);}
+
+  /* ========== 顶栏 ========== */
+  .nav{position:relative;z-index:6;height:78px;display:flex;align-items:center;gap:16px;padding:0 24px;
+    background:linear-gradient(180deg,#123340,#0B222C);color:#EAF4F7;border-bottom:1px solid rgba(22,144,159,.35);}
+  .brand{display:flex;align-items:center;gap:12px;flex:none;}
+  .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-size:22px;font-weight:700;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);}
+  .brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;}
+  .brand small{display:block;margin-top:3px;color:#8FB3BF;font-size:11.3px;letter-spacing:2.4px;}
+  .tabs{display:flex;gap:2px;margin-left:10px;}
+  .tabs button{border:0;background:transparent;color:#9FBFC9;font-size:16.2px;padding:9px 13px;border-radius:8px;
+    cursor:pointer;white-space:nowrap;transition:.16s;}
+  .tabs button:hover{background:rgba(255,255,255,.08);color:#E6F3F6;}
+  .tabs button.on{background:linear-gradient(180deg,#1FA6B7,#148592);color:#fff;font-weight:700;
+    box-shadow:0 4px 14px rgba(31,166,183,.3);}
+  .pager{margin-left:auto;display:flex;align-items:center;gap:8px;color:#8FB3BF;font-size:13px;letter-spacing:1px;}
+  .pager button{border:1px solid rgba(22,144,159,.4);background:rgba(255,255,255,.05);color:#E4F1F5;
+    border-radius:8px;min-width:32px;height:32px;cursor:pointer;font-size:17.3px;line-height:1;}
+  .pager button:hover{background:rgba(22,144,159,.28);}
+  #kp-toggle{font-size:14px;padding:0 14px;letter-spacing:1px;}
+  #kp-toggle.on{background:#B97213;border-color:#B97213;color:#fff;}
+
+  /* ========== 页面骨架 ========== */
+  .page{position:absolute;left:0;right:0;top:78px;bottom:0;z-index:2;display:none;flex-direction:column;
+    gap:10px;padding:14px 26px 18px;}
+  .page.on{display:flex;}
+  .bar{height:48px;flex:none;display:flex;align-items:center;gap:12px;}
+  .bar .mark{width:5px;height:26px;background:linear-gradient(180deg,#1FB3C4,#0E6E7E);border-radius:3px;flex:none;}
+  .bar h2{margin:0;font-size:29px;line-height:1;font-weight:700;letter-spacing:.6px;}
+  .bar .desc{font-size:15.1px;color:var(--c-ink2);letter-spacing:.2px;}
+  .bar .acts{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c-line);background:rgba(255,255,255,.72);
+    color:var(--c-ink2);font-size:14px;padding:7px 13px;border-radius:20px;white-space:nowrap;}
+  .chip b{color:var(--c-teal);font-weight:700;}
+  .read{display:flex;align-items:baseline;gap:8px;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;
+    padding:6px 16px;box-shadow:0 2px 8px rgba(180,140,40,.1);}
+  .read .rn{font-size:14px;color:#8A6A20;}
+  .read b{font-family:var(--num);font-size:27px;line-height:1.05;color:#7A4E00;font-weight:700;letter-spacing:.5px;}
+  .read b em{font-style:normal;background:#FFE79B;border-radius:4px;padding:0 2px;}
+  .read .ru{font-size:16.2px;color:#8A6A20;font-weight:600;}
+
+  .grid{flex:1;min-height:0;display:grid;gap:16px;}
+  .card{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--c-card);
+    border:1px solid var(--c-line);border-radius:16px;box-shadow:0 10px 28px rgba(18,52,70,.08);}
+  .card-head{height:46px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;
+    border-bottom:1px solid #EEF5F8;background:linear-gradient(180deg,#FFFFFF,#FBFDFE);}
+  .card-head h3{margin:0;font-size:17.5px;font-weight:700;letter-spacing:.4px;}
+  .card-head .sub{margin-left:auto;font-size:13px;color:var(--c-ink3);letter-spacing:.3px;}
+  .card-body{flex:1;min-height:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;}
+  .stage{flex:1;min-height:0;padding:6px 10px 8px;display:flex;}
+  .stage svg{width:100%;height:100%;display:block;}
+  .stage canvas{width:100%;height:100%;display:block;outline:none;}
+  .foot{flex:none;padding:6px 18px 10px;font-size:13.5px;line-height:1.6;color:var(--c-ink3);}
+  .card.spot{box-shadow:0 0 0 3px #F0C24B,0 10px 28px rgba(18,52,70,.12);}
+  .chip.accent{border-color:#F0C24B;background:#FFF8E2;color:#8A6A20;}
+  .chip.accent b{color:#8A6A20;}
+
+  /* ========== 控件行 ========== */
+  .ctrl{height:78px;flex:none;display:flex;align-items:center;gap:16px;padding:0 4px;}
+  .seg{display:inline-flex;align-items:center;background:#E7F0F4;border-radius:12px;padding:4px;gap:4px;}
+  .seg .lb{font-size:14px;color:var(--c-ink2);padding:0 8px;}
+  .seg button{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-size:16.7px;color:var(--c-ink2);
+    cursor:pointer;white-space:nowrap;transition:.15s;}
+  .seg button.on{background:#fff;color:var(--c-teal);font-weight:700;box-shadow:0 2px 8px rgba(15,70,90,.14);}
+  .slider{display:flex;align-items:center;gap:12px;font-size:16.2px;color:var(--c-ink2);}
+  .slider input[type=range]{width:250px;accent-color:var(--c-teal2);}
+  .slider .val{font-family:var(--num);font-size:19px;color:var(--c-ink);min-width:56px;text-align:right;}
+  .btn{border:1px solid var(--c-line2);background:#fff;border-radius:10px;padding:10px 16px;font-size:16.2px;
+    cursor:pointer;color:var(--c-ink);white-space:nowrap;}
+  .btn:hover{background:var(--c-teal-soft);border-color:var(--c-teal2);}
+  .btn.primary{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:600;}
+  .btn.primary:hover{background:#0B5D6B;}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .stepbox{display:flex;align-items:center;gap:10px;}
+  .stepbox .num{font-family:var(--num);font-size:16.2px;color:var(--c-ink2);letter-spacing:1px;min-width:52px;text-align:center;}
+  .hint{font-size:16.2px;color:var(--c-teal);background:var(--c-teal-soft);border:1px dashed #A9D3DB;
+    border-radius:10px;padding:9px 14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  /* ========== 考点面板 ========== */
+  #kp-panel{position:absolute;z-index:8;top:78px;right:0;bottom:0;width:560px;transform:translateX(100%);
+    transition:transform .25s ease;background:#FFFDF6;border-left:1px solid #E4D3A8;
+    box-shadow:-16px 0 40px rgba(20,40,50,.18);display:flex;flex-direction:column;}
+  #kp-panel.open{transform:none;}
+  #kp-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid #EFE2BF;}
+  #kp-head b{font-size:18px;}
+  #kp-head span{font-size:13px;color:var(--c-ink3);}
+  #kp-head button{margin-left:auto;border:0;background:#F0E7CE;border-radius:8px;width:32px;height:32px;
+    font-size:17.3px;cursor:pointer;}
+  #kp-body{flex:1;overflow:auto;padding:14px 20px 24px;font-size:15.7px;line-height:1.85;color:var(--c-ink2);}
+  #kp-body .kp-item{margin-bottom:14px;}
+  #kp-body .kp-item b{display:inline-block;color:#8A5A00;background:#FBEBC4;border-radius:5px;
+    padding:1px 8px;font-size:14px;margin-bottom:4px;}
+  #kp-body p{margin:0;}
+  #kp-body strong{color:var(--c-red);}
+
+  /* ========== SVG 文字 ========== */
+  .sv-title{font-size:24px;font-weight:700;fill:var(--c-ink);}
+  .sv-label{font-size:20px;font-weight:600;fill:var(--c-ink);}
+  .sv-num{font-family:var(--num);font-size:23px;font-weight:700;fill:var(--c-ink);}
+  .sv-note{font-size:17.3px;fill:var(--c-ink3);}
+  .sv-tick{font-family:var(--num);font-size:17.3px;fill:var(--c-ink2);}
+  .sv-pill{font-size:17.3px;font-weight:600;fill:var(--c-teal);}
+  .on-dark{fill:#EAF4F7;}
+
+  .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:9;opacity:0;
+    background:rgba(12,42,54,.92);color:#F0F9FB;font-size:16.2px;padding:10px 20px;border-radius:22px;
+    transition:.22s;pointer-events:none;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  /* ========== 现象照片 ========== */
+  .ph{position:relative;display:block;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;
+    background:#0E2B36;cursor:pointer;height:168px;}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s;}
+  .ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font-size:15.7px;font-weight:600;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.82),transparent);text-align:left;}
+  .ph:hover img{transform:scale(1.04);}
+  .ph.on{border-color:var(--c-teal2);box-shadow:0 0 0 3px rgba(22,144,159,.18);}
+  .ph.on span{background:linear-gradient(0deg,rgba(8,84,96,.9),transparent);}
+  .case{flex:1;min-width:0;background:#F7FBFC;border:1px solid var(--c-line);border-left:3px solid var(--c-teal2);
+    border-radius:10px;padding:8px 12px;}
+  .case > b{display:block;font-size:14px;color:var(--c-teal);margin-bottom:3px;}
+  .case span b,.case p b{display:inline;font-size:inherit;color:inherit;margin:0;font-weight:700;}
+  .case span{font-size:13.5px;line-height:1.62;color:var(--c-ink2);display:block;}
+  /* ========== 第二章新增 ========== */
+  .mtab{display:flex;flex-wrap:wrap;gap:6px;}
+  .mtab button{border:1px solid var(--c-line);background:#fff;border-radius:9px;padding:7px 13px;font-size:15.1px;
+    color:var(--c-ink2);cursor:pointer;white-space:nowrap;}
+  .mtab button:hover{border-color:var(--c-teal2);color:var(--c-teal);}
+  .mtab button.on{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:700;
+    box-shadow:0 3px 10px rgba(14,110,126,.24);}
+  .mtab button.mini{padding:5px 10px;font-size:14px;}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .strip figure{margin:0;border-radius:10px;overflow:hidden;background:#0E2B36;position:relative;height:118px;}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;}
+  .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:13.5px;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.85),transparent);}
+  table.kv{width:100%;border-collapse:collapse;font-size:14.6px;}
+  table.kv th,table.kv td{border-bottom:1px solid #EDF4F7;padding:6px 8px;text-align:left;color:var(--c-ink2);}
+  table.kv th{color:var(--c-ink3);font-weight:600;font-size:13.5px;background:#FAFCFD;}
+  table.kv td b{color:var(--c-ink);}
+  table.kv tr.hi td{background:#F1FAFB;color:#0B5A68;font-weight:600;}
+  .tagline{display:flex;gap:8px;flex-wrap:wrap;}
+  .tagline span{border-radius:8px;padding:4px 10px;font-size:13.8px;background:var(--c-teal-soft);color:#0B5A68;}
+  .tagline span.warn{background:#FBE7E3;color:#8E2A1E;}
+  .tagline span.gold{background:#FCF1DC;color:#8A5A00;}
+  .dotlist{margin:0;padding-left:18px;font-size:14.6px;line-height:1.85;color:var(--c-ink2);}
+  .dotlist b{color:var(--c-ink);}
+
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+
+<style>
+  .cover-hero{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;
+    background:#0E2C38;box-shadow:0 14px 40px rgba(10,40,52,.28);}
+  .cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+  .cover-hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,30,42,.92) 22%,rgba(8,30,42,.55) 62%,rgba(8,30,42,.25));}
+  .cover-hero .ct{position:absolute;left:56px;top:52px;right:56px;color:#EAF6FA;}
+  .cover-hero .kicker{font-size:16px;letter-spacing:4px;color:#7FD0DE;}
+  .cover-hero h1{margin:14px 0 10px;font-size:62px;line-height:1.12;font-weight:800;letter-spacing:2px;}
+  .cover-hero h1 em{font-style:normal;color:#FFD98A;}
+  .cover-hero .sub{font-size:21px;color:#B9D6E0;letter-spacing:.6px;}
+  .cover-hero .qs{position:absolute;left:56px;bottom:46px;display:flex;gap:12px;flex-wrap:wrap;max-width:1180px;}
+  .cover-hero .qs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#EAF6FA;
+    font-size:16px;padding:9px 16px;border-radius:22px;backdrop-filter:blur(3px);}
+  .goallist{display:flex;flex-direction:column;gap:14px;}
+  .goallist .g{display:flex;gap:14px;align-items:flex-start;background:#F7FBFC;border:1px solid var(--c-line);
+    border-radius:12px;padding:14px 16px;}
+  .goallist .g .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-family:var(--num);font-size:17px;}
+  .goallist .g b{display:block;font-size:16.5px;margin-bottom:3px;}
+  .goallist .g p{margin:0;font-size:14.6px;line-height:1.7;color:var(--c-ink2);}
+  .flowlist{display:flex;flex-direction:column;gap:10px;}
+  .flowlist .f{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--c-line);
+    border-left:4px solid var(--c-teal2);border-radius:10px;padding:11px 14px;font-size:15.4px;}
+  .flowlist .f b{color:var(--c-teal);flex:none;font-family:var(--num);}
+  .numlist{counter-reset:n;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .numlist li{counter-increment:n;position:relative;padding-left:34px;font-size:15.2px;line-height:1.72;color:var(--c-ink2);}
+  .numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;
+    background:var(--c-teal-soft);color:var(--c-teal);font-size:13px;font-weight:700;display:grid;place-items:center;}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15.2px;line-height:1.7;}
+  .kv dt{color:var(--c-ink3);}
+  .kv dd{margin:0;color:var(--c-ink);}
+  .bigformula{font-family:var(--num);font-size:30px;color:var(--c-teal);letter-spacing:1px;line-height:1.5;}
+  .quiz{display:flex;flex-direction:column;gap:12px;}
+  .quiz .q{background:#fff;border:1px solid var(--c-line);border-radius:12px;padding:13px 16px;}
+  .quiz .q p{margin:0 0 9px;font-size:15.6px;font-weight:600;}
+  .quiz .opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .quiz .opts button{border:1px solid var(--c-line2);background:#fff;border-radius:9px;padding:8px 14px;
+    font-size:14.6px;cursor:pointer;}
+  .quiz .opts button.ok{background:var(--c-green-soft);border-color:var(--c-green);color:var(--c-green);font-weight:700;}
+  .quiz .opts button.no{background:var(--c-red-soft);border-color:var(--c-red);color:var(--c-red);}
+  .quiz .ans{margin-top:8px;font-size:14px;color:var(--c-ink2);display:none;}
+  .quiz .ans.on{display:block;}
+  .rulerbox{background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;padding:14px 16px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chips span{background:var(--c-teal-soft);color:#0B5D6B;font-size:14.4px;padding:5px 12px;border-radius:16px;}
+  .candlewrap{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
+  .candlewrap svg{width:100%;height:100%;}
+
+  .ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#DDEBF0;display:flex;height:100%;min-height:0;align-self:stretch;}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;font-size:14px;color:#fff;
+    background:linear-gradient(0deg,rgba(8,30,42,.85),rgba(8,30,42,0));}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.6px;}
+  .tbl th,.tbl td{border:1px solid var(--c-line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62;}
+  .tbl th{background:#F1F8FA;font-weight:700;color:var(--c-ink);white-space:nowrap;}
+  .tbl td em{font-style:normal;color:var(--c-teal);font-weight:600;}
+  .callout{border-radius:11px;padding:11px 14px;font-size:15px;line-height:1.72;
+    background:#FFF8E2;border:1px solid #EBD79B;color:#6B4E0E;}
+  .callout b{color:#8A5A00;}
+  .callout.blue{background:var(--c-blue-soft);border-color:#BBD3E9;color:#1E4E79;}
+  .callout.blue b{color:#164168;}
+  .callout.green{background:var(--c-green-soft);border-color:#B7DCC6;color:#1F5C3C;}
+  .callout.green b{color:#17492F;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .duo{display:flex;gap:14px;align-items:stretch;}
+  .duo .box{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:13px 15px;}
+  .duo .box b{display:block;font-size:15.6px;margin-bottom:6px;color:var(--c-teal);}
+  .duo .box p{margin:0;font-size:14.4px;line-height:1.7;color:var(--c-ink2);}
+  .mini{font-size:13.6px;color:var(--c-ink3);line-height:1.6;}
+  .big-q{font-size:19px;line-height:1.66;color:var(--c-ink);font-weight:600;}
+  .big-q em{font-style:normal;color:var(--c-teal);border-bottom:3px solid #BEE3E9;padding-bottom:2px;}
+  .stat{display:flex;gap:18px;}
+  .stat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 14px;text-align:center;}
+  .stat .s .n{font-family:var(--num);font-size:34px;color:var(--c-teal);line-height:1.1;}
+  .stat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:4px;line-height:1.5;}
+  .stepc{text-align:left;border:1px solid var(--c-line);background:#fff;border-radius:11px;
+    padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:.15s;}
+  .stepc b{font-size:18px;color:var(--c-ink);}
+  .stepc span{font-size:15px;color:var(--c-ink2);line-height:1.6;}
+  .stepc:hover{border-color:var(--c-line2);background:#F8FCFD;}
+  .stepc.on{border-color:var(--c-teal2);background:var(--c-teal-soft);box-shadow:0 3px 12px rgba(14,110,126,.14);}
+  .stepc.on b{color:var(--c-teal);}
+  .flame{transition:opacity .5s;}
+  /* 撑满辅助：让内容块按比例吃满卡片高度，避免下半页成片空白 */
+  .flowlist.grow{flex:1;min-height:0;gap:10px;justify-content:space-between;}
+  .flowlist.grow .f{flex:none;align-items:center;font-size:16.4px;line-height:1.78;padding:13px 16px;}
+  .flowlist.grow .f span{line-height:1.8;}
+  .goallist.grow{flex:1;justify-content:space-between;}
+  .goallist.grow .g{flex:none;}
+  .tblw{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .tblw .tbl{height:100%;font-size:15.4px;}
+  .tblw .tbl td{padding:10px 12px;vertical-align:middle;}
+  .tblw .tbl th{vertical-align:middle;}
+  .quiz.grow{flex:1;min-height:0;gap:12px;justify-content:space-between;}
+  .quiz.grow .q{flex:none;padding:16px 18px;}
+  .quiz.grow .q p{font-size:16.4px;}
+  .quiz.grow .opts button{padding:9px 16px;font-size:15.2px;}
+  .grow{flex:1;min-height:0;}
+  .stagebox{flex:1;min-height:0;display:grid;place-items:center;background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;overflow:hidden;}
+  .stagebox svg{width:100%;height:100%;display:block;}
+  .cap{font-size:15px;color:var(--c-ink3);line-height:1.6;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hstat{display:flex;gap:12px;}
+  .hstat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 10px;text-align:center;}
+  .hstat .s .n{font-family:var(--num);font-size:30px;color:var(--c-teal);line-height:1.15;}
+  .hstat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:3px;}
+
+  /* 大卡片栅格：条目少时用 2×2 / 1×3 大卡撑满，避免长条之间大片空白 */
+  .k2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .k2.one{grid-template-columns:1fr;}
+  .kc{background:#F8FCFD;border:1px solid var(--c-line);border-radius:13px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0;overflow:hidden;}
+  .kc .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-size:15px;font-family:var(--num);}
+  .kc b{font-size:19px;color:var(--c-ink);line-height:1.4;}
+  .kc p{margin:0;font-size:16px;line-height:1.78;color:var(--c-ink2);}
+  .kc .tag{font-size:14.6px;color:var(--c-teal);}
+  .kc.hot{background:#FFF6F4;border-color:#EBC0B8;}
+  .kc.hot b{color:#B03A2E;}
+
+  .stagebox{place-items:stretch;}
+  .stagebox>svg,.stagebox>img{width:100%;height:100%;object-fit:contain;display:block;}
+
+  .ainote{position:absolute;right:28px;bottom:24px;font-size:13px;color:rgba(255,255,255,.58);letter-spacing:.08em;z-index:2;}
+  .steps{display:flex;flex-direction:column;gap:10px;}
+  .steps .st{display:flex;gap:12px;align-items:flex-start;background:#F7FBFC;border:1px solid var(--c-line);
+    border-left:4px solid #1FA7B8;border-radius:10px;padding:10px 14px;}
+  .steps .st .n{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-family:var(--num);font-size:15px;}
+  .steps .st b{font-size:16.4px;color:var(--c-ink);}
+  .steps .st p{margin:2px 0 0;font-size:14.4px;line-height:1.62;color:var(--c-ink2);}
+  .steps .st .tp{font-size:14px;line-height:1.6;color:#6E838C;margin-top:3px;}
+  .steps .st.alt{border-left-color:#E8A13A;background:#FFFAF0;}
+/*@navCSS*/
+.cvhead{position:absolute;left:0;right:0;top:0;z-index:5;height:58px;display:flex;align-items:center;gap:14px;
+  padding:0 28px;background:linear-gradient(180deg,rgba(6,26,34,.82),rgba(6,26,34,.42) 72%,rgba(6,26,34,0));
+  backdrop-filter:blur(3px);color:#EAF4F7;}
+.cvhead .cvl{font-size:14.6px;letter-spacing:1px;color:#BFD9E2;white-space:nowrap;}
+.cvhead .cvl b{color:#FFD79A;font-weight:700;}
+.cvhead .cvch{display:flex;align-items:center;gap:7px;margin-left:6px;}
+.cvhead .cvch a{text-decoration:none;font-size:13.6px;letter-spacing:.6px;color:#D7E9EF;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.08);border-radius:7px;padding:5px 9px;}
+.cvhead .cvch a:hover{background:rgba(31,166,183,.4);border-color:#7FD3E0;}
+.cvhead .cvch a.on{background:linear-gradient(180deg,#E8A13A,#CF8320);border-color:#F5C377;color:#fff;font-weight:700;}
+.cvhead .cvr{margin-left:auto;display:flex;align-items:center;gap:9px;}
+.cvhead .cvp{text-decoration:none;font-size:14px;letter-spacing:.8px;color:#EAF4F7;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.09);border-radius:8px;padding:7px 13px;white-space:nowrap;}
+.cvhead .cvp:hover{background:rgba(31,166,183,.42);border-color:#8FD8E4;}
+.cvhead .cvp.off{opacity:.42;cursor:not-allowed;}
+.cvhead .cvd{border:1px solid rgba(232,161,58,.7);background:rgba(232,161,58,.2);color:#FFDBA8;
+  border-radius:8px;padding:7px 14px;font-size:14px;letter-spacing:.8px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.cvhead .cvd:hover{background:rgba(232,161,58,.38);color:#fff;}
+#dirOverlay{position:absolute;inset:0;z-index:60;display:none;place-items:center;
+  background:radial-gradient(circle at 50% 40%,rgba(10,34,44,.82),rgba(5,20,27,.92));}
+#dirOverlay.on{display:grid;}
+.dpanel{width:1720px;max-height:960px;background:linear-gradient(168deg,#FBFEFE,#EFF8FA);
+  border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:26px 32px 22px;display:flex;flex-direction:column;gap:18px;}
+.dhead{display:flex;align-items:flex-end;gap:18px;padding-bottom:16px;border-bottom:2px solid #D6E8EE;}
+.dhead .t1{font-size:31px;font-weight:800;color:#0E4C5A;letter-spacing:.5px;}
+.dhead .t2{font-size:16px;color:#5C7783;margin-top:6px;letter-spacing:.6px;}
+.dhead .t2 b{color:#0E6E7E;}
+.dclose{margin-left:auto;border:1px solid #C9DEE6;background:#fff;color:#28505D;border-radius:9px;
+  padding:9px 18px;font-size:15.5px;cursor:pointer;white-space:nowrap;}
+.dclose:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.dch{background:#fff;border:1px solid #DCE8EE;border-radius:13px;padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+.dch .dh{font-size:15px;color:#0E6E7E;font-weight:700;letter-spacing:.6px;padding-bottom:9px;border-bottom:1px dashed #CFE2E9;}
+.dch .dh span{display:block;font-size:16.4px;color:#122A36;font-weight:700;margin-top:3px;letter-spacing:.3px;}
+.dl{display:flex;align-items:baseline;gap:9px;text-decoration:none;padding:9px 10px;border-radius:9px;
+  border:1px solid #E6F0F4;background:#F8FCFD;transition:.15s;}
+.dl:hover{background:#E8F6FA;border-color:#8FD0DC;}
+.dl i{font-style:normal;font-size:13px;font-weight:700;color:#0C6A7A;letter-spacing:.5px;flex:none;}
+.dl span{font-size:16px;color:#173A46;font-weight:600;letter-spacing:.2px;}
+.dl.cur{background:linear-gradient(180deg,#FFF3DF,#FCE6C4);border-color:#E8A13A;box-shadow:0 2px 8px rgba(232,161,58,.2);}
+.dl.cur i{color:#B97213;}
+.dl.cur span{color:#8A5210;}
+.dcnt{margin-top:auto;padding-top:8px;font-size:12.6px;color:#7A939E;letter-spacing:.5px;text-align:right;}
+.dl.cur::after{content:"当前";margin-left:auto;font-size:12px;color:#B97213;font-weight:700;letter-spacing:.5px;}
+.dfoot{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid #DCE8EE;}
+.dall{font-size:15.6px;color:#0E6E7E;font-weight:700;text-decoration:none;letter-spacing:.4px;}
+.dall:hover{color:#B97213;}
+.dfoot .sp{flex:1;}
+.dnl{display:flex;gap:10px;}
+.dnl a,.dnl span{font-size:15px;padding:8px 16px;border-radius:9px;border:1px solid #C9DEE6;background:#fff;
+  color:#28505D;text-decoration:none;white-space:nowrap;}
+.dnl a:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dnl span.hollow{opacity:.45;cursor:not-allowed;}
+/*@navCSSEnd*/
+/*@tabCSS*/
+.tabs{display:flex;gap:2px;margin-left:8px;}
+.tabs button{font-size:15.2px;padding:8px 10px;letter-spacing:.2px;}
+.pager #pgFull{font-size:13.2px;padding:0 11px;letter-spacing:1px;}
+/*@tabCSSEnd*/
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <header class="nav">
+      <div class="brand"><span class="logo">科</span><div><b>5.2 像工程师那样实践</b><small>单课时课件 · 七年级上册</small></div></div>
+      <div class="pager">
+        <button id="prev" title="上一页">‹</button>
+        <span id="pager">01 / 25</span>
+        <button id="next" title="下一页">›</button>
+      </div>
+    </header>
+
+<!-- ============ 5.2 像工程师那样实践 ============ -->
+<section class="page" data-c="52">
+  <div class="cover-hero">
+    <img src="@image:img/cover.jpg" alt="工程师的设计台">
+    <div class="veil"></div>
+    <div class="ct">
+      <div class="kicker">第 5 章 · 第 2 节</div>
+      <h1>像<em>工程师</em>那样实践</h1>
+      <div class="sub">把“不舒服”变成一张图纸，再把图纸变成一把能坐十年的椅子</div>
+    </div>
+    <div class="qs">
+      <span>工程师怎样把模糊的需求变成明确的指标？</span>
+      <span>一件产品要走过哪六步？</span>
+      <span>为什么盾构机被称为“世界工程机械之王”？</span>
+    </div>
+    <div class="ainote">封面图：AI 生成示意图</div>
+  </div>
+</section>
+
+<section class="page" data-c="52">
+  <div class="bar"><i class="mark"></i><h2>一、从“不舒服”到“可生产”：需求变指标</h2><span class="desc">教材 P191–P192 · 图 5.2-1～5.2-3</span>
+    <span class="chip accent" style="margin-left:auto;">办公椅的研发</span></div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>需求 → 工程问题 → 设计指标</h3><span class="desc">模糊的话，必须变成能测量的数</span></div>
+      <div class="card-body">
+        <div class="tblw" style="flex:none">
+          <table class="tbl">
+            <tr><th style="width:34%">用户这样说（需求）</th><th>工程师这样写（指标）</th></tr>
+            <tr><td>坐久了腰酸，高度不合适</td><td>座面高度可调 <em>450～550 mm</em></td></tr>
+            <tr><td>靠背太直，靠着难受</td><td>靠背倾角可调 <em>0°～30°</em></td></tr>
+            <tr><td>夏天坐着闷、出汗</td><td>座面用<em>透气网布</em>材料</td></tr>
+            <tr><td>要结实，别坐塌</td><td>最大荷载 <em>150 kg</em>，下沉量 ≤ 5 mm</td></tr>
+          </table>
+        </div>
+        <div class="callout" style="flex:none"><b>关键一步：</b>把“舒服”这类模糊感受，翻译成<b>可测量、可检验</b>的数字——这就是工程设计真正的起点。</div>
+        <div class="k2 one" style="flex:1;grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>概念设计</b><p>多次分析、方案构思，画出草图：靠背可调弧度、座面可调高度、五爪座椅脚。</p><span class="tag">先想清楚“长什么样”</span></div>
+          <div class="kc"><b>详细设计</b><p>确定各部分材料与具体尺寸：座面 400～470 mm、扶手 568～880 mm、椅高 997～1124 mm。</p><span class="tag">再算清楚“每一处多大”</span></div>
+          <div class="kc"><b>主要部件</b><p>坚固的底盘、钢制气压棒、增加滑动的滚轮、精致的座椅脚——每一件都要单独设计与选型。</p><span class="tag">底盘 · 气压棒 · 滚轮</span></div>
+          <div class="kc hot"><b>成本与工艺也要算</b><p>材料能不能买到、模具开不开得起、装配好不好做，都会反过来改设计。</p><span class="tag">设计要为制造让路</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>为什么先讲盾构机</h3><span class="desc">工程能力的“国家刻度”</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>它是什么</b><p>盾构机是开挖掘进隧道的巨型装备，能实现全自动开挖、支护、出渣，被称为“<b>世界工程机械之王</b>”。</p><span class="tag">建公路、铁路、地铁都要用</span></div>
+          <div class="kc"><b>它有多难</b><p>整机由数万个部件组成，涉及机械、液压、电气、材料、测量等多个领域，任何一个环节出错都可能停工。</p><span class="tag">多学科协同</span></div>
+          <div class="kc hot"><b>它说明什么</b><p>盾构机的自主设计制造能力，反映了一个国家装备制造业的水平，是名副其实的“大国重器”。</p><span class="tag">大国重器</span></div>
+          <div class="kc"><b>和办公椅的关系</b><p>无论是一台盾构机还是一把办公椅，走的都是同一套工程设计流程——只是复杂度不同。</p><span class="tag">流程相同，规模不同</span></div>
+          <div class="kc"><b>拆开看：三大系统</b><p>刀盘负责切削岩土，盾体撑住隧道壁防止塌方，推进与出渣系统把渣土运出去。</p><span class="tag">切削 · 支护 · 出渣</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="52">
+  <div class="bar"><i class="mark"></i><h2>二、工程实践的六个步骤</h2><span class="desc">教材 P191–P194 · 图 5.2-4～5.2-6</span>
+    <span class="chip accent" style="margin-left:auto;">六步走完，产品落地</span></div>
+  <div class="grid" style="grid-template-columns:1.02fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>六步流程：一步也不能省</h3><span class="desc">以办公椅为例</span></div>
+      <div class="card-body">
+        <div class="steps grow" style="justify-content:space-between;">
+          <div class="st"><span class="n">1</span><div><b>明确问题</b><p>弄清“谁在什么场景下不舒服”，把需求整理成工程问题与设计指标。</p><div class="tp">提示：多问“谁用、什么时候用、哪里最难受”。</div></div></div>
+          <div class="st"><span class="n">2</span><div><b>设计方案</b><p>头脑风暴出多个方案，比较优劣，画出概念草图与详细图纸。</p><div class="tp">提示：先画三张不同的草图，再挑一张深入。</div></div></div>
+          <div class="st"><span class="n">3</span><div><b>实施计划</b><p>列出部件与工艺：底盘、气压棒、滚轮、座椅脚，采购、加工、装配，做出原型。</p><div class="tp">提示：能先做小模型，就别急着开大模具。</div></div></div>
+          <div class="st"><span class="n">4</span><div><b>检验作品</b><p>在真实使用条件下测试：调高度、调倾角、压承重、试舒适性，逐项对照指标。</p><div class="tp">提示：拿着指标表一项项打勾，别凭感觉说“还行”。</div></div></div>
+          <div class="st alt"><span class="n">5</span><div><b>改进完善</b><p>针对暴露的问题修改设计——原型承重不足，就换用耐受力更强的材料并重新测试。</p><div class="tp">提示：一次只改一两处，否则测不出是谁的功劳。</div></div></div>
+          <div class="st"><span class="n">6</span><div><b>发布成果</b><p>与供应商合作选材、确定工艺、制定生产计划，量产后面向市场展示、推广、销售。</p><div class="tp">提示：说明书、售后与包装，也属于“要设计的东西”。</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>一次“不完美”的检验记录</h3><span class="desc">原型测试暴露了什么问题？</span></div>
+      <div class="card-body">
+        <div class="tblw" style="flex:none">
+          <table class="tbl">
+            <tr><th style="width:31%">检验项目</th><th style="width:33%">设计要求</th><th>原型表现</th></tr>
+            <tr><td>高度调节</td><td>450～550 mm</td><td>顺畅，范围达标</td></tr>
+            <tr><td>倾角调节</td><td>0°～30°</td><td>顺畅，范围达标</td></tr>
+            <tr><td>舒适性</td><td>久坐不闷、腰背有托</td><td>表现良好</td></tr>
+            <tr><td>承载能力</td><td>150 kg，下沉 ≤ 5 mm</td><td><em>承重不足</em>，需改进</td></tr>
+          </table>
+        </div>
+        <div class="callout" style="flex:none"><b>工程不是“一次做对”：</b>发现问题 → 换材料 → 重新测试，这个循环可能重复很多次，直到每一项指标都过关。</div>
+        <div class="k2 one" style="flex:1;grid-auto-rows:max-content;align-content:start;gap:14px;">
+          <div class="kc"><b>为什么要“真测”</b><p>电脑里的模型再漂亮，也要在真实工况下压一压、坐一坐，才知道会不会塌。</p><span class="tag">实测 > 想象</span></div>
+          <div class="kc"><b>原型为什么重要</b><p>图纸看不出手感，样品才能被坐、被压、被拆开看；原型是把“想法”变成“证据”的第一步。</p><span class="tag">想法 → 实体</span></div>
+          <div class="kc hot"><b>权衡取舍</b><p>换更强的材料会更重、更贵。工程师要在承重、成本、重量、舒适之间找平衡点。</p><span class="tag">没有“全都最好”</span></div>
+        </div>
+        <div class="callout blue" style="flex:none"><b>检验记录表怎么记：</b>检验项目 → 设计要求 → 实测数据 → 判定（达标／不达标）→ 改进措施，一行一项，谁都能复核。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="52">
+  <div class="bar"><i class="mark"></i><h2>三、工程师的思维方式与三个实践课题</h2><span class="desc">教材 P194 及本章实践活动</span>
+    <span class="chip accent" style="margin-left:auto;">多想一步，多测一次</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.03fr">
+    <div class="card">
+      <div class="card-head"><h3>四种“工程师习惯”</h3><span class="desc">比工具更重要的，是想问题的方式</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>① 先把问题说清楚</b><p>含糊的抱怨不能直接动手。要问：谁用？什么场景？哪一项最不能让步？把“不舒服”翻译成可测的条件，问题就清楚了一半。</p><span class="tag">定义问题</span></div>
+          <div class="kc"><b>② 多方案再比较</b><p>用头脑风暴充分提出想法，再评估每个方案的局限，而不是抓住第一个想法就做。比较时先问：哪条指标最硬？哪个约束最先“撞墙”？</p><span class="tag">发散 → 收敛</span></div>
+          <div class="kc"><b>③ 盯住制约因素</b><p>预算、材料、工期、安全、环保都是“天花板”，方案必须在其内可行。预算不够就改结构，材料不行就换工艺——约束不是障碍，而是设计条件。</p><span class="tag">现实约束</span></div>
+          <div class="kc hot"><b>④ 敢对结果负责</b><p>作品要交到用户手里，就要能经得起检验；出问题要追到原因，改到过关；交付后还要跟踪使用反馈，能追溯、能修。</p><span class="tag">责任意识</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>三个可以动手的课题</h3><span class="desc">都能用六步流程走一遍</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>三球运动演示模型</b><p>用小球与支架模拟日、地、月的相对运动：要求能演示自转、公转，还能看出日食月食的成因。建议底座加重、轨道做成可调倾角，先做 1:10 模型。</p><span class="tag">难点：轨道倾角与比例</span></div>
+          <div class="kc"><b>都江堰：两千年前的系统工程</b><p>鱼嘴分水、飞沙堰排沙泄洪、宝瓶口控制流量，三者配合，使成都平原成为“天府之国”。可用透明水箱＋沙子做剖面模型，直观看到分水与排沙。</p><span class="tag">分水 · 排沙 · 控流</b></div>
+          <div class="kc"><b>用六步做一个小作品</b><p>选一个身边的小问题（书桌太乱、雨伞没处放），走完明确问题→设计方案→实施计划→检验→改进→发布。先写 3 条可测指标再动手，做完请同学当“用户”打分。</p><span class="tag">从模仿到独立设计</span></div>
+          <div class="kc hot"><b>评价一把椅子/一个模型</b><p>好用不好用，不看“像不像”，而看指标是否达到、约束是否满足、用户是否满意——指标达成、成本、耐用、易用，各占一项。</p><span class="tag">用指标说话</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="52">
+  <div class="bar"><i class="mark"></i><h2>课堂小结 · 随堂练习</h2><span class="desc">需求 → 指标 → 六步 → 迭代</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.04fr">
+    <div class="card">
+      <div class="card-head"><h3>一条主线：把想法变成作品</h3><span class="desc">办公椅的启示</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>需求要“翻译”</b><p>“坐着不舒服” → 高度 450～550 mm 可调、倾角 0°～30°、透气网布、承重 150 kg。</p><span class="tag">模糊 → 可测量</span></div>
+          <div class="kc"><b>设计分两层</b><p>概念设计定“长什么样”，详细设计定“每一处多大、用什么材料”。</p><span class="tag">草图 → 图纸</span></div>
+          <div class="kc"><b>六步闭环</b><p>明确问题 → 设计方案 → 实施计划 → 检验作品 → 改进完善 → 发布成果。</p><span class="tag">检验不过就回到设计</span></div>
+          <div class="kc hot"><b>工程师的底色</b><p>多方案比较、盯住制约、敢对结果负责——这也是我们做小作品时该有的态度。</p><span class="tag">思维方式 > 工具</span></div>
+        </div>
+        <div class="callout blue"><b>作业：</b>用六步流程设计一个“教室用的小物件”（如粉笔盒、手机支架），写出 3 条可测量的指标，并说明你放弃了哪个方案、为什么。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>随堂练习</h3><span class="desc">点选项即时判对错</span></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+        <div class="quiz qi" style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div class="q" style="display:flex;flex-direction:column;justify-content:space-between;" data-a="1"><p>1. 工程设计的第一步是</p>
+            <div class="opts"><button>A. 直接画图纸</button><button>B. 明确问题与需求</button><button>C. 采购材料</button></div>
+            <div class="ans"><b>B。</b>先弄清谁用、什么场景、要满足什么，才谈得上设计。</div>
+            <div class="tip">考点：<b>六步之首</b>——明确问题</div></div>
+          <div class="q" style="display:flex;flex-direction:column;justify-content:space-between;" data-a="0"><p>2. 把“坐着不舒服”写成“座面高度 450～550 mm 可调”，这一步属于</p>
+            <div class="opts"><button>A. 需求转化为设计指标</button><button>B. 发布成果</button><button>C. 检验作品</button></div>
+            <div class="ans"><b>A。</b>模糊的需求必须变成可测量、可检验的指标。</div>
+            <div class="tip">考点：<b>指标化</b>是工程设计的起点</div></div>
+          <div class="q" style="display:flex;flex-direction:column;justify-content:space-between;" data-a="2"><p>3. 原型测试发现“承重不足”，接下来应该</p>
+            <div class="opts"><button>A. 直接量产销售</button><button>B. 降低指标要求</button><button>C. 改进设计并重新测试</button></div>
+            <div class="ans"><b>C。</b>检验不通过就要回到设计，改进后再次测试，直到达标。</div>
+            <div class="tip">考点：<b>迭代闭环</b>——检验→改进→再检验</div></div>
+          <div class="q" style="display:flex;flex-direction:column;justify-content:space-between;" data-a="1"><p>4. 盾构机被称为</p>
+            <div class="opts"><button>A. “工程机械之王”</button><button>B. 世界工程机械之王</button><button>C. 隧道之王</button></div>
+            <div class="ans"><b>B。</b>盾构机可实现全自动开挖隧道，被誉为“世界工程机械之王”。</div>
+            <div class="tip">考点：<b>盾构机</b>的称号与用途</div></div>
+          <div class="q" style="grid-column:1/-1;display:flex;flex-direction:column;justify-content:space-between;" data-a="2"><p>5. 工程师在方案取舍时，最应考虑的是</p>
+            <div class="opts"><button>A. 哪个方案最漂亮</button><button>B. 哪个方案最省钱</button><button>C. 指标、约束与用户需求能否同时满足</button></div>
+            <div class="ans"><b>C。</b>要综合评估承重、成本、工期、安全等制约因素，权衡取舍。</div>
+            <div class="tip">考点：<b>权衡取舍</b>，没有“全都最好”</div></div>
+        </div>
+        <div class="callout" style="flex:none"><b>记忆口诀：</b>问题—方案—计划—检验—改进—发布；需求翻译成指标，测不过就回头改。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /canvas -->
+</div><!-- /viewport -->
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 画布缩放 ---------- */
+  function fitCanvas() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale(' + s + ')';
+    c.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    c.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  /* ---------- 翻页与课时切换 ---------- */
+  var pages = $$('.page');
+  var TOTAL = pages.length;
+  var startOf = {};
+  pages.forEach(function (p, i) { var c = p.dataset.c; if (!(c in startOf)) startOf[c] = i; });
+  var cur = 0;
+
+  function go(i) {
+    i = Math.max(0, Math.min(TOTAL - 1, i));
+    cur = i;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var c = pages[i].dataset.c;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lesson === c); });
+    $('#pager').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  }
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(startOf[b.dataset.lesson]); });
+  });
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  /* ---------- 随堂练习判题 ---------- */
+  $$('.quiz').forEach(function (box) {
+    $$('.q', box).forEach(function (item) {
+      var a = +item.dataset.a;
+      var btns = $$('.opts button', item);
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('ok', 'no'); });
+          if (idx === a) { btn.classList.add('ok'); }
+          else { btn.classList.add('no'); if (btns[a]) btns[a].classList.add('ok'); }
+          var ans = $('.ans', item); if (ans) ans.classList.add('on');
+        });
+      });
+    });
+  });
+
+  go(0);
+})();
+
+
+
+
+
+
+
+
+
+
+
+/*@navJS*/
+  /* ---------------- 课时导航（全部课时浮层） ---------------- */
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var DATA = [["第1章", "探索自然的科学", [["1.1", "科学并不神秘", "app_17kwmpg5rcy"], ["1.2", "科学测量", "app_17kwjj94s7y"], ["1.3", "像科学家那样探究", "app_17kwkn5tuwv"]]], ["第2章", "丰富多彩的生命世界", [["2.1", "生物体的基本单位", "app_17kwmt6grx5"], ["2.2", "形形色色的植物", "app_17kwm9ym77h"], ["2.3", "多姿多彩的动物", "app_17kwj2xzvf2"], ["2.4", "生物的分类", "app_17kwnhq5u4z"], ["2.5", "生物多样性", "app_17kwduq2zs6"]]], ["第3章", "广袤浩瀚的宇宙", [["3.1", "认识地球", "app_17kwnqgvgjh"], ["3.2", "太阳系的组成与结构", "app_17kw9vdz7j6"], ["3.3", "人类对宇宙的探索", "app_17kwpku4p94"]]], ["第4章", "多种多样的运动", [["4.1", "机械运动", "app_17kwqgk5qew"], ["4.2", "地球的转动", "app_17kwbwxu6cz"], ["4.3", "日地月的相对运动", "app_17kwpfw5hvb"], ["4.4", "地球板块的缓慢运动", "app_17kwqcz311b"]]], ["第5章", "走进技术与工程的世界", [["5.1", "认识技术与工程", "app_17kwr2ybmh7"], ["5.2", "像工程师那样实践", "app_17kwr15dbeg"]]]];
+    var CUR = "5.2";
+    var BASE = "https://kcn2wqsricw5.doubao.link/app/";
+    var DIRURL = "https://kcn2wqsricw5.doubao.link/app/app_17kwnprnqpx";
+    var nav = $('.nav');
+    if (!nav) return;
+
+    var hero = $('.cover-hero');
+
+    var order = [], html = '';
+    DATA.forEach(function (ch, ci) {
+      var items = '';
+      ch[2].forEach(function (l) {
+        order.push(l);
+        items += '<a class="dl" data-code="' + l[0] + '" href="' + BASE + l[2] + '">' +
+                 '<i>' + l[0] + '</i><span>' + l[1] + '</span></a>';
+      });
+      html += '<div class="dch"><div class="dh">' + ch[0] + '<span>' + ch[1] + '</span></div>' + items +
+              '<div class="dcnt">共 ' + ch[2].length + ' 课时</div></div>';
+    });
+
+    var curCh = null;
+    DATA.forEach(function (ch) { ch[2].forEach(function (l) { if (l[0] === CUR) curCh = ch; }); });
+    if (hero && curCh) {
+      var chips = '';
+      curCh[2].forEach(function (l) {
+        chips += '<a data-code="' + l[0] + '"' + (l[0] === CUR ? ' class="on"' : '') +
+                 ' href="' + BASE + l[2] + '">' + l[0] + '</a>';
+      });
+      var all = order.length;
+      var idx0 = -1; order.forEach(function (l, i) { if (l[0] === CUR) idx0 = i; });
+      var pv = idx0 > 0 ? order[idx0 - 1] : null, nx = idx0 >= 0 && idx0 < order.length - 1 ? order[idx0 + 1] : null;
+      var head = document.createElement('div');
+      head.className = 'cvhead';
+      head.innerHTML = '<div class="cvl">' + curCh[0] + ' · <b>课时导航</b></div>' +
+        '<div class="cvch">' + chips + '</div>' +
+        '<div class="cvr">' +
+          (pv ? '<a class="cvp" href="' + BASE + pv[2] + '">‹ 上一课</a>' : '<span class="cvp off">‹ 上一课</span>') +
+          '<button class="cvd" type="button">全部课时 · ' + all + '</button>' +
+          (nx ? '<a class="cvp" href="' + BASE + nx[2] + '">下一课 ›</a>' : '<span class="cvp off">下一课 ›</span>') +
+        '</div>';
+      hero.appendChild(head);
+      $('.cvd', head).addEventListener('click', function (e) { e.stopPropagation(); open(); });
+    }
+
+    var ov = document.createElement('div');
+    ov.id = 'dirOverlay';
+    ov.innerHTML = '<div class="dpanel">' +
+      '<div class="dhead"><div><div class="t1">七年级上册 · 科学 · 全部课时</div>' +
+      '<div class="t2"><b>5 章 17 课时</b>｜每课独立成册，5 页：封面 · 知识 · 应用 · 小结与随堂练</div></div>' +
+      '<button class="dclose" type="button">关闭 ×</button></div>' +
+      '<div class="dgrid">' + html + '</div>' +
+      '<div class="dfoot"><a class="dall" href="' + DIRURL + '">打开课程总目录页（含每课简介）›</a>' +
+      '<div class="sp"></div><div class="dnl" id="dnl"></div></div></div>';
+    $('#canvas').appendChild(ov);
+
+    function curCode() { return CUR; }
+    function paint() {
+      var c = curCode();
+      $$('.dl', ov).forEach(function (a) { a.classList.toggle('cur', a.dataset.code === c); });
+      var idx = -1;
+      order.forEach(function (l, i) { if (l[0] === c) idx = i; });
+      var prev = idx > 0 ? order[idx - 1] : null, next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+      $('#dnl').innerHTML = (prev ? '<a href="' + BASE + prev[2] + '">‹ ' + prev[0] + ' ' + prev[1] + '</a>' : '<span class="hollow">已是最前一课</span>') +
+                            (next ? '<a href="' + BASE + next[2] + '">' + next[0] + ' ' + next[1] + ' ›</a>' : '<span class="hollow">已是最后一课</span>');
+    }
+    function open() { paint(); ov.classList.add('on'); }
+    function close() { ov.classList.remove('on'); }
+    $('.dclose', ov).addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+
+    window.addEventListener('keydown', function (e) {
+      if (ov.classList.contains('on')) {
+        if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') {
+          e.stopPropagation(); e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === 'Escape') { open(); }
+    }, true);
+  })();
+/*@navJSEnd*/
+
+
+/*@tabJS*/
+  (function(){
+    var $=function(s,r){return (r||document).querySelector(s);};
+    var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+    var nav=$('.nav'); if(!nav) return;
+    if($('#pgFull')) return;
+    var pager=$('.pager');
+    var labels=["封面", "需求变指标", "六步流程", "工程师思维", "小结练习"];
+    var tabs=document.createElement('div');
+    tabs.className='tabs'; tabs.id='tabs';
+    labels.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=t;
+      b.addEventListener('click',function(e){e.stopPropagation();jump(i);});
+      tabs.appendChild(b);
+    });
+    if(pager) nav.insertBefore(tabs,pager); else nav.appendChild(tabs);
+
+    var fs=document.createElement('button');
+    fs.id='pgFull'; fs.type='button'; fs.title='全屏放映'; fs.textContent='全屏';
+    fs.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(!document.fullscreenElement){ (document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen())||null; }
+      else { document.exitFullscreen&&document.exitFullscreen(); }
+    });
+    document.addEventListener('fullscreenchange',function(){ fs.textContent=document.fullscreenElement?'退出全屏':'全屏'; });
+    if(pager) pager.appendChild(fs);
+
+    function curIdx(){
+      var t=($('#pager')||{}).textContent||'';
+      var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+      return m? (+m[1]-1) : 0;
+    }
+    function jump(i){
+      var c=curIdx(), d=i-c; if(!d) { paint(); return; }
+      var key=d>0?'ArrowRight':'ArrowLeft';
+      for(var k=0;k<Math.abs(d);k++){
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));
+      }
+      paint();
+    }
+    function paint(){
+      var c=curIdx();
+      $$('#tabs button').forEach(function(b,k){ b.classList.toggle('on', k===c); });
+    }
+    document.addEventListener('click',function(){ setTimeout(paint,80); });
+    document.addEventListener('keydown',function(){ setTimeout(paint,80); });
+    document.addEventListener('fullscreenchange',function(){ setTimeout(paint,80); });
+    paint();
+  })();
+/*@tabJSEnd*/
+
+</script>
+
+
+</body>
+</html>

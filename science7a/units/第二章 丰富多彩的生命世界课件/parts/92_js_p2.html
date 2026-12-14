@@ -1,0 +1,115 @@
+  /* ================= 第2页：装片与细胞结构 ================= */
+  var P2 = { s:{step:0, type:'onion', sel:'细胞壁'} };
+  var P2_STEPS = [
+    {n:'擦', h:'用洁净的纱布把载玻片和盖玻片擦拭干净。'},
+    {n:'滴', h:'在载玻片中央滴 1 滴清水——植物细胞用清水，口腔上皮要用生理盐水。'},
+    {n:'取', h:'用刀片在洋葱鳞片叶内侧划出约 0.5 cm×0.5 cm 的小块，用镊子撕取内表皮。'},
+    {n:'展', h:'把内表皮浸入水滴中，用解剖针展平——不展平细胞会重叠、甚至折叠。'},
+    {n:'盖', h:'用镊子夹起盖玻片，让它的一侧先接触水滴，再缓缓放下，避免出现气泡。'},
+    {n:'染', h:'在盖玻片一侧滴 1～2 滴碘液，另一侧用吸水纸吸引，使碘液浸润标本全部。'}
+  ];
+  var P2_INFO = {
+    '细胞壁':['细胞壁','位于细胞膜外侧，主要由纤维素组成，起保护和支持细胞的作用——植物细胞特有。'],
+    '细胞膜':['细胞膜','一层薄而透明的膜，位于细胞最外层（植物细胞在细胞壁内侧），能保护细胞、控制物质进出。'],
+    '细胞质':['细胞质','介于细胞膜和细胞核之间的半透明胶状物，是细胞进行生命活动的重要场所。'],
+    '细胞核':['细胞核','外有核膜包围，内含遗传物质，是细胞生命活动的控制中心。'],
+    '液泡':['液泡','成熟植物细胞中常有较大的液泡，里面的液体叫细胞液，溶解着糖分、色素等物质。'],
+    '叶绿体':['叶绿体','含有叶绿素，是植物进行光合作用、制造有机物的场所——植物细胞特有。']
+  };
+  var P2_TOOL = ['纱布','滴管','镊子·刀片','解剖针','盖玻片','碘液·吸水纸'];
+  function drawP2(){
+    var host = $('#p2-3d');
+    if(host){
+      if(!P2.app && window.Slide3D){
+        P2.app = Slide3D.boot(host);
+        if(!P2.app) host.innerHTML = '<div style="padding:24px;color:#fff;font-size:14px;">此设备不支持 WebGL，无法显示 3D 场景</div>';
+      }
+      if(P2.app){ P2.app.resize(); P2.app.setStep(P2.s.step); if(P2.app.setType) P2.app.setType(P2.s.type); }
+    }
+    var box = $('#p2-steps'); if(box && !box.dataset.built){
+      box.innerHTML = P2_STEPS.map(function(s,i){ return '<span>'+['①','②','③','④','⑤','⑥'][i]+' '+s.n+'</span>'; }).join('');
+      box.dataset.built='1';
+    }
+    if(box){ $$('span',box).forEach(function(e,i){ e.className = i===P2.s.step?'on':(i<P2.s.step?'done':''); }); }
+    var bd = $('#p2-badge');
+    if(bd) bd.textContent = '第 '+(P2.s.step+1)+' 步 · '+P2_STEPS[P2.s.step].n+'（'+P2_TOOL[P2.s.step]+'）';
+    $('#p2-act').textContent = P2_STEPS[P2.s.step].n;
+    $('#p2-chip').textContent = P2.s.type==='animal'?'人口腔上皮细胞':(P2.s.type==='leaf'?'叶肉细胞':'洋葱表皮细胞');
+    $('#p2-step').textContent = (P2.s.step+1)+' / 6';
+    $('#p2-hint').textContent = '第 '+(P2.s.step+1)+' 步：'+P2_STEPS[P2.s.step].n+'——'+P2_STEPS[P2.s.step].h;
+    $('#p2-foot').textContent = P2_STEPS[P2.s.step].n+'：'+P2_STEPS[P2.s.step].h;
+    setSeg($('#p2-type'), P2.s.type);
+    P2_cell();
+  }
+  function P2_cell(){
+    var svg = $('#p2c-svg'); if(!svg) return;
+    svg.textContent = '';
+    var g = el('g',{},svg);
+    var sel = P2.s.sel, plant = P2.s.type!=='animal', hasChl = P2.s.type==='leaf';
+    function hot(parent,id){ return el('g',{'data-part':id,style:'cursor:pointer'},parent); }
+    if(plant){
+      el('rect',{x:110,y:44,width:400,height:330,rx:30,style:'fill:#DCEFDF;stroke:#6FA37E;stroke-width:4px'},g);
+      var cy = hot(g,'细胞质');
+      el('rect',{x:124,y:58,width:372,height:302,rx:24,style:'fill:#F6FBF6'},cy);
+      el('rect',{x:124,y:58,width:372,height:302,rx:24,style:'fill:none;stroke:'+(sel==='细胞膜'?'#B97213':'#C9A25A')+';stroke-width:'+(sel==='细胞膜'?5:3)+'px'},hot(g,'细胞膜'));
+      // 液泡
+      var v = hot(g,'液泡');
+      el('path',{d:'M 452 130 q 46 66 6 132 q -54 46 -128 22 q -46 -58 -4 -116 q 56 -44 126 -38 z',style:'fill:rgba(191,226,238,.8);stroke:#7FB6C4;stroke-width:3px'},v);
+      // 叶绿体
+      (hasChl?[[176,110],[196,330],[356,86],[470,300],[300,352]]:[]).forEach(function(p){
+        el('ellipse',{cx:p[0],cy:p[1],rx:17,ry:10,transform:'rotate('+(p[0]%30-14)+' '+p[0]+' '+p[1]+')',
+          style:'fill:#8FBF7F;stroke:#5E8F55;stroke-width:2.4px'},hot(g,'叶绿体'));
+      });
+      // 细胞核
+      var n = hot(g,'细胞核');
+      el('circle',{cx:212,cy:196,r:44,style:'fill:#F7DCCB;stroke:#C4703F;stroke-width:3.4px'},n);
+      el('circle',{cx:212,cy:196,r:15,style:'fill:#C4703F;opacity:.75'},n);
+      txt(g,212,264,'细胞核','sv-note',{'text-anchor':'middle','font-size':15,style:'fill:#8E4A25'});
+      txt(g,404,222,'液泡','sv-note',{'text-anchor':'middle','font-size':15,style:'fill:#0B5A68'});
+      if(hasChl) txt(g,176,86,'叶绿体','sv-note',{'text-anchor':'middle','font-size':15,style:'fill:#3F6B3A'});
+      txt(g,310,26,'细胞壁','sv-label',{'text-anchor':'middle','font-size':17,style:'fill:#3F6B3A'});
+      txt(g,310,400,hasChl?'叶肉细胞（植物细胞，含叶绿体）':'洋葱鳞片叶内表皮细胞（植物细胞）','sv-note',{'text-anchor':'middle','font-size':15.5});
+    }else{
+      var cy2 = hot(g,'细胞质');
+      el('path',{d:'M 310 46 q 132 6 176 92 q 40 88 -34 158 q -80 62 -178 32 q -96 -30 -104 -114 q -8 -90 62 -136 q 40 -28 78 -32 z',
+        style:'fill:#FDF2EE;stroke:#C4703F;stroke-width:4px'},cy2);
+      el('path',{d:'M 310 46 q 132 6 176 92 q 40 88 -34 158 q -80 62 -178 32 q -96 -30 -104 -114 q -8 -90 62 -136 q 40 -28 78 -32 z',
+        style:'fill:none;stroke:'+(sel==='细胞膜'?'#B97213':'#C4703F')+';stroke-width:'+(sel==='细胞膜'?6:4)+'px'},hot(g,'细胞膜'));
+      var n2 = hot(g,'细胞核');
+      el('circle',{cx:318,cy:196,r:52,style:'fill:#F7DCCB;stroke:#C4703F;stroke-width:3.4px'},n2);
+      el('circle',{cx:318,cy:196,r:18,style:'fill:#C4703F;opacity:.75'},n2);
+      txt(g,318,272,'细胞核','sv-note',{'text-anchor':'middle','font-size':15,style:'fill:#8E4A25'});
+      txt(g,150,110,'细胞质','sv-note',{'text-anchor':'middle','font-size':15,style:'fill:#4B6472'});
+      txt(g,436,120,'细胞膜','sv-note',{'text-anchor':'middle','font-size':15,style:'fill:#8E4A25'});
+      txt(g,310,412,'人口腔上皮细胞（动物细胞）','sv-note',{'text-anchor':'middle','font-size':15.5});
+    }
+    // 选中高亮
+    var sels = $$('[data-part]',svg).filter(function(e){ return e.getAttribute('data-part')===sel; });
+    sels.forEach(function(e){ e.style.filter='drop-shadow(0 0 6px rgba(240,194,75,.95))'; });
+    var box = svg.querySelector('[data-part="'+sel+'"]');
+    if(box){ var bb = box.getBBox();
+      el('rect',{x:bb.x-8,y:bb.y-8,width:bb.width+16,height:bb.height+16,rx:14,
+        style:'fill:none;stroke:#F0C24B;stroke-width:3px;stroke-dasharray:9 7'},g);
+    }
+    var d = P2_INFO[sel] || P2_INFO['细胞壁'];
+    var extra = P2.s.type==='onion' ? '<i style="display:block;font-style:normal;margin-top:4px;color:#8A6A20;">提示：洋葱鳞片叶内表皮不见光，细胞里没有叶绿体——叶绿体只出现在见光的绿色部分（如叶肉细胞）。</i>' : '';
+    $('#p2-info').innerHTML = '<b>'+d[0]+'</b><span>'+d[1]+'</span>'+extra;
+  }
+  $('#p2-type').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    P2.s.type=b.dataset.v;
+    P2.s.sel = P2.s.type==='animal' ? '细胞膜' : (P2.s.type==='leaf' ? '叶绿体' : '细胞壁');
+    drawP2();
+  });
+  $('#p2c-svg').addEventListener('click',function(e){
+    var t=e.target.closest('[data-part]'); if(!t) return;
+    var id=t.getAttribute('data-part');
+    if(!P2_INFO[id]) return;
+    if(P2.s.type==='animal' && (id==='细胞壁'||id==='液泡'||id==='叶绿体')){
+      toast('动物细胞没有'+id+'——这是植物细胞特有的结构'); return;
+    }
+    P2.s.sel=id; drawP2();
+  });
+  $('#p2-prev').addEventListener('click',function(){ P2.s.step=Math.max(0,P2.s.step-1); drawP2(); });
+  $('#p2-next').addEventListener('click',function(){ P2.s.step=Math.min(5,P2.s.step+1); drawP2(); });
+  $('#p2-reset').addEventListener('click',function(){ P2.s={step:0,type:'plant',sel:'细胞壁'}; drawP2(); });

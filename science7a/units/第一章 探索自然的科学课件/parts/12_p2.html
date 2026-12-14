@@ -1,0 +1,54 @@
+      <!-- ================= 长度测量 ================= -->
+      <section class="page" id="p2">
+        <div class="bar">
+          <span class="mark"></span><h2>长度测量</h2>
+          <span class="desc">会看量程和分度值，会对零刻线，会读到分度值的下一位</span>
+          <div class="acts">
+            <span class="read"><span class="rn">读数</span><b id="len-val">3.72</b><span class="ru">cm</span></span>
+            <span class="chip" id="len-chip">分度值 1 mm</span>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:1308px 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>用刻度尺测教科书的短边</h3><span class="sub">拖动被测物体 · 刻度尺量程 0–10 cm</span></div>
+            <div class="stage">
+              <svg id="len-svg" viewBox="0 0 1290 720"></svg>
+            </div>
+            <div class="foot" id="len-foot">尺边要与被测边紧贴，读数时视线与尺面垂直；图按分度值 1 mm 的刻度尺绘制。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>读数怎么写</h3><span class="sub">准确值 + 一位估读</span></div>
+            <div class="card-body">
+              <div style="flex:none;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;padding:12px 16px;">
+                <div style="display:flex;align-items:baseline;gap:6px;">
+                  <span style="font-size:15.1px;color:#8A6A20;">读数</span>
+                  <b id="len-big" style="font-family:var(--num);font-size:40px;color:#7A4E00;letter-spacing:1px;">3.72</b>
+                  <span style="font-size:17.3px;color:#8A6A20;font-weight:600;">cm</span>
+                </div>
+                <div id="len-split" style="font-size:15.1px;line-height:1.9;color:#6B5518;margin-top:6px;"></div>
+              </div>
+              <div style="flex:none;">
+                <div style="font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-bottom:4px;">长度单位换算</div>
+                <div style="font-size:14.6px;line-height:1.95;color:var(--c-ink2);">
+                  1 km ＝ 1000 m　　1 m ＝ 10 dm ＝ 100 cm ＝ 1000 mm<br>
+                  1 mm ＝ 1000 μm　　1 μm ＝ 1000 nm
+                </div>
+              </div>
+              <div style="flex:none;border-top:1px solid #EEF5F8;padding-top:8px;">
+                <div style="font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-bottom:5px;">做对五步</div>
+                <div id="len-steps" style="font-size:14.6px;line-height:1.85;color:var(--c-ink2);"></div>
+              </div>
+              <div style="margin-top:auto;background:var(--c-blue-soft);border:1px solid #C6DBEF;border-radius:12px;padding:10px 13px;font-size:13.8px;line-height:1.75;color:#1D4F7C;">
+                <b>测得更准</b>　一张纸太薄，可测 100 张的总厚度再除以 100（累积法）；潜艇用声呐、雷达用电磁波、测距望远镜用激光，都是靠“发出到接收的时间”测距离。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="len-hint">第 1 步：先看量程和分度值</div>
+          <div class="seg" id="len-div"><span class="lb">分度值</span><button data-v="0.1" class="on">1 mm</button><button data-v="1">1 cm</button></div>
+          <div class="seg" id="len-start"><span class="lb">起点</span><button data-v="0" class="on">零刻线对齐</button><button data-v="2">从 2 cm 起</button></div>
+          <div class="stepbox"><button class="btn" id="len-prev">上一步</button><span class="num" id="len-step">1 / 5</span><button class="btn" id="len-next">下一步</button></div>
+          <button class="btn" id="len-reset">重置</button>
+        </div>
+      </section>

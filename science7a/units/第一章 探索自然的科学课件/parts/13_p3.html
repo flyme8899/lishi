@@ -1,0 +1,84 @@
+      <!-- ================= 体积测量 ================= -->
+      <section class="page" id="p3">
+        <div class="bar">
+          <span class="mark"></span><h2>体积测量</h2>
+          <span class="desc">量筒放平，视线与凹液面最低处相平；不规则的固体用排水法</span>
+          <div class="acts">
+            <span class="read"><span class="rn">读数</span><b id="vol-val">50</b><span class="ru">mL</span></span>
+            <span class="chip" id="vol-chip">量程 100 mL · 分度值 1 mL</span>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:1170px 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>用量筒测液体和石块的体积</h3><span class="sub">拖液面 · 拖视线 · 放石块</span></div>
+            <div class="stage">
+              <svg id="vol-svg" viewBox="0 0 1150 720"></svg>
+            </div>
+            <div class="foot" id="vol-foot">读数时视线要与凹液面最低处相平；本图为示意，视差大小按量筒半径估算。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>读数与排水法</h3><span class="sub">先读 V₁，再读 V₂</span></div>
+            <div class="card-body">
+              <div style="flex:none;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;padding:10px 14px;">
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <span style="font-size:14px;color:#8A6A20;">量筒读数</span>
+                  <b id="vol-big" style="font-family:var(--num);font-size:36px;color:#7A4E00;">50</b>
+                  <span style="font-size:16.2px;color:#8A6A20;font-weight:600;">mL</span>
+                  <span id="vol-state" style="margin-left:auto;font-size:14px;color:#0B5A68;background:#DCF0F3;border-radius:14px;padding:3px 10px;">平视</span>
+                </div>
+                <div id="vol-note" style="font-size:14.6px;line-height:1.8;color:#6B5518;margin-top:4px;"></div>
+              </div>
+              <div style="flex:none;">
+                <div style="font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-bottom:4px;">三条规则</div>
+                <div style="font-size:14.6px;line-height:1.85;color:var(--c-ink2);">
+                  ① 先看<b>量程</b>和<b>分度值</b>，量筒放在水平桌面上<br>
+                  ② 视线与凹液面<b>最低处</b>相平，不能斜看<br>
+                  ③ 仰视读数<b>偏小</b>，俯视读数<b>偏大</b>
+                </div>
+              </div>
+              <div style="flex:none;background:var(--c-blue-soft);border:1px solid #C6DBEF;border-radius:12px;padding:10px 14px;">
+                <div style="font-size:13.5px;color:#1D4F7C;letter-spacing:1px;margin-bottom:4px;">排水法测小石块</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:15.1px;color:#123F65;">
+                  <span>V₁＝<b id="vol-v1" style="font-family:var(--num);font-size:18px;">50</b> mL</span>
+                  <span style="color:#7FA6C4;">→</span>
+                  <span>V₂＝<b id="vol-v2" style="font-family:var(--num);font-size:18px;">—</b> mL</span>
+                  <span style="color:#7FA6C4;">→</span>
+                  <span>V<sub>石</sub>＝<b id="vol-vs" style="font-family:var(--num);font-size:18px;">—</b> cm³</span>
+                </div>
+                <div style="font-size:13.5px;color:#255C88;margin-top:5px;">石块要完全浸没、水不溢出：V<sub>石</sub>＝V₂－V₁。</div>
+              </div>
+              <div style="flex:none;font-size:14px;line-height:1.9;color:var(--c-ink2);">
+                <b style="color:var(--c-amber);">单位</b>　1 m³＝1000 L　1 L＝1000 mL　<b>1 mL＝1 cm³</b><br>
+                形状规则的固体：量出直径和高，用公式算体积（圆柱 V＝πr²h）。
+              </div>
+              <div style="flex:none;font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-top:2px;">量筒使用的四个“不能”</div>
+              <div style="flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div style="background:#FDF1EF;border:1px solid #E9C4BC;border-radius:10px;padding:7px 10px;font-size:13.6px;line-height:1.55;color:#7A2A20;">不能加热</div>
+                <div style="background:#FDF1EF;border:1px solid #E9C4BC;border-radius:10px;padding:7px 10px;font-size:13.6px;line-height:1.55;color:#7A2A20;">不能作反应容器</div>
+                <div style="background:#FDF1EF;border:1px solid #E9C4BC;border-radius:10px;padding:7px 10px;font-size:13.6px;line-height:1.55;color:#7A2A20;">不能量过热液体</div>
+                <div style="background:#FDF1EF;border:1px solid #E9C4BC;border-radius:10px;padding:7px 10px;font-size:13.6px;line-height:1.55;color:#7A2A20;">不能作“大量程”估读</div>
+              </div>
+              <div style="flex:none;font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-top:2px;">常见体积</div>
+              <div style="flex:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13.6px;line-height:1.7;color:var(--c-ink2);">
+                <span>一瓶矿泉水　约 550 mL</span>
+                <span>一盒牛奶　约 250 mL</span>
+                <span>一个教室　约 150 m³</span>
+                <span>一汤匙水　约 10 mL</span>
+              </div>
+              <div style="flex:none;background:#FBFDFE;border:1px dashed #C8DDE6;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.85;color:var(--c-ink2);">
+                <b style="color:var(--c-teal);">想一想</b><br>
+                ① 液面在 40 mL 与 50 mL 之间，估读成 46 mL 还是 45.0 mL？<br>
+                ② 石块没有完全浸没，测出的体积会偏大还是偏小？<br>
+                ③ 量筒能不能直接放在酒精灯上加热？
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="vol-hint">第 1 步：先看量程和分度值</div>
+          <div class="slider"><span>视线</span><input id="vol-eye" type="range" min="-25" max="25" step="1" value="0"><span class="val" id="vol-eye-v">平视</span></div>
+          <div class="seg" id="vol-stone"><span class="lb">石块</span><button data-v="0" class="on">未放入</button><button data-v="1">放入水中</button></div>
+          <div class="stepbox"><button class="btn" id="vol-prev">上一步</button><span class="num" id="vol-step">1 / 5</span><button class="btn" id="vol-next">下一步</button></div>
+          <button class="btn" id="vol-reset">重置</button>
+        </div>
+      </section>

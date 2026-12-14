@@ -1,0 +1,88 @@
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n = document.createElementNS(SVGNS,tag);
+    for(var k in attrs){ if(attrs[k]!==undefined && attrs[k]!==null) n.setAttribute(k,attrs[k]); }
+    if(parent) parent.appendChild(n); return n;
+  }
+  function txt(parent,x,y,s,cls,attrs){
+    var n = el('text',Object.assign({x:x,y:y},attrs||{}),parent);
+    if(cls) n.setAttribute('class',cls);
+    n.textContent = s; return n;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
+  function round(v,step){ return Math.round(v/step)*step; }
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  }
+  function setSeg(box,value){
+    $$('button',box).forEach(function(b){
+      var v = b.dataset.v;
+      b.classList.toggle('on', v !== undefined && String(v) === String(value));
+    });
+  }
+
+  /* ================= 画布缩放 ================= */
+  function fitCanvas(){
+    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale('+s+')';
+    c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
+    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+  }
+  window.addEventListener('resize',fitCanvas); fitCanvas();
+
+  /* ================= 考点 ================= */
+  var KP = {
+    0:{t:'第五章 学习地图',s:'两节 · 一条主线：从想法到实物',h:'<div class="kp-item"><b>一条主线</b><p>先看<strong>技术与工程怎样发展</strong>（石器→农耕→工业→信息），再理清<strong>科学、技术、工程</strong>三者的关系（发现·发明·建造），然后走进<strong>工程师的工作现场</strong>：六步设计过程与三球运动演示模型，最后用<strong>都江堰</strong>看一项工程如何经受两千多年的检验。</p></div><div class="kp-item"><b>两节内容</b><p>第1节 认识技术与工程（技术与工程的发展、工程大家族、三者关系）；第2节 像工程师那样实践（工程设计的过程、我们的工程实践）。</p></div><div class="kp-item"><b>方法与态度</b><p>工程不是“动手做做看”：先<strong>明确问题与限制条件</strong>，再设计、实施、检验、改进。评价一项工程，要看它<strong>是否真的解决了问题</strong>，而不只看外形是否好看。</p></div>'},
+    1:{t:'技术与工程的发展',s:'第1节 · 一',h:'<div class="kp-item"><b>技术的含义</b><p>技术是人类为满足自身需要，<strong>发明</strong>出来的方法、技能与工具。它解决的问题是“<strong>怎么做</strong>”。</p></div><div class="kp-item"><b>工程的含义</b><p>工程是运用科学原理和技术手段，<strong>建造</strong>人工物（器物、设施、系统）的活动。它解决的问题是“<strong>做出来、做可靠</strong>”。</p></div><div class="kp-item"><b>四个时代</b><p>石器时代：打制、磨制石器，人力；农耕时代：青铜器与铁器、畜力与水力，出现都江堰、长城、大运河、河姆渡干栏式建筑；工业时代：蒸汽机、内燃机与电力，铁路、工厂；信息时代：计算机、互联网与人工智能，高铁、C919、中国空间站、中国天眼、蛟龙号。</p></div><div class="kp-item"><b>技术演进的特点</b><p>同一件事的做法不断被更省力的方式替代（手写→打字机→文字处理→语音识别），但<strong>新技术不会立刻消灭旧技术</strong>，旧技术常以新的意义继续存在。</p></div>'},
+    2:{t:'科学、技术、工程的关系',s:'第1节 · 二',h:'<div class="kp-item"><b>三个“核心”</b><p><strong>科学的核心是发现</strong>（研究规律，回答“是什么、为什么”）；<strong>技术的核心是发明</strong>（造方法、造工具，回答“用什么办法”）；<strong>工程的核心是建造</strong>（造出人工物，回答“怎样造出来”）。</p></div><div class="kp-item"><b>相互供养</b><p>科学为技术提供<strong>原理</strong>，技术为工程提供<strong>手段</strong>，工程反过来为科学提供<strong>新问题与新工具</strong>。案例：研究光在光纤中的传播规律 → 造出光纤与内窥镜 → 医学提出更细更清晰的需求 → 回到科学研究。</p></div><div class="kp-item"><b>同一个对象，两种问法</b><p>面对风：科学家问“风怎样形成、有何规律”，工程师问“怎样把风变成电、风机放在哪里”。目标不同，方法不同，但都要用科学原理。</p></div><div class="kp-item"><b>容易混淆的地方</b><p>“发明”属于技术，“发现”属于科学，“建造”属于工程；工程师也要做研究，科学家也要用仪器，但<strong>核心任务不同</strong>。</p></div>'},
+    3:{t:'工程大家族',s:'第1节 · 一（分类）',h:'<div class="kp-item"><b>十一个领域</b><p>制造、建筑、环境、交通运输、动力和能源、通信、生物医学、水利、材料、航天、食品工程。</p></div><div class="kp-item"><b>分类的依据</b><p>按<strong>工程对象与要解决的问题</strong>分类：造产品、造房子、治污染、修路、发电、传信息、医病、治水、造材料、上太空、做食品。</p></div><div class="kp-item"><b>工程常跨领域</b><p>建一座水电站，同时涉及水利（坝与泄洪）、动力（发电机组）、建筑（厂房）、材料（混凝土与钢材）、环境（生态与移民）等多个领域。</p></div><div class="kp-item"><b>共同点</b><p>有明确目标、受条件限制、要权衡取舍、对结果负责。</p></div>'},
+    4:{t:'工程设计的过程',s:'第2节 · 一',h:'<div class="kp-item"><b>六个步骤</b><p>明确问题 → 设计方案 → 实施计划 → 检验作品 → 改进完善 → 发布成果，并循环往复。</p></div><div class="kp-item"><b>办公椅案例</b><p>需求：座面高度 <strong>450～550 mm</strong> 可调、靠背倾角 <strong>0°～30°</strong>、网布透气、最大荷载 <strong>150 kg</strong>。检验时发现承重不足，改进材料（加强钢管、加筋板）后复测通过。</p></div><div class="kp-item"><b>两个关键</b><p>①<strong>明确问题</strong>要把需求变成可测量的指标；②<strong>检验</strong>要按指标逐项测，不能只靠“看起来不错”。发现问题要回到设计与实施找原因。</p></div><div class="kp-item"><b>简单与复杂</b><p>拉链只有几个零件，笔记本电脑有上千个零件；工程越复杂，越需要事先论证、分工与规划。</p></div>'},
+    5:{t:'三球运动演示模型',s:'第2节 · 二（工程实践）',h:'<div class="kp-item"><b>任务</b><p>制作一个三球运动演示模型，用来演示<strong>日食与月食</strong>的成因：太阳、地球、月球三者的相对位置变化。</p></div><div class="kp-item"><b>关键难题</b><p>地球绕太阳 1 圈时，月球要绕地球 <strong>12 圈</strong>。用齿轮或皮带传动实现 12∶1 的转速比，是模型能否“像真的”的核心。</p></div><div class="kp-item"><b>验收标准</b><p>科学原理、可靠程度、制作工艺、演示效果四个维度，各分 ★～★★★ 三级。</p></div><div class="kp-item"><b>为什么用模型</b><p>真实天体尺度无法搬进教室：模型保留<strong>相对位置与运动关系</strong>，舍弃真实大小与距离，这是科学模型的基本思想。</p></div>'},
+    6:{t:'都江堰',s:'科学阅读',h:'<div class="kp-item"><b>概况</b><p>战国后期由<strong>李冰</strong>主持修建，位于四川岷江出山口，由<strong>渠首</strong>（鱼嘴、飞沙堰、宝瓶口）和<strong>灌溉网</strong>组成，至今 2200 多年仍在发挥作用。</p></div><div class="kp-item"><b>鱼嘴分水</b><p>把岷江分为<strong>内江</strong>（灌溉）与<strong>外江</strong>（分洪）。内江<strong>窄而深</strong>、外江<strong>宽而浅</strong>：枯水期六成入内江、四成走外江；丰水期四成入内江、六成走外江。</p></div><div class="kp-item"><b>飞沙堰排沙泄洪</b><p>内江水位过高时，水与泥沙漫过低堰泄入外江，既防洪又<strong>排沙</strong>，减轻淤积。</p></div><div class="kp-item"><b>宝瓶口引水</b><p>人工开凿的狭窄口子，控制进入成都平原的水量，形似瓶口。三者配合，实现<strong>自动分水、自动泄洪、自动排沙</strong>。</p></div>'},
+    7:{t:'练习与应用',s:'3 题 · 教材原文',h:'<div class="kp-item"><b>第 1 题</b><p>结合生活实例，说明科学、技术与工程之间的关系。</p></div><div class="kp-item"><b>第 2 题</b><p>工程实践需要经历哪些步骤？请按顺序说出六个环节，并说明每一步要做什么。</p></div><div class="kp-item"><b>第 3 题</b><p>为行动不便的爷爷设计一根轻便拐杖：定义工程问题、分析限制条件、提出验收标准。</p></div><div class="kp-item"><b>答题提示</b><p>第 3 题要落到<strong>可测量的指标</strong>上：长度可调范围、自重上限、承重、底部防滑、握把舒适。</p></div>'},
+    8:{t:'学习评价',s:'8 题 · 即时反馈',h:'<div class="kp-item"><b>考查点</b><p>技术、工程的含义与区别；四个时代的代表技术与工程；科学、技术、工程的关系；十一个工程领域；工程设计的六个步骤与验收指标；三球模型的 12∶1 运动关系；都江堰三大工程的作用与分水比例。</p></div><div class="kp-item"><b>用法</b><p>点选项即时判对错并给理由；答完看总分，点“再做一次”重来。</p></div>'}
+  };
+  function setKP(i){
+    var k = KP[i] || KP[0];
+    $('#kp-title').textContent = k.t;
+    $('#kp-sub').textContent = k.s;
+    $('#kp-body').innerHTML = k.h;
+  }
+
+  var cur = 0, TOTAL = 9;
+  function go(i){
+    i = Math.max(0, Math.min(TOTAL-1,i)); cur = i;
+    $$('.page').forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    $$('#tabs button').forEach(function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+    $('#pager').textContent = String(i+1).padStart(2,'0') + ' / 09';
+    setKP(i);
+    $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on');
+    for(var k=1;k<=8;k++){ var f=window['drawP'+k]; if(k===i && typeof f==='function') f(); }
+  }
+  $$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ go(+b.dataset.i); }); });
+  $('#prev').addEventListener('click',function(){ go(cur-1); });
+  $('#next').addEventListener('click',function(){ go(cur+1); });
+  $('#kp-toggle').addEventListener('click',function(){
+    $('#kp-panel').classList.toggle('open'); this.classList.toggle('on');
+  });
+  $('#kp-close').addEventListener('click',function(){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); });
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    if(e.key==='Escape'){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); }
+  });
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(b) go(+b.dataset.go);
+  });
+  setKP(0);

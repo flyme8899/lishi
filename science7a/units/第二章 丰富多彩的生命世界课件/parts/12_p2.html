@@ -1,0 +1,44 @@
+      <!-- ================= 装片与细胞结构 ================= -->
+      <section class="page" id="p2">
+        <style>
+          #p2 .steprow{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px;}
+          #p2 .steprow span{font-size:13.2px;padding:4px 9px;border-radius:8px;background:#F1F7F9;color:var(--c-ink3);border:1px solid #E4EFF3;}
+          #p2 .steprow span.on{background:var(--c-teal);color:#fff;border-color:var(--c-teal);font-weight:700;}
+          #p2 .steprow span.done{background:var(--c-teal-soft);color:#0B5A68;border-color:#BFDCE3;}
+          #p2-info{display:flex;gap:10px;align-items:baseline;padding:9px 14px;border-radius:12px;background:#F4FBFD;border:1px solid #BFDCE3;}
+          #p2-info b{font-size:15.5px;color:#0B5A68;flex:none;}
+          #p2-info span{font-size:14px;color:var(--c-ink2);line-height:1.55;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>临时装片与细胞结构</h2>
+          <span class="desc">擦→滴→取→展→盖→染；动植物细胞都有膜、质、核</span>
+          <div class="acts"><span class="chip" id="p2-chip">洋葱表皮细胞</span><span class="chip accent" id="p2-act">擦</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>制作洋葱鳞片叶内表皮临时装片</h3><span class="sub">按顺序点“下一步”</span></div>
+            <div class="steprow" id="p2-steps"></div>
+            <div class="stage" id="p2-stage" style="padding:0;position:relative;overflow:hidden;border-radius:14px;background:#2f383f;">
+              <div id="p2-3d" style="position:absolute;inset:0;"></div>
+              <div style="position:absolute;left:12px;top:10px;font-size:12.6px;color:rgba(255,255,255,.62);">拖动可旋转场景</div>
+              <div id="p2-badge" style="position:absolute;right:12px;top:10px;font-size:12.6px;color:#eaf4f8;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:3px 9px;"></div>
+            </div>
+            <div class="foot" id="p2-foot">擦：用洁净的纱布把载玻片和盖玻片擦拭干净。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>细胞的结构</h3><span class="sub">点结构看名称与功能</span></div>
+            <div class="stage" style="padding:2px 8px 0;"><svg id="p2c-svg" viewBox="0 0 620 430" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <div style="padding:0 14px 8px;"><div id="p2-info"><b>细胞壁</b><span>位于细胞膜外侧，主要由纤维素组成，起保护和支持细胞的作用——植物细胞特有。</span></div></div>
+            <div style="padding:0 14px 12px;display:flex;gap:8px;" class="tagline">
+              <span>都有：细胞膜 · 细胞质 · 细胞核</span>
+              <span class="gold">植物特有：细胞壁 · 液泡 · 叶绿体</span>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p2-hint">第 1 步：擦——纱布擦净载玻片和盖玻片，避免污物影响观察</div>
+          <div class="seg" id="p2-type"><span class="lb">看哪种</span><button data-v="onion" class="on">洋葱表皮</button><button data-v="leaf">叶肉细胞</button><button data-v="animal">口腔上皮</button></div>
+          <div class="stepbox"><button class="btn" id="p2-prev">上一步</button><span class="num" id="p2-step">1 / 6</span><button class="btn" id="p2-next">下一步</button></div>
+          <button class="btn" id="p2-reset">重置</button>
+        </div>
+      </section>

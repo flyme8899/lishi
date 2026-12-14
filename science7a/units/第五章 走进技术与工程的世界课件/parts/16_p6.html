@@ -1,0 +1,86 @@
+      <!-- ================= 科学阅读：都江堰 ================= -->
+      <section class="page" id="p6">
+        <style>
+          #p6 .stage3d{position:relative;}
+          #p6 .badge3d{position:absolute;left:14px;top:12px;background:rgba(10,32,42,.80);color:#E8F4F8;
+            border-radius:10px;padding:9px 14px;font-size:14.6px;line-height:1.65;pointer-events:none;}
+          #p6 .badge3d b{font-family:var(--num);font-size:17px;color:#8FE3F0;}
+          #p6 .wk{display:flex;flex-direction:column;gap:8px;flex:none;}
+          #p6 .wk button{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;text-align:left;
+            border:1px solid var(--c-line2);background:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;transition:.15s;}
+          #p6 .wk button .nn{width:36px;height:36px;border-radius:10px;background:var(--c-teal-soft);color:#0B5A68;
+            display:grid;place-items:center;font-family:var(--num);font-size:14px;font-weight:800;}
+          #p6 .wk button b{font-size:18px;font-weight:800;display:block;}
+          #p6 .wk button em{font-style:normal;font-size:14.2px;color:var(--c-ink2);line-height:1.45;}
+          #p6 .wk button:hover{border-color:var(--c-teal2);}
+          #p6 .wk button.on{background:linear-gradient(180deg,#0E6E7E,#0B5866);border-color:#0B5866;}
+          #p6 .wk button.on b{color:#fff;}
+          #p6 .wk button.on em{color:#C8E7EC;}
+          #p6 .wk button.on .nn{background:rgba(255,255,255,.18);color:#fff;}
+          #p6 .wdet{flex:1;min-height:0;overflow:hidden;border-radius:12px;background:#F7FBFD;border:1px solid var(--c-line);
+            padding:13px 15px;font-size:15.6px;line-height:1.8;color:var(--c-ink2);}
+          #p6 .wdet p{margin:0 0 8px;}
+          #p6 .wdet p:last-child{margin-bottom:0;}
+          #p6 .wdet .tag{display:inline-block;font-size:12.8px;font-weight:700;color:#0B5A68;background:var(--c-teal-soft);border-radius:6px;padding:1px 7px;margin-right:6px;}
+          #p6 .wdet b{color:#0B4E59;}
+          #p6 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+          #p6 .big div{background:#F7FBFD;border:1px solid var(--c-line);border-radius:12px;padding:13px 13px;}
+          #p6 .big .n{font-family:var(--num);font-size:30px;font-weight:800;color:#0E6E7E;}
+          #p6 .big .t{font-size:14.4px;color:var(--c-ink2);line-height:1.45;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>科学阅读：都江堰</h2>
+          <span class="desc">两千多年前的工程，今天还在灌溉——它靠的不是设备，而是对水流的理解</span>
+          <div class="acts"><span class="chip">战国后期 · 李冰主持</span><span class="chip accent">三大工程</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.38fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>渠首原理动画</h3>
+                <span style="display:flex;align-items:center;gap:10px;">
+                  <span class="sub">点右侧三件工程看特写</span>
+                  <button class="btn" id="p6all" style="height:28px;font-size:13px;padding:0 14px;">看全景</button>
+                </span>
+              </div>
+            <div class="stage stage3d" style="padding:0;">
+              <canvas id="c6_dj"></canvas>
+              <div class="badge3d">现行水情：<b id="p6mode">枯水期</b><br><span id="p6ratio">内江约六成 · 外江约四成</span></div>
+            </div>
+            <div class="ctrl">
+              <div class="seg" id="p6seg">
+                <span class="lb">水情</span>
+                <button data-v="0" class="on">枯水期</button>
+                <button data-v="1">丰水期</button>
+              </div>
+              <button class="btn" id="p6reset">重播动画</button>
+              <div class="hint" id="p6hint">枯水期：内江窄而深，六成水入内江保灌溉</div>
+            </div>
+            <div class="foot" style="padding-top:0;">示意图：河道宽度与真实比例不同，动画只保留<b>分水、泄洪、排沙、限流</b>的关系。</div>
+          </div>
+
+          <div class="grid" style="grid-template-rows:1.26fr .74fr;">
+            <div class="card">
+              <div class="card-head"><h3>三件工程，各管一件事</h3><span class="sub">点击看作用</span></div>
+              <div class="card-body" style="gap:10px;">
+                <div class="wk" id="p6wk">
+                  <button class="on" data-w="yuzui"><span class="nn">01</span><div><b>鱼嘴</b><em>把岷江一分为二</em></div></button>
+                  <button data-w="feisha"><span class="nn">02</span><div><b>飞沙堰</b><em>泄洪，顺便把沙排走</em></div></button>
+                  <button data-w="baoping"><span class="nn">03</span><div><b>宝瓶口</b><em>控制进成都平原的水量</em></div></button>
+                </div>
+                <div class="wdet" id="p6det"><b>鱼嘴</b>位于岷江出山口的江心，把江水分为<b>内江</b>与<b>外江</b>。内江窄而深，外江宽而浅——这个“宽窄深浅”的差别，就是它能自动按季节分水的秘密。</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>为什么说它“自动”</h3><span class="sub">不靠闸门，靠形状</span></div>
+              <div class="card-body" style="gap:12px;justify-content:space-between;">
+                <div class="big" style="margin-top:4px;">
+                  <div><div class="n">六·四</div><div class="t">枯水期入内江、外江的水量比</div></div>
+                  <div><div class="n">四·六</div><div class="t">丰水期入内江、外江的水量比</div></div>
+                  <div><div class="n">2200+</div><div class="t">年，至今仍在灌溉</div></div>
+                </div>
+                <div style="font-size:14.6px;line-height:1.62;color:var(--c-ink2);">口诀「<b>深淘滩，低作堰</b>」：每年淘深内江河床、把飞沙堰筑得低一些，让多余的水与泥沙自己走掉。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

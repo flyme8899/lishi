@@ -1,0 +1,48 @@
+      <!-- ================= 形形色色的植物 ================= -->
+      <section class="page" id="p3">
+        <style>
+          #p3 .strip{height:186px;}
+          #p3 .strip img{height:186px;}
+          #p3 .strip figure{height:186px;}
+          #p3 .rep{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.6px;color:var(--c-ink2);}
+          #p3 .rep b{color:var(--c-ink3);font-weight:600;}
+          #p3 .rep span{background:#EFF6F8;border:1px solid #E1EDF2;border-radius:8px;padding:3px 9px;}
+          #p3 table.kv td:first-child{width:86px;color:var(--c-ink3);}
+          #p3 table.kv th{white-space:nowrap;}
+          #p3 table.kv td{font-size:14px;padding:5px 7px;}
+          #p3 .key{font-size:14.5px;line-height:1.75;color:var(--c-ink2);background:#F4FBFD;border:1px solid #BFDCE3;border-radius:12px;padding:9px 13px;}
+          #p3 .key b{color:#0B5A68;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>形形色色的植物</h2>
+          <span class="desc">从没有根茎叶，到开花结果——五个类群靠什么区分</span>
+          <div class="acts"><span class="chip" id="p3-chip">孢子植物</span><span class="chip accent" id="p3-name">藻类植物</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3 id="p3-h3">藻类植物：没有根、茎、叶的分化</h3><span class="sub">看形态，找结构</span></div>
+            <div class="stage" style="padding:2px 8px 6px;"><svg id="p3-svg" viewBox="0 0 620 560" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <div class="foot" id="p3-foot">藻类植物多生活在水中，有单细胞的，也有多细胞的大型藻类。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>五类植物对照</h3><span class="sub">点上方标签切换类群</span></div>
+            <div class="card-body" style="gap:9px;">
+              <div class="mtab" id="p3-tabs"></div>
+              <div class="strip" id="p3-strip"></div>
+              <table class="kv" id="p3-tbl"></table>
+              <div class="key" id="p3-key"></div>
+              <div class="rep" id="p3-rep"></div>
+              <div style="border-top:1px dashed #CFE0E8;padding-top:8px;font-size:13.8px;line-height:1.95;color:var(--c-ink2);">
+                <b style="color:var(--c-ink);">两条繁殖路线</b><br>
+                · <b>孢子植物</b>：藻类、苔藓、蕨类——不产生种子，靠<b>孢子</b>繁殖<br>
+                · <b>种子植物</b>：裸子、被子——靠<b>种子</b>繁殖，再看种子外有无果皮包被分两类
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p3-hint">第 1 个类群：藻类植物——没有根、茎、叶的分化，靠孢子繁殖</div>
+          <div class="stepbox"><button class="btn" id="p3-prev">上一步</button><span class="num" id="p3-step">1 / 5</span><button class="btn" id="p3-next">下一步</button></div>
+          <button class="btn" id="p3-reset">重置</button>
+        </div>
+      </section>

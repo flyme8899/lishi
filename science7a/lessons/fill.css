@@ -1,0 +1,23 @@
+  /* 撑满辅助：让内容块按比例吃满卡片高度，避免下半页成片空白 */
+  .flowlist.grow{flex:1;min-height:0;gap:10px;justify-content:space-between;}
+  .flowlist.grow .f{flex:none;align-items:center;font-size:16.4px;line-height:1.78;padding:13px 16px;}
+  .flowlist.grow .f span{line-height:1.8;}
+  .goallist.grow{flex:1;justify-content:space-between;}
+  .goallist.grow .g{flex:none;}
+  .tblw{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .tblw .tbl{height:100%;font-size:15.4px;}
+  .tblw .tbl td{padding:10px 12px;vertical-align:middle;}
+  .tblw .tbl th{vertical-align:middle;}
+  .quiz.grow{flex:1;min-height:0;gap:12px;justify-content:space-between;}
+  .quiz.grow .q{flex:none;padding:16px 18px;}
+  .quiz.grow .q p{font-size:16.4px;}
+  .quiz.grow .opts button{padding:9px 16px;font-size:15.2px;}
+  .grow{flex:1;min-height:0;}
+  .stagebox{flex:1;min-height:0;display:grid;place-items:center;background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;overflow:hidden;}
+  .stagebox svg{width:100%;height:100%;display:block;}
+  .cap{font-size:15px;color:var(--c-ink3);line-height:1.6;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hstat{display:flex;gap:12px;}
+  .hstat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 10px;text-align:center;}
+  .hstat .s .n{font-family:var(--num);font-size:30px;color:var(--c-teal);line-height:1.15;}
+  .hstat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:3px;}

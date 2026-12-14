@@ -1,0 +1,87 @@
+  /* ================= 第7页：学习评价 ================= */
+  var Q7 = [
+    {q:'提出细胞学说的科学家是', o:['胡克','施莱登和施旺','魏尔肖','林奈'], a:1,
+     tip:'胡克 1665 年用自制的显微镜观察软木栓，看到并命名了“细胞”；19 世纪 30 年代，施莱登和施旺提出细胞学说；魏尔肖后来补充“细胞只能来自细胞”。'},
+    {q:'下列植物中，没有根、茎、叶分化的是', o:['葫芦藓','肾蕨','水绵','银杏'], a:2,
+     tip:'水绵是藻类植物，全身没有根、茎、叶的分化；葫芦藓有茎、叶（无真根）；肾蕨有根、茎、叶；银杏有根、茎、叶，还能产生种子。'},
+    {q:'把蝗虫、蚯蚓、河蚌归为一类，把鲫鱼、青蛙、虎归为另一类，分类的主要依据是', o:['生活环境是否相同','是否有脊椎骨','身体是否分节','体温是否恒定'], a:1,
+     tip:'蝗虫、蚯蚓、河蚌体内没有脊椎骨，属于无脊椎动物；鲫鱼、青蛙、虎体内都有由脊椎骨组成的脊柱，属于脊椎动物。分类依据要看内部结构，不能只看生活环境。'},
+    {q:'目镜为 10×、物镜为 40×，观察到的物像被放大了', o:['50 倍','400 倍','4 倍','1000 倍'], a:1,
+     tip:'显微镜的放大倍数＝目镜放大倍数×物镜放大倍数＝10×40＝400 倍。放大倍数越大，看到的细胞越大、数目越少、视野越暗。'},
+    {q:'视野中的物像偏在左上方，要把它移到视野中央，应将装片', o:['向左上方移动','向右下方移动','向左下方移动','向右上方移动'], a:0,
+     tip:'显微镜成的是倒像，物像的移动方向与装片的移动方向相反。记住“偏哪移哪”：物像偏左上方，就把装片向左上方移动。'},
+    {q:'裸子植物和被子植物最主要的区别是', o:['有无根、茎、叶','种子外面有无果皮包被','是否进行光合作用','植株的高矮'], a:1,
+     tip:'裸子植物的种子裸露，外面只有种皮没有果皮包被（如银杏、马尾松）；被子植物的种子包在果皮里，形成果实（如桃、向日葵）。'},
+    {q:'节肢动物是动物界中种类最多的一类，其共同特征是', o:['身体柔软，大多有贝壳','身体呈辐射对称','体表有外骨骼，身体和附肢都分节','身体细长，有口有肛门'], a:2,
+     tip:'节肢动物体表有坚硬的外骨骼，身体和附肢都分节，运动灵活，已知超过 120 万种；昆虫是其中最大的一类。身体柔软有贝壳的是软体动物。'},
+    {q:'保护生物多样性最根本的措施是', o:['把濒危动物都养在动物园里','保护生物的栖息环境，保护生态系统的多样性','禁止一切砍伐和捕捞','大量引进外来物种'], a:1,
+     tip:'生物多样性包括基因多样性、物种多样性和生态系统多样性。就地保护栖息环境、保护生态系统，才是根本措施；动物园保护只是补充手段。'}
+  ];
+  var P7 = { i:0, ans:new Array(Q7.length).fill(-1) };
+  function drawP7(){
+    var q = Q7[P7.i], sel = P7.ans[P7.i];
+    $('#p7-no').textContent = P7.i+1;
+    $('#p7-qt').textContent = q.q;
+    var L = ['A','B','C','D'];
+    var html = '';
+    q.o.forEach(function(t,k){
+      var cls = 'opt';
+      if(sel>=0){ cls += ' done'; if(k===q.a) cls += ' ok'; else if(k===sel) cls += ' no'; }
+      html += '<button class="'+cls+'" data-k="'+k+'"><b>'+L[k]+'</b><span>'+t+'</span></button>';
+    });
+    $('#p7-opt').innerHTML = html;
+    var exp = $('#p7-exp');
+    if(sel>=0){
+      var ok = sel===q.a;
+      exp.style.display='block';
+      exp.style.background = ok ? '#E9F6F1' : '#FDF2F2';
+      exp.style.border = '1px solid ' + (ok?'#A9D3C0':'#EBC2C2');
+      $('#p7-res').textContent = ok ? '✓ 回答正确' : ('✗ 再想想，正确答案是 '+L[q.a]);
+      $('#p7-res').style.color = ok ? '#1F6B45' : '#B55151';
+      $('#p7-tip').textContent = q.tip;
+      $('#p7-tip').style.color = ok ? '#3D6B57' : '#7A4A4A';
+    }else{
+      exp.style.display='block';
+      exp.style.background='#F7FBFD'; exp.style.border='1px dashed #C9DDE6';
+      $('#p7-res').textContent='还没作答'; $('#p7-res').style.color='#6E8794';
+      $('#p7-tip').textContent='选一个选项，这里会给出判断和依据；答错了也能看到为什么。';
+      $('#p7-tip').style.color='#8397A1';
+    }
+    // 答题卡
+    var ch = '';
+    P7.ans.forEach(function(v,k){
+      var c = 'cur';
+      if(v>=0) c = (v===Q7[k].a ? 'ok' : 'no');
+      if(k===P7.i) c += ' cur';
+      ch += '<button class="'+c+'" data-j="'+k+'">'+(k+1)+'</button>';
+    });
+    $('#p7-cards').innerHTML = ch;
+    var done = P7.ans.filter(function(v){ return v>=0; }).length;
+    var right = P7.ans.filter(function(v,k){ return v===Q7[k].a; }).length;
+    $('#p7-cnt').innerHTML = '已答 <b>'+done+'</b> / 8';
+    $('#p7-score').innerHTML = '答对 <b>'+right+'</b>';
+    $('#p7-idx').textContent = (P7.i+1)+' / 8';
+    $('#p7-pct').textContent = Math.round(done/8*100)+'%';
+    $('#p7-bar').style.width = (done/8*100)+'%';
+    $('#p7-foot').textContent = done===8
+      ? (right>=7 ? '全部完成，答对 '+right+' 题——本章掌握得很扎实，可以进入第 3 章。'
+        : (right>=5 ? '全部完成，答对 '+right+' 题——错题再对照解析过一遍就更稳了。'
+        : '全部完成，答对 '+right+' 题——建议回到第 1、2 页把细胞结构和各类群特征再看一遍。'))
+      : '对应教材第 2 章“学习评价”。答完 8 题会给出总评。';
+    $('#p7-hint').textContent = sel>=0
+      ? (sel===q.a ? '答对了：'+q.tip : '正确答案是 '+L[q.a]+'：'+q.tip)
+      : '先自己选，再对照解析';
+  }
+  $('#p7-opt').addEventListener('click',function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(P7.ans[P7.i]>=0) return;
+    P7.ans[P7.i] = +b.dataset.k;
+    drawP7();
+  });
+  $('#p7-cards').addEventListener('click',function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    P7.i = +b.dataset.j; drawP7();
+  });
+  $('#p7-prev').addEventListener('click',function(){ P7.i=Math.max(0,P7.i-1); drawP7(); });
+  $('#p7-next').addEventListener('click',function(){ P7.i=Math.min(Q7.length-1,P7.i+1); drawP7(); });
+  $('#p7-reset').addEventListener('click',function(){ P7={i:0,ans:new Array(Q7.length).fill(-1)}; drawP7(); });

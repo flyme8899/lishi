@@ -1,0 +1,221 @@
+  </div><!-- /canvas -->
+</div><!-- /viewport -->
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 画布缩放 ---------- */
+  function fitCanvas() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale(' + s + ')';
+    c.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    c.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  /* ---------- 翻页与课时切换 ---------- */
+  var pages = $$('.page');
+  var TOTAL = pages.length;
+  var startOf = {};
+  pages.forEach(function (p, i) { var c = p.dataset.c; if (!(c in startOf)) startOf[c] = i; });
+  var cur = 0;
+
+  function go(i) {
+    i = Math.max(0, Math.min(TOTAL - 1, i));
+    cur = i;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var c = pages[i].dataset.c;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lesson === c); });
+    $('#pager').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  }
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(startOf[b.dataset.lesson]); });
+  });
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  /* ---------- 随堂练习判题 ---------- */
+  $$('.quiz').forEach(function (box) {
+    $$('.q', box).forEach(function (item) {
+      var a = +item.dataset.a;
+      var btns = $$('.opts button', item);
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('ok', 'no'); });
+          if (idx === a) { btn.classList.add('ok'); }
+          else { btn.classList.add('no'); if (btns[a]) btns[a].classList.add('ok'); }
+          var ans = $('.ans', item); if (ans) ans.classList.add('on');
+        });
+      });
+    });
+  });
+
+  go(0);
+})();
+
+
+
+
+
+
+
+
+
+
+
+/*@navJS*/
+  /* ---------------- 课时导航（全部课时浮层） ---------------- */
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var DATA = [["第1章", "探索自然的科学", [["1.1", "科学并不神秘", "app_17kwmpg5rcy"], ["1.2", "科学测量", "app_17kwjj94s7y"], ["1.3", "像科学家那样探究", "app_17kwkn5tuwv"]]], ["第2章", "丰富多彩的生命世界", [["2.1", "生物体的基本单位", "app_17kwmt6grx5"], ["2.2", "形形色色的植物", "app_17kwm9ym77h"], ["2.3", "多姿多彩的动物", "app_17kwj2xzvf2"], ["2.4", "生物的分类", "app_17kwnhq5u4z"], ["2.5", "生物多样性", "app_17kwduq2zs6"]]], ["第3章", "广袤浩瀚的宇宙", [["3.1", "认识地球", "app_17kwnqgvgjh"], ["3.2", "太阳系的组成与结构", "app_17kw9vdz7j6"], ["3.3", "人类对宇宙的探索", "app_17kwpku4p94"]]], ["第4章", "多种多样的运动", [["4.1", "机械运动", "app_17kwqgk5qew"], ["4.2", "地球的转动", "app_17kwbwxu6cz"], ["4.3", "日地月的相对运动", "app_17kwpfw5hvb"], ["4.4", "地球板块的缓慢运动", "app_17kwqcz311b"]]], ["第5章", "走进技术与工程的世界", [["5.1", "认识技术与工程", "app_17kwr2ybmh7"], ["5.2", "像工程师那样实践", "app_17kwr15dbeg"]]]];
+    var CUR = "2.4";
+    var BASE = "https://kcn2wqsricw5.doubao.link/app/";
+    var DIRURL = "https://kcn2wqsricw5.doubao.link/app/app_17kwnprnqpx";
+    var nav = $('.nav');
+    if (!nav) return;
+
+    var hero = $('.cover-hero');
+
+    var order = [], html = '';
+    DATA.forEach(function (ch, ci) {
+      var items = '';
+      ch[2].forEach(function (l) {
+        order.push(l);
+        items += '<a class="dl" data-code="' + l[0] + '" href="' + BASE + l[2] + '">' +
+                 '<i>' + l[0] + '</i><span>' + l[1] + '</span></a>';
+      });
+      html += '<div class="dch"><div class="dh">' + ch[0] + '<span>' + ch[1] + '</span></div>' + items +
+              '<div class="dcnt">共 ' + ch[2].length + ' 课时</div></div>';
+    });
+
+    var curCh = null;
+    DATA.forEach(function (ch) { ch[2].forEach(function (l) { if (l[0] === CUR) curCh = ch; }); });
+    if (hero && curCh) {
+      var chips = '';
+      curCh[2].forEach(function (l) {
+        chips += '<a data-code="' + l[0] + '"' + (l[0] === CUR ? ' class="on"' : '') +
+                 ' href="' + BASE + l[2] + '">' + l[0] + '</a>';
+      });
+      var all = order.length;
+      var idx0 = -1; order.forEach(function (l, i) { if (l[0] === CUR) idx0 = i; });
+      var pv = idx0 > 0 ? order[idx0 - 1] : null, nx = idx0 >= 0 && idx0 < order.length - 1 ? order[idx0 + 1] : null;
+      var head = document.createElement('div');
+      head.className = 'cvhead';
+      head.innerHTML = '<div class="cvl">' + curCh[0] + ' · <b>课时导航</b></div>' +
+        '<div class="cvch">' + chips + '</div>' +
+        '<div class="cvr">' +
+          (pv ? '<a class="cvp" href="' + BASE + pv[2] + '">‹ 上一课</a>' : '<span class="cvp off">‹ 上一课</span>') +
+          '<button class="cvd" type="button">全部课时 · ' + all + '</button>' +
+          (nx ? '<a class="cvp" href="' + BASE + nx[2] + '">下一课 ›</a>' : '<span class="cvp off">下一课 ›</span>') +
+        '</div>';
+      hero.appendChild(head);
+      $('.cvd', head).addEventListener('click', function (e) { e.stopPropagation(); open(); });
+    }
+
+    var ov = document.createElement('div');
+    ov.id = 'dirOverlay';
+    ov.innerHTML = '<div class="dpanel">' +
+      '<div class="dhead"><div><div class="t1">七年级上册 · 科学 · 全部课时</div>' +
+      '<div class="t2"><b>5 章 17 课时</b>｜每课独立成册，5 页：封面 · 知识 · 应用 · 小结与随堂练</div></div>' +
+      '<button class="dclose" type="button">关闭 ×</button></div>' +
+      '<div class="dgrid">' + html + '</div>' +
+      '<div class="dfoot"><a class="dall" href="' + DIRURL + '">打开课程总目录页（含每课简介）›</a>' +
+      '<div class="sp"></div><div class="dnl" id="dnl"></div></div></div>';
+    $('#canvas').appendChild(ov);
+
+    function curCode() { return CUR; }
+    function paint() {
+      var c = curCode();
+      $$('.dl', ov).forEach(function (a) { a.classList.toggle('cur', a.dataset.code === c); });
+      var idx = -1;
+      order.forEach(function (l, i) { if (l[0] === c) idx = i; });
+      var prev = idx > 0 ? order[idx - 1] : null, next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+      $('#dnl').innerHTML = (prev ? '<a href="' + BASE + prev[2] + '">‹ ' + prev[0] + ' ' + prev[1] + '</a>' : '<span class="hollow">已是最前一课</span>') +
+                            (next ? '<a href="' + BASE + next[2] + '">' + next[0] + ' ' + next[1] + ' ›</a>' : '<span class="hollow">已是最后一课</span>');
+    }
+    function open() { paint(); ov.classList.add('on'); }
+    function close() { ov.classList.remove('on'); }
+    $('.dclose', ov).addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+
+    window.addEventListener('keydown', function (e) {
+      if (ov.classList.contains('on')) {
+        if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') {
+          e.stopPropagation(); e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === 'Escape') { open(); }
+    }, true);
+  })();
+/*@navJSEnd*/
+
+
+/*@tabJS*/
+  (function(){
+    var $=function(s,r){return (r||document).querySelector(s);};
+    var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+    var nav=$('.nav'); if(!nav) return;
+    if($('#pgFull')) return;
+    var pager=$('.pager');
+    var labels=["封面", "为何分类", "分类等级", "双名法", "小结练习"];
+    var tabs=document.createElement('div');
+    tabs.className='tabs'; tabs.id='tabs';
+    labels.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=t;
+      b.addEventListener('click',function(e){e.stopPropagation();jump(i);});
+      tabs.appendChild(b);
+    });
+    if(pager) nav.insertBefore(tabs,pager); else nav.appendChild(tabs);
+
+    var fs=document.createElement('button');
+    fs.id='pgFull'; fs.type='button'; fs.title='全屏放映'; fs.textContent='全屏';
+    fs.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(!document.fullscreenElement){ (document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen())||null; }
+      else { document.exitFullscreen&&document.exitFullscreen(); }
+    });
+    document.addEventListener('fullscreenchange',function(){ fs.textContent=document.fullscreenElement?'退出全屏':'全屏'; });
+    if(pager) pager.appendChild(fs);
+
+    function curIdx(){
+      var t=($('#pager')||{}).textContent||'';
+      var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+      return m? (+m[1]-1) : 0;
+    }
+    function jump(i){
+      var c=curIdx(), d=i-c; if(!d) { paint(); return; }
+      var key=d>0?'ArrowRight':'ArrowLeft';
+      for(var k=0;k<Math.abs(d);k++){
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));
+      }
+      paint();
+    }
+    function paint(){
+      var c=curIdx();
+      $$('#tabs button').forEach(function(b,k){ b.classList.toggle('on', k===c); });
+    }
+    document.addEventListener('click',function(){ setTimeout(paint,80); });
+    document.addEventListener('keydown',function(){ setTimeout(paint,80); });
+    document.addEventListener('fullscreenchange',function(){ setTimeout(paint,80); });
+    paint();
+  })();
+/*@tabJSEnd*/
+
+</script>
+
+
+</body>
+</html>

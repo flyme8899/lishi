@@ -1,0 +1,390 @@
+<!-- ============ 1.2 科学测量 ============ -->
+<section class="page" data-c="12">
+  <div class="cover-hero" style="background:linear-gradient(150deg,#08222B,#0C3E4A 58%,#12606D);">
+    <div class="veil" style="background:linear-gradient(100deg,rgba(6,24,32,.95) 42%,rgba(6,24,32,.30));"></div>
+    <svg viewBox="0 0 560 800" style="position:absolute;right:60px;top:24px;height:906px;width:634px;">
+      <rect x="118" y="30" width="204" height="740" rx="8" fill="#F4E9C8" opacity=".96"/>
+      <rect x="118" y="30" width="204" height="740" rx="8" fill="none" stroke="#C8AE79" stroke-width="3"/>
+      <g id="vTicks"></g>
+      <g>
+        <line x1="118" y1="662" x2="420" y2="662" stroke="#E4573D" stroke-width="4"/>
+        <path d="M424 662 l-26 -13 l0 26 z" fill="#E4573D"/>
+        <text x="440" y="652" font-size="46" fill="#FFD98A" font-family="sans-serif" font-weight="700">1.36</text>
+        <text x="440" y="692" font-size="26" fill="#FFD98A" font-family="sans-serif">cm</text>
+      </g>
+    </svg>
+    <div style="position:absolute;left:56px;top:430px;max-width:620px;font-size:28px;line-height:1.72;color:#CFE6EC;">
+      测量 = 一个数 <span style="color:#FFD98A;">+</span> 一个单位。<br>
+      没有单位，这个数就没有意义。
+      <div style="margin-top:26px;height:3px;width:150px;background:linear-gradient(90deg,#FFD98A,rgba(255,217,138,0));"></div>
+    </div>
+    <div class="ct" style="right:760px;">
+      <div class="kicker">第 1 章 · 第 2 节</div>
+      <h1>科学<em>测量</em></h1>
+      <div class="sub">把“有多大、有多重、有多热”说成一个准确的数</div>
+    </div>
+    <div class="qs" style="left:56px;bottom:170px;max-width:720px;flex-direction:column;align-items:flex-start;gap:10px;">
+      <span>“大树王”要 8 人才能合抱，它的直径到底是多少？</span>
+      <span>为什么测量结果要带单位？</span>
+      <span>同一把尺，两个人量出来为什么不一样？</span>
+    </div>
+    <div style="position:absolute;left:56px;bottom:104px;font-size:16px;color:#8FBAC6;">
+      这把尺分度值 1 mm，所以读数要估到 0.01 cm：1.36 cm = 准确值 1.3 cm + 估读 0.06 cm
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="12">
+  <div class="bar"><i class="mark"></i><h2>一、测量：把待测的量与公认的标准量比较</h2><span class="desc">教材 P10–P12</span>
+    <span class="chip accent" style="margin-left:auto;">单位 · 量程 · 分度值</span></div>
+  <div class="grid" style="grid-template-columns:1.1fr .9fr">
+    <div class="card">
+      <div class="card-head"><h3>先有“标准”，才有“数值”</h3><span class="desc">国际单位制 SI</span></div>
+      <div class="card-body">
+        <div class="callout blue"><b>测量</b>是一个把待测的量与公认的标准量进行比较的过程。比如量立定跳远的成绩，就是拿跳过的距离和“米”比。</div>
+        <dl class="kv" style="flex:none;font-size:16.4px;">
+          <dt>长度基本单位</dt><dd><b>米</b>，符号 <em>m</em></dd>
+          <dt>米的定义</dt><dd>光在真空中 1/299 792 458 秒内经过的路程</dd>
+          <dt>常用单位</dt><dd>千米 km、分米 dm、厘米 cm、毫米 mm、微米 μm、纳米 nm</dd>
+        </dl>
+        <div class="stagebox grow" style="border:none;background:transparent;display:block;">
+          <svg viewBox="0 0 900 400" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="ar1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L8,3 L0,6 z" fill="#0E6E7E"/></marker>
+            </defs>
+            <g font-family="sans-serif" text-anchor="middle">
+              <g>
+                <rect x="8" y="150" width="112" height="104" rx="12" fill="#E3F4F7" stroke="#7FC3CF" stroke-width="1.6"/>
+                <text x="64" y="198" font-size="26" fill="#0B5D6B">千米</text>
+                <text x="64" y="230" font-size="22" fill="#33525F">km</text>
+                <rect x="142" y="150" width="112" height="104" rx="12" fill="#E3F4F7" stroke="#7FC3CF" stroke-width="1.6"/>
+                <text x="198" y="198" font-size="26" fill="#0B5D6B">米</text>
+                <text x="198" y="230" font-size="22" fill="#33525F">m</text>
+                <rect x="276" y="150" width="112" height="104" rx="12" fill="#E3F4F7" stroke="#7FC3CF" stroke-width="1.6"/>
+                <text x="332" y="198" font-size="26" fill="#0B5D6B">分米</text>
+                <text x="332" y="230" font-size="22" fill="#33525F">dm</text>
+                <rect x="410" y="150" width="112" height="104" rx="12" fill="#FFF8E2" stroke="#EBD79B" stroke-width="2.4"/>
+                <text x="466" y="198" font-size="26" fill="#8A5A00" font-weight="700">厘米</text>
+                <text x="466" y="230" font-size="22" fill="#6B4E0E">cm</text>
+                <rect x="544" y="150" width="112" height="104" rx="12" fill="#E3F4F7" stroke="#7FC3CF" stroke-width="1.6"/>
+                <text x="600" y="198" font-size="26" fill="#0B5D6B">毫米</text>
+                <text x="600" y="230" font-size="22" fill="#33525F">mm</text>
+                <rect x="678" y="150" width="102" height="104" rx="12" fill="#E3F4F7" stroke="#7FC3CF" stroke-width="1.6"/>
+                <text x="729" y="198" font-size="26" fill="#0B5D6B">微米</text>
+                <text x="729" y="230" font-size="22" fill="#33525F">μm</text>
+                <rect x="800" y="150" width="94" height="104" rx="12" fill="#E3F4F7" stroke="#7FC3CF" stroke-width="1.6"/>
+                <text x="847" y="198" font-size="26" fill="#0B5D6B">纳米</text>
+                <text x="847" y="230" font-size="22" fill="#33525F">nm</text>
+              </g>
+              <g stroke="#0E6E7E" stroke-width="2.6">
+                <line x1="122" y1="118" x2="140" y2="118" marker-end="url(#ar1)"/>
+                <line x1="256" y1="118" x2="274" y2="118" marker-end="url(#ar1)"/>
+                <line x1="390" y1="118" x2="408" y2="118" marker-end="url(#ar1)"/>
+                <line x1="524" y1="118" x2="542" y2="118" marker-end="url(#ar1)"/>
+                <line x1="658" y1="118" x2="676" y2="118" marker-end="url(#ar1)"/>
+                <line x1="782" y1="118" x2="798" y2="118" marker-end="url(#ar1)"/>
+              </g>
+              <g font-size="22" fill="#0E6E7E">
+                <text x="131" y="100">×1000</text><text x="265" y="100">×10</text><text x="399" y="100">×10</text>
+                <text x="533" y="100">×10</text><text x="667" y="100">×1000</text><text x="790" y="100">×1000</text>
+              </g>
+              <text x="450" y="312" font-size="28" fill="#5A7180">大单位 → 小单位：乘进率　　小单位 → 大单位：除以进率</text>
+              <text x="450" y="366" font-size="34" fill="#0E6E7E" font-weight="700">1 m = 10 dm = 100 cm = 1000 mm</text>
+            </g>
+          </svg>
+        </div>
+        <div class="callout"><b>为什么必须统一单位？</b>我国古代用“尺”，欧洲用“英尺”，各把各的尺，交流、贸易、造机器全对不上。于是国际计量大会制定<b>国际单位制</b>，我国法定计量单位也以它为基础。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>换算小工具</h3><span class="desc">输入数值，选单位</span></div>
+      <div class="card-body">
+        <div class="rulerbox" style="flex:none;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <input id="uIn" type="number" value="1" step="any" style="width:150px;font-size:26px;padding:8px 12px;border:1px solid #BBD3E9;border-radius:10px;font-family:var(--num);">
+            <select id="uSel" style="font-size:22px;padding:9px 10px;border:1px solid #BBD3E9;border-radius:10px;background:#fff;">
+              <option value="1000">千米 km</option>
+              <option value="1" selected>米 m</option>
+              <option value="0.1">分米 dm</option>
+              <option value="0.01">厘米 cm</option>
+              <option value="0.001">毫米 mm</option>
+              <option value="0.000001">微米 μm</option>
+              <option value="0.000000001">纳米 nm</option>
+            </select>
+            <span style="font-size:26px;color:#5A7180;">=</span>
+            <span id="uOut" style="font-size:38px;color:#0E6E7E;font-family:var(--num);font-weight:700;">1 m</span>
+          </div>
+          <div id="uAll" style="margin-top:10px;font-size:15px;color:#5A7180;line-height:1.8;"></div>
+        </div>
+        <div class="flowlist" style="margin-top:4px;">
+          <div class="f"><b>① 看</b><span>看清单位，判断是“大→小”还是“小→大”。</span></div>
+          <div class="f"><b>② 乘除</b><span>大→小乘进率，小→大除以进率；进率是 10、100、1000。</span></div>
+          <div class="f"><b>③ 检验</b><span>数值变大还是变小，和单位方向应当一致——1 m 换 cm 一定变大。</span></div>
+        </div>
+        <div class="kc grow" style="align-items:center;justify-content:center;text-align:center;background:#F1FAFB;">
+          <b style="font-size:24px;color:#0B5D6B;">大化小，乘就好；小化大，除一下</b>
+          <p style="font-size:16px;">1 km = 1000 m　1 m = 100 cm　1 cm = 10 mm</p>
+        </div>
+        <div class="callout blue"><b>换算法则：</b>1 km = 1000 m；1 m = 1000 mm；1 μm = 1000 nm。</div>
+        <div class="big-q">想一想：玻璃的厚度用什么单位？课桌高度、高速公路长度呢？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="12">
+  <div class="bar"><i class="mark"></i><h2>二、刻度尺：认、放、看、读</h2><span class="desc">教材图 1.2-4、1.2-5</span>
+    <span class="chip accent" style="margin-left:auto;">估读到分度值的下一位</span></div>
+  <div class="grid" style="grid-template-columns:.86fr 1.14fr">
+    <div class="card">
+      <div class="card-head"><h3>四步操作</h3><span class="desc">任何测量工具都先看量程和分度值</span></div>
+      <div class="card-body">
+        <div class="flowlist">
+          <div class="f"><b>认</b><span>零刻度线在哪？量程多大？分度值（相邻两刻度线的长度）是多少？</span></div>
+          <div class="f"><b>放</b><span>有刻度的一边紧贴被测物；零刻度线与物体一端对齐。</span></div>
+          <div class="f"><b>看</b><span>读数时视线与尺面垂直，不斜视。</span></div>
+          <div class="f"><b>读</b><span>读到分度值的下一位（估读）。分度值 1 mm，就记到 0.1 mm。</span></div>
+        </div>
+        <div class="k2" style="flex:1;">
+          <div class="kc hot"><b>零刻度没对齐</b><p>物体一端没对准 0，却直接读另一端数字。</p></div>
+          <div class="kc hot"><b>视线斜着看</b><p>斜视会使读数偏大或偏小，必须正对刻度。</p></div>
+          <div class="kc hot"><b>不估读</b><p>只读到 1 mm，浪费了尺子的精度。</p></div>
+          <div class="kc hot"><b>忘记单位</b><p>“18.36”没有意义，必须写 cm 或 mm。</p></div>
+        </div>
+        <div class="callout"><b>例：</b>教科书宽度在 18.4 cm 与 18.5 cm 之间，应读作 <b>18.36 cm</b>（末位 6 是估读）。<b>分度值决定测量的精确程度。</b></div>
+        <div class="mini">记录时必须带单位；只写数字，等于没说量的是什么。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>动手读一读</h3><span class="desc">拖动滑块改变物体长度</span></div>
+      <div class="card-body">
+        <div class="stagebox" style="flex:none;height:300px;">
+          <svg id="ruler" viewBox="0 0 1040 220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="1040" height="220" fill="#FFFFFF"/>
+            <rect x="40" y="80" width="960" height="88" fill="#F4E9C8" stroke="#C8AE79" stroke-width="2"/>
+            <g id="ticks"></g>
+            <rect id="objRect" x="40" y="34" width="130" height="46" rx="4" fill="#9FD3DE" stroke="#2A8DA0" stroke-width="3"/>
+            <text x="1012" y="136" font-size="22" fill="#8A6A20" font-family="sans-serif">cm</text>
+          </svg>
+        </div>
+        <div style="flex:none;padding:2px 6px;">
+          <input id="rRange" type="range" min="0" max="1000" value="136" step="1" style="width:100%;">
+        </div>
+        <div class="hstat" style="flex:none;">
+          <div class="s" style="text-align:left;padding-left:16px;"><div class="t">当前读数</div><div class="n" id="rRead" style="font-size:34px;">1.36 cm</div></div>
+          <div class="s" style="text-align:left;padding-left:16px;"><div class="t">怎么来的</div><div id="rHow" style="font-size:16px;color:#33525F;line-height:1.6;margin-top:6px;">准确值 1.3 cm + 估读 0.06 cm</div></div>
+        </div>
+        <div class="callout blue">这把尺的量程是 0～10 cm，分度值是 1 mm，所以读数要估到 0.01 cm。</div>
+        <div class="k2 one" style="flex:1;">
+          <div class="kc"><b>三种读法，谁对？</b>
+            <p>18.4 cm —— 只读到 1 mm，没估读；18.36 cm —— 估读到 0.1 mm，规范；18.364 cm —— 多估了一位，虚假精度。</p>
+            <span class="tag">正确做法：准确值 + 一位估读值</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="12">
+  <div class="bar"><i class="mark"></i><h2>三、测不了那么小、那么弯，怎么办</h2><span class="desc">教材 P13 · 科学 · 技术 · 工程</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>三种“绕个弯”的办法</h3><span class="desc">方法比仪器更重要</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>累积法：把小变大</b>
+            <p>测一张纸的厚度：先量 100 张纸的总厚度，再除以 100。微小量积累成较大的量，既好测又更准。</p>
+            <span class="tag">也能测细铜丝直径、一枚邮票的质量</span></div>
+          <div class="kc"><b>化曲为直：把弯拉直</b>
+            <p>测地图上铁路的长度：用一根没有弹性的细线沿铁路摆放，做上记号，拉直后再量。</p>
+            <span class="tag">软线要贴得住、拉得直、不伸长</span></div>
+          <div class="kc"><b>以“波”代尺：把远变近</b>
+            <p>声呐测海底、雷达测飞机、激光测距仪测距离——都是记录波从发出到接收的时间，再换算成距离。</p>
+            <span class="tag">距离 = 速度 × 时间 ÷ 2（去和回）</span></div>
+        </div>
+        <div class="callout"><b>共同思路：</b>直接测不到，就把它<b>转换</b>成一个能测的量。这是科学测量中最常用的一招。</div>
+        <div class="mini">提示：选方法前先问“我要测的到底是什么量”，再想“什么量能反映它”。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>课堂小任务</h3><span class="desc">选一个，说清步骤</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>任务 1 测一张纸的厚度</b>
+            <p>需要哪些器材？要数多少张？为什么必须数张数，而不能直接测一页？</p></div>
+          <div class="kc"><b>任务 2 测家到学校的路程</b>
+            <p>先测车轮转一圈走过的距离，再数从家到学校车轮转了多少圈。</p></div>
+          <div class="kc"><b>任务 3 测硬币的直径</b>
+            <p>用两块三角板夹住硬币，再量两板之间的距离——把直径“搬”到直尺上。</p></div>
+        </div>
+        <div class="callout green"><b>评价标准：</b>说清“用什么工具、测什么量、怎样减少误差”三件事，就是一个完整的测量方案。</div>
+        <div class="tblw" style="flex:none;">
+          <table class="tbl">
+            <tr><th style="width:30%">方法</th><th>适合测什么</th></tr>
+            <tr><td>累积法</td><td>纸张厚度、细丝直径、一枚邮票的质量</td></tr>
+            <tr><td>化曲为直</td><td>曲线长度、地图上的路线</td></tr>
+            <tr><td>以波代尺</td><td>海底深度、飞机距离、月地距离</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="12">
+  <div class="bar"><i class="mark"></i><h2>四、体积与温度：另外两把“尺”</h2><span class="desc">量筒 · 温度计</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>量筒：看凹液面最低处</h3><span class="desc">1 L = 1000 mL，1 mL = 1 cm³</span></div>
+      <div class="card-body">
+        <div class="flowlist" style="flex:none;">
+          <div class="f"><b>①</b><span>量筒放在水平桌面上；</span></div>
+          <div class="f"><b>②</b><span>视线与凹液面最低处相平，不仰视、不俯视；</span></div>
+          <div class="f"><b>③</b><span>读出数值并带单位（mL 或 cm³）。</span></div>
+        </div>
+        <div class="stagebox grow">
+          <svg viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="470" fill="#FFFFFF"/>
+            <rect x="130" y="26" width="140" height="392" rx="16" fill="#EAF7FA" stroke="#7FC3CF" stroke-width="4"/>
+            <path d="M130 228 Q200 272 270 228 L270 404 Q270 418 254 418 L146 418 Q130 418 130 404 Z" fill="#A8D8E4" opacity=".92"/>
+            <path d="M130 228 Q200 272 270 228" fill="none" stroke="#3E9AAE" stroke-width="3.4"/>
+            <g stroke="#5A7180" stroke-width="2.2">
+              <line x1="130" y1="396" x2="176" y2="396"/><line x1="130" y1="329" x2="176" y2="329"/>
+              <line x1="130" y1="262" x2="160" y2="262"/><line x1="130" y1="228" x2="176" y2="228"/>
+              <line x1="130" y1="194" x2="160" y2="194"/><line x1="130" y1="127" x2="176" y2="127"/>
+              <line x1="130" y1="60" x2="176" y2="60"/>
+            </g>
+            <g font-size="21" fill="#5A7180" font-family="sans-serif">
+              <text x="186" y="404">0</text><text x="186" y="337">20</text><text x="186" y="236">50</text>
+              <text x="186" y="135">80</text><text x="186" y="68">100</text>
+            </g>
+            <g>
+              <line x1="30" y1="228" x2="128" y2="228" stroke="#C0392B" stroke-width="3" stroke-dasharray="7 5"/>
+              <circle cx="30" cy="228" r="6" fill="#C0392B"/>
+              <text x="26" y="206" font-size="19" fill="#C0392B" font-family="sans-serif">视线</text>
+            </g>
+            <text x="200" y="456" font-size="22" fill="#0E6E7E" text-anchor="middle" font-family="sans-serif">读数 50 mL</text>
+          </svg>
+        </div>
+        <div class="callout"><b>换算：</b>1 L = 1000 mL；1 mL = 1 cm³；1 L = 1 dm³。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>温度计：液体热胀冷缩</h3><span class="desc">单位：摄氏度 ℃</span></div>
+      <div class="card-body">
+        <div class="flowlist" style="flex:none;">
+          <div class="f"><b>①</b><span>原理：玻璃泡内液体热胀冷缩。</span></div>
+          <div class="f"><b>②</b><span>规定：冰水混合物 0 ℃，标准大气压下沸水 100 ℃。</span></div>
+          <div class="f"><b>③</b><span>使用：玻璃泡全部浸入，不碰容器底和壁；示数稳定后再读。</span></div>
+          <div class="f"><b>④</b><span>读数时温度计不能离开被测物体（体温计例外）。</span></div>
+        </div>
+        <div class="stagebox grow">
+          <svg viewBox="0 0 420 470" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="420" height="470" fill="#FFFFFF"/>
+            <rect x="176" y="30" width="68" height="352" rx="34" fill="#F4FAFC" stroke="#7FC3CF" stroke-width="4"/>
+            <circle cx="210" cy="404" r="34" fill="#C0392B" stroke="#8E2A1F" stroke-width="3"/>
+            <rect x="196" y="192" width="28" height="210" fill="#C0392B"/>
+            <rect x="196" y="192" width="28" height="210" fill="#E4573D" opacity=".55"/>
+            <g stroke="#5A7180" stroke-width="2.2">
+              <line x1="244" y1="96" x2="286" y2="96"/><line x1="244" y1="160" x2="276" y2="160"/>
+              <line x1="244" y1="224" x2="286" y2="224"/><line x1="244" y1="288" x2="276" y2="288"/>
+              <line x1="244" y1="352" x2="286" y2="352"/>
+            </g>
+            <g font-size="21" fill="#5A7180" font-family="sans-serif">
+              <text x="296" y="103">100</text><text x="286" y="167">50</text><text x="296" y="231">0</text>
+              <text x="286" y="295">−50</text><text x="296" y="359">−100</text>
+            </g>
+            <text x="210" y="458" font-size="22" fill="#0E6E7E" text-anchor="middle" font-family="sans-serif">读出示数：25 ℃</text>
+          </svg>
+        </div>
+        <div class="callout blue"><b>体温计：</b>量程约 35～42 ℃，分度值 0.1 ℃，可以离开人体读数，用前要甩一甩。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="12">
+  <div class="bar"><i class="mark"></i><h2>五、误差：测不准，不等于测错了</h2><span class="desc">教材 P13 思考与讨论</span></div>
+  <div class="grid" style="grid-template-columns:1.06fr .94fr">
+    <div class="card">
+      <div class="card-head"><h3>误差从哪来</h3><span class="desc">只能减小，不能消除</span></div>
+      <div class="card-body">
+        <div class="tblw" style="flex:none;">
+          <table class="tbl">
+            <tr><th style="width:22%">来源</th><th style="width:40%">举例</th><th>怎样减小</th></tr>
+            <tr><td>测量工具</td><td>尺子的分度值只有 1 mm</td><td>换分度值更小的工具</td></tr>
+            <tr><td>测量者</td><td>估读时各人判断不同、视线斜了</td><td>规范操作、多次测量取平均值</td></tr>
+            <tr><td>环境</td><td>温度变化使尺子热胀冷缩</td><td>控制条件、修正数据</td></tr>
+          </table>
+        </div>
+        <div class="k2" style="flex:1;">
+          <div class="kc"><b>误差：不可避免</b><p>测量值与真实值之间总有差别，只能设法减小，不能消灭。</p>
+            <span class="tag">来源：工具、测量者、环境</span></div>
+          <div class="kc hot"><b>错误：可以避免</b><p>零刻度没对齐、读错数、记错单位——是操作出了问题，不是误差。</p>
+            <span class="tag">改了就不再犯</span></div>
+          <div class="kc"><b>怎么减小误差</b><p>换分度值更小的工具、规范操作、改进测量方法（如累积法）。</p>
+            <span class="tag">工具 + 方法，两条腿走路</span></div>
+          <div class="kc"><b>最常用：多次测量取平均</b><p>测 3 次以上再求平均值，可以减小偶然误差。</p>
+            <span class="tag">但如果每次都偏大，那是系统误差，平均没用</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>测“大树王”的直径</h3><span class="desc">把大问题拆成小步骤</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="flex:1;">
+          <div class="kc"><b>① 先测周长</b><p>用长皮尺绕树干一周（人抱、绳量都行），读出周长 C。</p>
+            <span class="tag">绳子要水平、贴紧树皮</span></div>
+          <div class="kc"><b>② 再用公式算直径</b><p>d = C ÷ π，π 取 3.14。测不到的量，用公式换算出来。</p>
+            <span class="tag">这是“转换”的另一种用法</span></div>
+          <div class="kc"><b>③ 换高度再测 3 次</b><p>在不同高度各测一次，取平均值，减小树干不圆带来的偏差。</p>
+            <span class="tag">重复测量，减小偶然误差</span></div>
+        </div>
+        <div class="callout green"><b>算一算：</b>若周长约 12.6 m，直径约 <b>4.0 m</b>——这就是“8 人合抱”的量级。</div>
+        <div class="hstat">
+          <div class="s"><div class="n">400+</div><div class="t">天目山 3 人合抱的大树</div></div>
+          <div class="s"><div class="n">8</div><div class="t">最大一棵需几人合抱</div></div>
+        </div>
+        <div class="mini">想一想：为什么要在不同高度各测一次？如果只测一处，可能把树干的凸起当成直径。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="12">
+  <div class="bar"><i class="mark"></i><h2>课堂小结 · 随堂练习</h2><span class="desc">单位 → 工具 → 读数 → 误差</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.04fr">
+    <div class="card">
+      <div class="card-head"><h3>一条主线</h3><span class="desc">测量是怎样完成的</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>01 明确测什么</b><p>这个量有多大？先选合适的单位，再动手。</p></div>
+          <div class="kc"><b>02 选工具</b><p>先看量程够不够、分度值是多少——分度值决定你能读到几位。</p></div>
+          <div class="kc"><b>03 规范操作</b><p>刻度尺贴紧、与被测边平行；零刻度对准或从整数刻度起量。</p></div>
+          <div class="kc"><b>04 读数记录</b><p>估读到分度值的下一位，数字后面必须带单位。</p></div>
+          <div class="kc"><b>05 减小误差</b><p>多次测量取平均值；换更精密的工具也能减小误差。</p></div>
+        </div>
+        <div class="callout blue"><b>易错提醒：</b>“18.4 cm”与“18.40 cm”精确程度不同；后者说明分度值是 1 mm。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>随堂练习</h3><span class="desc">点选项即时判对错</span></div>
+      <div class="card-body quiz grow">
+        <div class="q" data-a="2"><p>1. 1.5 m 等于多少厘米？</p>
+          <div class="opts"><button>A. 15 cm</button><button>B. 1500 cm</button><button>C. 150 cm</button></div>
+          <div class="ans"><b>C。</b>m→cm 乘 100，1.5×100 = 150。</div></div>
+        <div class="q" data-a="1"><p>2. 用分度值 1 mm 的刻度尺测长度，下列记录正确的是</p>
+          <div class="opts"><button>A. 18.4</button><button>B. 18.40 cm</button><button>C. 18.4 cm</button></div>
+          <div class="ans"><b>B。</b>要估读到分度值下一位（0.1 mm = 0.01 cm），且必须带单位。</div></div>
+        <div class="q" data-a="0"><p>3. 用量筒读液体体积时，视线应</p>
+          <div class="opts"><button>A. 与凹液面最低处相平</button><button>B. 从上方俯视</button><button>C. 从下方仰视</button></div>
+          <div class="ans"><b>A。</b>俯视读数偏大，仰视读数偏小。</div></div>
+        <div class="q" data-a="0"><p>4. 用累积法测一张纸的厚度（测 100 张再除以 100），主要目的是</p>
+          <div class="opts"><button>A. 减小测量误差</button><button>B. 把纸压得更薄</button><button>C. 节省时间</button></div>
+          <div class="mini" style="margin-top:8px;">提示：一张纸的厚度小于分度值，直接测读不出来。</div>
+          <div class="ans"><b>A。</b>微小量累积后能被分度值分辨，误差也被平均。</div></div>
+      </div>
+    </div>
+  </div>
+</section>

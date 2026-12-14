@@ -1,0 +1,60 @@
+      <!-- ================= 地球的形状 ================= -->
+      <section class="page" id="p1">
+        <style>
+          #p1 .tl{display:grid;gap:7px;}
+          #p1 .tl button{display:flex;align-items:center;gap:11px;border:1px solid var(--c-line2);background:#fff;
+            border-radius:11px;padding:9px 12px;cursor:pointer;transition:.15s;text-align:left;}
+          #p1 .tl button:hover{border-color:var(--c-teal2);background:#F6FCFD;}
+          #p1 .tl button.on{border-color:var(--c-teal);background:var(--c-teal-soft);box-shadow:0 0 0 3px #D8EEF2;}
+          #p1 .tl .yr{flex:none;width:74px;font-family:var(--num);font-size:13.4px;color:var(--c-ink3);letter-spacing:.3px;}
+          #p1 .tl button.on .yr{color:#0B5A68;}
+          #p1 .tl .nm{font-size:16.6px;font-weight:700;color:var(--c-ink);}
+          #p1 .tl .tag{margin-left:auto;flex:none;font-size:12.6px;padding:3px 8px;border-radius:7px;background:#EDF4F7;color:var(--c-ink2);}
+          #p1 .tl button.on .tag{background:#fff;color:#0B5A68;}
+          #p1-det{border:1px solid #BFDCE3;border-radius:13px;background:#F4FBFD;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+          #p1-det b{font-size:17.5px;color:#0B5A68;}
+          #p1-det p{margin:0;font-size:15.4px;line-height:1.75;color:var(--c-ink2);}
+          #p1-det .kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;}
+          #p1-det .kv span{font-size:13.6px;padding:3px 9px;border-radius:8px;background:#fff;border:1px solid #CFE6EC;color:#0B5A68;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>地球的形状</h2>
+          <span class="desc">平的大地 → 球体猜想 → 月食推测 → 环球证实 → 卫星确证</span>
+          <div class="acts"><span class="chip">第 1 节 · 一</span><span class="chip accent" id="p1-tag">猜想的起点</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.22fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3 id="p1-vt">古人眼中的大地</h3><span class="sub" id="p1-vs">凭经验和直觉 · 可拖动旋转</span></div>
+            <div class="stage" style="padding:4px 8px 2px;"><canvas id="p1-c3d"></canvas></div>
+            <div class="foot" id="p1-foot">古人活动范围很小，认为“天圆如张盖，地方如棋盘”。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>人类认识地球形状的历程</h3><span class="sub">点一步看细节</span></div>
+            <div class="card-body" style="gap:10px;">
+              <div class="tl" id="p1-tl"></div>
+              <div id="p1-det">
+                <b id="p1-dt">——</b>
+                <p id="p1-dp">——</p>
+                <div class="kv" id="p1-dk"></div>
+              </div>
+              <div style="border:1px solid var(--c-line);border-radius:12px;padding:10px 13px;background:#fff;">
+                <div style="font-size:15px;font-weight:800;color:var(--c-ink);margin-bottom:5px;">一条证据链，五种认识层次</div>
+                <div style="font-size:14.4px;line-height:1.8;color:var(--c-ink2);">
+                  <strong>猜想</strong>（天圆地方、毕达哥拉斯）→ <strong>观察</strong>（远去的船）→
+                  <strong>推测</strong>（月食地影是弧形）→ <strong>证实</strong>（麦哲伦环球航行）→
+                  <strong>确证</strong>（卫星照片）<br>
+                  越往后，依据越可靠：从“看起来像”到“能用实践检验”，再到“直接看到”。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p1-hint">从“平地”到“球体”，人类用了几千年</div>
+          <div class="stepbox" style="margin-left:auto;">
+            <button class="btn" id="p1-prev">上一步</button>
+            <span class="num" id="p1-idx">1 / 6</span>
+            <button class="btn primary" id="p1-next">下一步</button>
+          </div>
+        </div>
+      </section>

@@ -1,0 +1,63 @@
+      <!-- ================= 多姿多彩的动物 ================= -->
+      <section class="page" id="p4">
+        <style>
+          #p4 .pho{position:relative;flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#0E2B36;}
+          #p4 .pho img{width:100%;height:100%;object-fit:cover;display:block;}
+          #p4 .pho .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,26,34,.88),rgba(6,26,34,.10) 52%,transparent);}
+          #p4 .pho .cap{position:absolute;left:18px;right:18px;bottom:14px;color:#F2FAFC;}
+          #p4 .pho .cap b{display:block;font-size:24px;letter-spacing:1px;}
+          #p4 .pho .cap span{display:block;font-size:14.5px;color:#CFE3E8;margin-top:3px;}
+          #p4 .feat{display:grid;grid-template-columns:86px 1fr;gap:6px 10px;font-size:15px;color:var(--c-ink2);}
+          #p4 .feat b{color:var(--c-ink3);font-weight:600;font-size:14px;padding-top:1px;}
+          #p4 .feat span{line-height:1.55;}
+          #p4 .feat span em{font-style:normal;color:var(--c-teal);font-weight:700;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>多姿多彩的动物</h2>
+          <span class="desc">先看有没有脊柱，再按体表、呼吸、生殖细分类群</span>
+          <div class="acts"><span class="chip" id="p4-grp">无脊椎动物</span><span class="chip accent" id="p4-name">刺胞动物</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3 id="p4-h3">刺胞动物</h3><span class="sub">看图认动物 · 插画示意</span></div>
+            <div style="flex:1;min-height:0;display:flex;padding:10px 14px 12px;">
+              <div class="pho">
+                <img id="p4-img" src="@image:img/an_hydra.jpg" alt="刺胞动物">
+                <div class="shade"></div>
+                <div class="cap"><b id="p4-cap">水螅</b><span id="p4-sub">体表有刺细胞，用来攻击和防卫</span></div>
+              </div>
+            </div>
+            <div style="padding:0 14px 12px;display:flex;gap:8px;flex-wrap:wrap;" class="tagline" id="p4-tags"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 id="p4-h3b">这一类长什么样、靠什么活着</h3><span class="sub">点上方标签切换 12 类</span></div>
+            <div class="card-body" style="gap:10px;">
+              <div class="mtab" id="p4-tabs1"></div>
+              <div class="mtab" id="p4-tabs2" style="margin-top:-2px;"></div>
+              <div class="feat" id="p4-feat" style="margin-top:4px;"></div>
+              <div style="background:#F4FBFD;border:1px solid #BFDCE3;border-radius:12px;padding:9px 13px;font-size:14.5px;line-height:1.7;color:var(--c-ink2);">
+                <b style="color:#0B5A68;">判断依据　</b><span id="p4-key"></span>
+              </div>
+              <div style="border:1px dashed #BFDCE3;border-radius:12px;padding:10px 13px;background:#FBFDFE;">
+                <div style="font-size:13.5px;font-weight:700;color:#0B5A68;">先分两大类：身体背部有没有脊柱</div>
+                <div style="display:flex;gap:8px;margin-top:7px;">
+                  <div style="flex:1;border-radius:9px;background:#E1F1F4;padding:8px 10px;font-size:13.9px;color:#0B5A68;line-height:1.55;">
+                    <b>无脊椎动物（7 类）</b><br>体内没有脊椎骨：刺胞、扁形、线形、环节、软体、节肢、棘皮</div>
+                  <div style="flex:1;border-radius:9px;background:#FCF1DC;padding:8px 10px;font-size:13.9px;color:#8A5A00;line-height:1.55;">
+                    <b>脊椎动物（5 类）</b><br>背部有由脊椎骨组成的脊柱：鱼、两栖、爬行、鸟、哺乳</div>
+                </div>
+              </div>
+              <div style="margin-top:auto;">
+                <div style="font-size:13.5px;color:var(--c-ink3);margin-bottom:5px;">12 类速记（点名字直接切换）</div>
+                <div id="p4-memo" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" class="tagline" id="p4-rep"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p4-hint">第 1 类：刺胞动物——辐射对称，只有一个开口，体表有刺细胞</div>
+          <div class="stepbox"><button class="btn" id="p4-prev">上一步</button><span class="num" id="p4-step">1 / 12</span><button class="btn" id="p4-next">下一步</button></div>
+          <button class="btn" id="p4-reset">重置</button>
+        </div>
+      </section>

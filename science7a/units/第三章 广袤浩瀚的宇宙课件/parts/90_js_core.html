@@ -1,0 +1,89 @@
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n = document.createElementNS(SVGNS,tag);
+    for(var k in attrs){ if(attrs[k]!==undefined && attrs[k]!==null) n.setAttribute(k,attrs[k]); }
+    if(parent) parent.appendChild(n); return n;
+  }
+  function txt(parent,x,y,s,cls,attrs){
+    var n = el('text',Object.assign({x:x,y:y},attrs||{}),parent);
+    if(cls) n.setAttribute('class',cls);
+    n.textContent = s; return n;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
+  function round(v,step){ return Math.round(v/step)*step; }
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  }
+  function setSeg(box,value){
+    $$('button',box).forEach(function(b){
+      var v = b.dataset.v;
+      b.classList.toggle('on', v !== undefined && String(v) === String(value));
+    });
+  }
+
+  /* ================= 画布缩放 ================= */
+  function fitCanvas(){
+    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale('+s+')';
+    c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
+    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+  }
+  window.addEventListener('resize',fitCanvas); fitCanvas();
+
+  /* ================= 考点 ================= */
+  var KP = {
+    0:{t:'第三章 学习地图',s:'三节 · 一条主线',h:'<div class="kp-item"><b>一条主线</b><p>先认识<strong>地球</strong>（形状、大小、地球仪）→ 再把视野放大到<strong>太阳系</strong>（太阳、行星、小行星与彗星）→ 最后扩展到<strong>宇宙</strong>（地心说→日心说→膨胀的宇宙→银河系与星系）。</p></div><div class="kp-item"><b>三节内容</b><p>第1节 认识地球；第2节 太阳系的组成与结构；第3节 人类对宇宙的探索。</p></div><div class="kp-item"><b>本页交互</b><p>点三张导览卡直接进入；“考点”按钮随时查看本页要点。</p></div>'},
+    1:{t:'地球的形状',s:'第1节 · 一',h:'<div class="kp-item"><b>认识过程</b><p>古人凭直觉认为“天圆地方”→ 远去的船只<strong>船身先消失、桅杆后消失</strong>→ 公元前 6 世纪毕达哥拉斯提出球体<strong>猜想</strong>→ 亚里士多德从<strong>月食</strong>时地球影子总是弧形<strong>推测</strong>→ 1519—1522 年麦哲伦船队环球航行<strong>证实</strong>→ 20 世纪人造卫星照片<strong>确证</strong>。</p></div><div class="kp-item"><b>关键区分</b><p>猜想（毕达哥拉斯）→ 推测（亚里士多德，观察月食）→ 证实（麦哲伦，实践证明）→ 确证（卫星照片）。</p></div><div class="kp-item"><b>其他证据</b><p>站得高看得远；远处驶来的船先见桅杆；月食时地球影子是圆弧；环球航行；卫星照片。</p></div>'},
+    2:{t:'地球的大小与地球仪',s:'第1节 · 二、三',h:'<div class="kp-item"><b>大小</b><p>地球是<strong>两极稍扁、赤道略鼓</strong>的球体。赤道半径约 <strong>6378 km</strong>，两极半径约 <strong>6357 km</strong>，赤道周长约 <strong>4×10⁴ km</strong>。埃拉托色尼用“两地太阳光夹角差 ÷ 两地距离”算出地球周长。</p></div><div class="kp-item"><b>科学记数法</b><p>40000 km＝4×10⁴ km；0.000022 m＝2.2×10⁻⁵ m。形式为 a×10ⁿ，其中 1≤a<10。</p></div><div class="kp-item"><b>地球仪</b><p>地轴与地表交于<strong>两极</strong>（N 北极、S 南极）；与两极等距的大圆是<strong>赤道</strong>。与赤道平行的圈线是<strong>纬线</strong>，指示东西方向，纬度 0°～90°（N/S）；连接两极的半圆弧是<strong>经线</strong>（子午线），指示南北方向，本初子午线 0°（英国格林尼治），向东 0°～180° 为东经 E，向西为西经 W。</p></div><div class="kp-item"><b>经纬网</b><p>经线与纬线垂直交织成经纬网，任一点位置用经纬度表示，如北京（39°56′N，116°20′E）。南北半球分界＝赤道；东西半球分界＝20°W 与 160°E 组成的经线圈。</p></div>'},
+    3:{t:'太阳系的组成',s:'第2节 · 一、三',h:'<div class="kp-item"><b>组成</b><p>八大行星、矮行星、小行星、卫星、彗星、流星体等天体共同构成太阳系。<strong>太阳约占太阳系总质量的 99.86%</strong>，是体积和质量最大的天体。</p></div><div class="kp-item"><b>八大行星顺序</b><p>由近及远：<strong>水星、金星、地球、火星、木星、土星、天王星、海王星</strong>。小行星带位于<strong>火星与木星之间</strong>。</p></div><div class="kp-item"><b>共同运动特征</b><p>八大行星大致在<strong>同一平面</strong>的近似<strong>圆形轨道</strong>上，沿<strong>同一方向</strong>绕太阳公转；除金星外，自转方向与公转方向相同。</p></div><div class="kp-item"><b>类地与巨行星</b><p>水星、金星、地球、火星体积小、密度大（类地）；木星、土星、天王星、海王星体积大（巨行星）。木星体积和质量最大、自转最快；土星密度最小（小于水）、有壮观光环；天王星几乎横躺着公转、是望远镜发现的第一颗行星；海王星“笔尖下发现的行星”。</p></div>'},
+    4:{t:'太阳',s:'第2节 · 二',h:'<div class="kp-item"><b>基本数据</b><p>太阳是离地球最近的<strong>恒星</strong>，自身能发光发热的气体星球。直径约 1.4×10⁶ km（约地球的 109 倍），体积约地球的 130 万倍，质量约地球的 33 万倍，表面约 5500 ℃，中心约 1.5×10⁷ ℃，与地球平均距离约 1.5×10⁸ km，太阳光到达地球约需 500 s（8 分 20 秒）。</p></div><div class="kp-item"><b>大气层</b><p>由内向外：<strong>光球层 → 色球层 → 日冕</strong>。光球层是我们看到的太阳圆面；色球层通常在日全食时可见；日冕只有用特殊仪器或日全食时才能看到。</p></div><div class="kp-item"><b>太阳活动</b><p>黑子（光球层，温度比周围低所以暗）、耀斑（色球层，突然增亮）、日珥（色球层喷出的弧状大气）、太阳风。黑子的多少和大小是太阳活动<strong>强弱的标志</strong>，周期约 <strong>11 年</strong>。耀斑增强会影响地球<strong>短波通信</strong>，强紫外线需防护。</p></div>'},
+    5:{t:'小行星、彗星与流星',s:'第2节 · 四',h:'<div class="kp-item"><b>小行星</b><p>类似行星绕太阳运动，但体积和质量比行星小得多；大部分集中在<strong>火星与木星之间</strong>，形成小行星带。1928 年我国天文学家<strong>张钰哲</strong>发现的小行星被命名为“中华”。</p></div><div class="kp-item"><b>彗星</b><p>由<strong>彗核、彗发、彗尾</strong>组成。彗核是“冰球”；接近太阳时冰物质升华成气态形成彗发，被太阳风“吹拂”形成彗尾，<strong>彗尾背向太阳</strong>。哈雷彗星周期约 76 年。</p></div><div class="kp-item"><b>流星与陨星</b><p>小型天体闯入大气层，与大气摩擦燃烧发光——<strong>流星现象</strong>；未烧尽落到地面的叫<strong>陨星</strong>，其中主要成分为岩石的叫<strong>陨石</strong>。</p></div>'},
+    6:{t:'人类对宇宙的探索',s:'第3节 · 一、二',h:'<div class="kp-item"><b>地心说</b><p>公元 2 世纪托勒密：地球是宇宙中心且静止，太阳、月球、行星都绕地球转。能解释当时观测到的行星路径，被接受 1000 多年。</p></div><div class="kp-item"><b>日心说</b><p>16 世纪哥白尼：太阳是宇宙中心，地球和其他行星绕太阳做圆周运动。简单、能更好解释行星运动，是重大突破；但“宇宙以太阳为中心”也不正确——太阳只是银河系中一颗普通恒星。</p></div><div class="kp-item"><b>伽利略的证据</b><p>1609 年自制望远镜观测：太阳有黑子（太阳不完美）；<strong>木星有 4 颗卫星</strong>（并非所有天体都绕地球转）；金星有位相变化。为日心说提供有力证据。</p></div><div class="kp-item"><b>膨胀的宇宙</b><p>1929 年哈勃发现：银河系外大多数星系都在<strong>远离</strong>我们，距离越远退行速度越大——<strong>哈勃定律 υ＝Hd</strong>，说明宇宙正在<strong>膨胀</strong>。气球模型：各“星系”彼此远离，<strong>膨胀没有中心</strong>。大爆炸理论：宇宙始于约 <strong>138 亿年前</strong>的高温高密“奇点”，残余辐射实测约 2.73 K。</p></div>'},
+    7:{t:'银河系与宇宙尺度',s:'第3节 · 三、四',h:'<div class="kp-item"><b>银河系</b><p>旋涡星系，直径约 <strong>1.0×10⁵ 光年</strong>，中心厚度约 1.2×10⁴ 光年。太阳距银河系中心约 <strong>2.6×10⁴ 光年</strong>，约 2.4 亿年绕中心转一圈——<strong>太阳不在银河系中心</strong>。</p></div><div class="kp-item"><b>星系与宇宙</b><p>星系由恒星、星团、尘埃和气体在引力下聚集而成，分<strong>旋涡、椭圆、不规则</strong>三类。银河系只是上千亿个星系中的一个。仙女星系距地球约 250 万光年，比银河系更大。</p></div><div class="kp-item"><b>天体系统层级</b><p>地月系 → 太阳系 → 银河系 → 星系团 → 宇宙。尺度：地球（约 10⁴ km）→ 太阳系（约 10¹³ m）→ 银河系（10⁵ 光年）→ 宇宙（百亿光年）。</p></div><div class="kp-item"><b>恒星</b><p>恒星由星云团收缩、升温、发光而诞生；温度超过 1×10⁷ ℃ 时氢核聚变、进入<strong>主序星</strong>阶段。像太阳这样的恒星主序星阶段约 <strong>100 亿年</strong>，太阳已过约 50 亿年。</p></div>'},
+    8:{t:'学习评价',s:'8 题 · 即时反馈',h:'<div class="kp-item"><b>考查点</b><p>地球形状的证据、地球大小数据、经纬线与半球划分、八大行星顺序与特征、太阳大气与太阳活动、彗星结构、地心说与日心说、哈勃定律与宇宙膨胀、银河系尺度。</p></div><div class="kp-item"><b>用法</b><p>点选项即时判对错并给理由；答完看总分，点“再做一次”重来。</p></div>'}
+  };
+  function setKP(i){
+    var k = KP[i] || KP[0];
+    $('#kp-title').textContent = k.t;
+    $('#kp-sub').textContent = k.s;
+    $('#kp-body').innerHTML = k.h;
+  }
+
+  var cur = 0, TOTAL = 9;
+  function go(i){
+    i = Math.max(0, Math.min(TOTAL-1,i)); cur = i;
+    $$('.page').forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    $$('#tabs button').forEach(function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+    var _lb=document.getElementById('p4-photo'); if(_lb) _lb.hidden=true;
+    $('#pager').textContent = String(i+1).padStart(2,'0') + ' / 09';
+    setKP(i);
+    $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on');
+    for(var k=1;k<=8;k++){ var f=window['drawP'+k]; if(k===i && typeof f==='function') f(); }
+  }
+  $$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ go(+b.dataset.i); }); });
+  $('#prev').addEventListener('click',function(){ go(cur-1); });
+  $('#next').addEventListener('click',function(){ go(cur+1); });
+  $('#kp-toggle').addEventListener('click',function(){
+    $('#kp-panel').classList.toggle('open'); this.classList.toggle('on');
+  });
+  $('#kp-close').addEventListener('click',function(){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); });
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    if(e.key==='Escape'){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); }
+  });
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(b) go(+b.dataset.go);
+  });
+  setKP(0);

@@ -1,0 +1,140 @@
+      <!-- ================= 显微镜与细胞 ================= -->
+      <section class="page" id="p1">
+        <style>
+          #p1 .mtab{margin-bottom:2px;}
+          .pstep{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:9px;border:1px solid var(--c-line);
+            background:#FBFDFE;font-size:14px;color:var(--c-ink2);cursor:pointer;}
+          .pstep.on{background:#E9F6F8;border-color:#16909F;color:#0B5A68;font-weight:700;}
+          .pstep b{font-family:var(--num);color:var(--c-teal);}
+          .pstep.on b{color:#0B5A68;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>显微镜与细胞</h2>
+          <span class="desc">放大倍数＝目镜×物镜；倍数越大，看到的东西越少、越暗</span>
+          <div class="acts"><span class="chip" id="p1-chip">放大 <b>100×</b></span><span class="chip accent" id="p1-act">取镜安放</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(330px,36%);">
+          <div class="card">
+            <div class="card-head"><h3>单目显微镜与视野</h3><span class="sub">点部件看功能 · 右边是目镜里看到的</span></div>
+            <div class="stage" id="p1-stage" style="padding:0;position:relative;overflow:hidden;">
+              <div id="p1-3d" style="position:absolute;inset:0;"></div>
+              <div id="p1-lab" style="position:absolute;inset:0;pointer-events:none;transition:opacity .25s;"></div>
+              <div style="position:absolute;top:10px;right:10px;width:238px;pointer-events:none;">
+                <svg id="p1-field" viewBox="0 0 240 240" style="width:238px;height:238px;display:block;"></svg>
+                <div id="p1-fcapt" style="text-align:center;font-size:12.6px;color:#7d97a5;margin-top:1px;line-height:1.4;"></div>
+              </div>
+              <div id="p1-pick" style="display:none;position:absolute;left:14px;bottom:12px;max-width:400px;background:rgba(255,255,255,.96);border:1px solid #BFDCE3;border-radius:12px;padding:9px 13px;box-shadow:0 8px 22px rgba(18,52,70,.12);font-size:14px;line-height:1.65;color:#3D5563;"></div>
+              <div style="position:absolute;left:12px;top:10px;font-size:12.6px;color:#9db3bf;">拖动旋转 · 滚轮缩放 · 点部件看功能</div>
+            </div>
+            <div class="foot" id="p1-foot">取镜：一手握镜臂、一手托镜座，保持镜身直立。显微镜的放大倍数＝目镜倍数×物镜倍数。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>看到的与量到的</h3><span class="sub">换镜头，看变化</span></div>
+            <div class="card-body" style="gap:10px;">
+              <div style="background:linear-gradient(180deg,#FFFDF4,#FFF8E2);border:1px solid #EBD79B;border-radius:14px;padding:12px 16px;">
+                <div style="font-size:14px;color:#8A6A20;letter-spacing:.5px;">放大倍数</div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px;">
+                  <b id="p1-eye" style="font-family:var(--num);font-size:19px;color:#8A6A20;">10×</b>
+                  <span style="font-size:16px;color:#B08A2A;">×</span>
+                  <b id="p1-obj" style="font-family:var(--num);font-size:19px;color:#8A6A20;">10×</b>
+                  <span style="font-size:16px;color:#B08A2A;">＝</span>
+                  <b id="p1-mag" style="font-family:var(--num);font-size:38px;line-height:1;color:#7A4E00;">100×</b>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="border:1px solid var(--c-line);border-radius:12px;padding:9px 12px;background:#FBFDFE;">
+                  <div style="font-size:13px;color:var(--c-ink3);">视野直径</div>
+                  <div><b id="p1-dia" style="font-family:var(--num);font-size:22px;color:var(--c-teal);">1.80</b><span style="font-size:13px;color:var(--c-ink2);"> mm</span></div>
+                </div>
+                <div style="border:1px solid var(--c-line);border-radius:12px;padding:9px 12px;background:#FBFDFE;">
+                  <div style="font-size:13px;color:var(--c-ink3);">可见细胞约</div>
+                  <div><b id="p1-num" style="font-family:var(--num);font-size:22px;color:var(--c-teal);">220</b><span style="font-size:13px;color:var(--c-ink2);"> 个</span></div>
+                </div>
+              </div>
+              <div style="border:1px solid var(--c-line);border-radius:12px;padding:8px 12px 6px;background:#fff;">
+                <div style="font-size:13px;color:var(--c-ink3);">放大倍数越大，看到的范围越小（视野直径按 100× 为 1.80 mm 折算）</div>
+                <div style="display:flex;align-items:flex-end;justify-content:space-around;margin-top:4px;">
+                  <div style="text-align:center;">
+                    <div style="width:56px;height:56px;border-radius:50%;border:2px solid #9FC0CC;background:radial-gradient(circle at 50% 45%,#FFFDF2,#E4F2F6);margin:0 auto;"></div>
+                    <div style="font-size:13.5px;color:var(--c-ink2);margin-top:3px;">100× · 1.80 mm</div>
+                  </div>
+                  <div style="text-align:center;">
+                    <div style="width:32px;height:32px;border-radius:50%;border:2px solid #9FC0CC;background:radial-gradient(circle at 50% 45%,#FFFDF2,#E4F2F6);margin:0 auto;"></div>
+                    <div style="font-size:13.5px;color:var(--c-ink2);margin-top:3px;">400× · 0.45 mm</div>
+                  </div>
+                  <div style="text-align:center;">
+                    <div style="width:20px;height:20px;border-radius:50%;border:2px solid #9FC0CC;background:radial-gradient(circle at 50% 45%,#FFFDF2,#E4F2F6);margin:0 auto;"></div>
+                    <div style="font-size:13.5px;color:var(--c-ink2);margin-top:3px;">1000× · 0.18 mm</div>
+                  </div>
+                </div>
+              </div>
+              <div style="border:1px solid var(--c-line);border-radius:12px;padding:8px 12px 9px;background:#fff;">
+                <div style="display:flex;gap:18px;">
+                  <div style="flex:1;">
+                    <div style="font-size:13px;color:var(--c-ink3);">物镜：<b style="color:#B97213;">镜头越长，倍数越大</b></div>
+                    <div style="display:flex;align-items:flex-end;gap:14px;height:52px;margin-top:2px;">
+                      <div style="text-align:center;"><div style="width:16px;height:18px;background:#C9DCE5;border:1px solid #6F8FA0;border-radius:0 0 4px 4px;"></div><div style="font-size:12.4px;color:var(--c-ink2);">10×</div></div>
+                      <div style="text-align:center;"><div style="width:16px;height:30px;background:#C9DCE5;border:1px solid #6F8FA0;border-radius:0 0 4px 4px;"></div><div style="font-size:12.4px;color:var(--c-ink2);">40×</div></div>
+                      <div style="text-align:center;"><div style="width:16px;height:42px;background:#C9DCE5;border:1px solid #6F8FA0;border-radius:0 0 4px 4px;"></div><div style="font-size:12.4px;color:var(--c-ink2);">100×</div></div>
+                    </div>
+                  </div>
+                  <div style="width:1px;background:var(--c-line);"></div>
+                  <div style="flex:1;">
+                    <div style="font-size:13px;color:var(--c-ink3);">目镜：<b style="color:#B97213;">镜头越长，倍数越小</b></div>
+                    <div style="display:flex;align-items:flex-end;gap:14px;height:52px;margin-top:2px;">
+                      <div style="text-align:center;"><div style="width:20px;height:14px;background:#DCE9EF;border:1px solid #6F8FA0;border-radius:4px 4px 0 0;"></div><div style="font-size:12.4px;color:var(--c-ink2);">16×</div></div>
+                      <div style="text-align:center;"><div style="width:20px;height:24px;background:#DCE9EF;border:1px solid #6F8FA0;border-radius:4px 4px 0 0;"></div><div style="font-size:12.4px;color:var(--c-ink2);">10×</div></div>
+                      <div style="text-align:center;"><div style="width:20px;height:34px;background:#DCE9EF;border:1px solid #6F8FA0;border-radius:4px 4px 0 0;"></div><div style="font-size:12.4px;color:var(--c-ink2);">5×</div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="border:1px solid #BFDCE3;border-radius:14px;padding:10px 12px;background:#F4FBFD;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div id="p1-mini" style="position:relative;flex:none;width:92px;height:92px;border-radius:50%;
+                       background:radial-gradient(circle at 50% 45%,#FBFDFE,#DCEDF3);border:3px solid #9FC0CC;overflow:hidden;">
+                    <i id="p1-dot" style="position:absolute;width:14px;height:14px;border-radius:50%;background:#2C8355;
+                       box-shadow:0 0 0 2px rgba(255,255,255,.85);left:18%;top:62%;transform:translate(-50%,-50%);"></i>
+                    <i style="position:absolute;left:50%;top:50%;width:1px;height:100%;background:rgba(14,110,126,.18);transform:translate(-50%,-50%);"></i>
+                    <i style="position:absolute;top:50%;left:50%;width:100%;height:1px;background:rgba(14,110,126,.18);transform:translate(-50%,-50%);"></i>
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:14px;font-weight:700;color:#0B5A68;" id="p1-q">物像偏在左下角，装片往哪移？</div>
+                    <div style="font-size:12.8px;color:var(--c-ink2);line-height:1.6;margin-top:3px;" id="p1-a">显微镜成倒像：装片往哪移，物像就往相反方向跑。</div>
+                    <div style="display:flex;gap:6px;margin-top:7px;">
+                      <button class="btn" data-mv="-1,-1" style="padding:5px 9px;font-size:13px;">↖</button>
+                      <button class="btn" data-mv="0,-1" style="padding:5px 9px;font-size:13px;">↑</button>
+                      <button class="btn" data-mv="1,-1" style="padding:5px 9px;font-size:13px;">↗</button>
+                      <button class="btn" data-mv="-1,0" style="padding:5px 9px;font-size:13px;">←</button>
+                      <button class="btn" data-mv="1,0" style="padding:5px 9px;font-size:13px;">→</button>
+                      <button class="btn" data-mv="-1,1" style="padding:5px 9px;font-size:13px;">↙</button>
+                      <button class="btn" data-mv="0,1" style="padding:5px 9px;font-size:13px;">↓</button>
+                      <button class="btn" data-mv="1,1" style="padding:5px 9px;font-size:13px;">↘</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="border:1px solid #EBC2C2;background:#FDF6F6;border-radius:12px;padding:9px 13px;">
+                <div style="font-size:13.5px;font-weight:700;color:#B55151;">本页易错</div>
+                <div style="font-size:14px;line-height:1.7;color:#7A4A4A;margin-top:2px;">
+                  ① 目镜和物镜都是<b>越长倍数越小</b>吗？——物镜越长倍数越大，目镜越长倍数越小。<br>
+                  ② 换上高倍物镜后，只能调<b>细准焦螺旋</b>，不能再动粗准焦螺旋。<br>
+                  ③ 倍数变大，视野变<b>暗</b>，要调大光圈或换用凹面镜。
+                </div>
+              </div>
+              <div class="tagline" style="margin-top:auto;">
+                <span id="p1-t1">物像放大 100 倍</span>
+                <span id="p1-t2" class="gold">范围小，看到的细胞多而小</span>
+                <span id="p1-t3" class="warn" style="display:none;">视野变暗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p1-hint">第 1 步：取镜安放——一手握镜臂，一手托镜座</div>
+          <div class="seg" id="p1-eye-seg"><span class="lb">目镜</span><button data-v="10" class="on">10×</button><button data-v="16">16×</button></div>
+          <div class="seg" id="p1-obj-seg"><span class="lb">物镜</span><button data-v="10" class="on">10×</button><button data-v="40">40×</button><button data-v="100">100×</button></div>
+          <div class="stepbox"><button class="btn" id="p1-prev">上一步</button><span class="num" id="p1-step">1 / 5</span><button class="btn" id="p1-next">下一步</button></div>
+          <button class="btn" id="p1-reset">重置</button>
+        </div>
+      </section>

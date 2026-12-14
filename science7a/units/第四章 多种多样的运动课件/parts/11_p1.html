@@ -1,0 +1,60 @@
+      <!-- ================= P1 参照物 ================= -->
+      <section class="page" id="p1">
+        <div class="bar">
+          <span class="mark"></span><h2>谁在动？——参照物与运动的相对性</h2>
+          <span class="desc">同一幅街景，换一个参照物，结论就变了</span>
+          <div class="acts"><span class="chip">第 1 节 · 一</span><span class="chip accent">3D 场景</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.56fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>街景：甲车 12 m/s，乙车 18 m/s</h3><span class="sub">拖动可旋转视角</span></div>
+            <div class="stage"><canvas id="p1-cv"></canvas></div>
+            <div class="ctrl" style="height:70px;">
+              <div class="seg" id="p1-seg"><span class="lb">参照物</span>
+                <button data-v="0" class="on">地面</button>
+                <button data-v="1">甲车</button>
+                <button data-v="2">乙车</button>
+              </div>
+              <button class="btn" id="p1-play">暂停</button>
+              <div class="hint" id="p1-hint">以地面为参照物：甲车、乙车都在运动，路边树木静止。</div>
+            </div>
+            <div class="foot">车速为教学设定值，用于比较；实际道路请遵守限速规定。</div>
+          </div>
+          <div class="grid" style="grid-template-rows:auto 1fr auto;gap:14px;">
+            <div class="card">
+              <div class="card-head"><h3>什么是参照物</h3></div>
+              <div class="card-body">
+                <p style="margin:0;font-size:16.4px;line-height:1.85;color:var(--c-ink2);">判断一个物体是运动还是静止，先要选定另一个物体作为<b style="color:var(--c-teal)">标准</b>，这个被选作标准的物体叫<b style="color:var(--c-teal)">参照物</b>。</p>
+                <div class="tagline">
+                  <span>相对参照物位置改变 → 运动</span>
+                  <span class="gold">位置不变 → 静止</span>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>此刻的判断</h3><span class="sub" id="p1-refname">参照物：地面</span></div>
+              <div class="card-body" style="gap:8px;">
+                <table class="kv" id="p1-table">
+                  <tr><th style="width:34%;">物体</th><th style="width:30%;">状态</th><th>相对速度</th></tr>
+                  <tr><td>甲车（红）</td><td id="p1-sa">运动</td><td id="p1-va">12 m/s</td></tr>
+                  <tr><td>乙车（蓝）</td><td id="p1-sb">运动</td><td id="p1-vb">18 m/s</td></tr>
+                  <tr><td>路边树木</td><td id="p1-st">静止</td><td id="p1-vt">0</td></tr>
+                </table>
+                <div class="case" style="margin-top:2px;">
+                  <b>三条规则</b>
+                  <span>① 参照物不能选研究对象本身；② 参照物可以任意选，选不同的参照物结论可能不同；③ 不特别说明时，默认以地面为参照物。</span>
+                </div>
+                <div class="case"><b>试一试</b><span>坐在行驶的汽车里，以座椅为参照物你是静止的；以路旁的树为参照物你是运动的。同一物体，参照物不同，结论可能相反。</span></div>
+                <div class="case"><b>易错提醒</b><span>“太阳东升西落”是以地面为参照物描述太阳的运动；若以太阳为参照物，地球在自西向东转。</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>生活中的相对静止</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <div class="case"><b>空中加油</b><span>以受油机为参照物，加油机是静止的；以地面为参照物，两架飞机都在高速飞行。</span></div>
+                <div class="case"><b>空间交会对接</b><span>2011 年神舟八号与天宫一号对接，2022 年天舟五号实现 2 小时快速交会。对接瞬间二者相对静止，才不至于相撞。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

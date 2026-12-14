@@ -1,0 +1,165 @@
+
+  /* ================= 第1页：科学并不神秘 ================= */
+  var PHEN = [
+    {see:'雨后天空中出现一条七色的圆弧。', why:'阳光射入空中的小水滴，经过折射、反射、再折射，白光被分解成不同颜色的光，形成彩虹。', key:'光的色散'},
+    {see:'夜空中一道亮光划过，转瞬即逝。', why:'星际空间的尘粒（流星体）闯入大气层，与大气剧烈摩擦、生热发光，就是流星。', key:'摩擦生热'},
+    {see:'岩浆和火山灰从火山口喷涌而出。', why:'地下岩浆在巨大压力下沿地壳薄弱处上涌，喷出地表，形成火山喷发。', key:'地球内部能量'},
+    {see:'高纬度夜空中出现绿色、紫色的光幕。', why:'太阳风中的带电粒子被地磁场引向两极，与高层大气中的气体分子碰撞而发光。', key:'太阳活动与地磁场'}
+  ];
+  var PHCUR = 0;
+  function pickPhen(i){
+    PHCUR = i;
+    $$('#ph-row .ph').forEach(function(b,k){ b.classList.toggle('on',k===i); });
+    var p = PHEN[i];
+    $('#ph-see').textContent = p.see;
+    $('#ph-why').textContent = p.why;
+    $('#ph-key').innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;background:var(--c-teal-soft);border:1px solid #A9D3DB;color:#0B5A68;font-size:14.6px;padding:6px 12px;border-radius:20px;">关键概念 · ' + esc(p.key) + '</span>';
+  }
+  var RECOG = [
+    {name:'地球的形状', old:'“天圆地方”：地是方的，天是圆的。如果地是方的，为什么在地上总走不到边？', now:'地球是一个球体。', ev:'麦哲伦船队完成环球航行；人造卫星从太空拍回地球的照片。', cap:['过去：天圆地方','今天：地球是一个球体'],
+     more:'月食时地球投在月球上的影子是圆弧；远处驶来的船先看到桅杆顶。'},
+    {name:'宇宙的中心', old:'古希腊人认为地球是宇宙的中心，太阳和其他行星都绕着地球转动。', now:'太阳是太阳系的中心，地球和其他行星都绕着太阳运动。', ev:'哥白尼、第谷、开普勒长期观测 → 牛顿发现万有引力，揭示了行星绕日运动的根源。', cap:['过去：地心说','今天：日心说'],
+     more:'金星有盈亏、木星有四颗卫星——这些现象用地心说解释不了。'},
+    {name:'物质的构成', old:'我国古代认为万物由金、木、水、火、土五种元素组成；古希腊学者认为是土、气、水、火。', now:'物质由分子、原子或离子构成；原子由原子核和核外电子构成。', ev:'道尔顿、阿伏伽德罗等科学家的研究，把“猜想”变成了可以检验的模型。', cap:['过去：五行 / 四元素','今天：分子、原子、离子'],
+     more:'电子显微镜下能看到原子排列；化学反应前后原子的种类和数目不变。'},
+    {name:'生命的来源', old:'“自然发生说”：肉汤里的细菌是自然产生的，所以肉汤会变质。', now:'肉汤变质是空气中的细菌引起的，细菌不是自然发生的。', ev:'巴斯德用鹅颈瓶实验：弯曲的瓶颈挡住空气中的细菌，肉汤长时间不腐败。', cap:['过去：细菌自然发生','今天：细菌来自空气中的细菌'],
+     more:'把瓶颈打断，肉汤很快腐败——变量只差了“细菌能不能进来”。'}
+  ];
+  var RCCUR = 0;
+
+  function buildRecog(){
+    var box = $('#recog-tabs');
+    box.innerHTML = '';
+    RECOG.forEach(function(r,i){
+      var b = document.createElement('button');
+      b.textContent = r.name; b.type = 'button';
+      b.dataset.v = i; b.className = i===RCCUR ? 'on' : '';
+      b.addEventListener('click',function(){ RCCUR = i; buildRecog(); renderRecog(); });
+      box.appendChild(b);
+    });
+  }
+  function renderRecog(){
+    var r = RECOG[RCCUR];
+    $('#rc-old').textContent = r.old;
+    $('#rc-now').textContent = r.now;
+    $('#rc-ev').textContent = r.ev;
+    $('#rc-more').textContent = r.more;
+    drawRecog();
+  }
+  function drawRecog(){
+    var svg = $('#recog-svg'); if(!svg) return;
+    svg.textContent = '';
+    var g = el('g',{},svg);
+    var cap1 = RECOG[RCCUR].cap[0], cap2 = RECOG[RCCUR].cap[1];
+    el('rect',{x:8,y:8,width:318,height:284,rx:14,style:'fill:#F7FAFC;stroke:#DCE8EE'},g);
+    el('rect',{x:354,y:8,width:318,height:284,rx:14,style:'fill:#F1FAFB;stroke:#AED8DE'},g);
+    txt(g,167,283,cap1,'sv-note',{'text-anchor':'middle','font-size':16,style:'fill:#4B6472'});
+    txt(g,513,283,cap2,'sv-note',{'text-anchor':'middle','font-size':16,style:'fill:#0B5A68'});
+    el('path',{d:'M 332 148 H 344',style:'stroke:#9FB6C2;stroke-width:3px'},g);
+    el('path',{d:'M 340 141 L 351 148 L 340 155 Z',style:'fill:#9FB6C2'},g);
+
+    if(RCCUR===0){
+      el('path',{d:'M 56 198 A 124 86 0 0 1 304 198',style:'fill:none;stroke:#7FA6B8;stroke-width:3px;stroke-dasharray:8 7'},g);
+      el('rect',{x:76,y:196,width:208,height:46,rx:3,style:'fill:#EFE6CC;stroke:#A08B5F;stroke-width:3px'},g);
+      el('line',{x1:76,y1:219,x2:284,y2:219,style:'stroke:#C0A97A;stroke-width:2px'},g);
+      txt(g,180,134,'天','sv-title',{'text-anchor':'middle'});
+      txt(g,180,224,'地','sv-label',{'text-anchor':'middle','font-size':20});
+      var defs = el('defs',{},g);
+      var lg = el('linearGradient',{id:'g-earth',x1:'0',y1:'0',x2:'1',y2:'1'},defs);
+      el('stop',{offset:'0',style:'stop-color:#CFEAF6'},lg);
+      el('stop',{offset:'1',style:'stop-color:#8FC7E0'},lg);
+      el('circle',{cx:513,cy:148,r:84,style:'fill:url(#g-earth);stroke:#5E90AE;stroke-width:3px'},g);
+      el('path',{d:'M 468 92 q 28 -18 48 4 q 20 20 -6 32 q -30 14 -46 -6 z',style:'fill:#A9D8A0;stroke:#78AE70;stroke-width:2px'},g);
+      el('path',{d:'M 530 166 q 34 -4 42 22 q 4 26 -22 30 q -26 4 -30 -22 z',style:'fill:#A9D8A0;stroke:#78AE70;stroke-width:2px'},g);
+      el('ellipse',{cx:513,cy:148,rx:84,ry:26,style:'fill:none;stroke:#7FA6B8;stroke-width:2px;stroke-dasharray:6 6'},g);
+      el('circle',{cx:620,cy:66,r:6,style:'fill:#E3B23C'},g);
+      el('path',{d:'M 592 42 A 48 48 0 0 1 644 94',style:'fill:none;stroke:#B9CBD4;stroke-width:2px;stroke-dasharray:5 5'},g);
+      txt(g,513,250,'卫星从太空拍下的地球','sv-note',{'text-anchor':'middle','font-size':14});
+    } else if(RCCUR===1){
+      // 左：地心说
+      [46,76,104].forEach(function(r,ii){
+        el('circle',{cx:167,cy:142,r:r,style:'fill:none;stroke:#B9CBD4;stroke-width:2px;stroke-dasharray:7 6'},g);
+      });
+      [[46,-32],[76,206],[104,122]].forEach(function(o,ii){
+        var a=o[1]*Math.PI/180;
+        el('circle',{cx:167+Math.cos(a)*o[0],cy:142+Math.sin(a)*o[0],r:[7,8,6][ii],style:'fill:'+['#C9A0A0','#E3B23C','#9FB6C2'][ii]},g);
+      });
+      el('circle',{cx:167,cy:142,r:32,style:'fill:#9FCBE3;stroke:#5E90AE;stroke-width:3px'},g);
+      txt(g,167,150,'地','sv-label',{'text-anchor':'middle',style:'fill:#14425C','font-size':20});
+      // 右：日心说
+      [46,76,106].forEach(function(r){
+        el('circle',{cx:513,cy:142,r:r,style:'fill:none;stroke:#8FC0CB;stroke-width:2px'},g);
+      });
+      [[46,-150],[76,-25],[106,148]].forEach(function(o){
+        var a=o[1]*Math.PI/180;
+        el('circle',{cx:513+Math.cos(a)*o[0],cy:142+Math.sin(a)*o[0],r:8,style:'fill:#5F9BB6'},g);
+      });
+      el('circle',{cx:513,cy:142,r:32,style:'fill:#F6D06A;stroke:#D79A2B;stroke-width:3px'},g);
+      txt(g,513,150,'日','sv-label',{'text-anchor':'middle',style:'fill:#6B4A00','font-size':20});
+      txt(g,167,258,'所有天体都绕地球转','sv-note',{'text-anchor':'middle','font-size':14});
+      txt(g,513,258,'行星都绕太阳转','sv-note',{'text-anchor':'middle','font-size':14});
+    } else if(RCCUR===2){
+      var wu = [['金','#D9C27E'],['木','#8FBF7F'],['水','#7FB6D8'],['火','#D98A6A'],['土','#C2A176']];
+      wu.forEach(function(w,ii){
+        var x = 77 + (ii%3)*64, y = 80 + Math.floor(ii/3)*74;
+        el('rect',{x:x,y:y,width:54,height:54,rx:8,style:'fill:'+w[1]+';stroke:#9FA9AE;stroke-width:2px'},g);
+        txt(g,x+27,y+37,w[0],'sv-label',{'text-anchor':'middle',style:'fill:#33454E;font-size:22'});
+      });
+      txt(g,167,250,'万物由这五种基本物质组成','sv-note',{'text-anchor':'middle','font-size':14});
+      el('ellipse',{cx:513,cy:138,rx:92,ry:36,style:'fill:none;stroke:#8FC0CB;stroke-width:2px'},g);
+      el('ellipse',{cx:513,cy:138,rx:36,ry:92,style:'fill:none;stroke:#8FC0CB;stroke-width:2px'},g);
+      el('circle',{cx:513,cy:138,r:26,style:'fill:#F0A97E;stroke:#C4703F;stroke-width:3px'},g);
+      el('circle',{cx:605,cy:138,r:9,style:'fill:#5F9BB6'},g);
+      el('circle',{cx:513,cy:46,r:9,style:'fill:#5F9BB6'},g);
+      el('circle',{cx:513,cy:230,r:7,style:'fill:#5F9BB6'},g);
+      txt(g,513,250,'原子核＋核外电子','sv-note',{'text-anchor':'middle','font-size':14});
+    } else {
+      // 左：敞口瓶
+      el('path',{d:'M 96 186 H 168 L 179 214 Q 182 223 172 223 H 92 Q 82 223 85 214 Z',style:'fill:#CFE7F0'},g);
+      el('path',{d:'M 112 96 H 152 V 130 L 180 214 Q 184 224 173 224 H 91 Q 80 224 84 214 L 112 130 Z',style:'fill:rgba(231,243,247,.55);stroke:#5E90AE;stroke-width:3px'},g);
+      [[124,64],[145,50],[164,66]].forEach(function(p){ el('circle',{cx:p[0],cy:p[1],r:5,style:'fill:#8A6B4F'},g); });
+      el('path',{d:'M 144 76 V 92 m -6 -6 l 6 7 l 6 -7',style:'stroke:#8A6B4F;stroke-width:2.4px;fill:none'},g);
+      [[110,198],[136,208],[162,196],[124,214]].forEach(function(p){ el('circle',{cx:p[0],cy:p[1],r:5,style:'fill:#8A6B4F'},g); });
+      txt(g,167,34,'空气里的细菌落进肉汤','sv-note',{'text-anchor':'middle','font-size':14,style:'fill:#6B4E35'});
+      // 右：鹅颈瓶
+      el('path',{d:'M 452 184 H 574 L 592 220 Q 596 230 586 230 H 440 Q 430 230 434 220 Z',style:'fill:#CFE7F0'},g);
+      var tube='M 513 118 V 70 Q 513 44 545 44 H 572 Q 606 44 606 78 Q 606 98 626 104 Q 648 110 648 136';
+      el('path',{d:tube,style:'fill:none;stroke:#5E90AE;stroke-width:30px;stroke-linecap:round'},g);
+      el('path',{d:tube,style:'fill:none;stroke:#EDF8FB;stroke-width:19px;stroke-linecap:round'},g);
+      el('path',{d:'M 532 102 V 122 L 600 220 Q 604 230 594 230 H 432 Q 422 230 426 220 L 494 122 V 102 Z',style:'fill:rgba(231,243,247,.6)'},g);
+      el('path',{d:'M 532 102 V 122 L 600 220 Q 604 230 594 230 H 432 Q 422 230 426 220 L 494 122 V 102',style:'fill:none;stroke:#5E90AE;stroke-width:3px'},g);
+      [[452,196],[482,212],[558,198]].forEach(function(p){ el('circle',{cx:p[0],cy:p[1],r:5,style:'fill:#8A6B4F'},g); });
+      [[629,106],[640,119],[646,131]].forEach(function(p){ el('circle',{cx:p[0],cy:p[1],r:4,style:'fill:#8A6B4F'},g); });
+      txt(g,513,254,'细菌被挡在弯管里，肉汤不腐败','sv-note',{'text-anchor':'middle','font-size':14,style:'fill:#6B4E35'});
+    }
+  }
+
+  function drawScale(){
+    var svg = $('#scale-svg'); if(!svg) return;
+    svg.textContent = '';
+    var names = ['原子','分子','细胞','人类','地球','太阳系','银河系','宇宙'];
+    var notes = ['10⁻¹⁰ m','','','10⁰ m','10⁷ m','','','10²¹ m'];
+    var x0 = 70, x1 = 972, y = 62;
+    var defs = el('defs',{},svg);
+    var lg = el('linearGradient',{id:'g-scale',x1:'0',y1:'0',x2:'1',y2:'0'},defs);
+    el('stop',{offset:'0',style:'stop-color:#9FD3DE'},lg);
+    el('stop',{offset:'1',style:'stop-color:#0E6E7E'},lg);
+    el('rect',{x:x0,y:y-4,width:x1-x0,height:8,rx:4,style:'fill:url(#g-scale)'},svg);
+    svg.appendChild(defs); // 保证渐变在前
+    names.forEach(function(n,i){
+      var x = x0 + (x1-x0)*i/7;
+      el('line',{x1:x,y1:y-14,x2:x,y2:y+14,style:'stroke:#0E6E7E;stroke-width:2px'},svg);
+      el('circle',{cx:x,cy:y,r:5,style:'fill:#0E6E7E'},svg);
+      txt(svg,x,y-22,n,'sv-label',{'text-anchor':'middle','font-size':17});
+      if(notes[i]) txt(svg,x,y+34,notes[i],'sv-note',{'text-anchor':'middle','font-size':14});
+    });
+  }
+
+  function drawP1(){
+    buildRecog(); renderRecog();
+    pickPhen(PHCUR);
+    drawScale();
+  }
+  $$('#ph-row .ph').forEach(function(b){
+    b.addEventListener('click',function(){ pickPhen(+b.dataset.i); });
+  });

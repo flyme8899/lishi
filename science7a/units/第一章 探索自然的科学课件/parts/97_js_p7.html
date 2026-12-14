@@ -1,0 +1,128 @@
+
+  /* ================= 第7页：学习评价 ================= */
+  var QUIZ = [
+    {tag:'估测', q:'下列数据中最接近实际的是（　　）',
+     o:['一名初中生的身高约 1.65 m','一枚一元硬币的厚度约 2 cm','一支新铅笔的长度约 0.18 mm','一只鸡蛋的质量约 500 g'], a:0,
+     ex:'初中生身高约 1.5~1.7 m，A 合理。硬币厚度约 2 mm（不是 2 cm）；新铅笔长约 18 cm（不是 0.18 mm）；鸡蛋质量约 50 g（不是 500 g）。估测题要先把单位换算成熟悉的量级再判断。'},
+    {tag:'长度读数', q:'用分度值为 1 mm 的刻度尺测得物体长度为 18.36 cm，其中估读值是（　　）',
+     o:['18.3 cm','0.3 cm','0.06 cm','0.6 cm'], a:2,
+     ex:'18.36 cm = 18.3 cm（准确值，由刻度线直接读出）+ 0.06 cm（估读值，分度值 1 mm 的下一位）。所以估读值是 0.06 cm。'},
+    {tag:'量筒读数', q:'用量筒量取液体时仰视读数，则读出的体积比实际体积（　　）',
+     o:['偏大','偏小','相等','无法判断'], a:1,
+     ex:'仰视时视线斜向上，视线落在刻度偏下的位置，读到的数值比实际液面小，读数偏小；俯视时视线斜向下，读数偏大。所以读数时视线要与凹液面最低处相平。'},
+    {tag:'排水法', q:'量筒中盛水 50 mL，把石块浸没后液面升到 62 mL，石块的体积是（　　）',
+     o:['12 cm³','62 cm³','50 cm³','1.2 cm³'], a:0,
+     ex:'V石 = V₂ − V₁ = 62 mL − 50 mL = 12 mL = 12 cm³。注意石块要完全浸没、水不能溢出，否则测量结果偏小。'},
+    {tag:'温度计', q:'关于体温计和实验室温度计，说法正确的是（　　）',
+     o:['都是利用液体热胀冷缩的性质工作','都可以离开被测物体读数','分度值都是 1 ℃','量程都是 35~42 ℃'], a:0,
+     ex:'两者都靠玻璃泡内液体的热胀冷缩工作，A 正确。体温计有缩口，可以离开人体读数，实验室温度计不能；体温计分度值 0.1 ℃、量程 35~42 ℃，实验室温度计分度值 1 ℃、量程大得多。'},
+    {tag:'量程选择', q:'南极科考站测得气温 −88.3 ℃。已知水银凝固点 −39 ℃、酒精凝固点 −117 ℃，应选用（　　）',
+     o:['水银温度计','酒精温度计','两种都可以','两种都不行'], a:1,
+     ex:'−88.3 ℃ 低于水银的凝固点 −39 ℃，水银会凝固，无法测量；酒精凝固点 −117 ℃，仍为液态，可以测量。选温度计先看量程，再看测温物质在测量范围内是否为液态。'},
+    {tag:'科学探究', q:'医生问诊、测量体温、做血液化验，这些做法在科学探究中属于（　　）',
+     o:['提出问题','建立猜想与假设','搜集证据','表达交流'], a:2,
+     ex:'问诊、测体温、化验都是在获取关于病情的真实信息，属于“搜集证据”。得出结论前必须先有可靠的证据。'},
+    {tag:'对照实验', q:'探究“哪种液体能延长鲜花保鲜时间”：A 瓶插花加维生素 C 溶液，B 瓶插花加等量清水，其他条件相同。B 瓶的作用是（　　）',
+     o:['实验组','对照组','增加一个变量','与实验无关'], a:1,
+     ex:'B 瓶不加维生素 C 溶液，其他条件与 A 瓶相同，用来与 A 瓶比较，是对照组。只有设置对照，才能说明鲜花保鲜时间的变化是维生素 C 溶液引起的。'}
+  ];
+
+  var KPQ = [
+    '<b>估测的顺序</b>　先看单位→换成熟悉的量级→再判断。<br>1.65 m 比教室门（约 2 m）略矮；2 cm 厚的硬币厚得离谱；500 g 是一斤，一个鸡蛋只有 50 g 左右。',
+    '<b>读数＝准确值＋估读值</b>　分度值 1 mm 的尺，要读到 0.1 mm（即 0.01 cm）这一位。<br>18.36 cm 中 18.3 是准确值，末位 0.06 是估读值；只能有<b>一位</b>估读，多写一位就错了。',
+    '<b>为什么偏大偏小</b>　刻度在筒壁外侧，视线斜着穿过液面，落在壁上的位置就变了。<br>仰视：视线上斜，落在偏下的刻度 → 读小；俯视：视线下斜，落在偏上的刻度 → 读大。',
+    '<b>排水法的道理</b>　石块占去水的位置，水面上升的那部分体积就是石块的体积。<br>V<sub>石</sub>＝V₂－V₁；石块露出水面或水溢出，测出的体积都会偏小。',
+    '<b>两种温度计</b>　相同：都靠液体热胀冷缩工作，都读液柱顶端。<br>不同：量程、分度值、有无缩口、能否离体读数、用前是否要甩。',
+    '<b>先看量程</b>　测温物质在测量范围内必须是液态。<br>−88.3 ℃ 低于水银的凝固点 −39 ℃，水银已凝固；酒精到 −117 ℃ 才凝固，所以选酒精温度计。',
+    '<b>环节对应</b>　问诊、测体温、化验都是在“找证据”。<br>提出问题要用疑问句，得出结论要有数据支持，环节名称不要混用。',
+    '<b>对照实验</b>　只改变一个因素（是否加维生素 C 溶液），其他条件都相同。<br>加处理的那组是实验组（A），不加处理、用来比较的那组是对照组（B）。'
+  ];
+  for (var qi = 0; qi < QUIZ.length; qi++) QUIZ[qi].kp = KPQ[qi];
+
+  var ASKQ = [
+    ['教室里还有哪些量可以估一估？','估测和测量，哪个更可靠？既然有测量，为什么还要练估测？','身边没有尺，你还能用什么办法比较长短？'],
+    ['18.40 cm 和 18.4 cm 意思一样吗？','换一把分度值 1 cm 的尺，读数应写到哪一位？','同一把尺测同一物体三次，读数会完全一样吗？'],
+    ['为什么量筒的刻度印在外壁，而不是内壁？','必须斜着看时，怎样做才能减小读数误差？','凹液面的“最低处”在什么位置？'],
+    ['石块会吸水，测出的体积偏大还是偏小？','怎样测一枚小石子（放不进量筒）的体积？','会浮在水面的木块，能用排水法测吗？'],
+    ['体温计为什么能读到 0.1 ℃？','用实验室温度计测体温，行不行？为什么？','体温计用完后为什么必须甩一甩？'],
+    ['温度计的量程由什么决定？','测沸水的温度，选哪种温度计更合适？','为什么不能用体温计去测沸水？'],
+    ['医生开化验单，属于哪个环节？','“猜测病因”又属于哪个环节？','探究一定要按六个环节的顺序走吗？'],
+    ['A、B 两瓶都放在同一窗台，是在控制什么？','“保鲜天数”怎样比较才公平？','如果 A 瓶的鲜花反而先蔫了，说明什么？']
+  ];
+
+  var EXTQ = [
+    '用身上的“尺子”（一拃、一步、身高）量教室的长度，再和卷尺的结果比较，看差多少。',
+    '把一张纸对折 5 次，量出总厚度再除以 32，就得到一张纸的厚度（累积法）。',
+    '用透明杯装水，从不同角度观察杯壁上的刻度，记录读数怎样变化。',
+    '用量筒、水和细线测 10 枚硬币的总体积再除以 10，得到一枚硬币的体积。',
+    '观察体温计的缩口，甩一甩再读数，体会“只升不降”。',
+    '查资料：酒精、水银、煤油的凝固点和沸点，说说各适合测什么。',
+    '把“手上的墨水怎么洗掉”写成一次完整探究的六个环节。',
+    '设计“哪种洗手液抑菌效果更好”的对照实验，写出变量和对照组。'
+  ];
+  var QZ = { ans:[null,null,null,null,null,null,null,null], cur:0 };
+  var LETTERS = ['A','B','C','D'];
+  function drawP7(){
+    var i = QZ.cur, q = QUIZ[i], a = QZ.ans[i];
+    $('#qz-head').textContent = '第 '+(i+1)+' 题';
+    $('#qz-tag').textContent = q.tag;
+    $('#qz-stem').textContent = q.q;
+    var box = $('#qz-opts'); box.textContent = '';
+    q.o.forEach(function(t, k){
+      var d = document.createElement('div');
+      d.className = 'opt'; d.dataset.k = k;
+      if(a !== null){
+        if(k === q.a) d.classList.add('right');
+        else if(k === a) d.classList.add('wrong');
+      }
+      d.innerHTML = '<span class="k">'+LETTERS[k]+'</span><span>'+t+'</span>';
+      box.appendChild(d);
+    });
+    var fb = $('#qz-fb');
+    if(a === null){
+      fb.innerHTML = '<b style="color:var(--c-ink3);">还没作答</b>　先自己想一遍，再点选项。';
+      fb.style.background = '#F6FAFC'; fb.style.borderColor = 'var(--c-line)';
+    } else if(a === q.a){
+      fb.innerHTML = '<b style="color:#1E7B57;">✓ 答对了</b>　'+q.ex;
+      fb.style.background = '#EAF7F1'; fb.style.borderColor = '#B7DFC9';
+    } else {
+      fb.innerHTML = '<b style="color:#A33124;">✗ 再想想</b>　正确答案是 '+LETTERS[q.a]+'。'+q.ex;
+      fb.style.background = '#FDF1EF'; fb.style.borderColor = '#E9C4BC';
+    }
+    var done = 0, right = 0;
+    QZ.ans.forEach(function(v,k){ if(v!==null){ done++; if(v===QUIZ[k].a) right++; } });
+    $('#qz-score').textContent = right;
+    $('#qz-chip').textContent = '已答 '+done+' 题';
+    $('#qz-step').textContent = (i+1)+' / 8';
+    $('#qz-hint').textContent = a === null ? '选一个选项，即时判分' : (a===q.a ? '答对了，看解析巩固一下' : '错了不要紧，读一读解析');
+    $('#qz-kp').innerHTML = '<b style="color:var(--c-teal);">知识卡</b>　' + q.kp;
+    $('#qz-ask').innerHTML = '<b style="letter-spacing:.5px;">课堂追问</b><br>' + ASKQ[i].map(function(x){ return '· '+x; }).join('<br>');
+    $('#qz-ext').innerHTML = '<b>动手做</b>　' + EXTQ[i];
+    var rate = done ? Math.round(right/done*100) : 0;
+    $('#qz-stat').innerHTML = '<b style="color:var(--c-teal);">本次成绩</b>　已答 '+done+' / 8　·　正确 '+right+' 题　·　正确率 '+rate+'%'
+      + '<div style="height:8px;border-radius:4px;background:#E7F0F4;margin-top:6px;overflow:hidden;">'
+      + '<div style="height:100%;width:'+(right/8*100)+'%;background:linear-gradient(90deg,#16909F,#5FBF95);"></div></div>';
+    var g = $('#qz-grid'); g.textContent = '';
+    QUIZ.forEach(function(qq, k){
+      var c = document.createElement('div');
+      c.className = 'qcell'; c.dataset.k = k;
+      if(QZ.ans[k] !== null) c.classList.add(QZ.ans[k]===qq.a ? 'ok' : 'no');
+      if(k === i) c.classList.add('cur');
+      c.textContent = k+1;
+      g.appendChild(c);
+    });
+  }
+  $('#qz-opts').addEventListener('click',function(e){
+    var o = e.target.closest('.opt'); if(!o) return;
+    var i = QZ.cur;
+    if(QZ.ans[i] !== null) return;
+    QZ.ans[i] = +o.dataset.k; drawP7();
+  });
+  $('#qz-grid').addEventListener('click',function(e){
+    var c = e.target.closest('.qcell'); if(!c) return;
+    QZ.cur = +c.dataset.k; drawP7();
+  });
+  $('#qz-prev').addEventListener('click',function(){ QZ.cur = Math.max(0,QZ.cur-1); drawP7(); });
+  $('#qz-next').addEventListener('click',function(){ QZ.cur = Math.min(7,QZ.cur+1); drawP7(); });
+  $('#qz-reset').addEventListener('click',function(){ QZ.ans[QZ.cur] = null; drawP7(); });
+  $('#qz-retry').addEventListener('click',function(){ QZ.ans = [null,null,null,null,null,null,null,null]; QZ.cur = 0; drawP7(); });

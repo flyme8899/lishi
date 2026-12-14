@@ -1,0 +1,266 @@
+<script>
+/* ============================================================
+   T3：第三章 3D 场景底座（依赖 three.min.js）
+   —— 懒创建、按页激活、单循环渲染、统一交互
+   ============================================================ */
+window.T3 = (function () {
+  'use strict';
+  var D2R = Math.PI / 180;
+  var factories = {}, scenes = {}, active = '', raf = 0, last = 0;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function el(id) { return document.getElementById(id); }
+  function cv(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  function srgb(t) {
+    if ('colorSpace' in t && THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+    else if (THREE.sRGBEncoding !== undefined) t.encoding = THREE.sRGBEncoding;
+    return t;
+  }
+  function tex(c, opt) {
+    var t = new THREE.CanvasTexture(c);
+    srgb(t);
+    if (opt && opt.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(opt.repeat[0], opt.repeat[1]); }
+    t.needsUpdate = true;
+    return t;
+  }
+
+  /* ---------- 值噪声 ---------- */
+  function noise(seed) {
+    var p = [], i, s = seed || 1;
+    for (i = 0; i < 256; i++) p[i] = i;
+    function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+    for (i = 255; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = p[i]; p[i] = p[j]; p[j] = t; }
+    function fade(t) { return t * t * (3 - 2 * t); }
+    function h(x, y) { return p[(p[x & 255] + y) & 255] / 255; }
+    function n(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      var u = fade(xf), v = fade(yf);
+      return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) +
+             (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v;
+    }
+    n.fbm = function (x, y, oct, gain) {
+      var a = 1, f = 1, sum = 0, norm = 0;
+      for (var k = 0; k < (oct || 4); k++) { sum += a * n(x * f, y * f); norm += a; a *= (gain || 0.5); f *= 2; }
+      return sum / norm;
+    };
+    return n;
+  }
+
+  /* ---------- 通用素材 ---------- */
+  function glowTex(inner, outer, size) {
+    var S = size || 256, c = cv(S, S), g = c.getContext('2d');
+    var rg = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    rg.addColorStop(0, inner); rg.addColorStop(0.35, inner.replace(/[\d.]+\)$/, '0.55)'));
+    rg.addColorStop(1, outer);
+    g.fillStyle = rg; g.fillRect(0, 0, S, S);
+    return tex(c);
+  }
+
+  function labelSprite(text, opt) {
+    opt = opt || {};
+    var px = opt.px || 44, pad = opt.pad || 16, color = opt.color || '#DCEFF6';
+    var bg = opt.bg === undefined ? 'rgba(8,26,36,.62)' : opt.bg;
+    var font = (opt.weight || 600) + ' ' + px + 'px ' + (opt.font || '"PingFang SC","Microsoft YaHei",sans-serif');
+    var m = cv(4, 4).getContext('2d'); m.font = font;
+    var w = Math.ceil(m.measureText(text).width + pad * 2), h = px + pad * 1.4;
+    var c = cv(w, h), g = c.getContext('2d');
+    if (bg) {
+      g.fillStyle = bg; g.beginPath();
+      var r = h / 2.6;
+      g.moveTo(r, 0); g.lineTo(w - r, 0); g.quadraticCurveTo(w, 0, w, r);
+      g.lineTo(w, h - r); g.quadraticCurveTo(w, h, w - r, h);
+      g.lineTo(r, h); g.quadraticCurveTo(0, h, 0, h - r);
+      g.lineTo(0, r); g.quadraticCurveTo(0, 0, r, 0); g.fill();
+    }
+    g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, w / 2, h / 2 + px * 0.04);
+    var t = tex(c);
+    var mat = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false });
+    var sp = new THREE.Sprite(mat);
+    var scale = opt.scale || 0.0022;
+    sp.scale.set(w * scale, h * scale, 1);
+    return sp;
+  }
+
+  function ptsLine(points, color, opacity, width) {
+    var geo = new THREE.BufferGeometry().setFromPoints(points);
+    var mat = new THREE.LineBasicMaterial({ color: color, transparent: opacity !== undefined, opacity: opacity === undefined ? 1 : opacity });
+    var l = new THREE.Line(geo, mat);
+    l.userData.w = width || 1;
+    return l;
+  }
+
+  function circlePts(R, lat, n) {
+    var p = [], i, a, r = R * Math.cos(lat * D2R), y = R * Math.sin(lat * D2R);
+    for (i = 0; i <= (n || 96); i++) { a = i / (n || 96) * Math.PI * 2; p.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r)); }
+    return p;
+  }
+  function meridianPts(R, lon, n) {
+    var p = [], i, a;
+    for (i = 0; i <= (n || 64); i++) {
+      a = -Math.PI / 2 + i / (n || 64) * Math.PI;
+      p.push(new THREE.Vector3(Math.cos(a) * Math.cos(lon * D2R) * R, Math.sin(a) * R, Math.cos(a) * Math.sin(lon * D2R) * R));
+    }
+    return p;
+  }
+  function lonLat(lon, lat, r) {
+    var la = lat * D2R, lo = lon * D2R;
+    return new THREE.Vector3(Math.cos(la) * Math.cos(lo) * r, Math.sin(la) * r, Math.cos(la) * Math.sin(lo) * r);
+  }
+
+  /* ---------- 轨道控制（拖拽 + 缩放，带回弹阻尼） ---------- */
+  function orbit(cam, dom, o) {
+    o = o || {};
+    var st = {
+      theta: o.theta === undefined ? 0.7 : o.theta,
+      phi: o.phi === undefined ? 1.12 : o.phi,
+      r: o.r || 6,
+      tTheta: o.theta === undefined ? 0.7 : o.theta,
+      tPhi: o.phi === undefined ? 1.12 : o.phi,
+      tR: o.r || 6,
+      minPhi: o.minPhi || 0.16, maxPhi: o.maxPhi || Math.PI - 0.16,
+      rMin: o.rMin || 2.4, rMax: o.rMax || 16,
+      target: new THREE.Vector3((o.target || [0, 0, 0])[0], (o.target || [0, 0, 0])[1], (o.target || [0, 0, 0])[2]),
+      tTarget: null, drag: false, moved: 0
+    };
+    st.tTarget = st.target.clone();
+    var px = 0, py = 0;
+    dom.style.touchAction = 'none';
+    dom.style.cursor = 'grab';
+    dom.addEventListener('pointerdown', function (e) {
+      st.drag = true; st.moved = 0; px = e.clientX; py = e.clientY;
+      dom.setPointerCapture(e.pointerId); dom.style.cursor = 'grabbing';
+    });
+    dom.addEventListener('pointermove', function (e) {
+      if (!st.drag) return;
+      var dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      st.moved += Math.abs(dx) + Math.abs(dy);
+      st.tTheta -= dx * 0.0055;
+      st.tPhi = Math.max(st.minPhi, Math.min(st.maxPhi, st.tPhi - dy * 0.0045));
+    });
+    function up(e) {
+      if (!st.drag) return;
+      st.drag = false; dom.style.cursor = 'grab';
+      if (st.moved < 6 && o.onTap) {
+        var b = dom.getBoundingClientRect();
+        o.onTap(e, ((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+      }
+    }
+    dom.addEventListener('pointerup', up);
+    dom.addEventListener('pointercancel', up);
+    dom.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      st.tR = Math.max(st.rMin, Math.min(st.rMax, st.tR * (1 + Math.sign(e.deltaY) * 0.08)));
+    }, { passive: false });
+
+    st.update = function (dt) {
+      var k = 1 - Math.pow(0.0015, dt);
+      st.theta += (st.tTheta - st.theta) * k;
+      st.phi += (st.tPhi - st.phi) * k;
+      st.r += (st.tR - st.r) * k;
+      if (st.tTarget) st.target.lerp(st.tTarget, k);
+      cam.position.set(
+        st.target.x + st.r * Math.sin(st.phi) * Math.cos(st.theta),
+        st.target.y + st.r * Math.cos(st.phi),
+        st.target.z + st.r * Math.sin(st.phi) * Math.sin(st.theta)
+      );
+      cam.lookAt(st.target);
+    };
+    st.set = function (theta, phi, r, target, instant) {
+      st.tTheta = theta; st.tPhi = phi; st.tR = r;
+      if (target) { st.tTarget = new THREE.Vector3(target[0], target[1], target[2]); }
+      if (instant) {
+        st.theta = st.tTheta; st.phi = st.tPhi; st.r = st.tR;
+        if (st.tTarget) st.target.copy(st.tTarget);
+      }
+    };
+    st.update(0.016);
+    return st;
+  }
+
+  /* ---------- 渲染器与循环 ---------- */
+  function makeRenderer(canvas) {
+    var r;
+    try {
+      r = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) { return null; }
+    r.setPixelRatio(DPR);
+    if ('outputColorSpace' in r && THREE.SRGBColorSpace) r.outputColorSpace = THREE.SRGBColorSpace;
+    else if ('outputEncoding' in r && THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
+    r.setClearColor(0x000000, 0);
+    return r;
+  }
+
+  function resizeRec(rec) {
+    var host = rec.canvas.parentNode;
+    var w = host.clientWidth, h = host.clientHeight;
+    if (w < 8 || h < 8) return;
+    rec.renderer.setSize(w, h, false);
+    rec.canvas.style.width = '100%'; rec.canvas.style.height = '100%';
+    if (rec.api.camera && rec.api.camera.isPerspectiveCamera) {
+      rec.api.camera.aspect = w / h;
+      rec.api.camera.updateProjectionMatrix();
+    }
+    rec.size = [w, h];
+    if (rec.api.resize) rec.api.resize(w, h);
+    rec.renderer.render(rec.api.scene, rec.api.camera);
+  }
+
+  function register(name, factory) { factories[name] = factory; }
+
+  function mount(id, factoryName, state) {
+    var canvas = el(id);
+    if (!canvas) return null;
+    var rec = scenes[id];
+    if (!rec) {
+      var fac = factories[factoryName];
+      if (!fac) { console.warn('T3: 未注册的场景 ' + factoryName); return null; }
+      var renderer = makeRenderer(canvas);
+      if (!renderer) { canvas.parentNode.classList.add('no3d'); return null; }
+      var api = fac(canvas, renderer);
+      if (!api || !api.scene) return null;
+      rec = scenes[id] = { canvas: canvas, renderer: renderer, api: api, size: [0, 0] };
+      api.__id = id;
+      if (api.setState && state) api.setState(state);
+      resizeRec(rec);
+      if (window.ResizeObserver) new ResizeObserver(function () { resizeRec(rec); }).observe(canvas.parentNode);
+      window.addEventListener('resize', function () { resizeRec(rec); });
+    } else if (state && rec.api.setState) {
+      rec.api.setState(state);
+    }
+    return rec.api;
+  }
+
+  function show(id) {
+    active = id;
+    var rec = scenes[id];
+    if (!rec) return;
+    resizeRec(rec);
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+
+  function tick(t) {
+    raf = requestAnimationFrame(tick);
+    var dt = Math.min(0.06, (t - last) / 1000 || 0.016);
+    last = t;
+    var rec = scenes[active];
+    if (!rec) return;
+    if (rec.api.update) rec.api.update(dt, t / 1000);
+    rec.renderer.render(rec.api.scene, rec.api.camera);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!document.hidden && active && scenes[active]) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  });
+
+  return {
+    D2R: D2R, register: register, mount: mount, show: show, orbit: orbit,
+    util: {
+      cv: cv, tex: tex, srgb: srgb, noise: noise, glowTex: glowTex, labelSprite: labelSprite,
+      ptsLine: ptsLine, circlePts: circlePts, meridianPts: meridianPts, lonLat: lonLat
+    }
+  };
+})();
+</script>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 机械运动 · 单课时课件</title>
+<style>/*@inline base.css*/</style>
+<style>
+  :root{
+    --c-ink:#122A36; --c-ink2:#4B6472; --c-ink3:#8397A1;
+    --c-card:#FFFFFF; --c-soft:#F5FAFC; --c-line:#DCE8EE; --c-line2:#BED4DE;
+    --c-teal:#0E6E7E; --c-teal2:#16909F; --c-teal-soft:#E1F1F4;
+    --c-blue:#2A6BA8; --c-blue-soft:#E7F0F9;
+    --c-amber:#B97213; --c-amber-soft:#FCF1DC;
+    --c-red:#B23A2C; --c-red-soft:#FBE7E3;
+    --c-green:#2C8355; --c-green-soft:#E3F2EA;
+    --c-violet:#5B4F9E;
+    --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --num:"DIN Alternate","Bahnschrift","Georgia","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{font-family:var(--font-sans);color:var(--c-ink);background:#08151B;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;color:inherit;}
+  #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1A3B47 0,#08151B 72%);}
+  #canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+    background:linear-gradient(165deg,#F9FDFE 0%,#EEF7FA 48%,#DFEEF5 100%);
+    box-shadow:0 30px 90px rgba(0,0,0,.55);}
+  #canvas::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 10% 6%,rgba(255,255,255,.8),transparent 36%),
+               radial-gradient(circle at 90% 92%,rgba(22,144,159,.12),transparent 44%);}
+
+  /* ========== 顶栏 ========== */
+  .nav{position:relative;z-index:6;height:78px;display:flex;align-items:center;gap:16px;padding:0 24px;
+    background:linear-gradient(180deg,#123340,#0B222C);color:#EAF4F7;border-bottom:1px solid rgba(22,144,159,.35);}
+  .brand{display:flex;align-items:center;gap:12px;flex:none;}
+  .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-size:22px;font-weight:700;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);}
+  .brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;}
+  .brand small{display:block;margin-top:3px;color:#8FB3BF;font-size:11.3px;letter-spacing:2.4px;}
+  .tabs{display:flex;gap:2px;margin-left:10px;}
+  .tabs button{border:0;background:transparent;color:#9FBFC9;font-size:16.2px;padding:9px 13px;border-radius:8px;
+    cursor:pointer;white-space:nowrap;transition:.16s;}
+  .tabs button:hover{background:rgba(255,255,255,.08);color:#E6F3F6;}
+  .tabs button.on{background:linear-gradient(180deg,#1FA6B7,#148592);color:#fff;font-weight:700;
+    box-shadow:0 4px 14px rgba(31,166,183,.3);}
+  .pager{margin-left:auto;display:flex;align-items:center;gap:8px;color:#8FB3BF;font-size:13px;letter-spacing:1px;}
+  .pager button{border:1px solid rgba(22,144,159,.4);background:rgba(255,255,255,.05);color:#E4F1F5;
+    border-radius:8px;min-width:32px;height:32px;cursor:pointer;font-size:17.3px;line-height:1;}
+  .pager button:hover{background:rgba(22,144,159,.28);}
+  #kp-toggle{font-size:14px;padding:0 14px;letter-spacing:1px;}
+  #kp-toggle.on{background:#B97213;border-color:#B97213;color:#fff;}
+
+  /* ========== 页面骨架 ========== */
+  .page{position:absolute;left:0;right:0;top:78px;bottom:0;z-index:2;display:none;flex-direction:column;
+    gap:10px;padding:14px 26px 18px;}
+  .page.on{display:flex;}
+  .bar{height:48px;flex:none;display:flex;align-items:center;gap:12px;}
+  .bar .mark{width:5px;height:26px;background:linear-gradient(180deg,#1FB3C4,#0E6E7E);border-radius:3px;flex:none;}
+  .bar h2{margin:0;font-size:29px;line-height:1;font-weight:700;letter-spacing:.6px;}
+  .bar .desc{font-size:15.1px;color:var(--c-ink2);letter-spacing:.2px;}
+  .bar .acts{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c-line);background:rgba(255,255,255,.72);
+    color:var(--c-ink2);font-size:14px;padding:7px 13px;border-radius:20px;white-space:nowrap;}
+  .chip b{color:var(--c-teal);font-weight:700;}
+  .read{display:flex;align-items:baseline;gap:8px;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;
+    padding:6px 16px;box-shadow:0 2px 8px rgba(180,140,40,.1);}
+  .read .rn{font-size:14px;color:#8A6A20;}
+  .read b{font-family:var(--num);font-size:27px;line-height:1.05;color:#7A4E00;font-weight:700;letter-spacing:.5px;}
+  .read b em{font-style:normal;background:#FFE79B;border-radius:4px;padding:0 2px;}
+  .read .ru{font-size:16.2px;color:#8A6A20;font-weight:600;}
+
+  .grid{flex:1;min-height:0;display:grid;gap:16px;}
+  .card{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--c-card);
+    border:1px solid var(--c-line);border-radius:16px;box-shadow:0 10px 28px rgba(18,52,70,.08);}
+  .card-head{height:46px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;
+    border-bottom:1px solid #EEF5F8;background:linear-gradient(180deg,#FFFFFF,#FBFDFE);}
+  .card-head h3{margin:0;font-size:17.5px;font-weight:700;letter-spacing:.4px;}
+  .card-head .sub{margin-left:auto;font-size:13px;color:var(--c-ink3);letter-spacing:.3px;}
+  .card-body{flex:1;min-height:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;}
+  .stage{flex:1;min-height:0;padding:6px 10px 8px;display:flex;}
+  .stage svg{width:100%;height:100%;display:block;}
+  .stage canvas{width:100%;height:100%;display:block;outline:none;}
+  .foot{flex:none;padding:6px 18px 10px;font-size:13.5px;line-height:1.6;color:var(--c-ink3);}
+  .card.spot{box-shadow:0 0 0 3px #F0C24B,0 10px 28px rgba(18,52,70,.12);}
+  .chip.accent{border-color:#F0C24B;background:#FFF8E2;color:#8A6A20;}
+  .chip.accent b{color:#8A6A20;}
+
+  /* ========== 控件行 ========== */
+  .ctrl{height:78px;flex:none;display:flex;align-items:center;gap:16px;padding:0 4px;}
+  .seg{display:inline-flex;align-items:center;background:#E7F0F4;border-radius:12px;padding:4px;gap:4px;}
+  .seg .lb{font-size:14px;color:var(--c-ink2);padding:0 8px;}
+  .seg button{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-size:16.7px;color:var(--c-ink2);
+    cursor:pointer;white-space:nowrap;transition:.15s;}
+  .seg button.on{background:#fff;color:var(--c-teal);font-weight:700;box-shadow:0 2px 8px rgba(15,70,90,.14);}
+  .slider{display:flex;align-items:center;gap:12px;font-size:16.2px;color:var(--c-ink2);}
+  .slider input[type=range]{width:250px;accent-color:var(--c-teal2);}
+  .slider .val{font-family:var(--num);font-size:19px;color:var(--c-ink);min-width:56px;text-align:right;}
+  .btn{border:1px solid var(--c-line2);background:#fff;border-radius:10px;padding:10px 16px;font-size:16.2px;
+    cursor:pointer;color:var(--c-ink);white-space:nowrap;}
+  .btn:hover{background:var(--c-teal-soft);border-color:var(--c-teal2);}
+  .btn.primary{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:600;}
+  .btn.primary:hover{background:#0B5D6B;}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .stepbox{display:flex;align-items:center;gap:10px;}
+  .stepbox .num{font-family:var(--num);font-size:16.2px;color:var(--c-ink2);letter-spacing:1px;min-width:52px;text-align:center;}
+  .hint{font-size:16.2px;color:var(--c-teal);background:var(--c-teal-soft);border:1px dashed #A9D3DB;
+    border-radius:10px;padding:9px 14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  /* ========== 考点面板 ========== */
+  #kp-panel{position:absolute;z-index:8;top:78px;right:0;bottom:0;width:560px;transform:translateX(100%);
+    transition:transform .25s ease;background:#FFFDF6;border-left:1px solid #E4D3A8;
+    box-shadow:-16px 0 40px rgba(20,40,50,.18);display:flex;flex-direction:column;}
+  #kp-panel.open{transform:none;}
+  #kp-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid #EFE2BF;}
+  #kp-head b{font-size:18px;}
+  #kp-head span{font-size:13px;color:var(--c-ink3);}
+  #kp-head button{margin-left:auto;border:0;background:#F0E7CE;border-radius:8px;width:32px;height:32px;
+    font-size:17.3px;cursor:pointer;}
+  #kp-body{flex:1;overflow:auto;padding:14px 20px 24px;font-size:15.7px;line-height:1.85;color:var(--c-ink2);}
+  #kp-body .kp-item{margin-bottom:14px;}
+  #kp-body .kp-item b{display:inline-block;color:#8A5A00;background:#FBEBC4;border-radius:5px;
+    padding:1px 8px;font-size:14px;margin-bottom:4px;}
+  #kp-body p{margin:0;}
+  #kp-body strong{color:var(--c-red);}
+
+  /* ========== SVG 文字 ========== */
+  .sv-title{font-size:24px;font-weight:700;fill:var(--c-ink);}
+  .sv-label{font-size:20px;font-weight:600;fill:var(--c-ink);}
+  .sv-num{font-family:var(--num);font-size:23px;font-weight:700;fill:var(--c-ink);}
+  .sv-note{font-size:17.3px;fill:var(--c-ink3);}
+  .sv-tick{font-family:var(--num);font-size:17.3px;fill:var(--c-ink2);}
+  .sv-pill{font-size:17.3px;font-weight:600;fill:var(--c-teal);}
+  .on-dark{fill:#EAF4F7;}
+
+  .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:9;opacity:0;
+    background:rgba(12,42,54,.92);color:#F0F9FB;font-size:16.2px;padding:10px 20px;border-radius:22px;
+    transition:.22s;pointer-events:none;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  /* ========== 现象照片 ========== */
+  .ph{position:relative;display:block;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;
+    background:#0E2B36;cursor:pointer;height:168px;}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s;}
+  .ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font-size:15.7px;font-weight:600;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.82),transparent);text-align:left;}
+  .ph:hover img{transform:scale(1.04);}
+  .ph.on{border-color:var(--c-teal2);box-shadow:0 0 0 3px rgba(22,144,159,.18);}
+  .ph.on span{background:linear-gradient(0deg,rgba(8,84,96,.9),transparent);}
+  .case{flex:1;min-width:0;background:#F7FBFC;border:1px solid var(--c-line);border-left:3px solid var(--c-teal2);
+    border-radius:10px;padding:8px 12px;}
+  .case > b{display:block;font-size:14px;color:var(--c-teal);margin-bottom:3px;}
+  .case span b,.case p b{display:inline;font-size:inherit;color:inherit;margin:0;font-weight:700;}
+  .case span{font-size:13.5px;line-height:1.62;color:var(--c-ink2);display:block;}
+  /* ========== 第二章新增 ========== */
+  .mtab{display:flex;flex-wrap:wrap;gap:6px;}
+  .mtab button{border:1px solid var(--c-line);background:#fff;border-radius:9px;padding:7px 13px;font-size:15.1px;
+    color:var(--c-ink2);cursor:pointer;white-space:nowrap;}
+  .mtab button:hover{border-color:var(--c-teal2);color:var(--c-teal);}
+  .mtab button.on{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:700;
+    box-shadow:0 3px 10px rgba(14,110,126,.24);}
+  .mtab button.mini{padding:5px 10px;font-size:14px;}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .strip figure{margin:0;border-radius:10px;overflow:hidden;background:#0E2B36;position:relative;height:118px;}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;}
+  .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:13.5px;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.85),transparent);}
+  table.kv{width:100%;border-collapse:collapse;font-size:14.6px;}
+  table.kv th,table.kv td{border-bottom:1px solid #EDF4F7;padding:6px 8px;text-align:left;color:var(--c-ink2);}
+  table.kv th{color:var(--c-ink3);font-weight:600;font-size:13.5px;background:#FAFCFD;}
+  table.kv td b{color:var(--c-ink);}
+  table.kv tr.hi td{background:#F1FAFB;color:#0B5A68;font-weight:600;}
+  .tagline{display:flex;gap:8px;flex-wrap:wrap;}
+  .tagline span{border-radius:8px;padding:4px 10px;font-size:13.8px;background:var(--c-teal-soft);color:#0B5A68;}
+  .tagline span.warn{background:#FBE7E3;color:#8E2A1E;}
+  .tagline span.gold{background:#FCF1DC;color:#8A5A00;}
+  .dotlist{margin:0;padding-left:18px;font-size:14.6px;line-height:1.85;color:var(--c-ink2);}
+  .dotlist b{color:var(--c-ink);}
+
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+
+<style>
+  .cover-hero{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;
+    background:#0E2C38;box-shadow:0 14px 40px rgba(10,40,52,.28);}
+  .cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+  .cover-hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,30,42,.92) 22%,rgba(8,30,42,.55) 62%,rgba(8,30,42,.25));}
+  .cover-hero .ct{position:absolute;left:56px;top:52px;right:56px;color:#EAF6FA;}
+  .cover-hero .kicker{font-size:16px;letter-spacing:4px;color:#7FD0DE;}
+  .cover-hero h1{margin:14px 0 10px;font-size:62px;line-height:1.12;font-weight:800;letter-spacing:2px;}
+  .cover-hero h1 em{font-style:normal;color:#FFD98A;}
+  .cover-hero .sub{font-size:21px;color:#B9D6E0;letter-spacing:.6px;}
+  .cover-hero .qs{position:absolute;left:56px;bottom:46px;display:flex;gap:12px;flex-wrap:wrap;max-width:1180px;}
+  .cover-hero .qs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#EAF6FA;
+    font-size:16px;padding:9px 16px;border-radius:22px;backdrop-filter:blur(3px);}
+  .goallist{display:flex;flex-direction:column;gap:14px;}
+  .goallist .g{display:flex;gap:14px;align-items:flex-start;background:#F7FBFC;border:1px solid var(--c-line);
+    border-radius:12px;padding:14px 16px;}
+  .goallist .g .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-family:var(--num);font-size:17px;}
+  .goallist .g b{display:block;font-size:16.5px;margin-bottom:3px;}
+  .goallist .g p{margin:0;font-size:14.6px;line-height:1.7;color:var(--c-ink2);}
+  .flowlist{display:flex;flex-direction:column;gap:10px;}
+  .flowlist .f{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--c-line);
+    border-left:4px solid var(--c-teal2);border-radius:10px;padding:11px 14px;font-size:15.4px;}
+  .flowlist .f b{color:var(--c-teal);flex:none;font-family:var(--num);}
+  .numlist{counter-reset:n;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .numlist li{counter-increment:n;position:relative;padding-left:34px;font-size:15.2px;line-height:1.72;color:var(--c-ink2);}
+  .numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;
+    background:var(--c-teal-soft);color:var(--c-teal);font-size:13px;font-weight:700;display:grid;place-items:center;}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15.2px;line-height:1.7;}
+  .kv dt{color:var(--c-ink3);}
+  .kv dd{margin:0;color:var(--c-ink);}
+  .bigformula{font-family:var(--num);font-size:30px;color:var(--c-teal);letter-spacing:1px;line-height:1.5;}
+  .quiz{display:flex;flex-direction:column;gap:12px;}
+  .quiz .q{background:#fff;border:1px solid var(--c-line);border-radius:12px;padding:13px 16px;}
+  .quiz .q p{margin:0 0 9px;font-size:15.6px;font-weight:600;}
+  .quiz .opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .quiz .opts button{border:1px solid var(--c-line2);background:#fff;border-radius:9px;padding:8px 14px;
+    font-size:14.6px;cursor:pointer;}
+  .quiz .opts button.ok{background:var(--c-green-soft);border-color:var(--c-green);color:var(--c-green);font-weight:700;}
+  .quiz .opts button.no{background:var(--c-red-soft);border-color:var(--c-red);color:var(--c-red);}
+  .quiz .ans{margin-top:8px;font-size:14px;color:var(--c-ink2);display:none;}
+  .quiz .ans.on{display:block;}
+  .rulerbox{background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;padding:14px 16px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chips span{background:var(--c-teal-soft);color:#0B5D6B;font-size:14.4px;padding:5px 12px;border-radius:16px;}
+  .candlewrap{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
+  .candlewrap svg{width:100%;height:100%;}
+
+  .ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#DDEBF0;display:flex;height:100%;min-height:0;align-self:stretch;}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;font-size:14px;color:#fff;
+    background:linear-gradient(0deg,rgba(8,30,42,.85),rgba(8,30,42,0));}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.6px;}
+  .tbl th,.tbl td{border:1px solid var(--c-line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62;}
+  .tbl th{background:#F1F8FA;font-weight:700;color:var(--c-ink);white-space:nowrap;}
+  .tbl td em{font-style:normal;color:var(--c-teal);font-weight:600;}
+  .callout{border-radius:11px;padding:11px 14px;font-size:15px;line-height:1.72;
+    background:#FFF8E2;border:1px solid #EBD79B;color:#6B4E0E;}
+  .callout b{color:#8A5A00;}
+  .callout.blue{background:var(--c-blue-soft);border-color:#BBD3E9;color:#1E4E79;}
+  .callout.blue b{color:#164168;}
+  .callout.green{background:var(--c-green-soft);border-color:#B7DCC6;color:#1F5C3C;}
+  .callout.green b{color:#17492F;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .duo{display:flex;gap:14px;align-items:stretch;}
+  .duo .box{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:13px 15px;}
+  .duo .box b{display:block;font-size:15.6px;margin-bottom:6px;color:var(--c-teal);}
+  .duo .box p{margin:0;font-size:14.4px;line-height:1.7;color:var(--c-ink2);}
+  .mini{font-size:13.6px;color:var(--c-ink3);line-height:1.6;}
+  .big-q{font-size:19px;line-height:1.66;color:var(--c-ink);font-weight:600;}
+  .big-q em{font-style:normal;color:var(--c-teal);border-bottom:3px solid #BEE3E9;padding-bottom:2px;}
+  .stat{display:flex;gap:18px;}
+  .stat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 14px;text-align:center;}
+  .stat .s .n{font-family:var(--num);font-size:34px;color:var(--c-teal);line-height:1.1;}
+  .stat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:4px;line-height:1.5;}
+  .stepc{text-align:left;border:1px solid var(--c-line);background:#fff;border-radius:11px;
+    padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:.15s;}
+  .stepc b{font-size:18px;color:var(--c-ink);}
+  .stepc span{font-size:15px;color:var(--c-ink2);line-height:1.6;}
+  .stepc:hover{border-color:var(--c-line2);background:#F8FCFD;}
+  .stepc.on{border-color:var(--c-teal2);background:var(--c-teal-soft);box-shadow:0 3px 12px rgba(14,110,126,.14);}
+  .stepc.on b{color:var(--c-teal);}
+  .flame{transition:opacity .5s;}
+  /* 撑满辅助：让内容块按比例吃满卡片高度，避免下半页成片空白 */
+  .flowlist.grow{flex:1;min-height:0;gap:10px;justify-content:space-between;}
+  .flowlist.grow .f{flex:none;align-items:center;font-size:16.4px;line-height:1.78;padding:13px 16px;}
+  .flowlist.grow .f span{line-height:1.8;}
+  .goallist.grow{flex:1;justify-content:space-between;}
+  .goallist.grow .g{flex:none;}
+  .tblw{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .tblw .tbl{height:100%;font-size:15.4px;}
+  .tblw .tbl td{padding:10px 12px;vertical-align:middle;}
+  .tblw .tbl th{vertical-align:middle;}
+  .quiz.grow{flex:1;min-height:0;gap:12px;justify-content:space-between;}
+  .quiz.grow .q{flex:none;padding:16px 18px;}
+  .quiz.grow .q p{font-size:16.4px;}
+  .quiz.grow .opts button{padding:9px 16px;font-size:15.2px;}
+  .grow{flex:1;min-height:0;}
+  .stagebox{flex:1;min-height:0;display:grid;place-items:center;background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;overflow:hidden;}
+  .stagebox svg{width:100%;height:100%;display:block;}
+  .cap{font-size:15px;color:var(--c-ink3);line-height:1.6;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hstat{display:flex;gap:12px;}
+  .hstat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 10px;text-align:center;}
+  .hstat .s .n{font-family:var(--num);font-size:30px;color:var(--c-teal);line-height:1.15;}
+  .hstat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:3px;}
+
+  /* 大卡片栅格：条目少时用 2×2 / 1×3 大卡撑满，避免长条之间大片空白 */
+  .k2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .k2.one{grid-template-columns:1fr;}
+  .kc{background:#F8FCFD;border:1px solid var(--c-line);border-radius:13px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0;overflow:hidden;}
+  .kc .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-size:15px;font-family:var(--num);}
+  .kc b{font-size:19px;color:var(--c-ink);line-height:1.4;}
+  .kc p{margin:0;font-size:16px;line-height:1.78;color:var(--c-ink2);}
+  .kc .tag{font-size:14.6px;color:var(--c-teal);}
+  .kc.hot{background:#FFF6F4;border-color:#EBC0B8;}
+  .kc.hot b{color:#B03A2E;}
+
+  .stagebox{place-items:stretch;}
+  .stagebox>svg,.stagebox>img{width:100%;height:100%;object-fit:contain;display:block;}
+
+  .ainote{position:absolute;right:28px;bottom:24px;font-size:13px;color:rgba(255,255,255,.58);letter-spacing:.08em;z-index:2;}
+  .hstat .s .n{display:block;}
+  .hstat .s .t{display:block;}
+  .hstat.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hstat.grid2 .s{text-align:left;padding:12px 14px;}
+  .k2.one{grid-auto-rows:max-content !important;align-content:space-between !important;}
+  .tbl td,.tbl th{vertical-align:middle;}
+/*@navCSS*/
+.cvhead{position:absolute;left:0;right:0;top:0;z-index:5;height:58px;display:flex;align-items:center;gap:14px;
+  padding:0 28px;background:linear-gradient(180deg,rgba(6,26,34,.82),rgba(6,26,34,.42) 72%,rgba(6,26,34,0));
+  backdrop-filter:blur(3px);color:#EAF4F7;}
+.cvhead .cvl{font-size:14.6px;letter-spacing:1px;color:#BFD9E2;white-space:nowrap;}
+.cvhead .cvl b{color:#FFD79A;font-weight:700;}
+.cvhead .cvch{display:flex;align-items:center;gap:7px;margin-left:6px;}
+.cvhead .cvch a{text-decoration:none;font-size:13.6px;letter-spacing:.6px;color:#D7E9EF;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.08);border-radius:7px;padding:5px 9px;}
+.cvhead .cvch a:hover{background:rgba(31,166,183,.4);border-color:#7FD3E0;}
+.cvhead .cvch a.on{background:linear-gradient(180deg,#E8A13A,#CF8320);border-color:#F5C377;color:#fff;font-weight:700;}
+.cvhead .cvr{margin-left:auto;display:flex;align-items:center;gap:9px;}
+.cvhead .cvp{text-decoration:none;font-size:14px;letter-spacing:.8px;color:#EAF4F7;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.09);border-radius:8px;padding:7px 13px;white-space:nowrap;}
+.cvhead .cvp:hover{background:rgba(31,166,183,.42);border-color:#8FD8E4;}
+.cvhead .cvp.off{opacity:.42;cursor:not-allowed;}
+.cvhead .cvd{border:1px solid rgba(232,161,58,.7);background:rgba(232,161,58,.2);color:#FFDBA8;
+  border-radius:8px;padding:7px 14px;font-size:14px;letter-spacing:.8px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.cvhead .cvd:hover{background:rgba(232,161,58,.38);color:#fff;}
+#dirOverlay{position:absolute;inset:0;z-index:60;display:none;place-items:center;
+  background:radial-gradient(circle at 50% 40%,rgba(10,34,44,.82),rgba(5,20,27,.92));}
+#dirOverlay.on{display:grid;}
+.dpanel{width:1720px;max-height:960px;background:linear-gradient(168deg,#FBFEFE,#EFF8FA);
+  border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:26px 32px 22px;display:flex;flex-direction:column;gap:18px;}
+.dhead{display:flex;align-items:flex-end;gap:18px;padding-bottom:16px;border-bottom:2px solid #D6E8EE;}
+.dhead .t1{font-size:31px;font-weight:800;color:#0E4C5A;letter-spacing:.5px;}
+.dhead .t2{font-size:16px;color:#5C7783;margin-top:6px;letter-spacing:.6px;}
+.dhead .t2 b{color:#0E6E7E;}
+.dclose{margin-left:auto;border:1px solid #C9DEE6;background:#fff;color:#28505D;border-radius:9px;
+  padding:9px 18px;font-size:15.5px;cursor:pointer;white-space:nowrap;}
+.dclose:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.dch{background:#fff;border:1px solid #DCE8EE;border-radius:13px;padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+.dch .dh{font-size:15px;color:#0E6E7E;font-weight:700;letter-spacing:.6px;padding-bottom:9px;border-bottom:1px dashed #CFE2E9;}
+.dch .dh span{display:block;font-size:16.4px;color:#122A36;font-weight:700;margin-top:3px;letter-spacing:.3px;}
+.dl{display:flex;align-items:baseline;gap:9px;text-decoration:none;padding:9px 10px;border-radius:9px;
+  border:1px solid #E6F0F4;background:#F8FCFD;transition:.15s;}
+.dl:hover{background:#E8F6FA;border-color:#8FD0DC;}
+.dl i{font-style:normal;font-size:13px;font-weight:700;color:#0C6A7A;letter-spacing:.5px;flex:none;}
+.dl span{font-size:16px;color:#173A46;font-weight:600;letter-spacing:.2px;}
+.dl.cur{background:linear-gradient(180deg,#FFF3DF,#FCE6C4);border-color:#E8A13A;box-shadow:0 2px 8px rgba(232,161,58,.2);}
+.dl.cur i{color:#B97213;}
+.dl.cur span{color:#8A5210;}
+.dcnt{margin-top:auto;padding-top:8px;font-size:12.6px;color:#7A939E;letter-spacing:.5px;text-align:right;}
+.dl.cur::after{content:"当前";margin-left:auto;font-size:12px;color:#B97213;font-weight:700;letter-spacing:.5px;}
+.dfoot{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid #DCE8EE;}
+.dall{font-size:15.6px;color:#0E6E7E;font-weight:700;text-decoration:none;letter-spacing:.4px;}
+.dall:hover{color:#B97213;}
+.dfoot .sp{flex:1;}
+.dnl{display:flex;gap:10px;}
+.dnl a,.dnl span{font-size:15px;padding:8px 16px;border-radius:9px;border:1px solid #C9DEE6;background:#fff;
+  color:#28505D;text-decoration:none;white-space:nowrap;}
+.dnl a:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dnl span.hollow{opacity:.45;cursor:not-allowed;}
+/*@navCSSEnd*/
+/*@tabCSS*/
+.tabs{display:flex;gap:2px;margin-left:8px;}
+.tabs button{font-size:15.2px;padding:8px 10px;letter-spacing:.2px;}
+.pager #pgFull{font-size:13.2px;padding:0 11px;letter-spacing:1px;}
+/*@tabCSSEnd*/
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <header class="nav">
+      <div class="brand"><span class="logo">科</span><div><b>4.1 机械运动</b><small>单课时课件 · 七年级上册</small></div></div>
+      <div class="pager">
+        <button id="prev" title="上一页">‹</button>
+        <span id="pager">01 / 25</span>
+        <button id="next" title="下一页">›</button>
+      </div>
+    </header>
+
+<!-- ============ 4.1 机械运动 ============ -->
+<section class="page" data-c="41">
+  <div class="cover-hero">
+    <img src="@image:img/cover.jpg" alt="黄昏高速路上的车流">
+    <div class="veil"></div>
+    <div class="ct">
+      <div class="kicker">第 4 章 · 第 1 节</div>
+      <h1>机械<em>运动</em></h1>
+      <div class="sub">同样是“动”，为什么有人说它在走、有人说它没动？</div>
+    </div>
+    <div class="qs">
+      <span>判断物体在动，需要先选什么？</span>
+      <span>1 m/s 和 1 km/h 谁更快？</span>
+      <span>变速运动中怎么比较快慢？</span>
+    </div>
+    <div class="ainote">封面图：AI 生成示意图</div>
+  </div>
+</section>
+
+<section class="page" data-c="41">
+  <div class="bar"><i class="mark"></i><h2>一、参照物：动与不动的“标准”</h2><span class="desc">教材 P135–P139 · 图 4.1-1</span>
+    <span class="chip accent" style="margin-left:auto;">位置变了，就是机械运动</span></div>
+  <div class="grid" style="grid-template-columns:1.55fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>三条规则，一句话记住</h3><span class="desc">参照物选谁，结论就可能不同</span></div>
+      <div class="card-body">
+        <div class="tblw" style="flex:none">
+          <table class="tbl">
+            <tr><th style="width:22%">规则</th><th style="width:34%">怎么说</th><th>为什么 / 例子</th></tr>
+            <tr><td><b>① 必须选参照物</b></td><td>判断一个物体是否运动，要先选定另一个物体作标准，看它的位置有没有变化</td><td>没有参照物，“动”和“不动”就没有意义</td></tr>
+            <tr><td><b>② 不能选研究对象本身</b></td><td>参照物不能是正在被判断的那个物体</td><td>自己跟自己比，位置永远不变，得不出结论</td></tr>
+            <tr><td><b>③ 参照物可以任选</b></td><td>选不同的参照物，同一个物体可能是运动的，也可能是静止的</td><td>坐在行驶的车里，以车为参照物人是静止的；以地面为参照物人是运动的</td></tr>
+            <tr><td><b>④ 默认选地面</b></td><td>没有特别说明时，通常以地面或地面上静止的物体为参照物</td><td>说“车开得很快”，默认是以地面为标准</td></tr>
+          </table>
+        </div>
+        <div class="stagebox grow" style="margin-top:6px">
+          <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="392" height="330" rx="16" fill="#F4FBFD" stroke="#CFE3EC"/>
+            <rect x="420" y="8" width="392" height="330" rx="16" fill="#F4FBFD" stroke="#CFE3EC"/>
+            <text x="204" y="46" font-size="19" fill="#0E6E7E" font-family="sans-serif" text-anchor="middle">以“车”为参照物</text>
+            <text x="616" y="46" font-size="19" fill="#0E6E7E" font-family="sans-serif" text-anchor="middle">以“地面（树）”为参照物</text>
+
+            <rect x="60" y="250" width="300" height="14" fill="#B7CBD6"/>
+            <rect x="452" y="250" width="300" height="14" fill="#B7CBD6"/>
+
+            <rect x="120" y="150" width="180" height="96" rx="18" fill="#3E93AE"/>
+            <rect x="140" y="164" width="140" height="46" rx="10" fill="#DCEFF5"/>
+            <circle cx="150" cy="262" r="18" fill="#24343C"/><circle cx="272" cy="262" r="18" fill="#24343C"/>
+            <circle cx="228" cy="188" r="13" fill="#F0B27A"/>
+            <rect x="216" y="200" width="24" height="34" rx="6" fill="#F0B27A"/>
+            <circle cx="228" cy="188" r="13" fill="#F0B27A"/>
+            <text x="204" y="322" font-size="20" fill="#1D7A46" font-family="sans-serif" text-anchor="middle">人相对车的位置没变 → 静止</text>
+
+            <rect x="512" y="150" width="180" height="96" rx="18" fill="#3E93AE"/>
+            <rect x="532" y="164" width="140" height="46" rx="10" fill="#DCEFF5"/>
+            <circle cx="542" cy="262" r="18" fill="#24343C"/><circle cx="664" cy="262" r="18" fill="#24343C"/>
+            <circle cx="620" cy="188" r="13" fill="#F0B27A"/>
+            <rect x="608" y="200" width="24" height="34" rx="6" fill="#F0B27A"/>
+            <line x1="470" y1="100" x2="470" y2="270" stroke="#7A6A3A" stroke-width="8"/>
+            <circle cx="470" cy="88" r="26" fill="#8FB56B"/>
+            <line x1="452" y1="290" x2="690" y2="290" stroke="#E8532E" stroke-width="3"/>
+            <polygon points="690,284 706,290 690,296" fill="#E8532E"/>
+            <text x="616" y="322" font-size="20" fill="#B93A1A" font-family="sans-serif" text-anchor="middle">人相对树的位置在变 → 运动</text>
+          </svg>
+        </div>
+        <div class="callout blue" style="flex:none"><b>一句话概括：</b>机械运动是指一个物体相对于另一个物体<b>位置发生改变</b>。所以“运动”永远是“相对于谁”的运动。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>两个经典场景</h3><span class="desc">相对静止也是“静止”</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>空中加油</b><p>加油机与受油机保持同样的速度和方向，以彼此为参照物时是<b>相对静止</b>的，才能稳稳对接。</p><span class="tag">相对静止</span></div>
+          <div class="kc"><b>飞船对接</b><p>神舟八号与天宫一号交会对接时，两者速度、方向高度一致，相对位置几乎不变。</p><span class="tag">航天中的“相对静止”</p></div>
+          <div class="kc"><b>描述要完整</b><p>“以地面为参照物，汽车正以 60 km/h 向东行驶”——参照物、方向、快慢都说到，别人才不会误解。</p><span class="tag">参照物 + 方向 + 快慢</span></div>
+          <div class="kc hot"><b>易错</b><p>“相对静止”不等于“绝对不动”。它们相对地面仍在高速飞行，只是彼此之间没有位置变化。</p><span class="tag">参照物不同，结论不同</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="41">
+  <div class="bar"><i class="mark"></i><h2>二、速度：比较快慢的统一尺子</h2><span class="desc">教材 P139–P143 · 图 4.1-4</span>
+    <span class="chip accent" style="margin-left:auto;">υ = s / t</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.05fr">
+    <div class="card">
+      <div class="card-head"><h3>公式、单位与换算</h3><span class="desc">先统一单位，再比大小</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="flex:none">
+          <div class="kc"><b>速度的定义</b><p>物体在单位时间内通过的路程叫速度：υ = s / t。s 用米（m），t 用秒（s），υ 的单位就是米每秒（m/s）。</p><span class="tag">1 m/s 表示 1 s 内通过 1 m</span></div>
+          <div class="kc hot"><b>单位换算</b><p>1 m/s = 3.6 km/h。把 m/s 换成 km/h 乘 3.6，反过来除以 3.6。</p><span class="tag">20 m/s = 72 km/h；30 km/h ≈ 8.33 m/s</span></div>
+        </div>
+        <div class="tblw" style="flex:none">
+          <table class="tbl">
+            <tr><th style="width:26%">对象</th><th style="width:22%">速度</th><th>换算成同一单位后比较</th></tr>
+            <tr><td>奔跑的羚羊</td><td>20 m/s</td><td>= 72 km/h</td></tr>
+            <tr><td>行驶的汽车</td><td>30 km/h</td><td>≈ 8.33 m/s</td></tr>
+            <tr><td><b>结论</b></td><td colspan="2"><b>羚羊比汽车快得多</b>——比较快慢必须先统一单位</td></tr>
+          </table>
+        </div>
+        <div class="flowlist" style="flex:none;margin-top:10px">
+          <div class="f"><b>① 写公式</b><span>看清要求的量：求速度用 υ = s / t，求路程用 s = υt，求时间用 t = s / υ。</span></div>
+          <div class="f"><b>② 代数据</b><span>先统一单位，再把数值代入公式，注意 s 与 t 要一一对应。</span></div>
+          <div class="f"><b>③ 带单位作答</b><span>结果必须写单位，如“10 m/s”；比较时两车要先换算成同一单位。</span></div>
+        </div>
+        <div class="callout green" style="flex:none"><b>再提醒一句：</b>“速度大”不等于“走的路程长”。速度说的是<b>单位时间内</b>走得多远；路程长短还要看走了多久。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>用图像“看”运动</h3><span class="desc">s-t 图：路程随时间怎么变</span></div>
+      <div class="card-body">
+        <div class="stagebox grow">
+          <svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="760" height="560" fill="#FFFFFF"/>
+            <line x1="90" y1="470" x2="690" y2="470" stroke="#3A4A54" stroke-width="2"/>
+            <line x1="90" y1="470" x2="90" y2="90" stroke="#3A4A54" stroke-width="2"/>
+            <text x="100" y="66" font-size="19" fill="#3A4A54" font-family="sans-serif">路程 s / m</text>
+            <text x="690" y="506" font-size="19" fill="#3A4A54" font-family="sans-serif" text-anchor="end">时间 t / s</text>
+            <g stroke="#D8E3E9" stroke-width="1">
+              <line x1="90" y1="390" x2="690" y2="390"/><line x1="90" y1="310" x2="690" y2="310"/>
+              <line x1="90" y1="230" x2="690" y2="230"/><line x1="90" y1="150" x2="690" y2="150"/>
+              <line x1="210" y1="90" x2="210" y2="470"/><line x1="330" y1="90" x2="330" y2="470"/>
+              <line x1="450" y1="90" x2="450" y2="470"/><line x1="570" y1="90" x2="570" y2="470"/>
+            </g>
+            <g font-size="16" fill="#5B6B74" font-family="sans-serif">
+              <text x="84" y="396" text-anchor="end">20</text><text x="84" y="316" text-anchor="end">40</text>
+              <text x="84" y="236" text-anchor="end">60</text><text x="84" y="156" text-anchor="end">80</text>
+              <text x="210" y="492" text-anchor="middle">2</text><text x="330" y="492" text-anchor="middle">4</text>
+              <text x="450" y="492" text-anchor="middle">6</text><text x="570" y="492" text-anchor="middle">8</text>
+            </g>
+            <line x1="90" y1="470" x2="630" y2="110" stroke="#E8532E" stroke-width="3.4"/>
+            <circle cx="330" cy="310" r="8" fill="#E8532E"/>
+            <circle cx="570" cy="150" r="8" fill="#E8532E"/>
+            <line x1="330" y1="310" x2="330" y2="470" stroke="#E8532E" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <line x1="330" y1="310" x2="90" y2="310" stroke="#E8532E" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <text x="314" y="296" font-size="17" fill="#B93A1A" font-family="sans-serif" text-anchor="end">（4 s，40 m）</text>
+            <text x="90" y="540" font-size="17" fill="#5B6B74" font-family="sans-serif">过原点的直线表示匀速直线运动：4 s 走 40 m，υ = 40 m ÷ 4 s = 10 m/s</text>
+          </svg>
+        </div>
+        <div class="callout" style="flex:none"><b>读图三问：</b>①是不是过原点的直线（是否匀速）？②任取一点，横纵坐标相除得速度；③直线越陡，速度越大。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="41">
+  <div class="bar"><i class="mark"></i><h2>三、变速运动与平均速度</h2><span class="desc">教材 P143–P146</span>
+    <span class="chip accent" style="margin-left:auto;">总路程 ÷ 总时间</span></div>
+  <div class="grid" style="grid-template-columns:1.08fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>实验：测一段路程的平均速度</h3><span class="desc">斜面小车，越滑越快</span></div>
+      <div class="card-body">
+        <div class="flowlist" style="flex:none">
+          <div class="f"><b>① 量路程</b><span>用刻度尺量出起点 A 到终点 B 的路程 s，并做好标记。</span></div>
+          <div class="f"><b>② 测时间</b><span>小车从 A 由静止滑下，用秒表测出到达 B 的时间 t。</span></div>
+          <div class="f"><b>③ 算速度</b><span>υ = s / t，得到小车在这段路程上的平均速度。</span></div>
+          <div class="f"><b>④ 多测几次</b><span>重复三次取平均，减小计时和读数的误差；还可改变坡度再比一比。</span></div>
+        </div>
+        <div class="tblw" style="flex:none">
+          <table class="tbl">
+            <tr><th>次数</th><th>路程 s / m</th><th>时间 t / s</th><th>平均速度 υ / (m·s⁻¹)</th></tr>
+            <tr><td>第 1 次</td><td>1.00</td><td>2.0</td><td rowspan="3" style="vertical-align:middle;"><b>1.00 ÷ 2.0 = 0.50</b></td></tr>
+            <tr><td>第 2 次</td><td>1.00</td><td>1.9</td></tr>
+            <tr><td>第 3 次</td><td>1.00</td><td>2.1</td></tr>
+          </table>
+        </div>
+        <div class="callout blue" style="flex:none"><b>关键理解：</b>小车沿斜面下滑时越来越快，是<b>变速运动</b>。0.50 m/s 只说明这段路程“平均”的快慢，不代表它在某一位置的瞬时速度。</div>
+        <div class="stagebox grow" style="margin-top:6px">
+          <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+            <line x1="60" y1="270" x2="700" y2="270" stroke="#B7CBD6" stroke-width="4"/>
+            <line x1="60" y1="270" x2="620" y2="106" stroke="#7E9AA8" stroke-width="16"/>
+            <circle cx="112" cy="252" r="14" fill="#E8532E"/>
+            <text x="112" y="302" font-size="18" fill="#B93A1A" font-family="sans-serif" text-anchor="middle">起点 A</text>
+            <circle cx="560" cy="130" r="14" fill="#E8532E"/>
+            <text x="596" y="112" font-size="18" fill="#B93A1A" font-family="sans-serif">终点 B</text>
+            <line x1="112" y1="86" x2="560" y2="86" stroke="#0E6E7E" stroke-width="2"/>
+            <line x1="112" y1="78" x2="112" y2="94" stroke="#0E6E7E" stroke-width="2"/>
+            <line x1="560" y1="78" x2="560" y2="94" stroke="#0E6E7E" stroke-width="2"/>
+            <text x="336" y="74" font-size="17" fill="#0E6E7E" font-family="sans-serif" text-anchor="middle">s = 1.00 m（刻度尺量出）</text>
+            <rect x="600" y="150" width="86" height="58" rx="10" fill="#FFF7E4" stroke="#E8C97E"/>
+            <text x="643" y="184" font-size="17" fill="#8A5A08" font-family="sans-serif" text-anchor="middle">秒表 t</text>
+            
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>四条易错，逐条对照</h3><span class="desc">考试最常掉进去的坑</span></div>
+      <div class="card-body">
+        <div class="tblw grow">
+          <table class="tbl">
+            <tr><th style="width:24%">易错点</th><th style="width:40%">错在哪里</th><th>正确做法</th></tr>
+            <tr><td><b>单位没统一</b></td><td>拿 20 m/s 与 30 km/h 直接比大小</td><td>先换算成同一单位：20 m/s = 72 km/h，再比较</td></tr>
+            <tr><td><b>忘了说参照物</b></td><td>只说“人是静止的”，没说以谁为标准</td><td>补全为“以车为参照物，人是静止的”</td></tr>
+            <tr><td><b>平均速度算成速度平均</b></td><td>把两段速度相加除以 2</td><td>用总路程除以总时间；只有两段路程相等且各自匀速时才碰巧相等</td></tr>
+            <tr><td><b>公式与单位写混</b></td><td>s 用 km、t 用 s，却把结果写成 m/s</td><td>s 用 m、t 用 s，结果才是 m/s；单位跟着数据走</td></tr>
+            <tr><td><b>平均速度当成瞬时速度</b></td><td>说“小车在 B 点的速度是 0.50 m/s”</td><td>0.50 m/s 是 A 到 B 全程的平均值；某一位置的速度要另测（如用光电门）</td></tr>
+            <tr><td><b>没判断是否匀速</b></td><td>看到 s-t 图是斜线就说“匀速”，却不看是否过原点</td><td>只有<b>过原点的直线</b>才表示匀速直线运动；不过原点说明开始计时时已有路程</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page" data-c="41">
+  <div class="bar"><i class="mark"></i><h2>课堂小结 · 随堂练习</h2><span class="desc">参照物 → 速度 → 平均速度</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.04fr">
+    <div class="card">
+      <div class="card-head"><h3>一条主线</h3><span class="desc">从“是否在动”到“动得多快”</span></div>
+      <div class="card-body">
+        <div class="k2 one" style="grid-auto-rows:max-content;align-content:space-between;">
+          <div class="kc"><b>机械运动</b><p>一个物体相对于另一个物体的位置发生改变。判断前必须先选参照物，参照物不能选研究对象本身。</p><span class="tag">位置变了 → 运动</span></div>
+          <div class="kc"><b>相对静止</b><p>两个物体速度、方向相同，彼此位置不变，就互为相对静止。空中加油、飞船对接都靠它。</p><span class="tag">相对地面仍在高速运动</span></div>
+          <div class="kc"><b>速度</b><p>υ = s / t，表示单位时间内通过的路程。1 m/s = 3.6 km/h；s-t 图中过原点的直线表示匀速直线运动。</p><span class="tag">直线越陡，速度越大</span></div>
+          <div class="kc hot"><b>平均速度</b><p>变速运动用总路程除以总时间求得平均快慢；它不是各段速度的算术平均。</p><span class="tag">总路程 ÷ 总时间</span></div>
+        </div>
+        <div class="callout blue"><b>作业：</b>用秒表和卷尺测出自己从教室门口走到操场旗杆的平均速度；再用“1 m/s = 3.6 km/h”把结果换算成 km/h。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>随堂练习</h3><span class="desc">点选项即时判对错</span></div>
+      <div class="card-body quiz grow">
+        <div class="q" data-a="1"><p>1. 判断物体是否做机械运动，必须先确定</p>
+          <div class="opts"><button>A. 物体的质量</button><button>B. 参照物</button><button>C. 物体的形状</button></div>
+          <div class="ans"><b>B。</b>没有参照物，就无法判断位置是否改变。</div>
+          <div class="tip">考点：<b>参照物</b>是判断运动的前提</div></div>
+        <div class="q" data-a="2"><p>2. 坐在行驶汽车里的人，说自己是“静止”的，他选的参照物是</p>
+          <div class="opts"><button>A. 地面</button><button>B. 路旁的树</button><button>C. 乘坐的汽车</button></div>
+          <div class="ans"><b>C。</b>以车为参照物，人与车的位置不变，所以是静止的。</div>
+          <div class="tip">考点：<b>参照物不同，结论不同</b></div></div>
+        <div class="q" data-a="0"><p>3. 20 m/s 与 30 km/h 相比</p>
+          <div class="opts"><button>A. 20 m/s 更快</button><button>B. 30 km/h 更快</button><button>C. 一样快</button></div>
+          <div class="ans"><b>A。</b>20 m/s = 72 km/h，远大于 30 km/h。</div>
+          <div class="tip">考点：<b>单位换算</b>——乘 3.6 换成 km/h</div></div>
+        <div class="q" data-a="0"><p>4. 某同学前 100 m 用 20 s，后 100 m 用 30 s，全程平均速度约为</p>
+          <div class="opts"><button>A. 4.0 m/s</button><button>B. 4.8 m/s</button><button>C. 5.0 m/s</button></div>
+          <div class="ans"><b>A。</b>总路程 200 m、总时间 50 s，200 ÷ 50 = 4.0 m/s。</div>
+          <div class="tip">考点：<b>总路程÷总时间</b>——不要把两段速度相加再除以 2</div></div>
+        <div class="q" data-a="2"><p>5. s-t 图中一条过原点的倾斜直线表示</p>
+          <div class="opts"><button>A. 物体静止</button><button>B. 物体做变速运动</button><button>C. 物体做匀速直线运动</button></div>
+          <div class="ans"><b>C。</b>路程与时间成正比，说明速度不变。</div>
+          <div class="tip">考点：<b>s-t 图</b>的斜率就是速度</div></div>
+        <div class="q" data-a="0"><p>6. 关于平均速度，说法正确的是</p>
+          <div class="opts"><button>A. 等于总路程除以总时间</button><button>B. 等于各段速度的平均值</button><button>C. 就是运动中的最大速度</button></div>
+          <div class="ans"><b>A。</b>平均速度反映整段路程的快慢，只能由总路程和总时间求得。</div>
+          <div class="tip">考点：<b>平均速度的定义</b>，与“速度的平均”区分</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /canvas -->
+</div><!-- /viewport -->
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 画布缩放 ---------- */
+  function fitCanvas() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale(' + s + ')';
+    c.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    c.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  /* ---------- 翻页与课时切换 ---------- */
+  var pages = $$('.page');
+  var TOTAL = pages.length;
+  var startOf = {};
+  pages.forEach(function (p, i) { var c = p.dataset.c; if (!(c in startOf)) startOf[c] = i; });
+  var cur = 0;
+
+  function go(i) {
+    i = Math.max(0, Math.min(TOTAL - 1, i));
+    cur = i;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var c = pages[i].dataset.c;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lesson === c); });
+    $('#pager').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  }
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(startOf[b.dataset.lesson]); });
+  });
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  /* ---------- 随堂练习判题 ---------- */
+  $$('.quiz').forEach(function (box) {
+    $$('.q', box).forEach(function (item) {
+      var a = +item.dataset.a;
+      var btns = $$('.opts button', item);
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('ok', 'no'); });
+          if (idx === a) { btn.classList.add('ok'); }
+          else { btn.classList.add('no'); if (btns[a]) btns[a].classList.add('ok'); }
+          var ans = $('.ans', item); if (ans) ans.classList.add('on');
+        });
+      });
+    });
+  });
+
+  go(0);
+})();
+
+
+
+
+
+
+
+
+
+
+
+/*@navJS*/
+  /* ---------------- 课时导航（全部课时浮层） ---------------- */
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var DATA = [["第1章", "探索自然的科学", [["1.1", "科学并不神秘", "app_17kwmpg5rcy"], ["1.2", "科学测量", "app_17kwjj94s7y"], ["1.3", "像科学家那样探究", "app_17kwkn5tuwv"]]], ["第2章", "丰富多彩的生命世界", [["2.1", "生物体的基本单位", "app_17kwmt6grx5"], ["2.2", "形形色色的植物", "app_17kwm9ym77h"], ["2.3", "多姿多彩的动物", "app_17kwj2xzvf2"], ["2.4", "生物的分类", "app_17kwnhq5u4z"], ["2.5", "生物多样性", "app_17kwduq2zs6"]]], ["第3章", "广袤浩瀚的宇宙", [["3.1", "认识地球", "app_17kwnqgvgjh"], ["3.2", "太阳系的组成与结构", "app_17kw9vdz7j6"], ["3.3", "人类对宇宙的探索", "app_17kwpku4p94"]]], ["第4章", "多种多样的运动", [["4.1", "机械运动", "app_17kwqgk5qew"], ["4.2", "地球的转动", "app_17kwbwxu6cz"], ["4.3", "日地月的相对运动", "app_17kwpfw5hvb"], ["4.4", "地球板块的缓慢运动", "app_17kwqcz311b"]]], ["第5章", "走进技术与工程的世界", [["5.1", "认识技术与工程", "app_17kwr2ybmh7"], ["5.2", "像工程师那样实践", "app_17kwr15dbeg"]]]];
+    var CUR = "4.1";
+    var BASE = "https://kcn2wqsricw5.doubao.link/app/";
+    var DIRURL = "https://kcn2wqsricw5.doubao.link/app/app_17kwnprnqpx";
+    var nav = $('.nav');
+    if (!nav) return;
+
+    var hero = $('.cover-hero');
+
+    var order = [], html = '';
+    DATA.forEach(function (ch, ci) {
+      var items = '';
+      ch[2].forEach(function (l) {
+        order.push(l);
+        items += '<a class="dl" data-code="' + l[0] + '" href="' + BASE + l[2] + '">' +
+                 '<i>' + l[0] + '</i><span>' + l[1] + '</span></a>';
+      });
+      html += '<div class="dch"><div class="dh">' + ch[0] + '<span>' + ch[1] + '</span></div>' + items +
+              '<div class="dcnt">共 ' + ch[2].length + ' 课时</div></div>';
+    });
+
+    var curCh = null;
+    DATA.forEach(function (ch) { ch[2].forEach(function (l) { if (l[0] === CUR) curCh = ch; }); });
+    if (hero && curCh) {
+      var chips = '';
+      curCh[2].forEach(function (l) {
+        chips += '<a data-code="' + l[0] + '"' + (l[0] === CUR ? ' class="on"' : '') +
+                 ' href="' + BASE + l[2] + '">' + l[0] + '</a>';
+      });
+      var all = order.length;
+      var idx0 = -1; order.forEach(function (l, i) { if (l[0] === CUR) idx0 = i; });
+      var pv = idx0 > 0 ? order[idx0 - 1] : null, nx = idx0 >= 0 && idx0 < order.length - 1 ? order[idx0 + 1] : null;
+      var head = document.createElement('div');
+      head.className = 'cvhead';
+      head.innerHTML = '<div class="cvl">' + curCh[0] + ' · <b>课时导航</b></div>' +
+        '<div class="cvch">' + chips + '</div>' +
+        '<div class="cvr">' +
+          (pv ? '<a class="cvp" href="' + BASE + pv[2] + '">‹ 上一课</a>' : '<span class="cvp off">‹ 上一课</span>') +
+          '<button class="cvd" type="button">全部课时 · ' + all + '</button>' +
+          (nx ? '<a class="cvp" href="' + BASE + nx[2] + '">下一课 ›</a>' : '<span class="cvp off">下一课 ›</span>') +
+        '</div>';
+      hero.appendChild(head);
+      $('.cvd', head).addEventListener('click', function (e) { e.stopPropagation(); open(); });
+    }
+
+    var ov = document.createElement('div');
+    ov.id = 'dirOverlay';
+    ov.innerHTML = '<div class="dpanel">' +
+      '<div class="dhead"><div><div class="t1">七年级上册 · 科学 · 全部课时</div>' +
+      '<div class="t2"><b>5 章 17 课时</b>｜每课独立成册，5 页：封面 · 知识 · 应用 · 小结与随堂练</div></div>' +
+      '<button class="dclose" type="button">关闭 ×</button></div>' +
+      '<div class="dgrid">' + html + '</div>' +
+      '<div class="dfoot"><a class="dall" href="' + DIRURL + '">打开课程总目录页（含每课简介）›</a>' +
+      '<div class="sp"></div><div class="dnl" id="dnl"></div></div></div>';
+    $('#canvas').appendChild(ov);
+
+    function curCode() { return CUR; }
+    function paint() {
+      var c = curCode();
+      $$('.dl', ov).forEach(function (a) { a.classList.toggle('cur', a.dataset.code === c); });
+      var idx = -1;
+      order.forEach(function (l, i) { if (l[0] === c) idx = i; });
+      var prev = idx > 0 ? order[idx - 1] : null, next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+      $('#dnl').innerHTML = (prev ? '<a href="' + BASE + prev[2] + '">‹ ' + prev[0] + ' ' + prev[1] + '</a>' : '<span class="hollow">已是最前一课</span>') +
+                            (next ? '<a href="' + BASE + next[2] + '">' + next[0] + ' ' + next[1] + ' ›</a>' : '<span class="hollow">已是最后一课</span>');
+    }
+    function open() { paint(); ov.classList.add('on'); }
+    function close() { ov.classList.remove('on'); }
+    $('.dclose', ov).addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+
+    window.addEventListener('keydown', function (e) {
+      if (ov.classList.contains('on')) {
+        if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') {
+          e.stopPropagation(); e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === 'Escape') { open(); }
+    }, true);
+  })();
+/*@navJSEnd*/
+
+
+/*@tabJS*/
+  (function(){
+    var $=function(s,r){return (r||document).querySelector(s);};
+    var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+    var nav=$('.nav'); if(!nav) return;
+    if($('#pgFull')) return;
+    var pager=$('.pager');
+    var labels=["封面", "参照物", "速度", "平均速度", "小结练习"];
+    var tabs=document.createElement('div');
+    tabs.className='tabs'; tabs.id='tabs';
+    labels.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=t;
+      b.addEventListener('click',function(e){e.stopPropagation();jump(i);});
+      tabs.appendChild(b);
+    });
+    if(pager) nav.insertBefore(tabs,pager); else nav.appendChild(tabs);
+
+    var fs=document.createElement('button');
+    fs.id='pgFull'; fs.type='button'; fs.title='全屏放映'; fs.textContent='全屏';
+    fs.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(!document.fullscreenElement){ (document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen())||null; }
+      else { document.exitFullscreen&&document.exitFullscreen(); }
+    });
+    document.addEventListener('fullscreenchange',function(){ fs.textContent=document.fullscreenElement?'退出全屏':'全屏'; });
+    if(pager) pager.appendChild(fs);
+
+    function curIdx(){
+      var t=($('#pager')||{}).textContent||'';
+      var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+      return m? (+m[1]-1) : 0;
+    }
+    function jump(i){
+      var c=curIdx(), d=i-c; if(!d) { paint(); return; }
+      var key=d>0?'ArrowRight':'ArrowLeft';
+      for(var k=0;k<Math.abs(d);k++){
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));
+      }
+      paint();
+    }
+    function paint(){
+      var c=curIdx();
+      $$('#tabs button').forEach(function(b,k){ b.classList.toggle('on', k===c); });
+    }
+    document.addEventListener('click',function(){ setTimeout(paint,80); });
+    document.addEventListener('keydown',function(){ setTimeout(paint,80); });
+    document.addEventListener('fullscreenchange',function(){ setTimeout(paint,80); });
+    paint();
+  })();
+/*@tabJSEnd*/
+
+</script>
+
+
+</body>
+</html>

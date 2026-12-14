@@ -1,0 +1,123 @@
+      <!-- ================= 科学、技术、工程的关系 ================= -->
+      <section class="page" id="p2">
+        <style>
+          #p2 .tri{width:100%;height:100%;display:block;}
+          #p2 .tri .node{cursor:pointer;}
+          #p2 .tri .node rect{transition:.18s;}
+          #p2 .tri .node.on rect.body{filter:drop-shadow(0 8px 18px rgba(18,52,70,.22));}
+          #p2 .tri text{font-family:var(--font-sans);}
+          #p2 .cap{border-radius:12px;padding:12px 16px;font-size:16.4px;line-height:1.72;flex:none;min-height:104px;display:flex;align-items:center;
+            background:var(--c-teal-soft);border-left:4px solid var(--c-teal2);color:#0B4E59;}
+          #p2 .cap b{font-weight:800;}
+          #p2 .chain{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;justify-content:space-between;}
+          #p2 .ch{display:grid;grid-template-columns:64px 1fr;gap:11px;align-items:center;border:1px solid var(--c-line);
+            border-radius:12px;padding:9px 12px;background:#FBFDFE;}
+          #p2 .ch .who{font-size:14.4px;font-weight:800;color:#fff;background:var(--c-teal2);border-radius:8px;
+            padding:6px 0;text-align:center;letter-spacing:1px;}
+          #p2 .ch.w2 .who{background:var(--c-blue);}
+          #p2 .ch.w3 .who{background:var(--c-amber);}
+          #p2 .ch b{font-size:16.6px;display:block;font-weight:800;}
+          #p2 .ch em{font-style:normal;font-size:14.4px;line-height:1.55;color:var(--c-ink2);}
+          #p2 table.q{width:100%;border-collapse:collapse;font-size:15.2px;}
+          #p2 table.q th{background:#EEF6F9;color:#0B4E59;font-weight:800;text-align:left;padding:8px 10px;border:1px solid var(--c-line);}
+          #p2 table.q td{padding:8px 10px;border:1px solid var(--c-line);line-height:1.6;vertical-align:top;color:var(--c-ink2);}
+          #p2 table.q td b{color:var(--c-ink);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>科学、技术、工程的关系</h2>
+          <span class="desc">科学发现规律，技术发明方法，工程建造实物——三者彼此供养</span>
+          <div class="acts"><span class="chip">5.1 认识技术与工程</span><span class="chip accent">点图互动</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.36fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>三者关系图</h3><span class="sub">点击圆角框查看各自的核心</span></div>
+            <div class="card-body" style="gap:10px;">
+              <div class="stage" style="padding:0 4px;">
+                <svg class="tri" viewBox="95 48 700 418" preserveAspectRatio="xMidYMid meet">
+                  <defs>
+                    <marker id="p2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0 0 L10 5 L0 10 z" fill="#7FA6B5"/>
+                    </marker>
+                    <marker id="p2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                      <path d="M0 0 L10 5 L0 10 z" fill="#B97213"/>
+                    </marker>
+                    <radialGradient id="p2glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#E1F1F4"/><stop offset="100%" stop-color="#F7FBFD" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <circle cx="440" cy="262" r="196" fill="url(#p2glow)"/>
+
+
+                  <!-- 箭头：科学→技术 -->
+                  <path d="M318 118 L546 118" stroke="#7FA6B5" stroke-width="3.4" fill="none" marker-end="url(#p2a)"/>
+                  <text x="432" y="106" font-size="17" fill="#4B6472" text-anchor="middle">提供原理与规律</text>
+                  <!-- 技术→工程 -->
+                  <path d="M676 168 L536 360" stroke="#7FA6B5" stroke-width="3.4" fill="none" marker-end="url(#p2a)"/>
+                  <text x="656" y="272" font-size="17" fill="#4B6472" text-anchor="middle">提供方法与手段</text>
+                  <!-- 工程→科学 -->
+                  <path d="M344 360 L204 168" stroke="#B97213" stroke-width="3.4" fill="none" marker-end="url(#p2b)"/>
+                  <text x="250" y="248" font-size="16.4" fill="#8A5A12" text-anchor="end">提出新问题</text>
+                  <text x="250" y="274" font-size="16.4" fill="#8A5A12" text-anchor="end">提供新工具</text>
+
+                  <!-- 科学 -->
+                  <g class="node" data-k="sci">
+                    <rect class="body" x="112" y="66" width="206" height="102" rx="18" fill="#2A6BA8"/>
+                    <rect x="112" y="66" width="206" height="102" rx="18" fill="none" stroke="#1D4F7E" stroke-width="2"/>
+                    <text x="215" y="112" font-size="30" font-weight="700" fill="#FFF" text-anchor="middle">科　学</text>
+                    <text x="215" y="146" font-size="17" fill="#CFE2F3" text-anchor="middle">核心是发现</text>
+                  </g>
+                  <!-- 技术 -->
+                  <g class="node" data-k="tec">
+                    <rect class="body" x="562" y="66" width="206" height="102" rx="18" fill="#0E6E7E"/>
+                    <rect x="562" y="66" width="206" height="102" rx="18" fill="none" stroke="#0B5866" stroke-width="2"/>
+                    <text x="665" y="112" font-size="30" font-weight="700" fill="#FFF" text-anchor="middle">技　术</text>
+                    <text x="665" y="146" font-size="17" fill="#BFE4EA" text-anchor="middle">核心是发明</text>
+                  </g>
+                  <!-- 工程 -->
+                  <g class="node" data-k="eng">
+                    <rect class="body" x="337" y="348" width="206" height="102" rx="18" fill="#B97213"/>
+                    <rect x="337" y="348" width="206" height="102" rx="18" fill="none" stroke="#8A5A12" stroke-width="2"/>
+                    <text x="440" y="394" font-size="30" font-weight="700" fill="#FFF" text-anchor="middle">工　程</text>
+                    <text x="440" y="428" font-size="17" fill="#FBE7C4" text-anchor="middle">核心是建造</text>
+                  </g>
+                  <text x="455" y="300" font-size="18" fill="#A6B8C1" text-anchor="middle">同一个问题</text>
+                  <text x="455" y="326" font-size="15.4" fill="#B4C4CC" text-anchor="middle">三种回答方式</text>
+                </svg>
+              </div>
+              <div class="cap" id="p2cap"><b>科学：</b>研究“为什么”和“有什么规律”。科学家研究风是怎样形成的、光在光纤中怎样传播，得到的是可以反复验证的<b>知识</b>。</div>
+            </div>
+            <div class="foot">提示：三者不是先后排序，而是互相推动的循环——工程中遇到的新问题，常常成为科学的新课题。</div>
+          </div>
+
+          <div class="grid" style="grid-template-rows:1.06fr .94fr;">
+            <div class="card">
+              <div class="card-head"><h3>案例：从光纤到内窥镜</h3><span class="sub">一条完整的链条</span></div>
+              <div class="card-body" style="gap:8px;">
+                <div class="chain">
+                  <div class="ch w1"><span class="who">科学</span><div><b>研究光在光纤中的传播规律</b><em>发现光可以沿着弯曲的玻璃纤维不断全反射前进</em></div></div>
+                  <div class="ch w2"><span class="who">技术</span><div><b>造出光纤与内窥镜</b><em>把规律变成材料、工艺与器件</em></div></div>
+                  <div class="ch w3"><span class="who">工程</span><div><b>建起微创诊疗系统</b><em>把内窥镜、光源、成像与手术器械集成为可用的系统</em></div></div>
+                  <div class="ch w1"><span class="who">反哺</span><div><b>医学提出新问题</b><em>更细、更清晰、能进更深的部位——又回到科学研究</em></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>同一个对象，两种问法</h3><span class="sub">以“风”为例</span></div>
+              <div class="card-body">
+                <table class="q">
+                  <tr><th style="width:86px;">角色</th><th>他关心的问题</th><th style="width:112px;">得到什么</th></tr>
+                  <tr><td><b>科学家</b></td><td>风是怎样形成的？有哪些规律？怎样测量和预测？</td><td>科学知识</td></tr>
+                  <tr><td><b>工程师</b></td><td>怎样把风变成电？风机放在哪里？叶片多长才既高效又安全？</td><td>风电场</td></tr>
+                  <tr><td><b>技术</b></td><td>用什么材料做叶片？怎样造出更轻的轴承与发电机？</td><td>方法与工具</td></tr>
+                  <tr><td><b>三者合力</b></td><td>一座风电场：科学家测风定场址，技术造叶片与轴承，工程师把设备装上山顶</td><td>一度电</td></tr>
+                </table>
+                <div style="font-size:15.2px;line-height:1.7;color:var(--c-ink2);margin-top:2px;">
+                  科学回答<b style="color:#1D4F7E;">“是什么、为什么”</b>，技术回答<b style="color:#0B5866;">“用什么办法”</b>，工程回答<b style="color:#8A5A12;">“怎样造出来、造得可靠”</b>。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

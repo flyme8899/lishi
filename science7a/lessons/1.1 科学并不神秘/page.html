@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.1 科学并不神秘 · 单课时课件</title>
+<style>/*@inline base.css*/</style>
+<style>
+  :root{
+    --c-ink:#122A36; --c-ink2:#4B6472; --c-ink3:#8397A1;
+    --c-card:#FFFFFF; --c-soft:#F5FAFC; --c-line:#DCE8EE; --c-line2:#BED4DE;
+    --c-teal:#0E6E7E; --c-teal2:#16909F; --c-teal-soft:#E1F1F4;
+    --c-blue:#2A6BA8; --c-blue-soft:#E7F0F9;
+    --c-amber:#B97213; --c-amber-soft:#FCF1DC;
+    --c-red:#B23A2C; --c-red-soft:#FBE7E3;
+    --c-green:#2C8355; --c-green-soft:#E3F2EA;
+    --c-violet:#5B4F9E;
+    --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --num:"DIN Alternate","Bahnschrift","Georgia","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{font-family:var(--font-sans);color:var(--c-ink);background:#08151B;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;color:inherit;}
+  #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1A3B47 0,#08151B 72%);}
+  #canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+    background:linear-gradient(165deg,#F9FDFE 0%,#EEF7FA 48%,#DFEEF5 100%);
+    box-shadow:0 30px 90px rgba(0,0,0,.55);}
+  #canvas::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 10% 6%,rgba(255,255,255,.8),transparent 36%),
+               radial-gradient(circle at 90% 92%,rgba(22,144,159,.12),transparent 44%);}
+
+  /* ========== 顶栏 ========== */
+  .nav{position:relative;z-index:6;height:78px;display:flex;align-items:center;gap:16px;padding:0 24px;
+    background:linear-gradient(180deg,#123340,#0B222C);color:#EAF4F7;border-bottom:1px solid rgba(22,144,159,.35);}
+  .brand{display:flex;align-items:center;gap:12px;flex:none;}
+  .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-size:22px;font-weight:700;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);}
+  .brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;}
+  .brand small{display:block;margin-top:3px;color:#8FB3BF;font-size:11.3px;letter-spacing:2.4px;}
+  .tabs{display:flex;gap:2px;margin-left:10px;}
+  .tabs button{border:0;background:transparent;color:#9FBFC9;font-size:16.2px;padding:9px 13px;border-radius:8px;
+    cursor:pointer;white-space:nowrap;transition:.16s;}
+  .tabs button:hover{background:rgba(255,255,255,.08);color:#E6F3F6;}
+  .tabs button.on{background:linear-gradient(180deg,#1FA6B7,#148592);color:#fff;font-weight:700;
+    box-shadow:0 4px 14px rgba(31,166,183,.3);}
+  .pager{margin-left:auto;display:flex;align-items:center;gap:8px;color:#8FB3BF;font-size:13px;letter-spacing:1px;}
+  .pager button{border:1px solid rgba(22,144,159,.4);background:rgba(255,255,255,.05);color:#E4F1F5;
+    border-radius:8px;min-width:32px;height:32px;cursor:pointer;font-size:17.3px;line-height:1;}
+  .pager button:hover{background:rgba(22,144,159,.28);}
+  #kp-toggle{font-size:14px;padding:0 14px;letter-spacing:1px;}
+  #kp-toggle.on{background:#B97213;border-color:#B97213;color:#fff;}
+
+  /* ========== 页面骨架 ========== */
+  .page{position:absolute;left:0;right:0;top:78px;bottom:0;z-index:2;display:none;flex-direction:column;
+    gap:10px;padding:14px 26px 18px;}
+  .page.on{display:flex;}
+  .bar{height:48px;flex:none;display:flex;align-items:center;gap:12px;}
+  .bar .mark{width:5px;height:26px;background:linear-gradient(180deg,#1FB3C4,#0E6E7E);border-radius:3px;flex:none;}
+  .bar h2{margin:0;font-size:29px;line-height:1;font-weight:700;letter-spacing:.6px;}
+  .bar .desc{font-size:15.1px;color:var(--c-ink2);letter-spacing:.2px;}
+  .bar .acts{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c-line);background:rgba(255,255,255,.72);
+    color:var(--c-ink2);font-size:14px;padding:7px 13px;border-radius:20px;white-space:nowrap;}
+  .chip b{color:var(--c-teal);font-weight:700;}
+  .read{display:flex;align-items:baseline;gap:8px;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;
+    padding:6px 16px;box-shadow:0 2px 8px rgba(180,140,40,.1);}
+  .read .rn{font-size:14px;color:#8A6A20;}
+  .read b{font-family:var(--num);font-size:27px;line-height:1.05;color:#7A4E00;font-weight:700;letter-spacing:.5px;}
+  .read b em{font-style:normal;background:#FFE79B;border-radius:4px;padding:0 2px;}
+  .read .ru{font-size:16.2px;color:#8A6A20;font-weight:600;}
+
+  .grid{flex:1;min-height:0;display:grid;gap:16px;}
+  .card{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--c-card);
+    border:1px solid var(--c-line);border-radius:16px;box-shadow:0 10px 28px rgba(18,52,70,.08);}
+  .card-head{height:46px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;
+    border-bottom:1px solid #EEF5F8;background:linear-gradient(180deg,#FFFFFF,#FBFDFE);}
+  .card-head h3{margin:0;font-size:17.5px;font-weight:700;letter-spacing:.4px;}
+  .card-head .sub{margin-left:auto;font-size:13px;color:var(--c-ink3);letter-spacing:.3px;}
+  .card-body{flex:1;min-height:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;}
+  .stage{flex:1;min-height:0;padding:6px 10px 8px;display:flex;}
+  .stage svg{width:100%;height:100%;display:block;}
+  .stage canvas{width:100%;height:100%;display:block;outline:none;}
+  .foot{flex:none;padding:6px 18px 10px;font-size:13.5px;line-height:1.6;color:var(--c-ink3);}
+  .card.spot{box-shadow:0 0 0 3px #F0C24B,0 10px 28px rgba(18,52,70,.12);}
+  .chip.accent{border-color:#F0C24B;background:#FFF8E2;color:#8A6A20;}
+  .chip.accent b{color:#8A6A20;}
+
+  /* ========== 控件行 ========== */
+  .ctrl{height:78px;flex:none;display:flex;align-items:center;gap:16px;padding:0 4px;}
+  .seg{display:inline-flex;align-items:center;background:#E7F0F4;border-radius:12px;padding:4px;gap:4px;}
+  .seg .lb{font-size:14px;color:var(--c-ink2);padding:0 8px;}
+  .seg button{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-size:16.7px;color:var(--c-ink2);
+    cursor:pointer;white-space:nowrap;transition:.15s;}
+  .seg button.on{background:#fff;color:var(--c-teal);font-weight:700;box-shadow:0 2px 8px rgba(15,70,90,.14);}
+  .slider{display:flex;align-items:center;gap:12px;font-size:16.2px;color:var(--c-ink2);}
+  .slider input[type=range]{width:250px;accent-color:var(--c-teal2);}
+  .slider .val{font-family:var(--num);font-size:19px;color:var(--c-ink);min-width:56px;text-align:right;}
+  .btn{border:1px solid var(--c-line2);background:#fff;border-radius:10px;padding:10px 16px;font-size:16.2px;
+    cursor:pointer;color:var(--c-ink);white-space:nowrap;}
+  .btn:hover{background:var(--c-teal-soft);border-color:var(--c-teal2);}
+  .btn.primary{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:600;}
+  .btn.primary:hover{background:#0B5D6B;}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .stepbox{display:flex;align-items:center;gap:10px;}
+  .stepbox .num{font-family:var(--num);font-size:16.2px;color:var(--c-ink2);letter-spacing:1px;min-width:52px;text-align:center;}
+  .hint{font-size:16.2px;color:var(--c-teal);background:var(--c-teal-soft);border:1px dashed #A9D3DB;
+    border-radius:10px;padding:9px 14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  /* ========== 考点面板 ========== */
+  #kp-panel{position:absolute;z-index:8;top:78px;right:0;bottom:0;width:560px;transform:translateX(100%);
+    transition:transform .25s ease;background:#FFFDF6;border-left:1px solid #E4D3A8;
+    box-shadow:-16px 0 40px rgba(20,40,50,.18);display:flex;flex-direction:column;}
+  #kp-panel.open{transform:none;}
+  #kp-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid #EFE2BF;}
+  #kp-head b{font-size:18px;}
+  #kp-head span{font-size:13px;color:var(--c-ink3);}
+  #kp-head button{margin-left:auto;border:0;background:#F0E7CE;border-radius:8px;width:32px;height:32px;
+    font-size:17.3px;cursor:pointer;}
+  #kp-body{flex:1;overflow:auto;padding:14px 20px 24px;font-size:15.7px;line-height:1.85;color:var(--c-ink2);}
+  #kp-body .kp-item{margin-bottom:14px;}
+  #kp-body .kp-item b{display:inline-block;color:#8A5A00;background:#FBEBC4;border-radius:5px;
+    padding:1px 8px;font-size:14px;margin-bottom:4px;}
+  #kp-body p{margin:0;}
+  #kp-body strong{color:var(--c-red);}
+
+  /* ========== SVG 文字 ========== */
+  .sv-title{font-size:24px;font-weight:700;fill:var(--c-ink);}
+  .sv-label{font-size:20px;font-weight:600;fill:var(--c-ink);}
+  .sv-num{font-family:var(--num);font-size:23px;font-weight:700;fill:var(--c-ink);}
+  .sv-note{font-size:17.3px;fill:var(--c-ink3);}
+  .sv-tick{font-family:var(--num);font-size:17.3px;fill:var(--c-ink2);}
+  .sv-pill{font-size:17.3px;font-weight:600;fill:var(--c-teal);}
+  .on-dark{fill:#EAF4F7;}
+
+  .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:9;opacity:0;
+    background:rgba(12,42,54,.92);color:#F0F9FB;font-size:16.2px;padding:10px 20px;border-radius:22px;
+    transition:.22s;pointer-events:none;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  /* ========== 现象照片 ========== */
+  .ph{position:relative;display:block;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;
+    background:#0E2B36;cursor:pointer;height:168px;}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s;}
+  .ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font-size:15.7px;font-weight:600;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.82),transparent);text-align:left;}
+  .ph:hover img{transform:scale(1.04);}
+  .ph.on{border-color:var(--c-teal2);box-shadow:0 0 0 3px rgba(22,144,159,.18);}
+  .ph.on span{background:linear-gradient(0deg,rgba(8,84,96,.9),transparent);}
+  .case{flex:1;min-width:0;background:#F7FBFC;border:1px solid var(--c-line);border-left:3px solid var(--c-teal2);
+    border-radius:10px;padding:8px 12px;}
+  .case > b{display:block;font-size:14px;color:var(--c-teal);margin-bottom:3px;}
+  .case span b,.case p b{display:inline;font-size:inherit;color:inherit;margin:0;font-weight:700;}
+  .case span{font-size:13.5px;line-height:1.62;color:var(--c-ink2);display:block;}
+  /* ========== 第二章新增 ========== */
+  .mtab{display:flex;flex-wrap:wrap;gap:6px;}
+  .mtab button{border:1px solid var(--c-line);background:#fff;border-radius:9px;padding:7px 13px;font-size:15.1px;
+    color:var(--c-ink2);cursor:pointer;white-space:nowrap;}
+  .mtab button:hover{border-color:var(--c-teal2);color:var(--c-teal);}
+  .mtab button.on{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:700;
+    box-shadow:0 3px 10px rgba(14,110,126,.24);}
+  .mtab button.mini{padding:5px 10px;font-size:14px;}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .strip figure{margin:0;border-radius:10px;overflow:hidden;background:#0E2B36;position:relative;height:118px;}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;}
+  .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:13.5px;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.85),transparent);}
+  table.kv{width:100%;border-collapse:collapse;font-size:14.6px;}
+  table.kv th,table.kv td{border-bottom:1px solid #EDF4F7;padding:6px 8px;text-align:left;color:var(--c-ink2);}
+  table.kv th{color:var(--c-ink3);font-weight:600;font-size:13.5px;background:#FAFCFD;}
+  table.kv td b{color:var(--c-ink);}
+  table.kv tr.hi td{background:#F1FAFB;color:#0B5A68;font-weight:600;}
+  .tagline{display:flex;gap:8px;flex-wrap:wrap;}
+  .tagline span{border-radius:8px;padding:4px 10px;font-size:13.8px;background:var(--c-teal-soft);color:#0B5A68;}
+  .tagline span.warn{background:#FBE7E3;color:#8E2A1E;}
+  .tagline span.gold{background:#FCF1DC;color:#8A5A00;}
+  .dotlist{margin:0;padding-left:18px;font-size:14.6px;line-height:1.85;color:var(--c-ink2);}
+  .dotlist b{color:var(--c-ink);}
+
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+
+<style>
+  .cover-hero{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;
+    background:#0E2C38;box-shadow:0 14px 40px rgba(10,40,52,.28);}
+  .cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+  .cover-hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,30,42,.92) 22%,rgba(8,30,42,.55) 62%,rgba(8,30,42,.25));}
+  .cover-hero .ct{position:absolute;left:56px;top:52px;right:56px;color:#EAF6FA;}
+  .cover-hero .kicker{font-size:16px;letter-spacing:4px;color:#7FD0DE;}
+  .cover-hero h1{margin:14px 0 10px;font-size:62px;line-height:1.12;font-weight:800;letter-spacing:2px;}
+  .cover-hero h1 em{font-style:normal;color:#FFD98A;}
+  .cover-hero .sub{font-size:21px;color:#B9D6E0;letter-spacing:.6px;}
+  .cover-hero .qs{position:absolute;left:56px;bottom:46px;display:flex;gap:12px;flex-wrap:wrap;max-width:1180px;}
+  .cover-hero .qs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#EAF6FA;
+    font-size:16px;padding:9px 16px;border-radius:22px;backdrop-filter:blur(3px);}
+  .goallist{display:flex;flex-direction:column;gap:14px;}
+  .goallist .g{display:flex;gap:14px;align-items:flex-start;background:#F7FBFC;border:1px solid var(--c-line);
+    border-radius:12px;padding:14px 16px;}
+  .goallist .g .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-family:var(--num);font-size:17px;}
+  .goallist .g b{display:block;font-size:16.5px;margin-bottom:3px;}
+  .goallist .g p{margin:0;font-size:14.6px;line-height:1.7;color:var(--c-ink2);}
+  .flowlist{display:flex;flex-direction:column;gap:10px;}
+  .flowlist .f{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--c-line);
+    border-left:4px solid var(--c-teal2);border-radius:10px;padding:11px 14px;font-size:15.4px;}
+  .flowlist .f b{color:var(--c-teal);flex:none;font-family:var(--num);}
+  .numlist{counter-reset:n;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .numlist li{counter-increment:n;position:relative;padding-left:34px;font-size:15.2px;line-height:1.72;color:var(--c-ink2);}
+  .numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;
+    background:var(--c-teal-soft);color:var(--c-teal);font-size:13px;font-weight:700;display:grid;place-items:center;}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15.2px;line-height:1.7;}
+  .kv dt{color:var(--c-ink3);}
+  .kv dd{margin:0;color:var(--c-ink);}
+  .bigformula{font-family:var(--num);font-size:30px;color:var(--c-teal);letter-spacing:1px;line-height:1.5;}
+  .quiz{display:flex;flex-direction:column;gap:12px;}
+  .quiz .q{background:#fff;border:1px solid var(--c-line);border-radius:12px;padding:13px 16px;}
+  .quiz .q p{margin:0 0 9px;font-size:15.6px;font-weight:600;}
+  .quiz .opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .quiz .opts button{border:1px solid var(--c-line2);background:#fff;border-radius:9px;padding:8px 14px;
+    font-size:14.6px;cursor:pointer;}
+  .quiz .opts button.ok{background:var(--c-green-soft);border-color:var(--c-green);color:var(--c-green);font-weight:700;}
+  .quiz .opts button.no{background:var(--c-red-soft);border-color:var(--c-red);color:var(--c-red);}
+  .quiz .ans{margin-top:8px;font-size:14px;color:var(--c-ink2);display:none;}
+  .quiz .ans.on{display:block;}
+  .rulerbox{background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;padding:14px 16px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chips span{background:var(--c-teal-soft);color:#0B5D6B;font-size:14.4px;padding:5px 12px;border-radius:16px;}
+  .candlewrap{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
+  .candlewrap svg{width:100%;height:100%;}
+
+  .ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#DDEBF0;display:flex;height:100%;min-height:0;align-self:stretch;}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;font-size:14px;color:#fff;
+    background:linear-gradient(0deg,rgba(8,30,42,.85),rgba(8,30,42,0));}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.6px;}
+  .tbl th,.tbl td{border:1px solid var(--c-line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62;}
+  .tbl th{background:#F1F8FA;font-weight:700;color:var(--c-ink);white-space:nowrap;}
+  .tbl td em{font-style:normal;color:var(--c-teal);font-weight:600;}
+  .callout{border-radius:11px;padding:11px 14px;font-size:15px;line-height:1.72;
+    background:#FFF8E2;border:1px solid #EBD79B;color:#6B4E0E;}
+  .callout b{color:#8A5A00;}
+  .callout.blue{background:var(--c-blue-soft);border-color:#BBD3E9;color:#1E4E79;}
+  .callout.blue b{color:#164168;}
+  .callout.green{background:var(--c-green-soft);border-color:#B7DCC6;color:#1F5C3C;}
+  .callout.green b{color:#17492F;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .duo{display:flex;gap:14px;align-items:stretch;}
+  .duo .box{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:13px 15px;}
+  .duo .box b{display:block;font-size:15.6px;margin-bottom:6px;color:var(--c-teal);}
+  .duo .box p{margin:0;font-size:14.4px;line-height:1.7;color:var(--c-ink2);}
+  .mini{font-size:13.6px;color:var(--c-ink3);line-height:1.6;}
+  .big-q{font-size:19px;line-height:1.66;color:var(--c-ink);font-weight:600;}
+  .big-q em{font-style:normal;color:var(--c-teal);border-bottom:3px solid #BEE3E9;padding-bottom:2px;}
+  .stat{display:flex;gap:18px;}
+  .stat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 14px;text-align:center;}
+  .stat .s .n{font-family:var(--num);font-size:34px;color:var(--c-teal);line-height:1.1;}
+  .stat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:4px;line-height:1.5;}
+  .stepc{text-align:left;border:1px solid var(--c-line);background:#fff;border-radius:11px;
+    padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:.15s;}
+  .stepc b{font-size:18px;color:var(--c-ink);}
+  .stepc span{font-size:15px;color:var(--c-ink2);line-height:1.6;}
+  .stepc:hover{border-color:var(--c-line2);background:#F8FCFD;}
+  .stepc.on{border-color:var(--c-teal2);background:var(--c-teal-soft);box-shadow:0 3px 12px rgba(14,110,126,.14);}
+  .stepc.on b{color:var(--c-teal);}
+  .flame{transition:opacity .5s;}
+  /* 撑满辅助：让内容块按比例吃满卡片高度，避免下半页成片空白 */
+  .flowlist.grow{flex:1;min-height:0;gap:10px;justify-content:space-between;}
+  .flowlist.grow .f{flex:none;align-items:center;font-size:16.4px;line-height:1.78;padding:13px 16px;}
+  .flowlist.grow .f span{line-height:1.8;}
+  .goallist.grow{flex:1;justify-content:space-between;}
+  .goallist.grow .g{flex:none;}
+  .tblw{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .tblw .tbl{height:100%;font-size:15.4px;}
+  .tblw .tbl td{padding:10px 12px;vertical-align:middle;}
+  .tblw .tbl th{vertical-align:middle;}
+  .quiz.grow{flex:1;min-height:0;gap:12px;justify-content:space-between;}
+  .quiz.grow .q{flex:none;padding:16px 18px;}
+  .quiz.grow .q p{font-size:16.4px;}
+  .quiz.grow .opts button{padding:9px 16px;font-size:15.2px;}
+  .grow{flex:1;min-height:0;}
+  .stagebox{flex:1;min-height:0;display:grid;place-items:center;background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;overflow:hidden;}
+  .stagebox svg{width:100%;height:100%;display:block;}
+  .cap{font-size:15px;color:var(--c-ink3);line-height:1.6;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hstat{display:flex;gap:12px;}
+  .hstat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 10px;text-align:center;}
+  .hstat .s .n{font-family:var(--num);font-size:30px;color:var(--c-teal);line-height:1.15;}
+  .hstat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:3px;}
+
+  /* 大卡片栅格：条目少时用 2×2 / 1×3 大卡撑满，避免长条之间大片空白 */
+  .k2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .k2.one{grid-template-columns:1fr;}
+  .kc{background:#F8FCFD;border:1px solid var(--c-line);border-radius:13px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0;overflow:hidden;}
+  .kc .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-size:15px;font-family:var(--num);}
+  .kc b{font-size:19px;color:var(--c-ink);line-height:1.4;}
+  .kc p{margin:0;font-size:16px;line-height:1.78;color:var(--c-ink2);}
+  .kc .tag{font-size:14.6px;color:var(--c-teal);}
+  .kc.hot{background:#FFF6F4;border-color:#EBC0B8;}
+  .kc.hot b{color:#B03A2E;}
+
+  .stagebox{place-items:stretch;}
+  .stagebox>svg,.stagebox>img{width:100%;height:100%;object-fit:contain;display:block;}
+/*@navCSS*/
+.cvhead{position:absolute;left:0;right:0;top:0;z-index:5;height:58px;display:flex;align-items:center;gap:14px;
+  padding:0 28px;background:linear-gradient(180deg,rgba(6,26,34,.82),rgba(6,26,34,.42) 72%,rgba(6,26,34,0));
+  backdrop-filter:blur(3px);color:#EAF4F7;}
+.cvhead .cvl{font-size:14.6px;letter-spacing:1px;color:#BFD9E2;white-space:nowrap;}
+.cvhead .cvl b{color:#FFD79A;font-weight:700;}
+.cvhead .cvch{display:flex;align-items:center;gap:7px;margin-left:6px;}
+.cvhead .cvch a{text-decoration:none;font-size:13.6px;letter-spacing:.6px;color:#D7E9EF;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.08);border-radius:7px;padding:5px 9px;}
+.cvhead .cvch a:hover{background:rgba(31,166,183,.4);border-color:#7FD3E0;}
+.cvhead .cvch a.on{background:linear-gradient(180deg,#E8A13A,#CF8320);border-color:#F5C377;color:#fff;font-weight:700;}
+.cvhead .cvr{margin-left:auto;display:flex;align-items:center;gap:9px;}
+.cvhead .cvp{text-decoration:none;font-size:14px;letter-spacing:.8px;color:#EAF4F7;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.09);border-radius:8px;padding:7px 13px;white-space:nowrap;}
+.cvhead .cvp:hover{background:rgba(31,166,183,.42);border-color:#8FD8E4;}
+.cvhead .cvp.off{opacity:.42;cursor:not-allowed;}
+.cvhead .cvd{border:1px solid rgba(232,161,58,.7);background:rgba(232,161,58,.2);color:#FFDBA8;
+  border-radius:8px;padding:7px 14px;font-size:14px;letter-spacing:.8px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.cvhead .cvd:hover{background:rgba(232,161,58,.38);color:#fff;}
+#dirOverlay{position:absolute;inset:0;z-index:60;display:none;place-items:center;
+  background:radial-gradient(circle at 50% 40%,rgba(10,34,44,.82),rgba(5,20,27,.92));}
+#dirOverlay.on{display:grid;}
+.dpanel{width:1720px;max-height:960px;background:linear-gradient(168deg,#FBFEFE,#EFF8FA);
+  border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:26px 32px 22px;display:flex;flex-direction:column;gap:18px;}
+.dhead{display:flex;align-items:flex-end;gap:18px;padding-bottom:16px;border-bottom:2px solid #D6E8EE;}
+.dhead .t1{font-size:31px;font-weight:800;color:#0E4C5A;letter-spacing:.5px;}
+.dhead .t2{font-size:16px;color:#5C7783;margin-top:6px;letter-spacing:.6px;}
+.dhead .t2 b{color:#0E6E7E;}
+.dclose{margin-left:auto;border:1px solid #C9DEE6;background:#fff;color:#28505D;border-radius:9px;
+  padding:9px 18px;font-size:15.5px;cursor:pointer;white-space:nowrap;}
+.dclose:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.dch{background:#fff;border:1px solid #DCE8EE;border-radius:13px;padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+.dch .dh{font-size:15px;color:#0E6E7E;font-weight:700;letter-spacing:.6px;padding-bottom:9px;border-bottom:1px dashed #CFE2E9;}
+.dch .dh span{display:block;font-size:16.4px;color:#122A36;font-weight:700;margin-top:3px;letter-spacing:.3px;}
+.dl{display:flex;align-items:baseline;gap:9px;text-decoration:none;padding:9px 10px;border-radius:9px;
+  border:1px solid #E6F0F4;background:#F8FCFD;transition:.15s;}
+.dl:hover{background:#E8F6FA;border-color:#8FD0DC;}
+.dl i{font-style:normal;font-size:13px;font-weight:700;color:#0C6A7A;letter-spacing:.5px;flex:none;}
+.dl span{font-size:16px;color:#173A46;font-weight:600;letter-spacing:.2px;}
+.dl.cur{background:linear-gradient(180deg,#FFF3DF,#FCE6C4);border-color:#E8A13A;box-shadow:0 2px 8px rgba(232,161,58,.2);}
+.dl.cur i{color:#B97213;}
+.dl.cur span{color:#8A5210;}
+.dcnt{margin-top:auto;padding-top:8px;font-size:12.6px;color:#7A939E;letter-spacing:.5px;text-align:right;}
+.dl.cur::after{content:"当前";margin-left:auto;font-size:12px;color:#B97213;font-weight:700;letter-spacing:.5px;}
+.dfoot{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid #DCE8EE;}
+.dall{font-size:15.6px;color:#0E6E7E;font-weight:700;text-decoration:none;letter-spacing:.4px;}
+.dall:hover{color:#B97213;}
+.dfoot .sp{flex:1;}
+.dnl{display:flex;gap:10px;}
+.dnl a,.dnl span{font-size:15px;padding:8px 16px;border-radius:9px;border:1px solid #C9DEE6;background:#fff;
+  color:#28505D;text-decoration:none;white-space:nowrap;}
+.dnl a:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dnl span.hollow{opacity:.45;cursor:not-allowed;}
+/*@navCSSEnd*/
+/*@tabCSS*/
+.tabs{display:flex;gap:2px;margin-left:8px;}
+.tabs button{font-size:15.2px;padding:8px 10px;letter-spacing:.2px;}
+.pager #pgFull{font-size:13.2px;padding:0 11px;letter-spacing:1px;}
+/*@tabCSSEnd*/
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <header class="nav">
+      <div class="brand"><span class="logo">科</span><div><b>1.1 科学并不神秘</b><small>单课时课件 · 七年级上册</small></div></div>
+      <div class="pager">
+        <button id="prev" title="上一页">‹</button>
+        <span id="pager">01 / 21</span>
+        <button id="next" title="下一页">›</button>
+      </div>
+    </header>
+
+<!-- ============ 1.1 科学并不神秘 ============ -->
+<section class="page" data-c="11">
+  <div class="cover-hero">
+    <img src="@image:img/rainbow.jpg" alt="雨后彩虹">
+    <div class="veil"></div>
+    <div class="ct">
+      <div class="kicker">第 1 章 · 第 1 节</div>
+      <h1>科学并不<em>神秘</em></h1>
+      <div class="sub">从身边的现象出发，像科学家一样观察、提问、寻找证据</div>
+    </div>
+    <div class="qs">
+      <span>科学离我们有多远？</span>
+      <span>科学家到底在做什么？</span>
+      <span>科学怎样改变了世界？</span>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="11">
+  <div class="bar"><i class="mark"></i><h2>这节课要达成什么</h2><span class="desc">教材 P2–P9 · 四个问题一条线</span>
+    <span class="chip accent" style="margin-left:auto;">关键词：观察 · 证据 · 改变</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>学习目标</h3><span class="desc">做到这四条就算学会</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><div class="n">1</div><b>说出科学研究的对象</b>
+            <p>科学以自然界的各种现象为研究对象，目的是发现它们产生、发展的原因和规律。</p>
+            <span class="tag">能举例：彩虹、火山、流星</span></div>
+          <div class="kc"><div class="n">2</div><b>说明科学怎样改变认识</b>
+            <p>新事实、新证据会推翻旧看法：地球形状、宇宙中心、物质构成、肉汤变质。</p>
+            <span class="tag">能讲清一次“改口”</span></div>
+          <div class="kc"><div class="n">3</div><b>说明科学怎样改变生活</b>
+            <p>科学提供原理，技术变成产品，工程把它造出来：盾构机、杂交水稻、智慧药房。</p>
+            <span class="tag">能说一条“原理→产品”链</span></div>
+          <div class="kc"><div class="n">4</div><b>辩证看待科学技术</b>
+            <p>既看到科技改善生活，也能说出使用不当带来的污染与伦理问题。</p>
+            <span class="tag">能举一个反面例子</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>课堂节奏（40 分钟）</h3><span class="desc">四问推进</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>5′ · 科学研究什么</b><p>看三张“奇怪”的图片，说出你最好奇的一点，把它写成一个问题。</p>
+            <span class="tag">动作：每人写一条，小组挑一条</span></div>
+          <div class="kc"><b>12′ · 科学家怎样工作</b><p>玻璃罩内两根蜡烛：先预测，再动手，记录现象并解释。</p>
+            <span class="tag">动作：先写预测，再做，最后对照</span></div>
+          <div class="kc"><b>10′ · 改变了什么认识</b><p>四次“改口”：地心说→日心说、四元素→原子分子、自然发生说→细菌。</p>
+            <span class="tag">动作：圈出每次“新证据”</span></div>
+          <div class="kc"><b>8′ · 改变了什么生活</b><p>盾构机、杂交水稻、智慧药房；再讨论技术的另一面。</p>
+            <span class="tag">动作：正反两方各说一条</span></div>
+        </div>
+        <div class="callout blue"><b>本课落点：</b>科学不是遥不可及的“高深学问”，它就藏在你每天看到的现象里——关键在于你会不会留心观察、认真提问。</div>
+        <div class="mini">最后 5 分钟：完成小结与随堂练习，布置作业。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="11">
+  <div class="bar"><i class="mark"></i><h2>一、科学以自然界的各种现象为研究对象</h2><span class="desc">教材图 1.1-2</span></div>
+  <div class="grid" style="grid-template-columns:1.06fr .94fr">
+    <div class="card">
+      <div class="card-head"><h3>先看三件“奇怪”的事</h3><span class="desc">它们都在你身边</span></div>
+      <div class="card-body">
+        <div style="flex:1;min-height:0;display:grid;grid-template-rows:1fr 1.18fr;gap:10px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:10px;min-height:0;">
+            <figure class="ph"><img src="@image:img/rainbow.jpg" alt="彩虹">
+              <figcaption>雨后的彩虹：阳光被水滴“拆开”了</figcaption></figure>
+            <figure class="ph"><img src="@image:img/volcano.jpg" alt="火山喷发">
+              <figcaption>火山喷发：地球内部能量在释放</figcaption></figure>
+          </div>
+          <figure class="ph"><img src="@image:img/meteor.jpg" alt="流星">
+            <figcaption>流星划过：尘埃闯进大气层被烧亮</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>从“看热闹”到“看门道”</h3><span class="desc">科学提问的三个层次</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>是什么 · 如实描述</b>
+            <p>钟乳石为什么会长长？昆虫为什么会蜕皮？先把“看到什么”说清楚：形状、颜色、变化过程。</p>
+            <span class="tag">低阶问题，但一切研究从这里开始</span>
+            <p style="font-size:14.8px;color:#5A7180;">追问示例：它由什么组成？分几步完成？每一步是什么样？</p></div>
+          <div class="kc"><b>为什么 · 寻找机制</b>
+            <p>这些变化产生的原因是什么？遵循什么规律？把现象和背后的作用联系起来。</p>
+            <span class="tag">这一步最需要证据，也最容易出错</span>
+            <p style="font-size:14.8px;color:#5A7180;">追问示例：如果改变条件，现象会跟着变吗？</p></div>
+          <div class="kc"><b>会怎样 · 用来预测</b>
+            <p>知道了规律，能不能预测下一次变化？能预测，说明规律抓对了。</p>
+            <span class="tag">预测被验证，才叫结论</span>
+            <p style="font-size:14.8px;color:#5A7180;">追问示例：明天同一时间，它还会这样吗？</p></div>
+        </div>
+        <div class="callout"><b>教材原话：</b>科学以自然界的各种现象为研究对象，发现它们产生、发展的原因和规律；这能帮助我们更好地理解自然，并对各种现象及其变化做出解释和预测。</div>
+        <div class="big-q" style="font-size:18px;">你最近一次觉得“<em>咦，这是为什么</em>”，是在什么时候？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="11">
+  <div class="bar"><i class="mark"></i><h2>二、动手做：玻璃罩里的两根蜡烛</h2><span class="desc">教材“探索活动”· 图 1.1-3</span>
+    <span class="chip accent" style="margin-left:auto;">先猜一猜，再做一做</span></div>
+  <div class="grid" style="grid-template-columns:.92fr 1.08fr">
+    <div class="card">
+      <div class="card-head"><h3>实验装置</h3><span class="desc">一长一短，同时点燃</span></div>
+      <div class="card-body">
+        <div class="stagebox grow" style="border:none;background:transparent;">
+          <svg id="cdl" viewBox="30 176 640 578" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#F6E2AE"/><stop offset=".45" stop-color="#EFD08A"/><stop offset="1" stop-color="#D9B266"/>
+              </linearGradient>
+              <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#FFB03A"/><stop offset=".55" stop-color="#FFD25E"/><stop offset="1" stop-color="#FFF3C4"/>
+              </linearGradient>
+              <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#BFE0E8" stop-opacity=".55"/><stop offset=".3" stop-color="#EAF7FA" stop-opacity=".18"/>
+                <stop offset=".7" stop-color="#EAF7FA" stop-opacity=".10"/><stop offset="1" stop-color="#BFE0E8" stop-opacity=".5"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="672" width="620" height="26" rx="8" fill="#D7E3E8"/>
+            <rect x="170" y="246" width="360" height="426" rx="14" fill="url(#gl)" stroke="#93C3CF" stroke-width="7"/>
+            <ellipse cx="350" cy="246" rx="180" ry="12" fill="#EAF7FA" opacity=".55" stroke="#93C3CF" stroke-width="5"/>
+            <rect x="252" y="360" width="82" height="312" rx="6" fill="url(#wax)"/>
+            <ellipse cx="293" cy="360" rx="41" ry="10" fill="#F8EBC4"/>
+            <rect x="286" y="330" width="14" height="32" rx="3" fill="#5B4630"/>
+            <rect x="384" y="482" width="76" height="190" rx="6" fill="url(#wax)"/>
+            <ellipse cx="422" cy="482" rx="38" ry="9" fill="#F8EBC4"/>
+            <rect x="415" y="452" width="14" height="32" rx="3" fill="#5B4630"/>
+            <g class="flame" id="fl1"><ellipse cx="293" cy="300" rx="22" ry="40" fill="url(#fl)"/>
+              <ellipse cx="293" cy="308" rx="9" ry="18" fill="#FFFDF0"/></g>
+            <g class="flame" id="fl1b"><ellipse cx="293" cy="298" rx="34" ry="52" fill="#FFC24D" opacity=".16"/></g>
+            <g class="flame" id="fl2"><ellipse cx="422" cy="422" rx="20" ry="36" fill="url(#fl)"/>
+              <ellipse cx="422" cy="430" rx="8" ry="16" fill="#FFFDF0"/></g>
+            <g class="flame" id="fl2b"><ellipse cx="422" cy="420" rx="30" ry="46" fill="#FFC24D" opacity=".16"/></g>
+            <g id="smoke" style="opacity:0">
+              <path d="M293 292 C 275 258, 313 246, 295 220 S 310 200, 292 186" fill="none" stroke="#9AA6AD" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+              <path d="M300 286 C 320 254, 290 240, 308 214 S 298 198, 310 184" fill="none" stroke="#B9C4CA" stroke-width="4.5" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <text x="293" y="742" font-size="26" fill="#5A7180" text-anchor="middle" font-family="sans-serif">长蜡烛</text>
+            <text x="422" y="742" font-size="26" fill="#5A7180" text-anchor="middle" font-family="sans-serif">短蜡烛</text>
+          </svg>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;">
+          <button class="btn primary" data-act="light">点燃蜡烛</button>
+          <button class="btn" data-act="cover">罩上玻璃罩</button>
+          <button class="btn" data-act="reset">重置</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>观察 · 解释 · 再检验</h3><span class="desc">把现象变成证据</span></div>
+      <div class="card-body">
+        <div class="callout blue" id="cdObs">先预测：两根蜡烛同时点燃后罩上玻璃罩，哪一根先熄灭？把理由写在下面表格里，再动手验证。</div>
+        <div class="tblw grow">
+          <table class="tbl">
+            <tr><th style="width:20%">记录项</th><th>内容</th></tr>
+            <tr><td>我的预测</td><td>哪根先熄灭？我认为原因是……</td></tr>
+            <tr><td>观察到的现象</td><td>罩上玻璃罩后，<em>　　</em>先熄灭，另一根还能燃烧一会儿。</td></tr>
+            <tr><td>我的解释</td><td>蜡烛燃烧消耗<em>氧气</em>、产生<em>二氧化碳</em>；热的二氧化碳上升，聚集在玻璃罩上部。</td></tr>
+            <tr><td>再检验</td><td>如果把玻璃罩做得更大、更高，结果会不会不一样？请设计一次新的实验来验证。</td></tr>
+          </table>
+        </div>
+        <div class="callout"><b>结论：</b>高的那根先熄灭，因为它处在二氧化碳聚集的上部，先缺氧。</div>
+        <div class="mini">科学探究往往从“一个小问题”开始，不必等大课题；结论要能被重复检验——换条件再做一次，看是否仍然成立。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="11">
+  <div class="bar"><i class="mark"></i><h2>三、科学改变了我们对自然的认识</h2><span class="desc">新事实、新证据，带来新看法</span>
+    <span class="chip accent" style="margin-left:auto;">教材图 1.1-4 ～ 1.1-8</span></div>
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card">
+      <div class="card-head"><h3>四次“改口”</h3><span class="desc">旧认识被新证据推翻，再被新认识替代</span></div>
+      <div class="card-body">
+        <div class="tblw" style="flex:none;">
+          <table class="tbl">
+            <tr><th style="width:16%">问题</th><th style="width:30%">过去的认识</th><th>科学给出的新认识</th></tr>
+            <tr><td>地球是什么形状</td><td>古代中国人认为“天圆地方”，地是方的</td><td>地球是一个<em>球体</em>——人造卫星拍摄的照片可直接看到</td></tr>
+            <tr><td>谁绕着谁转</td><td>古希腊人认为地球是宇宙的中心</td><td>哥白尼、第谷、开普勒长期观测 → 地球和其他行星绕<em>太阳</em>运动；牛顿用<em>万有引力</em>解释原因</td></tr>
+            <tr><td>物质由什么构成</td><td>中国古代“金木水火土”；古希腊“土气水火”</td><td>道尔顿、阿伏伽德罗提出原子、分子；现在知道物质由<em>分子、原子或离子</em>构成</td></tr>
+            <tr><td>肉汤为什么会变质</td><td>“自然发生说”：细菌是自然产生的</td><td>巴斯德用实验证明：细菌来自<em>空气中的细菌</em>，否定自然发生说</td></tr>
+          </table>
+        </div>
+        <svg viewBox="0 0 1680 330" style="width:100%;flex:1;min-height:0;" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="gar" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#7FC3CF"/></marker></defs>
+          <g font-family="sans-serif">
+            <rect x="0" y="26" width="320" height="262" rx="16" fill="#EAF7FA" stroke="#9FD3DE" stroke-width="2"/>
+            <text x="160" y="104" font-size="34" fill="#0B5D6B" text-anchor="middle" font-weight="700">观察</text>
+            <text x="160" y="156" font-size="21" fill="#33525F" text-anchor="middle">发现异常现象</text>
+            <text x="160" y="196" font-size="18" fill="#5A7180" text-anchor="middle">“好像不该是这样”</text>
+            <rect x="448" y="26" width="320" height="262" rx="16" fill="#EAF7FA" stroke="#9FD3DE" stroke-width="2"/>
+            <text x="608" y="104" font-size="34" fill="#0B5D6B" text-anchor="middle" font-weight="700">怀疑</text>
+            <text x="608" y="156" font-size="21" fill="#33525F" text-anchor="middle">旧解释说不通</text>
+            <text x="608" y="196" font-size="18" fill="#5A7180" text-anchor="middle">提出新的可能</text>
+            <rect x="896" y="26" width="320" height="262" rx="16" fill="#EAF7FA" stroke="#9FD3DE" stroke-width="2"/>
+            <text x="1056" y="104" font-size="34" fill="#0B5D6B" text-anchor="middle" font-weight="700">证据</text>
+            <text x="1056" y="156" font-size="21" fill="#33525F" text-anchor="middle">新工具带来新事实</text>
+            <text x="1056" y="196" font-size="18" fill="#5A7180" text-anchor="middle">望远镜 · 显微镜</text>
+            <rect x="1344" y="26" width="320" height="262" rx="16" fill="#FFF8E2" stroke="#EBD79B" stroke-width="2"/>
+            <text x="1504" y="104" font-size="34" fill="#8A5A00" text-anchor="middle" font-weight="700">重建</text>
+            <text x="1504" y="156" font-size="21" fill="#6B4E0E" text-anchor="middle">形成新认识</text>
+            <text x="1504" y="196" font-size="18" fill="#8A6A20" text-anchor="middle">再被更新的证据检验</text>
+            <g stroke="#7FC3CF" stroke-width="3.4">
+              <line x1="326" y1="157" x2="436" y2="157" marker-end="url(#gar)"/>
+              <line x1="774" y1="157" x2="884" y2="157" marker-end="url(#gar)"/>
+              <line x1="1222" y1="157" x2="1332" y2="157" marker-end="url(#gar)"/>
+            </g>
+          </g>
+        </svg>
+        <div class="callout"><b>共同点：</b>每一次“改口”，都始于一个旧解释说不通的异常现象；新工具带来新证据，新证据改写旧认识——科学就是这样一步步逼近真相的。</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>科学把“认识的范围”撑大了：</b>望远镜让我们看见更深的宇宙，电子显微镜让我们看见更小的粒子——今天的科学研究尺度，小到原子、分子，大到银河系、宇宙。</div>
+</section>
+
+<section class="page" data-c="11">
+  <div class="bar"><i class="mark"></i><h2>四、科学改变了我们的生活与社会</h2><span class="desc">既要会用，也要会想</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>三个身边的例子</h3><span class="desc">教材图 1.1-10 ～ 1.1-12</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>盾构机</b>
+            <p>在地下“边挖边衬”，极大提高隧道修建速度，让地铁穿过城市而不必开膛破路。</p>
+            <span class="tag">原理：切削 + 支护同步进行</span></div>
+          <div class="kc"><b>杂交水稻</b>
+            <p>袁隆平的杂交水稻技术大幅提高产量，为世界粮食生产做出巨大贡献。</p>
+            <span class="tag">原理：杂种优势</span></div>
+          <div class="kc"><b>智慧药房</b>
+            <p>支持远程问诊、自助购药，把“看病拿药”的一部分流程搬到线上。</p>
+            <span class="tag">原理：网络 + 自动化</span></div>
+        </div>
+        <div class="callout green"><b>共同点：</b>科学提供原理，技术把它变成可用的产品，工程把产品真正造出来、送到人身边。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>另一面：用不好会怎样</h3><span class="desc">教材图 1.1-13、1.1-14</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc hot"><b>环境污染</b>
+            <p>大气污染影响人类健康；技术使用不当会给自然环境带来负担。</p></div>
+          <div class="kc hot"><b>伦理争议</b>
+            <p>基因编辑技术、克隆技术引发伦理问题——能不能做，不等于该不该做。</p></div>
+          <div class="kc hot"><b>资源消耗</b>
+            <p>技术让生活更方便，也可能加快资源消耗，带来新的社会问题。</p></div>
+        </div>
+        <div class="callout"><b>教材结论：</b>人类在利用科学技术改变生活的同时，必须尽可能地减少滥用科技发明对人类造成的危害。</div>
+        <div class="big-q" style="font-size:18px;">如果一项技术“<em>能做但风险很大</em>”，该由谁来决定用不用？</div>
+        <div class="mini">提示：科学家、工程师、政府、公众，各应承担什么责任？</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="11">
+  <div class="bar"><i class="mark"></i><h2>课堂小结 · 随堂练习</h2><span class="desc">把这一节收成一张网</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.04fr">
+    <div class="card">
+      <div class="card-head"><h3>一张图记住本课</h3><span class="desc">科学是什么 · 带来什么</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>对象</b><p>自然界的各种现象——不是书本上的“知识点”，是你眼前正在发生的事。</p></div>
+          <div class="kc"><b>方法</b><p>细心观察 · 严谨实验 · 严密推理，三条缺一条，结论就站不稳。</p></div>
+          <div class="kc"><b>结果</b><p>发现原因与规律：能解释已经发生的，也能预测还没发生的。</p></div>
+          <div class="kc"><b>影响</b><p>改变认识 · 改变生活 · 推动社会，也可能带来新的问题。</p></div>
+        </div>
+        <div class="callout blue"><b>两个科学家的小故事：</b>伽利略观察教堂吊灯摆动，发现“摆的等时性”；奥斯特整理器材时偶然发现电流使磁针偏转，持续研究后发现电流的磁效应。<b>留心观察是共同点。</b></div>
+        <div class="mini">作业：完成教材 P9“练习与应用”第 1、2 题；选一件你最感兴趣的物品，查它的发展史。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>随堂练习</h3><span class="desc">点选项即时判对错</span></div>
+      <div class="card-body quiz grow">
+        <div class="q" data-a="1"><p>1. 下列关于科学的说法，正确的是</p>
+          <div class="opts"><button>A. 科学只研究肉眼看不见的东西</button><button>B. 科学以自然界的各种现象为研究对象</button><button>C. 科学结论一旦得出就永远不会改变</button></div>
+          <div class="mini" style="margin-top:8px;">提示：抓住“研究对象是谁”和“结论会不会变”两点。</div>
+          <div class="ans"><b>B。</b>科学研究对象是自然界；结论会随新证据修改，所以 A、C 都错。</div></div>
+        <div class="q" data-a="2"><p>2. 玻璃罩内一长一短两根点燃的蜡烛，先熄灭的通常是</p>
+          <div class="opts"><button>A. 短的</button><button>B. 两根同时</button><button>C. 长的</button></div>
+          <div class="mini" style="margin-top:8px;">提示：想一想二氧化碳是热的还是冷的，往哪里去。</div>
+          <div class="ans"><b>C。</b>热的二氧化碳上升聚集在罩的上部，长的先缺氧。</div></div>
+        <div class="q" data-a="0"><p>3. 巴斯德的实验否定了哪种说法？</p>
+          <div class="opts"><button>A. 自然发生说</button><button>B. 万有引力定律</button><button>C. 摆的等时性</button></div>
+          <div class="mini" style="margin-top:8px;">提示：他的实验对象是肉汤里的细菌。</div>
+          <div class="ans"><b>A。</b>他用实验证明细菌来自空气中的细菌，不是自然产生的。</div></div>
+        <div class="q" data-a="2"><p>4. 一种技术能大幅提高产量，但可能污染水源。正确的态度是</p>
+          <div class="opts"><button>A. 只要产量高就尽管用</button><button>B. 因为有风险就完全不用</button><button>C. 评估风险，规范使用，减少危害</button></div>
+          <div class="mini" style="margin-top:8px;">提示：教材结论的关键词是“减少滥用”，不是“禁止使用”。</div>
+          <div class="ans"><b>C。</b>辩证看待：既要用，也要管住它的危害。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /canvas -->
+</div><!-- /viewport -->
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 画布缩放 ---------- */
+  function fitCanvas() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale(' + s + ')';
+    c.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    c.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  /* ---------- 翻页与课时切换 ---------- */
+  var pages = $$('.page');
+  var TOTAL = pages.length;
+  var startOf = {};
+  pages.forEach(function (p, i) { var c = p.dataset.c; if (!(c in startOf)) startOf[c] = i; });
+  var cur = 0;
+
+  function go(i) {
+    i = Math.max(0, Math.min(TOTAL - 1, i));
+    cur = i;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var c = pages[i].dataset.c;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lesson === c); });
+    $('#pager').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  }
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(startOf[b.dataset.lesson]); });
+  });
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+/* ---------------- 蜡烛实验 ---------------- */
+  var lit = false, covered = false;
+  function cdSet() {
+    var on = lit && !covered;
+    ['fl1', 'fl1b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = on ? '1' : '0'; });
+    ['fl2', 'fl2b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = lit ? '1' : '0'; });
+    var sm = $('#smoke'); if (sm) sm.style.opacity = covered ? '1' : '0';
+  }
+  cdSet();
+  $$('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.dataset.act;
+      if (a === 'light') {
+        lit = true; covered = false;
+        $('#cdObs').textContent = '两根蜡烛都正常燃烧。准备好后，点“罩上玻璃罩”。';
+      } else if (a === 'cover') {
+        if (!lit) { $('#cdObs').textContent = '请先点燃蜡烛，再罩上玻璃罩。'; return; }
+        covered = true;
+        $('#cdObs').textContent = '高的那根先熄灭，矮的还亮着——因为热的二氧化碳聚集在罩子上部。';
+      } else {
+        lit = false; covered = false;
+        $('#cdObs').textContent = '已重置。再点“点燃蜡烛”重新开始。';
+      }
+      cdSet();
+    });
+  });
+
+  /* ---------- 随堂练习判题 ---------- */
+  $$('.quiz').forEach(function (box) {
+    $$('.q', box).forEach(function (item) {
+      var a = +item.dataset.a;
+      var btns = $$('.opts button', item);
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('ok', 'no'); });
+          if (idx === a) { btn.classList.add('ok'); }
+          else { btn.classList.add('no'); if (btns[a]) btns[a].classList.add('ok'); }
+          var ans = $('.ans', item); if (ans) ans.classList.add('on');
+        });
+      });
+    });
+  });
+
+  go(0);
+})();
+
+
+
+
+
+
+
+
+
+
+
+/*@navJS*/
+  /* ---------------- 课时导航（全部课时浮层） ---------------- */
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var DATA = [["第1章", "探索自然的科学", [["1.1", "科学并不神秘", "app_17kwmpg5rcy"], ["1.2", "科学测量", "app_17kwjj94s7y"], ["1.3", "像科学家那样探究", "app_17kwkn5tuwv"]]], ["第2章", "丰富多彩的生命世界", [["2.1", "生物体的基本单位", "app_17kwmt6grx5"], ["2.2", "形形色色的植物", "app_17kwm9ym77h"], ["2.3", "多姿多彩的动物", "app_17kwj2xzvf2"], ["2.4", "生物的分类", "app_17kwnhq5u4z"], ["2.5", "生物多样性", "app_17kwduq2zs6"]]], ["第3章", "广袤浩瀚的宇宙", [["3.1", "认识地球", "app_17kwnqgvgjh"], ["3.2", "太阳系的组成与结构", "app_17kw9vdz7j6"], ["3.3", "人类对宇宙的探索", "app_17kwpku4p94"]]], ["第4章", "多种多样的运动", [["4.1", "机械运动", "app_17kwqgk5qew"], ["4.2", "地球的转动", "app_17kwbwxu6cz"], ["4.3", "日地月的相对运动", "app_17kwpfw5hvb"], ["4.4", "地球板块的缓慢运动", "app_17kwqcz311b"]]], ["第5章", "走进技术与工程的世界", [["5.1", "认识技术与工程", "app_17kwr2ybmh7"], ["5.2", "像工程师那样实践", "app_17kwr15dbeg"]]]];
+    var CUR = "1.1";
+    var BASE = "https://kcn2wqsricw5.doubao.link/app/";
+    var DIRURL = "https://kcn2wqsricw5.doubao.link/app/app_17kwnprnqpx";
+    var nav = $('.nav');
+    if (!nav) return;
+
+    var hero = $('.cover-hero');
+
+    var order = [], html = '';
+    DATA.forEach(function (ch, ci) {
+      var items = '';
+      ch[2].forEach(function (l) {
+        order.push(l);
+        items += '<a class="dl" data-code="' + l[0] + '" href="' + BASE + l[2] + '">' +
+                 '<i>' + l[0] + '</i><span>' + l[1] + '</span></a>';
+      });
+      html += '<div class="dch"><div class="dh">' + ch[0] + '<span>' + ch[1] + '</span></div>' + items +
+              '<div class="dcnt">共 ' + ch[2].length + ' 课时</div></div>';
+    });
+
+    var curCh = null;
+    DATA.forEach(function (ch) { ch[2].forEach(function (l) { if (l[0] === CUR) curCh = ch; }); });
+    if (hero && curCh) {
+      var chips = '';
+      curCh[2].forEach(function (l) {
+        chips += '<a data-code="' + l[0] + '"' + (l[0] === CUR ? ' class="on"' : '') +
+                 ' href="' + BASE + l[2] + '">' + l[0] + '</a>';
+      });
+      var all = order.length;
+      var idx0 = -1; order.forEach(function (l, i) { if (l[0] === CUR) idx0 = i; });
+      var pv = idx0 > 0 ? order[idx0 - 1] : null, nx = idx0 >= 0 && idx0 < order.length - 1 ? order[idx0 + 1] : null;
+      var head = document.createElement('div');
+      head.className = 'cvhead';
+      head.innerHTML = '<div class="cvl">' + curCh[0] + ' · <b>课时导航</b></div>' +
+        '<div class="cvch">' + chips + '</div>' +
+        '<div class="cvr">' +
+          (pv ? '<a class="cvp" href="' + BASE + pv[2] + '">‹ 上一课</a>' : '<span class="cvp off">‹ 上一课</span>') +
+          '<button class="cvd" type="button">全部课时 · ' + all + '</button>' +
+          (nx ? '<a class="cvp" href="' + BASE + nx[2] + '">下一课 ›</a>' : '<span class="cvp off">下一课 ›</span>') +
+        '</div>';
+      hero.appendChild(head);
+      $('.cvd', head).addEventListener('click', function (e) { e.stopPropagation(); open(); });
+    }
+
+    var ov = document.createElement('div');
+    ov.id = 'dirOverlay';
+    ov.innerHTML = '<div class="dpanel">' +
+      '<div class="dhead"><div><div class="t1">七年级上册 · 科学 · 全部课时</div>' +
+      '<div class="t2"><b>5 章 17 课时</b>｜每课独立成册，5 页：封面 · 知识 · 应用 · 小结与随堂练</div></div>' +
+      '<button class="dclose" type="button">关闭 ×</button></div>' +
+      '<div class="dgrid">' + html + '</div>' +
+      '<div class="dfoot"><a class="dall" href="' + DIRURL + '">打开课程总目录页（含每课简介）›</a>' +
+      '<div class="sp"></div><div class="dnl" id="dnl"></div></div></div>';
+    $('#canvas').appendChild(ov);
+
+    function curCode() { return CUR; }
+    function paint() {
+      var c = curCode();
+      $$('.dl', ov).forEach(function (a) { a.classList.toggle('cur', a.dataset.code === c); });
+      var idx = -1;
+      order.forEach(function (l, i) { if (l[0] === c) idx = i; });
+      var prev = idx > 0 ? order[idx - 1] : null, next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+      $('#dnl').innerHTML = (prev ? '<a href="' + BASE + prev[2] + '">‹ ' + prev[0] + ' ' + prev[1] + '</a>' : '<span class="hollow">已是最前一课</span>') +
+                            (next ? '<a href="' + BASE + next[2] + '">' + next[0] + ' ' + next[1] + ' ›</a>' : '<span class="hollow">已是最后一课</span>');
+    }
+    function open() { paint(); ov.classList.add('on'); }
+    function close() { ov.classList.remove('on'); }
+    $('.dclose', ov).addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+
+    window.addEventListener('keydown', function (e) {
+      if (ov.classList.contains('on')) {
+        if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') {
+          e.stopPropagation(); e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === 'Escape') { open(); }
+    }, true);
+  })();
+/*@navJSEnd*/
+
+
+/*@tabJS*/
+  (function(){
+    var $=function(s,r){return (r||document).querySelector(s);};
+    var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+    var nav=$('.nav'); if(!nav) return;
+    if($('#pgFull')) return;
+    var pager=$('.pager');
+    var labels=["封面", "学习目标", "研究对象", "蜡烛实验", "改变认识", "改变生活", "小结练习"];
+    var tabs=document.createElement('div');
+    tabs.className='tabs'; tabs.id='tabs';
+    labels.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=t;
+      b.addEventListener('click',function(e){e.stopPropagation();jump(i);});
+      tabs.appendChild(b);
+    });
+    if(pager) nav.insertBefore(tabs,pager); else nav.appendChild(tabs);
+
+    var fs=document.createElement('button');
+    fs.id='pgFull'; fs.type='button'; fs.title='全屏放映'; fs.textContent='全屏';
+    fs.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(!document.fullscreenElement){ (document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen())||null; }
+      else { document.exitFullscreen&&document.exitFullscreen(); }
+    });
+    document.addEventListener('fullscreenchange',function(){ fs.textContent=document.fullscreenElement?'退出全屏':'全屏'; });
+    if(pager) pager.appendChild(fs);
+
+    function curIdx(){
+      var t=($('#pager')||{}).textContent||'';
+      var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+      return m? (+m[1]-1) : 0;
+    }
+    function jump(i){
+      var c=curIdx(), d=i-c; if(!d) { paint(); return; }
+      var key=d>0?'ArrowRight':'ArrowLeft';
+      for(var k=0;k<Math.abs(d);k++){
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));
+      }
+      paint();
+    }
+    function paint(){
+      var c=curIdx();
+      $$('#tabs button').forEach(function(b,k){ b.classList.toggle('on', k===c); });
+    }
+    document.addEventListener('click',function(){ setTimeout(paint,80); });
+    document.addEventListener('keydown',function(){ setTimeout(paint,80); });
+    document.addEventListener('fullscreenchange',function(){ setTimeout(paint,80); });
+    paint();
+  })();
+/*@tabJSEnd*/
+
+</script>
+
+
+</body>
+</html>

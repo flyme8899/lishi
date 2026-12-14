@@ -1,0 +1,322 @@
+<script>
+/* ============================================================
+   太阳系与太阳（P3 / P4）
+   ============================================================ */
+(function () {
+  'use strict';
+  var U = T3.util, D2R = T3.D2R;
+
+  /* ---------- 深空背景与星空 ---------- */
+  function backdrop(scene, top, bottom) {
+    var c = U.cv(64, 256), g = c.getContext('2d');
+    var lg = g.createLinearGradient(0, 0, 0, 256);
+    lg.addColorStop(0, top || '#050C18'); lg.addColorStop(0.55, bottom || '#0B1A2E'); lg.addColorStop(1, '#122239');
+    g.fillStyle = lg; g.fillRect(0, 0, 64, 256);
+    var m = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 24),
+      new THREE.MeshBasicMaterial({ map: U.tex(c), side: THREE.BackSide, depthWrite: false }));
+    scene.add(m);
+    return m;
+  }
+  function stars(scene, n) {
+    var pos = [], col = [], i, c = new THREE.Color();
+    for (i = 0; i < (n || 1400); i++) {
+      var u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = 38 + Math.random() * 12;
+      var s = Math.sqrt(1 - u * u);
+      pos.push(Math.cos(th) * s * r, u * r, Math.sin(th) * s * r);
+      c.setHSL(0.58 + Math.random() * 0.08, 0.25, 0.72 + Math.random() * 0.25);
+      col.push(c.r, c.g, c.b);
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    var p = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.2, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false }));
+    scene.add(p);
+    return p;
+  }
+  window.SP3 = { backdrop: backdrop, stars: stars };
+
+  /* ---------- 行星贴图 ---------- */
+  function tex(kind, c1, c2, seed) {
+    var W = 512, H = 256, c = U.cv(W, H), g = c.getContext('2d'), n = U.noise(seed || 7), i;
+    g.fillStyle = c1; g.fillRect(0, 0, W, H);
+    if (kind === 'band') {
+      for (i = 0; i < 18; i++) {
+        var y = i / 18 * H, h = H / 18 + 2;
+        g.fillStyle = i % 2 ? c2 : c1;
+        g.globalAlpha = 0.26 + (i % 3) * 0.1;
+        g.beginPath();
+        g.moveTo(0, y);
+        for (var xx2 = 0; xx2 <= W; xx2 += 16) g.lineTo(xx2, y + Math.sin(xx2 / 58 + i) * 4);
+        g.lineTo(W, y + h);
+        for (var xx3 = W; xx3 >= 0; xx3 -= 16) g.lineTo(xx3, y + h + Math.sin(xx3 / 47 + i) * 4);
+        g.closePath(); g.fill();
+      }
+      g.globalAlpha = 1;
+      for (i = 0; i < 120; i++) {
+        var xx = (i * 71.3) % W, yy = (i * 29.7) % H;
+        g.fillStyle = 'rgba(255,255,255,' + (0.03 + (i % 5) * 0.02) + ')';
+        g.beginPath(); g.ellipse(xx, yy, 26 + (i % 7) * 8, 5, 0, 0, Math.PI * 2); g.fill();
+      }
+    } else if (kind === 'crater') {
+      for (i = 0; i < 210; i++) {
+        var cx = (i * 37.7) % W, cy = (i * 61.3) % H, r = 1.5 + (i % 9);
+        g.fillStyle = 'rgba(0,0,0,' + (0.06 + (i % 5) * 0.03) + ')';
+        g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 0.8;
+        g.beginPath(); g.arc(cx, cy, r * 0.95, 0, Math.PI * 2); g.stroke();
+      }
+    } else if (kind === 'swirl') {
+      for (i = 0; i < 90; i++) {
+        var sx = (i * 53.1) % W, sy = (i * 33.7) % H, sr = 8 + (i % 6) * 6;
+        var rg = g.createRadialGradient(sx, sy, 1, sx, sy, sr);
+        rg.addColorStop(0, 'rgba(255,255,255,.16)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = rg; g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+      }
+      for (i = 0; i < 40; i++) {
+        g.fillStyle = 'rgba(180,140,80,.07)';
+        g.beginPath(); g.ellipse((i * 91.3) % W, (i * 41.1) % H, 30, 6, 0.3, 0, Math.PI * 2); g.fill();
+      }
+    } else if (kind === 'plain') {
+      for (i = 0; i < 60; i++) {
+        g.fillStyle = 'rgba(255,255,255,.05)';
+        g.beginPath(); g.ellipse((i * 67.7) % W, (i * 43.3) % H, 26, 12, 0, 0, Math.PI * 2); g.fill();
+      }
+    }
+    return U.tex(c);
+  }
+
+  /* ============================================================
+     P3 太阳系的组成
+     ============================================================ */
+  var PLANETS = [
+    { n: '水星', d: 1.25, r: 0.072, kind: 'crater', c1: '#9C9188', c2: '#7D746C', sp: 0.35 },
+    { n: '金星', d: 1.62, r: 0.1, kind: 'swirl', c1: '#E6D2A4', c2: '#D8BE86', sp: 0.26 },
+    { n: '地球', d: 1.98, r: 0.108, kind: 'earth', sp: 0.22 },
+    { n: '火星', d: 2.34, r: 0.083, kind: 'crater', c1: '#B86440', c2: '#95502F', sp: 0.2 },
+    { n: '木星', d: 3.05, r: 0.27, kind: 'band', c1: '#D8C39B', c2: '#A87C55', sp: 0.14 },
+    { n: '土星', d: 3.72, r: 0.225, kind: 'band', c1: '#E4D2A6', c2: '#C1A679', sp: 0.12, ring: true },
+    { n: '天王星', d: 4.3, r: 0.16, kind: 'plain', c1: '#9EDDE4', c2: '#8ACDD8', sp: 0.1 },
+    { n: '海王星', d: 4.82, r: 0.152, kind: 'plain', c1: '#4A6FD0', c2: '#3A5CB8', sp: 0.09 }
+  ];
+
+  T3.register('solar', function (canvas) {
+    var scene = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(44, 1, 0.1, 200);
+    SP3.backdrop(scene); SP3.stars(scene, 900);
+    scene.add(new THREE.AmbientLight(0xFFFFFF, 0.55));
+    var sunLight = new THREE.PointLight(0xFFF3D8, 2.2, 0, 2);
+    scene.add(sunLight);
+
+    var sunTex = (function () {
+      var W = 1024, H = 512, c = U.cv(W, H), g = c.getContext('2d');
+      var bg = g.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#F0A032'); bg.addColorStop(0.5, '#FBC158'); bg.addColorStop(1, '#F0A032');
+      g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      for (var i = 0; i < 2400; i++) {
+        var x = (i * 137.3) % W, y = (i * 91.7) % H, r = 2 + ((i * 7) % 9);
+        var rg2 = g.createRadialGradient(x, y, 0, x, y, r);
+        var warm = i % 2 === 0;
+        rg2.addColorStop(0, warm ? 'rgba(255,247,212,.20)' : 'rgba(224,120,32,.18)');
+        rg2.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = rg2; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      }
+      for (i = 0; i < 6; i++) {
+        var sx = 90 + (i * 173) % (W - 180), sy = 70 + (i * 67) % (H - 140), rr = 8 + (i % 3) * 5;
+        var rg = g.createRadialGradient(sx, sy, 1, sx, sy, rr);
+        rg.addColorStop(0, 'rgba(84,38,12,.96)');
+        rg.addColorStop(0.5, 'rgba(122,60,20,.8)');
+        rg.addColorStop(1, 'rgba(170,96,34,0)');
+        g.fillStyle = rg; g.beginPath(); g.ellipse(sx, sy, rr, rr * 0.74, 0, 0, Math.PI * 2); g.fill();
+      }
+      return U.tex(c);
+    })();
+
+    var sun = new THREE.Mesh(new THREE.SphereGeometry(0.46, 64, 44), new THREE.MeshBasicMaterial({ map: sunTex }));
+    scene.add(sun);
+    var sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.glowTex('rgba(255,206,110,.9)', 'rgba(255,150,40,0)', 256), transparent: true, depthWrite: false }));
+    sunGlow.scale.set(2.9, 2.9, 1); scene.add(sunGlow);
+    var sunGlow2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.glowTex('rgba(255,236,180,.55)', 'rgba(255,190,90,0)', 256), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    sunGlow2.scale.set(1.5, 1.5, 1); scene.add(sunGlow2);
+    var sunLab = U.labelSprite('太阳', { px: 26, color: '#FFE7B0', scale: 0.0022 });
+    sunLab.position.set(0, 0.72, 0); scene.add(sunLab);
+
+    var orbitMat = new THREE.LineBasicMaterial({ color: 0x6C8FB0, transparent: true, opacity: 0.35 });
+    var bodies = [], labels = [];
+    PLANETS.forEach(function (P) {
+      var pts = [];
+      for (var k = 0; k <= 128; k++) {
+        var a = k / 128 * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * P.d, 0, Math.sin(a) * P.d));
+      }
+      var orbit = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), orbitMat);
+      orbit.rotation.x = 0; scene.add(orbit);
+
+      var mat = P.kind === 'earth'
+        ? new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, color: 0xFFFFFF, shininess: 8 })
+        : new THREE.MeshPhongMaterial({ map: tex(P.kind, P.c1, P.c2, P.d * 100), shininess: P.kind === 'band' ? 4 : 2 });
+      if (P.kind === 'earth' && !mat.map) { mat.map = tex('plain', '#2C6FA8', '#1E5C8C', 3); }
+      var mesh = new THREE.Mesh(new THREE.SphereGeometry(P.r, 40, 28), mat);
+      mesh.userData.idx = bodies.length;
+      scene.add(mesh); bodies.push({ mesh: mesh, P: P, a: Math.random() * Math.PI * 2 });
+
+      if (P.ring) {
+        var rg = new THREE.Mesh(new THREE.RingGeometry(P.r * 1.32, P.r * 1.78, 64),
+          new THREE.MeshBasicMaterial({ color: 0xD9C79C, transparent: true, opacity: 0.5, side: THREE.DoubleSide }));
+        rg.rotation.x = -Math.PI / 2 + 0.42; rg.rotation.z = 0.2;
+        mesh.add(rg);
+      }
+      var lab = U.labelSprite(P.n, { px: 30, color: '#DCEEFF', bg: 'rgba(6,14,26,.5)', scale: 0.0030 });
+      lab.position.y = P.r * 1.5 + 0.11; mesh.add(lab);
+      labels.push(lab);
+    });
+
+    /* 小行星带 */
+    (function () {
+      var pos = [], i;
+      for (i = 0; i < 1100; i++) {
+        var a = Math.random() * Math.PI * 2, r = 2.56 + Math.random() * 0.22;
+        pos.push(Math.cos(a) * r, (Math.random() - 0.5) * 0.06, Math.sin(a) * r);
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x9AA8B6, size: 0.016, transparent: true, opacity: 0.75, depthWrite: false })));
+    })();
+
+    var hl = null;
+    function highlight(i) {
+      if (hl) { scene.remove(hl); hl.geometry.dispose(); hl.material.dispose(); hl = null; }
+      if (i === undefined || i === null || i < 0) return;
+      var b = bodies[i];
+      hl = new THREE.Mesh(new THREE.RingGeometry(b.P.r * 1.7, b.P.r * 2.1, 48),
+        new THREE.MeshBasicMaterial({ color: 0xF2C14E, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+      hl.position.copy(b.mesh.position);
+      hl.rotation.x = -Math.PI / 2;
+      scene.add(hl);
+    }
+
+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), self = { pickHandler: null };
+    var st = T3.orbit(cam, canvas, {
+      r: 10.7, theta: 0.95, phi: 0.8, rMin: 3, rMax: 17, target: [0, 0.18, 0],
+      onTap: function (e, x, y) {
+        ndc.set(x, y); ray.setFromCamera(ndc, cam);
+        var hit = ray.intersectObjects(bodies.map(function (b) { return b.mesh; }), false);
+        if (hit.length && self.pickHandler) self.pickHandler(hit[0].object.userData.idx);
+      }
+    });
+    st.update(0.016);
+
+    return {
+      scene: scene, camera: cam,
+      setState: function (s) {
+        if (s.sel !== undefined) highlight(s.sel);
+        if (s.onPick) self.pickHandler = s.onPick;
+        if (s.resetView) st.set(0.95, 0.8, 10.7, [0, 0.18, 0]);
+      },
+      update: function (dt, time) {
+        st.update(dt);
+        sun.rotation.y += dt * 0.02;
+        sunGlow.scale.setScalar(2.9 + Math.sin(time * 1.4) * 0.05);
+        bodies.forEach(function (b) {
+          b.a += dt * b.P.sp * 0.12;
+          b.mesh.position.set(Math.cos(b.a) * b.P.d, 0, Math.sin(b.a) * b.P.d);
+          b.mesh.rotation.y += dt * 0.25;
+        });
+      }
+    };
+  });
+
+  /* ============================================================
+     P4 太阳
+     ============================================================ */
+  T3.register('sun', function (canvas) {
+    var scene = new THREE.Scene();
+    var cam = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+    SP3.backdrop(scene, '#04070F', '#0A1322'); SP3.stars(scene, 900);
+    scene.add(new THREE.AmbientLight(0xFFFFFF, 0.9));
+    var d = new THREE.DirectionalLight(0xFFF0D0, 1.1); d.position.set(2, 2.4, 3.4); scene.add(d);
+
+    /* 光球：橙色球面 + 立体黑子 */
+    var sun = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64),
+      new THREE.MeshBasicMaterial({ color: 0xFBC05A }));
+    scene.add(sun);
+    var spots = new THREE.Group(); sun.add(spots);
+    (function () {
+      var pts = [[22, 30, 0.10], [-14, 62, 0.075], [38, -18, 0.055], [-32, -54, 0.065], [58, 12, 0.045], [-48, 8, 0.05]];
+      pts.forEach(function (o) {
+        var lat = o[0] * D2R, lon = o[1] * D2R, r = o[2];
+        var mesh = new THREE.Mesh(new THREE.CircleGeometry(r, 28),
+          new THREE.MeshBasicMaterial({ color: 0x58280A, transparent: true, opacity: 0.92 }));
+        var p = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)).multiplyScalar(1.001);
+        mesh.position.copy(p);
+        mesh.lookAt(p.clone().multiplyScalar(2));
+        spots.add(mesh);
+        var pen = new THREE.Mesh(new THREE.CircleGeometry(r * 1.28, 28),
+          new THREE.MeshBasicMaterial({ color: 0xA9521A, transparent: true, opacity: 0.55 }));
+        pen.position.copy(p).multiplyScalar(1.0005);
+        pen.lookAt(p.clone().multiplyScalar(2));
+        spots.add(pen);
+      });
+    })();
+
+    /* 色球层 */
+    var chromo = new THREE.Mesh(new THREE.SphereGeometry(1.014, 64, 48),
+      new THREE.MeshBasicMaterial({ color: 0xFF7A3C, transparent: true, opacity: 0.22, side: THREE.BackSide, depthWrite: false }));
+    scene.add(chromo);
+
+    /* 日冕辉光 */
+    var coronaTex = (function () {
+      var S = 512, cc = U.cv(S, S), gg = cc.getContext('2d');
+      var rg = gg.createRadialGradient(S / 2, S / 2, S * 0.16, S / 2, S / 2, S * 0.5);
+      rg.addColorStop(0, 'rgba(255,240,200,.95)');
+      rg.addColorStop(0.22, 'rgba(255,196,96,.55)');
+      rg.addColorStop(0.55, 'rgba(255,150,50,.18)');
+      rg.addColorStop(1, 'rgba(255,120,30,0)');
+      gg.fillStyle = rg; gg.fillRect(0, 0, S, S);
+      return U.tex(cc);
+    })();
+    var corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: coronaTex, transparent: true, depthWrite: false }));
+    corona.scale.set(4.6, 4.6, 1); scene.add(corona);
+
+    /* 日珥 */
+    var prom = new THREE.Group(); scene.add(prom);
+    for (var pi = 0; pi < 3; pi++) {
+      var t = new THREE.Mesh(new THREE.TorusGeometry(1.03, 0.016, 6, 40, Math.PI * 0.55),
+        new THREE.MeshBasicMaterial({ color: 0xFF9A4E, transparent: true, opacity: 0.8 }));
+      t.rotation.set(0.4 + pi * 0.9, pi * 1.7, 0.2 + pi); prom.add(t);
+    }
+
+    var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), self = { onPick: null };
+    var st = T3.orbit(cam, canvas, {
+      r: 4.15, theta: 0.6, phi: 1.16, rMin: 1.9, rMax: 7, target: [0, 0.18, 0],
+      onTap: function (e, x, y) {
+        ndc.set(x, y); ray.setFromCamera(ndc, cam);
+        var hit = ray.intersectObject(sun, false);
+        if (hit.length && self.onPick) self.onPick();
+      }
+    });
+    st.update(0.016);
+    var layer = 'photo';
+
+    return {
+      scene: scene, camera: cam,
+      setState: function (s) {
+        layer = s.layer || 'photo';
+        chromo.visible = (layer === 'chromo' || layer === 'photo');
+        chromo.material.opacity = layer === 'chromo' ? 0.5 : 0.2;
+        corona.material.opacity = layer === 'corona' ? 1 : (layer === 'chromo' ? 0.45 : 0.8);
+        corona.scale.setScalar(layer === 'corona' ? 5.8 : 4.6);
+        prom.visible = (layer !== 'photo');
+        sun.material.color.setHex(layer === 'chromo' ? 0xFFB27A : (layer === 'corona' ? 0xFFE0B0 : 0xFBC05A));
+        if (s.onPick) self.onPick = s.onPick;
+        if (s.resetView) st.set(0.6, 1.16, 4.15, [0, 0, 0]);
+      },
+      update: function (dt, time) {
+        st.update(dt);
+        sun.rotation.y += dt * 0.03;
+        prom.rotation.y += dt * 0.05;
+        corona.scale.setScalar((layer === 'corona' ? 5.8 : 4.6) + Math.sin(time * 1.1) * 0.04);
+      }
+    };
+  });
+})();
+</script>

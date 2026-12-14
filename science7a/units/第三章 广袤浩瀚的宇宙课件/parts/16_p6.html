@@ -1,0 +1,82 @@
+      <!-- ================= 人类对宇宙的探索 ================= -->
+      <section class="page" id="p6">
+        <style>
+          #p6 .ev{display:grid;gap:8px;}
+          #p6 .ev div{border-left:3px solid #E0B25A;background:#FFFBF1;border-radius:0 10px 10px 0;padding:6px 11px;}
+          #p6 .ev b{font-size:15.4px;}
+          #p6 .ev p{margin:2px 0 0;font-size:14.2px;line-height:1.62;color:var(--c-ink2);}
+          #p6-calc{border:1px solid #BFDCE3;border-radius:12px;background:#F4FBFD;padding:9px 12px;}
+          #p6-calc .big{font-family:var(--num);font-size:24px;color:#0B5A68;font-weight:800;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>人类对宇宙的探索</h2>
+          <span class="desc">地心说 → 日心说 → 望远镜证据 → 膨胀的宇宙</span>
+          <div class="acts"><span class="chip">第 3 节 · 一、二</span><span class="chip accent" id="p6-tag">地心说</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.1fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3 id="p6-vt">托勒密的“地心说”</h3><span class="sub" id="p6-vs">公元 2 世纪</span></div>
+            <div class="stage" style="padding:0 8px;"><canvas id="p6-c3d"></canvas></div>
+            <div class="foot" id="p6-foot">地球静止在中心，太阳、月球、行星都在各自的圆轨道上绕地球转。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>证据与突破</h3><span class="sub">三个人名，一条定律</span></div>
+            <div class="card-body" style="gap:9px;">
+              <div class="ev">
+                <div><b>哥白尼：日心说（16 世纪）</b><p>地球也是一颗行星，太阳是中心，行星绕太阳做圆周运动。简单、能更好解释观测，是重大突破；但“宇宙以太阳为中心”同样不正确。</p></div>
+                <div><b>伽利略：望远镜的证据（1609 年）</b><p>太阳有黑子（并不完美）；<strong>木星有 4 颗卫星</strong>（并非所有天体都绕地球）；金星有位相变化。</p></div>
+              </div>
+              <div id="p6-calc">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;">
+                  <b style="font-size:15.6px;color:#0B5A68;">哈勃定律 υ ＝ H d</b>
+                  <span style="font-size:12.8px;color:var(--c-ink3);">H 取 70 km/(s·Mpc)</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:7px;">
+                  <span style="font-size:14.4px;color:var(--c-ink2);flex:none;">星系距离</span>
+                  <input id="p6-d" type="range" min="1" max="10" value="4" style="flex:1;accent-color:#0E6E7E;">
+                  <span id="p6-dv" style="font-family:var(--num);font-size:15px;color:var(--c-teal);min-width:80px;text-align:right;">4 亿光年</span>
+                </div>
+                <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px;">
+                  <span style="font-size:14.4px;color:var(--c-ink2);">退行速度 ≈</span>
+                  <span class="big" id="p6-v">8600</span>
+                  <span style="font-size:14px;color:var(--c-ink2);">km/s，方向 <b style="color:#B23A2C;">远离我们</b></span>
+                </div>
+                <div style="font-size:13.6px;line-height:1.62;color:var(--c-ink2);margin-top:4px;">
+                  距离越远，退行越快 → 宇宙在<strong>膨胀</strong>。气球模型：每个“星系”看别人都在远离，<strong>膨胀没有中心</strong>。
+                </div>
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;" class="tagline">
+                <span>138 亿年前大爆炸</span><span>残余辐射 2.73 K</span><span class="gold">理论预言 + 观测证实</span>
+              </div>
+              <div style="border:1px solid var(--c-line);border-radius:12px;background:#fff;padding:9px 12px;">
+                <div style="font-size:15px;font-weight:800;color:var(--c-ink);margin-bottom:6px;">两种模型，一眼看懂</div>
+                <table style="width:100%;border-collapse:collapse;font-size:14.2px;">
+                  <tr style="background:#F2F8FA;color:var(--c-ink2);">
+                    <td style="border:1px solid var(--c-line);padding:5px 8px;"></td>
+                    <td style="border:1px solid var(--c-line);padding:5px 8px;font-weight:700;">地心说</td>
+                    <td style="border:1px solid var(--c-line);padding:5px 8px;font-weight:700;">日心说</td>
+                  </tr>
+                  <tr><td style="border:1px solid var(--c-line);padding:5px 8px;color:var(--c-ink2);">谁在中心</td>
+                      <td style="border:1px solid var(--c-line);padding:5px 8px;">地球</td>
+                      <td style="border:1px solid var(--c-line);padding:5px 8px;">太阳</td></tr>
+                  <tr><td style="border:1px solid var(--c-line);padding:5px 8px;color:var(--c-ink2);">谁静止</td>
+                      <td style="border:1px solid var(--c-line);padding:5px 8px;">地球</td>
+                      <td style="border:1px solid var(--c-line);padding:5px 8px;">太阳</td></tr>
+                  <tr><td style="border:1px solid var(--c-line);padding:5px 8px;color:var(--c-ink2);">用到的证据</td>
+                      <td style="border:1px solid var(--c-line);padding:5px 8px;">肉眼观测</td>
+                      <td style="border:1px solid var(--c-line);padding:5px 8px;">望远镜观测</td></tr>
+                </table>
+                <div style="font-size:14px;line-height:1.7;color:var(--c-ink3);margin-top:6px;">
+                  两种模型都能解释“日月星辰东升西落”；但日心说能更简单地解释行星的复杂路径。模型是否成立，最终由<strong>观测证据</strong>决定。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p6-hint">比较两种模型：谁在中心？谁在动？</div>
+          <div class="seg" id="p6-mode"><span class="lb">看模型</span>
+            <button data-v="geo" class="on">地心说</button><button data-v="helio">日心说</button></div>
+          <button class="btn" id="p6-air" style="margin-left:auto;">气球演示</button>
+        </div>
+      </section>

@@ -1,0 +1,105 @@
+      <!-- ================= 练习与应用 ================= -->
+      <section class="page" id="p7">
+        <style>
+          #p7 .exs{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;}
+          #p7 .ex{border:1px solid var(--c-line);border-radius:13px;background:#fff;padding:13px 16px;display:flex;flex-direction:column;gap:9px;}
+          #p7 .ex .q{font-size:17px;line-height:1.62;color:var(--c-ink);font-weight:600;}
+          #p7 .ex .q i{font-style:normal;font-family:var(--num);color:#fff;background:var(--c-teal2);border-radius:7px;
+            width:24px;height:24px;display:inline-grid;place-items:center;font-size:13.4px;margin-right:8px;vertical-align:2px;}
+          #p7 .ex .more{align-self:flex-start;border:1px solid var(--c-line2);background:#FBFDFE;border-radius:9px;
+            padding:6px 13px;font-size:14.6px;color:var(--c-teal);cursor:pointer;}
+          #p7 .ex .more:hover{background:var(--c-teal-soft);border-color:var(--c-teal2);}
+          #p7 .ex .ans{display:none;background:#F7FBFD;border-left:3px solid var(--c-teal2);border-radius:0 9px 9px 0;
+            padding:9px 12px;font-size:14.8px;line-height:1.72;color:var(--c-ink2);}
+          #p7 .ex .ans.on{display:block;}
+          #p7 .ex .ans b{color:#0B4E59;}
+          #p7 .ex .ans ul{margin:4px 0 0;padding-left:19px;}
+          #p7 .ex .ans li{margin:2px 0;}
+          #p7 .scaf{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;}
+          #p7 .scard{flex:1;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;background:#F7FBFD;border:1px solid var(--c-line);border-radius:12px;padding:10px 14px;}
+          #p7 .sc{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:flex-start;font-size:15px;line-height:1.62;color:var(--c-ink2);}
+          #p7 .sc i{width:26px;height:26px;border-radius:8px;background:var(--c-teal-soft);color:#0B5A68;font-style:normal;
+            display:grid;place-items:center;font-family:var(--num);font-size:13px;font-weight:800;}
+          #p7 .sc b{color:var(--c-ink);}
+          #p7 .prompt{background:#F7FBFD;border:1px dashed var(--c-line2);border-radius:11px;padding:9px 12px;
+            font-size:14.6px;line-height:1.6;color:var(--c-ink2);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>练习与应用</h2>
+          <span class="desc">教材三道题：讲清关系、复述过程、动手设计</span>
+          <div class="acts"><span class="chip">第 5 章</span><span class="chip accent">点开看参考要点</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.42fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>教材习题</h3><span class="sub">先自己写，再对照</span></div>
+            <div class="card-body">
+              <div class="exs">
+                <div class="ex">
+                  <div class="q"><i>1</i>结合生活实例，说明科学、技术与工程之间的关系。</div>
+                  <button class="more">收起要点</button>
+                  <div class="ans on">
+                    <b>以手机为例：</b>
+                    <ul>
+                      <li><b>科学</b>：半导体物理、电磁波理论回答了“电流怎样在材料中流动”“信号怎样传播”。</li>
+                      <li><b>技术</b>：光刻、封装、触控与电池工艺，把原理变成了可批量制造的方法与工具。</li>
+                      <li><b>工程</b>：把上千个零件集成为一部能稳定通话、散热、续航的手机，并组织量产与售后。</li>
+                      <li><b>反过来</b>：工程中遇到的散热与续航难题，又成为科学研究的新课题。</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="ex">
+                  <div class="q"><i>2</i>工程实践需要经历哪些步骤？请按顺序说明每一步要做什么。</div>
+                  <button class="more">收起要点</button>
+                  <div class="ans on">
+                    <b>六步：</b>明确问题 → 设计方案 → 实施计划 → 检验作品 → 改进完善 → 发布成果。
+                    <ul>
+                      <li><b>明确问题</b>：弄清为谁解决什么，把需求写成可测量的指标。</li>
+                      <li><b>设计方案</b>：先概念设计（草图、比较方案），再具体设计（尺寸、材料、结构）。</li>
+                      <li><b>实施计划</b>：定工序、备材料与工具、安排时间与分工。</li>
+                      <li><b>检验作品</b>：按指标逐项测量，记录数据。</li>
+                      <li><b>改进完善</b>：分析不达标的原因，回到设计或实施修改，再测。</li>
+                      <li><b>发布成果</b>：交付、推广，收集使用反馈，进入下一轮改进。</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="ex">
+                  <div class="q"><i>3</i>爷爷行动不便，请为他设计一根轻便拐杖：定义工程问题，分析限制条件，提出验收标准。</div>
+                  <button class="more">收起要点</button>
+                  <div class="ans on">
+                    <b>工程问题：</b>需要一根能单侧支撑、行走省力、不用时能收起的拐杖，帮助爷爷在室内外安全行走。
+                    <ul>
+                      <li><b>限制条件</b>：自重 ≤ 0.5 kg；承重 ≥ 100 kg；高度 80～95 cm 可调；底部防滑；握把不硌手；成本 ≤ 100 元；材料易得。</li>
+                      <li><b>验收标准</b>：① 调到任一高度后锁定不滑动；② 承重 100 kg 不变形；③ 湿瓷砖上推行不打滑；④ 连续使用 30 天无松动；⑤ 单手可完成调节。</li>
+                      <li><b>可测才可验</b>：把“轻便”“稳”换成质量、承重、摩擦、锁定力这些能测的量。</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-rows:1.12fr .88fr;">
+            <div class="card">
+              <div class="card-head"><h3>答题支架</h3><span class="sub">四句话把工程题答完整</span></div>
+              <div class="card-body" style="gap:10px;">
+                <div class="scaf">
+                  <div class="sc scard"><i>1</i><span><b>说清对象与需求</b><br>谁用、在什么场景用、要解决什么麻烦。</span></div>
+                  <div class="sc scard"><i>2</i><span><b>列出限制条件</b><br>质量、尺寸、承重、成本、材料、时间、安全。</span></div>
+                  <div class="sc scard"><i>3</i><span><b>给出可测指标</b><br>每个要求都配一个数值和一种检测方法。</span></div>
+                  <div class="sc scard"><i>4</i><span><b>说明检验与改进</b><br>怎么测、不达标改哪里、改完怎样复测。</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>换个场景练一练</h3><span class="sub">任选一题，按四句话写</span></div>
+              <div class="card-body" style="gap:10px;">
+                <div class="prompt" style="flex:1;display:flex;align-items:center;font-size:15.4px;">① 教室西晒严重，设计一副既能遮阳又不挡光的窗帘。</div>
+                <div class="prompt" style="flex:1;display:flex;align-items:center;font-size:15.4px;">② 同学反映书包肩带勒肩，提出改进方案并给出验收指标。</div>
+                <div class="prompt" style="flex:1;display:flex;align-items:center;font-size:15.4px;">③ 校门口放学时下雨拥堵，设计一个临时候接雨棚。</div>
+                <div style="font-size:14.2px;line-height:1.6;color:var(--c-ink3);">提示：先写“明确问题”，再写三条限制条件，最后写两条验收标准。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

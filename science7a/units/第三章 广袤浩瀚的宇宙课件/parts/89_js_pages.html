@@ -1,0 +1,554 @@
+<script>
+/* ================= 第三章 · 页面交互脚本 ================= */
+(function(){
+  'use strict';
+  var NS='http://www.w3.org/2000/svg';
+  function Q(id){ return document.getElementById(id); }
+  function E(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){ if(attrs[k]!==undefined&&attrs[k]!==null) n.setAttribute(k,attrs[k]); }
+    if(parent) parent.appendChild(n);
+    return n;
+  }
+  function T(parent,x,y,s,size,fill,extra){
+    var a=Object.assign({x:x,y:y,'font-size':size||13,fill:fill||'#4B6472','font-family':'PingFang SC,Microsoft YaHei,sans-serif'},extra||{});
+    var n=E('text',a,parent); n.textContent=s; return n;
+  }
+  function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
+  function L(x1,y1,x2,y2,stroke,w,dash,parent){
+    return E('line',{x1:x1,y1:y1,x2:x2,y2:y2,stroke:stroke||'#BED4DE','stroke-width':w||1,
+      'stroke-dasharray':dash||null,'stroke-linecap':'round'},parent);
+  }
+  window.__p1boat=null;
+
+  /* ================= P1 地球的形状 ================= */
+  var P1S=[
+    {vt:'古人眼中的大地',vs:'凭经验和直觉',
+     dt:'天圆地方：盖天说',dp:'我国战国时期认为“天圆如张盖，地方如棋盘”。这是凭直觉和经验的猜想，还没有揭示宇宙的本质。',
+     kv:['依据：直觉与经验','大地：平的','天：圆的'],
+     foot:'古人活动范围很小，认为“天圆如张盖，地方如棋盘”。',tag:'猜想的起点'},
+    {vt:'远去的船只',vs:'船身先消失，桅杆后消失',
+     dt:'一个让人起疑的现象',dp:'如果大地是平的，远去的船应该整体越来越小；但实际看到的是船身先被“挡住”，桅杆最后才消失——这说明海面是弯曲的。',
+     kv:['证据：远去的船','推论：大地是弯的'],
+     foot:'如果大地是平的，远去的船应该整体变小，而不会先消失船身。',tag:'现象起疑'},
+    {vt:'毕达哥拉斯的猜想',vs:'公元前 6 世纪',
+     dt:'第一次提出“地球是球体”',dp:'古希腊数学家毕达哥拉斯首先提出地球是球体的<strong>猜想</strong>。这是根据“完美形状是球”的哲学信念提出的，还不是观测证据。',
+     kv:['人物：毕达哥拉斯','性质：猜想'],
+     foot:'猜想需要证据支持，2 个世纪后亚里士多德给出了观测依据。',tag:'猜想'},
+    {vt:'亚里士多德的月食证据',vs:'观察月食',
+     dt:'从月食看到地球的影子',dp:'发生月食时，地球挡住太阳光，影子投在月球上。亚里士多德多次观察，发现大地投射到月球上的影子<strong>总是弧形</strong>，由此<strong>推测</strong>地球是个球体。这是人类通过观察天象得出的推论。',
+     kv:['证据：月食时地影是弧形','性质：推测','意义：人类认识世界的一大飞跃'],
+     foot:'只有球体，在任何方向上的影子边缘才是圆弧。',tag:'推测'},
+    {vt:'麦哲伦环球航行',vs:'1519—1522 年',
+     dt:'用实践证明地球是球体',dp:'麦哲伦船队 1519 年 9 月从西班牙出发，一直向西航行，历时 1082 天回到出发地。出发时 5 艘船、260 多名水手，回来只剩 1 艘船、18 名水手。环球航行<strong>证实</strong>了地球是球体。',
+     kv:['时间：1519—1522','历时：1082 天','性质：实践证实'],
+     foot:'一次航行结束了“地方”与“地圆”的争论，在科学史上具有划时代意义。',tag:'证实'},
+    {vt:'从太空看地球',vs:'20 世纪以来',
+     dt:'卫星照片给出确证',dp:'20 世纪人类发射人造地球卫星和载人航天器，从太空拍到地球照片：蓝色的海、白色的云。苏联宇航员<strong>加加林</strong>是人类历史上第一个在太空目睹地球是球体的人。',
+     kv:['证据：卫星照片','人物：加加林','性质：确证'],
+     foot:'人类对地球形状的认识，随着科学技术的发展而不断提高。',tag:'确证'}
+  ];
+  function drawP1(){
+    var i=window.__p1i||0, S=P1S[i];
+    Q('p1-vt').textContent=S.vt; Q('p1-vs').textContent=S.vs+(i===0?' · 可拖动旋转':'');
+    Q('p1-foot').innerHTML=S.foot; Q('p1-tag').textContent=S.tag;
+    Q('p1-dt').textContent=S.dt; Q('p1-dp').innerHTML=S.dp;
+    var kv=Q('p1-dk'); clear(kv);
+    S.kv.forEach(function(k){ var s=document.createElement('span'); s.textContent=k; kv.appendChild(s); });
+    Q('p1-idx').textContent=(i+1)+' / 6';
+    var tl=Q('p1-tl');
+    if(!tl.dataset.built){
+      P1S.forEach(function(s,k){
+        var b=document.createElement('button'); b.dataset.k=k;
+        b.innerHTML='<span class="yr">'+['远古','观察','前 6C','前 4C','1519','20C'][k]+'</span><span class="nm">'+s.tag+'</span><span class="tag">'+s.vt.slice(0,4)+'</span>';
+        b.addEventListener('click',function(){ window.__p1i=+k; drawP1(); });
+        tl.appendChild(b);
+      });
+      tl.dataset.built='1';
+    }
+    Array.prototype.forEach.call(tl.children,function(b,k){ b.classList.toggle('on',k===i); });
+    T3.mount('p1-c3d','shape',{step:i});
+    T3.show('p1-c3d');
+  }
+  window.drawP1=drawP1;
+
+  /* ================= P2 地球仪 ================= */
+  var P2S={mode:'lat',sel:'eq',bj:false};
+  var P2D={
+    eq:{n:'赤道',t:'与南、北两极距离相等的大圆，纬度 0°，是南、北半球的分界线。'},
+    n30:{n:'北纬 30°',t:'赤道以北，纬度 30°N。北纬用 N 表示，度数从赤道向北极增加到 90°。'},
+    n60:{n:'北纬 60°',t:'纬度 60°N。纬度越高，纬线圈越小；到两极缩成一个点。'},
+    s30:{n:'南纬 30°',t:'赤道以南，纬度 30°S，用 S 表示。'},
+    s60:{n:'南纬 60°',t:'纬度 60°S。纬线指示东西方向。'},
+    n90:{n:'北极（90°N）',t:'地轴与地表在北半球的交点，是所有经线的汇聚点，纬度 90°N。'},
+    s90:{n:'南极（90°S）',t:'地轴与地表在南半球的交点，纬度 90°S。'},
+    m0:{n:'本初子午线（0°）',t:'通过英国伦敦格林尼治天文台的经线，经度 0°。向东为东经 E，向西为西经 W。'},
+    m60e:{n:'东经 60°',t:'本初子午线以东 60°，经度 60°E。经线是半圆弧，指示南北方向。'},
+    m120e:{n:'东经 120°',t:'经度 120°E，我国东部大致在这个经度附近。'},
+    m60w:{n:'西经 60°',t:'本初子午线以西 60°，经度 60°W。'},
+    m120w:{n:'西经 120°',t:'经度 120°W。东西半球的分界是 20°W 与 160°E 组成的经线圈。'},
+    m180:{n:'180° 经线',t:'东经 180° 与西经 180° 重合，是东西经的分界。'}
+  };
+  function p2sphere(svg){
+    var cx=340, cy=236, R=158, tilt=-23.5;
+    var g=E('g',{transform:'rotate('+tilt+' '+cx+' '+cy+')'},svg);
+    var gr=E('radialGradient',{id:'p2gl',cx:'0.34',cy:'0.3',r:'0.85'},E('defs',{},svg));
+    E('stop',{offset:'0','stop-color':'#EAF7FB'},gr); E('stop',{offset:'.6','stop-color':'#BFE3EF'},gr); E('stop',{offset:'1','stop-color':'#7FB6CA'},gr);
+    E('circle',{cx:cx,cy:cy,r:R,fill:'url(#p2gl)',stroke:'#5E93A8','stroke-width':2},g);
+    L(cx,cy-R-40,cx,cy+R+40,'#8FA6B3',2.4,'10 6',g);
+    T(svg,cx-(R+52)*0.399-6,cy-(R+52)*0.917,'N','17','#2A6BA8',{style:'font-weight:700;'});
+    T(svg,cx+(R+52)*0.399-6,cy+(R+52)*0.917+8,'S','17','#B23A2C',{style:'font-weight:700;'});
+    var lat=[{d:0,k:'eq',lab:'0° 赤道'},{d:30,k:'n30',lab:'30°N'},{d:60,k:'n60',lab:'60°N'},{d:-30,k:'s30',lab:'30°S'},{d:-60,k:'s60',lab:'60°S'}];
+    var lon=[{d:0,k:'m0',lab:'0°'},{d:60,k:'m60e',lab:'60°E'},{d:120,k:'m120e',lab:'120°E'},{d:-60,k:'m60w',lab:'60°W'},{d:-120,k:'m120w',lab:'120°W'},{d:180,k:'m180',lab:'180°'}];
+    var showLat=(P2S.mode!=='lon'), showLon=(P2S.mode!=='lat');
+    lat.forEach(function(o){
+      var rr=R*Math.cos(o.d*Math.PI/180), yy=cy-R*Math.sin(o.d*Math.PI/180);
+      var e=E('ellipse',{cx:cx,cy:yy,rx:rr,ry:Math.max(rr*0.30,1.2),fill:'none',
+        stroke:(o.d===0?'#B23A2C':'#2A6BA8'),'stroke-width':(o.d===0?3:1.9),
+        opacity:showLat?1:0.12,'stroke-dasharray':(o.d===0?null:'6 5'),style:'cursor:pointer'},g);
+      e.addEventListener('click',function(){ P2S.sel=o.k; drawP2(); });
+
+    });
+    lon.forEach(function(o){
+      var rx=Math.max(R*Math.abs(Math.sin(o.d*Math.PI/180)),0.8);
+      var e=E('path',{d:'M'+cx+' '+(cy-R)+' A'+rx+' '+R+' 0 0 1 '+cx+' '+(cy+R)+
+        ' A'+rx+' '+R+' 0 0 1 '+cx+' '+(cy-R),fill:'none',stroke:'#2C8355','stroke-width':(o.d===0?2.6:1.5),
+        opacity:showLon?0.95:0.10,style:'cursor:pointer'},g);
+      e.addEventListener('click',function(){ P2S.sel=o.k; drawP2(); });
+    });
+
+    if(P2S.bj){
+      var la=39.9*Math.PI/180, lo=26*Math.PI/180;
+      var bx=cx+R*Math.cos(la)*Math.sin(lo), by=cy-R*Math.sin(la);
+      E('circle',{cx:bx,cy:by,r:7,fill:'#B23A2C',stroke:'#fff','stroke-width':2},g);
+      T(svg,bx+12,by+5,'北京 39°56′N','13.5','#B23A2C',{style:'font-weight:700;'});
+    }
+    return g;
+  }
+  function fmtLat(v){
+    if(Math.abs(v)<0.05) return '赤道 0°';
+    return (v>0?'北纬 ':'南纬 ')+Math.abs(v).toFixed(1)+'°';
+  }
+  function fmtLon(v){
+    var x=((v+180)%360+360)%360-180;
+    if(Math.abs(x)<0.05||Math.abs(Math.abs(x)-180)<0.05) return (x<0?'180°':'0°');
+    return (x>0?'东经 ':'西经 ')+Math.abs(x).toFixed(1)+'°';
+  }
+  function drawP2(){
+    var svg=null;
+    var d=P2D[P2S.sel]||P2D.eq;
+    var extra='';
+    if(P2S.pick){ extra=' <em style="font-style:normal;color:#B97213;">你点的位置：'+fmtLat(P2S.pick.lat)+'，'+fmtLon(P2S.pick.lon)+'。</em>'; }
+    Q('p2-info').innerHTML='<b>'+d.n+'</b><span>'+d.t+extra+'</span>';
+    Q('p2-tag').textContent=({lat:'纬线与纬度',lon:'经线与经度',grid:'经纬网'})[P2S.mode];
+    var api=T3.mount('p2-c3d','globe',{
+      mode:P2S.mode, sel:P2S.sel, bj:P2S.bj, pick:P2S.pick,
+      onPick:function(lon,lat){
+        P2S.pick={lon:lon,lat:lat};
+        if(P2S.mode==='lon'){
+          var keys=['m0','m60e','m120e','m180','m120w','m60w'];
+          var best=keys[0],bd=999;
+          keys.forEach(function(k){
+            var m=k==='m0'?0:(k==='m180'?180:parseInt(k.slice(1),10)*(k.indexOf('w')>0?-1:1));
+            var dd=Math.abs(((lon-m+540)%360)-180); if(dd<bd){bd=dd;best=k;}
+          });
+          P2S.sel=best;
+        }else{
+          var ls=[['n90',90],['n60',60],['n30',30],['eq',0],['s30',-30],['s60',-60],['s90',-90]];
+          var b2=ls[0],d2=999;
+          ls.forEach(function(o){ var dd=Math.abs(lat-o[1]); if(dd<d2){d2=dd;b2=o;} });
+          P2S.sel=b2[0];
+        }
+        drawP2();
+      }
+    });
+    T3.show('p2-c3d');
+  }
+  window.drawP2=drawP2;
+
+  /* ================= P3 太阳系 ================= */
+  var P3=[
+    {n:'水星',en:'Mercury',c:'#9C8E84',r:13,x:182,d:4879,dist:'0.58 亿 km',yr:'88 天',
+     t:'离太阳最近，比月球的卫星—月球大不了多少，表面布满环形山，没有大气、没有卫星，昼夜温差很大。'},
+    {n:'金星',en:'Venus',c:'#E0B76A',r:19,x:248,d:12104,dist:'1.08 亿 km',yr:'225 天',
+     t:'大小与地球相近，有非常厚的大气（主要成分二氧化碳），表面平均温度约 460℃。清晨出现在东方时叫“启明星”。自转方向与公转方向相反。'},
+    {n:'地球',en:'Earth',c:'#3C86C4',r:20,x:312,d:12742,dist:'1.50 亿 km',yr:'365 天',
+     t:'唯一表面有大量液态水的行星，有富含氧气的大气层，是已知唯一能孕育支持生命的星球。'},
+    {n:'火星',en:'Mars',c:'#C1553C',r:15,x:374,d:6792,dist:'2.28 亿 km',yr:'687 天',
+     t:'直径约地球的一半，大气稀薄、以二氧化碳为主，表面覆盖氧化铁呈橘红色，被称为“红色行星”。天问一号 2021 年在此着陆。'},
+    {n:'木星',en:'Jupiter',c:'#C89B6E',r:46,x:474,d:142984,dist:'7.78 亿 km',yr:'11.9 年',
+     t:'太阳系中体积最大、质量最大、自转最快的行星，质量约为其他七大行星总和的 2.5 倍；气态巨行星，主要由氢和氦组成。'},
+    {n:'土星',en:'Saturn',c:'#D9C48C',r:38,x:568,d:120536,dist:'14.3 亿 km',yr:'29.5 年',
+     t:'第二大行星，唯一密度小于水的行星，有壮观的光环（由碎块和微粒组成）。最大卫星“土卫六”比水星还大。'},
+    {n:'天王星',en:'Uranus',c:'#8FD3DA',r:26,x:652,d:51118,dist:'28.7 亿 km',yr:'84 年',
+     t:'体积第三、质量第四，几乎横躺着绕太阳公转；大气主要成分是氢气、氦气和甲烷，最低温度约 -224℃，是望远镜发现的第一颗行星。'},
+    {n:'海王星',en:'Neptune',c:'#4E79C4',r:25,x:728,d:49528,dist:'45.0 亿 km',yr:'165 年',
+     t:'离太阳最远、寒冷的蓝色行星，大气以氢和氦为主、有微量甲烷，被称为“笔尖下发现的行星”。'}
+  ];
+  var P3S={sel:2,grp:'all'};
+  function drawP3(){
+    if(P3S.grp==='ter'&&P3S.sel>3) P3S.sel=0;
+    if(P3S.grp==='jov'&&P3S.sel<4) P3S.sel=4;
+    var p=P3[P3S.sel];
+    Q('p3-det').innerHTML='<h4>'+p.n+' <small>'+p.en+'</small></h4>'+
+      '<div class="g"><div><i>赤道直径</i><b>'+p.d.toLocaleString()+' km</b></div><div><i>距太阳</i><b>'+p.dist+'</b></div><div><i>公转周期</i><b>'+p.yr+'</b></div></div>'+
+      '<p>'+p.t+'</p>';
+    Q('p3-tag').textContent=p.n;
+    Q('p3-sub').textContent='拖动旋转 · 滚轮缩放 · 点行星看档案';
+    var strip=Q('p3-strip');
+    if(!strip.dataset.built){
+      P3.forEach(function(q,i){
+        var b=document.createElement('button'); b.dataset.k=i;
+        b.innerHTML='<span class="dot" style="width:'+(10+i*0.6)+'px;height:'+(10+i*0.6)+'px;background:'+q.c+';"></span><span>'+q.n+'</span>';
+        b.addEventListener('click',function(){ P3S.sel=+i; drawP3(); });
+        strip.appendChild(b);
+      });
+      strip.dataset.built='1';
+    }
+    Array.prototype.forEach.call(strip.children,function(b,k){ b.classList.toggle('on',k===P3S.sel); });
+    var tb=Q('p3-tb');
+    if(tb) Array.prototype.forEach.call(tb.querySelectorAll('th,td'),function(cell){
+      var col=cell.cellIndex-1;
+      cell.style.background = (col===P3S.sel && cell.parentNode.rowIndex>0) ? '#FFF6DC' : '';
+    });
+    T3.mount('p3-c3d','solar',{sel:P3S.grp==='all'?P3S.sel:-1,onPick:function(i){ P3S.sel=i; drawP3(); }});
+    T3.show('p3-c3d');
+  }
+  window.drawP3=drawP3;
+
+  /* ================= P4 太阳 ================= */
+  var P4L={
+    photo:{n:'光球层',t:'太阳大气的最里层，就是我们看到的太阳圆面，温度约 5500℃。太阳黑子出现在这一层。'},
+    chromo:{n:'色球层',t:'太阳大气的中间层，通常在日全食时才能看到。太阳耀斑和日珥出现在这一层。'},
+    corona:{n:'日冕',t:'太阳大气的最外层，温度极高但很稀薄，只有用特殊仪器或在日全食时才能观察到。'}
+  };
+  var P4A={
+    spot:{n:'太阳黑子',t:'光球层上出现的黑色小斑点，因为温度比周围低，看上去比周围暗。黑子的多少和大小是太阳活动强弱的标志。'},
+    flare:{n:'太阳耀斑',t:'色球层上突然增亮的斑块。耀斑增强时，地球上的短波通信会受到明显影响。'},
+    prom:{n:'日珥',t:'色球层上喷射出的弧状大气，像火焰一样拱起。它的出现与黑子活动有关。'},
+    wind:{n:'太阳风',t:'太阳外层向外抛出的高速带电粒子流，会“吹”出彗尾，强烈时影响卫星与通信。'}
+  };
+  /* ===== 太阳活动实拍照片（NASA / JAXA 公开观测影像） ===== */
+  var P4IMG={
+    spot:{
+      t:'太阳黑子：本影与半影',
+      s:'日出号 Hinode 可见光观测 · NAOJ / JAXA',
+      im:[{s:'@image:img/p4_spot.jpg',c:'黑子群：中央最暗处为本影，周围放射状纤维为半影'}],
+      c:'黑子出现在<strong>光球层</strong>，是强磁场抑制对流形成的低温区：本影约 4000 ℃，比周围光球低 1500 ℃ 左右，所以看上去发黑。图中铺满日面的米粒状纹理是光球的对流米粒组织。黑子的多少和大小，是太阳活动强弱的标志。'
+    },
+    flare:{
+      t:'太阳耀斑：色球层突然增亮',
+      s:'SDO/AIA 304 Å 极紫外 · NASA（2024-09-14，X4.5 级）',
+      im:[{s:'@image:img/p4_flare.jpg',c:'耀斑爆发瞬间：日面边缘的亮斑比周围亮几十倍'}],
+      c:'耀斑是<strong>色球层</strong>局部区域突然增亮，几分钟内释放巨大能量，常伴随射电爆发和高能粒子抛出。耀斑增强时，地球上的<strong>短波通信</strong>会受到明显干扰，卫星与导航也可能受影响。'
+    },
+    prom:{
+      t:'日珥：悬在日面上的等离子体拱桥',
+      s:'SDO/AIA 304 Å 极紫外 · NASA',
+      im:[{s:'@image:img/p4_prom.jpg',c:'日珥沿磁力线拱起，高度可达几万千米'}],
+      c:'日珥是<strong>色球层</strong>向外喷射的炽热等离子体，沿着磁力线弯成拱形，像火焰桥一样悬在日面之上，高度可达几万千米。日珥多出现在黑子群附近，与黑子活动密切相关；它一旦断裂抛出，就是日冕物质抛射。'
+    },
+    wind:{
+      t:'太阳风：从日冕吹向行星际的粒子流',
+      s:'上：NASA 每日天文图（冰岛上空极光）· 下：SOHO/LASCO C3 日冕仪 · ESA/NASA',
+      im:[
+        {s:'@image:img/p4_aur.jpg',c:'太阳风粒子沿地磁场进入两极高空，激发大气发出极光'},
+        {s:'@image:img/p4_cme.jpg',c:'日冕仪中的日冕物质抛射；中央圆盘是遮挡太阳本体的遮光板'}
+      ],
+      c:'太阳外层（<strong>日冕</strong>）不断向外抛出高速带电粒子流，这就是<strong>太阳风</strong>。它到达地球后，粒子沿地磁场聚集到两极，激发高层大气发光，形成<strong>极光</strong>；强烈时还会干扰卫星、短波通信和电网，也会把彗星的彗尾“吹”得背向太阳。'
+    }
+  };
+  function p4Photo(k){
+    var d=P4IMG[k]; if(!d) return;
+    var box=Q('p4-photo'); if(!box) return;
+    Q('p4p-t').textContent=d.t;
+    Q('p4p-s').textContent=d.s;
+    var im=Q('p4p-im');
+    im.className='im'+(d.im.length>1?' two':'');
+    im.innerHTML=d.im.map(function(o){
+      return '<figure><img src="'+o.s+'" alt="'+o.c+'"><figcaption>'+o.c+'</figcaption></figure>';
+    }).join('');
+    Q('p4p-c').innerHTML=d.c;
+    box.hidden=false;
+    if(!box.dataset.bind){
+      box.dataset.bind='1';
+      Q('p4p-x').addEventListener('click',function(){ box.hidden=true; });
+      box.querySelector('.msk').addEventListener('click',function(){ box.hidden=true; });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') box.hidden=true; });
+    }
+  }
+
+  var P4S={layer:'photo',act:'spot'};
+  function drawP4(){
+    var d=P4L[P4S.layer];
+    Q('p4-info').innerHTML='<b>'+d.n+'</b><span>'+d.t+'</span>';
+    Q('p4-tag').textContent=d.n;
+    var ax=P4A[P4S.act];
+    Q('p4-ax').innerHTML='<b style="color:#B97213;">'+ax.n+'：</b>'+ax.t;
+    var box=Q('p4-act');
+    if(!box.dataset.built){
+      [['spot','太阳黑子','光球层'],['flare','太阳耀斑','色球层'],['prom','日珥','色球层'],['wind','太阳风','日冕 / 行星际']].forEach(function(o){
+        var b=document.createElement('button'); b.dataset.k=o[0];
+        b.innerHTML='<b>'+o[1]+'</b><i>'+o[2]+'</i>';
+        b.addEventListener('click',function(){ P4S.act=o[0]; drawP4(); p4Photo(o[0]); });
+        box.appendChild(b);
+      });
+      box.dataset.built='1';
+    }
+    Array.prototype.forEach.call(box.children,function(b){ b.classList.toggle('on',b.dataset.k===P4S.act); });
+    T3.mount('p4-c3d','sun',{layer:P4S.layer,onPick:function(){
+      P4S.layer=({photo:'chromo',chromo:'corona',corona:'photo'})[P4S.layer]; drawP4();
+    }});
+    T3.show('p4-c3d');
+    p4cycle();
+  }
+  function p4cycle(){
+    var svg=Q('p4-cyc'); if(!svg) return; clear(svg);
+    var W=800,H=130,pad=38,bottom=104;
+    L(pad,bottom,W-14,bottom,'#CFE0E8',1.4,null,svg);
+    L(pad,24,pad,bottom,'#CFE0E8',1.4,null,svg);
+    var years=[1950,1955,1960,1965,1970,1975,1980,1985,1990,1995,2000,2005,2010,2015,2020];
+    var vals=[85,150,110,105,160,60,155,80,145,70,150,75,95,145,60];
+    var x=function(i){ return pad+i*(W-pad-30)/(years.length-1); };
+    var y=function(v){ return bottom-4-v*0.40; };
+    var d='';
+    vals.forEach(function(v,i){ d+=(i?' L':'M')+x(i)+' '+y(v); });
+    E('path',{d:d,fill:'none',stroke:'#E08A1E','stroke-width':3,'stroke-linejoin':'round'},svg);
+    vals.forEach(function(v,i){ E('circle',{cx:x(i),cy:y(v),r:4,fill:'#B97213'},svg); });
+    [4,6].forEach(function(i){
+      L(x(i),y(vals[i]),x(i),bottom,'#E9BE72',1.6,'6 5',svg);
+    });
+    [1960,1980,2000,2020].forEach(function(yr){
+      var i=years.indexOf(yr); if(i<0) return;
+      T(svg,x(i)-17,bottom+22,String(yr),14,'#8397A1');
+    });
+  }
+  window.drawP4=drawP4;
+
+  /* ================= P5 彗星 ================= */
+  var P5S={t:18,sel:'nuc'};
+  var P5D={
+    nuc:{n:'彗核',t:'由岩石碎片、固体微粒和水结成的“冰球”，是彗星的核心。接近太阳时冰物质升华。'},
+    coma:{n:'彗发',t:'彗核的冰物质受阳光照射变成气态物质，在彗核周围形成的雾状“头发”。'},
+    tail:{n:'彗尾',t:'彗发中的气态物质被太阳风“吹拂”，形成长长的彗尾，方向始终<strong>背向太阳</strong>。'}
+  };
+  function drawP5(){
+    var t=P5S.t/100;
+    var cap=t<0.16?'远离太阳时，彗核几乎还是个“冰球”，没有明显的彗尾'
+          :(t<0.6?'靠近太阳：冰物质升华成彗发，太阳风把气体吹成彗尾':'越靠近太阳，彗尾越长、越亮，方向始终背离太阳');
+    var hint=Q('p5-hint'); if(hint) hint.textContent=cap;
+    if(!window.__p5beltDrawn){ window.__p5beltDrawn=1; drawP5belt(); }
+    Q('p5-tag').textContent=P5D[P5S.sel].n;
+    var x=Q('p5-x');
+    x.innerHTML='<b>'+P5D[P5S.sel].n+'</b><p>'+P5D[P5S.sel].t+'</p>';
+    T3.mount('p5-c3d','comet',{dist:t});
+    T3.show('p5-c3d');
+  }
+  function drawP5belt(){
+    var svg=Q('p5-belt'); if(!svg) return; clear(svg);
+    var y=50;
+    E('circle',{cx:30,cy:y,r:16,fill:'#F2A93B'},svg);
+    T(svg,14,y+34,'太阳','11','#B97213');
+    L(52,y,440,y,'#DCEAF0',1.2,'5 4',svg);
+    E('circle',{cx:150,cy:y,r:7,fill:'#C1553C'},svg); T(svg,136,y-14,'火星','11','#4B6472');
+    for(var i=0;i<26;i++){ E('circle',{cx:176+i*3.4,cy:y+Math.sin(i*1.9)*8,r:1.8,fill:'#A9BDC9'},svg); }
+    T(svg,182,y+26,'小行星带','11','#8397A1');
+    E('circle',{cx:300,cy:y,r:16,fill:'#C89B6E'},svg); T(svg,286,y-18,'木星','11','#4B6472');
+    E('circle',{cx:390,cy:y,r:13,fill:'#D9C48C'},svg); T(svg,376,y-16,'土星','11','#4B6472');
+  }
+  window.drawP5=drawP5;
+
+  /* ================= P6 探索的历程 ================= */
+  var P6S={mode:'geo',d:4};
+  var P6TXT={
+    geo:{vt:'托勒密的“地心说”',vs:'公元 2 世纪',foot:'地球静止在中心，太阳、月球、行星都在各自的圆轨道上绕地球转——能解释当时观测到的行星路径，被接受了一千多年。'},
+    helio:{vt:'哥白尼的“日心说”',vs:'16 世纪',foot:'太阳在中心，地球和其他行星绕太阳做圆周运动。简单、能更好解释行星运动，是认识上的重大突破。'},
+    balloon:{vt:'气球模型：膨胀没有中心',vs:'星系运动的模型',foot:'气球上的每个小纸片都代表一个星系。吹气时，不管站在哪个“星系”上看，其他“星系”都在远离——膨胀没有中心。'}
+  };
+  function drawP6(){
+    var tx=P6TXT[P6S.mode];
+    Q('p6-vt').textContent=tx.vt; Q('p6-vs').textContent=tx.vs; Q('p6-foot').textContent=tx.foot;
+    Q('p6-tag').textContent=({geo:'地心说',helio:'日心说',balloon:'气球模型'})[P6S.mode];
+    var d=P6S.d, v=Math.round(70*d*1e8/3.26e6);
+    Q('p6-dv').textContent=d+' 亿光年';
+    Q('p6-v').textContent=v.toLocaleString();
+    T3.mount('p6-c3d','models',{mode:P6S.mode==='geo'?0:(P6S.mode==='helio'?1:2),expand:(P6S.balloonT===undefined?0.5:P6S.balloonT)});
+    T3.show('p6-c3d');
+  }
+  window.drawP6=drawP6;
+
+  /* ================= P7 银河系与尺度 ================= */
+  var P7L=[
+    {n:'地球',v:'直径 1.27×10⁴ km',w:8,x:'如果把地球缩小成一个直径 1 cm 的小球，太阳就是一个直径约 1.1 m 的大球，相距约 118 m。'},
+    {n:'太阳系',v:'到海王星约 4.5×10⁹ km',w:34,x:'太阳系的尺度用“天文单位”更方便：1 AU ≈ 1.5×10⁸ km。海王星约 30 AU。'},
+    {n:'银河系',v:'直径 1.0×10⁵ 光年',w:66,x:'1 光年 ≈ 9.46×10¹² km。银河系直径约 10 万光年，太阳系只是其中的一个点。'},
+    {n:'宇宙',v:'可观测约 930 亿光年',w:100,x:'银河系只是上千亿个星系中的一个；星系又组成星系团，构成广阔无垠的宇宙。'}
+  ];
+  var P7S={lv:2,view:'top'};
+  function drawP7(){
+    var box=Q('p7-lab');
+    if(box && !box.dataset.built){
+      P7L.forEach(function(q,i){
+        var b2=document.createElement('button'); b2.dataset.k=i;
+        b2.innerHTML='<span class="nm">'+q.n+'</span><span class="bar" style="width:'+q.w+'%"></span><span class="vv">'+q.v+'</span>';
+        b2.addEventListener('click',function(){ P7S.lv=i; drawP7(); });
+        box.appendChild(b2);
+      });
+      box.dataset.built='1';
+    }
+    if(box) Array.prototype.forEach.call(box.children,function(b2,k){ b2.classList.toggle('on',k===P7S.lv); });
+    var it=P7L[P7S.lv];
+    var x=Q('p7-x'); if(x) x.innerHTML='<b>'+it.n+'</b><p>'+it.x+'</p>';
+    Q('p7-vt').textContent=({top:'银河系“俯视图”（模拟）',side:'银河系“侧视图”（模拟）'})[P7S.view];
+    Q('p7-tag').textContent=it.n;
+    T3.mount('p7-c3d','galaxy',{view:P7S.view});
+    T3.show('p7-c3d');
+  }
+  window.drawP7=drawP7;
+
+  /* ================= P8 学习评价 ================= */
+  var P8Q=[
+    {q:'最早通过观察月食时地球影子总是弧形，推测地球是球体的是',o:['毕达哥拉斯','亚里士多德','麦哲伦','托勒密'],a:1,
+     t:'亚里士多德多次观察月食，发现大地投到月球上的影子总是弧形，由此推测地球是球体。毕达哥拉斯最早提出球体“猜想”，麦哲伦用环球航行“证实”。'},
+    {q:'地球赤道半径约 6378 km，两极半径约 6357 km，这说明地球',o:['是一个正球体','两极稍扁、赤道略鼓','两极略鼓、赤道稍扁','是一个不规则的立方体'],a:1,
+     t:'赤道半径比极半径大 21 km，所以地球是两极稍扁、赤道略鼓的球体。'},
+    {q:'关于经线和纬线，下列说法正确的是',o:['纬线指示南北方向','经线是半圆弧，指示南北方向','纬度从赤道向两极逐渐减小','本初子午线是 180° 经线'],a:1,
+     t:'纬线指示东西方向、纬度从赤道向两极由 0° 增到 90°；经线（子午线）是连接两极的半圆弧，指示南北方向；本初子午线是 0° 经线，经过伦敦格林尼治。'},
+    {q:'太阳系八大行星中，体积和质量最大的是',o:['地球','土星','木星','海王星'],a:2,
+     t:'木星是体积最大、质量最大、自转最快的行星，质量约为其他七大行星质量总和的 2.5 倍。土星第二，且密度小于水。'},
+    {q:'通常作为太阳活动强弱标志的是',o:['太阳黑子的多少和大小','日冕的厚薄','太阳的直径大小','太阳与地球的距离'],a:0,
+     t:'太阳黑子的多少和大小往往作为太阳活动强弱的标志，太阳活动周期约为 11 年。'},
+    {q:'彗星接近太阳时，彗尾的方向是',o:['指向太阳','背向太阳','垂直于太阳方向','随机变化'],a:1,
+     t:'彗核的冰物质升华成气态物质形成彗发，被太阳风“吹拂”形成彗尾，所以彗尾总是背向太阳；越靠近太阳，彗尾越长。'},
+    {q:'哈勃发现，星系离我们越远，退行速度越大。这说明',o:['地球是宇宙的中心','宇宙正在膨胀','星系都在绕地球转','宇宙是静止的'],a:1,
+     t:'哈勃定律 υ＝Hd 表明星系的退行速度与距离成正比，宇宙整体在膨胀。用气球模型理解：各点彼此远离，膨胀没有中心，所以不能说地球是中心。'},
+    {q:'太阳距银河系中心约 2.6×10⁴ 光年，银河系直径约 1.0×10⁵ 光年。由此可知',o:['太阳位于银河系中心','太阳系在银河系的一条旋臂上，不在中心','银河系就是整个宇宙','太阳比银河系还大'],a:1,
+     t:'太阳距中心约为半径的 1/2，位于一条旋臂上，是银河系几千亿颗恒星中一颗普通恒星；银河系之外还有上千亿个星系。'}
+  ];
+  var p8i=0, p8ans=new Array(8).fill(null);
+  function drawP8(){
+    var q=P8Q[p8i];
+    Q('p8-no').textContent=p8i+1; Q('p8-qt').textContent=q.q;
+    var box=Q('p8-opt'); clear(box);
+    q.o.forEach(function(s,k){
+      var b=document.createElement('button'); b.className='opt';
+      b.innerHTML='<b>'+String.fromCharCode(65+k)+'</b><span>'+s+'</span>';
+      if(p8ans[p8i]!==null){
+        b.classList.add('done');
+        if(k===q.a) b.classList.add('ok');
+        else if(k===p8ans[p8i]) b.classList.add('no');
+      }else{
+        b.addEventListener('click',function(){ p8ans[p8i]=k; drawP8(); });
+      }
+      box.appendChild(b);
+    });
+    var exp=Q('p8-exp');
+    if(p8ans[p8i]!==null){
+      exp.style.display='block';
+      var ok=p8ans[p8i]===q.a;
+      exp.style.background=ok?'#EAF7F0':'#FDF0F0';
+      Q('p8-res').textContent=ok?'✓ 回答正确':'✗ 再想一想';
+      Q('p8-res').style.color=ok?'#2C8355':'#B55151';
+      Q('p8-tip').innerHTML=q.t;
+    }else{ exp.style.display='none'; }
+    Q('p8-idx').textContent=(p8i+1)+' / 8';
+    var done=p8ans.filter(function(v){ return v!==null; }).length;
+    var right=p8ans.filter(function(v,k){ return v===P8Q[k].a; }).length;
+    Q('p8-cnt').textContent='已答 '+done+' / 8';
+    Q('p8-score').textContent='答对 '+right;
+    Q('p8-pct').textContent=Math.round(done/8*100)+'%';
+    Q('p8-bar').style.width=(done/8*100)+'%';
+    var cards=Q('p8-cards');
+    if(!cards.dataset.built){
+      for(var i=0;i<8;i++){
+        var c=document.createElement('button'); c.textContent=i+1;
+        c.addEventListener('click',function(){ p8i=+this.textContent-1; drawP8(); });
+        cards.appendChild(c);
+      }
+      cards.dataset.built='1';
+    }
+    Array.prototype.forEach.call(cards.children,function(c,k){
+      c.classList.toggle('cur',k===p8i);
+      c.classList.toggle('ok',p8ans[k]===P8Q[k].a);
+      c.classList.toggle('no',p8ans[k]!==null&&p8ans[k]!==P8Q[k].a);
+    });
+    Q('p8-hint').textContent=done===8?('全部完成：答对 '+right+' / 8'+(right===8?'，很棒！':'，看解析再梳理一遍')):'先自己选，再对照解析';
+  }
+  window.drawP8=drawP8;
+
+  /* ================= 绑定 ================= */
+  window.bindAllPages=function(){
+    Q('p1-prev').addEventListener('click',function(){ window.__p1i=Math.max(0,(window.__p1i||0)-1); drawP1(); });
+    Q('p1-next').addEventListener('click',function(){ window.__p1i=Math.min(5,(window.__p1i||0)+1); drawP1(); });
+
+    Q('p2-mode').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); });
+      P2S.mode=b.dataset.v; drawP2();
+    });
+    Q('p2-mark').addEventListener('click',function(){ P2S.bj=!P2S.bj; this.textContent=P2S.bj?'隐藏北京':'标出北京'; drawP2(); });
+    Q('p2-arm').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); });
+      var arm=parseFloat(b.dataset.v), n=4e7/arm;
+      Q('p2-people').textContent=(n/1e4>=10000)?(Math.round(n/1e6*10)/10)+' 百万':Math.round(n/1e4)+' 万';
+    });
+
+    Q('p3-grp').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); });
+      P3S.grp=b.dataset.v; drawP3();
+    });
+    Q('p3-next').addEventListener('click',function(){ P3S.sel=(P3S.sel+1)%8; drawP3(); });
+
+    Q('p4-go').addEventListener('click',function(){
+      var keys=['spot','flare','prom','wind'], i=keys.indexOf(P4S.act);
+      P4S.act=keys[(i+1)%4]; drawP4();
+    });
+
+    Q('p5-r').addEventListener('input',function(){ P5S.t=+this.value; drawP5(); updP5rv(); });
+    Q('p5-play').addEventListener('click',function(){
+      var btn=this, t0=performance.now(); btn.disabled=true;
+      (function step(now){
+        var u=((now-t0)/4200)%1, v=u<0.5?u*2:(1-u)*2;
+        P5S.t=Math.round(v*100); Q('p5-r').value=P5S.t; drawP5(); updP5rv();
+        if(now-t0<8400) requestAnimationFrame(step); else btn.disabled=false;
+      })(t0);
+    });
+    function updP5rv(){
+      var v=P5S.t;
+      Q('p5-rv').textContent=v<20?'很远':(v<45?'较远':(v<72?'较近':'很近'));
+    }
+    updP5rv();
+
+    Q('p6-mode').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); });
+      P6S.mode=b.dataset.v; drawP6();
+    });
+    Q('p6-d').addEventListener('input',function(){ P6S.d=+this.value; drawP6(); });
+    Q('p6-air').addEventListener('click',function(){
+      P6S.mode=(P6S.mode==='balloon')?'geo':'balloon';
+      P6S.balloonT=0;
+      if(P6S.mode==='balloon'){
+        var t0=performance.now();
+        (function step(now){
+          P6S.balloonT=Math.min(1,(now-t0)/2600); drawP6();
+          if(P6S.balloonT<1) requestAnimationFrame(step);
+        })(t0);
+      }else drawP6();
+    });
+
+    Q('p7-mode').addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); });
+      P7S.view=b.dataset.v; drawP7();
+    });
+
+    Q('p8-prev').addEventListener('click',function(){ p8i=Math.max(0,p8i-1); drawP8(); });
+    Q('p8-next').addEventListener('click',function(){ p8i=Math.min(7,p8i+1); drawP8(); });
+    Q('p8-reset').addEventListener('click',function(){ p8ans=new Array(8).fill(null); p8i=0; drawP8(); });
+  };
+  window.__earthImg='';
+})();
+</script>

@@ -1,0 +1,40 @@
+      <!-- ================= 科学探究 ================= -->
+      <section class="page" id="p6">
+        <style>
+          .fstep{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid var(--c-line);background:#FBFDFE;cursor:pointer;}
+          .fstep .fn{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c-teal-soft);color:var(--c-teal);font-weight:800;font-size:17.3px;font-family:var(--num);}
+          .fstep b{display:block;font-size:17.8px;color:var(--c-ink);line-height:1.35;}
+          .fstep i{display:block;font-style:normal;font-size:13.4px;color:var(--c-ink3);line-height:1.5;}
+          .fstep.on{background:#E9F6F8;border-color:#16909F;box-shadow:0 0 0 2px #CBE7EC inset;}
+          .fstep.on .fn{background:var(--c-teal);color:#fff;}
+          .fstep .tick{margin-left:auto;flex:none;font-size:13px;color:var(--c-ink3);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>像科学家那样探究</h2>
+          <span class="desc">提出问题 → 猜想假设 → 制订计划 → 搜集证据 → 得出结论 → 表达交流</span>
+          <div class="acts"><span class="chip accent" id="inv-chip">六环节</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1060px 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>科学探究的六个环节</h3><span class="sub">点环节看它在案例中的样子</span></div>
+            <div class="card-body" style="padding:10px 12px;gap:7px;" id="flow"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>三个真实的探究</h3><span class="sub">同一套思路</span></div>
+            <div class="card-body" style="gap:8px;">
+              <div class="seg" id="inv-seg" style="flex:none;"><span class="lb">案例</span><button data-v="0" class="on">青蒿素</button><button data-v="1">小电扇</button><button data-v="2">身高与脚印</button></div>
+              <div style="flex:none;">
+                <div id="inv-title" style="font-size:17.5px;font-weight:700;color:var(--c-ink);"></div>
+                <div id="inv-bg" style="font-size:14.5px;line-height:1.8;color:var(--c-ink2);margin-top:3px;"></div>
+              </div>
+              <div id="inv-now" style="flex:none;background:var(--c-teal-soft);border:1px solid #A9D3DB;border-radius:12px;padding:10px 13px;"></div>
+              <div id="inv-extra" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="inv-hint">第 1 步：提出问题——从现象里找出可以研究的问题</div>
+          <div class="stepbox"><button class="btn" id="inv-prev">上一步</button><span class="num" id="inv-step">1 / 6</span><button class="btn" id="inv-next">下一步</button></div>
+          <button class="btn" id="inv-reset">重置</button>
+        </div>
+      </section>

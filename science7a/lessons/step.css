@@ -1,0 +1,8 @@
+  .stepc{text-align:left;border:1px solid var(--c-line);background:#fff;border-radius:11px;
+    padding:11px 13px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:.15s;}
+  .stepc b{font-size:15.6px;color:var(--c-ink);}
+  .stepc span{font-size:13.4px;color:var(--c-ink2);line-height:1.55;}
+  .stepc:hover{border-color:var(--c-line2);background:#F8FCFD;}
+  .stepc.on{border-color:var(--c-teal2);background:var(--c-teal-soft);box-shadow:0 3px 12px rgba(14,110,126,.14);}
+  .stepc.on b{color:var(--c-teal);}
+  .flame{transition:opacity .5s;}

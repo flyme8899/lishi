@@ -1,0 +1,59 @@
+      <!-- ================= 科学实验室 ================= -->
+      <section class="page" id="p5">
+        <div class="bar">
+          <span class="mark"></span><h2>科学实验室</h2>
+          <span class="desc">认器材、认标志、守规则，安全是做好实验的前提</span>
+          <div class="acts">
+            <span class="chip accent" id="lab-chip">点器材看用途</span>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:1170px 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>常用器材与用途</h3><span class="sub">点一下器材</span></div>
+            <div class="card-body" style="padding:10px 12px 6px;">
+              <div id="lab-grid" style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;"></div>
+              <div class="foot" id="lab-foot" style="flex:none;padding:6px 4px 0;">酒精灯用于加热；托盘天平用于称质量；量筒量液体体积；烧杯盛放和加热液体；温度计测温度；铁架台固定和支持仪器。</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>安全标志与守则</h3><span class="sub">进实验室先看标志</span></div>
+            <div class="card-body" style="gap:8px;">
+              <div id="sign-grid" style="flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 2px;"></div>
+              <div style="flex:none;">
+                <div style="font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;margin-bottom:3px;">实验室安全守则（节选）</div>
+                <div style="font-size:13.6px;line-height:1.72;color:var(--c-ink2);">
+                  ① 实验前预习内容，明确目的、步骤和安全事项<br>
+                  ② 不在实验室饮食，不尝药品，不用手直接接触药品<br>
+                  ③ 闻气味用手轻轻扇动，不可把鼻子凑到瓶口<br>
+                  ④ 酒精灯用灯帽盖灭，不能用嘴吹；加热时管口不对人<br>
+                  ⑤ 加热试管时液体不超过容积的 1/3，管口不对着自己和他人<br>
+                  ⑥ 用剩的药品不放回原瓶，按教师要求处理<br>
+                  ⑦ 发现异常（异味、漏电、破损）立即报告老师<br>
+                  ⑧ 实验完毕整理器材、洗净双手，关好水电门窗
+                </div>
+              </div>
+              <div style="flex:none;background:#FDF1EF;border:1px solid #E9C4BC;border-radius:12px;padding:9px 13px;">
+                <div style="font-size:13.5px;color:#8E3327;letter-spacing:1px;margin-bottom:3px;">意外处理</div>
+                <div style="font-size:13.6px;line-height:1.75;color:#7A2A20;">
+                  烧伤、烫伤：立即用<b>大量冷水</b>冲洗<br>
+                  化学试剂沾到皮肤：用<b>缓缓流动的水</b>冲洗 1 分钟以上<br>
+                  情况严重：立即报告老师、送医院；火灾迅速撤离并拨 <b>119</b>
+                </div>
+              </div>
+              <div style="flex:1;min-height:0;background:var(--c-blue-soft);border:1px solid #C6DBEF;border-radius:12px;padding:10px 14px;">
+                <div style="font-size:13.5px;color:#1D4F7C;letter-spacing:1px;margin-bottom:4px;">进实验室先做三件事</div>
+                <div style="font-size:13.8px;line-height:1.8;color:#123F65;">
+                  ① 找到<b>灭火器、急救箱、洗眼器</b>和出口的位置<br>
+                  ② 认清桌上的<b>警告标志</b>，弄清本实验的危险在哪里<br>
+                  ③ 检查器材是否完好，按教师示范的顺序操作
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="lab-hint">第 1 步：认一认常用器材，说一说用途</div>
+          <div class="stepbox"><button class="btn" id="lab-prev">上一步</button><span class="num" id="lab-step">1 / 3</span><button class="btn" id="lab-next">下一步</button></div>
+          <button class="btn" id="lab-reset">重置</button>
+        </div>
+      </section>

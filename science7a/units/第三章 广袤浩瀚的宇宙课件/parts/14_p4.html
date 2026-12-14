@@ -1,0 +1,85 @@
+      <!-- ================= 太阳 ================= -->
+      <section class="page" id="p4">
+        <style>
+          #p4 .dg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+          #p4 .dg div{border:1px solid var(--c-line2);border-radius:11px;background:#fff;padding:7px 11px;}
+          #p4 .dg i{font-style:normal;display:block;font-size:12.8px;color:var(--c-ink3);}
+          #p4 .dg b{font-family:var(--num);font-size:17.6px;color:#B97213;}
+          #p4 .dg b small{font-family:var(--font-sans);font-size:12.6px;color:var(--c-ink2);font-weight:600;}
+          #p4 .act{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+          #p4 .act button{border:1px solid var(--c-line2);background:#fff;border-radius:11px;padding:8px 11px;text-align:left;cursor:pointer;transition:.15s;}
+          #p4 .act button:hover{border-color:#E0B25A;background:#FFFBF1;}
+          #p4 .act button.on{border-color:#D99B23;background:#FFF6DC;box-shadow:0 0 0 3px #FBEBC7;}
+          #p4 .act b{display:block;font-size:15.8px;color:var(--c-ink);}
+          #p4 .act i{font-style:normal;font-size:13px;color:var(--c-ink3);}
+          #p4-info{border:1px solid #EBD8A8;border-radius:12px;background:#FFFBF0;padding:10px 13px;display:flex;gap:10px;align-items:baseline;}
+          #p4-info b{font-size:16.4px;color:#B97213;flex:none;}
+          #p4-info span{font-size:14.8px;line-height:1.62;color:var(--c-ink2);}
+          #p4-photo{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;}
+          #p4-photo[hidden]{display:none;}
+          #p4-photo .msk{position:absolute;inset:0;background:rgba(8,12,18,.78);}
+          #p4-photo .box{position:relative;flex:0 0 auto;width:min(1140px,94vw);max-height:94vh;overflow:auto;background:#101720;border:1px solid #26333F;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:14px 18px 13px;color:#EAF2F7;}
+          #p4-photo .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+          #p4-photo .hd b{font-size:21px;color:#FFE6C2;}
+          #p4-photo .hd span{font-size:13.4px;color:#93A9B8;}
+          #p4-photo .x{margin-left:auto;border:1px solid #33424F;background:#182430;color:#D7E3EC;border-radius:9px;padding:6px 12px;font-size:13.6px;cursor:pointer;}
+          #p4-photo .x:hover{background:#213040;}
+          #p4-photo .im{display:flex;gap:12px;margin-top:11px;align-items:flex-start;justify-content:center;}
+          #p4-photo .im.two figure:first-child{flex:1.55;}
+          #p4-photo .im figure{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
+          #p4-photo .im img{width:100%;max-height:60vh;object-fit:contain;border-radius:10px;display:block;}
+          #p4-photo .im.two img{height:50vh;width:100%;object-fit:contain;}
+          #p4-photo .im figcaption{font-size:12.8px;color:#8FA6B5;margin-top:6px;text-align:center;line-height:1.5;}
+          #p4-photo .cap{margin-top:9px;font-size:15px;line-height:1.72;color:#CBD9E3;}
+          #p4-photo .cap strong{color:#FFD79A;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>太阳</h2>
+          <span class="desc">离地球最近的恒星：大气分三层，活动有周期</span>
+          <div class="acts"><span class="chip">第 2 节 · 二</span><span class="chip accent" id="p4-tag">光球层</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.05fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>太阳的大气层</h3><span class="sub">点太阳切换大气层 · 拖动旋转</span></div>
+            <div class="stage" style="padding:2px 10px 0;"><canvas id="p4-c3d"></canvas></div>
+            <div style="padding:0 14px 8px;"><div id="p4-info"><b>光球层</b><span>太阳大气的<strong>最里层</strong>，就是我们看到的太阳圆面，温度约 5500℃。</span></div></div>
+            <div class="foot">由内向外：光球层 → 色球层 → 日冕。太阳活动的类型与所在层对应记。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>太阳的档案</h3><span class="sub">与地球比一比</span></div>
+            <div class="card-body" style="gap:9px;">
+              <div class="dg">
+                <div><i>直径</i><b>1.4×10⁶<small> km（地球的 109 倍）</small></b></div>
+                <div><i>体积</i><b>130 万<small> 倍地球</small></b></div>
+                <div><i>质量</i><b>33 万<small> 倍地球</small></b></div>
+                <div><i>表面温度</i><b>5500<small> ℃</small></b></div>
+                <div><i>中心温度</i><b>1.5×10⁷<small> ℃</small></b></div>
+                <div><i>日地距离</i><b>1.5×10⁸<small> km（光行 500 s）</small></b></div>
+              </div>
+              <div style="border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:9px 12px;">
+                <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+                  <b style="font-size:16px;color:#B97213;">太阳活动</b>
+                  <span style="font-size:13px;color:var(--c-ink3);">点一项看位置、影响与实拍照片</span>
+                </div>
+                <div class="act" id="p4-act"></div>
+                <div id="p4-ax" style="margin-top:7px;font-size:14.6px;line-height:1.68;color:var(--c-ink2);">——</div>
+              </div>
+              <div style="border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:8px 12px 6px;">
+                <div style="display:flex;align-items:baseline;gap:8px;">
+                  <b style="font-size:16px;color:#B97213;">黑子数量的周期</b>
+                  <span style="font-size:13px;color:var(--c-ink3);">相邻两个高峰约 11 年</span>
+                </div>
+                <svg id="p4-cyc" viewBox="0 0 800 130" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;"></svg>
+                <div style="font-size:14.6px;line-height:1.65;color:var(--c-ink2);padding:2px 0 6px;">
+                  图中纵轴是黑子相对数；两条虚线是<strong>相邻的两个高峰</strong>，相隔约 11 年——太阳活动的周期约为 11 年；黑子的多少和大小，就是判断太阳活动强弱的标志。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p4-hint">先记住“光球—色球—日冕”，再对应黑子、耀斑、日珥</div>
+          <div class="stepbox" style="margin-left:auto;"><button class="btn" id="p4-go">看太阳活动 ↗</button></div>
+        </div>
+
+      </section>

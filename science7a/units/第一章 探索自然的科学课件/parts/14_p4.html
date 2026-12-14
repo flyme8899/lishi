@@ -1,0 +1,52 @@
+      <!-- ================= 温度测量 ================= -->
+      <section class="page" id="p4">
+        <div class="bar">
+          <span class="mark"></span><h2>温度测量</h2>
+          <span class="desc">玻璃泡全部浸入、不碰壁底、不拿出读数；体温计有缩口</span>
+          <div class="acts">
+            <span class="read"><span class="rn">示数</span><b id="tmp-val">68</b><span class="ru">℃</span></span>
+            <span class="chip" id="tmp-chip">实验室温度计 · 分度值 1 ℃</span>
+          </div>
+        </div>
+        <div class="grid" style="grid-template-columns:980px 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>用温度计测水温</h3><span class="sub">拖温度 · 点温度计换放法</span></div>
+            <div class="stage">
+              <svg id="tmp-svg" viewBox="0 0 960 720"></svg>
+            </div>
+            <div class="foot" id="tmp-foot">玻璃泡要与被测液体充分接触，读数时温度计不能离开液体。</div>
+          </div>
+          <div class="card" id="clinical-card">
+            <div class="card-head"><h3>体温计有什么不同</h3><span class="sub">量程 35–42 ℃ · 分度值 0.1 ℃</span></div>
+            <div class="card-body">
+              <div style="flex:1;min-height:0;display:flex;gap:10px;">
+                <div style="flex:1;min-width:0;background:#FBFDFE;border:1px solid var(--c-line);border-radius:12px;">
+                  <svg id="cli-svg" viewBox="0 0 360 470" style="width:100%;height:100%;display:block;"></svg>
+                </div>
+                <div style="width:300px;flex:none;display:flex;flex-direction:column;gap:10px;">
+                  <div style="font-size:13.5px;color:var(--c-ink3);letter-spacing:1px;">两种温度计</div>
+                  <table style="width:100%;border-collapse:collapse;font-size:13.8px;color:var(--c-ink2);">
+                    <tr style="color:var(--c-ink3);font-size:12.4px;"><td style="padding:4px 2px;border-bottom:1px solid var(--c-line);"></td><td style="padding:4px 4px;border-bottom:1px solid var(--c-line);">实验室</td><td style="padding:4px 4px;border-bottom:1px solid var(--c-line);">体温计</td></tr>
+                    <tr><td style="padding:5px 2px;">量程</td><td>−20~110 ℃</td><td><b>35~42 ℃</b></td></tr>
+                    <tr><td style="padding:5px 2px;">分度值</td><td>1 ℃</td><td><b>0.1 ℃</b></td></tr>
+                    <tr><td style="padding:5px 2px;">离体读数</td><td>不能</td><td><b>能</b></td></tr>
+                    <tr><td style="padding:5px 2px;">用前</td><td>直接测</td><td><b>甩到 35 ℃ 以下</b></td></tr>
+                  </table>
+                  <button class="btn" id="cli-shake" style="margin-top:2px;">甩一甩体温计</button>
+                  <div id="cli-note" style="font-size:13.8px;line-height:1.7;color:var(--c-ink2);"></div>
+                </div>
+              </div>
+              <div style="flex:none;background:var(--c-teal-soft);border:1px solid #A9D3DB;border-radius:12px;padding:9px 13px;font-size:13.8px;line-height:1.7;color:#0B5A68;">
+                <b>缩口</b>　玻璃泡上方的细弯管：液柱受热上升时能通过，冷却时在缩口处断开，所以体温计离开人体后示数不回落。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="tmp-hint">第 1 步：玻璃泡全部浸入水中</div>
+          <div class="slider"><span>水温</span><input id="tmp-t" type="range" min="10" max="100" step="1" value="68"><span class="val" id="tmp-tv">68 ℃</span></div>
+          <div class="seg" id="tmp-mode"><span class="lb">放法</span><button data-v="0" class="on">正确</button><button data-v="1">碰杯底</button><button data-v="2">拿出读数</button></div>
+          <div class="stepbox"><button class="btn" id="tmp-prev">上一步</button><span class="num" id="tmp-step">1 / 5</span><button class="btn" id="tmp-next">下一步</button></div>
+          <button class="btn" id="tmp-reset">重置</button>
+        </div>
+      </section>
