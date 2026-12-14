@@ -1722,29 +1722,234 @@ window.T3 = (function () {
     return U.tex(c);
   }
 
-  /* 船：局部 +Z 船头、+Y 向上 */
+  /* 中式帆船（硬帆船）：局部 +Z 船头、+Y 向上。
+     三桅竹篾硬帆（扇形帆面+横向帆骨）、高艉楼、船眼、艉舵、索具 */
   function buildShip(scale) {
     var ship = new THREE.Group();
-    var wood = new THREE.MeshPhongMaterial({ color: 0x6B4A2E });
-    var hullMat = new THREE.MeshPhongMaterial({ color: 0x8A5A34 });
-    var hull = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.05, 0.2), hullMat);
-    hull.position.y = 0.025; ship.add(hull);
-    var bow = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 4), hullMat);
-    bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(0, 0.025, 0.145); ship.add(bow);
-    var deck = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.008, 0.17), wood);
-    deck.position.set(0, 0.052, -0.01); ship.add(deck);
-    var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.26, 6), wood);
-    mast.position.set(0, 0.17, -0.01); ship.add(mast);
-    var sailC = U.cv(128, 128), sg = sailC.getContext('2d');
-    sg.fillStyle = '#FDFBF3'; sg.fillRect(0, 0, 128, 128);
-    sg.fillStyle = '#C0392B'; sg.beginPath(); sg.arc(64, 64, 26, 0, Math.PI * 2); sg.fill();
-    sg.strokeStyle = 'rgba(120,90,60,.5)'; sg.lineWidth = 3; sg.strokeRect(2, 2, 124, 124);
-    var sail = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.16),
-      new THREE.MeshPhongMaterial({ map: U.tex(sailC), side: THREE.DoubleSide }));
-    sail.position.set(0, 0.175, 0.012); ship.add(sail);
-    var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.035),
-      new THREE.MeshBasicMaterial({ color: 0xC0392B, side: THREE.DoubleSide }));
-    flag.position.set(0.038, 0.295, -0.01); ship.add(flag);
+    var wood = new THREE.MeshPhongMaterial({ color: 0x5A3A22 });
+    var darkWood = new THREE.MeshPhongMaterial({ color: 0x3E2817 });
+    var hullMat = new THREE.MeshPhongMaterial({ color: 0x7A3B26, shininess: 14 });
+    var trimMat = new THREE.MeshPhongMaterial({ color: 0xC0392B });
+    var goldMat = new THREE.MeshPhongMaterial({ color: 0xD9A441 });
+
+    /* --- 船体：纵剖面放样（艉高艏低的舷弧线、平底、方艉） --- */
+    var secs = [ /* z, 半宽, 舷顶高, 龙骨高 */
+      [-0.125, 0.030, 0.088, 0.030],
+      [-0.105, 0.040, 0.074, 0.010],
+      [-0.060, 0.045, 0.062, 0.000],
+      [ 0.000, 0.046, 0.058, 0.000],
+      [ 0.060, 0.042, 0.060, 0.004],
+      [ 0.100, 0.031, 0.066, 0.016],
+      [ 0.128, 0.012, 0.074, 0.040]
+    ];
+    function sectionPts(s) {
+      var z = s[0], w = s[1], dy = s[2], ky = s[3], my = ky + (dy - ky) * 0.38;
+      return [
+        new THREE.Vector3(-w, dy, z),
+        new THREE.Vector3(-w * 0.94, my, z),
+        new THREE.Vector3(-w * 0.55, ky, z),
+        new THREE.Vector3(0, ky - 0.004, z),
+        new THREE.Vector3(w * 0.55, ky, z),
+        new THREE.Vector3(w * 0.94, my, z),
+        new THREE.Vector3(w, dy, z)
+      ];
+    }
+    (function buildHull() {
+      var rings = secs.map(sectionPts), pos = [], idx = [];
+      rings.forEach(function (r) { r.forEach(function (p) { pos.push(p.x, p.y, p.z); }); });
+      var N = 7;
+      for (var i = 0; i < rings.length - 1; i++) {
+        for (var j = 0; j < N - 1; j++) {
+          var a = i * N + j, b = a + N;
+          idx.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      /* 方艉封板 */
+      var c0 = pos.length / 3;
+      pos.push(0, 0.058, secs[0][0]);
+      for (var j2 = 0; j2 < N - 1; j2++) idx.push(c0, j2 + 1, j2);
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setIndex(idx); geo.computeVertexNormals();
+      ship.add(new THREE.Mesh(geo, hullMat));
+      /* 甲板（带弧面） */
+      var dpos = [], didx = [];
+      secs.forEach(function (s) {
+        dpos.push(-s[1] * 0.96, s[2] - 0.004, s[0],
+                  0, s[2] + 0.002, s[0],
+                  s[1] * 0.96, s[2] - 0.004, s[0]);
+      });
+      for (var i2 = 0; i2 < secs.length - 1; i2++) {
+        var a2 = i2 * 3;
+        didx.push(a2, a2 + 3, a2 + 1, a2 + 1, a2 + 3, a2 + 4,
+                  a2 + 1, a2 + 4, a2 + 2, a2 + 2, a2 + 4, a2 + 5);
+      }
+      var dgeo = new THREE.BufferGeometry();
+      dgeo.setAttribute('position', new THREE.Float32BufferAttribute(dpos, 3));
+      dgeo.setIndex(didx); dgeo.computeVertexNormals();
+      ship.add(new THREE.Mesh(dgeo, new THREE.MeshPhongMaterial({ color: 0xA87B4A })));
+      /* 舷墙压条 + 金色水线饰带 */
+      [-1, 1].forEach(function (sd) {
+        var railPts = secs.map(function (s) {
+          return new THREE.Vector3(sd * s[1] * 1.005, s[2] + 0.002, s[0]);
+        });
+        ship.add(U.tubeAlong(railPts, 0.0035, 0x3E2817, 1));
+        var bandPts = secs.slice(1, 6).map(function (s) {
+          return new THREE.Vector3(sd * (s[1] * 0.97 + 0.0015), 0.036, s[0]);
+        });
+        ship.add(U.tubeAlong(bandPts, 0.0028, 0xD9A441, 1));
+      });
+    })();
+
+    /* 船眼（中式海船船头两侧） */
+    [-1, 1].forEach(function (sd) {
+      var eye = new THREE.Group();
+      var white = new THREE.Mesh(new THREE.CircleGeometry(0.011, 20),
+        new THREE.MeshBasicMaterial({ color: 0xF7F2E4, side: THREE.DoubleSide }));
+      var pupil = new THREE.Mesh(new THREE.CircleGeometry(0.0055, 16),
+        new THREE.MeshBasicMaterial({ color: 0x1A1410, side: THREE.DoubleSide }));
+      pupil.position.z = 0.0012;
+      eye.add(white); eye.add(pupil);
+      eye.position.set(sd * 0.0315, 0.052, 0.098);
+      eye.rotation.y = sd * (Math.PI / 2 - 0.42);
+      ship.add(eye);
+    });
+
+    /* 艉楼（高船尾楼）+ 艏楼 + 舱口 */
+    (function () {
+      var stern = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.042, 0.055), hullMat);
+      stern.position.set(0, 0.104, -0.098); ship.add(stern);
+      var sternRoof = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.008, 0.064), darkWood);
+      sternRoof.position.set(0, 0.129, -0.098); ship.add(sternRoof);
+      var winC = U.cv(128, 64), wg = winC.getContext('2d');
+      wg.fillStyle = '#4A2C1A'; wg.fillRect(0, 0, 128, 64);
+      wg.fillStyle = '#F5D98B';
+      for (var i = 0; i < 4; i++) wg.fillRect(10 + i * 30, 16, 20, 32);
+      wg.strokeStyle = '#2E1B0E'; wg.lineWidth = 3;
+      for (var i2 = 0; i2 < 4; i2++) wg.strokeRect(10 + i2 * 30, 16, 20, 32);
+      var win = new THREE.Mesh(new THREE.PlaneGeometry(0.056, 0.03),
+        new THREE.MeshBasicMaterial({ map: U.tex(winC) }));
+      win.position.set(0, 0.106, -0.1262); win.rotation.y = Math.PI; ship.add(win);
+      var bowHouse = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.04), hullMat);
+      bowHouse.position.set(0, 0.076, 0.092); ship.add(bowHouse);
+      var hatch = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.014, 0.07), wood);
+      hatch.position.set(0, 0.066, 0.028); ship.add(hatch);
+      /* 艉灯笼 */
+      [-1, 1].forEach(function (sd) {
+        var lan = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xE2483A }));
+        lan.scale.y = 0.85;
+        lan.position.set(sd * 0.034, 0.122, -0.122); ship.add(lan);
+      });
+      /* 艉舵 */
+      var rudder = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.07, 0.026), darkWood);
+      rudder.position.set(0, 0.012, -0.136); rudder.rotation.x = 0.18; ship.add(rudder);
+    })();
+
+    /* --- 竹篾硬帆：扇形帆面 + 横向帆骨 --- */
+    function sailTexture() {
+      var c = U.cv(256, 256), g = c.getContext('2d');
+      g.clearRect(0, 0, 256, 256);
+      /* 扇形轮廓：桅侧竖直、帆顶斜升、后缘弧形外张 */
+      g.beginPath();
+      g.moveTo(14, 246);            /* 帆脚（桅侧下） */
+      g.lineTo(14, 96);             /* 桅侧上 */
+      g.quadraticCurveTo(120, 30, 238, 14);   /* 帆顶斜边到帆头 */
+      g.quadraticCurveTo(252, 130, 226, 238); /* 后缘弧 */
+      g.quadraticCurveTo(120, 256, 14, 246);
+      g.closePath();
+      var grad = g.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0, '#C96F3F'); grad.addColorStop(0.55, '#B85A30');
+      grad.addColorStop(1, '#9E4A28');
+      g.fillStyle = grad; g.fill();
+      g.save(); g.clip();
+      /* 竖向帆布拼幅 */
+      g.strokeStyle = 'rgba(90,40,18,.28)'; g.lineWidth = 2;
+      for (var x = 44; x < 256; x += 30) {
+        g.beginPath(); g.moveTo(x, 0); g.lineTo(x - 8, 256); g.stroke();
+      }
+      /* 横向竹篾帆骨（硬帆标志） */
+      for (var i = 0; i < 7; i++) {
+        var y = 52 + i * 30;
+        g.strokeStyle = 'rgba(62,36,16,.9)'; g.lineWidth = 5;
+        g.beginPath(); g.moveTo(6, y + 14);
+        g.quadraticCurveTo(130, y - 4, 254, y - 16); g.stroke();
+        g.strokeStyle = 'rgba(240,200,150,.35)'; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(6, y + 11);
+        g.quadraticCurveTo(130, y - 7, 254, y - 19); g.stroke();
+      }
+      g.restore();
+      g.strokeStyle = 'rgba(62,36,16,.95)'; g.lineWidth = 6; g.stroke();
+      return U.tex(c);
+    }
+    var sailTex = sailTexture();
+    function battenSail(w, h) {
+      /* 带兜风弧度的帆面，局部原点在桅杆帆脚，帆向 -Z 展开（船尾方向） */
+      var seg = 10, geo = new THREE.PlaneGeometry(w, h, seg, 6);
+      var p = geo.attributes.position;
+      for (var i = 0; i < p.count; i++) {
+        var u = (p.getX(i) + w / 2) / w, v = (p.getY(i) + h / 2) / h;
+        p.setZ(i, Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * w * 0.10);
+      }
+      geo.computeVertexNormals();
+      var sail = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+        map: sailTex, side: THREE.DoubleSide, transparent: true, alphaTest: 0.35,
+        shininess: 4 }));
+      /* PlaneGeometry 的 +X 映射为向船尾：绕 Y 转 -90° 后 +X→-Z，帆面法线朝 +X */
+      sail.rotation.y = -Math.PI / 2;
+      sail.position.set(0, h / 2, -w / 2 + 0.006);
+      var grp = new THREE.Group(); grp.add(sail);
+      /* 帆骨外伸端（后缘竹篾头） */
+      for (var b = 0; b < 6; b++) {
+        var bv = 0.16 + b * 0.155;
+        var bat = new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0016, w * 1.04, 5), darkWood);
+        bat.rotation.x = Math.PI / 2 - 0.10;
+        bat.position.set(0.001, h * bv + w * 0.045, -w / 2 + 0.004);
+        grp.add(bat);
+      }
+      return grp;
+    }
+
+    /* --- 三桅：前桅 / 主桅 / 尾桅，帆面略转迎风角便于读形 --- */
+    var masts = [
+      { z: 0.082, top: 0.265, w: 0.115, h: 0.165, foot: 0.088, rake: 0.06 },
+      { z: 0.004, top: 0.345, w: 0.160, h: 0.235, foot: 0.078, rake: 0.03 },
+      { z: -0.072, top: 0.270, w: 0.105, h: 0.150, foot: 0.118, rake: -0.05 }
+    ];
+    var mastTops = [];
+    masts.forEach(function (m, mi) {
+      var mast = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.0032, 0.0052, m.top - 0.05, 7), wood);
+      mast.position.set(0, (m.top + 0.05) / 2, m.z);
+      mast.rotation.x = m.rake;
+      ship.add(mast);
+      var topZ = m.z - Math.sin(m.rake) * (m.top - 0.05);
+      mastTops.push(new THREE.Vector3(0, m.top, topZ));
+      var sailGrp = battenSail(m.w, m.h);
+      sailGrp.position.set(0, m.foot, m.z + 0.004);
+      sailGrp.rotation.y = 0.30; /* 帆面转出迎风角，远处也能读出硬帆轮廓 */
+      ship.add(sailGrp);
+      if (mi === 1) { /* 主桅红旗 */
+        var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.062, 0.03),
+          new THREE.MeshBasicMaterial({ color: 0xC0392B, side: THREE.DoubleSide }));
+        flag.position.set(0.033, m.top - 0.018, topZ); ship.add(flag);
+      }
+    });
+
+    /* --- 索具：前支索 / 后支索 / 帆脚索 --- */
+    (function () {
+      var bowTip = new THREE.Vector3(0, 0.078, 0.13);
+      var sternTip = new THREE.Vector3(0, 0.132, -0.124);
+      var lines = [
+        [mastTops[0], bowTip], [mastTops[1], bowTip],
+        [mastTops[1], mastTops[0]], [mastTops[2], mastTops[1]],
+        [mastTops[2], sternTip], [mastTops[1], sternTip]
+      ];
+      lines.forEach(function (pr) {
+        ship.add(U.ptsLine([pr[0], pr[1]], 0x2E2118, 0.85));
+      });
+    })();
+
     ship.scale.setScalar(scale || 1);
     return ship;
   }
