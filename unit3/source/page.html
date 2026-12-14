@@ -196,6 +196,21 @@
   .m-card h4{margin:0 0 3px;font-size:12.5px;line-height:1.3;}
   .m-card p{margin:0;font-size:10.5px;line-height:1.5;color:var(--ink-2);}
 
+
+  /* H2 主模块=灭六国推演图；3D展陈下移为补充，页面可滚动防挤压重叠 */
+  #p2{overflow-y:auto;}
+  #p2 .p2-grid{flex:none;height:min(780px,calc(100vh - 196px));min-height:600px;}
+  #p2 .bk3d{flex:none;}
+  .p2-supp{flex:none;display:flex;align-items:baseline;gap:10px;margin-top:6px;}
+  .p2-supp h3{margin:0;font-family:var(--serif);font-size:19px;letter-spacing:.4px;}
+  .p2-supp span{font-size:11.5px;color:var(--ink-3);}
+  .war-ctrl{display:flex;gap:6px;align-items:center;margin-left:auto;}
+  .war-ctrl button{border:1px solid var(--line);background:rgba(255,251,242,.7);border-radius:6px;
+    padding:5px 11px;font-size:11.5px;cursor:pointer;color:var(--ink-2);}
+  .war-ctrl button:hover{border-color:var(--red);color:var(--red);}
+  .war-ctrl button.play{background:var(--red);border-color:var(--red);color:#fff;}
+  .war-ctrl .war-progress{margin-left:4px;}
+
   /* ============ H3 秦亡与西汉 ============ */
   .p3-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 446px;gap:18px;}
   .chain-card{display:flex;flex-direction:column;min-height:0;}
@@ -757,7 +772,7 @@
         </div>
         <div class="p2-grid">
           <div class="war-card card">
-            <div class="card-head"><h3>战国七雄 · 秦灭六国</h3><span class="war-progress" id="war-progress">0 / 6</span></div>
+            <div class="card-head"><h3>秦灭六国 · 时间推演图</h3><div class="war-ctrl"><button id="war-prev">← 上一步</button><button class="play" id="war-play">▶ 推演播放</button><button id="war-next">下一步 →</button><span class="war-progress" id="war-progress">0 / 6</span></div></div>
             <div class="war-sand-tag">真实地形沙盘 · 红=秦及已并入 · 疆域依教材意绘</div>
             <svg id="war-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg>
             <div class="war-order" id="war-order"></div>
@@ -795,6 +810,7 @@
             </div>
           </div>
         </div>
+      <div class="p2-supp"><h3>补充展陈 · 秦的军阵与边防</h3><span>推演图看完再看：兵马俑与长城是统一之后的两件实物证据</span></div>
       <div class="bk3d" data-bk3d="warrior"></div>
 <div class="bk3d" data-bk3d="wall"></div>
 </section>
@@ -1213,22 +1229,22 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   /* ================= H2 秦统一 ================= */
   var WAR=[
     {id:'han',n:'韩',year:'前230',cap:'新郑',capAt:[113.72,34.38],labelAt:[112.55,33.85],tint:'#E4C8B2',
-      note:'秦灭韩，夺取新郑，秦疆域推进到中原。',
+      note:'内史腾率军攻韩，韩王投降，新郑陷落。韩地处中原门户，秦疆域推进到中原腹地。',
       pts:[[110.8,35.2],[112.2,35.0],[113.8,34.8],[115.0,34.0],[114.2,32.8],[112.2,32.8],[110.2,33.8]]},
     {id:'zhao',n:'赵',year:'前228',cap:'邯郸',capAt:[114.49,36.62],labelAt:[112.8,38.5],tint:'#D8DFC6',
-      note:'秦破邯郸，赵王被俘；赵公子嘉奔代，前222年与燕同灭。',
+      note:'王翦、羌瘣、杨端和合围邯郸，赵王被俘。公子嘉奔代自立，前222年与燕同灭。',
       pts:[[110.8,37.2],[110.8,40.0],[112.5,41.5],[115.5,42.2],[117.5,40.8],[117.0,38.0],[115.0,36.2],[112.0,36.2]]},
     {id:'wei',n:'魏',year:'前225',cap:'大梁',capAt:[114.31,34.80],labelAt:[114.4,35.75],tint:'#E6D2B1',
-      note:'秦引黄河水灌大梁，魏亡；秦据中原。',
+      note:'王贲引黄河、鸿沟之水灌大梁，城墙浸毁，魏王投降。秦据中原，六国再无屏障相连。',
       pts:[[110.8,37.2],[112.0,36.2],[115.0,36.2],[117.0,38.0],[116.8,36.2],[118.0,34.8],[115.0,34.0],[113.8,34.8],[112.2,35.0],[110.8,35.2]]},
     {id:'chu',n:'楚',year:'前223',cap:'郢',capAt:[112.19,30.35],labelAt:[113.7,30.9],tint:'#CFE0D5',
-      note:'秦将王翦破楚，楚亡；秦得长江中下游。',
+      note:'先是李信率20万伐楚大败；王翦坚持用60万，坚壁休整后出击，破楚军、俘楚王负刍，楚亡。',
       pts:[[110.0,31.5],[110.2,33.8],[112.2,32.8],[114.2,32.8],[115.0,34.0],[118.0,34.8],[121.0,34.5],[121.8,31.2],[120.5,28.0],[119.0,29.0],[116.0,28.0],[112.0,28.0],[109.0,29.0]]},
     {id:'yan',n:'燕',year:'前222',cap:'蓟',capAt:[116.40,39.90],labelAt:[119.6,41.4],tint:'#D9D7C6',
-      note:'秦军攻占蓟，燕亡；秦势力进入东北。',
+      note:'王翦破燕，攻占蓟，燕王喜退往辽东；前222年秦灭燕与代，势力进入东北。',
       pts:[[115.5,42.2],[118.0,42.5],[121.5,42.8],[122.8,40.0],[121.0,38.0],[119.0,37.2],[117.0,38.0],[117.5,40.8]]},
     {id:'qi',n:'齐',year:'前221',cap:'临淄',capAt:[118.30,36.83],labelAt:[120.7,36.3],tint:'#E2D8BB',
-      note:'秦军入临淄，齐亡；六国归秦，统一完成。',
+      note:'王贲率军南下，齐王建不战而降，秦军入临淄。六国归秦，统一完成。',
       pts:[[117.0,38.0],[119.0,37.2],[121.0,38.0],[122.8,40.0],[122.8,37.0],[121.0,34.5],[118.0,34.8],[116.8,36.2]]}
   ];
   var QIN_PTS=[[104.2,32.0],[104.5,35.0],[105.8,38.0],[108.5,40.0],[110.8,40.0],[110.8,37.2],[110.8,35.2],[110.2,33.8],[110.0,31.5],[107.0,29.8],[105.0,30.8]];
@@ -1346,12 +1362,36 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
       toast('按时间顺序：下一个是'+expect.n+'（'+expect.year+'）');
       return;
     }
+    warStop();
     P2.done++;
-    var next=WAR[P2.done];
-    $('#war-hint').innerHTML=P2.done<6?'<b>'+WAR[P2.done-1].year+' · 秦灭'+WAR[P2.done-1].n+'</b> '+WAR[P2.done-1].note+' 下一个：<b>'+next.n+'</b>（'+next.year+'）。':'<b>前221年，秦灭六国，完成统一。</b> 建立秦朝，定都咸阳。';
+    warHint();
     drawWar();
   }
-  $('#p2-reset').addEventListener('click',function(){P2.done=0;$('#war-hint').innerHTML='先点<b>韩</b>：公元前230年，秦灭韩，拉开统一序幕。';drawWar();});
+  function warHint(){
+    if(P2.done===0){$('#war-hint').innerHTML='先点<b>韩</b>：公元前230年，秦灭韩，拉开统一序幕。也可以点「推演播放」自动走完十年。';return;}
+    var l=WAR[P2.done-1];
+    $('#war-hint').innerHTML=P2.done<6?'<b>'+l.year+' · 秦灭'+l.n+'</b> '+l.note+' 下一个：<b>'+WAR[P2.done].n+'</b>（'+WAR[P2.done].year+'）。':'<b>前221年，秦灭六国，完成统一。</b> '+l.note+' 建立秦朝，定都咸阳，嬴政称始皇帝。';
+  }
+  function warStep(d){
+    P2.done=Math.max(0,Math.min(6,P2.done+d)); warHint(); drawWar();
+  }
+  var warTimer=null;
+  function warStop(){ if(warTimer){clearInterval(warTimer);warTimer=null;var b=$('#war-play');if(b)b.textContent='▶ 推演播放';} }
+  $('#war-next').addEventListener('click',function(){warStop();warStep(1);});
+  $('#war-prev').addEventListener('click',function(){warStop();warStep(-1);});
+  $('#war-play').addEventListener('click',function(){
+    if(warTimer){warStop();return;}
+    if(P2.done>=6) P2.done=0;
+    this.textContent='⏸ 暂停';
+    warStep(1);
+    var btn=this;
+    warTimer=setInterval(function(){
+      if(P2.done>=6){warStop();return;}
+      warStep(1);
+      if(P2.done>=6) warStop();
+    },2200);
+  });
+  $('#p2-reset').addEventListener('click',function(){warStop();P2.done=0;warHint();drawWar();});
 
   var INST={
     emperor:['<b>皇帝：</b>国家最高统治者，总揽全国政治、军事、财政等一切大权；中央和地方官员都要服从皇帝。'],
