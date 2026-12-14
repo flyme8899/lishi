@@ -560,6 +560,8 @@ body.nokp .kp{display:none;}
           <button class="pill" id="g3-spin">转一转</button>
           <button class="pill" id="g3-angle">标出倾角</button>
           <button class="pill" id="globe-reset">正面朝东经 0°</button>
+          <button class="pill" id="g3-hemi-ns">南北半球</button>
+          <button class="pill" id="g3-hemi-ew">东西半球</button>
         </div>
       </div>
       <div class="grid">
@@ -636,6 +638,7 @@ body.nokp .kp{display:none;}
         <span class="mark"></span><h2>地球的自转</h2>
         <span class="desc">自西向东转一圈 24 小时，于是有了昼夜交替和时差</span>
         <div class="acts">
+          <button class="pill" id="spin-play">▶ 转一天</button>
           <label class="slider"><span>世界时</span><input id="utc" type="range" min="0" max="24" step="0.5" value="6"><span class="val" id="utc-val">06:00</span></label>
         </div>
       </div>
@@ -1105,7 +1108,7 @@ var S3 = (function () {
     ' float land = 1.0 - water;',
     ' vec2 q = vUv * vec2(64.0, 32.0);',
     ' float terr = sin(q.x * 1.7) * 0.45 + sin(q.y * 2.35 + 1.3) * 0.35 + sin((q.x + q.y) * 0.83) * 0.35;',
-    ' N = normalize(N + land * 0.055 * vec3(sin(q.y * 1.9), cos(q.x * 1.6), 0.35));',
+    ' N = normalize(N + land * 0.10 * vec3(sin(q.y * 1.9), cos(q.x * 1.6), 0.35));',
     ' vec3 L = normalize(sunDir);',
     ' vec3 V = normalize(cameraPosition - vWP);',
     ' float d = dot(N, L);',
@@ -1121,6 +1124,7 @@ var S3 = (function () {
     ' vec3 night = base * vec3(0.016, 0.020, 0.030) + vec3(0.002, 0.003, 0.006);',
     ' vec3 col = mix(dayC, mix(night, base * 1.05, lit), dayNight);',
     ' col += vec3(0.22, 0.28, 0.32) * pow(1.0 - min(abs(d), 1.0), 11.0) * dayNight;',
+    ' col += vec3(1.0, 0.60, 0.28) * pow(1.0 - min(abs(d) * 3.4, 1.0), 6.0) * 0.38 * dayNight;',
     ' vec3 rim = vec3(0.32, 0.52, 0.72) * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 4.0) * (0.16 + 0.42 * clamp(d, 0.0, 1.0));',
     ' col += rim * (0.08 - 0.03 * dayNight);',
     ' float pol = smoothstep(0.452, 0.494, abs(vUv.y - 0.5));',
@@ -1976,6 +1980,23 @@ var S3 = (function () {
         latGroup.add(tl); latLines.push(tl);
       }
 
+      /* 特殊纬线：回归线 / 极圈 + 标签（赤道已加粗） */
+      [[23.5, '北回归线 23.5°N', 0xE2703A, '#E2703A'], [-23.5, '南回归线 23.5°S', 0xE2703A, '#E2703A'],
+       [66.5, '北极圈 66.5°N', 0x7A5FA8, '#7A5FA8'], [-66.5, '南极圈 66.5°S', 0x7A5FA8, '#7A5FA8'],
+       [0, '赤道 0°', 0xD93B33, '#D93B33']].forEach(function (sp) {
+        if (sp[0] !== 0) {
+          var sr = Math.cos(sp[0] * D2R) * 1.007;
+          var ring2 = new THREE.Mesh(new THREE.TorusGeometry(sr, 0.0062, 8, 128),
+            new THREE.MeshBasicMaterial({ color: sp[2], transparent: true, opacity: 0.92 }));
+          ring2.rotation.x = Math.PI / 2;
+          ring2.position.y = Math.sin(sp[0] * D2R) * 1.007;
+          latGroup.add(ring2);
+        }
+        var lb2 = labelSprite(sp[1], { px: 0.025, color: sp[3] });
+        lb2.position.copy(lonLatVec(-90, sp[0], 1.13));
+        latGroup.add(lb2);
+      });
+
       /* 经线圈（每 15°，半圆） */
       var lonGroup = new THREE.Group();
       tilt.add(lonGroup);
@@ -2034,6 +2055,34 @@ var S3 = (function () {
       pin.position.copy(lonLatVec(globeSt.lon, globeSt.lat, 1.004));
       spin.add(pin);
 
+      /* 半球着色壳（南北 / 东西切换，贴合真实分界） */
+      function hemiShell(lon0, lon1, lat0, lat1, color) {
+        var pos = [], idx = [], NL = 48, NT = 24, i, j;
+        for (j = 0; j <= NT; j++) for (i = 0; i <= NL; i++) {
+          var v = lonLatVec(lon0 + (lon1 - lon0) * i / NL, lat0 + (lat1 - lat0) * j / NT, 1.014);
+          pos.push(v.x, v.y, v.z);
+        }
+        for (j = 0; j < NT; j++) for (i = 0; i < NL; i++) {
+          var a = j * (NL + 1) + i, b = a + 1, c = a + NL + 1, d = c + 1;
+          idx.push(a, c, b, b, c, d);
+        }
+        var g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.setIndex(idx);
+        var m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({
+          color: color, transparent: true, opacity: 0.20, depthWrite: false, side: THREE.DoubleSide
+        }));
+        m.renderOrder = 3;
+        return m;
+      }
+      var hemiNS = new THREE.Group(), hemiEW = new THREE.Group();
+      hemiNS.add(hemiShell(-180, 180, 0, 90, 0xE8A33D));
+      hemiNS.add(hemiShell(-180, 180, -90, 0, 0x2E7FB8));
+      hemiEW.add(hemiShell(-20, 160, -90, 90, 0x3FA66A));
+      hemiEW.add(hemiShell(160, 340, -90, 90, 0x8A6FC9));
+      hemiNS.visible = hemiEW.visible = false;
+      spin.add(hemiNS); spin.add(hemiEW);
+
       /* --- 交互 --- */
       var st = { vx: 0, vy: 0, dragging: false };
       var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), self = this;
@@ -2075,6 +2124,9 @@ var S3 = (function () {
       this.latGroup = latGroup; this.lonGroup = lonGroup;
       this.ang = ang; this.angOn = true; this.autoSpin = false;
       this.desk = desk; this.shadow = shadow; this.base = base;
+      this.frameParts = frameParts;
+      this.hemiNS = hemiNS; this.hemiEW = hemiEW;
+      if (this.hemiMode) this.setHemi(this.hemiMode);
       this.baseTop = baseTop; this.baseRing = baseRing;
       this.frameParts = frameParts;
       this.ready = true;
@@ -2095,6 +2147,12 @@ var S3 = (function () {
       this.curView = k;
     },
     setSpin: function (on) { this.autoSpin = !!on; },
+    setHemi: function (mode) {
+      this.hemiMode = (this.hemiMode === mode) ? '' : mode;
+      if (this.hemiNS) this.hemiNS.visible = (this.hemiMode === 'ns');
+      if (this.hemiEW) this.hemiEW.visible = (this.hemiMode === 'ew');
+      return this.hemiMode;
+    },
     setAngle: function (on) { this.angOn = !!on; if (this.ang) this.ang.visible = this.angOn; },
     setStep: function (n) {
       this.step = n;
@@ -2182,6 +2240,21 @@ var S3 = (function () {
         w.sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), rayMat));
       }
 
+      /* 晨昏线：昼夜分界大圆（世界空间固定，地球在其中自转） */
+      var t1 = new THREE.Vector3(0, 1, 0).cross(sunDir).normalize();
+      var t2 = sunDir.clone().cross(t1).normalize();
+      var termPts = [];
+      for (var ti = 0; ti <= 128; ti++) {
+        var ta = ti / 128 * Math.PI * 2;
+        termPts.push(t1.clone().multiplyScalar(Math.cos(ta) * 1.008)
+          .add(t2.clone().multiplyScalar(Math.sin(ta) * 1.008)));
+      }
+      w.sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(termPts),
+        new THREE.LineBasicMaterial({ color: 0xFF9A3D, transparent: true, opacity: 0.85 })));
+      var termLab = labelSprite('晨昏线', { px: 0.028, color: '#FF9A3D' });
+      termLab.position.copy(t2.clone().multiplyScalar(1.16));
+      w.sc.add(termLab);
+
       var CITY4 = [
         { n: '纽约', lon: -74.0, lat: 40.7 },
         { n: '伦敦', lon: -0.1, lat: 51.5 },
@@ -2263,9 +2336,27 @@ var S3 = (function () {
       tilt.rotation.z = -TILT;
       w.sc.add(tilt);
 
-      var earth = makeEarth({ dayNight: 0, bright: 0.90, kind: 'globeC', sun: [0.30, 0.40, 0.86] });
+      var earth = makeEarth({ dayNight: 1, bright: 1.02, kind: 'globeC', gamma: 1, sun: [0.30, 0.40, 0.86] });
       earth.scale.setScalar(EG);
       tilt.add(earth);
+      earth.add(atmosphere({ scale: 1.05, intensity: .30, color: 0x4E7FA8 }));
+
+      /* 赤道 / 回归线 / 极圈：直射点在回归线之间往返、极圈内极昼极夜 */
+      [[0, 0xD93B33], [23.5, 0xE2703A], [-23.5, 0xE2703A], [66.5, 0x9A86C9], [-66.5, 0x9A86C9]]
+        .forEach(function (sp) {
+          var rr2 = Math.cos(sp[0] * D2R) * EG * 1.012;
+          var rg = new THREE.Mesh(new THREE.TorusGeometry(rr2, 0.0075, 8, 96),
+            new THREE.MeshBasicMaterial({ color: sp[1], transparent: true, opacity: 0.9 }));
+          rg.rotation.x = Math.PI / 2;
+          rg.position.y = Math.sin(sp[0] * D2R) * EG * 1.012;
+          tilt.add(rg);
+        });
+      /* 直射纬线圈：随日期在南北回归线之间移动 */
+      var subRing = new THREE.Mesh(new THREE.TorusGeometry(1, 0.011, 8, 96),
+        new THREE.MeshBasicMaterial({ color: 0xFFC24A, transparent: true, opacity: 0.95 }));
+      subRing.rotation.x = Math.PI / 2;
+      tilt.add(subRing);
+      this.subRing = subRing;
 
       var axis = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
         new THREE.Vector3(0, -EG * 1.62, 0), new THREE.Vector3(0, EG * 1.62, 0)]),
@@ -2339,6 +2430,13 @@ var S3 = (function () {
       this.rayGeo.setFromPoints([on,
         P.clone().add(S.clone().multiplyScalar(this.EG * 1.015 + 1.05))]);
       this.earth.material.uniforms.sunDir.value.copy(S);
+      if (this.subRing) {
+        var loc = S.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), 23.5 * D2R);
+        var subLat = Math.asin(Math.max(-1, Math.min(1, loc.y)));
+        var sr3 = Math.cos(subLat) * this.EG * 1.02;
+        this.subRing.scale.set(sr3, sr3, 1);
+        this.subRing.position.y = Math.sin(subLat) * this.EG * 1.02;
+      }
 
       var cam = this.w.cam;
       cam.position.set(Math.sin(orbitSt.yaw) * 7.6, orbitSt.pitch * 6.7, -Math.cos(orbitSt.yaw) * 7.6);
@@ -2661,6 +2759,17 @@ var S3 = (function () {
     if (sc && sc.setAngle) sc.setAngle(false);
   });
 
+  ['ns', 'ew'].forEach(function (mode) {
+    var hb = $('#g3-hemi-' + mode);
+    if (!hb) return;
+    hb.addEventListener('click', function () {
+      var sc = S3.list[3];
+      var cur = sc && sc.setHemi ? sc.setHemi(mode) : '';
+      $('#g3-hemi-ns').classList.toggle('on', cur === 'ns');
+      $('#g3-hemi-ew').classList.toggle('on', cur === 'ew');
+    });
+  });
+
   /* ============================================================
      G4 自转
      ============================================================ */
@@ -2688,7 +2797,26 @@ var S3 = (function () {
         '<span class="st ' + (day ? 'day' : 'night') + '">' + (day ? '白天' : '夜里') + '</span></div>';
     }).join('');
   }
+  var spinTimer = null;
+  function spinPlayStop() {
+    if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+    var pb = $('#spin-play');
+    if (pb) { pb.classList.remove('on'); pb.textContent = '▶ 转一天'; }
+  }
+  var spinPlayBtn = $('#spin-play');
+  if (spinPlayBtn) spinPlayBtn.addEventListener('click', function () {
+    if (spinTimer) { spinPlayStop(); return; }
+    spinPlayBtn.classList.add('on');
+    spinPlayBtn.textContent = '⏸ 暂停';
+    spinTimer = setInterval(function () {
+      utc = (utc + 0.5) % 24;
+      $('#utc').value = utc;
+      S3.spinSt.utc = utc;
+      spinRefresh();
+    }, 160);
+  });
   $('#utc').addEventListener('input', function () {
+    spinPlayStop();
     utc = parseFloat(this.value);
     S3.spinSt.utc = utc;
     spinRefresh();
@@ -2712,7 +2840,10 @@ var S3 = (function () {
     var s0 = null;
     SEASONS.forEach(function (s) { if (Math.abs(((s.deg - deg + 540) % 360) - 180) < 1.2) s0 = s; });
     $('#ro-sub').innerHTML = latText(sub);
-    $('#ro-day').textContent = Math.abs(sub) < 0.6 ? '昼夜等长' : (sub > 0 ? '昼长夜短' : '昼短夜长');
+    var cosH = Math.max(-1, Math.min(1, -Math.tan(40 * D2R) * Math.tan(sub * D2R)));
+    var dayH = (2 * Math.acos(cosH) / D2R / 15).toFixed(1);
+    $('#ro-day').textContent = (Math.abs(sub) < 0.6 ? '昼夜等长' : (sub > 0 ? '昼长夜短' : '昼短夜长'))
+      + ' · 北京昼长约 ' + dayH + ' 小时';
     $('#ro-date').textContent = s0 ? (s0.date + ' · ' + s0.name) : '公转途中';
     $$('#season-btns button').forEach(function (b) {
       b.classList.toggle('on', !!s0 && +b.dataset.season === SEASONS.indexOf(s0));
