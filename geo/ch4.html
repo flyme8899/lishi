@@ -1533,8 +1533,19 @@ var S3 = (function () {
       pos[i * 3] = Math.cos(th) * s * r; pos[i * 3 + 1] = u * r; pos[i * 3 + 2] = Math.sin(th) * s * r;
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    if (!TEX.star) {
+      var scv = document.createElement('canvas'); scv.width = scv.height = 64;
+      var sg = scv.getContext('2d');
+      var srg = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+      srg.addColorStop(0, 'rgba(255,255,255,1)');
+      srg.addColorStop(.35, 'rgba(255,255,255,.8)');
+      srg.addColorStop(1, 'rgba(255,255,255,0)');
+      sg.fillStyle = srg; sg.fillRect(0, 0, 64, 64);
+      TEX.star = new THREE.CanvasTexture(scv);
+    }
     return new THREE.Points(g, new THREE.PointsMaterial({
-      color: 0xCFE6F2, size: 0.09, sizeAttenuation: true, transparent: true, opacity: .85, depthWrite: false
+      color: 0xCFE6F2, size: 0.13, sizeAttenuation: true, map: TEX.star,
+      transparent: true, opacity: .85, depthWrite: false, alphaTest: 0.01
     }));
   }
 
@@ -1661,7 +1672,7 @@ var S3 = (function () {
 
     var grp = new THREE.Group();
     grp.rotation.z = -23.4 * D2R;
-    var mat = new THREE.MeshLambertMaterial({ map: zoneTex(kind) });
+    var mat = new THREE.MeshPhongMaterial({ map: zoneTex(kind), shininess: 16, specular: 0x2A4256 });
     var ball = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 84), mat);
     grp.add(ball);
     ZB[kind] = ball;
@@ -1921,6 +1932,23 @@ var S3 = (function () {
     var hal = new THREE.Mesh(new THREE.SphereGeometry(day ? 0.50 : 0.32, 22, 16),
       new THREE.MeshBasicMaterial({ color: day ? 0xFFC266 : 0xC7DEF0, transparent: true, opacity: day ? .16 : .14, blending: THREE.AdditiveBlending, depthWrite: false }));
     hal.position.copy(orb.position); stage.add(hal);
+    if (!TEX.orbGlow) {
+      var ocv = document.createElement('canvas'); ocv.width = ocv.height = 256;
+      var og2 = ocv.getContext('2d');
+      var org = og2.createRadialGradient(128, 128, 0, 128, 128, 128);
+      org.addColorStop(0, 'rgba(255,255,255,.95)');
+      org.addColorStop(.25, 'rgba(255,255,255,.42)');
+      org.addColorStop(.6, 'rgba(255,255,255,.12)');
+      org.addColorStop(1, 'rgba(255,255,255,0)');
+      og2.fillStyle = org; og2.fillRect(0, 0, 256, 256);
+      TEX.orbGlow = new THREE.CanvasTexture(ocv);
+    }
+    var orbGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: TEX.orbGlow, color: day ? 0xFFBE5A : 0xB9D6EE, transparent: true,
+      opacity: day ? 0.85 : 0.55, blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    orbGlow.scale.set(day ? 1.9 : 1.15, day ? 1.9 : 1.15, 1);
+    orbGlow.position.copy(orb.position); stage.add(orbGlow);
 
     /* 远处小岛 */
     var isl = new THREE.Group();
@@ -2154,7 +2182,12 @@ var S3 = (function () {
         if (e < 3100) c.lerp(cMoist, mo * 0.56);
         if (e < 6800) c.lerp(ar > 0.5 ? cArid2 : cArid, ar * 0.95);
         if (e > 3000 && slope > 0.42 && ar < 0.35) c.lerp(cR, Math.min(0.5, (slope - 0.42) * 1.2) * (1 - ar));
+        /* 陡壁雪盖不住：高海拔陡坡露岩，缓坡积雪/冰川 */
+        if (e > 4600 && slope > 0.34) c.lerp(cR2, Math.min(0.65, (slope - 0.34) * 1.6));
+        if (e > 5600 && slope <= 0.34) c.lerp(cS, 0.55);
         var sh = 0.94 + (Math.sin(i2 * 12.9 + j2 * 4.7) * 0.5 + 0.5) * 0.09;
+        var lapE = (eh(i2 + 1, j2) + eh(i2 - 1, j2) + eh(i2, j2 + 1) + eh(i2, j2 - 1)) / 4 - e;
+        sh *= Math.max(0.86, 1 - Math.max(0, lapE) / 2600); /* 谷地遮蔽 */
         if (ar > 0.15) sh -= (Math.sin(i2 * 3.1 + j2 * 7.3) * 0.5 + 0.5) * 0.10 * ar;
         col[idx * 3] = c.r * sh; col[idx * 3 + 1] = c.g * sh; col[idx * 3 + 2] = c.b * sh;
       }
@@ -2167,17 +2200,26 @@ var S3 = (function () {
 
     function skirt(list) {
       var verts = [], idxs = [], cols = [];
-      var cTop = new THREE.Color(0x8E7A52), cMid = new THREE.Color(0xB29B6E), cLow = new THREE.Color(0x7E6A4E);
+      /* 岩层剖面：自地表向下五层，层界随地形起伏微弯 */
+      var strata = [0x8E7A52, 0xB29B6E, 0x9A7E58, 0xC0A87C, 0x7E6A4E]
+        .map(function (h) { return new THREE.Color(h); });
+      var ROWS = strata.length;
       list.forEach(function (p, k) {
-        var band = (Math.sin(k * 0.75) * 0.5 + 0.5) * 0.10;
-        verts.push(p.x, p.y, p.z, p.x, BASE, p.z);
-        var ct = cTop.clone().lerp(cMid, band);
-        var cb = cLow.clone().lerp(cMid, band * 0.6);
-        cols.push(ct.r, ct.g, ct.b, cb.r, cb.g, cb.b);
+        var wob = Math.sin(k * 0.55) * 0.012;
+        for (var r2 = 0; r2 < ROWS; r2++) {
+          var t = r2 / (ROWS - 1);
+          var yy = p.y + (BASE - p.y) * Math.pow(t, 0.92) + (r2 > 0 && r2 < ROWS - 1 ? wob : 0);
+          verts.push(p.x, yy, p.z);
+          var cc = strata[r2];
+          var band = 0.96 + (Math.sin(k * 1.7 + r2 * 2.3) * 0.5 + 0.5) * 0.07;
+          cols.push(cc.r * band, cc.g * band, cc.b * band);
+        }
       });
       for (var m = 0; m < list.length - 1; m++) {
-        var a = m * 2, b = m * 2 + 1, c2 = m * 2 + 2, d2 = m * 2 + 3;
-        idxs.push(a, b, c2, b, d2, c2);
+        for (var r3 = 0; r3 < ROWS - 1; r3++) {
+          var a = m * ROWS + r3, b = a + 1, c2 = (m + 1) * ROWS + r3, d2 = c2 + 1;
+          idxs.push(a, b, c2, b, d2, c2);
+        }
       }
       var g2 = new THREE.BufferGeometry();
       g2.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
@@ -2205,8 +2247,29 @@ var S3 = (function () {
       sCol[si * 3] = cc.r; sCol[si * 3 + 1] = cc.g; sCol[si * 3 + 2] = cc.b;
     }
     seaGeo.setAttribute('color', new THREE.BufferAttribute(sCol, 3));
-    var sea = new THREE.Mesh(seaGeo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+    var sea = new THREE.Mesh(seaGeo, new THREE.MeshPhongMaterial({
+      vertexColors: true, shininess: 120, specular: 0xD8F2FA
+    }));
     sea.position.set(-1.58 - SW / 2, 0.086, 0); pivot.add(sea);
+    /* 海面波光：横向碎光条纹，帧内缓慢滚动 */
+    var wvCv = document.createElement('canvas'); wvCv.width = 256; wvCv.height = 256;
+    var wvg = wvCv.getContext('2d'), wvr = rndGen(64);
+    for (var wl2 = 0; wl2 < 110; wl2++) {
+      var wy2 = wvr() * 256, wx3 = wvr() * 256, len2 = 14 + wvr() * 64;
+      wvg.strokeStyle = 'rgba(255,255,255,' + (0.05 + wvr() * 0.20).toFixed(3) + ')';
+      wvg.lineWidth = 0.8 + wvr() * 1.7;
+      wvg.beginPath(); wvg.moveTo(wx3, wy2); wvg.lineTo(wx3 + len2, wy2 + (wvr() - 0.5) * 2); wvg.stroke();
+    }
+    var wvTex2 = new THREE.CanvasTexture(wvCv);
+    wvTex2.wrapS = wvTex2.wrapT = THREE.RepeatWrapping; wvTex2.repeat.set(2.2, 2.0);
+    var ripple2 = new THREE.Mesh(new THREE.PlaneGeometry(SW, D),
+      new THREE.MeshBasicMaterial({
+        map: wvTex2, transparent: true, opacity: 0.40,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      }));
+    ripple2.rotation.x = -Math.PI / 2;
+    ripple2.position.set(-1.58 - SW / 2, 0.094, 0);
+    pivot.add(ripple2);
     var wr = rndGen(31), wvPts = [];
     for (var wt = 0; wt < 240 && wvPts.length < 78; wt++) {
       var wx2 = -W / 2 - 1.15 + wr() * 1.55, wz2 = -D / 2 + 0.10 + wr() * (D - 0.20), wl = 0.09 + wr() * 0.15;
@@ -2311,7 +2374,10 @@ var S3 = (function () {
       var gp = new THREE.Group();
       var s0 = 0.21 + rnd() * 0.10;
       for (var pl = 0; pl < 3; pl++) {
-        var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: cTex, transparent: true, opacity: pl === 0 ? 0.94 : 0.66, depthWrite: false }));
+        var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: cTex, transparent: true, opacity: pl === 0 ? 0.94 : 0.66, depthWrite: false,
+          color: pl === 1 ? 0xFFFFFF : 0xC9D6E2 /* 云底灰蓝、云顶亮白 */
+        }));
         sp.position.set((pl - 1) * s0 * 0.55, (pl === 1 ? 0.10 : 0) * s0, (pl - 1) * 0.05);
         sp.scale.set(s0 * (pl === 1 ? 1.0 : 0.74), s0 * (pl === 1 ? 0.68 : 0.52), 1);
         sp.userData.op = pl === 0 ? 0.94 : 0.66;
@@ -2358,6 +2424,39 @@ var S3 = (function () {
       return Math.max(0, Math.min(1, (h - 20) / 80));
     }
 
+    /* 迎风坡针叶林：湿润坡面密、近雪线稀，背风坡不种（干旱对照） */
+    (function () {
+      if (!THREE.InstancedMesh) return;
+      var trnd = rndGen(20261215), spots = [], guard = 0;
+      while (spots.length < 640 && guard++ < 9000) {
+        var tx2 = crestX - 2.55 + trnd() * 2.30;
+        var tz2 = -D / 2 + 0.06 + trnd() * (D - 0.12);
+        var th = hAtWorld(tx2, tz2);
+        if (th < 0.055 || th > 0.42) continue;
+        if (th > 0.32 && trnd() < (th - 0.32) / 0.12) continue;
+        var sl = Math.abs(hAtWorld(tx2 + 0.05, tz2) - hAtWorld(tx2 - 0.05, tz2)) / 0.10;
+        if (sl > 1.15) continue;
+        spots.push([tx2, th, tz2, 0.65 + trnd() * 0.7, trnd()]);
+      }
+      var canopy = new THREE.InstancedMesh(
+        new THREE.ConeGeometry(0.030, 0.105, 7),
+        new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), spots.length);
+      var m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(),
+        eu4 = new THREE.Euler(), v4 = new THREE.Vector3(), s4 = new THREE.Vector3(),
+        c4 = new THREE.Color();
+      spots.forEach(function (p, i) {
+        eu4.set(0, p[4] * 6.28, 0); q4.setFromEuler(eu4);
+        s4.set(p[3], p[3] * (0.9 + p[4] * 0.4), p[3]);
+        v4.set(p[0], p[1] + 0.048 * s4.y, p[2]);
+        m4.compose(v4, q4, s4); canopy.setMatrixAt(i, m4);
+        c4.setHSL(0.32 + p[4] * 0.04, 0.44, 0.22 + p[4] * 0.09);
+        canopy.setColorAt(i, c4);
+      });
+      canopy.instanceMatrix.needsUpdate = true;
+      if (canopy.instanceColor) canopy.instanceColor.needsUpdate = true;
+      pivot.add(canopy);
+    })();
+
     var lsc = Math.max(0.68, Math.min(1, cv.clientWidth / 1180));
     function lab(tx, fg, bg, x, y, z) {
       var s2 = textSprite(tx, fg, bg); s2.position.set(x, y, z); s2.scale.multiplyScalar(lsc); pivot.add(s2); return s2;
@@ -2385,6 +2484,8 @@ var S3 = (function () {
         this.pivot.rotation.x = s.pitch;
 
         var hn = humNorm();
+        wvTex2.offset.x = (t * 0.014) % 1;
+        wvTex2.offset.y = Math.sin(t * 0.10) * 0.015;
         for (var fm = 0; fm < flowMats.length; fm++) {
           flowMats[fm].offset.x -= dt * (0.52 + fm * 0.015) * (0.55 + 0.85 * hn);
         }

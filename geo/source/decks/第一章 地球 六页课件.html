@@ -1106,27 +1106,30 @@ var S3 = (function () {
     ' vec3 N = normalize(vN);',
     ' float water = smoothstep(0.015, 0.16, base.b - base.r);',
     ' float land = 1.0 - water;',
-    ' vec2 q = vUv * vec2(64.0, 32.0);',
-    ' float terr = sin(q.x * 1.7) * 0.45 + sin(q.y * 2.35 + 1.3) * 0.35 + sin((q.x + q.y) * 0.83) * 0.35;',
-    ' N = normalize(N + land * 0.10 * vec3(sin(q.y * 1.9), cos(q.x * 1.6), 0.35));',
+    ' float tn = h21(floor(vUv * vec2(360.0, 180.0))) - 0.5;',
+    ' float tn2 = h21(floor(vUv * vec2(90.0, 45.0)) + 7.0) - 0.5;',
+    ' N = normalize(N + land * vec3(tn * 0.14 + tn2 * 0.10, tn2 * 0.14 - tn * 0.06, 0.0));',
     ' vec3 L = normalize(sunDir);',
     ' vec3 V = normalize(cameraPosition - vWP);',
     ' float d = dot(N, L);',
     ' float lit = smoothstep(-0.22, 0.20, d);',
     ' vec3 dayC = base * mix(0.94 + 0.58 * clamp(d, 0.0, 1.0), 1.04, flatU);',
-    ' float spec = 0.0;   /* 教学插图不使用镜面高光 */',
-    ' dayC += vec3(0.0);',
+    ' vec3 Hv = normalize(L + V);',
+    ' float spec = pow(max(dot(N, Hv), 0.0), 90.0) * water * clamp(d, 0.0, 1.0);',
+    ' dayC += vec3(0.55, 0.68, 0.78) * spec * mix(0.50, 0.14, flatU);',
     ' float term = smoothstep(-0.52, 0.06, d) * (1.0 - smoothstep(0.06, 0.58, d));',
     ' dayC = mix(dayC, dayC * vec3(1.12, 1.01, 0.90), term * 0.28 * dayNight);',
-    ' float grid = h21(floor(vUv * vec2(150.0, 76.0)));',
+    ' float grid = h21(floor(vUv * vec2(420.0, 210.0)));',
+    ' float grid2 = h21(floor(vUv * vec2(90.0, 45.0)) + 3.0);',
     ' float latBand = 1.0 - smoothstep(0.60, 0.72, abs(vUv.y - 0.5) * 2.0);',
-    ' float city = smoothstep(0.93, 1.0, grid) * land * latBand * smoothstep(0.42, 0.02, d);',
+    ' float city = smoothstep(0.955, 1.0, grid) * smoothstep(0.45, 0.85, grid2) * land * latBand * smoothstep(0.42, 0.02, d);',
     ' vec3 night = base * vec3(0.016, 0.020, 0.030) + vec3(0.002, 0.003, 0.006);',
     ' vec3 col = mix(dayC, mix(night, base * 1.05, lit), dayNight);',
+    ' col += vec3(1.0, 0.72, 0.38) * city * 0.60 * dayNight;',
     ' col += vec3(0.22, 0.28, 0.32) * pow(1.0 - min(abs(d), 1.0), 11.0) * dayNight;',
     ' col += vec3(1.0, 0.60, 0.28) * pow(1.0 - min(abs(d) * 3.4, 1.0), 6.0) * 0.38 * dayNight;',
     ' vec3 rim = vec3(0.32, 0.52, 0.72) * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 4.0) * (0.16 + 0.42 * clamp(d, 0.0, 1.0));',
-    ' col += rim * (0.08 - 0.03 * dayNight);',
+    ' col += rim * (0.08 + 0.10 * flatU - 0.03 * dayNight);',
     ' float pol = smoothstep(0.452, 0.494, abs(vUv.y - 0.5));',
     ' float nIce = h21(floor(vUv * vec2(520.0, 260.0)));',
     ' vec3 iceC = vec3(0.50, 0.61, 0.74) * (0.80 + 0.42 * nIce);',
@@ -1248,7 +1251,7 @@ var S3 = (function () {
     o = o || {};
     var mat = new THREE.ShaderMaterial({
       uniforms: {
-        map: { value: realCloud || cloudTex() },
+        map: { value: cloudTex() },
         sunDir: { value: new THREE.Vector3(1, 0.25, 0.4).normalize() },
         opacity: { value: o.opacity || 0.62 }
       },
@@ -1258,12 +1261,17 @@ var S3 = (function () {
         'varying vec2 vUv; varying vec3 vN;',
         'void main(){',
         ' vec4 t = texture2D(map, vUv);',
+        ' float lum = dot(t.rgb, vec3(0.3333));',
+        ' float cov = t.a >= 0.999 ? lum : t.a;',
         ' float d = dot(normalize(vN), normalize(sunDir));',
         ' float lit = smoothstep(-0.22, 0.20, d);',
-        ' vec3 c = mix(vec3(0.030,0.045,0.070), vec3(1.0), lit);',
+        ' float dens = smoothstep(0.20, 0.95, cov);',
+        ' vec3 c = mix(vec3(0.030,0.045,0.070), mix(vec3(0.80,0.85,0.92), vec3(1.03), dens), lit);',
+        ' float term2 = smoothstep(-0.25, 0.05, d) * (1.0 - smoothstep(0.05, 0.45, d));',
+        ' c = mix(c, vec3(1.0, 0.72, 0.52), term2 * 0.32);',
         /* 经度接缝处淡出，避免球面被压缩成一条竖纹 */
         ' float seam = smoothstep(0.0, 0.010, vUv.x) * (1.0 - smoothstep(0.990, 1.0, vUv.x));',
-        ' float a = smoothstep(0.26, 0.66, t.a) * opacity * seam * (0.18 + 0.82 * lit);',
+        ' float a = smoothstep(0.18, 0.62, cov) * opacity * seam * (0.18 + 0.82 * lit);',
         ' gl_FragColor = vec4(c, a);',
         '}'
       ].join('\n'),
@@ -1325,22 +1333,74 @@ var S3 = (function () {
     }
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    if (!TEXC.star) {
+      var scv = document.createElement('canvas'); scv.width = scv.height = 64;
+      var sg = scv.getContext('2d');
+      var srg = sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+      srg.addColorStop(0, 'rgba(255,255,255,1)');
+      srg.addColorStop(.35, 'rgba(255,255,255,.85)');
+      srg.addColorStop(1, 'rgba(255,255,255,0)');
+      sg.fillStyle = srg; sg.fillRect(0, 0, 64, 64);
+      TEXC.star = new THREE.CanvasTexture(scv);
+    }
     return new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 0.055, sizeAttenuation: true, vertexColors: true,
-      transparent: true, opacity: .95, depthWrite: false
+      size: 0.075, sizeAttenuation: true, vertexColors: true, map: TEXC.star,
+      transparent: true, opacity: .95, depthWrite: false, alphaTest: 0.01
     }));
   }
 
+  function sunTex() {
+    if (TEXC.sun) return TEXC.sun;
+    var W = 512, H = 256, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'), rnd = rndGen(733);
+    g.fillStyle = '#FF9A3C'; g.fillRect(0, 0, W, H);
+    for (var i = 0; i < 2600; i++) {
+      var x = rnd() * W, y = rnd() * H, rr = 2 + rnd() * 7;
+      g.fillStyle = rnd() > .5 ? 'rgba(255,214,140,.20)' : 'rgba(232,110,28,.20)';
+      g.beginPath(); g.arc(x, y, rr, 0, 6.284); g.fill();
+    }
+    for (var k = 0; k < 7; k++) { /* 太阳黑子 */
+      var sx = rnd() * W, sy = H * (0.3 + rnd() * 0.4), sr = 3 + rnd() * 6;
+      var srg = g.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.2);
+      srg.addColorStop(0, 'rgba(120,52,16,.85)');
+      srg.addColorStop(.45, 'rgba(160,74,22,.45)');
+      srg.addColorStop(1, 'rgba(160,74,22,0)');
+      g.fillStyle = srg; g.beginPath(); g.arc(sx, sy, sr * 2.2, 0, 6.284); g.fill();
+    }
+    var t = new THREE.CanvasTexture(cv);
+    if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = THREE.RepeatWrapping;
+    TEXC.sun = t;
+    return t;
+  }
   function sunMesh(r) {
     var g = new THREE.Group();
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32),
-      new THREE.MeshBasicMaterial({ color: 0xFF7C24 })));
+    var sunMat = new THREE.ShaderMaterial({
+      uniforms: { map: { value: sunTex() } },
+      vertexShader: 'varying vec2 vUv; varying vec3 vN;' +
+        'void main(){ vUv = uv; vN = normalize(normalMatrix * normal);' +
+        ' gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; varying vec2 vUv; varying vec3 vN;' +
+        'void main(){ vec3 base = texture2D(map, vUv).rgb;' +
+        ' float mu = clamp(vN.z, 0.0, 1.0);' +
+        ' vec3 col = base * (0.48 + 0.72 * pow(mu, 0.55));' +
+        ' col = mix(vec3(0.92, 0.36, 0.10), col, smoothstep(0.0, 0.42, mu));' +
+        ' gl_FragColor = vec4(col, 1.0); }'
+    });
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), sunMat));
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glowTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
       depthTest: false, alphaTest: 0.004
     }));
     sp.scale.set(r * 4.2, r * 4.2, 1);
     g.add(sp);
+    var sp2 = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
+      depthTest: false, opacity: 0.35
+    }));
+    sp2.scale.set(r * 8.5, r * 8.5, 1);
+    g.add(sp2);
     return g;
   }
 
@@ -1511,9 +1571,12 @@ var S3 = (function () {
       w.cam.position.set(0, 8.70, 9.30);
       w.cam.lookAt(0, 0, 0);
       w.sc.add(sunMesh(0.27));
+      var sunLight = new THREE.PointLight(0xFFF2DD, 1.25, 0, 0);
+      w.sc.add(sunLight);
+      w.sc.add(new THREE.AmbientLight(0xBFD4E6, 0.34));
       var starT = starField(800, 26);
       w.sc.add(starT);
-      var ringMat = new THREE.LineBasicMaterial({ color: 0xA8D2E4, transparent: true, opacity: .5 });
+      var ringMat = new THREE.LineBasicMaterial({ color: 0xA8D2E4, transparent: true, opacity: .42 });
       var dots = [];
       var belt = [];
       PL.forEach(function (p, i) {
@@ -1526,13 +1589,13 @@ var S3 = (function () {
         w.sc.add(line);
         var mat;
         if (p.n === '地球') {
-          mat = new THREE.MeshBasicMaterial({ map: realEarth || worldTex('plain') });
+          mat = new THREE.MeshPhongMaterial({ map: realEarth || worldTex('plain'), shininess: 18, specular: 0x33526B });
         } else if (p.n === '水星' || p.n === '金星' || p.n === '火星' || p.n === '木星' || p.n === '土星') {
           var key = p.n === '水星' ? 'mercury' : p.n === '金星' ? 'venus'
             : p.n === '火星' ? 'mars' : p.n === '木星' ? 'jupiter' : 'saturn';
-          mat = new THREE.MeshBasicMaterial({ map: planetTex(key) });
+          mat = new THREE.MeshPhongMaterial({ map: planetTex(key), shininess: 6, specular: 0x1A1A1A });
         } else {
-          mat = new THREE.MeshBasicMaterial({ color: p.c });
+          mat = new THREE.MeshPhongMaterial({ color: p.c, shininess: 10, specular: 0x223038 });
         }
         if (p.n === '地球' || p.n === '水星' || p.n === '金星' || p.n === '火星' ||
             p.n === '木星' || p.n === '土星') {
@@ -1546,16 +1609,31 @@ var S3 = (function () {
         grp.add(lb);
         p.mesh = m; p.grp = grp; p.label = lb;
         if (p.n === '土星') {
-          [[1.30, 1.95, 0.34], [2.02, 2.42, 0.22]].forEach(function (rr) {
-            var ring = new THREE.Mesh(
-              new THREE.RingGeometry(p.R * rr[0], p.R * rr[1], 96, 1),
-              new THREE.MeshBasicMaterial({
-                color: 0xE8D9B2, transparent: true, opacity: rr[2],
-                side: THREE.DoubleSide, depthWrite: false
-              }));
-            ring.rotation.x = Math.PI / 2 - 0.42;
-            grp.add(ring);
-          });
+          if (!TEXC.saturnRing) {
+            var rcv = document.createElement('canvas'); rcv.width = rcv.height = 256;
+            var rg2 = rcv.getContext('2d'), rrnd = rndGen(41);
+            for (var ri = 0; ri < 90; ri++) {
+              var rad = 66 + ri * 0.68;               /* 内径 1.24R → 外径 2.42R 的映射 */
+              var gap = (rad > 104 && rad < 112) ? 0.06 : 1;   /* 卡西尼缝 */
+              var fade = Math.min(1, (rad - 62) / 10) * Math.min(1, (130 - rad) / 8);
+              rg2.strokeStyle = 'rgba(' + (216 + rrnd() * 30 | 0) + ',' +
+                (196 + rrnd() * 26 | 0) + ',' + (152 + rrnd() * 30 | 0) + ',' +
+                (0.16 + rrnd() * 0.34) * gap * Math.max(0, fade) + ')';
+              rg2.lineWidth = 1.1;
+              rg2.beginPath(); rg2.arc(128, 128, rad, 0, 6.284); rg2.stroke();
+            }
+            TEXC.saturnRing = new THREE.CanvasTexture(rcv);
+            if ('colorSpace' in TEXC.saturnRing) TEXC.saturnRing.colorSpace = THREE.SRGBColorSpace;
+          }
+          var ring = new THREE.Mesh(
+            new THREE.RingGeometry(p.R * 1.24, p.R * 2.42, 128, 1),
+            new THREE.MeshBasicMaterial({
+              map: TEXC.saturnRing, transparent: true,
+              side: THREE.DoubleSide, depthWrite: false
+            }));
+          ring.rotation.x = Math.PI / 2 - 0.42;
+          grp.add(ring);
+          p.ring = ring;
         }
         dots.push(m);
         if (p.n === '地球') {
@@ -1612,6 +1690,7 @@ var S3 = (function () {
         p.mesh.rotation.y += p.spin * dt * 0.5;
         var sc = (i === solar.pick) ? 1.35 : 1;
         p.mesh.scale.setScalar(sc + (p.mesh.scale.x - sc) * 0.86);
+        if (p.ring) p.ring.scale.setScalar(p.mesh.scale.x);
       });
       w.r.render(w.sc, w.cam);
     }
@@ -1675,12 +1754,14 @@ var S3 = (function () {
         ' float n = h21(floor(vP * 190.0));',
         ' float n2 = h21(floor(vP * 46.0));',
         /* 内核：暗红实心，中心稍亮 */
-        ' vec3 c = mix(vec3(0.62, 0.16, 0.13), vec3(0.80, 0.24, 0.18), smoothstep(0.0, 0.19, r));',
+        ' vec3 c = mix(vec3(0.98, 0.42, 0.22), vec3(0.80, 0.24, 0.18), smoothstep(0.0, 0.19, r));',
         /* 外核：橙 */
         ' c = mix(c, vec3(0.86, 0.46, 0.17), smoothstep(0.175, 0.20, r));',
         ' c = mix(c, vec3(0.80, 0.40, 0.15), smoothstep(0.30, 0.55, r));',
         /* 地幔：棕，带颗粒 */
         ' c = mix(c, vec3(0.60, 0.38, 0.21), smoothstep(0.545, 0.575, r));',
+        ' float sw = sin(vP.x * 14.0 + sin(vP.y * 11.0) * 2.2) * sin(vP.y * 13.0 - sin(vP.x * 9.0) * 2.0);',
+        ' c += vec3(0.055, 0.022, -0.008) * sw * smoothstep(0.55, 0.66, r) * (1.0 - smoothstep(0.88, 0.97, r));',
         ' c = mix(c, vec3(0.53, 0.33, 0.19), smoothstep(0.60, 0.96, r));',
         /* 地壳：深褐薄层 */
         ' c = mix(c, vec3(0.33, 0.22, 0.14), smoothstep(0.965, 0.985, r));',
@@ -1934,8 +2015,21 @@ var S3 = (function () {
       /* 半圆支架（子午圈）：保持竖直，使支架底端正好落在底座中心 */
       var ring = new THREE.Mesh(new THREE.TorusGeometry(1.17, 0.030, 16, 128), metalMat);
       tilt.add(ring);
+      /* 子午圈纬度刻度：每 10° 一刻、每 30° 加长，贴在支架正面 */
+      var tickGrp = new THREE.Group();
+      var tickMat = new THREE.MeshBasicMaterial({ color: 0x4A3620 });
+      for (var td = -170; td <= 180; td += 10) {
+        var major = (td % 30 === 0);
+        var tick = new THREE.Mesh(
+          new THREE.BoxGeometry(0.011, major ? 0.082 : 0.048, 0.012), tickMat);
+        var ta = td * D2R;
+        tick.position.set(Math.sin(ta) * 1.17, Math.cos(ta) * 1.17, 0.030);
+        tick.rotation.z = -ta;
+        tickGrp.add(tick);
+      }
+      tilt.add(tickGrp);
       /* 框架类构件（子午圈、轴座、地轴、轴帽）：俯视极地时整体隐藏 */
-      var frameParts = [ring]; if (pillar) frameParts.push(pillar);
+      var frameParts = [ring, tickGrp]; if (pillar) frameParts.push(pillar);
       /* 支架轴座 */
       [-1, 1].forEach(function (sg) {
         var seat = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.10, 20), darkMat);
@@ -2339,6 +2433,9 @@ var S3 = (function () {
       var earth = makeEarth({ dayNight: 1, bright: 1.02, kind: 'globeC', gamma: 1, sun: [0.30, 0.40, 0.86] });
       earth.scale.setScalar(EG);
       tilt.add(earth);
+      var ocl = makeCloud({ opacity: 0.34 });
+      earth.add(ocl);
+      this.clouds = ocl;
       earth.add(atmosphere({ scale: 1.05, intensity: .30, color: 0x4E7FA8 }));
 
       /* 赤道 / 回归线 / 极圈：直射点在回归线之间往返、极圈内极昼极夜 */
@@ -2430,6 +2527,7 @@ var S3 = (function () {
       this.rayGeo.setFromPoints([on,
         P.clone().add(S.clone().multiplyScalar(this.EG * 1.015 + 1.05))]);
       this.earth.material.uniforms.sunDir.value.copy(S);
+      if (this.clouds) this.clouds.material.uniforms.sunDir.value.copy(S);
       if (this.subRing) {
         var loc = S.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), 23.5 * D2R);
         var subLat = Math.asin(Math.max(-1, Math.min(1, loc.y)));
@@ -2508,7 +2606,7 @@ var S3 = (function () {
         if (!o.isMesh || !o.material || !o.material.uniforms) return;
         var u = o.material.uniforms;
         if (o.userData.texKind && realEarth && /globe/.test(o.userData.texKind)) u.map.value = realEarth;
-        else if (o.userData.isCloud && realCloud) u.map.value = realCloud;
+        /* 云层资产为纯白图，套上只会形成均匀白雾，故云层始终用程序化云纹理 */
       });
     });
   }

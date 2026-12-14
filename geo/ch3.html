@@ -500,6 +500,9 @@ body.nokp .kp{display:none;}
 #plate-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease;}
 #plate-overlay .plate-lab{font-size:5px;font-weight:800;fill:#5A3A12;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:1.1px;letter-spacing:.3px;}
 #plate-overlay .plate-mark{font-size:4.4px;font-weight:700;paint-order:stroke;stroke:rgba(255,255,255,.94);stroke-width:1px;}
+#plate-overlay .plate-bounds path{fill:none;stroke:rgba(122,72,20,.72);stroke-width:.75;stroke-linejoin:round;stroke-linecap:round;}
+#plate-overlay .plate-bounds-halo path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;}
+#plate-overlay .plate-arrow{fill:none;stroke:rgba(160,64,24,.85);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;}
 #hemi-ro{position:absolute;right:12px;bottom:10px;max-width:62%;font-size:12px;line-height:1.5;color:#0F3F58;
   background:rgba(255,255,255,.92);border-radius:8px;padding:7px 11px;box-shadow:0 2px 10px rgba(16,45,60,.14);}
 #hemi-ro b{color:#0C6288;}
@@ -845,7 +848,7 @@ body.nokp .kp{display:none;}
       <div class="grid">
         <section class="card">
           <div class="card-h"><span class="tag blue">第五节</span><h3 id="drift-title">大陆在漂移<small>看七大洲怎么从一块分开</small></h3></div>
-          <div class="view" id="drift-view"><canvas class="geo-canvas" id="geo-canvas"></canvas><div class="map-stack" id="drift-map"><img class="map-layer" src="assets/eadd9aa771af.jpg" alt="" draggable="false"><img class="drift-layer" data-cont="antarctica" src="assets/378e73443c19.png" alt="" draggable="false"><img class="drift-layer" data-cont="asia" src="assets/643bae5531f6.png" alt="" draggable="false"><img class="drift-layer" data-cont="africa" src="assets/8bfba34a5900.png" alt="" draggable="false"><img class="drift-layer" data-cont="europe" src="assets/72b33e77e021.png" alt="" draggable="false"><img class="drift-layer" data-cont="namerica" src="assets/ea2016653dba.png" alt="" draggable="false"><img class="drift-layer" data-cont="samerica" src="assets/d05fc06e2b48.png" alt="" draggable="false"><img class="drift-layer" data-cont="oceania" src="assets/4702bd833bad.png" alt="" draggable="false"><svg id="plate-overlay" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><text class="plate-lab" x="265" y="38" text-anchor="middle">亚欧板块</text><text class="plate-lab" x="200" y="102" text-anchor="middle">非洲板块</text><text class="plate-lab" x="268" y="120" text-anchor="middle">印度洋板块</text><text class="plate-lab" x="28" y="108" text-anchor="middle">太平洋板块</text><text class="plate-lab" x="82" y="62" text-anchor="middle">美洲板块</text><text class="plate-lab" x="180" y="170" text-anchor="middle">南极洲板块</text><circle cx="264" cy="62" r="1.7" fill="#C9402C" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="268" y="59" text-anchor="start" fill="#C9402C">▲ 喜马拉雅 · 碰撞挤压</text><circle cx="220" cy="71" r="1.7" fill="#0C6288" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="224" y="73" text-anchor="start" fill="#0C6288">红海 · 张裂扩张</text><circle cx="217" cy="93" r="1.7" fill="#0C6288" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="221" y="97" text-anchor="start" fill="#0C6288">东非大裂谷 · 张裂</text><circle cx="196" cy="54" r="1.7" fill="#C9402C" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="196" y="50" text-anchor="middle" fill="#C9402C">地中海 · 挤压缩小</text></svg><div class="drift-tag" id="drift-tag"><span data-s="0" class="on">2 亿年前</span><span data-s="1">1 亿年前</span><span data-s="2">现在</span></div><div class="drift-cap" id="drift-cap">2 亿年前：各大洲连在一起，组成一块泛大陆</div></div></div>
+          <div class="view" id="drift-view"><canvas class="geo-canvas" id="geo-canvas"></canvas><div class="map-stack" id="drift-map"><img class="map-layer" src="assets/eadd9aa771af.jpg" alt="" draggable="false"><img class="drift-layer" data-cont="antarctica" src="assets/378e73443c19.png" alt="" draggable="false"><img class="drift-layer" data-cont="asia" src="assets/643bae5531f6.png" alt="" draggable="false"><img class="drift-layer" data-cont="africa" src="assets/8bfba34a5900.png" alt="" draggable="false"><img class="drift-layer" data-cont="europe" src="assets/72b33e77e021.png" alt="" draggable="false"><img class="drift-layer" data-cont="namerica" src="assets/ea2016653dba.png" alt="" draggable="false"><img class="drift-layer" data-cont="samerica" src="assets/d05fc06e2b48.png" alt="" draggable="false"><img class="drift-layer" data-cont="oceania" src="assets/4702bd833bad.png" alt="" draggable="false"><svg id="plate-overlay" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="plate-bounds-halo"><path d="M340,35 L358,38"/><path d="M2,37 L15,32 L30,30 L45,38 L52,48 L56,55"/><path d="M322,45 L321,52 L318,58 L313,64 L310,72 L308,82 L312,90 L322,94 L332,98 L345,104 L355,114 L359,124"/><path d="M358,128 L352,135 L347,136"/><path d="M70,67 L74,78 L76,88 L72,102 L68,116 L66,130 L60,142 L45,150"/><path d="M160,18 L163,32 L156,46 L151,60 L156,74 L164,88 L167,104 L167,120 L165,136 L162,148"/><path d="M174,54 L186,52 L196,52 L206,54 L216,53 L224,52"/><path d="M224,52 L234,54 L244,55 L254,54 L264,60 L272,62 L277,64 L276,72 L274,80 L272,88 L280,96 L292,101 L304,102 L316,96 L328,98"/><path d="M218,66 L220,74 L222,80 L219,88 L216,98 L215,108 L216,118"/><path d="M210,128 L228,126 L242,124 L258,130 L274,136 L292,140 L310,142 L328,145 L344,148"/><path d="M300,18 L320,20 L338,22 L355,24"/><path d="M5,24 L20,22"/><path d="M55,55 L62,57 L68,61 L72,66"/><path d="M100,82 L104,92 L106,104 L108,116 L107,128 L106,138"/></g><g class="plate-bounds"><path d="M340,35 L358,38"/><path d="M2,37 L15,32 L30,30 L45,38 L52,48 L56,55"/><path d="M322,45 L321,52 L318,58 L313,64 L310,72 L308,82 L312,90 L322,94 L332,98 L345,104 L355,114 L359,124"/><path d="M358,128 L352,135 L347,136"/><path d="M70,67 L74,78 L76,88 L72,102 L68,116 L66,130 L60,142 L45,150"/><path d="M160,18 L163,32 L156,46 L151,60 L156,74 L164,88 L167,104 L167,120 L165,136 L162,148"/><path d="M174,54 L186,52 L196,52 L206,54 L216,53 L224,52"/><path d="M224,52 L234,54 L244,55 L254,54 L264,60 L272,62 L277,64 L276,72 L274,80 L272,88 L280,96 L292,101 L304,102 L316,96 L328,98"/><path d="M218,66 L220,74 L222,80 L219,88 L216,98 L215,108 L216,118"/><path d="M210,128 L228,126 L242,124 L258,130 L274,136 L292,140 L310,142 L328,145 L344,148"/><path d="M300,18 L320,20 L338,22 L355,24"/><path d="M5,24 L20,22"/><path d="M55,55 L62,57 L68,61 L72,66"/><path d="M100,82 L104,92 L106,104 L108,116 L107,128 L106,138"/></g><g><path class="plate-arrow" d="M258,68 L265.5,57.4 M262.7,59.0 L265.5,57.4 L264.9,60.5"/><path class="plate-arrow" d="M330,115 L332.1,103.2 M330.2,105.8 L332.1,103.2 L332.9,106.3"/><path class="plate-arrow" d="M30,85 L22.5,74.4 M23.1,77.5 L22.5,74.4 L25.3,76.0"/><path class="plate-arrow" d="M125,105 L113.0,105.0 M115.9,106.4 L113.0,105.0 L115.9,103.6"/><path class="plate-arrow" d="M200,85 L206.3,76.0 M203.5,77.6 L206.3,76.0 L205.8,79.1"/><path class="plate-arrow" d="M275,42 L285.9,47.1 M283.8,44.6 L285.9,47.1 L282.7,47.1"/><path class="plate-arrow" d="M80,48 L72.2,55.8 M75.2,54.7 L72.2,55.8 L73.3,52.8"/><path class="plate-arrow" d="M225,152 L235.0,152.0 M232.1,150.6 L235.0,152.0 L232.1,153.4"/></g><text class="plate-lab" x="265" y="38" text-anchor="middle">亚欧板块</text><text class="plate-lab" x="200" y="102" text-anchor="middle">非洲板块</text><text class="plate-lab" x="268" y="120" text-anchor="middle">印度洋板块</text><text class="plate-lab" x="28" y="108" text-anchor="middle">太平洋板块</text><text class="plate-lab" x="82" y="62" text-anchor="middle">美洲板块</text><text class="plate-lab" x="180" y="170" text-anchor="middle">南极洲板块</text><circle cx="264" cy="62" r="1.7" fill="#C9402C" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="268" y="59" text-anchor="start" fill="#C9402C">▲ 喜马拉雅 · 碰撞挤压</text><circle cx="220" cy="71" r="1.7" fill="#0C6288" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="224" y="73" text-anchor="start" fill="#0C6288">红海 · 张裂扩张</text><circle cx="217" cy="93" r="1.7" fill="#0C6288" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="221" y="97" text-anchor="start" fill="#0C6288">东非大裂谷 · 张裂</text><circle cx="196" cy="54" r="1.7" fill="#C9402C" stroke="#fff" stroke-width="0.7"/><text class="plate-mark" x="196" y="50" text-anchor="middle" fill="#C9402C">地中海 · 挤压缩小</text></svg><div class="drift-tag" id="drift-tag"><span data-s="0" class="on">2 亿年前</span><span data-s="1">1 亿年前</span><span data-s="2">现在</span></div><div class="drift-cap" id="drift-cap">2 亿年前：各大洲连在一起，组成一块泛大陆</div></div></div>
         </section>
         <div class="right">
           <section class="card">
@@ -1082,25 +1085,107 @@ var S2 = (function () {
 
   /* ---------------- 着色器：明亮均匀的球面光照 ---------------- */
   var VS = [
-    'varying vec2 vUv; varying vec3 vN;',
+    'varying vec2 vUv; varying vec3 vN; varying vec3 vWP;',
     'void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal);',
-    ' gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }'
+    ' vec4 wp = modelMatrix * vec4(position, 1.0); vWP = wp.xyz;',
+    ' gl_Position = projectionMatrix * viewMatrix * wp; }'
   ].join('\n');
   var FS = [
     'uniform sampler2D map;',
-    'varying vec2 vUv; varying vec3 vN;',
+    'varying vec2 vUv; varying vec3 vN; varying vec3 vWP;',
     'void main(){',
     ' vec3 base = texture2D(map, vUv).rgb;',
     ' vec3 N = normalize(vN);',
-    ' float d = clamp(dot(N, normalize(vec3(0.34, 0.44, 0.83))), 0.0, 1.0);',
-    ' vec3 col = base * 1.0;',
-    ' float rim = pow(1.0 - clamp(dot(N, vec3(0.0,0.0,1.0)), 0.0, 1.0), 3.0);',
+    ' vec3 L = normalize(vec3(-0.42, 0.46, 0.78));',
+    ' vec3 V = normalize(cameraPosition - vWP);',
+    ' float d = clamp(dot(N, L), 0.0, 1.0);',
+    /* 教学图保持明亮：只做柔和的方向明暗，不压暗背光侧 */
+    ' vec3 col = base * (0.84 + 0.30 * d);',
+    ' float water = smoothstep(0.02, 0.18, base.b - base.r);',
+    ' vec3 Hv = normalize(L + V);',
+    ' col += vec3(0.55, 0.68, 0.78) * pow(max(dot(N, Hv), 0.0), 90.0) * water * 0.45;',
+    ' float rim = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 3.0);',
     ' float pol = smoothstep(0.55, 0.95, abs(N.y));',
-    ' col += vec3(0.30,0.52,0.68) * rim * 0.02 * (1.0 - pol);',
-    ' col = mix(col, col * vec3(0.95,0.96,0.96), pol);',
-    ' gl_FragColor = vec4(clamp(col,0.0,1.0), 1.0);',
+    ' col += vec3(0.30, 0.52, 0.68) * rim * (0.10 + 0.16 * d) * (1.0 - pol * 0.6);',
+    ' col = mix(col, col * vec3(0.97, 0.98, 0.98), pol);',
+    ' gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);',
     '}'
   ].join('\n');
+
+  /* 程序化云层（纬度带分布：赤道辐合带与中纬风暴带多云） */
+  function cloudTex() {
+    if (TEXC.cloud) return TEXC.cloud;
+    var W = 2048, H = 1024;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'), rnd = rndGen(311);
+    function bandW(lat) {
+      var a = Math.abs(lat);
+      return Math.min(1,
+        0.95 * Math.exp(-Math.pow(lat / 9, 2)) +
+        0.28 * Math.exp(-Math.pow((a - 26) / 9, 2)) +
+        0.85 * Math.exp(-Math.pow((a - 52) / 14, 2)) +
+        0.5 * Math.exp(-Math.pow((a - 74) / 10, 2)));
+    }
+    function puff(x, y, r, a) {
+      var rg = g.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+      rg.addColorStop(.5, 'rgba(252,254,255,' + (a * .55).toFixed(3) + ')');
+      rg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 6.284); g.fill();
+    }
+    for (var i = 0; i < 80; i++) {
+      var x0 = rnd() * W, y0 = rnd() * H, lat0 = (0.5 - y0 / H) * 180;
+      if (rnd() > bandW(lat0)) continue;
+      var big = 60 + rnd() * 90, np = 8 + Math.floor(rnd() * 7);
+      for (var k = 0; k < np; k++) {
+        var ang = rnd() * 6.284, rad = Math.pow(rnd(), .6) * big;
+        puff(x0 + Math.cos(ang) * rad * 1.5, y0 + Math.sin(ang) * rad * 0.72,
+          big * (0.16 + rnd() * 0.30), 0.09 + rnd() * 0.12);
+      }
+    }
+    for (var j = 0; j < 900; j++) {
+      var x = rnd() * W, y = rnd() * H, lat = (0.5 - y / H) * 180;
+      if (rnd() > bandW(lat) * 0.92) continue;
+      puff(x, y, 4 + Math.pow(rnd(), 2.2) * 20, 0.07 + rnd() * 0.13);
+    }
+    g.globalCompositeOperation = 'destination-out';
+    for (var m = 0; m < 600; m++) {
+      var dx = rnd() * W, dy = rnd() * H, dr = 3 + rnd() * 16;
+      var drg = g.createRadialGradient(dx, dy, 0, dx, dy, dr);
+      drg.addColorStop(0, 'rgba(0,0,0,' + (0.10 + rnd() * 0.20).toFixed(3) + ')');
+      drg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = drg; g.beginPath(); g.arc(dx, dy, dr, 0, 6.284); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+    var t = new THREE.CanvasTexture(cv);
+    if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    TEXC.cloud = t;
+    return t;
+  }
+  function haloSprite() {
+    if (!TEXC.halo) {
+      var S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+      var g = cv.getContext('2d');
+      var rg = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+      rg.addColorStop(0, 'rgba(112,196,238,0)');
+      rg.addColorStop(.80, 'rgba(112,196,238,0)');
+      rg.addColorStop(.885, 'rgba(130,204,244,.10)');
+      rg.addColorStop(.935, 'rgba(160,218,250,.20)');
+      rg.addColorStop(.968, 'rgba(196,234,253,.24)');
+      rg.addColorStop(.99, 'rgba(120,188,232,.06)');
+      rg.addColorStop(1, 'rgba(80,160,210,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, S, S);
+      TEXC.halo = new THREE.CanvasTexture(cv);
+      if ('colorSpace' in TEXC.halo) TEXC.halo.colorSpace = THREE.SRGBColorSpace;
+    }
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: TEXC.halo, transparent: true, depthWrite: false, opacity: 0.9
+    }));
+    sp.scale.set(2.30, 2.30, 1);
+    sp.renderOrder = 2;
+    return sp;
+  }
 
   /* ---------------- 相机/交互工具 ---------------- */
   function camWrap(cv, o) {
@@ -1149,6 +1234,28 @@ var S2 = (function () {
       });
       var globe = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), mat);
       w.sc.add(globe);
+      var clouds = new THREE.Mesh(new THREE.SphereGeometry(1.018, 80, 52),
+        new THREE.ShaderMaterial({
+          uniforms: { map: { value: cloudTex() } },
+          vertexShader: VS,
+          fragmentShader: [
+            'uniform sampler2D map;',
+            'varying vec2 vUv; varying vec3 vN;',
+            'void main(){',
+            ' vec4 t = texture2D(map, vUv);',
+            ' float d = clamp(dot(normalize(vN), normalize(vec3(-0.42, 0.46, 0.78))), 0.0, 1.0);',
+            ' float dens = smoothstep(0.20, 0.95, t.a);',
+            ' vec3 c = mix(vec3(0.82, 0.87, 0.93), vec3(1.03), dens) * (0.82 + 0.26 * d);',
+            ' float seam = smoothstep(0.0, 0.012, vUv.x) * (1.0 - smoothstep(0.988, 1.0, vUv.x));',
+            ' gl_FragColor = vec4(c, smoothstep(0.16, 0.60, t.a) * 0.52 * seam);',
+            '}'
+          ].join('\n'),
+          transparent: true, depthWrite: false
+        }));
+      clouds.renderOrder = 3;
+      globe.add(clouds);
+      this.clouds = clouds;
+      w.sc.add(haloSprite());
       this.w = w; this.globe = globe;
       GLOBE_REF = globe;
       if (REAL_TEX) mat.uniforms.map.value = REAL_TEX;
@@ -1197,6 +1304,7 @@ var S2 = (function () {
       var k = Math.min(1, dt * 5.5);
       this.globe.rotation.y += (this.t.ry - this.globe.rotation.y) * k;
       this.globe.rotation.x += (this.t.rx - this.globe.rotation.x) * k;
+      if (this.clouds) this.clouds.rotation.y += dt * 0.006; /* 云层相对地表缓漂 */
       w.r.render(w.sc, w.cam);
     }
   };
