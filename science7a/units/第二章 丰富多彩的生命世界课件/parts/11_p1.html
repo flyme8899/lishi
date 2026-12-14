@@ -26,6 +26,7 @@
               <div id="p1-pick" style="display:none;position:absolute;left:14px;bottom:12px;max-width:400px;background:rgba(255,255,255,.96);border:1px solid #BFDCE3;border-radius:12px;padding:9px 13px;box-shadow:0 8px 22px rgba(18,52,70,.12);font-size:14px;line-height:1.65;color:#3D5563;"></div>
               <div style="position:absolute;left:12px;top:10px;font-size:12.6px;color:#9db3bf;">拖动旋转 · 滚轮缩放 · 点部件看功能</div>
             </div>
+            <div id="p1-steps" style="display:flex;gap:6px;padding:8px 12px 2px;flex-wrap:wrap;"></div>
             <div class="foot" id="p1-foot">取镜：一手握镜臂、一手托镜座，保持镜身直立。显微镜的放大倍数＝目镜倍数×物镜倍数。</div>
           </div>
           <div class="card">
@@ -134,6 +135,7 @@
           <div class="hint" id="p1-hint">第 1 步：取镜安放——一手握镜臂，一手托镜座</div>
           <div class="seg" id="p1-eye-seg"><span class="lb">目镜</span><button data-v="10" class="on">10×</button><button data-v="16">16×</button></div>
           <div class="seg" id="p1-obj-seg"><span class="lb">物镜</span><button data-v="10" class="on">10×</button><button data-v="40">40×</button><button data-v="100">100×</button></div>
+          <div class="seg" id="p1-focus-seg"><span class="lb">调焦（细准焦）</span><input type="range" id="p1-focus" min="0" max="100" value="20" style="width:130px;accent-color:#16909F;"><span id="p1-focus-v" style="font-size:13px;color:var(--c-ink2);min-width:52px;">模糊</span></div>
           <div class="stepbox"><button class="btn" id="p1-prev">上一步</button><span class="num" id="p1-step">1 / 5</span><button class="btn" id="p1-next">下一步</button></div>
           <button class="btn" id="p1-reset">重置</button>
         </div>

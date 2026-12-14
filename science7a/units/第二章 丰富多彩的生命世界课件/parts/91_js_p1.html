@@ -1,5 +1,7 @@
   /* ================= 第1页：显微镜与细胞（3D 场景） ================= */
-  var P1 = {s:{eye:10, obj:10, step:0, ox:-0.62, oy:0.26}, app:null, pick:''};
+  var P1 = {s:{eye:10, obj:10, step:0, ox:-0.62, oy:0.26, focus:20}, app:null, pick:''};
+  var P1_FOPT = {10:62, 40:48, 100:38};
+  function P1_blur(){ return Math.abs(P1.s.focus - (P1_FOPT[P1.s.obj]||55)); }
   var P1_STEPS = [
     {n:'取镜安放', hi:['arm','base'], h:'一手握住镜臂、一手托住镜座，把显微镜平稳放到实验台，镜身保持直立。'},
     {n:'对光', hi:['obj','diaphragm','mirror'], h:'转动物镜转换器让低倍物镜对准通光孔，选较大光圈，转动反光镜直到看见明亮的圆形光斑。'},
@@ -43,27 +45,40 @@
     var clip = el('clipPath',{id:'p1fclip'},el('defs',{},g));
     el('circle',{cx:cx,cy:cy,r:R,style:'fill:#132F3A'},clip);
     var layer = el('g',{'clip-path':'url(#p1fclip)'},g);
-    if(P1.s.step<1){
-      el('circle',{cx:cx,cy:cy,r:R,style:'fill:#FFFDF0'},layer);
-      el('circle',{cx:cx,cy:cy,r:R*0.55,style:'fill:#FFFFFF'},layer);
+    if(P1.s.step<2){
+      if(P1.s.step<1){
+        el('circle',{cx:cx,cy:cy,r:R,style:'fill:#3A4A52'},layer);
+        $('#p1-fcapt').textContent = '还没对光：视野是暗的';
+      }else{
+        el('circle',{cx:cx,cy:cy,r:R,style:'fill:#FFFDF0'},layer);
+        el('circle',{cx:cx,cy:cy,r:R*0.55,style:'fill:#FFFFFF'},layer);
+        $('#p1-fcapt').textContent = '对光成功：明亮的圆形光斑（还没放玻片）';
+      }
       el('circle',{cx:cx,cy:cy,r:R,style:'fill:none;stroke:#0E2B36;stroke-width:7px'},g);
       el('circle',{cx:cx,cy:cy,r:R-3,style:'fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.6px'},g);
-      $('#p1-fcapt').textContent = '还没对光：视野里只是一片亮';
+      P1.n = 0;
       return;
     }
     var D = P1_dia(), pxmm = R/(D/2);
     var cw = 0.16*pxmm, ch = 0.095*pxmm, n = 0;
+    var blur = P1_blur();
+    if(blur > 2){
+      var flt = el('filter',{id:'p1blur',x:'-20%',y:'-20%',width:'140%',height:'140%'},el('defs',{},g));
+      el('feGaussianBlur',{stdDeviation:(blur/9).toFixed(2)},flt);
+      layer.setAttribute('filter','url(#p1blur)');
+    }
     el('circle',{cx:cx,cy:cy,r:R,style:'fill:#F6FBFC'},layer);
     var cols = Math.ceil(R/(cw*1.06))+2, rows = Math.ceil(R/(ch*1.4))+2;
     for(var j=-rows;j<=rows;j++){
       for(var i=-cols;i<=cols;i++){
-        var x = cx + i*cw*1.06 + (Math.abs(j)%2?cw*0.53:0);
-        var y = cy + j*ch*1.42;
+        var x = cx + P1.s.ox*R*0.55 + i*cw*1.06 + (Math.abs(j)%2?cw*0.53:0);
+        var y = cy + P1.s.oy*R*0.55 + j*ch*1.42;
         var dx = x-cx, dy = y-cy;
         if(Math.sqrt(dx*dx+dy*dy) > R) continue;
         n++;
+        var mark = (i===0 && j===0);
         el('rect',{x:x-cw/2,y:y-ch/2,width:cw,height:ch,rx:Math.min(4,ch*0.3),
-          style:'fill:#E6F3E9;stroke:#7FAF8C;stroke-width:'+(cw>14?1.6:1)+'px'},layer);
+          style:'fill:'+(mark?'#FBEBC4':'#E6F3E9')+';stroke:'+(mark?'#B97213':'#7FAF8C')+';stroke-width:'+(mark?2.6:(cw>14?1.6:1))+'px'},layer);
         if(cw>18){
           el('ellipse',{cx:x+(Math.abs(i+j)%2?cw*0.14:-cw*0.14),cy:y,rx:cw*0.13,ry:ch*0.2,style:'fill:#9CC7A6'},layer);
         }
@@ -74,7 +89,7 @@
     el('circle',{cx:cx,cy:cy,r:R,style:'fill:none;stroke:#0E2B36;stroke-width:7px'},g);
     el('circle',{cx:cx,cy:cy,r:R-3,style:'fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.6px'},g);
     P1.n = n;
-    $('#p1-fcapt').innerHTML = '视野直径 '+D.toFixed(2)+' mm　·　约 '+n+' 个细胞';
+    $('#p1-fcapt').innerHTML = '视野直径 '+D.toFixed(2)+' mm　·　约 '+n+' 个细胞'+(blur>14?'　·　模糊，调细准焦':(blur>2?'　·　接近清晰':'　·　清晰 ✓'));
   }
 
   /* 3D 标注层 */
@@ -136,14 +151,30 @@
     }
     if(P1.app){
       P1.app.resize();
-      P1.app.setMag(P1.s.obj);
+      P1.app.setMag(P1.s.obj, P1.s.eye);
       P1.app.setStep(P1.s.step);
+      if(P1.app.setFocus) P1.app.setFocus(P1.s.focus);
+      if(P1.app.setStage) P1.app.setStage(P1.s.ox, P1.s.oy);
       P1.app.highlight(P1_STEPS[P1.s.step].hi);
       P1_labDraw();
     }
     var lab = $('#p1-lab');
-    if(lab){ lab.style.opacity = P1.s.step===0 ? 1 : 0; }
+    if(lab){ lab.style.opacity = 1; }
 
+    var srow = $('#p1-steps');
+    if(srow){
+      if(!srow.dataset.built){
+        srow.innerHTML = P1_STEPS.map(function(st,i){
+          return '<span class="pstep" data-step="'+i+'"><b>'+(i+1)+'</b>'+st.n+'</span>';
+        }).join('');
+        srow.dataset.built = '1';
+      }
+      $$('.pstep',srow).forEach(function(e,i){ e.classList.toggle('on', i===P1.s.step); });
+    }
+    var fv = $('#p1-focus-v'), bl = P1_blur();
+    if(fv) fv.textContent = bl>14 ? '模糊' : (bl>2 ? '接近清晰' : '清晰 ✓');
+    var fr = $('#p1-focus');
+    if(fr && +fr.value !== P1.s.focus) fr.value = P1.s.focus;
     P1_field();
     $('#p1-mag').textContent = P1_mag()+'×';
     $('#p1-eye').textContent = P1.s.eye+'×';
@@ -183,14 +214,27 @@
   $('#p1-obj-seg').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return; P1.s.obj=+b.dataset.v; $('#p1-pick').style.display='none'; drawP1();
   });
-  $('#p1-prev').addEventListener('click',function(){ P1.s.step=Math.max(0,P1.s.step-1); drawP1(); });
-  $('#p1-next').addEventListener('click',function(){
-    var n = Math.min(4,P1.s.step+1);
+  function P1_goStep(n){
+    n = Math.max(0, Math.min(4, n));
     if(n===4 && P1.s.obj===10){ P1.s.obj=40; }
+    if(n===3 && P1.s.step!==3){ P1.s.focus=18; }   // 调焦步：先模糊，拖滑杆变清晰
     P1.s.step=n; drawP1();
+  }
+  $('#p1-prev').addEventListener('click',function(){ P1_goStep(P1.s.step-1); });
+  $('#p1-next').addEventListener('click',function(){ P1_goStep(P1.s.step+1); });
+  var _p1steps = $('#p1-steps');
+  if(_p1steps) _p1steps.addEventListener('click',function(e){
+    var t = e.target.closest('.pstep'); if(!t) return;
+    P1_goStep(+t.getAttribute('data-step'));
+  });
+  var _p1focus = $('#p1-focus');
+  if(_p1focus) _p1focus.addEventListener('input',function(){
+    P1.s.focus = +_p1focus.value;
+    if(P1.s.step<2) P1.s.step = 3;
+    drawP1();
   });
   $('#p1-reset').addEventListener('click',function(){
-    P1.s={eye:10,obj:10,step:0,ox:-0.62,oy:0.26};
+    P1.s={eye:10,obj:10,step:0,ox:-0.62,oy:0.26,focus:20};
     $('#p1-pick').style.display='none';
     drawP1();
   });
@@ -199,7 +243,7 @@
     var v=b.dataset.mv.split(',').map(Number);
     P1.s.ox = Math.max(-0.92, Math.min(0.92, P1.s.ox - v[0]*0.30));
     P1.s.oy = Math.max(-0.92, Math.min(0.92, P1.s.oy - v[1]*0.30));
-    P1_mini();
+    drawP1();   // 玻片按按钮方向移，视野物像反向移（3D+圆形视野同步）
     if(Math.abs(P1.s.ox)<0.16 && Math.abs(P1.s.oy)<0.16){ toast('对准中央 ✓ 装片与物像移动方向相反'); }
   });
   var _p1lab = $('#p1-lab');

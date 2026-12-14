@@ -45,8 +45,8 @@
       if(active){ col = [w.k==='p'?'#2C8355':(w.k==='t'?'#B97213':'#0E6E7E'), '#FFFFFF']; }
       el('rect',{x:w.x-48,y:w.y-22,width:96,height:44,rx:22,'data-id':w.id,
         style:'fill:'+col[0]+';stroke:'+col[1]+';stroke-width:'+(active?3.5:2.2)+'px;opacity:'+(dim?.35:1)},g);
-      txt(g,w.x,w.y+7,w.n,'sv-label',{'text-anchor':'middle','font-size':19,
-        style:'fill:'+col[1]+';font-weight:'+(active?800:700)+';opacity:'+(dim?.5:1)});
+      txt(g,w.x,w.y+7,w.n,'sv-label',{'text-anchor':'middle','font-size':19,'data-id':w.id,
+        style:'cursor:pointer;fill:'+col[1]+';font-weight:'+(active?800:700)+';opacity:'+(dim?.5:1)});
       if(active) el('rect',{x:w.x-55,y:w.y-29,width:110,height:58,rx:26,
         style:'fill:none;stroke:#F0C24B;stroke-width:3.5px;stroke-dasharray:9 7'},g);
     });
@@ -77,7 +77,7 @@
       '第 4 步：保护栖息环境和生态系统，就是保护生物多样性'][P6.step];
   }
   $('#p6-svg').addEventListener('click',function(e){
-    var r = e.target.closest('rect'); if(!r) return;
+    var r = e.target.closest('[data-id]'); if(!r) return;
     var hit = r.getAttribute('data-id'); if(!hit) return;
     P6.sel = P6.sel===hit ? null : hit;
     drawP6();
