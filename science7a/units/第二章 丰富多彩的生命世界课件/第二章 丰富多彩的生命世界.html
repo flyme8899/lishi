@@ -3307,6 +3307,7 @@ window.B3D = (function () {
       tex.wrapT = s.wrapT === 33071 ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
     }
     tex.flipY = false;
+    tex.anisotropy = 8;
     tex.needsUpdate = true;
     return tex;
   }
@@ -3317,7 +3318,7 @@ window.B3D = (function () {
     var m = new THREE.MeshStandardMaterial({
       color: pbr.baseColorFactor ? new THREE.Color(pbr.baseColorFactor[0], pbr.baseColorFactor[1], pbr.baseColorFactor[2]) : 0xffffff,
       metalness: pbr.metallicFactor !== undefined ? pbr.metallicFactor : 0,
-      roughness: pbr.roughnessFactor !== undefined ? pbr.roughnessFactor : 0.8,
+      roughness: pbr.roughnessFactor !== undefined ? pbr.roughnessFactor : 1.0,
       transparent: md.alphaMode === 'BLEND',
       opacity: pbr.baseColorFactor ? pbr.baseColorFactor[3] : 1,
       side: md.doubleSided ? THREE.DoubleSide : THREE.FrontSide
@@ -3333,6 +3334,7 @@ window.B3D = (function () {
       var es = md.extensions && md.extensions.KHR_materials_emissive_strength;
       if (es) m.emissiveIntensity = es.emissiveStrength;
     }
+    m.envMapIntensity = 0.32 + m.metalness * 0.75;
     if (md.alphaMode === 'BLEND') m.depthWrite = false;
     if (md.name) m.name = md.name;
     return m;
@@ -3389,6 +3391,34 @@ window.B3D = (function () {
     cb(build(g), g);
   }
 
+  /* 程序化环境反射：暗室 + 顶光窗/冷暖侧窗，经 PMREM 预过滤。
+     金属/玻璃/车漆由此获得真实反射，替代纯色塑料感。 */
+  var ENV_TEX = null;
+  function envTex(renderer) {
+    if (ENV_TEX) return ENV_TEX;
+    try {
+      var pm = new THREE.PMREMGenerator(renderer);
+      var es = new THREE.Scene();
+      es.background = new THREE.Color(0x232c33);
+      function panel(w, h, r, g, b, x, y, z, rx, ry) {
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+        m.material.color.setRGB(r, g, b);
+        m.position.set(x, y, z);
+        if (rx) m.rotation.x = rx;
+        if (ry) m.rotation.y = ry;
+        es.add(m);
+      }
+      panel(6, 3, 5.0, 4.9, 4.6, 0, 4, 0, Math.PI / 2, 0);       /* 顶光窗 */
+      panel(5, 2.4, 1.5, 1.8, 2.1, -5, 1.5, 0, 0, Math.PI / 2);  /* 左侧冷窗 */
+      panel(5, 2.4, 2.0, 1.6, 1.1, 5, 1.2, 0, 0, -Math.PI / 2);  /* 右侧暖窗 */
+      panel(9, 9, 0.30, 0.26, 0.20, 0, -3, 0, -Math.PI / 2, 0);  /* 地面反弹 */
+      ENV_TEX = pm.fromScene(es, 0.04).texture;
+      pm.dispose();
+    } catch (e) { ENV_TEX = null; }
+    return ENV_TEX;
+  }
+
   /* ---------- 场景 ---------- */
   function make(container, opts) {
     opts = opts || {};
@@ -3401,17 +3431,31 @@ window.B3D = (function () {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = opts.exposure || 1.05;
+    if (opts.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
     if (!isCv) container.appendChild(renderer.domElement);
 
     var scene = new THREE.Scene();
+    if (opts.env !== false) { var et = envTex(renderer); if (et) scene.environment = et; }
     var camera = new THREE.PerspectiveCamera(opts.fov || 38, W / H, 0.1, 200);
     camera.position.set(0, 0.4, 3.2);
 
-    var hemi = new THREE.HemisphereLight(0xe4f2ff, 0x3b2f1e, 1.35);
+    var hemi = new THREE.HemisphereLight(0xe4f2ff, 0x3b2f1e, 1.12);
     scene.add(hemi);
     var key = new THREE.DirectionalLight(0xfff2dc, 1.35); key.position.set(3, 2.4, 4); scene.add(key);
+    if (opts.shadow) {
+      var sb = opts.shadowBounds || 2;
+      key.position.multiplyScalar(Math.max(1, sb * 0.55));
+      key.castShadow = true;
+      key.shadow.mapSize.set(opts.shadowMap || 1024, opts.shadowMap || 1024);
+      key.shadow.camera.left = -sb; key.shadow.camera.right = sb;
+      key.shadow.camera.top = sb; key.shadow.camera.bottom = -sb;
+      key.shadow.camera.near = sb * 0.1; key.shadow.camera.far = sb * 4;
+      key.shadow.bias = -0.0002;
+      key.shadow.normalBias = opts.shadowBias !== undefined ? opts.shadowBias : sb * 0.004;
+      scene.add(key.target);
+    }
     var fill = new THREE.DirectionalLight(0x9fd0ff, 0.85); fill.position.set(-4, -1, -3); scene.add(fill);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.52));
 
     var target = new THREE.Vector3(0, 0, 0), radius = 2.4;
     var spherical = { theta: 0.7, phi: 1.2, dist: 4.2 };
@@ -3540,6 +3584,22 @@ window.B3D = (function () {
   }
 
   /* 星场：圆盘 + 光晕 */
+
+  /* 柔边圆点贴图：粒子不再是硬方块 */
+  var DOT_TEX = null;
+  function dotTex() {
+    if (DOT_TEX) return DOT_TEX;
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d');
+    var rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    rg.addColorStop(0, 'rgba(255,255,255,1)');
+    rg.addColorStop(0.4, 'rgba(255,255,255,.85)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+    DOT_TEX = new THREE.CanvasTexture(c);
+    return DOT_TEX;
+  }
+
   function stars(count, rMin, rMax, thickness) {
     var g = new THREE.BufferGeometry(), pos = [], col = [], rnd = Math.random;
     for (var i = 0; i < count; i++) {
@@ -3551,7 +3611,7 @@ window.B3D = (function () {
     }
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    var m = new THREE.PointsMaterial({ size: 0.035, vertexColors: true, transparent: true, opacity: 0.9,
+    var m = new THREE.PointsMaterial({ size: 0.035, vertexColors: true, transparent: true, opacity: 0.9, map: dotTex(),
       blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
     var p = new THREE.Points(g, m); p.name = 'Stars';
     return p;
@@ -3570,7 +3630,7 @@ window.B3D = (function () {
     }
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    var m = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.75,
+    var m = new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.75, map: dotTex(),
       blending: THREE.AdditiveBlending, depthWrite: false });
     var p = new THREE.Points(g, m); p.name = 'CometTail';
     return p;
@@ -3641,7 +3701,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       if (api.renderer) api.renderer.setSize(w, h);
       api.camera.aspect = w / h; api.camera.updateProjectionMatrix();
     }
-    var api = B3D.make(canvas, { autoRotate: false, fov: 32, exposure: 1.05, onPick: function (o) {
+    var api = B3D.make(canvas, { autoRotate: false, fov: 32, exposure: 1.05, shadow: true, shadowBounds: 0.42, shadowMap: 1024, onPick: function (o) {
       var p = o; while (p && !p.userData.part) p = p.parent;
       if (p && pickCb) pickCb(p.userData.part);
     } });
@@ -3699,7 +3759,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       });
       var MATC = { base: [0x262A2F, .72, .06], arm: [0x2E3339, .72, .06], tube: [0x22252A, .5, .45],
         stage: [0x9AA2AC, .4, .55], obj: [0x2A2D33, .45, .5], nosepiece: [0x3A3F46, .45, .45],
-        eyepiece: [0x16181C, .4, .5], mirror: [0xDDE7EE, .25, .85], coarse: [0x23262B, .5, .4],
+        eyepiece: [0x16181C, .4, .5], mirror: [0xE8F0F4, .06, .98], coarse: [0x23262B, .5, .4],
         fine: [0x23262B, .5, .4], diaphragm: [0x3A3F46, .5, .3] };
       r.traverse(function (o) {
         if (!o.isMesh || !o.material) return;
@@ -3711,10 +3771,69 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
         o.material.map = null; o.material.color.setHex(m[0]); o.material.roughness = m[1]; o.material.metalness = m[2];
         o.material.needsUpdate = true;
       });
+      /* ---- 精细化：目镜镜片玻璃、粗/细准焦滚花、物镜倍数色环、载物台通光孔、投影 ---- */
+      (function () {
+        if (N.Lens) N.Lens.traverse(function (o) {
+          if (!o.isMesh) return;
+          o.material = new THREE.MeshPhysicalMaterial({ color: 0x86B8D4, roughness: 0.05, metalness: 0,
+            clearcoat: 1, clearcoatRoughness: 0.06, transparent: true, opacity: 0.92,
+            emissive: 0x0E2432, envMapIntensity: 1.3 });
+          o.material.userData.__orig = 0x0E2432;
+        });
+        var kc = document.createElement('canvas'); kc.width = 128; kc.height = 32;
+        var kg = kc.getContext('2d');
+        for (var ki = 0; ki < 32; ki++) { kg.fillStyle = ki % 2 ? '#3a3a3a' : '#c8c8c8'; kg.fillRect(ki * 4, 0, 4, 32); }
+        var knurl = new THREE.CanvasTexture(kc);
+        knurl.wrapS = knurl.wrapT = THREE.RepeatWrapping; knurl.repeat.set(3, 1);
+        ['Knob-1', 'Knob1'].forEach(function (nm) {
+          if (!N[nm]) return;
+          N[nm].traverse(function (o) {
+            if (o.isMesh && o.material) { o.material.bumpMap = knurl; o.material.bumpScale = 0.25; o.material.needsUpdate = true; }
+          });
+        });
+        /* 物镜色环（国际通用：10× 黄 / 40× 蓝 / 100× 白）+ 银色镜筒箍，随物镜缩放与转换器转动 */
+        var ringCols = [0xE8B71C, 0x2E6FB7, 0xF2F2EC];
+        OBJ_MAG.forEach(function (m, i) {
+          var o = N['Objective' + i]; if (!o) return;
+          var ring = new THREE.Mesh(new THREE.CylinderGeometry(0.0116, 0.0116, 0.007, 28),
+            new THREE.MeshStandardMaterial({ color: ringCols[i], roughness: 0.35, metalness: 0.25, envMapIntensity: 0.7 }));
+          ring.position.y = -0.016; ring.castShadow = true; o.add(ring);
+          var collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0118, 0.0118, 0.005, 28),
+            new THREE.MeshStandardMaterial({ color: 0xC9D2D8, roughness: 0.22, metalness: 0.92, envMapIntensity: 1.1 }));
+          collar.position.y = 0.024; o.add(collar);
+          var front = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.0085, 0.006, 24),
+            new THREE.MeshStandardMaterial({ color: 0x1C2126, roughness: 0.3, metalness: 0.6 }));
+          front.position.y = -0.032; o.add(front);
+        });
+        /* 载物台通光孔（深色圆孔，正对物镜轴）与台面刻度线 */
+        var hole = new THREE.Mesh(new THREE.CircleGeometry(0.016, 28),
+          new THREE.MeshBasicMaterial({ color: 0x0A0E11 }));
+        hole.rotation.x = -Math.PI / 2; hole.position.set(0, 0.2125, -0.02); r.add(hole);
+        var rim = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.0016, 8, 32),
+          new THREE.MeshStandardMaterial({ color: 0x6E7A84, roughness: 0.35, metalness: 0.85 }));
+        rim.rotation.x = Math.PI / 2; rim.position.set(0, 0.2125, -0.02); r.add(rim);
+        r.traverse(function (o) {
+          if (!o.isMesh) return;
+          var tr = o.material && o.material.transparent;
+          o.castShadow = !tr;
+          o.receiveShadow = !tr;
+        });
+        /* 镜座接触影（柔边椭圆，落在页面背景上） */
+        var sc = document.createElement('canvas'); sc.width = sc.height = 128;
+        var sg = sc.getContext('2d');
+        var srg = sg.createRadialGradient(64, 64, 4, 64, 64, 62);
+        srg.addColorStop(0, 'rgba(10,24,32,.42)'); srg.addColorStop(0.65, 'rgba(10,24,32,.18)');
+        srg.addColorStop(1, 'rgba(10,24,32,0)');
+        sg.fillStyle = srg; sg.fillRect(0, 0, 128, 128);
+        var contact = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.34),
+          new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+        contact.rotation.x = -Math.PI / 2; contact.position.y = -0.0015; contact.renderOrder = 1;
+        r.add(contact);
+      })();
       api.scene.traverse(function (o) {
         if (o.isHemisphereLight) { o.color.setHex(0xFFFFFF); if (o.groundColor) o.groundColor.setHex(0x8A8A8A); o.intensity = 1.0; }
         if (o.isDirectionalLight) { o.color.setHex(0xFFFFFF); o.intensity = 1.5; }
-        if (o.isAmbientLight) o.intensity = 0.65;
+        if (o.isAmbientLight) o.intensity = 0.42;
       });
       /* ---- 活动分组（attach 保持世界变换） ---- */
       turret = new THREE.Group(); turret.position.set(0, 0.278, -0.02); r.add(turret);
@@ -3870,7 +3989,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
     var canvas = document.createElement('canvas');
     canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;';
     host.appendChild(canvas);
-    var api = B3D.make(canvas, { autoRotate: false, fov: 36, exposure: 1.08 });
+    var api = B3D.make(canvas, { autoRotate: false, fov: 36, exposure: 1.08, shadow: true, shadowBounds: 1.05, shadowMap: 2048 });
     var parts = {}, N = {}, step = 0, type = 'onion', cover = 'good';
     var root = null, ready = false, t0 = 0, phaseCb = null, lastPhase = '';
     var coverPivot = null, droplet = null, bubbles = null, stain = null, paper = null, onion = null;
@@ -4358,6 +4477,89 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       tweeG.visible = false;
       r.add(tweeG);
 
+      /* ---- 精细化：实验台台面纹理、纱布织纹、载玻片磨砂端、盖玻片棱边、洋葱表皮环纹、投影 ---- */
+      (function () {
+        function cnv(w, h, draw) {
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          draw(c.getContext('2d'), w, h);
+          var t = new THREE.CanvasTexture(c);
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+          return t;
+        }
+        var benchTex = cnv(512, 320, function (g, w, h) {
+          g.fillStyle = '#33505E'; g.fillRect(0, 0, w, h);
+          for (var i = 0; i < 5200; i++) {
+            g.fillStyle = 'rgba(' + (140 + Math.random() * 90 | 0) + ',' + (175 + Math.random() * 70 | 0) + ',' +
+              (190 + Math.random() * 60 | 0) + ',' + (0.05 + Math.random() * 0.13).toFixed(3) + ')';
+            g.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+          }
+          for (var j = 0; j < 26; j++) {
+            g.strokeStyle = 'rgba(16,34,42,' + (0.05 + Math.random() * 0.08).toFixed(3) + ')';
+            g.lineWidth = 0.8 + Math.random() * 1.6; g.beginPath();
+            var y = Math.random() * h; g.moveTo(0, y);
+            g.bezierCurveTo(w * 0.3, y + 5 - Math.random() * 10, w * 0.7, y + 5 - Math.random() * 10, w, y);
+            g.stroke();
+          }
+        });
+        benchTex.wrapS = benchTex.wrapT = THREE.RepeatWrapping;
+        if (N.Bench) N.Bench.traverse(function (o) {
+          if (!o.isMesh) return;
+          o.material = o.material.clone();
+          o.material.map = benchTex; o.material.color.setHex(0xFFFFFF);
+          o.material.roughness = 0.62; o.material.metalness = 0.02; o.material.envMapIntensity = 0.4;
+          o.material.needsUpdate = true;
+        });
+        var weave = cnv(128, 128, function (g, w, h) {
+          g.fillStyle = '#8a8a8a'; g.fillRect(0, 0, w, h);
+          for (var i = 0; i < w; i += 6) {
+            g.fillStyle = '#c9c9c9'; g.fillRect(i, 0, 3, h); g.fillRect(0, i, w, 3);
+            g.fillStyle = '#5c5c5c'; g.fillRect(i + 3, 0, 1, h); g.fillRect(0, i + 3, w, 1);
+          }
+        });
+        weave.wrapS = weave.wrapT = THREE.RepeatWrapping; weave.repeat.set(6, 6);
+        if (N.Gauze) N.Gauze.traverse(function (o) {
+          if (o.isMesh && o.material) {
+            o.material = o.material.clone();
+            o.material.bumpMap = weave; o.material.bumpScale = 0.3; o.material.needsUpdate = true;
+          }
+        });
+        /* 载玻片一端磨砂标签区（实物特征） */
+        var frost = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.0022, 0.27),
+          new THREE.MeshStandardMaterial({ color: 0xEAF1F3, roughness: 0.92, metalness: 0, envMapIntensity: 0.3 }));
+        frost.position.set(-0.335, 0.0132, 0); frost.receiveShadow = true; r.add(frost);
+        /* 盖玻片棱边高光（随枢轴转动） */
+        if (coverPivot && N.Coverslip) {
+          var eg = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(0.22, 0.006, 0.22)),
+            new THREE.LineBasicMaterial({ color: 0xBFE2EE, transparent: true, opacity: 0.75 }));
+          eg.position.copy(N.Coverslip.position).add(new THREE.Vector3(COVER_CTR.x, COVER_CTR.y, COVER_CTR.z));
+          coverPivot.add(eg);
+        }
+        /* 洋葱鳞片环纹（同心弧） */
+        if (onion) {
+          var ringTex = cnv(256, 256, function (g, w, h) {
+            g.fillStyle = '#E9DCEB'; g.fillRect(0, 0, w, h);
+            for (var i = 1; i < 9; i++) {
+              g.strokeStyle = 'rgba(168,120,168,' + (0.55 - i * 0.045).toFixed(3) + ')';
+              g.lineWidth = 3.2 - i * 0.22;
+              g.beginPath(); g.ellipse(w / 2, h / 2, i * 14.5, i * 11.5, 0, 0, 6.29); g.stroke();
+            }
+          });
+          onion.traverse(function (o) {
+            if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0xC9A3C4) {
+              o.material = o.material.clone();
+              o.material.map = ringTex; o.material.color.setHex(0xFFFFFF); o.material.needsUpdate = true;
+            }
+          });
+        }
+        r.traverse(function (o) {
+          if (!o.isMesh) return;
+          var tr = o.material && o.material.transparent && o.material.opacity < 0.9;
+          o.castShadow = !tr;
+          o.receiveShadow = true;
+        });
+        if (N.Bench) N.Bench.traverse(function (o) { if (o.isMesh) o.castShadow = false; });
+      })();
       api.add(r);
       api.target([0, 0, 0.10]);
       api.view({ theta: 0.62, phi: 1.02, dist: 2.55 });

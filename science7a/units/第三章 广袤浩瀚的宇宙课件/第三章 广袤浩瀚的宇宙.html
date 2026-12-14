@@ -3373,6 +3373,7 @@ window.T3 = (function () {
     var t = new THREE.CanvasTexture(c);
     srgb(t);
     if (opt && opt.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(opt.repeat[0], opt.repeat[1]); }
+    t.anisotropy = 8;
     t.needsUpdate = true;
     return t;
   }
@@ -3617,6 +3618,10 @@ window.T3 = (function () {
       r = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return null; }
     r.setPixelRatio(DPR);
+    if (THREE.ACESFilmicToneMapping !== undefined) {
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = 1.14;
+    }
     if ('outputColorSpace' in r && THREE.SRGBColorSpace) r.outputColorSpace = THREE.SRGBColorSpace;
     else if ('outputEncoding' in r && THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
     r.setClearColor(0x000000, 0);
@@ -3994,7 +3999,8 @@ window.T3 = (function () {
 
     var earth = new THREE.Mesh(
       new THREE.SphereGeometry(R, 96, 64),
-      new THREE.MeshPhongMaterial({ map: earthTexture(kind), shininess: opt.gloss ? 26 : 8, specular: opt.gloss ? 0x30495A : 0x1A2A33 })
+      new THREE.MeshPhongMaterial({ map: earthTexture(kind), bumpMap: earthTexture(kind), bumpScale: 0.35,
+        shininess: opt.gloss ? 26 : 8, specular: opt.gloss ? 0x30495A : 0x1A2A33 })
     );
     spin.add(earth);
 
@@ -4180,13 +4186,66 @@ window.T3 = (function () {
     return U.tex(c);
   }
 
+
+  /* 船板贴图：横向列板 + 板缝 + 木纹（船体放样 UV：u 沿船长、v 绕横剖面） */
+  var PLANK_TEX = null, DECK_TEX = null;
+  function plankTexture() {
+    if (PLANK_TEX) return PLANK_TEX;
+    var W = 512, H = 256, c = U.cv(W, H), g = c.getContext('2d'), rnd = lcg(977);
+    g.fillStyle = '#C9A87C'; g.fillRect(0, 0, W, H);
+    var rows = 9, rh = H / rows;
+    for (var r = 0; r < rows; r++) {
+      g.fillStyle = 'rgba(' + (120 + rnd() * 60 | 0) + ',' + (80 + rnd() * 40 | 0) + ',40,' + (0.10 + rnd() * 0.16).toFixed(3) + ')';
+      g.fillRect(0, r * rh, W, rh);
+      for (var i = 0; i < 34; i++) {
+        g.strokeStyle = 'rgba(70,45,20,' + (0.05 + rnd() * 0.12).toFixed(3) + ')';
+        g.lineWidth = 0.7 + rnd() * 1.4; g.beginPath();
+        var y = r * rh + rnd() * rh; g.moveTo(0, y);
+        g.bezierCurveTo(W * 0.3, y + 2 - rnd() * 4, W * 0.7, y + 2 - rnd() * 4, W, y);
+        g.stroke();
+      }
+      g.fillStyle = 'rgba(46,28,12,.85)'; g.fillRect(0, r * rh, W, 2.2);
+      g.fillStyle = 'rgba(255,232,196,.28)'; g.fillRect(0, r * rh + 2.2, W, 1.4);
+      var joint = rnd() * W;
+      g.fillStyle = 'rgba(46,28,12,.7)'; g.fillRect(joint, r * rh, 2.4, rh);
+    }
+    var t = U.tex(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    PLANK_TEX = t;
+    return t;
+  }
+  function deckTexture() {
+    if (DECK_TEX) return DECK_TEX;
+    var W = 256, H = 512, c = U.cv(W, H), g = c.getContext('2d'), rnd = lcg(613);
+    g.fillStyle = '#D3B183'; g.fillRect(0, 0, W, H);
+    var cols = 7, cw = W / cols;
+    for (var q = 0; q < cols; q++) {
+      g.fillStyle = 'rgba(' + (130 + rnd() * 50 | 0) + ',' + (90 + rnd() * 36 | 0) + ',45,' + (0.08 + rnd() * 0.14).toFixed(3) + ')';
+      g.fillRect(q * cw, 0, cw, H);
+      for (var i = 0; i < 26; i++) {
+        g.strokeStyle = 'rgba(80,55,25,' + (0.05 + rnd() * 0.10).toFixed(3) + ')';
+        g.lineWidth = 0.7 + rnd() * 1.2; g.beginPath();
+        var x = q * cw + rnd() * cw; g.moveTo(x, 0);
+        g.bezierCurveTo(x + 2 - rnd() * 4, H * 0.3, x + 2 - rnd() * 4, H * 0.7, x, H);
+        g.stroke();
+      }
+      g.fillStyle = 'rgba(52,34,16,.8)'; g.fillRect(q * cw, 0, 2, H);
+      g.fillRect(q * cw, rnd() * H, cw, 2.2);
+    }
+    var t = U.tex(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    DECK_TEX = t;
+    return t;
+  }
+
   /* 中式帆船（硬帆船）：局部 +Z 船头、+Y 向上。
      三桅竹篾硬帆（扇形帆面+横向帆骨）、高艉楼、船眼、艉舵、索具 */
   function buildShip(scale) {
     var ship = new THREE.Group();
     var wood = new THREE.MeshPhongMaterial({ color: 0x5A3A22 });
     var darkWood = new THREE.MeshPhongMaterial({ color: 0x3E2817 });
-    var hullMat = new THREE.MeshPhongMaterial({ color: 0x7A3B26, shininess: 14 });
+    var hullMat = new THREE.MeshPhongMaterial({ color: 0xA8663E, map: plankTexture(),
+      bumpMap: plankTexture(), bumpScale: 0.15, shininess: 14 });
     var trimMat = new THREE.MeshPhongMaterial({ color: 0xC0392B });
     var goldMat = new THREE.MeshPhongMaterial({ color: 0xD9A441 });
 
@@ -4213,8 +4272,10 @@ window.T3 = (function () {
       ];
     }
     (function buildHull() {
-      var rings = secs.map(sectionPts), pos = [], idx = [];
-      rings.forEach(function (r) { r.forEach(function (p) { pos.push(p.x, p.y, p.z); }); });
+      var rings = secs.map(sectionPts), pos = [], idx = [], uv = [];
+      rings.forEach(function (r, ri) { r.forEach(function (p, pj) {
+        pos.push(p.x, p.y, p.z); uv.push(ri / (rings.length - 1) * 3, pj / 6 * 1.6);
+      }); });
       var N = 7;
       for (var i = 0; i < rings.length - 1; i++) {
         for (var j = 0; j < N - 1; j++) {
@@ -4224,18 +4285,20 @@ window.T3 = (function () {
       }
       /* 方艉封板 */
       var c0 = pos.length / 3;
-      pos.push(0, 0.058, secs[0][0]);
+      pos.push(0, 0.058, secs[0][0]); uv.push(0, 0.8);
       for (var j2 = 0; j2 < N - 1; j2++) idx.push(c0, j2 + 1, j2);
       var geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       geo.setIndex(idx); geo.computeVertexNormals();
       ship.add(new THREE.Mesh(geo, hullMat));
       /* 甲板（带弧面） */
-      var dpos = [], didx = [];
-      secs.forEach(function (s) {
+      var dpos = [], didx = [], duv = [];
+      secs.forEach(function (s, si) {
         dpos.push(-s[1] * 0.96, s[2] - 0.004, s[0],
                   0, s[2] + 0.002, s[0],
                   s[1] * 0.96, s[2] - 0.004, s[0]);
+        duv.push(0, si / (secs.length - 1) * 3, 0.5, si / (secs.length - 1) * 3, 1, si / (secs.length - 1) * 3);
       });
       for (var i2 = 0; i2 < secs.length - 1; i2++) {
         var a2 = i2 * 3;
@@ -4244,8 +4307,9 @@ window.T3 = (function () {
       }
       var dgeo = new THREE.BufferGeometry();
       dgeo.setAttribute('position', new THREE.Float32BufferAttribute(dpos, 3));
+      dgeo.setAttribute('uv', new THREE.Float32BufferAttribute(duv, 2));
       dgeo.setIndex(didx); dgeo.computeVertexNormals();
-      ship.add(new THREE.Mesh(dgeo, new THREE.MeshPhongMaterial({ color: 0xA87B4A })));
+      ship.add(new THREE.Mesh(dgeo, new THREE.MeshPhongMaterial({ color: 0xC49A68, map: deckTexture(), shininess: 8 })));
       /* 舷墙压条 + 金色水线饰带 */
       [-1, 1].forEach(function (sd) {
         var railPts = secs.map(function (s) {
@@ -4416,7 +4480,8 @@ window.T3 = (function () {
     var ship = new THREE.Group();
     var wood = new THREE.MeshPhongMaterial({ color: 0x4A3018 });
     var darkWood = new THREE.MeshPhongMaterial({ color: 0x2E1D0F });
-    var hullMat = new THREE.MeshPhongMaterial({ color: 0x5C3A20, shininess: 12 });
+    var hullMat = new THREE.MeshPhongMaterial({ color: 0x8A5C34, map: plankTexture(),
+      bumpMap: plankTexture(), bumpScale: 0.15, shininess: 12 });
     var goldMat = new THREE.MeshPhongMaterial({ color: 0xD9A441 });
 
     /* 船体放样：艉部高耸、艏部圆钝 */
@@ -4439,24 +4504,28 @@ window.T3 = (function () {
       ];
     }
     (function buildHull() {
-      var rings = secs.map(sectionPts), pos = [], idx = [], N = 7;
-      rings.forEach(function (r) { r.forEach(function (p) { pos.push(p.x, p.y, p.z); }); });
+      var rings = secs.map(sectionPts), pos = [], idx = [], uv = [], N = 7;
+      rings.forEach(function (r, ri) { r.forEach(function (p, pj) {
+        pos.push(p.x, p.y, p.z); uv.push(ri / (rings.length - 1) * 3, pj / 6 * 1.6);
+      }); });
       for (var i = 0; i < rings.length - 1; i++) {
         for (var j = 0; j < N - 1; j++) {
           var a = i * N + j, b = a + N;
           idx.push(a, b, a + 1, b, b + 1, a + 1);
         }
       }
-      var c0 = pos.length / 3; pos.push(0, 0.07, secs[0][0]);
+      var c0 = pos.length / 3; pos.push(0, 0.07, secs[0][0]); uv.push(0, 0.8);
       for (var j2 = 0; j2 < N - 1; j2++) idx.push(c0, j2 + 1, j2);
       var geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       geo.setIndex(idx); geo.computeVertexNormals();
       ship.add(new THREE.Mesh(geo, hullMat));
-      var dpos = [], didx = [];
-      secs.forEach(function (s) {
+      var dpos = [], didx = [], duv = [];
+      secs.forEach(function (s, si) {
         dpos.push(-s[1] * 0.96, s[2] - 0.004, s[0], 0, s[2] + 0.002, s[0],
                   s[1] * 0.96, s[2] - 0.004, s[0]);
+        duv.push(0, si / (secs.length - 1) * 3, 0.5, si / (secs.length - 1) * 3, 1, si / (secs.length - 1) * 3);
       });
       for (var i2 = 0; i2 < secs.length - 1; i2++) {
         var a2 = i2 * 3;
@@ -4465,8 +4534,9 @@ window.T3 = (function () {
       }
       var dgeo = new THREE.BufferGeometry();
       dgeo.setAttribute('position', new THREE.Float32BufferAttribute(dpos, 3));
+      dgeo.setAttribute('uv', new THREE.Float32BufferAttribute(duv, 2));
       dgeo.setIndex(didx); dgeo.computeVertexNormals();
-      ship.add(new THREE.Mesh(dgeo, new THREE.MeshPhongMaterial({ color: 0x9A7443 })));
+      ship.add(new THREE.Mesh(dgeo, new THREE.MeshPhongMaterial({ color: 0xB89468, map: deckTexture(), shininess: 8 })));
       /* 金色饰带 + 炮门黑带 */
       [-1, 1].forEach(function (sd) {
         var railPts = secs.map(function (s) {
@@ -4810,7 +4880,7 @@ window.T3 = (function () {
         new THREE.MeshPhongMaterial({ map: earthTexture(), shininess: 10 }));
       eclipse.add(earth);
       eclipse.add(U.fresnelShell(0.472, 0x6FC4E8, 3.4, 0.7));
-      moonMat = new THREE.MeshPhongMaterial({ map: moonTexture(), shininess: 3 });
+      moonMat = new THREE.MeshPhongMaterial({ map: moonTexture(), bumpMap: moonTexture(), bumpScale: 0.35, shininess: 3 });
       moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.175, 48, 32), moonMat);
       eclipse.add(moonMesh);
       var cone = new THREE.Mesh(new THREE.ConeGeometry(0.46, 1.75, 48, 1, true),
@@ -4884,13 +4954,34 @@ window.T3 = (function () {
     /* --- 卫星（确证步） --- */
     var sat = new THREE.Group(); sat.visible = false; scene.add(sat);
     (function () {
+      var foilC = U.cv(128, 128), fg2 = foilC.getContext('2d');
+      fg2.fillStyle = '#C8922E'; fg2.fillRect(0, 0, 128, 128);
+      for (var fi = 0; fi < 220; fi++) {
+        fg2.fillStyle = 'rgba(' + (140 + Math.random() * 115 | 0) + ',' + (95 + Math.random() * 80 | 0) + ',30,.35)';
+        fg2.beginPath();
+        var fx = Math.random() * 128, fy = Math.random() * 128;
+        fg2.moveTo(fx, fy); fg2.lineTo(fx + 8 - Math.random() * 16, fy + 8 - Math.random() * 16);
+        fg2.lineTo(fx + 8 - Math.random() * 16, fy - 8 + Math.random() * 16); fg2.closePath(); fg2.fill();
+      }
       var body = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.13),
-        new THREE.MeshPhongMaterial({ color: 0xD8DEE4, shininess: 60 }));
+        new THREE.MeshPhongMaterial({ map: U.tex(foilC), shininess: 90, specular: 0xFFE2A8 }));
       sat.add(body);
+      var panC = U.cv(256, 96), pg = panC.getContext('2d');
+      pg.fillStyle = '#1D4E8A'; pg.fillRect(0, 0, 256, 96);
+      for (var px2 = 0; px2 < 8; px2++) for (var py2 = 0; py2 < 3; py2++) {
+        var grd = pg.createLinearGradient(px2 * 32, py2 * 32, px2 * 32 + 32, py2 * 32 + 32);
+        grd.addColorStop(0, '#2E6FB7'); grd.addColorStop(0.5, '#1D4E8A'); grd.addColorStop(1, '#2A62A8');
+        pg.fillStyle = grd; pg.fillRect(px2 * 32 + 1.5, py2 * 32 + 1.5, 29, 29);
+      }
+      pg.strokeStyle = '#B9C9D4'; pg.lineWidth = 2; pg.strokeRect(1, 1, 254, 94);
+      var panTex = U.tex(panC);
       [-1, 1].forEach(function (s) {
         var panel = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.008, 0.11),
-          new THREE.MeshPhongMaterial({ color: 0x2A5C9E, shininess: 80 }));
+          new THREE.MeshPhongMaterial({ map: panTex, shininess: 110, specular: 0xCFE6FF }));
         panel.position.x = s * 0.21; sat.add(panel);
+        var boom = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.07, 8),
+          new THREE.MeshPhongMaterial({ color: 0x9AA6AE, shininess: 80 }));
+        boom.rotation.z = Math.PI / 2; boom.position.x = s * 0.065; sat.add(boom);
       });
       var dish = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.04, 16, 1, true),
         new THREE.MeshPhongMaterial({ color: 0xE8EEF2, side: THREE.DoubleSide }));
@@ -5411,8 +5502,13 @@ window.T3 = (function () {
       tiltG.rotation.z = (P.tilt > 90 ? P.tilt - 180 : P.tilt) * D2R * 0.9;
       holder.add(tiltG);
       var mat = P.kind === 'earth'
-        ? new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 10 })
-        : new THREE.MeshPhongMaterial({ map: tex(P.kind, P.c1, P.c2, P.d * 100), shininess: 4 });
+        ? new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+            bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 10 })
+        : (function () {
+            var pt = tex(P.kind, P.c1, P.c2, P.d * 100);
+            return new THREE.MeshPhongMaterial({ map: pt, bumpMap: pt,
+              bumpScale: (P.kind === 'crater' || P.kind === 'mars') ? 0.45 : 0.12, shininess: 4 });
+          })();
       if (P.kind === 'earth' && !mat.map) mat.map = tex('ice', '#2C6FA8', '', 3);
       var mesh = new THREE.Mesh(new THREE.SphereGeometry(P.r, 44, 30), mat);
       tiltG.add(mesh);
@@ -6013,7 +6109,8 @@ window.T3 = (function () {
     /* ---- 地心说 ---- */
     var geoG = new THREE.Group(); scene.add(geoG);
     var earth = new THREE.Mesh(new THREE.SphereGeometry(0.34, 48, 32),
-      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 8 }));
+      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+        bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 8 }));
     geoG.add(earth);
     var earthLab = U.labelSprite('地球（中心，静止）', { px: 27, color: '#CFEAF8', bg: 'rgba(6,14,26,.55)', scale: 0.0026 });
     earthLab.position.set(0, -0.62, 0); geoG.add(earthLab);
@@ -6107,7 +6204,8 @@ window.T3 = (function () {
     helioG.add(ringG(RE, 0.4, 0x6FB8D8));
     helioG.add(ringG(RM, 0.4, 0xE08A6E));
     var helioEarth = new THREE.Mesh(new THREE.SphereGeometry(0.09, 28, 20),
-      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 8 }));
+      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+        bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 8 }));
     var heLab = U.labelSprite('地球', { px: 26, color: '#BFE3F2', bg: 'rgba(6,14,26,.45)', scale: 0.0026 });
     heLab.position.y = 0.2; helioEarth.add(heLab);
     helioG.add(helioEarth);
@@ -6322,7 +6420,8 @@ window.T3 = (function () {
     var earthMesh;
     (function () {
       earthMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 64, 44),
-        new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 10 }));
+        new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+        bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 10 }));
       earthG.add(earthMesh);
       earthG.add(U.fresnelShell(0.875, 0x6FC4E8, 3.4, 0.8));
       var moon = new THREE.Mesh(new THREE.SphereGeometry(0.23, 32, 22),

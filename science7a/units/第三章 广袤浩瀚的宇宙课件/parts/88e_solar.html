@@ -197,8 +197,13 @@
       tiltG.rotation.z = (P.tilt > 90 ? P.tilt - 180 : P.tilt) * D2R * 0.9;
       holder.add(tiltG);
       var mat = P.kind === 'earth'
-        ? new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 10 })
-        : new THREE.MeshPhongMaterial({ map: tex(P.kind, P.c1, P.c2, P.d * 100), shininess: 4 });
+        ? new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+            bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 10 })
+        : (function () {
+            var pt = tex(P.kind, P.c1, P.c2, P.d * 100);
+            return new THREE.MeshPhongMaterial({ map: pt, bumpMap: pt,
+              bumpScale: (P.kind === 'crater' || P.kind === 'mars') ? 0.45 : 0.12, shininess: 4 });
+          })();
       if (P.kind === 'earth' && !mat.map) mat.map = tex('ice', '#2C6FA8', '', 3);
       var mesh = new THREE.Mesh(new THREE.SphereGeometry(P.r, 44, 30), mat);
       tiltG.add(mesh);

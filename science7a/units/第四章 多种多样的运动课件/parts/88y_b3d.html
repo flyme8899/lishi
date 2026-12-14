@@ -52,6 +52,7 @@ window.B3D = (function () {
       tex.wrapT = s.wrapT === 33071 ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
     }
     tex.flipY = false;
+    tex.anisotropy = 8;
     tex.needsUpdate = true;
     return tex;
   }
@@ -62,7 +63,7 @@ window.B3D = (function () {
     var m = new THREE.MeshStandardMaterial({
       color: pbr.baseColorFactor ? new THREE.Color(pbr.baseColorFactor[0], pbr.baseColorFactor[1], pbr.baseColorFactor[2]) : 0xffffff,
       metalness: pbr.metallicFactor !== undefined ? pbr.metallicFactor : 0,
-      roughness: pbr.roughnessFactor !== undefined ? pbr.roughnessFactor : 0.8,
+      roughness: pbr.roughnessFactor !== undefined ? pbr.roughnessFactor : 1.0,
       transparent: md.alphaMode === 'BLEND',
       opacity: pbr.baseColorFactor ? pbr.baseColorFactor[3] : 1,
       side: md.doubleSided ? THREE.DoubleSide : THREE.FrontSide
@@ -78,6 +79,7 @@ window.B3D = (function () {
       var es = md.extensions && md.extensions.KHR_materials_emissive_strength;
       if (es) m.emissiveIntensity = es.emissiveStrength;
     }
+    m.envMapIntensity = 0.32 + m.metalness * 0.75;
     if (md.alphaMode === 'BLEND') m.depthWrite = false;
     if (md.name) m.name = md.name;
     return m;
@@ -134,6 +136,34 @@ window.B3D = (function () {
     cb(build(g), g);
   }
 
+  /* 程序化环境反射：暗室 + 顶光窗/冷暖侧窗，经 PMREM 预过滤。
+     金属/玻璃/车漆由此获得真实反射，替代纯色塑料感。 */
+  var ENV_TEX = null;
+  function envTex(renderer) {
+    if (ENV_TEX) return ENV_TEX;
+    try {
+      var pm = new THREE.PMREMGenerator(renderer);
+      var es = new THREE.Scene();
+      es.background = new THREE.Color(0x232c33);
+      function panel(w, h, r, g, b, x, y, z, rx, ry) {
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+        m.material.color.setRGB(r, g, b);
+        m.position.set(x, y, z);
+        if (rx) m.rotation.x = rx;
+        if (ry) m.rotation.y = ry;
+        es.add(m);
+      }
+      panel(6, 3, 5.0, 4.9, 4.6, 0, 4, 0, Math.PI / 2, 0);       /* 顶光窗 */
+      panel(5, 2.4, 1.5, 1.8, 2.1, -5, 1.5, 0, 0, Math.PI / 2);  /* 左侧冷窗 */
+      panel(5, 2.4, 2.0, 1.6, 1.1, 5, 1.2, 0, 0, -Math.PI / 2);  /* 右侧暖窗 */
+      panel(9, 9, 0.30, 0.26, 0.20, 0, -3, 0, -Math.PI / 2, 0);  /* 地面反弹 */
+      ENV_TEX = pm.fromScene(es, 0.04).texture;
+      pm.dispose();
+    } catch (e) { ENV_TEX = null; }
+    return ENV_TEX;
+  }
+
   /* ---------- 场景 ---------- */
   function make(container, opts) {
     opts = opts || {};
@@ -146,17 +176,31 @@ window.B3D = (function () {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = opts.exposure || 1.05;
+    if (opts.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
     if (!isCv) container.appendChild(renderer.domElement);
 
     var scene = new THREE.Scene();
+    if (opts.env !== false) { var et = envTex(renderer); if (et) scene.environment = et; }
     var camera = new THREE.PerspectiveCamera(opts.fov || 38, W / H, 0.1, 200);
     camera.position.set(0, 0.4, 3.2);
 
-    var hemi = new THREE.HemisphereLight(0xe4f2ff, 0x3b2f1e, 1.35);
+    var hemi = new THREE.HemisphereLight(0xe4f2ff, 0x3b2f1e, 1.12);
     scene.add(hemi);
     var key = new THREE.DirectionalLight(0xfff2dc, 1.35); key.position.set(3, 2.4, 4); scene.add(key);
+    if (opts.shadow) {
+      var sb = opts.shadowBounds || 2;
+      key.position.multiplyScalar(Math.max(1, sb * 0.55));
+      key.castShadow = true;
+      key.shadow.mapSize.set(opts.shadowMap || 1024, opts.shadowMap || 1024);
+      key.shadow.camera.left = -sb; key.shadow.camera.right = sb;
+      key.shadow.camera.top = sb; key.shadow.camera.bottom = -sb;
+      key.shadow.camera.near = sb * 0.1; key.shadow.camera.far = sb * 4;
+      key.shadow.bias = -0.0002;
+      key.shadow.normalBias = opts.shadowBias !== undefined ? opts.shadowBias : sb * 0.004;
+      scene.add(key.target);
+    }
     var fill = new THREE.DirectionalLight(0x9fd0ff, 0.85); fill.position.set(-4, -1, -3); scene.add(fill);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.52));
 
     var target = new THREE.Vector3(0, 0, 0), radius = 2.4;
     var spherical = { theta: 0.7, phi: 1.2, dist: 4.2 };
@@ -371,7 +415,7 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
     }
     var geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    return new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xCFE4F5, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false }));
+    return new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xCFE4F5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false, map: glowTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)') }));
   }
   /* 单位箭头（沿 +X，长度 1），用 scale.x 拉长、rotation.y 翻转 */
   function makeArrow(color, thick) {
@@ -405,6 +449,9 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
     var rec = { name: name, root: null, state: {}, ex: {}, ready: false, t: 0 };
     var api = B3D.make(canvas, {
       autoRotate: false, exposure: 1.02, fov: 38,
+      shadow: (name === 'street' || name === 'hole'),
+      shadowBounds: name === 'street' ? 8.5 : 1.7,
+      shadowMap: name === 'street' ? 2048 : 1024,
       onFrame: function (dt) { if (rec.ready) frame(rec, Math.min(dt || 0.016, 0.05)); }
     });
     rec.api = api; rec.canvas = canvas;
@@ -491,6 +538,45 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
   var ST_VA = 12, ST_VB = 18, ST_SCALE = 0.075; /* 视觉速度 = 真实速度 × 0.075 单位/秒 */
   function prepStreet(rec, root) {
     var api = rec.api, ex = rec.ex;
+    /* 精细化：真实投影、车漆清漆层、车窗玻璃、树冠不规则化与色差 */
+    root.traverse(function (o) {
+      if (!o.isMesh) return;
+      var nm = o.name || (o.parent && o.parent.name) || '';
+      var groundish = /^(Ground|Road|Dash|Sidewalk|Curb)/.test(nm);
+      o.castShadow = !groundish;
+      o.receiveShadow = true;
+      if (!o.material || !o.material.name) return;
+      var mn = o.material.name;
+      if (/Car[AB](Body|Hood|Cabin)M/.test(mn)) {
+        var pm = new THREE.MeshPhysicalMaterial({ color: o.material.color.clone(),
+          roughness: 0.32, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.05 });
+        o.material = pm;
+      } else if (/Car[AB]Win|Car[AB]Wind/.test(mn)) {
+        o.material = new THREE.MeshPhysicalMaterial({ color: 0x18262F, roughness: 0.06, metalness: 0,
+          clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.35 });
+      } else if (/LeafM/.test(mn)) {
+        o.material = o.material.clone();
+        o.material.flatShading = true;
+        o.material.color.offsetHSL(0.012 * ((nm.charCodeAt(4) || 0) % 3 - 1), 0.04, 0.025 * ((nm.charCodeAt(6) || 0) % 3 - 1));
+        o.material.envMapIntensity = 0.35;
+        o.material.needsUpdate = true;
+        var pos = o.geometry.attributes.position, seed = 7;
+        for (var vi = 0; vi < pos.count; vi++) {
+          seed = (seed * 16807) % 2147483647;
+          var j1 = (seed / 2147483647 - 0.5) * 0.055;
+          seed = (seed * 16807) % 2147483647;
+          var j2 = (seed / 2147483647 - 0.5) * 0.055;
+          seed = (seed * 16807) % 2147483647;
+          var j3 = (seed / 2147483647 - 0.5) * 0.055;
+          pos.setXYZ(vi, pos.getX(vi) * (1 + j1), pos.getY(vi) * (1 + j2), pos.getZ(vi) * (1 + j3));
+        }
+        pos.needsUpdate = true;
+        o.geometry.computeVertexNormals();
+      } else if (/TrunkM/.test(mn)) {
+        o.material = o.material.clone();
+        o.material.roughness = 0.95; o.material.envMapIntensity = 0.25;
+      }
+    });
     ex.carA = root.getObjectByName('CarA');
     ex.carB = root.getObjectByName('CarB');
     if (ex.carB) { ex.carB.rotation.set(0, 0, 0); ex.carB.position.z = -0.6; } /* 原模型乙车逆向，改为同向 */
@@ -506,7 +592,7 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
     /* 影子（贴地椭圆，随车移动） */
     function blob() {
       var m = new THREE.Mesh(new THREE.CircleGeometry(0.62, 28),
-        new THREE.MeshBasicMaterial({ color: 0x1A2E38, transparent: true, opacity: 0.22, depthWrite: false }));
+        new THREE.MeshBasicMaterial({ color: 0x1A2E38, transparent: true, opacity: 0.10, depthWrite: false }));
       m.rotation.x = -Math.PI / 2; m.scale.set(1.65, 0.78, 1); m.position.y = 0.035; m.renderOrder = 2;
       return m;
     }
@@ -531,6 +617,7 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
       leaf.position.set(tx, 1.22, 2.85); api.add(leaf);
       var leaf2 = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 9), leafMat);
       leaf2.position.set(tx + 0.28, 1.42, 2.78); api.add(leaf2);
+      trunk.castShadow = leaf.castShadow = leaf2.castShadow = true;
     });
     var signPole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 8),
       new THREE.MeshStandardMaterial({ color: 0x8A97A0, roughness: 0.6 }));
@@ -601,10 +688,20 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
   var BJ = { lon: 116.4, lat: 39.9 };
   function prepSpin(rec, root) {
     var api = rec.api, ex = rec.ex;
+    api.scene.environment = null; /* 夜半球不能被环境光抬亮 */
     api.scene.background = new THREE.Color(0x0A1A2E);
     if (api.renderer) { api.renderer.toneMapping = THREE.NoToneMapping; api.renderer.toneMappingExposure = 1.0; }
     api.add(starField(900, 16));
     ex.earth = root.getObjectByName('Earth') || root;
+    (function () {
+      var em = meshOf(root, 'Earth');
+      if (em && em.material && em.material.map) {
+        em.material.bumpMap = em.material.map;   /* 海陆明暗差 → 地表起伏 */
+        em.material.bumpScale = 0.25;
+        em.material.roughness = 0.62;            /* 海洋镜面反光 */
+        em.material.needsUpdate = true;
+      }
+    })();
     /* 地轴倾斜组 → 自转组（地球/云/标记/时区经线随转） */
     ex.tilt = new THREE.Group(); ex.tilt.rotation.x = 23.5 * D2R; api.add(ex.tilt);
     ex.spin = new THREE.Group(); ex.tilt.add(ex.spin);
@@ -742,6 +839,7 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
   }
   function prepOrbit(rec, root) {
     var api = rec.api, ex = rec.ex;
+    api.scene.environment = null;
     api.scene.background = new THREE.Color(0x0A1426);
     if (api.renderer) { api.renderer.toneMapping = THREE.NoToneMapping; api.renderer.toneMappingExposure = 1.0; }
     api.add(starField(1100, 17));
@@ -878,6 +976,24 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
   var HOLE_SCALE = 0.018, HOLE_AXIS_Y = 0.255;
   function prepHole(rec, root) {
     var api = rec.api, ex = rec.ex;
+    root.traverse(function (o) {
+      if (!o.isMesh) return;
+      var nm = o.name || (o.parent && o.parent.name) || '';
+      o.castShadow = nm !== 'Flame' && nm !== 'BenchRail' && nm !== 'ScalePlate';
+      o.receiveShadow = true;
+      if (o.material && o.material.name === 'CandleMat') {
+        o.material = o.material.clone();
+        o.material.emissive = new THREE.Color(0x3A2410);  /* 烛光透蜡的暖晕 */
+        o.material.roughness = 0.45;
+      }
+      if (o.material && /RailMat|ScaleMat/.test(o.material.name || '')) o.material.envMapIntensity = 0.7;
+    });
+    /* 火焰真光源：暖光洒在孔板与光屏上，随火焰跳动（frameHole 同步闪烁） */
+    ex.flameLight = new THREE.PointLight(0xFFB45A, 0.34, 2.6, 1.6);
+    api.add(ex.flameLight);
+    ex.flameCore = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.045, 16),
+      new THREE.MeshBasicMaterial({ color: 0xFFF3C4, transparent: true, opacity: 0.95 }));
+    api.add(ex.flameCore);
     /* 隐藏 GLB 自带孔框（四块小板），换用可切换孔形的孔板 */
     ['AperturePart', 'AperturePart.001', 'AperturePart.002', 'AperturePart.003'].forEach(function (n) {
       var o = root.getObjectByName(n); if (o) o.visible = false;
@@ -894,7 +1010,7 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
     ex.flame = root.getObjectByName('Flame');
     /* 孔板（形状切换） */
     ex.plate = new THREE.Group(); api.add(ex.plate);
-    var plateMat = new THREE.MeshStandardMaterial({ color: 0x2E4A56, roughness: 0.55, side: THREE.DoubleSide });
+    var plateMat = new THREE.MeshStandardMaterial({ color: 0x2E4A56, roughness: 0.42, metalness: 0.55, envMapIntensity: 0.8, side: THREE.DoubleSide });
     ex.plateMesh = null; ex.plateMat = plateMat;
     var rod = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.14, 8),
       new THREE.MeshStandardMaterial({ color: 0x8A97A0, roughness: 0.5 }));
@@ -987,6 +1103,8 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
     ex.labAp.position.set(L.apX, 0.56, 0);
     ex.labScr.position.set(L.scrX, 0.50, 0);
     ex.flameGlow.position.set(L.objX, 0.335, 0);
+    if (ex.flameLight) ex.flameLight.position.set(L.objX, 0.345, 0);
+    if (ex.flameCore) ex.flameCore.position.set(L.objX, 0.332, 0);
     /* 物顶（焰尖 y=0.36）/物底（烛底 y=0.15）经小孔（轴 y）到屏 */
     var topY = 0.36, botY = 0.15, ay = HOLE_AXIS_Y;
     var imgTop = ay - (topY - ay) * L.v / L.u;  /* 像底（焰尖的像在下） */
@@ -1076,6 +1194,8 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
       ex.flame.scale.set(1, 1.8 * f, 1);
     }
     if (ex.flameGlow) ex.flameGlow.material.opacity = 0.78 + 0.12 * Math.sin(rec.t * 9);
+    if (ex.flameLight) ex.flameLight.intensity = 0.33 + 0.07 * Math.sin(rec.t * 11) + 0.03 * Math.sin(rec.t * 23);
+    if (ex.flameCore) ex.flameCore.scale.set(1, 1 + 0.12 * Math.sin(rec.t * 13), 1);
   }
 
   /* ============================================================
@@ -1086,6 +1206,7 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
   var EC_R = 0.62, EC_EARTH_R = 0.20, EC_MOON_R = 0.088;
   function prepEclipse(rec, root) {
     var api = rec.api, ex = rec.ex;
+    api.scene.environment = null;
     api.scene.background = new THREE.Color(0x07161F);
     if (api.renderer) { api.renderer.toneMapping = THREE.NoToneMapping; api.renderer.toneMappingExposure = 1.0; }
     api.add(starField(1000, 16));
@@ -1100,7 +1221,10 @@ window.B3D_CLOUDS="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAAAAAIACAYAAAA
     if (ex.moon) {
       ex.moon.scale.setScalar(1.6);
       var mm = meshOf(root, 'Moon');
-      if (mm) { ex.moonMat = mm.material; }
+      if (mm) {
+        ex.moonMat = mm.material;
+        if (mm.material.map) { mm.material.bumpMap = mm.material.map; mm.material.bumpScale = 0.5; mm.material.needsUpdate = true; }
+      }
     }
     ex.labSun = textSprite('太阳', '#9A4A08', 0.62); ex.labSun.position.set(-3.2, 0.95, 0); api.add(ex.labSun);
     ex.labEarth = textSprite('地球', '#BFE3F2', 0.55, 'rgba(16,38,62,.92)'); ex.labEarth.position.set(0, 0.42, 0); api.add(ex.labEarth);

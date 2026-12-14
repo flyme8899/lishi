@@ -230,7 +230,8 @@
     /* ---- 地心说 ---- */
     var geoG = new THREE.Group(); scene.add(geoG);
     var earth = new THREE.Mesh(new THREE.SphereGeometry(0.34, 48, 32),
-      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 8 }));
+      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+        bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 8 }));
     geoG.add(earth);
     var earthLab = U.labelSprite('地球（中心，静止）', { px: 27, color: '#CFEAF8', bg: 'rgba(6,14,26,.55)', scale: 0.0026 });
     earthLab.position.set(0, -0.62, 0); geoG.add(earthLab);
@@ -324,7 +325,8 @@
     helioG.add(ringG(RE, 0.4, 0x6FB8D8));
     helioG.add(ringG(RM, 0.4, 0xE08A6E));
     var helioEarth = new THREE.Mesh(new THREE.SphereGeometry(0.09, 28, 20),
-      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 8 }));
+      new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+        bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 8 }));
     var heLab = U.labelSprite('地球', { px: 26, color: '#BFE3F2', bg: 'rgba(6,14,26,.45)', scale: 0.0026 });
     heLab.position.y = 0.2; helioEarth.add(heLab);
     helioG.add(helioEarth);
@@ -539,7 +541,8 @@
     var earthMesh;
     (function () {
       earthMesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, 64, 44),
-        new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, shininess: 10 }));
+        new THREE.MeshPhongMaterial({ map: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null,
+        bumpMap: (window.EARTH_TEX_FN && window.EARTH_TEX_FN()) || null, bumpScale: 0.35, shininess: 10 }));
       earthG.add(earthMesh);
       earthG.add(U.fresnelShell(0.875, 0x6FC4E8, 3.4, 0.8));
       var moon = new THREE.Mesh(new THREE.SphereGeometry(0.23, 32, 22),

@@ -21,6 +21,7 @@ window.T3 = (function () {
     var t = new THREE.CanvasTexture(c);
     srgb(t);
     if (opt && opt.repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(opt.repeat[0], opt.repeat[1]); }
+    t.anisotropy = 8;
     t.needsUpdate = true;
     return t;
   }
@@ -265,6 +266,10 @@ window.T3 = (function () {
       r = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return null; }
     r.setPixelRatio(DPR);
+    if (THREE.ACESFilmicToneMapping !== undefined) {
+      r.toneMapping = THREE.ACESFilmicToneMapping;
+      r.toneMappingExposure = 1.14;
+    }
     if ('outputColorSpace' in r && THREE.SRGBColorSpace) r.outputColorSpace = THREE.SRGBColorSpace;
     else if ('outputEncoding' in r && THREE.sRGBEncoding !== undefined) r.outputEncoding = THREE.sRGBEncoding;
     r.setClearColor(0x000000, 0);
