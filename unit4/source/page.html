@@ -811,8 +811,8 @@
 
 
   /* 文物展厅（新增栏）：整页滚动，展陈不挤压原课页 */
-  #p6{overflow-y:auto;}
-  #p6>*{flex:none;}
+  #p6{flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:18px 30px 22px;}
+  #p6>*{flex:none;width:100%;min-width:0;}
   .hall-note{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2,#5A5240);}
 </style>
 
@@ -7367,7 +7367,7 @@ THREE.GLTFLoader = GLTFLoader; THREE.DRACOLoader = DRACOLoader;
 var BK3D_URLS = {"louchuan": "@@MOD001@@", "yungang": "@@MOD002@@"};
 var BK3D_CFG = {"louchuan": {"title": "3D 展陈 · 赤壁楼船", "sub": "三国 · 船长约30m（教学量级）· 推测复原", "steps": [["三层楼橹", "艉部三层楼橹加艏楼，居高临下射箭投石，楼船是当时水军的主力战船。", "towers"], ["船体与桨", "船体长约30米，两侧各8支桨划水推进，甲板高约3.2米。", "hull"], ["桅帆索具", "单桅硬帆借风航行。赤壁实战船型帆装无确证，硬帆为后世形制的回溯示意。", "sail"]], "parts": {"towers": ["楼橹", "多层楼橹带雉堞窗洞与盾牌列，士兵在楼内作战。"], "hull": ["船体", "放样近似的船体，无内部舱室结构。"], "oars": ["桨", "两侧各8桨，是楼船的主要动力之一。"], "banners": ["旗帜", "红底金边圆纹为程序化原创，无字，避免伪造旗号铭文。"]}, "think": ["赤壁之战中，曹操的船为什么要连起来？", "北方士兵不习水战，船只颠簸；铁索连船求稳，却给了黄盖火攻的机会，火势蔓延全军。"], "remember": "208年赤壁之战，孙刘联军火攻大败曹操，奠定三国鼎立局面；楼船是当时主力战船。", "bound": "三国楼船无实物存世，形制据汉代楼船传统推测复原；尺寸为教学量级估计；帆装为回溯示意。"}, "yungang": {"title": "3D 展陈 · 云冈大佛", "sub": "北魏 · 主佛坐高13.7m · 昙曜五窟（第20窟口径）", "steps": [["主佛", "结跏趺坐、禅定印、肉髻长耳，主佛坐高13.7米，是北魏皇家开凿的造像。", "buddha"], ["头光身光", "佛身后的头光与身光环，衬托佛像的庄严。实物背光有火焰纹飞天，模型从简。", "halo_mandorla"], ["千佛小龛", "崖壁两侧小龛层层、龛内小佛，提示云冈「千佛」格局。", "small_niche_buddhas"]], "parts": {"buddha": ["主佛", "面相无五官雕刻，仅头型长耳肉髻；衣纹未建模。"], "cliff": ["崖壁", "崖壁高19米宽23米，为规整收分体，非实测崖面；砂岩风化纹理。"], "small_niche_buddhas": ["小龛小佛", "示意体量的小佛，表现千佛格局。"]}, "think": ["云冈石窟为什么开凿在平城（大同）附近？", "北魏定都平城，统治者崇佛，昙曜主持开凿五窟，造像带有浓厚的皇家色彩。"], "remember": "云冈石窟是北魏佛教艺术的代表，昙曜五窟主佛高大雄伟，体现民族交融。", "bound": "雕塑高度简化，无五官衣纹雕刻；第20窟现状露天，模型保留龛形属教学合成；崖壁非实测。"}};
 (function(){
-var css='.bk3d{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:18px 0;border:1px solid #D8CFB4;border-radius:14px;padding:14px;background:linear-gradient(180deg,#FCFAF3,#F5F0DF)}'
+var css='.bk3d{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:100%;gap:14px;margin:18px 0;border:1px solid #D8CFB4;border-radius:14px;padding:14px;background:linear-gradient(180deg,#FCFAF3,#F5F0DF)}'
 +'.bk3d-stage{position:relative;min-height:340px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#3E4A3F,#232B24)}'
 +'.bk3d-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}'
 +'.bk3d-hint{position:absolute;left:10px;bottom:8px;color:#E8E2CC;font-size:11px;opacity:.85;pointer-events:none}'
