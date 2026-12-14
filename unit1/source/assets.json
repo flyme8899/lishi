@@ -1,5 +1,5 @@
 {
- "source_sha256": "2a1f5b325ba2a10d423dcb016562af3928ba52df399cd52cd5c722b51743daab",
+ "source_sha256": "70b43626a24848527114d81dbe9a31053738c1af95149194cd455994eb3809fa",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -150,6 +150,48 @@
    "file": "tex/p025.jpg",
    "mime": "image/jpeg",
    "sha256": "3e86c49846a7736e6e67e8a650619427f06cd0bf5771f9b3dad3a131ca8ca5b7"
+  },
+  {
+   "tok": "@@MOD001@@",
+   "file": "models/chopper-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "1022a1013f611fa544090ac70736ae20bebd23a38a0a0bd5ade984e4a96aa81e"
+  },
+  {
+   "tok": "@@MOD002@@",
+   "file": "models/needle-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "99cd752aed196a7df851ee1819d10452d62bf645c179c09dc80da50c92e52a03"
+  },
+  {
+   "tok": "@@MOD003@@",
+   "file": "models/axe-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "2b9c77dbabd2b5912617120303fe906670eb8d6debcb347999de8ad77bd5d774"
+  },
+  {
+   "tok": "@@MOD004@@",
+   "file": "models/basin-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "0ea1ef5eac3cff400c00bdd582246a607e13f9b1d9f570a8affba5931048c409"
+  },
+  {
+   "tok": "@@MOD005@@",
+   "file": "models/cong-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "49cde75870fd3cf892a3170705e8f5e8e0123a7ea8f7c0fb9b133295f563830f"
+  },
+  {
+   "tok": "@@MOD006@@",
+   "file": "models/hemudu-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "4031c3d2221d00774826984d66396ca1737ca76fb846ef033773f035682dc4b1"
+  },
+  {
+   "tok": "@@MOD007@@",
+   "file": "models/banpo-detailed.glb",
+   "mime": "model/gltf-binary",
+   "sha256": "13718c0dddabe2ed8ca4a97ba1c0619f7707411ec3cbe9156c584e59f45896a1"
   }
  ]
 }

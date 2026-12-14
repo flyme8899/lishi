@@ -11288,7 +11288,7 @@ THREE.GLTFLoader = GLTFLoader; THREE.DRACOLoader = DRACOLoader;
 <script>
 /* ===== 3D 重构接线（Sculta 形体 + Blender 细节，Draco GLB 内联） =====
    纹饰/字形为程序化原创风格化，非逐笔复刻；模型加载失败时保留原程序化场景。 */
-var MODEL_URLS = {"dujiangyan": "@@MOD007@@", "erlitou": "@@MOD008@@", "yinxu": "@@MOD009@@", "haojing": "@@MOD010@@", "luoyi": "@@MOD011@@", "linzi": "@@MOD012@@", "handan": "@@MOD013@@", "yingdu": "@@MOD014@@", "xianyang": "@@MOD015@@", "jicheng": "@@MOD016@@"};
+var MODEL_URLS = {"simuwu": "@@MOD001@@", "siyang": "@@MOD002@@", "ligui": "@@MOD003@@", "oracle": "@@MOD004@@", "mask": "@@MOD005@@", "ding": "@@MOD006@@", "dujiangyan": "@@MOD007@@", "erlitou": "@@MOD008@@", "yinxu": "@@MOD009@@", "haojing": "@@MOD010@@", "luoyi": "@@MOD011@@", "linzi": "@@MOD012@@", "handan": "@@MOD013@@", "yingdu": "@@MOD014@@", "xianyang": "@@MOD015@@", "jicheng": "@@MOD016@@"};
 var _gltfLoader = null, _modelCache = {};
 function loadModel(key) {
   if (_modelCache[key]) return _modelCache[key];
@@ -11639,6 +11639,51 @@ closeDuj3D = function () {
   _closeDuj3DOrig();
 };
 
+</script>
+<script>
+/* ===== 原有 3D 模块原位优化：器物馆/首页圆鼎换 Sculta+Blender 模型 =====
+   只换几何，不新增模块/面板/文案；加载失败保留原程序化场景。
+   纹饰/字形为程序化原创风格化，非逐笔复刻。 */
+var ART_MODELS2 = { hw: ['simuwu', 1], sz: ['siyang', 1.6], lg: ['ligui', 2.6],
+  or: ['oracle', 3.2], mk: ['mask', 1] };
+var _pickArtOrig2 = pickArt;
+pickArt = function (i, keep) {
+  _pickArtOrig2(i, keep);
+  var a = ART[i], cfg = ART_MODELS2[a.key];
+  if (!cfg) return;
+  a.meterScale = cfg[1];
+  loadModel(cfg[0]).then(function (scene) {
+    if (artCur !== i) return;
+    var obj = prepModel(scene);
+    obj.scale.setScalar(cfg[1]);
+    if (a.key === 'mk') obj.position.y = 0.33 * cfg[1];
+    artObjs.forEach(function (o) { st3.pivot.remove(o); });
+    artObjs = [obj];
+    st3.pivot.add(obj);
+    fitArt(obj);
+    st3.yaw = a.yaw || 0;
+    st3.dirty = true;
+    setTimeout(updateScaleBar, 40);
+  }).catch(function () { /* 保留程序化场景 */ });
+};
+/* H0 首页圆鼎：原夜场不变，只换鼎几何 */
+function swapHeroDing(group) {
+  loadModel('ding').then(function (scene) {
+    var obj = prepModel(scene);
+    obj.scale.setScalar(2.1);
+    group.children.slice().forEach(function (c) { group.remove(c); });
+    group.add(obj);
+    if (typeof HERO !== 'undefined' && HERO && HERO.st) HERO.st.dirty = true;
+  }).catch(function () { /* 保留程序化圆鼎 */ });
+}
+var _buildRoundDingOrig2 = buildRoundDing;
+buildRoundDing = function (opt) {
+  var g = new THREE.Group();
+  g.add(_buildRoundDingOrig2(opt));
+  swapHeroDing(g);
+  return g;
+};
+if (typeof HERO !== 'undefined' && HERO && HERO.ding) swapHeroDing(HERO.ding);
 </script>
 </body>
 </html>
