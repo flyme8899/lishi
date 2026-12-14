@@ -1,5 +1,5 @@
 {
- "source_sha256": "d6b8505425a603a61596203a9a8758e0b0690d835e0c6e5023b60591a6a4a3ee",
+ "source_sha256": "d1bd15eb12e79b70b4de33d52cbdcbd4a73594212d96150ea27099f929e1e162",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -78,18 +78,6 @@
    "file": "tex/013.jpg",
    "mime": "image/jpeg",
    "sha256": "acf999381c9293ed87eb1935c511fc5c6d33ccc0459ef7711ff460113605db4a"
-  },
-  {
-   "tok": "@@MOD001@@",
-   "file": "models/louchuan-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "7bb748fcc344594291adec031a0859149b2831ca1ace0b04d630b00dd81cbb14"
-  },
-  {
-   "tok": "@@MOD002@@",
-   "file": "models/yungang-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "e71e182282a4b9e60b5921453ad9837d33d073ebf37f70c38d386d376465fdf2"
   }
  ]
 }

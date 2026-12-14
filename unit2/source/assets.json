@@ -1,5 +1,5 @@
 {
- "source_sha256": "03783cf05f1e05f7105d5b17555cfe6e226682ad6ff350aad719a8fa8bb5b8e3",
+ "source_sha256": "43ee1894554556dc9703970c3aff2cd80ff6c574616b7649de8a0f98f7eba23c",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -192,42 +192,6 @@
    "file": "tex/p032.jpg",
    "mime": "image/jpeg",
    "sha256": "6c710dbb646217d17bb99f02cc82af329e4677ca04ba3921751db55a18b079e4"
-  },
-  {
-   "tok": "@@MOD001@@",
-   "file": "models/simuwu-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "99e95df75cf2aaa06eee3d082d570eb6f888ceb6483c4cc0e1edb061f899383a"
-  },
-  {
-   "tok": "@@MOD002@@",
-   "file": "models/siyang-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "1de671f2f5f0823cd7462657760c911162d2aa5453ef08b146f0f024f12284c8"
-  },
-  {
-   "tok": "@@MOD003@@",
-   "file": "models/ligui-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "b75815ebe1024bbfd1f40cc655bb49223be22f0c55725547ee8fc83e37b02394"
-  },
-  {
-   "tok": "@@MOD004@@",
-   "file": "models/oracle-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "01f9b5fb90aca9d6fc339e10959729a95f9eca9933b2b92e32cc6ef85892d549"
-  },
-  {
-   "tok": "@@MOD005@@",
-   "file": "models/mask-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "02ed012f5f49944108ce2d15257c9df31d09566bb528fb3fb746081de1f83e2d"
-  },
-  {
-   "tok": "@@MOD006@@",
-   "file": "models/ding-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "4ce6c7d4f382b3e2b3a531140925c232174cec4daae7f4203011ac443e4c687a"
   },
   {
    "tok": "@@MOD007@@",

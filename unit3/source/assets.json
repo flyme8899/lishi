@@ -1,5 +1,5 @@
 {
- "source_sha256": "0fc3b779bbd0fca424ef7a13b1ed27ff9a6ddbcaac4e143ee7e5eeee12a6521f",
+ "source_sha256": "82de3326d8ac6f5cb8de6d9ea972dd35f5e991797072cbde8f517c7a996af82f",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -138,30 +138,6 @@
    "file": "tex/023.jpg",
    "mime": "image/jpeg",
    "sha256": "cae4920ba762be98069f378dfcd55e0ad2435181eb9ca56108d93c9ac8cbb5d5"
-  },
-  {
-   "tok": "@@MOD001@@",
-   "file": "models/warrior-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "5b48c6a1c2c5a7b2a8965a44c48fa92cde46ee881ae57e0d6721f152db745329"
-  },
-  {
-   "tok": "@@MOD002@@",
-   "file": "models/wall-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "1420bce9cd8426d829f13e40ca45d961ed016554a7fa9728a28f6885efdc4416"
-  },
-  {
-   "tok": "@@MOD003@@",
-   "file": "models/silkroad-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "c6b73662595524686590644e4c04faa26a4278b0f826b56cc25714f6ffa4bd40"
-  },
-  {
-   "tok": "@@MOD004@@",
-   "file": "models/seismoscope-detailed.glb",
-   "mime": "model/gltf-binary",
-   "sha256": "7491a91b0e1c01460a8cd816c76364e6a64204b6c6b4c14fa9fffea892c63599"
   }
  ]
 }

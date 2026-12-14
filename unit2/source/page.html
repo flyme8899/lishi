@@ -737,12 +737,6 @@
 .hintline{color:#8B978C;font-size:11px}
 .lvl{flex:1;max-width:200px;accent-color:#2F5548}
 .d3-sec-note{flex:none;font-size:11.5px;line-height:1.55;color:#4A5B4C;background:#FFFDF4;border:1px dashed #D8CCAE;border-radius:8px;padding:6px 10px}
-
-
-  /* 文物展厅（新增栏）：整页滚动，展陈不挤压原课页 */
-  #p6{flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:18px 30px 22px;}
-  #p6>*{flex:none;width:100%;min-width:0;}
-  .hall-note{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2,#5A5240);}
 </style>
 
 <style id="unified-nav-style">
@@ -937,7 +931,7 @@
     <div class="pager">
       <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
       <button id="prev" title="上一页">‹</button>
-      <span id="pager">00 / 06</span>
+      <span id="pager">00 / 05</span>
       <button id="next" title="下一页">›</button>
     </div>
   </header>
@@ -1323,24 +1317,7 @@
     </div>
   </div>
 </section>
-
-
-        <!-- ================= 文物展厅（新增栏） ================= -->
-      <section class="page" id="p6">
-        <div class="bar">
-          <span class="mark"></span><h2>文物展厅</h2>
-          <span class="desc">夏商周实物 · 青铜器、甲骨与面具</span>
-          <div class="acts"><span class="chip">3D 实物展陈 · 拖动旋转 · 点部位看讲解</span></div>
-        </div>
-        <p class="hall-note">本栏为新增的实物展陈：五件器物与三足双耳圆鼎按实物尺寸建模。原「器物馆」「单元首页」课页保持原样；王朝沙盘与都江堰为原模块升级，仍在原课页。</p>
-        <div class="bk3d" data-bk3d="simuwu"></div>
-        <div class="bk3d" data-bk3d="siyang"></div>
-        <div class="bk3d" data-bk3d="ligui"></div>
-        <div class="bk3d" data-bk3d="oracle"></div>
-        <div class="bk3d" data-bk3d="mask"></div>
-        <div class="bk3d" data-bk3d="ding"></div>
-      </section>
-    </main>
+</main>
 </div>
 
 <script>// 预制底图「中国及周边」：经度 70°–140°，纬度 3°–55°，等距圆柱。地形来自 ETOPO1（NOAA，公有领域），陆地、河流、湖泊、海岸线来自 Natural Earth 10m（公有领域）。今天的海岸线和河道，不画国界。
@@ -5767,7 +5744,7 @@ function initReview() {
    路由
    ============================================================ */
 var cur = 0;
-var PAGE_NAMES = ['单元首页', '时空定位', '王朝更替', '器物馆', '制度变革', '夏商周文明', '文物展厅'];
+var PAGE_NAMES = ['单元首页', '时空定位', '王朝更替', '器物馆', '制度变革', '夏商周文明'];
 var liveStages = {};
 function reg(i, st) { if (!st) return; (liveStages[i] = liveStages[i] || []).push(st); }
 function buildTabs() {
@@ -5796,7 +5773,7 @@ function go(i) {
   $$('#tabs button').forEach(function (b, k) { b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
   $('#prev').disabled = cur === 0;
   $('#next').disabled = cur === PAGE_NAMES.length - 1;
-  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 06';
+  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 05';
   if (cur === 0 && $('#hero-canvas')) initHero();
   if (cur === 1) initH1();
   if (cur === 2) initH2();
@@ -11311,7 +11288,7 @@ THREE.GLTFLoader = GLTFLoader; THREE.DRACOLoader = DRACOLoader;
 <script>
 /* ===== 3D 重构接线（Sculta 形体 + Blender 细节，Draco GLB 内联） =====
    纹饰/字形为程序化原创风格化，非逐笔复刻；模型加载失败时保留原程序化场景。 */
-var MODEL_URLS = {"simuwu": "@@MOD001@@", "siyang": "@@MOD002@@", "ligui": "@@MOD003@@", "oracle": "@@MOD004@@", "mask": "@@MOD005@@", "ding": "@@MOD006@@", "dujiangyan": "@@MOD007@@", "erlitou": "@@MOD008@@", "yinxu": "@@MOD009@@", "haojing": "@@MOD010@@", "luoyi": "@@MOD011@@", "linzi": "@@MOD012@@", "handan": "@@MOD013@@", "yingdu": "@@MOD014@@", "xianyang": "@@MOD015@@", "jicheng": "@@MOD016@@"};
+var MODEL_URLS = {"dujiangyan": "@@MOD007@@", "erlitou": "@@MOD008@@", "yinxu": "@@MOD009@@", "haojing": "@@MOD010@@", "luoyi": "@@MOD011@@", "linzi": "@@MOD012@@", "handan": "@@MOD013@@", "yingdu": "@@MOD014@@", "xianyang": "@@MOD015@@", "jicheng": "@@MOD016@@"};
 var _gltfLoader = null, _modelCache = {};
 function loadModel(key) {
   if (_modelCache[key]) return _modelCache[key];
@@ -11335,63 +11312,7 @@ function prepModel(scene) {
   });
   return o;
 }
-/* ---- 文物展厅接线（展陈移出原课页；沙盘城体/都江堰为原模块升级，保留） ---- */
-var BK2 = {
-  hw: { model: 'simuwu', scale: 1, steps: [
-      ['形制总览', '长方形口、四柱足、双立耳，通高 133 厘米、重 832.84 千克。先绕一圈看它为什么显得稳重：腹深、足粗、耳高。', 'body'],
-      ['立耳与扉棱', '立耳在口沿短边上，方便穿绳抬举；转角与面中的扉棱既是装饰，也让大面积器壁不易变形。', 'handles'],
-      ['纹饰', '腹面主纹是饕餮纹，云雷纹作地。纹饰带框与浮雕已做进模型，细密铸纹为程序化风格化纹样。', 'taotie'],
-      ['铭文', '腹内壁铸有“司母戊”三字，是为祭祀母亲戊而作。点“铭文”部位，或拖动俯看腹内。', 'inscription']],
-    parts: { handles: ['立耳', '双立耳立于口沿短边，耳孔真实贯穿，可穿绳抬举。'],
-      flanges: ['扉棱', '转角与面中凸起的扉棱，兼具装饰与加强器壁的作用。'],
-      feet: ['柱足', '四根柱足撑起近一吨的鼎身，足上带弦纹。'],
-      taotie: ['饕餮纹', '腹面浮雕主纹，左右对称的兽面纹样。'],
-      inscription: ['铭文', '腹内“司母戊”三字阴刻铭文。'] },
-    think: ['832.84 千克约等于多少个成年人的体重？铸造它需要多少铜料与人力？', '约相当于 12—14 个成年人的体重。泥范合铸这样的大器，需要上百人分工：制范、熔铜、浇铸、修整。'],
-    remember: '商后期 · 安阳武官村出土 · 高 133cm 重 832.84kg · 泥范合铸 · 现藏中国国家博物馆。',
-    bound: '形体按实测尺寸；饕餮/云雷纹为程序化风格化浮雕，非逐笔复刻；双虎噬人首等有机浮雕未建模。' },
-  sz: { model: 'siyang', scale: 1.6, steps: [
-      ['形制总览', '方形侈口、长颈、方腹、高圈足，通高 58.3 厘米。口沿张开如喇叭，是盛酒礼器“尊”的典型形制。', 'body'],
-      ['四羊据隅', '肩部四角各铸一只羊首，羊腿顺腹而下附于圈足，圆雕与浮雕结合。', 'sheep_heads'],
-      ['肩部龙纹', '肩上四条龙首相对，颈部蕉叶纹、腹部饕餮纹层层相叠。', 'dragons']],
-    parts: { sheep_heads: ['羊首', '四羊首据于肩部四隅，卷角盘曲。'],
-      dragons: ['肩龙', '肩部龙首浮雕，与羊首呼应。'],
-      taotie: ['饕餮纹', '腹部主纹浮雕带。'],
-      foot: ['圈足', '高圈足承托器身，羊腿附于其上。'] },
-    think: ['四羊方尊出土于湖南宁乡，远离商朝都城，这说明什么？', '说明商代青铜文明的影响远达长江流域，中华文明从早期就是多元交流、共同发展的。'],
-    remember: '商后期 · 1938 年湖南宁乡出土 · 高 58.3cm 重 34.5kg · 青铜礼器精品。',
-    bound: '羊首为近似有机造型；纹饰程序化风格化；口沿尺寸公开资料说法不一，模型按 52.4×44.4cm 建。' },
-  lg: { model: 'ligui', scale: 2.6, steps: [
-      ['形制总览', '圆腹、双兽首耳、方座，通高 28 厘米。簋是盛放黍稷的食器，也是礼器。', 'bowl'],
-      ['兽首耳', '双耳作兽首形，下垂珥饰，是西周青铜器的常见做法。', 'handles'],
-      ['腹内铭文', '腹底铭文记载武王征商、甲子日清晨获胜，与文献互证，是牧野之战的第一手证据。', 'inscription']],
-    parts: { handles: ['兽首耳', '兽首形双耳带垂珥。'],
-      neck_taotie_band: ['颈部纹带', '颈部饕餮纹浮雕带绕颈一周。'],
-      base: ['方座', '方座承托圆腹，座面饰夔龙纹。'],
-      inscription: ['铭文', '腹底三列铭文，记武王征商之事。'] },
-    think: ['为什么一件食器上的铭文，能成为确定武王伐纣年代的关键证据？', '铭文记“唯甲子朝”武王征商，与《尚书》等文献记载的甲子日决战吻合，器物与文献互证，年代由此钉实。'],
-    remember: '西周早期 · 1976 年陕西临潼出土 · 高 28cm · 铭文记武王征商。',
-    bound: '兽首为基元近似；铭文字形为现代字体近似、非金文原形；纹饰程序化风格化。' },
-  or: { model: 'oracle', scale: 3.2, steps: [
-      ['龟腹甲', '这是龟的腹甲，长约 20 厘米。商朝人用龟甲兽骨占卜，事后把卜问与结果刻上去。', 'plastron'],
-      ['刻辞列式', '正面刻辞分列排布，字口为刀刻凹槽。注意：本模型字形为原创示意，并非某片甲骨的临摹。', 'plastron'],
-      ['钻凿与灼痕', '背面钻凿凹坑、灼烧出兆纹，卜人据兆象判断吉凶。拖动旋转看背面。', 'plastron']],
-    parts: { plastron: ['腹甲', '盾纹齿缝、千里路中缝与刻辞列式都做进了模型。'] },
-    think: ['甲骨文为什么说“体系较为完整”？它和今天的汉字有什么关系？', '已发现单字约 4500 个，象形、会意、形声、指事等造字方法齐备；汉字由甲骨文一路演变而来。'],
-    remember: '商朝 · 殷墟出土 · 1899 年王懿荣发现 · 单字约 4500、已识约 1500。',
-    bound: '刻辞字形为程序化原创虚构示意，不成历史文本；整甲完好形态为教学复原。' },
-  mk: { model: 'mask', scale: 1, steps: [
-      ['形制总览', '宽约 138 厘米、高约 65 厘米的青铜纵目面具，方颐、阔口、大耳外展。', 'face'],
-      ['柱状凸目', '双眼呈柱状向外凸出，长约 16 厘米，是三星堆青铜器最醒目的特征。', 'pupils'],
-      ['穿孔', '额心、太阳穴、下颌与耳部有真实穿孔，推测原与木质或其它部件连接固定。', 'ears']],
-    parts: { pupils: ['凸目', '柱状凸目长约 16 厘米。'],
-      ears: ['大耳', '双耳上端外展，耳部有穿孔。'],
-      brows: ['粗眉', '双层上扬的粗眉。'],
-      nose: ['宽鼻', '宽鼻梁、鼻孔凹陷。'] },
-    think: ['三星堆面具与中原青铜鼎风格迥异，却同处商代，这说明什么？', '说明中华文明早期是多元并存、交流互鉴的：古蜀文明有自己的祭祀传统，又与中原共享青铜时代的技术。'],
-    remember: '商代 · 1986 年四川广汉三星堆出土 · 宽约 138cm · 古蜀文明祭祀用器。',
-    bound: '有机雕塑的近似造型，曲面过渡与实物有差距；适合展陈讲解，不作文物级复刻。' }
-};
+/* ---- 沙盘城体/都江堰：原模块升级，保留 ---- */
 /* 沙盘十城：保留旗帜/名签/状态，城体换差异化模型 */
 var CITY_MODEL = { xia: 'erlitou', yin: 'yinxu', haojing: 'haojing', luoyi: 'luoyi',
   qi: 'linzi', zhao: 'handan', chu: 'yingdu', xianyang: 'xianyang', yan: 'jicheng' };
@@ -11718,137 +11639,6 @@ closeDuj3D = function () {
   _closeDuj3DOrig();
 };
 
-</script>
-<script>
-/* ---- 文物展厅：展品配置（复用 BK2 讲解） ---- */
-var BK3D_URLS = MODEL_URLS;
-var BK3D_CFG = {};
-var BK2_TITLES = {
-  simuwu: ['3D 展陈 · 司母戊鼎', '商后期 · 高133cm 重832.84kg · 中国国家博物馆'],
-  siyang: ['3D 展陈 · 四羊方尊', '商后期 · 高58.3cm · 湖南宁乡出土'],
-  ligui: ['3D 展陈 · 利簋', '西周早期 · 高28cm · 铭文记武王征商'],
-  oracle: ['3D 展陈 · 龟甲刻辞', '商朝 · 殷墟 · 甲骨文'],
-  mask: ['3D 展陈 · 三星堆青铜纵目面具', '商代 · 宽约138cm · 四川广汉三星堆']
-};
-Object.keys(BK2).forEach(function (k) {
-  var c = BK2[k];
-  BK3D_CFG[c.model] = Object.assign({ title: BK2_TITLES[c.model][0], sub: BK2_TITLES[c.model][1] }, c);
-});
-BK3D_CFG.ding = { title: '3D 展陈 · 三足双耳圆鼎', sub: '商周通型 · 通高约50cm · 教学合成型',
-  steps: [['形制总览', '半球形深腹、双立耳、三柱足，通高约50厘米。鼎是煮肉的食器，更是礼器与权力的象征。', 'body'],
-    ['双立耳', '口沿上双耳真实开孔，可穿杠抬举——“问鼎”“鼎力”都源于鼎的分量。', 'handles'],
-    ['饕餮纹带', '腹部饕餮纹浮雕带环绕，云雷纹作地，是商周青铜器的典型纹饰。', 'decor']],
-  parts: { handles: ['立耳', '双立耳微外敞，耳孔贯穿。'], feet: ['柱足', '三柱足前二后一，带弦纹环。'],
-    rim: ['口沿', '微侈厚唇口沿。'], decor: ['纹饰带', '饕餮浮雕带与扉棱分面。'] },
-  think: ['为什么说“鼎”是权力的象征？', '大禹铸九鼎象征九州，鼎成为国家政权的象征；“问鼎中原”就是觊觎政权。'],
-  remember: '鼎：食器兼礼器；三足双耳圆鼎是商周青铜器的代表形制。',
-  bound: '教学合成型（比例锚定毛公鼎数据缩放），非某件实物复刻；饕餮纹程序化原创；壁厚为可视性加厚。' };
-(function(){
-var css='.bk3d{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:100%;gap:14px;margin:18px 0;border:1px solid #D8CFB4;border-radius:14px;padding:14px;background:linear-gradient(180deg,#FCFAF3,#F5F0DF)}'
-+'.bk3d-stage{position:relative;min-height:340px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#3E4A3F,#232B24)}'
-+'.bk3d-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}'
-+'.bk3d-hint{position:absolute;left:10px;bottom:8px;color:#E8E2CC;font-size:11px;opacity:.85;pointer-events:none}'
-+'.bk3d-panel h3{margin:2px 0 4px;font-size:17px;color:#33473A}.bk3d-sub{font-size:12px;color:#8A7F63;margin-bottom:6px}'
-+'.bk3d-panel h4{margin:10px 0 4px;font-size:13px;color:#3B5B45;letter-spacing:1px}'
-+'.bk3d-row{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}'
-+'.bk3d button{cursor:pointer;border:1px solid #B9C4B2;background:#F4F1E6;border-radius:12px;padding:2px 10px;font-size:12px;color:#41503F}'
-+'.bk3d button.on{background:#3B5B45;color:#fff;border-color:#3B5B45}'
-+'.bk3d-txt{font-size:13px;line-height:1.7;color:#4A4436;min-height:44px}'
-+'.bk3d-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.65;color:#5A4E33;margin-top:8px}'
-+'.bk3d-rem{font-size:12.5px;line-height:1.7;color:#41503F;margin-top:8px}'
-+'.bk3d-bound{font-size:11px;color:#9A8F76;margin-top:8px;line-height:1.6}'
-+'@media(max-width:760px){.bk3d{grid-template-columns:1fr}.bk3d-stage{min-height:280px}}';
-var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var loader=null,cache={};
-function loadModel(key){
- if(cache[key])return cache[key];
- if(!loader){var d=new THREE.DRACOLoader();d.setDecoderConfig({type:'wasm'});loader=new THREE.GLTFLoader();loader.setDRACOLoader(d);}
- cache[key]=fetch(BK3D_URLS[key]).then(function(r){return r.arrayBuffer();})
-  .then(function(b){return new Promise(function(res,rej){loader.parse(b,'',res,rej);});})
-  .then(function(g){return g.scene;});
- return cache[key];
-}
-function init(el){
- if(el._bk)return;el._bk=1;
- var key=el.getAttribute('data-bk3d'),cfg=BK3D_CFG[key];if(!cfg)return;
- el.innerHTML='<div class="bk3d-stage"><div class="bk3d-hint">拖动旋转 · 滚轮/双指缩放 · 点模型部位</div></div>'
-  +'<div class="bk3d-panel"><h3>'+cfg.title+'</h3><div class="bk3d-sub">'+cfg.sub+'</div>'
-  +'<h4>分步看</h4><div class="bk3d-row bk3d-steps"></div><div class="bk3d-txt"></div>'
-  +'<h4>点部位</h4><div class="bk3d-row bk3d-parts"></div>'
-  +(cfg.action?'<div class="bk3d-row"><button class="bk3d-act">'+cfg.action+'</button></div>':'')
-  +'<div class="bk3d-think"><b>想一想</b> '+cfg.think[0]+' <button class="bk3d-rev">看答案</button><div class="bk3d-ans" style="display:none">'+cfg.think[1]+'</div></div>'
-  +'<div class="bk3d-rem"><b>记一记</b> '+cfg.remember+'</div>'
-  +'<div class="bk3d-bound">还原边界：'+cfg.bound+'</div></div>';
- var stage=el.querySelector('.bk3d-stage'),txt=el.querySelector('.bk3d-txt');
- var stepsEl=el.querySelector('.bk3d-steps'),partsEl=el.querySelector('.bk3d-parts');
- cfg.steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=(i+1)+' '+s[0];
-  b.onclick=function(){select(stepsEl,b);txt.textContent=s[1];highlight(s[2]);};stepsEl.appendChild(b);});
- Object.keys(cfg.parts).forEach(function(k){var b=document.createElement('button');b.textContent=cfg.parts[k][0];
-  b.onclick=function(){select(partsEl,b);txt.textContent=cfg.parts[k][1];highlight(k);};partsEl.appendChild(b);});
- function select(row,b){row.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');}
- el.querySelector('.bk3d-rev').onclick=function(){el.querySelector('.bk3d-ans').style.display='block';this.style.display='none';};
- txt.textContent=cfg.steps[0][1];stepsEl.children[0].classList.add('on');
- var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
- stage.insertBefore(renderer.domElement,stage.firstChild);
- var scene=new THREE.Scene();
- scene.add(new THREE.HemisphereLight(0xfff4e0,0x3a4238,1.15));
- var sun=new THREE.DirectionalLight(0xffe8c4,2.2);sun.position.set(3,5,4);scene.add(sun);
- var fill=new THREE.DirectionalLight(0xcfe0ff,0.7);fill.position.set(-4,2,-3);scene.add(fill);
- var cam=new THREE.PerspectiveCamera(42,1.4,0.01,500);
- var root=null,hl=[],center=new THREE.Vector3(),radius=2,theta=0.6,phi=1.12,dist=5;
- function frame(){cam.position.set(center.x+dist*Math.sin(phi)*Math.sin(theta),center.y+dist*Math.cos(phi),center.z+dist*Math.sin(phi)*Math.cos(theta));cam.lookAt(center);}
- function highlight(name){
-  hl.forEach(function(m){if(m.material&&m.material.emissive&&m.userData._em!=null)m.material.emissive.setHex(m.userData._em);});hl=[];
-  if(!root||!name)return;var node=root.getObjectByName(name);if(!node)return;
-  node.traverse(function(m){if(m.isMesh&&m.material&&m.material.emissive){
-   if(!m.userData._c){m.material=m.material.clone();m.userData._c=1;}
-   m.userData._em=m.material.emissive.getHex();m.material.emissive.setHex(0x7A5510);hl.push(m);}});
- }
- var actBtn=el.querySelector('.bk3d-act'),anim=null;
- if(actBtn)actBtn.onclick=function(){ /* 地动仪落丸示意 */
-  if(!root||anim)return;var balls=root.getObjectByName('balls');if(!balls)return;
-  var kids=[];balls.traverse(function(m){if(m.isMesh)kids.push(m);});
-  if(!kids.length)return;var m=kids[0],y0=m.position.y,t0=performance.now();
-  highlight('balls');txt.textContent='示意：某一方位的铜丸落入蟾口——守候者由此判断地震的大致方向。（落丸为页面动画示意，内部机构未建模）';
-  anim=function(now){var t=(now-t0)/900;if(t>=1){m.position.y=y0;anim=null;return;}
-   m.position.y=y0-Math.sin(Math.min(t,1)*Math.PI)*radius*0.16;};
- };
- loadModel(key).then(function(sceneObj){
-  root=sceneObj.clone(true);scene.add(root);
-  var box=new THREE.Box3().setFromObject(root);box.getCenter(center);
-  var size=box.getSize(new THREE.Vector3());radius=Math.max(size.x,size.y,size.z)/2||1;
-  dist=radius*3.4;frame();highlight(cfg.steps[0][2]);
- }).catch(function(e){txt.textContent='3D 模型加载失败，请刷新页面重试。';});
- var drag=null,moved=0;
- renderer.domElement.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];moved=0;renderer.domElement.setPointerCapture(e.pointerId);});
- renderer.domElement.addEventListener('pointermove',function(e){if(!drag)return;
-  var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);
-  theta-=dx*0.008;phi=Math.max(0.15,Math.min(1.5,phi-dy*0.006));drag=[e.clientX,e.clientY];frame();});
- renderer.domElement.addEventListener('pointerup',function(e){drag=null;
-  if(moved>6||!root)return; /* 点选部位 */
-  var r=renderer.domElement.getBoundingClientRect();
-  var v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-  var rc=new THREE.Raycaster();rc.setFromCamera(v,cam);
-  var hit=rc.intersectObject(root,true)[0];if(!hit)return;
-  var o=hit.object;while(o&&!cfg.parts[o.name])o=o.parent;
-  if(o){txt.textContent=cfg.parts[o.name][1];highlight(o.name);
-   partsEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.textContent===cfg.parts[o.name][0]);});}
- });
- renderer.domElement.addEventListener('wheel',function(e){e.preventDefault();
-  dist=Math.max(radius*1.4,Math.min(radius*9,dist*(e.deltaY>0?1.1:0.9)));frame();},{passive:false});
- function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));cam.aspect=w/h;cam.updateProjectionMatrix();}
- new ResizeObserver(resize).observe(stage);resize();frame();
- (function loop(now){requestAnimationFrame(loop);
-  if(!el.offsetParent)return; /* 所在页签隐藏时停渲 */
-  if(anim)anim(now||performance.now());
-  renderer.render(scene,cam);})(performance.now());
-}
-var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
- es.forEach(function(e){if(e.isIntersecting)init(e.target);});},{rootMargin:'200px'}):null;
-document.querySelectorAll('[data-bk3d]').forEach(function(el){if(io)io.observe(el);else init(el);});
-})();
 </script>
 </body>
 </html>
