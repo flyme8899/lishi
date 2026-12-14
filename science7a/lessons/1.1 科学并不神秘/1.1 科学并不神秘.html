@@ -2682,6 +2682,10 @@ text.bd-an-inner { font-size: var(--size-l4); }
   .chips span{background:var(--c-teal-soft);color:#0B5D6B;font-size:14.4px;padding:5px 12px;border-radius:16px;}
   .candlewrap{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
   .candlewrap svg{width:100%;height:100%;}
+  /* 玻璃罩初始不在画面内：点“罩上玻璃罩”后才从上方降下罩住蜡烛 */
+  #cdJar{opacity:0;transform:translateY(-470px);transition:transform .95s cubic-bezier(.45,.05,.35,1),opacity .3s ease;pointer-events:none;}
+  #cdJar.on{opacity:1;transform:translateY(0);}
+  #cdl .flame{transition:opacity .45s ease;}
 
   .ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#DDEBF0;display:flex;height:100%;min-height:0;align-self:stretch;}
   .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
@@ -2956,8 +2960,6 @@ text.bd-an-inner { font-size: var(--size-l4); }
               </linearGradient>
             </defs>
             <rect x="40" y="672" width="620" height="26" rx="8" fill="#D7E3E8"/>
-            <rect x="170" y="246" width="360" height="426" rx="14" fill="url(#gl)" stroke="#93C3CF" stroke-width="7"/>
-            <ellipse cx="350" cy="246" rx="180" ry="12" fill="#EAF7FA" opacity=".55" stroke="#93C3CF" stroke-width="5"/>
             <rect x="252" y="360" width="82" height="312" rx="6" fill="url(#wax)"/>
             <ellipse cx="293" cy="360" rx="41" ry="10" fill="#F8EBC4"/>
             <rect x="286" y="330" width="14" height="32" rx="3" fill="#5B4630"/>
@@ -2973,6 +2975,11 @@ text.bd-an-inner { font-size: var(--size-l4); }
             <g id="smoke" style="opacity:0">
               <path d="M293 292 C 275 258, 313 246, 295 220 S 310 200, 292 186" fill="none" stroke="#9AA6AD" stroke-width="6" stroke-linecap="round" opacity=".75"/>
               <path d="M300 286 C 320 254, 290 240, 308 214 S 298 198, 310 184" fill="none" stroke="#B9C4CA" stroke-width="4.5" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <g id="cdJar">
+              <rect x="170" y="246" width="360" height="426" rx="14" fill="url(#gl)" stroke="#93C3CF" stroke-width="7"/>
+              <ellipse cx="350" cy="246" rx="180" ry="12" fill="#EAF7FA" opacity=".55" stroke="#93C3CF" stroke-width="5"/>
+              <rect x="322" y="222" width="56" height="18" rx="8" fill="#BFE0E8" stroke="#93C3CF" stroke-width="4"/>
             </g>
             <text x="293" y="742" font-size="26" fill="#5A7180" text-anchor="middle" font-family="sans-serif">长蜡烛</text>
             <text x="422" y="742" font-size="26" fill="#5A7180" text-anchor="middle" font-family="sans-serif">短蜡烛</text>
@@ -3179,9 +3186,13 @@ text.bd-an-inner { font-size: var(--size-l4); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
   });
 
-/* ---------------- 蜡烛实验 ---------------- */
-  var lit = false, covered = false;
+/* ---------------- 蜡烛实验 ----------------
+     初始状态：无玻璃罩，蜡烛露在空气中。点“罩上玻璃罩”后玻璃罩
+     才从上方降下罩住两根蜡烛；罩到位后长蜡烛先熄灭冒烟。
+     重置 / 重新点燃时玻璃罩升起移走，回到无罩状态。 */
+  var lit = false, covered = false, cdTimer = null;
   function cdSet() {
+    var jar = $('#cdJar'); if (jar) jar.classList.toggle('on', covered);
     var on = lit && !covered;
     ['fl1', 'fl1b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = on ? '1' : '0'; });
     ['fl2', 'fl2b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = lit ? '1' : '0'; });
@@ -3191,18 +3202,30 @@ text.bd-an-inner { font-size: var(--size-l4); }
   $$('[data-act]').forEach(function (b) {
     b.addEventListener('click', function () {
       var a = b.dataset.act;
+      if (cdTimer) { clearTimeout(cdTimer); cdTimer = null; }
       if (a === 'light') {
-        lit = true; covered = false;
-        $('#cdObs').textContent = '两根蜡烛都正常燃烧。准备好后，点“罩上玻璃罩”。';
+        var wasCovered = covered;
+        covered = false; lit = false; cdSet();          /* 先移走玻璃罩 */
+        $('#cdObs').textContent = wasCovered ? '移走玻璃罩，重新点燃……' : '点燃蜡烛……';
+        cdTimer = setTimeout(function () {
+          cdTimer = null; lit = true; cdSet();
+          $('#cdObs').textContent = '两根蜡烛在空气中正常燃烧。准备好后，点“罩上玻璃罩”。';
+        }, wasCovered ? 700 : 150);
       } else if (a === 'cover') {
         if (!lit) { $('#cdObs').textContent = '请先点燃蜡烛，再罩上玻璃罩。'; return; }
-        covered = true;
-        $('#cdObs').textContent = '高的那根先熄灭，矮的还亮着——因为热的二氧化碳聚集在罩子上部。';
+        if (covered) return;
+        covered = true;                                  /* 玻璃罩降下（CSS 过渡） */
+        var jar = $('#cdJar'); if (jar) jar.classList.add('on');
+        $('#cdObs').textContent = '罩上玻璃罩，仔细观察：哪一根先熄灭？';
+        cdTimer = setTimeout(function () {               /* 罩到位后长蜡烛先熄 */
+          cdTimer = null; cdSet();
+          $('#cdObs').textContent = '高的那根先熄灭，矮的还亮着——因为热的二氧化碳聚集在罩子上部。';
+        }, 1600);
       } else {
         lit = false; covered = false;
-        $('#cdObs').textContent = '已重置。再点“点燃蜡烛”重新开始。';
+        $('#cdObs').textContent = '已重置，玻璃罩已移走。再点“点燃蜡烛”重新开始。';
+        cdSet();
       }
-      cdSet();
     });
   });
 
