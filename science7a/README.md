@@ -22,7 +22,8 @@ science7a/
 │   └── 第五章 走进技术与工程的世界课件/
 └── lessons/
     ├── 1.1 科学并不神秘/ … 5.2 像工程师那样实践/   # 每课：page.html、parts/、img/、build.py
-    ├── 课程总目录.html                  # 17 课时入口（指向已发布页面）
+    ├── 课程总目录.src.html              # 目录源（缩略图相对路径）
+    ├── build_catalog.py                 # 生成自包含成品 课程总目录.html（缩略图内嵌，勿直接发布 .src）
     ├── 第一章 单课时课件.html
     ├── page.html / parts/ / img/        # 单课时共用模板与素材
     └── build.py

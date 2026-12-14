@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """把 page.html 里的 @image:相对路径 占位符替换为压缩后的 data URI，输出单文件 HTML。
 
-用法: python3 inline.py page.html -o 输出.html
-图片处理: 最长边压到 1600px，转 JPEG quality=82；原图已是 JPEG 且不超尺寸、
+用法: python3 inline.py page.html -o 输出.html [--max-dim 640]
+另把相对路径的 <img src="...jpg/png"> 一并内嵌（目录页缩略图走这条，
+否则只发布 HTML 时图片 404）。
+图片处理: 最长边压到 1600px（--max-dim 可调），转 JPEG quality=82；原图已是 JPEG 且不超尺寸、
 重压缩后不更小时保留原字节。无 Pillow 时退回原字节内嵌（体积变大但可构建）。
 """
 import argparse, base64, io, os, re, sys
@@ -10,6 +12,7 @@ import argparse, base64, io, os, re, sys
 MAX_DIM = 1600
 QUALITY = 82
 PAT = re.compile(r'@image:([^\s"\'\)]+)')
+SRC_PAT = re.compile(r'(<img[^>]+src=")([^"]+\.(?:jpg|jpeg|png|webp))(")', re.I)
 INLINE_PAT = re.compile(r'/\*@inline ([^*]+)\*/')
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 
@@ -48,7 +51,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('page')
     ap.add_argument('-o', '--out', required=True)
+    ap.add_argument('--max-dim', type=int, default=MAX_DIM)
     args = ap.parse_args()
+    globals()['MAX_DIM'] = args.max_dim
     base = os.path.dirname(os.path.abspath(args.page))
     html = open(args.page, encoding='utf-8').read()
     cache = {}
@@ -68,6 +73,22 @@ def main():
         return cache[rel]
 
     html = PAT.sub(repl, html)
+
+    def src_repl(m):
+        rel = m.group(2)
+        if rel.startswith(('data:', 'http:', 'https:', '//', '#', '@')):
+            return m.group(0)
+        if rel not in cache:
+            path = os.path.join(base, rel)
+            if not os.path.isfile(path):
+                missing.append(rel)
+                return m.group(0)
+            raw = open(path, 'rb').read()
+            data, forced = compress(raw)
+            cache[rel] = 'data:%s;base64,%s' % (mime_for(rel, forced), base64.b64encode(data).decode())
+        return m.group(1) + cache[rel] + m.group(3)
+
+    html = SRC_PAT.sub(src_repl, html)
     # /*@inline base.css*/ / /*@inline vendor/three.min.js*/ : 从 tools/ 注入
     def inline_repl(m):
         rel = m.group(1).strip()
