@@ -1,5 +1,5 @@
 {
- "source_sha256": "f54b3f0109128ed3c04e6e5b0af73b172485b8c9fcbe916d23bdf435d516dfac",
+ "source_sha256": "c717c0b10d434165dbbcff6eee97b3d30f8d103f7eac99f55dbf2a3b1daee221",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -197,19 +197,19 @@
    "tok": "@@MOD001@@",
    "file": "models/simuwu-detailed.glb",
    "mime": "model/gltf-binary",
-   "sha256": "99e95df75cf2aaa06eee3d082d570eb6f888ceb6483c4cc0e1edb061f899383a"
+   "sha256": "f74ccff72ee0744cf41a49d7e0091a8bbf27d79cc746b07dd2a46df80182c907"
   },
   {
    "tok": "@@MOD002@@",
    "file": "models/siyang-detailed.glb",
    "mime": "model/gltf-binary",
-   "sha256": "1de671f2f5f0823cd7462657760c911162d2aa5453ef08b146f0f024f12284c8"
+   "sha256": "8988e6d84c0d7d9e41251e6e28c98d46f0a151a18e76cdbb7f2ddd4bd06890f8"
   },
   {
    "tok": "@@MOD003@@",
    "file": "models/ligui-detailed.glb",
    "mime": "model/gltf-binary",
-   "sha256": "b75815ebe1024bbfd1f40cc655bb49223be22f0c55725547ee8fc83e37b02394"
+   "sha256": "f7272f614fe0da184c7d037c97fb9ac865f62f5ce79f40e535849a8ecb7d73ec"
   },
   {
    "tok": "@@MOD004@@",
@@ -221,13 +221,13 @@
    "tok": "@@MOD005@@",
    "file": "models/mask-detailed.glb",
    "mime": "model/gltf-binary",
-   "sha256": "02ed012f5f49944108ce2d15257c9df31d09566bb528fb3fb746081de1f83e2d"
+   "sha256": "b4eb62495493b654353d0da018b2a079ce6d809f3809d0186aae7c9aee546528"
   },
   {
    "tok": "@@MOD006@@",
    "file": "models/ding-detailed.glb",
    "mime": "model/gltf-binary",
-   "sha256": "4ce6c7d4f382b3e2b3a531140925c232174cec4daae7f4203011ac443e4c687a"
+   "sha256": "0d5ceca8fc2cd91ba881695b50cdfd8ff9f44cf3ef4344dba62bdaf668a0d054"
   },
   {
    "tok": "@@MOD007@@",
