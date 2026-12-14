@@ -738,6 +738,11 @@
 .lvl{flex:1;max-width:200px;accent-color:#2F5548}
 .d3-sec-note{flex:none;font-size:11.5px;line-height:1.55;color:#4A5B4C;background:#FFFDF4;border:1px dashed #D8CCAE;border-radius:8px;padding:6px 10px}
 
+
+  /* 文物展厅（新增栏）：整页滚动，展陈不挤压原课页 */
+  #p6{overflow-y:auto;}
+  #p6>*{flex:none;}
+  .hall-note{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2,#5A5240);}
 </style>
 
 <style id="unified-nav-style">
@@ -932,7 +937,7 @@
     <div class="pager">
       <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
       <button id="prev" title="上一页">‹</button>
-      <span id="pager">00 / 05</span>
+      <span id="pager">00 / 06</span>
       <button id="next" title="下一页">›</button>
     </div>
   </header>
@@ -1320,7 +1325,22 @@
 </section>
 
 
-  </main>
+        <!-- ================= 文物展厅（新增栏） ================= -->
+      <section class="page" id="p6">
+        <div class="bar">
+          <span class="mark"></span><h2>文物展厅</h2>
+          <span class="desc">夏商周实物 · 青铜器、甲骨与面具</span>
+          <div class="acts"><span class="chip">3D 实物展陈 · 拖动旋转 · 点部位看讲解</span></div>
+        </div>
+        <p class="hall-note">本栏为新增的实物展陈：五件器物与三足双耳圆鼎按实物尺寸建模。原「器物馆」「单元首页」课页保持原样；王朝沙盘与都江堰为原模块升级，仍在原课页。</p>
+        <div class="bk3d" data-bk3d="simuwu"></div>
+        <div class="bk3d" data-bk3d="siyang"></div>
+        <div class="bk3d" data-bk3d="ligui"></div>
+        <div class="bk3d" data-bk3d="oracle"></div>
+        <div class="bk3d" data-bk3d="mask"></div>
+        <div class="bk3d" data-bk3d="ding"></div>
+      </section>
+    </main>
 </div>
 
 <script>// 预制底图「中国及周边」：经度 70°–140°，纬度 3°–55°，等距圆柱。地形来自 ETOPO1（NOAA，公有领域），陆地、河流、湖泊、海岸线来自 Natural Earth 10m（公有领域）。今天的海岸线和河道，不画国界。
@@ -5747,7 +5767,7 @@ function initReview() {
    路由
    ============================================================ */
 var cur = 0;
-var PAGE_NAMES = ['单元首页', '时空定位', '王朝更替', '器物馆', '制度变革', '夏商周文明'];
+var PAGE_NAMES = ['单元首页', '时空定位', '王朝更替', '器物馆', '制度变革', '夏商周文明', '文物展厅'];
 var liveStages = {};
 function reg(i, st) { if (!st) return; (liveStages[i] = liveStages[i] || []).push(st); }
 function buildTabs() {
@@ -5776,7 +5796,7 @@ function go(i) {
   $$('#tabs button').forEach(function (b, k) { b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
   $('#prev').disabled = cur === 0;
   $('#next').disabled = cur === PAGE_NAMES.length - 1;
-  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 05';
+  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 06';
   if (cur === 0 && $('#hero-canvas')) initHero();
   if (cur === 1) initH1();
   if (cur === 2) initH2();
@@ -11315,137 +11335,7 @@ function prepModel(scene) {
   });
   return o;
 }
-/* ---- 小册面板 ---- */
-var BK_CSS = '.bk{margin-top:10px;border-top:1px dashed #C9BFA5;padding-top:8px}'
-  + '.bk h4{margin:6px 0 4px;font-size:13px;color:#3B5B45;letter-spacing:1px}'
-  + '.bk .bk-steps{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}'
-  + '.bk button{cursor:pointer;border:1px solid #B9C4B2;background:#F4F1E6;border-radius:12px;padding:2px 10px;font-size:12px;color:#41503F}'
-  + '.bk button.on{background:#3B5B45;color:#fff;border-color:#3B5B45}'
-  + '.bk .bk-txt{font-size:12.5px;line-height:1.65;color:#4A4436;min-height:34px}'
-  + '.bk .bk-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.6;color:#5A4E33;margin-top:6px}'
-  + '.bk .bk-remember{font-size:12.5px;line-height:1.7;color:#41503F;margin-top:6px}'
-  + '.bk .bk-bound{font-size:11px;color:#9A8F76;margin-top:6px;line-height:1.55}'
-  + '.bk .bk-parts{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}';
-function bkPanel() {
-  var el = document.getElementById('bk-panel');
-  if (el) return el;
-  var style = document.createElement('style'); style.textContent = BK_CSS;
-  document.head.appendChild(style);
-  el = document.createElement('div'); el.id = 'bk-panel'; el.className = 'bk';
-  var detail = document.querySelector('.art-detail');
-  if (detail && detail.parentNode) detail.parentNode.insertBefore(el, detail.nextSibling);
-  return el;
-}
-var _bkHighlight = null;
-function bkClearHighlight() {
-  if (_bkHighlight) {
-    _bkHighlight.forEach(function (m) {
-      if (m.material && m.material.emissive && m.userData._em != null) {
-        m.material.emissive.setHex(m.userData._em);
-      }
-    });
-    _bkHighlight = null;
-  }
-}
-function bkHighlight(root, partName) {
-  bkClearHighlight();
-  if (!root || !partName) return;
-  var node = root.getObjectByName(partName);
-  if (!node) { /* 前缀匹配，如 taotie_* / motif_* */
-    root.traverse(function (o) { if (!node && o.name && o.name.indexOf(partName) === 0) node = o; });
-  }
-  if (!node) return;
-  _bkHighlight = [];
-  node.traverse(function (m) {
-    if (m.isMesh && m.material && m.material.emissive) {
-      if (!m.userData._matCloned) { m.material = m.material.clone(); m.userData._matCloned = 1; }
-      m.userData._em = m.material.emissive.getHex();
-      m.material.emissive.setHex(0x6B4E12);
-      _bkHighlight.push(m);
-    }
-  });
-  if (typeof st3 !== 'undefined' && st3) st3.dirty = true;
-}
-function bkRender(cfg, root) {
-  var el = bkPanel();
-  var html = '<h4>分步看</h4><div class="bk-steps">';
-  cfg.steps.forEach(function (s, i) {
-    html += '<button data-bk-step="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + (i + 1) + ' ' + s[0] + '</button>';
-  });
-  html += '</div><div class="bk-txt">' + cfg.steps[0][1] + '</div>';
-  if (cfg.parts) {
-    html += '<h4>点部位</h4><div class="bk-parts">';
-    Object.keys(cfg.parts).forEach(function (k) {
-      html += '<button data-bk-part="' + k + '">' + cfg.parts[k][0] + '</button>';
-    });
-    html += '</div>';
-  }
-  html += '<div class="bk-think"><b>想一想</b> ' + cfg.think[0]
-    + ' <button data-bk-reveal="1">看答案</button><div data-bk-ans="1" style="display:none">' + cfg.think[1] + '</div></div>';
-  html += '<div class="bk-remember"><b>记一记</b> ' + cfg.remember + '</div>';
-  html += '<div class="bk-bound">还原边界：' + cfg.bound + '</div>';
-  el.innerHTML = html;
-  el.querySelectorAll('[data-bk-step]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      el.querySelectorAll('[data-bk-step]').forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
-      var s = cfg.steps[+b.getAttribute('data-bk-step')];
-      el.querySelector('.bk-txt').textContent = s[1];
-      bkHighlight(root, s[2]);
-    });
-  });
-  el.querySelectorAll('[data-bk-part]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      el.querySelectorAll('[data-bk-part]').forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
-      var k = b.getAttribute('data-bk-part');
-      el.querySelector('.bk-txt').textContent = cfg.parts[k][1];
-      bkHighlight(root, k);
-    });
-  });
-  var rv = el.querySelector('[data-bk-reveal]');
-  if (rv) rv.addEventListener('click', function () {
-    el.querySelector('[data-bk-ans]').style.display = 'block';
-    rv.style.display = 'none';
-  });
-  bkHighlight(root, cfg.steps[0][2]);
-}
-/* 画布点选部位（与拖动区分） */
-function bkCanvasPick(canvas, getRoot, cfg) {
-  if (!canvas || canvas._bkPick) return;
-  canvas._bkPick = 1;
-  var down = null;
-  canvas.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', function (e) {
-    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    var root = getRoot(); if (!root || !cfg.parts) return;
-    var r = canvas.getBoundingClientRect();
-    var mouse = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1,
-      -((e.clientY - r.top) / r.height) * 2 + 1);
-    var ray = new THREE.Raycaster();
-    ray.setFromCamera(mouse, st3.camera);
-    var hits = ray.intersectObject(root, true);
-    if (!hits.length) return;
-    var o = hits[0].object, name = null;
-    while (o && o !== root) {
-      if (o.name && cfg.parts[o.name]) { name = o.name; break; }
-      if (o.name) {
-        var keys = Object.keys(cfg.parts);
-        for (var i = 0; i < keys.length; i++) {
-          if (o.name.indexOf(keys[i]) === 0) { name = keys[i]; break; }
-        }
-        if (name) break;
-      }
-      o = o.parent;
-    }
-    if (name) {
-      var btn = document.querySelector('[data-bk-part="' + name + '"]');
-      if (btn) btn.click();
-    }
-  });
-}
-
-/* ---- unit2 接线 ---- */
+/* ---- 文物展厅接线（展陈移出原课页；沙盘城体/都江堰为原模块升级，保留） ---- */
 var BK2 = {
   hw: { model: 'simuwu', scale: 1, steps: [
       ['形制总览', '长方形口、四柱足、双立耳，通高 133 厘米、重 832.84 千克。先绕一圈看它为什么显得稳重：腹深、足粗、耳高。', 'body'],
@@ -11501,43 +11391,6 @@ var BK2 = {
     think: ['三星堆面具与中原青铜鼎风格迥异，却同处商代，这说明什么？', '说明中华文明早期是多元并存、交流互鉴的：古蜀文明有自己的祭祀传统，又与中原共享青铜时代的技术。'],
     remember: '商代 · 1986 年四川广汉三星堆出土 · 宽约 138cm · 古蜀文明祭祀用器。',
     bound: '有机雕塑的近似造型，曲面过渡与实物有差距；适合展陈讲解，不作文物级复刻。' }
-};
-var _pickArtOrig2 = pickArt;
-pickArt = function (i, keep) {
-  _pickArtOrig2(i, keep);
-  var a = ART[i], cfg = BK2[a.key];
-  if (!cfg) return;
-  a.meterScale = cfg.scale;
-  bkRender(cfg, null);
-  loadModel(cfg.model).then(function (scene) {
-    if (artCur !== i) return;
-    var obj = prepModel(scene);
-    obj.scale.setScalar(cfg.scale);
-    if (a.key === 'mk') obj.position.y = 0.33 * cfg.scale;
-    artObjs.forEach(function (o) { st3.pivot.remove(o); });
-    artObjs = [obj];
-    st3.pivot.add(obj);
-    fitArt(obj);
-    st3.yaw = a.yaw || 0;
-    st3.dirty = true;
-    bkRender(cfg, obj);
-    bkCanvasPick($('#art-canvas'), function () { return artObjs[0]; }, cfg);
-    setTimeout(updateScaleBar, 40);
-  }).catch(function () { /* 保留程序化场景 */ });
-};
-/* 首页圆鼎换真实模型 */
-var _buildRoundDingOrig = buildRoundDing;
-buildRoundDing = function (opt) {
-  var g = new THREE.Group();
-  var fallback = _buildRoundDingOrig(opt);
-  g.add(fallback);
-  loadModel('ding').then(function (scene) {
-    var obj = prepModel(scene);
-    obj.scale.setScalar(2.1);
-    g.remove(fallback);
-    g.add(obj);
-  }).catch(function () {});
-  return g;
 };
 /* 沙盘十城：保留旗帜/名签/状态，城体换差异化模型 */
 var CITY_MODEL = { xia: 'erlitou', yin: 'yinxu', haojing: 'haojing', luoyi: 'luoyi',
@@ -11865,6 +11718,137 @@ closeDuj3D = function () {
   _closeDuj3DOrig();
 };
 
+</script>
+<script>
+/* ---- 文物展厅：展品配置（复用 BK2 讲解） ---- */
+var BK3D_URLS = MODEL_URLS;
+var BK3D_CFG = {};
+var BK2_TITLES = {
+  simuwu: ['3D 展陈 · 司母戊鼎', '商后期 · 高133cm 重832.84kg · 中国国家博物馆'],
+  siyang: ['3D 展陈 · 四羊方尊', '商后期 · 高58.3cm · 湖南宁乡出土'],
+  ligui: ['3D 展陈 · 利簋', '西周早期 · 高28cm · 铭文记武王征商'],
+  oracle: ['3D 展陈 · 龟甲刻辞', '商朝 · 殷墟 · 甲骨文'],
+  mask: ['3D 展陈 · 三星堆青铜纵目面具', '商代 · 宽约138cm · 四川广汉三星堆']
+};
+Object.keys(BK2).forEach(function (k) {
+  var c = BK2[k];
+  BK3D_CFG[c.model] = Object.assign({ title: BK2_TITLES[c.model][0], sub: BK2_TITLES[c.model][1] }, c);
+});
+BK3D_CFG.ding = { title: '3D 展陈 · 三足双耳圆鼎', sub: '商周通型 · 通高约50cm · 教学合成型',
+  steps: [['形制总览', '半球形深腹、双立耳、三柱足，通高约50厘米。鼎是煮肉的食器，更是礼器与权力的象征。', 'body'],
+    ['双立耳', '口沿上双耳真实开孔，可穿杠抬举——“问鼎”“鼎力”都源于鼎的分量。', 'handles'],
+    ['饕餮纹带', '腹部饕餮纹浮雕带环绕，云雷纹作地，是商周青铜器的典型纹饰。', 'decor']],
+  parts: { handles: ['立耳', '双立耳微外敞，耳孔贯穿。'], feet: ['柱足', '三柱足前二后一，带弦纹环。'],
+    rim: ['口沿', '微侈厚唇口沿。'], decor: ['纹饰带', '饕餮浮雕带与扉棱分面。'] },
+  think: ['为什么说“鼎”是权力的象征？', '大禹铸九鼎象征九州，鼎成为国家政权的象征；“问鼎中原”就是觊觎政权。'],
+  remember: '鼎：食器兼礼器；三足双耳圆鼎是商周青铜器的代表形制。',
+  bound: '教学合成型（比例锚定毛公鼎数据缩放），非某件实物复刻；饕餮纹程序化原创；壁厚为可视性加厚。' };
+(function(){
+var css='.bk3d{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:18px 0;border:1px solid #D8CFB4;border-radius:14px;padding:14px;background:linear-gradient(180deg,#FCFAF3,#F5F0DF)}'
++'.bk3d-stage{position:relative;min-height:340px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#3E4A3F,#232B24)}'
++'.bk3d-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}'
++'.bk3d-hint{position:absolute;left:10px;bottom:8px;color:#E8E2CC;font-size:11px;opacity:.85;pointer-events:none}'
++'.bk3d-panel h3{margin:2px 0 4px;font-size:17px;color:#33473A}.bk3d-sub{font-size:12px;color:#8A7F63;margin-bottom:6px}'
++'.bk3d-panel h4{margin:10px 0 4px;font-size:13px;color:#3B5B45;letter-spacing:1px}'
++'.bk3d-row{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}'
++'.bk3d button{cursor:pointer;border:1px solid #B9C4B2;background:#F4F1E6;border-radius:12px;padding:2px 10px;font-size:12px;color:#41503F}'
++'.bk3d button.on{background:#3B5B45;color:#fff;border-color:#3B5B45}'
++'.bk3d-txt{font-size:13px;line-height:1.7;color:#4A4436;min-height:44px}'
++'.bk3d-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.65;color:#5A4E33;margin-top:8px}'
++'.bk3d-rem{font-size:12.5px;line-height:1.7;color:#41503F;margin-top:8px}'
++'.bk3d-bound{font-size:11px;color:#9A8F76;margin-top:8px;line-height:1.6}'
++'@media(max-width:760px){.bk3d{grid-template-columns:1fr}.bk3d-stage{min-height:280px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var loader=null,cache={};
+function loadModel(key){
+ if(cache[key])return cache[key];
+ if(!loader){var d=new THREE.DRACOLoader();d.setDecoderConfig({type:'wasm'});loader=new THREE.GLTFLoader();loader.setDRACOLoader(d);}
+ cache[key]=fetch(BK3D_URLS[key]).then(function(r){return r.arrayBuffer();})
+  .then(function(b){return new Promise(function(res,rej){loader.parse(b,'',res,rej);});})
+  .then(function(g){return g.scene;});
+ return cache[key];
+}
+function init(el){
+ if(el._bk)return;el._bk=1;
+ var key=el.getAttribute('data-bk3d'),cfg=BK3D_CFG[key];if(!cfg)return;
+ el.innerHTML='<div class="bk3d-stage"><div class="bk3d-hint">拖动旋转 · 滚轮/双指缩放 · 点模型部位</div></div>'
+  +'<div class="bk3d-panel"><h3>'+cfg.title+'</h3><div class="bk3d-sub">'+cfg.sub+'</div>'
+  +'<h4>分步看</h4><div class="bk3d-row bk3d-steps"></div><div class="bk3d-txt"></div>'
+  +'<h4>点部位</h4><div class="bk3d-row bk3d-parts"></div>'
+  +(cfg.action?'<div class="bk3d-row"><button class="bk3d-act">'+cfg.action+'</button></div>':'')
+  +'<div class="bk3d-think"><b>想一想</b> '+cfg.think[0]+' <button class="bk3d-rev">看答案</button><div class="bk3d-ans" style="display:none">'+cfg.think[1]+'</div></div>'
+  +'<div class="bk3d-rem"><b>记一记</b> '+cfg.remember+'</div>'
+  +'<div class="bk3d-bound">还原边界：'+cfg.bound+'</div></div>';
+ var stage=el.querySelector('.bk3d-stage'),txt=el.querySelector('.bk3d-txt');
+ var stepsEl=el.querySelector('.bk3d-steps'),partsEl=el.querySelector('.bk3d-parts');
+ cfg.steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=(i+1)+' '+s[0];
+  b.onclick=function(){select(stepsEl,b);txt.textContent=s[1];highlight(s[2]);};stepsEl.appendChild(b);});
+ Object.keys(cfg.parts).forEach(function(k){var b=document.createElement('button');b.textContent=cfg.parts[k][0];
+  b.onclick=function(){select(partsEl,b);txt.textContent=cfg.parts[k][1];highlight(k);};partsEl.appendChild(b);});
+ function select(row,b){row.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');}
+ el.querySelector('.bk3d-rev').onclick=function(){el.querySelector('.bk3d-ans').style.display='block';this.style.display='none';};
+ txt.textContent=cfg.steps[0][1];stepsEl.children[0].classList.add('on');
+ var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ var scene=new THREE.Scene();
+ scene.add(new THREE.HemisphereLight(0xfff4e0,0x3a4238,1.15));
+ var sun=new THREE.DirectionalLight(0xffe8c4,2.2);sun.position.set(3,5,4);scene.add(sun);
+ var fill=new THREE.DirectionalLight(0xcfe0ff,0.7);fill.position.set(-4,2,-3);scene.add(fill);
+ var cam=new THREE.PerspectiveCamera(42,1.4,0.01,500);
+ var root=null,hl=[],center=new THREE.Vector3(),radius=2,theta=0.6,phi=1.12,dist=5;
+ function frame(){cam.position.set(center.x+dist*Math.sin(phi)*Math.sin(theta),center.y+dist*Math.cos(phi),center.z+dist*Math.sin(phi)*Math.cos(theta));cam.lookAt(center);}
+ function highlight(name){
+  hl.forEach(function(m){if(m.material&&m.material.emissive&&m.userData._em!=null)m.material.emissive.setHex(m.userData._em);});hl=[];
+  if(!root||!name)return;var node=root.getObjectByName(name);if(!node)return;
+  node.traverse(function(m){if(m.isMesh&&m.material&&m.material.emissive){
+   if(!m.userData._c){m.material=m.material.clone();m.userData._c=1;}
+   m.userData._em=m.material.emissive.getHex();m.material.emissive.setHex(0x7A5510);hl.push(m);}});
+ }
+ var actBtn=el.querySelector('.bk3d-act'),anim=null;
+ if(actBtn)actBtn.onclick=function(){ /* 地动仪落丸示意 */
+  if(!root||anim)return;var balls=root.getObjectByName('balls');if(!balls)return;
+  var kids=[];balls.traverse(function(m){if(m.isMesh)kids.push(m);});
+  if(!kids.length)return;var m=kids[0],y0=m.position.y,t0=performance.now();
+  highlight('balls');txt.textContent='示意：某一方位的铜丸落入蟾口——守候者由此判断地震的大致方向。（落丸为页面动画示意，内部机构未建模）';
+  anim=function(now){var t=(now-t0)/900;if(t>=1){m.position.y=y0;anim=null;return;}
+   m.position.y=y0-Math.sin(Math.min(t,1)*Math.PI)*radius*0.16;};
+ };
+ loadModel(key).then(function(sceneObj){
+  root=sceneObj.clone(true);scene.add(root);
+  var box=new THREE.Box3().setFromObject(root);box.getCenter(center);
+  var size=box.getSize(new THREE.Vector3());radius=Math.max(size.x,size.y,size.z)/2||1;
+  dist=radius*3.4;frame();highlight(cfg.steps[0][2]);
+ }).catch(function(e){txt.textContent='3D 模型加载失败，请刷新页面重试。';});
+ var drag=null,moved=0;
+ renderer.domElement.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];moved=0;renderer.domElement.setPointerCapture(e.pointerId);});
+ renderer.domElement.addEventListener('pointermove',function(e){if(!drag)return;
+  var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);
+  theta-=dx*0.008;phi=Math.max(0.15,Math.min(1.5,phi-dy*0.006));drag=[e.clientX,e.clientY];frame();});
+ renderer.domElement.addEventListener('pointerup',function(e){drag=null;
+  if(moved>6||!root)return; /* 点选部位 */
+  var r=renderer.domElement.getBoundingClientRect();
+  var v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(v,cam);
+  var hit=rc.intersectObject(root,true)[0];if(!hit)return;
+  var o=hit.object;while(o&&!cfg.parts[o.name])o=o.parent;
+  if(o){txt.textContent=cfg.parts[o.name][1];highlight(o.name);
+   partsEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.textContent===cfg.parts[o.name][0]);});}
+ });
+ renderer.domElement.addEventListener('wheel',function(e){e.preventDefault();
+  dist=Math.max(radius*1.4,Math.min(radius*9,dist*(e.deltaY>0?1.1:0.9)));frame();},{passive:false});
+ function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));cam.aspect=w/h;cam.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(stage);resize();frame();
+ (function loop(now){requestAnimationFrame(loop);
+  if(!el.offsetParent)return; /* 所在页签隐藏时停渲 */
+  if(anim)anim(now||performance.now());
+  renderer.render(scene,cam);})(performance.now());
+}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting)init(e.target);});},{rootMargin:'200px'}):null;
+document.querySelectorAll('[data-bk3d]').forEach(function(el){if(io)io.observe(el);else init(el);});
+})();
 </script>
 </body>
 </html>

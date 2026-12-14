@@ -481,6 +481,11 @@
   #p5 .rv-strip{padding:8px 11px;} #p5 .rv-strip p{font-size:11.8px;line-height:1.6;}
   #p5 .rv-compare{font-size:11.8px;} #p5 .rv-compare th,#p5 .rv-compare td{padding:6px 8px;}
 }
+
+  /* 文物展厅（新增栏）：整页滚动，展陈不挤压原课页 */
+  #p6{overflow-y:auto;}
+  #p6>*{flex:none;}
+  .hall-note{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2,#5A5240);}
 </style>
 
 <style id="unified-nav-style">
@@ -675,7 +680,7 @@
     <div class="pager">
       <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
       <button id="prev" title="上一页">‹</button>
-      <span id="pager">00 / 05</span>
+      <span id="pager">00 / 06</span>
       <button id="next" title="下一页">›</button>
     </div>
   </header>
@@ -1064,7 +1069,23 @@
 </section>
 
 
-  </main>
+        <!-- ================= 文物展厅（新增栏） ================= -->
+      <section class="page" id="p6">
+        <div class="bar">
+          <span class="mark"></span><h2>文物展厅</h2>
+          <span class="desc">史前实物 · 石器、陶器、玉器与民居</span>
+          <div class="acts"><span class="chip">3D 实物展陈 · 拖动旋转 · 点部位看讲解</span></div>
+        </div>
+        <p class="hall-note">本栏为新增的实物展陈：五件器物与两座民居按实物尺寸建模。原「器物馆」「南北农耕」课页保持原样；这里看真实形体、纹饰与还原边界。</p>
+        <div class="bk3d" data-bk3d="chopper"></div>
+        <div class="bk3d" data-bk3d="needle"></div>
+        <div class="bk3d" data-bk3d="axe"></div>
+        <div class="bk3d" data-bk3d="basin"></div>
+        <div class="bk3d" data-bk3d="cong"></div>
+        <div class="bk3d" data-bk3d="hemudu"></div>
+        <div class="bk3d" data-bk3d="banpo"></div>
+      </section>
+    </main>
 </div>
 
 <script>// 预制底图「中国及周边」：经度 70°–140°，纬度 3°–55°，等距圆柱。地形来自 ETOPO1（NOAA，公有领域），陆地、河流、湖泊、海岸线来自 Natural Earth 10m（公有领域）。今天的海岸线和河道，不画国界。
@@ -3060,7 +3081,7 @@ function initToolTab() {
 
 /* ---------- 路由 ---------- */
 var cur = 0;
-var PAGE_NAMES = ['单元首页', '时空定位', '南北农耕', '器物馆', '文明曙光', '文明图鉴'];
+var PAGE_NAMES = ['单元首页', '时空定位', '南北农耕', '器物馆', '文明曙光', '文明图鉴', '文物展厅'];
 var liveStages = {};
 
 function reg(i, st) { if (!st) return; (liveStages[i] = liveStages[i] || []).push(st); }
@@ -3085,7 +3106,7 @@ function go(i) {
   $$('#tabs button').forEach(function (b, k) { b.classList.toggle('on', k === cur); b.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
   $('#prev').disabled = cur === 0;
   $('#next').disabled = cur === PAGE_NAMES.length - 1;
-  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 05';
+  if ($('#pager')) $('#pager').textContent = (cur < 10 ? '0' + cur : cur) + ' / 06';
   if (cur === 0 && $('#hero-canvas')) initHero();
   if (cur === 1) { if (!buildAxis.done) { buildAxis(); buildAxis.done = 1; } setStation(state.cur); }
   if (cur === 2) { initH2(); initToolTab(); }
@@ -8638,137 +8659,7 @@ function prepModel(scene) {
   });
   return o;
 }
-/* ---- 小册面板 ---- */
-var BK_CSS = '.bk{margin-top:10px;border-top:1px dashed #C9BFA5;padding-top:8px}'
-  + '.bk h4{margin:6px 0 4px;font-size:13px;color:#3B5B45;letter-spacing:1px}'
-  + '.bk .bk-steps{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}'
-  + '.bk button{cursor:pointer;border:1px solid #B9C4B2;background:#F4F1E6;border-radius:12px;padding:2px 10px;font-size:12px;color:#41503F}'
-  + '.bk button.on{background:#3B5B45;color:#fff;border-color:#3B5B45}'
-  + '.bk .bk-txt{font-size:12.5px;line-height:1.65;color:#4A4436;min-height:34px}'
-  + '.bk .bk-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:6px 9px;font-size:12.5px;line-height:1.6;color:#5A4E33;margin-top:6px}'
-  + '.bk .bk-remember{font-size:12.5px;line-height:1.7;color:#41503F;margin-top:6px}'
-  + '.bk .bk-bound{font-size:11px;color:#9A8F76;margin-top:6px;line-height:1.55}'
-  + '.bk .bk-parts{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}';
-function bkPanel() {
-  var el = document.getElementById('bk-panel');
-  if (el) return el;
-  var style = document.createElement('style'); style.textContent = BK_CSS;
-  document.head.appendChild(style);
-  el = document.createElement('div'); el.id = 'bk-panel'; el.className = 'bk';
-  var detail = document.querySelector('.art-detail');
-  if (detail && detail.parentNode) detail.parentNode.insertBefore(el, detail.nextSibling);
-  return el;
-}
-var _bkHighlight = null;
-function bkClearHighlight() {
-  if (_bkHighlight) {
-    _bkHighlight.forEach(function (m) {
-      if (m.material && m.material.emissive && m.userData._em != null) {
-        m.material.emissive.setHex(m.userData._em);
-      }
-    });
-    _bkHighlight = null;
-  }
-}
-function bkHighlight(root, partName) {
-  bkClearHighlight();
-  if (!root || !partName) return;
-  var node = root.getObjectByName(partName);
-  if (!node) { /* 前缀匹配，如 taotie_* / motif_* */
-    root.traverse(function (o) { if (!node && o.name && o.name.indexOf(partName) === 0) node = o; });
-  }
-  if (!node) return;
-  _bkHighlight = [];
-  node.traverse(function (m) {
-    if (m.isMesh && m.material && m.material.emissive) {
-      if (!m.userData._matCloned) { m.material = m.material.clone(); m.userData._matCloned = 1; }
-      m.userData._em = m.material.emissive.getHex();
-      m.material.emissive.setHex(0x6B4E12);
-      _bkHighlight.push(m);
-    }
-  });
-  if (typeof st3 !== 'undefined' && st3) st3.dirty = true;
-}
-function bkRender(cfg, root) {
-  var el = bkPanel();
-  var html = '<h4>分步看</h4><div class="bk-steps">';
-  cfg.steps.forEach(function (s, i) {
-    html += '<button data-bk-step="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + (i + 1) + ' ' + s[0] + '</button>';
-  });
-  html += '</div><div class="bk-txt">' + cfg.steps[0][1] + '</div>';
-  if (cfg.parts) {
-    html += '<h4>点部位</h4><div class="bk-parts">';
-    Object.keys(cfg.parts).forEach(function (k) {
-      html += '<button data-bk-part="' + k + '">' + cfg.parts[k][0] + '</button>';
-    });
-    html += '</div>';
-  }
-  html += '<div class="bk-think"><b>想一想</b> ' + cfg.think[0]
-    + ' <button data-bk-reveal="1">看答案</button><div data-bk-ans="1" style="display:none">' + cfg.think[1] + '</div></div>';
-  html += '<div class="bk-remember"><b>记一记</b> ' + cfg.remember + '</div>';
-  html += '<div class="bk-bound">还原边界：' + cfg.bound + '</div>';
-  el.innerHTML = html;
-  el.querySelectorAll('[data-bk-step]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      el.querySelectorAll('[data-bk-step]').forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
-      var s = cfg.steps[+b.getAttribute('data-bk-step')];
-      el.querySelector('.bk-txt').textContent = s[1];
-      bkHighlight(root, s[2]);
-    });
-  });
-  el.querySelectorAll('[data-bk-part]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      el.querySelectorAll('[data-bk-part]').forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
-      var k = b.getAttribute('data-bk-part');
-      el.querySelector('.bk-txt').textContent = cfg.parts[k][1];
-      bkHighlight(root, k);
-    });
-  });
-  var rv = el.querySelector('[data-bk-reveal]');
-  if (rv) rv.addEventListener('click', function () {
-    el.querySelector('[data-bk-ans]').style.display = 'block';
-    rv.style.display = 'none';
-  });
-  bkHighlight(root, cfg.steps[0][2]);
-}
-/* 画布点选部位（与拖动区分） */
-function bkCanvasPick(canvas, getRoot, cfg) {
-  if (!canvas || canvas._bkPick) return;
-  canvas._bkPick = 1;
-  var down = null;
-  canvas.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', function (e) {
-    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    var root = getRoot(); if (!root || !cfg.parts) return;
-    var r = canvas.getBoundingClientRect();
-    var mouse = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1,
-      -((e.clientY - r.top) / r.height) * 2 + 1);
-    var ray = new THREE.Raycaster();
-    ray.setFromCamera(mouse, st3.camera);
-    var hits = ray.intersectObject(root, true);
-    if (!hits.length) return;
-    var o = hits[0].object, name = null;
-    while (o && o !== root) {
-      if (o.name && cfg.parts[o.name]) { name = o.name; break; }
-      if (o.name) {
-        var keys = Object.keys(cfg.parts);
-        for (var i = 0; i < keys.length; i++) {
-          if (o.name.indexOf(keys[i]) === 0) { name = keys[i]; break; }
-        }
-        if (name) break;
-      }
-      o = o.parent;
-    }
-    if (name) {
-      var btn = document.querySelector('[data-bk-part="' + name + '"]');
-      if (btn) btn.click();
-    }
-  });
-}
-
-/* ---- unit1 接线 ---- */
+/* ---- 文物展厅接线（展陈移出原课页） ---- */
 var BK1 = [
   { model: 'chopper', steps: [
       ['打出来的刃', '砍砸器长约 12 厘米，两面打击出曲折锋利的刃缘，器形不规整——这是“打”出来的。', 'chopper'],
@@ -8810,88 +8701,147 @@ var BK1 = [
     remember: '距今约 5300—4300 年 · 浙江余杭良渚 · 玉礼器。',
     bound: '纹饰浮雕化简化（原器阴线刻）；玉透光为材质近似；射径取 17.6cm。' }
 ];
-var _pickArtOrig1 = pickArt;
-pickArt = function (i, keep) {
-  _pickArtOrig1(i, keep);
-  var cfg = BK1[i];
-  if (!cfg) return;
-  bkRender(cfg, null);
-  loadModel(cfg.model).then(function (scene) {
-    if (artCur !== i) return;
-    var obj = prepModel(scene);
-    obj.scale.setScalar(100); /* 米 → 厘米，与原场景一致 */
-    if (st3.pivot.children.length) st3.pivot.remove(st3.pivot.children[0]);
-    st3.pivot.add(obj);
-    var box = new THREE.Box3().setFromObject(obj);
-    var size = box.getSize(new THREE.Vector3());
-    var ctr = box.getCenter(new THREE.Vector3());
-    obj.position.x -= ctr.x; obj.position.z -= ctr.z;
-    box.setFromObject(obj);
-    var asp = st3.camera.aspect || 1.7;
-    var dist = Math.max(size.y, size.x / asp) / 2 / Math.tan(st3.camera.fov * Math.PI / 360) * 1.7;
-    st3.targetY = (box.min.y + box.max.y) / 2;
-    st3.dist = dist; st3.minDist = dist * 0.4; st3.maxDist = dist * 2.4;
-    st3.pitch = size.y > size.x * 0.8 ? 0.14 : 0.52;
-    st3.shadowSize = Math.max(size.x, size.y, size.z) * 0.7;
-    st3.ground.position.y = box.min.y - 0.02;
-    if (st3.contact) {
-      st3.contact.position.set(0, box.min.y - 0.01, 0);
-      st3.contact.scale.set((box.max.x - box.min.x) * 1.22, (box.max.z - box.min.z) * 1.22, 1);
-    }
-    st3.yaw = 0.5;
-    st3.camera.near = Math.max(0.05, dist * 0.02);
-    st3.camera.updateProjectionMatrix();
-    var ch = st3.canvas.clientHeight || 760;
-    var ppc = ch / (2 * st3.dist * Math.tan(st3.camera.fov * Math.PI / 360));
-    var cand = [1, 2, 5, 10, 20, 50], cm = 1;
-    cand.forEach(function (c) { if (c * ppc <= 210) cm = c; });
-    var bar = document.querySelector('.art-scale i'), lab = document.querySelector('.art-scale span');
-    if (bar) bar.style.width = Math.max(4, cm * ppc).toFixed(1) + 'px';
-    if (lab) lab.textContent = cm + ' cm 参照';
-    st3.dirty = true;
-    bkRender(cfg, obj);
-    bkCanvasPick($('#art-canvas'), function () {
-      return st3.pivot.children[0];
-    }, cfg);
-  }).catch(function () { /* 保留程序化场景 */ });
+</script>
+<script>
+/* ---- 文物展厅：展品配置（复用 BK1 讲解） ---- */
+var BK3D_URLS = MODEL_URLS;
+var BK3D_CFG = {};
+var BK1_TITLES = {
+  chopper: ['3D 展陈 · 砍砸器', '旧石器时代 · 长约12cm · 打制石器'],
+  needle: ['3D 展陈 · 骨针', '山顶洞人 · 长8.2cm · 磨光钻孔'],
+  axe: ['3D 展陈 · 磨制石斧', '新石器时代 · 长约12cm · 通体磨光'],
+  basin: ['3D 展陈 · 人面鱼纹彩陶盆', '半坡遗址 · 口径39.8cm 高16.5cm · 仰韶文化'],
+  cong: ['3D 展陈 · 玉琮', '良渚文化 · 高8.8cm 射径17.6cm · 玉礼器']
 };
-/* 民居换真实模型（保留掀顶/光影按钮） */
-var _setupHouseOrig = setupHouse;
-setupHouse = function (view) {
-  var st = _setupHouseOrig(view);
-  var kind = view.dataset.kind;
-  var key = kind === 'wet' ? 'hemudu' : 'banpo';
-  loadModel(key).then(function (scene) {
-    var obj = prepModel(scene);
-    obj.scale.setScalar(kind === 'wet' ? 0.52 : 0.58);
-    st.pivot.children.slice().forEach(function (c) { st.pivot.remove(c); });
-    st.pivot.add(obj);
-    st.dist = kind === 'wet' ? 13.5 : 11.5;
-    st.targetY = kind === 'wet' ? 1.3 : 0.7;
-    st.dirty = true;
-    var roof = obj.getObjectByName('roof');
-    var btnRoof = view.querySelector('[data-act="roof"]');
-    if (btnRoof && roof) {
-      var nb = btnRoof.cloneNode(true);
-      btnRoof.parentNode.replaceChild(nb, btnRoof);
-      var solid = true, y0 = roof.position.y;
-      var badge = view.querySelector('.badge'), badge0 = badge ? badge.textContent : '';
-      nb.addEventListener('click', function () {
-        solid = !solid;
-        roof.position.y = y0 + (solid ? 0 : 1.6);
-        roof.traverse(function (m) { if (m.isMesh) m.castShadow = solid; });
-        st.pitch = solid ? 0.17 : 0.62;
-        nb.textContent = solid ? '掀顶看室内' : '恢复屋顶';
-        if (badge) badge.textContent = solid ? badge0
-          : (kind === 'wet' ? '掀顶视图 · 干栏地板架空，防潮防兽' : '掀顶视图 · 半地穴居住面低于地面，中央火塘');
-        nb.classList.toggle('on', !solid);
-        st.dirty = true;
-      });
-    }
-  }).catch(function () { /* 保留程序化民居 */ });
-  return st;
-};
-
+BK1.forEach(function (c) {
+  BK3D_CFG[c.model] = Object.assign({ title: BK1_TITLES[c.model][0], sub: BK1_TITLES[c.model][1] }, c);
+});
+BK3D_CFG.hemudu = { title: '3D 展陈 · 河姆渡干栏式房屋', sub: '距今约7000年 · 浙江余姚 · 长江流域稻作',
+  steps: [['干栏架空', '地板架空在木桩之上，高出水面约1.35米，防潮、防兽、通风，适应南方多水环境。', 'piles'],
+    ['榫卯木构', '梁柱以榫卯连接，不用钉子——河姆渡的木构技术在当时十分先进。', 'frame'],
+    ['水田与栈道', '屋旁水田种稻、水上栈道通行。河姆渡人以稻作农业为主，兼渔猎采集。', 'walkway']],
+  parts: { piles: ['木桩', '成排木桩入水，托起整个居住面。'], roof: ['茅草屋顶', '双坡茅草顶，脊部卷草。'],
+    ladder: ['木梯', '上下干栏靠木梯，梯子可收起防兽。'], interior: ['室内', '火塘、睡台与谷物篮为生活场景示意。'],
+    jars: ['陶罐', '储粮储水的陶器，绳纹为程序化肌理。'] },
+  think: ['河姆渡人为什么把房子架在木桩上，半坡人却半埋在地下？', '南方多水潮湿，干栏防潮防兽；北方黄土干燥寒冷，半地穴保温。建筑适应了各自的自然环境。'],
+  remember: '距今约7000年 · 浙江余姚河姆渡 · 干栏式建筑 · 种植水稻。',
+  bound: '教学量级复原（遗址为长排联排）；榫卯以梁端出头示意；茅草编织为纹理；室内陈设为示意。' };
+BK3D_CFG.banpo = { title: '3D 展陈 · 半坡半地穴式房屋', sub: '距今约6000年 · 陕西西安半坡 · 黄河流域粟作',
+  steps: [['半地穴', '居住面下挖约0.8米，土墙圈高出地面，冬暖夏凉，适应北方干燥寒冷的黄土环境。', 'walls'],
+    ['中央火塘', '屋内中央火塘取暖做饭，烟从顶部排出；四根主柱撑起锥形茅草顶。', 'hearth'],
+    ['环壕与窖穴', '聚落外有环壕防御，屋旁窖穴储藏粮食——定居农业的证据。', 'storage_pit']],
+  parts: { hearth: ['火塘', '中央火塘石圈与炭木。'], posts: ['主柱', '四根主柱与沿墙小柱撑顶。'],
+    roof: ['锥形屋顶', '茅草锥顶带椽木与顶帽。'], entrance: ['斜坡门道', '南向斜坡门道进出。'],
+    jars: ['陶罐', '储藏用的陶器。'] },
+  think: ['半坡聚落的环壕和窖穴分别说明什么？', '环壕说明聚落需要防御、有了公共工程；窖穴说明粮食有剩余并集中储藏，定居农业已经成熟。'],
+  remember: '距今约6000年 · 陕西西安半坡 · 半地穴式建筑 · 种植粟 · 仰韶文化。',
+  bound: '教学量级复原；环壕为完整圆环示意，真实聚落尺度更大；室内陈设为示意。' };
+(function(){
+var css='.bk3d{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:18px 0;border:1px solid #D8CFB4;border-radius:14px;padding:14px;background:linear-gradient(180deg,#FCFAF3,#F5F0DF)}'
++'.bk3d-stage{position:relative;min-height:340px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#3E4A3F,#232B24)}'
++'.bk3d-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}'
++'.bk3d-hint{position:absolute;left:10px;bottom:8px;color:#E8E2CC;font-size:11px;opacity:.85;pointer-events:none}'
++'.bk3d-panel h3{margin:2px 0 4px;font-size:17px;color:#33473A}.bk3d-sub{font-size:12px;color:#8A7F63;margin-bottom:6px}'
++'.bk3d-panel h4{margin:10px 0 4px;font-size:13px;color:#3B5B45;letter-spacing:1px}'
++'.bk3d-row{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}'
++'.bk3d button{cursor:pointer;border:1px solid #B9C4B2;background:#F4F1E6;border-radius:12px;padding:2px 10px;font-size:12px;color:#41503F}'
++'.bk3d button.on{background:#3B5B45;color:#fff;border-color:#3B5B45}'
++'.bk3d-txt{font-size:13px;line-height:1.7;color:#4A4436;min-height:44px}'
++'.bk3d-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.65;color:#5A4E33;margin-top:8px}'
++'.bk3d-rem{font-size:12.5px;line-height:1.7;color:#41503F;margin-top:8px}'
++'.bk3d-bound{font-size:11px;color:#9A8F76;margin-top:8px;line-height:1.6}'
++'@media(max-width:760px){.bk3d{grid-template-columns:1fr}.bk3d-stage{min-height:280px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+var loader=null,cache={};
+function loadModel(key){
+ if(cache[key])return cache[key];
+ if(!loader){var d=new THREE.DRACOLoader();d.setDecoderConfig({type:'wasm'});loader=new THREE.GLTFLoader();loader.setDRACOLoader(d);}
+ cache[key]=fetch(BK3D_URLS[key]).then(function(r){return r.arrayBuffer();})
+  .then(function(b){return new Promise(function(res,rej){loader.parse(b,'',res,rej);});})
+  .then(function(g){return g.scene;});
+ return cache[key];
+}
+function init(el){
+ if(el._bk)return;el._bk=1;
+ var key=el.getAttribute('data-bk3d'),cfg=BK3D_CFG[key];if(!cfg)return;
+ el.innerHTML='<div class="bk3d-stage"><div class="bk3d-hint">拖动旋转 · 滚轮/双指缩放 · 点模型部位</div></div>'
+  +'<div class="bk3d-panel"><h3>'+cfg.title+'</h3><div class="bk3d-sub">'+cfg.sub+'</div>'
+  +'<h4>分步看</h4><div class="bk3d-row bk3d-steps"></div><div class="bk3d-txt"></div>'
+  +'<h4>点部位</h4><div class="bk3d-row bk3d-parts"></div>'
+  +(cfg.action?'<div class="bk3d-row"><button class="bk3d-act">'+cfg.action+'</button></div>':'')
+  +'<div class="bk3d-think"><b>想一想</b> '+cfg.think[0]+' <button class="bk3d-rev">看答案</button><div class="bk3d-ans" style="display:none">'+cfg.think[1]+'</div></div>'
+  +'<div class="bk3d-rem"><b>记一记</b> '+cfg.remember+'</div>'
+  +'<div class="bk3d-bound">还原边界：'+cfg.bound+'</div></div>';
+ var stage=el.querySelector('.bk3d-stage'),txt=el.querySelector('.bk3d-txt');
+ var stepsEl=el.querySelector('.bk3d-steps'),partsEl=el.querySelector('.bk3d-parts');
+ cfg.steps.forEach(function(s,i){var b=document.createElement('button');b.textContent=(i+1)+' '+s[0];
+  b.onclick=function(){select(stepsEl,b);txt.textContent=s[1];highlight(s[2]);};stepsEl.appendChild(b);});
+ Object.keys(cfg.parts).forEach(function(k){var b=document.createElement('button');b.textContent=cfg.parts[k][0];
+  b.onclick=function(){select(partsEl,b);txt.textContent=cfg.parts[k][1];highlight(k);};partsEl.appendChild(b);});
+ function select(row,b){row.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');}
+ el.querySelector('.bk3d-rev').onclick=function(){el.querySelector('.bk3d-ans').style.display='block';this.style.display='none';};
+ txt.textContent=cfg.steps[0][1];stepsEl.children[0].classList.add('on');
+ var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ var scene=new THREE.Scene();
+ scene.add(new THREE.HemisphereLight(0xfff4e0,0x3a4238,1.15));
+ var sun=new THREE.DirectionalLight(0xffe8c4,2.2);sun.position.set(3,5,4);scene.add(sun);
+ var fill=new THREE.DirectionalLight(0xcfe0ff,0.7);fill.position.set(-4,2,-3);scene.add(fill);
+ var cam=new THREE.PerspectiveCamera(42,1.4,0.01,500);
+ var root=null,hl=[],center=new THREE.Vector3(),radius=2,theta=0.6,phi=1.12,dist=5;
+ function frame(){cam.position.set(center.x+dist*Math.sin(phi)*Math.sin(theta),center.y+dist*Math.cos(phi),center.z+dist*Math.sin(phi)*Math.cos(theta));cam.lookAt(center);}
+ function highlight(name){
+  hl.forEach(function(m){if(m.material&&m.material.emissive&&m.userData._em!=null)m.material.emissive.setHex(m.userData._em);});hl=[];
+  if(!root||!name)return;var node=root.getObjectByName(name);if(!node)return;
+  node.traverse(function(m){if(m.isMesh&&m.material&&m.material.emissive){
+   if(!m.userData._c){m.material=m.material.clone();m.userData._c=1;}
+   m.userData._em=m.material.emissive.getHex();m.material.emissive.setHex(0x7A5510);hl.push(m);}});
+ }
+ var actBtn=el.querySelector('.bk3d-act'),anim=null;
+ if(actBtn)actBtn.onclick=function(){ /* 地动仪落丸示意 */
+  if(!root||anim)return;var balls=root.getObjectByName('balls');if(!balls)return;
+  var kids=[];balls.traverse(function(m){if(m.isMesh)kids.push(m);});
+  if(!kids.length)return;var m=kids[0],y0=m.position.y,t0=performance.now();
+  highlight('balls');txt.textContent='示意：某一方位的铜丸落入蟾口——守候者由此判断地震的大致方向。（落丸为页面动画示意，内部机构未建模）';
+  anim=function(now){var t=(now-t0)/900;if(t>=1){m.position.y=y0;anim=null;return;}
+   m.position.y=y0-Math.sin(Math.min(t,1)*Math.PI)*radius*0.16;};
+ };
+ loadModel(key).then(function(sceneObj){
+  root=sceneObj.clone(true);scene.add(root);
+  var box=new THREE.Box3().setFromObject(root);box.getCenter(center);
+  var size=box.getSize(new THREE.Vector3());radius=Math.max(size.x,size.y,size.z)/2||1;
+  dist=radius*3.4;frame();highlight(cfg.steps[0][2]);
+ }).catch(function(e){txt.textContent='3D 模型加载失败，请刷新页面重试。';});
+ var drag=null,moved=0;
+ renderer.domElement.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY];moved=0;renderer.domElement.setPointerCapture(e.pointerId);});
+ renderer.domElement.addEventListener('pointermove',function(e){if(!drag)return;
+  var dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);
+  theta-=dx*0.008;phi=Math.max(0.15,Math.min(1.5,phi-dy*0.006));drag=[e.clientX,e.clientY];frame();});
+ renderer.domElement.addEventListener('pointerup',function(e){drag=null;
+  if(moved>6||!root)return; /* 点选部位 */
+  var r=renderer.domElement.getBoundingClientRect();
+  var v=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(v,cam);
+  var hit=rc.intersectObject(root,true)[0];if(!hit)return;
+  var o=hit.object;while(o&&!cfg.parts[o.name])o=o.parent;
+  if(o){txt.textContent=cfg.parts[o.name][1];highlight(o.name);
+   partsEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.textContent===cfg.parts[o.name][0]);});}
+ });
+ renderer.domElement.addEventListener('wheel',function(e){e.preventDefault();
+  dist=Math.max(radius*1.4,Math.min(radius*9,dist*(e.deltaY>0?1.1:0.9)));frame();},{passive:false});
+ function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));cam.aspect=w/h;cam.updateProjectionMatrix();}
+ new ResizeObserver(resize).observe(stage);resize();frame();
+ (function loop(now){requestAnimationFrame(loop);
+  if(!el.offsetParent)return; /* 所在页签隐藏时停渲 */
+  if(anim)anim(now||performance.now());
+  renderer.render(scene,cam);})(performance.now());
+}
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting)init(e.target);});},{rootMargin:'200px'}):null;
+document.querySelectorAll('[data-bk3d]').forEach(function(el){if(io)io.observe(el);else init(el);});
+})();
 </script>
 </body>
 </html>

@@ -519,6 +519,11 @@
   .axis-text{font-family:var(--num);font-size:11px;fill:#8C7B63;}
   .svg-title{font-family:var(--serif);font-size:18px;fill:#2B241B;font-weight:700;}
   .svg-note{font-family:var(--sans);font-size:10px;fill:#97866E;}
+
+  /* 文物展厅（新增栏）：整页滚动，展陈不挤压原课页 */
+  #p6{overflow-y:auto;}
+  #p6>*{flex:none;}
+  .hall-note{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2,#5A5240);}
 </style>
 
 <style id="unified-nav-style">
@@ -692,11 +697,12 @@
       <button data-i="3" aria-selected="false">秦亡·西汉</button>
       <button data-i="4" aria-selected="false">汉武帝</button>
       <button data-i="5" aria-selected="false">东汉·丝路</button>
+      <button data-i="6" aria-selected="false">文物展厅</button>
     </nav>
     <div class="pager">
       <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
       <button id="prev" title="上一页">‹</button>
-      <span id="pager">00 / 05</span>
+      <span id="pager">00 / 06</span>
       <button id="next" title="下一页">›</button>
     </div>
   </header>
@@ -810,9 +816,6 @@
             </div>
           </div>
         </div>
-      <div class="p2-supp"><h3>补充展陈 · 秦的军阵与边防</h3><span>推演图看完再看：兵马俑与长城是统一之后的两件实物证据</span></div>
-      <div class="bk3d" data-bk3d="warrior"></div>
-<div class="bk3d" data-bk3d="wall"></div>
 </section>
 
       <!-- ================= H3 ================= -->
@@ -916,7 +919,6 @@
             <div class="measure-detail card" id="p4-detail"></div>
           </div>
         </div>
-      <div class="bk3d" data-bk3d="silkroad"></div>
 </section>
 
       <!-- ================= H5 ================= -->
@@ -1003,8 +1005,20 @@
             </div>
           </div>
         </div>
-      <div class="bk3d" data-bk3d="seismoscope"></div>
 </section>
+          <!-- ================= 文物展厅（新增栏） ================= -->
+      <section class="page" id="p6">
+        <div class="bar">
+          <span class="mark"></span><h2>文物展厅</h2>
+          <span class="desc">秦汉实物 · 军阵、边防、丝路与科技</span>
+          <div class="acts"><span class="chip">3D 实物展陈 · 拖动旋转 · 点部位看讲解</span></div>
+        </div>
+        <p class="hall-note">本栏为新增的实物展陈：跪射俑与秦长城对应「秦统一」，丝路驼队对应张骞通西域，地动仪对应东汉科技。模型按实物尺寸或教学量级建模，纹饰为程序化原创风格化，还原边界见各展品面板。</p>
+        <div class="bk3d" data-bk3d="warrior"></div>
+        <div class="bk3d" data-bk3d="wall"></div>
+        <div class="bk3d" data-bk3d="silkroad"></div>
+        <div class="bk3d" data-bk3d="seismoscope"></div>
+      </section>
     </main>
 
     <aside id="kp-panel">
@@ -1033,7 +1047,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   'use strict';
   var $=function(s){return document.querySelector(s);};
   var $$=function(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s));};
-  var cur=0, TOTAL=6;
+  var cur=0, TOTAL=7;
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function toast(msg){
@@ -1056,7 +1070,8 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     2:{t:'秦统一',s:'第9课 · 统一与中央集权',h:'<div class="kp-item"><b>统一</b><p><strong>前230—前221</strong>，秦灭<strong>韩赵魏楚燕齐</strong>；<strong>前221</strong> 嬴政建立秦朝，定都<strong>咸阳</strong>，自称“始皇帝”。</p></div><div class="kp-item"><b>制度</b><p>皇帝制度；中央设<strong>丞相、太尉、御史大夫</strong>；地方废除分封制，推行<strong>郡县制</strong>，郡县长官由朝廷直接任免。</p></div><div class="kp-item"><b>巩固措施</b><p>统一文字（<strong>小篆</strong>）、货币（<strong>圆形方孔半两钱</strong>）、度量衡；车同轨、修驰道；开<strong>灵渠</strong>，统一岭南；修五尺道，经略西南；北击匈奴、修长城（西起<strong>临洮</strong>，东到<strong>辽东</strong>）。</p></div><div class="kp-item"><b>疆域</b><p>东至<strong>东海</strong>，西到<strong>陇西</strong>，北至<strong>长城</strong>一带，南达<strong>南海</strong>。</p></div><div class="kp-item"><b>易错</b><p>秦朝是<strong>第一个统一多民族封建国家</strong>；郡县制不是分封制；秦始皇是第一个皇帝，不是第一个王朝的君主。</p></div>'},
     3:{t:'秦亡与西汉',s:'第10—11课 · 民心与政策',h:'<div class="kp-item"><b>秦亡</b><p>根本原因：<strong>秦的暴政</strong>（赋税沉重、徭役兵役繁重、法律严苛、秦二世更残暴）。<strong>前209</strong> 陈胜吴广在<strong>大泽乡</strong>起义，中国历史上第一次农民大起义。</p></div><div class="kp-item"><b>巨鹿与秦亡</b><p><strong>巨鹿之战</strong>：项羽以少胜多，歼灭秦军主力；<strong>前207</strong> 刘邦入咸阳，秦朝灭亡。</p></div><div class="kp-item"><b>西汉建立</b><p><strong>前202</strong> 刘邦建立西汉，定都<strong>长安</strong>。汉初推行<strong>休养生息</strong>：士兵还乡、释放奴婢、轻徭薄赋（十五税一）。</p></div><div class="kp-item"><b>文景之治</b><p>以农为本、<strong>三十税一</strong>、提倡节俭、以德化民；政治清明、经济发展、人民生活安定。</p></div>'},
     4:{t:'汉武帝',s:'第12课 · 大一统的巩固',h:'<div class="kp-item"><b>政治</b><p>采纳<strong>主父偃</strong>“推恩”建议；削爵、夺地、除国；迁豪强到京师；设<strong>刺史</strong>，全国分13州部监察地方。</p></div><div class="kp-item"><b>思想</b><p>接受<strong>董仲舒</strong>建议，<strong>尊崇儒术</strong>；长安兴办<strong>太学</strong>，以《诗》《书》《礼》《易》《春秋》为教材。</p></div><div class="kp-item"><b>经济</b><p>铸币权收归中央，统一铸造<strong>五铢钱</strong>；盐铁酒官营、专卖；统一调配物资、平抑物价；征收车船税。</p></div><div class="kp-item"><b>军事</b><p><strong>前119</strong> 漠北战役，<strong>卫青、霍去病</strong>大败匈奴；设河西四郡。影响：西汉进入鼎盛时期。</p></div>'},
-    5:{t:'东汉 · 丝路 · 文化',s:'第13—15课 · 兴衰与文明',h:'<div class="kp-item"><b>东汉</b><p><strong>9年</strong> 王莽建新，西汉灭亡；<strong>25</strong> 刘秀建立东汉，定都洛阳，史称<strong>光武中兴</strong>；经济上二牛一人一犁、王景治黄河、水排冶铁、青瓷成熟；中后期<strong>外戚宦官交替专权</strong>；<strong>184</strong> 张角领导<strong>黄巾起义</strong>，东汉名存实亡。</p></div><div class="kp-item"><b>丝路</b><p><strong>前138 / 前119</strong> 张骞两次出使西域；路线：长安→河西走廊→西域→中亚、西亚→欧洲、北非；<strong>前60</strong> 设西域都护，标志西域正式归属中央政权。</p></div><div class="kp-item"><b>科技文化</b><p>西汉已有麻纸，<strong>105年蔡伦改进造纸术</strong>；司马迁《史记》第一部<strong>纪传体通史</strong>；张仲景《伤寒杂病论》“医圣”；华佗麻沸散、五禽戏；《九章算术》。</p></div><div class="kp-item"><b>宗教</b><p>佛教公元前6世纪产生于古印度，<strong>两汉之际传入</strong>；道教<strong>东汉末年</strong>产生，本土宗教。</p></div>'}
+    5:{t:'东汉 · 丝路 · 文化',s:'第13—15课 · 兴衰与文明',h:'<div class="kp-item"><b>东汉</b><p><strong>9年</strong> 王莽建新，西汉灭亡；<strong>25</strong> 刘秀建立东汉，定都洛阳，史称<strong>光武中兴</strong>；经济上二牛一人一犁、王景治黄河、水排冶铁、青瓷成熟；中后期<strong>外戚宦官交替专权</strong>；<strong>184</strong> 张角领导<strong>黄巾起义</strong>，东汉名存实亡。</p></div><div class="kp-item"><b>丝路</b><p><strong>前138 / 前119</strong> 张骞两次出使西域；路线：长安→河西走廊→西域→中亚、西亚→欧洲、北非；<strong>前60</strong> 设西域都护，标志西域正式归属中央政权。</p></div><div class="kp-item"><b>科技文化</b><p>西汉已有麻纸，<strong>105年蔡伦改进造纸术</strong>；司马迁《史记》第一部<strong>纪传体通史</strong>；张仲景《伤寒杂病论》“医圣”；华佗麻沸散、五禽戏；《九章算术》。</p></div><div class="kp-item"><b>宗教</b><p>佛教公元前6世纪产生于古印度，<strong>两汉之际传入</strong>；道教<strong>东汉末年</strong>产生，本土宗教。</p></div>'},
+    6:{t:'文物展厅',s:'实物证据 · 对应课时',h:'<div class="kp-item"><b>跪射俑 · 秦长城</b><p>秦统一的军阵与边防：兵马俑是秦军地下军阵；长城连接战国秦、赵、燕旧长城。</p></div><div class="kp-item"><b>丝路驼队</b><p>张骞通西域后，商队往来长安与中亚、欧洲。</p></div><div class="kp-item"><b>地动仪</b><p>东汉张衡发明，世界上最早的验震仪器，原器已佚。</p></div>'}
   };
   function setKP(i){
     var k=KP[i]||KP[0];
@@ -1066,7 +1081,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     i=Math.max(0,Math.min(TOTAL-1,i)); cur=i;
     $$('.page').forEach(function(p,k){p.classList.toggle('on',k===i);});
     $$('#tabs button').forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
-    $('#pager').textContent=String(i).padStart(2,'0')+' / 05';
+    $('#pager').textContent=String(i).padStart(2,'0')+' / 06';
     setKP(i);
     if(i===1) drawP1();
     if(i===2) {drawWar(); drawInst(); renderMeasures();}

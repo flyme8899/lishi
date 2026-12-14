@@ -809,6 +809,11 @@
   .blend-flow span{display:block;margin-top:2px;font-size:7.5px;line-height:1.45;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .blend-flow i{font-style:normal;text-align:center;font-size:14px;color:var(--bronze);}
 
+
+  /* 文物展厅（新增栏）：整页滚动，展陈不挤压原课页 */
+  #p6{overflow-y:auto;}
+  #p6>*{flex:none;}
+  .hall-note{margin:0;font-size:13px;line-height:1.7;color:var(--ink-2,#5A5240);}
 </style>
 
 <style id="unified-nav-style">
@@ -982,11 +987,12 @@
       <button data-i="3" aria-selected="false">西晋·内迁</button>
       <button data-i="4" aria-selected="false">东晋南朝</button>
       <button data-i="5" aria-selected="false">北朝·文化</button>
+      <button data-i="6" aria-selected="false">文物展厅</button>
     </nav>
     <div class="pager">
       <button id="kp-toggle" class="pill on" title="显示/隐藏每页考点">考点</button>
       <button id="prev" title="上一页">‹</button>
-      <span id="pager">00 / 05</span>
+      <span id="pager">00 / 06</span>
       <button id="next" title="下一页">›</button>
     </div>
   </header>
@@ -1093,7 +1099,6 @@
             </div>
           </div>
         </div>
-      <div class="bk3d" data-bk3d="louchuan"></div>
 </section>
 
       <!-- ================= 03 西晋·内迁 ================= -->
@@ -1230,9 +1235,19 @@
             <div class="card culture-detail" id="culture-detail"></div>
           </div>
         </div>
-      <div class="bk3d" data-bk3d="yungang"></div>
 </section>
 
+          <!-- ================= 文物展厅（新增栏） ================= -->
+      <section class="page" id="p6">
+        <div class="bar">
+          <span class="mark"></span><h2>文物展厅</h2>
+          <span class="desc">三国与北朝实物 · 战船与石窟</span>
+          <div class="acts"><span class="chip">3D 实物展陈 · 拖动旋转 · 点部位看讲解</span></div>
+        </div>
+        <p class="hall-note">本栏为新增的实物展陈：赤壁楼船对应三国鼎立，云冈大佛对应北朝文化。楼船无实物存世、为推测复原；云冈为简化造像，还原边界见各展品面板。</p>
+        <div class="bk3d" data-bk3d="louchuan"></div>
+        <div class="bk3d" data-bk3d="yungang"></div>
+      </section>
     </main>
 
     <aside id="kp-panel">
@@ -1261,7 +1276,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   'use strict';
   var $=function(s){return document.querySelector(s);};
   var $$=function(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s));};
-  var cur=0, TOTAL=6;
+  var cur=0, TOTAL=7;
 
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function toast(msg){
@@ -1284,7 +1299,8 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     2:{t:'三国鼎立',s:'第16课 · 两场战役，三个政权',h:'<div class="kp-item"><b>官渡之战</b><p><strong>200 年</strong>，曹操以少胜多击败袁绍，为<strong>统一北方</strong>奠定基础。</p></div><div class="kp-item"><b>赤壁之战</b><p><strong>208 年</strong>，孙刘联军以少胜多击败曹操，为<strong>三国鼎立局面形成</strong>奠定基础。</p></div><div class="kp-item"><b>三国建立</b><p><strong>220</strong> 曹丕称帝，国号魏，都洛阳；<strong>221</strong> 刘备称帝，国号汉（蜀汉），都成都；<strong>229</strong> 孙权称帝，国号吴，都建业。</p></div><div class="kp-item"><b>经济发展</b><p>曹魏重视农业、兴修水利；蜀汉诸葛亮改善民族关系、开发西南；孙吴造船业发达，<strong>230 年孙权派卫温到达夷洲</strong>。</p></div>'},
     3:{t:'西晋与内迁',s:'第17课 · 短暂统一与八王之乱',h:'<div class="kp-item"><b>西晋建立</b><p><strong>266 年</strong>司马炎建立西晋，都洛阳；<strong>280 年</strong>灭吴，统一全国。</p></div><div class="kp-item"><b>八王之乱</b><p>晋惠帝时，八个封王争夺中央政权，持续十几年；严重削弱西晋，形成中国古代历史上<strong>第一次大规模人口迁徙高潮</strong>。</p></div><div class="kp-item"><b>五胡内迁</b><p><strong>匈奴、鲜卑、羯、氐、羌</strong>；氐、羌由西向东迁入陕西关中；匈奴、羯由北向南迁到山西一带；鲜卑迁到辽宁、陕西及河套地区。</p></div><div class="kp-item"><b>灭亡与十六国</b><p><strong>316 年</strong>内迁匈奴人灭西晋；北方进入十六国时期；<strong>4 世纪后期</strong>氐族苻坚建立的前秦统一黄河流域。</p></div>'},
     4:{t:'东晋南朝与江南开发',s:'第18课 · 人口南迁与经济重心',h:'<div class="kp-item"><b>东晋</b><p><strong>317 年</strong>司马睿建立东晋，都建康；<strong>383 年</strong>淝水之战，东晋以少胜多击败前秦。</p></div><div class="kp-item"><b>南朝</b><p><strong>420 年</strong>刘裕建立宋，东晋灭亡；此后<strong>宋、齐、梁、陈</strong>四个王朝统称南朝，均都建康，至 589 年被隋所灭。</p></div><div class="kp-item"><b>江南开发原因</b><p><strong>北人南迁</strong>带来劳动力、先进生产工具和技术（主要原因）；江南自然条件优越；南方相对安定；南北人民共同劳动；统治者重视。</p></div><div class="kp-item"><b>表现与影响</b><p>农业：耕地扩大、水稻育秧移栽、麦稻兼作、双季稻；手工业：缫丝、织布、制瓷、冶铸、造纸、造船；商业：<strong>建康</strong>为活跃大都市。影响：为<strong>经济重心南移</strong>奠定基础。</p></div>'},
-    5:{t:'北朝·交融·科技文化',s:'第19—20课 · 改革与文明',h:'<div class="kp-item"><b>北朝政治</b><p><strong>439 年</strong>北魏统一北方；<strong>494 年</strong>孝文帝迁都洛阳；北魏分裂为东魏、西魏，后为北齐、北周；<strong>577 年</strong>北周灭北齐，北方重归统一。</p></div><div class="kp-item"><b>孝文帝改革</b><p>说汉语、穿汉服、改汉姓（拓跋→元）、与汉人贵族通婚、学汉制汉礼；影响：促进民族交融，增强北魏实力。</p></div><div class="kp-item"><b>民族交融</b><p>生产生活、政治制度、文化习俗、心理认同四个层面；民族隔阂趋于消解，为隋唐统一多民族国家发展奠基。</p></div><div class="kp-item"><b>科技文化</b><p>贾思勰《齐民要术》——我国现存最早的一部完整农书；祖冲之圆周率精确到小数点后第七位；王羲之《兰亭集序》“天下第一行书”；顾恺之《女史箴图》《洛神赋图》；郦道元《水经注》；云冈石窟、龙门石窟。</p></div>'}
+    5:{t:'北朝·交融·科技文化',s:'第19—20课 · 改革与文明',h:'<div class="kp-item"><b>北朝政治</b><p><strong>439 年</strong>北魏统一北方；<strong>494 年</strong>孝文帝迁都洛阳；北魏分裂为东魏、西魏，后为北齐、北周；<strong>577 年</strong>北周灭北齐，北方重归统一。</p></div><div class="kp-item"><b>孝文帝改革</b><p>说汉语、穿汉服、改汉姓（拓跋→元）、与汉人贵族通婚、学汉制汉礼；影响：促进民族交融，增强北魏实力。</p></div><div class="kp-item"><b>民族交融</b><p>生产生活、政治制度、文化习俗、心理认同四个层面；民族隔阂趋于消解，为隋唐统一多民族国家发展奠基。</p></div><div class="kp-item"><b>科技文化</b><p>贾思勰《齐民要术》——我国现存最早的一部完整农书；祖冲之圆周率精确到小数点后第七位；王羲之《兰亭集序》“天下第一行书”；顾恺之《女史箴图》《洛神赋图》；郦道元《水经注》；云冈石窟、龙门石窟。</p></div>'},
+    6:{t:'文物展厅',s:'实物证据 · 对应课时',h:'<div class="kp-item"><b>赤壁楼船</b><p>208 年赤壁之战，孙刘联军火攻大败曹操，奠定三国鼎立；楼船是当时主力战船，模型为推测复原。</p></div><div class="kp-item"><b>云冈大佛</b><p>北魏佛教艺术代表，昙曜五窟主佛高大雄伟，体现民族交融。</p></div>'}
   };
   function setKP(i){
     var k=KP[i]||KP[0];
@@ -1294,7 +1310,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     i=Math.max(0,Math.min(TOTAL-1,i)); cur=i;
     $$('.page').forEach(function(p,k){p.classList.toggle('on',k===i);});
     $$('#tabs button').forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
-    $('#pager').textContent=String(i).padStart(2,'0')+' / 05';
+    $('#pager').textContent=String(i).padStart(2,'0')+' / 06';
     setKP(i);
     if(i===1) drawP1();
     if(i===2) drawWar();
