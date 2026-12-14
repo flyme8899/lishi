@@ -711,6 +711,216 @@
     ship.scale.setScalar(scale || 1);
     return ship;
   }
+  /* 西班牙大帆船（麦哲伦环球证实步）：方帆、高艉楼、三桅、艏斜桅、三角帆 */
+  function buildGalleon(scale) {
+    var ship = new THREE.Group();
+    var wood = new THREE.MeshPhongMaterial({ color: 0x4A3018 });
+    var darkWood = new THREE.MeshPhongMaterial({ color: 0x2E1D0F });
+    var hullMat = new THREE.MeshPhongMaterial({ color: 0x5C3A20, shininess: 12 });
+    var goldMat = new THREE.MeshPhongMaterial({ color: 0xD9A441 });
+
+    /* 船体放样：艉部高耸、艏部圆钝 */
+    var secs = [
+      [-0.125, 0.032, 0.105, 0.035],
+      [-0.105, 0.042, 0.088, 0.012],
+      [-0.060, 0.047, 0.072, 0.000],
+      [ 0.000, 0.048, 0.066, 0.000],
+      [ 0.060, 0.043, 0.068, 0.006],
+      [ 0.100, 0.030, 0.076, 0.022],
+      [ 0.125, 0.010, 0.086, 0.048]
+    ];
+    function sectionPts(s) {
+      var z = s[0], w = s[1], dy = s[2], ky = s[3], my = ky + (dy - ky) * 0.4;
+      return [
+        new THREE.Vector3(-w, dy, z), new THREE.Vector3(-w * 0.95, my, z),
+        new THREE.Vector3(-w * 0.55, ky, z), new THREE.Vector3(0, ky - 0.005, z),
+        new THREE.Vector3(w * 0.55, ky, z), new THREE.Vector3(w * 0.95, my, z),
+        new THREE.Vector3(w, dy, z)
+      ];
+    }
+    (function buildHull() {
+      var rings = secs.map(sectionPts), pos = [], idx = [], N = 7;
+      rings.forEach(function (r) { r.forEach(function (p) { pos.push(p.x, p.y, p.z); }); });
+      for (var i = 0; i < rings.length - 1; i++) {
+        for (var j = 0; j < N - 1; j++) {
+          var a = i * N + j, b = a + N;
+          idx.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      var c0 = pos.length / 3; pos.push(0, 0.07, secs[0][0]);
+      for (var j2 = 0; j2 < N - 1; j2++) idx.push(c0, j2 + 1, j2);
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setIndex(idx); geo.computeVertexNormals();
+      ship.add(new THREE.Mesh(geo, hullMat));
+      var dpos = [], didx = [];
+      secs.forEach(function (s) {
+        dpos.push(-s[1] * 0.96, s[2] - 0.004, s[0], 0, s[2] + 0.002, s[0],
+                  s[1] * 0.96, s[2] - 0.004, s[0]);
+      });
+      for (var i2 = 0; i2 < secs.length - 1; i2++) {
+        var a2 = i2 * 3;
+        didx.push(a2, a2 + 3, a2 + 1, a2 + 1, a2 + 3, a2 + 4,
+                  a2 + 1, a2 + 4, a2 + 2, a2 + 2, a2 + 4, a2 + 5);
+      }
+      var dgeo = new THREE.BufferGeometry();
+      dgeo.setAttribute('position', new THREE.Float32BufferAttribute(dpos, 3));
+      dgeo.setIndex(didx); dgeo.computeVertexNormals();
+      ship.add(new THREE.Mesh(dgeo, new THREE.MeshPhongMaterial({ color: 0x9A7443 })));
+      /* 金色饰带 + 炮门黑带 */
+      [-1, 1].forEach(function (sd) {
+        var railPts = secs.map(function (s) {
+          return new THREE.Vector3(sd * s[1] * 1.005, s[2] + 0.002, s[0]);
+        });
+        ship.add(U.tubeAlong(railPts, 0.0035, 0x2E1D0F, 1));
+        [0.052, 0.034].forEach(function (yy, bi) {
+          var bandPts = secs.slice(1, 6).map(function (s) {
+            return new THREE.Vector3(sd * (s[1] * 0.97 + 0.0015), yy, s[0]);
+          });
+          ship.add(U.tubeAlong(bandPts, bi ? 0.0042 : 0.0026, bi ? 0x1E1409 : 0xD9A441, 1));
+        });
+        for (var gi = 0; gi < 5; gi++) { /* 炮门 */
+          var port = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.009, 0.011), darkWood);
+          port.position.set(sd * 0.0465, 0.034, -0.055 + gi * 0.028);
+          ship.add(port);
+        }
+      });
+    })();
+
+    /* 高艉楼三层 + 艉窗廊 + 艏楼 */
+    (function () {
+      var tiers = [
+        [0.066, 0.04, 0.06, 0.122, -0.096],
+        [0.058, 0.034, 0.05, 0.158, -0.1],
+        [0.048, 0.028, 0.04, 0.188, -0.104]
+      ];
+      tiers.forEach(function (t) {
+        var m = new THREE.Mesh(new THREE.BoxGeometry(t[0], t[1], t[2]), hullMat);
+        m.position.set(0, t[3], t[4]); ship.add(m);
+        var roof = new THREE.Mesh(new THREE.BoxGeometry(t[0] + 0.01, 0.007, t[2] + 0.009), darkWood);
+        roof.position.set(0, t[3] + t[1] / 2 + 0.003, t[4]); ship.add(roof);
+      });
+      var winC = U.cv(160, 64), wg = winC.getContext('2d');
+      wg.fillStyle = '#3A2412'; wg.fillRect(0, 0, 160, 64);
+      wg.fillStyle = '#F5D98B';
+      for (var i = 0; i < 5; i++) wg.fillRect(8 + i * 31, 12, 21, 40);
+      wg.strokeStyle = '#D9A441'; wg.lineWidth = 3;
+      for (var i2 = 0; i2 < 5; i2++) wg.strokeRect(8 + i2 * 31, 12, 21, 40);
+      var win = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.034),
+        new THREE.MeshBasicMaterial({ map: U.tex(winC) }));
+      win.position.set(0, 0.126, -0.1265); win.rotation.y = Math.PI; ship.add(win);
+      var fore = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.028, 0.045), hullMat);
+      fore.position.set(0, 0.09, 0.09); ship.add(fore);
+      var foreRoof = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.007, 0.052), darkWood);
+      foreRoof.position.set(0, 0.107, 0.09); ship.add(foreRoof);
+      var rudder = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.075, 0.024), darkWood);
+      rudder.position.set(0, 0.014, -0.136); rudder.rotation.x = 0.15; ship.add(rudder);
+      /* 艏斜桅 */
+      var sprit = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0042, 0.13, 7), wood);
+      sprit.position.set(0, 0.115, 0.165); sprit.rotation.x = Math.PI / 2 - 0.42; ship.add(sprit);
+    })();
+
+    /* 方帆：奶油帆布 + 红十字（西班牙帆船标志）+ 横桁 */
+    function squareSailTex() {
+      var c = U.cv(256, 256), g = c.getContext('2d');
+      g.fillStyle = '#F3EAD2'; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = 'rgba(150,120,80,.35)'; g.lineWidth = 2;
+      for (var x = 32; x < 256; x += 32) {
+        g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke();
+      }
+      g.fillStyle = '#B03A2E';
+      g.fillRect(112, 28, 32, 200); g.fillRect(38, 104, 180, 32);
+      g.strokeStyle = 'rgba(110,80,45,.8)'; g.lineWidth = 7; g.strokeRect(3, 3, 250, 250);
+      return U.tex(c);
+    }
+    var sqTex = squareSailTex();
+    function squareSail(w, h) {
+      var geo = new THREE.PlaneGeometry(w, h, 10, 6), p = geo.attributes.position;
+      for (var i = 0; i < p.count; i++) {
+        var u = (p.getX(i) + w / 2) / w, v = (p.getY(i) + h / 2) / h;
+        p.setZ(i, Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * w * 0.16);
+      }
+      geo.computeVertexNormals();
+      var grp = new THREE.Group();
+      grp.add(new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+        map: sqTex, side: THREE.DoubleSide, shininess: 4 })));
+      [-h / 2, h / 2].forEach(function (yy) { /* 上下横桁 */
+        var yard = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, w * 1.08, 6), darkWood);
+        yard.rotation.z = Math.PI / 2; yard.position.y = yy; grp.add(yard);
+      });
+      return grp;
+    }
+    /* 三角帆（后桅拉丁帆） */
+    function lateenSail(w, h) {
+      var shape = new THREE.Shape();
+      shape.moveTo(0, 0); shape.lineTo(0, h); shape.lineTo(-w, h * 0.12); shape.closePath();
+      var geo = new THREE.ShapeGeometry(shape);
+      var grp = new THREE.Group();
+      grp.add(new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+        color: 0xF3EAD2, side: THREE.DoubleSide, shininess: 4 })));
+      var yard = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, Math.hypot(w, h * 0.88), 6), darkWood);
+      yard.position.set(-w / 2, h * 0.56, 0);
+      yard.rotation.z = Math.atan2(w, h * 0.88);
+      grp.add(yard);
+      grp.rotation.y = -Math.PI / 2; /* 转到纵剖面 */
+      return grp;
+    }
+
+    /* 三桅：前桅/主桅方帆两层，后桅三角帆 */
+    var masts = [
+      { z: 0.078, top: 0.335, sails: [[0.15, 0.105, 0.185], [0.115, 0.085, 0.285]] },
+      { z: 0.002, top: 0.375, sails: [[0.17, 0.115, 0.2], [0.13, 0.09, 0.315]] },
+      { z: -0.068, top: 0.3, sails: [] }
+    ];
+    var mastTops = [];
+    masts.forEach(function (m, mi) {
+      var mast = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.003, 0.005, m.top - 0.06, 7), wood);
+      mast.position.set(0, (m.top + 0.06) / 2, m.z); ship.add(mast);
+      mastTops.push(new THREE.Vector3(0, m.top, m.z));
+      var nest = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.012, 0.012, 10), darkWood);
+      nest.position.set(0, m.top - 0.075, m.z); ship.add(nest); /* 瞭望台 */
+      m.sails.forEach(function (s) {
+        var sail = squareSail(s[0], s[1]);
+        sail.position.set(0, s[2], m.z + 0.012);
+        ship.add(sail);
+      });
+      if (mi === 2) {
+        var lateen = lateenSail(0.11, 0.17);
+        lateen.position.set(0, 0.13, m.z + 0.01);
+        ship.add(lateen);
+      }
+      /* 桅顶旗：红黄横条 */
+      var flagC = U.cv(96, 48), fg = flagC.getContext('2d');
+      fg.fillStyle = '#C0392B'; fg.fillRect(0, 0, 96, 48);
+      fg.fillStyle = '#F2C230'; fg.fillRect(0, 14, 96, 20);
+      var flag = new THREE.Mesh(new THREE.PlaneGeometry(mi === 1 ? 0.07 : 0.05, 0.028),
+        new THREE.MeshBasicMaterial({ map: U.tex(flagC), side: THREE.DoubleSide }));
+      flag.position.set((mi === 1 ? 0.037 : 0.027), m.top - 0.016, m.z);
+      ship.add(flag);
+    });
+
+    /* 索具 */
+    (function () {
+      var spritTip = new THREE.Vector3(0, 0.142, 0.222);
+      var sternTip = new THREE.Vector3(0, 0.205, -0.122);
+      var lines = [
+        [mastTops[0], spritTip], [mastTops[1], mastTops[0]],
+        [mastTops[2], mastTops[1]], [mastTops[2], sternTip],
+        [mastTops[1], sternTip]
+      ];
+      lines.forEach(function (pr) { ship.add(U.ptsLine([pr[0], pr[1]], 0x241A10, 0.85)); });
+      [-1, 1].forEach(function (sd) { /* 侧支索 */
+        mastTops.forEach(function (t, i) {
+          ship.add(U.ptsLine([t, new THREE.Vector3(sd * 0.047, 0.07, masts[i].z - 0.01)],
+            0x241A10, 0.6));
+        });
+      });
+    })();
+
+    ship.scale.setScalar(scale || 1);
+    return ship;
+  }
   /* 把船贴到球面：pos 表面点，tangent 行进方向（均为 spin 局部系） */
   function orientOnSphere(obj, pos, tangent) {
     var y = pos.clone().normalize();
@@ -795,8 +1005,11 @@
     })();
 
     /* --- 船（与地球同在 spin 系，航迹贴合球面） --- */
-    var ship = buildShip(1.05);
+    var ship = buildShip(1.05); /* 起疑步：中式硬帆船 */
     G.spin.add(ship);
+    var galleon = buildGalleon(1.0); /* 证实步：西班牙大帆船 */
+    galleon.visible = false;
+    G.spin.add(galleon);
     var wakePts = [];
     for (var wi = 0; wi <= 60; wi++) wakePts.push(U.lonLat(-14 + wi, 10, 1.004));
     var wake = U.tubeAlong(wakePts, 0.004, 0xF2A93B, 0.55);
@@ -1014,7 +1227,8 @@
       G.root.visible = (n !== 0 && n !== 3);
       eclipse.visible = (n === 3);
       backdrop.visible = starPts.visible = (n === 3 || n === 5);
-      ship.visible = (n === 1 || n === 4);
+      ship.visible = (n === 1);
+      galleon.visible = (n === 4);
       wake.visible = observer.visible = (n === 1);
       sight.visible = (n === 1);
       rods.visible = (n === 2);
@@ -1068,7 +1282,7 @@
           G.spin.rotation.y += dt * 0.05;
           var u = (time * 0.028) % 1;
           var p = routeCurve.getPointAt(u), tan = routeCurve.getTangentAt(u);
-          orientOnSphere(ship, p.clone().setLength(1.008), tan);
+          orientOnSphere(galleon, p.clone().setLength(1.008), tan);
         }
         if (step === 5) {
           G.spin.rotation.y += dt * 0.03;
