@@ -36,7 +36,7 @@ science7a/
 python3 build.py
 ```
 
-`build.py` 读取同目录的 `page.html`、`parts/`、`img/`，输出成品单文件 HTML。单元课件的 3D 场景以 GLB 内嵌，构建过程不依赖外部服务。
+`build.py` 把 `parts/` 拼成 `page.html`，再调用仓库内 `tools/inline.py` 打包：`@image:` 图片压缩内嵌（最长边 1600px、JPEG q82，需 Pillow；无 Pillow 时原图内嵌），`/*@inline base.css*/` 与 `/*@inline vendor/three.min.js*/` 从 `tools/` 注入。构建不依赖仓库外工具或外部服务。课时导航与总目录均为相对链接。
 
 ## 使用
 

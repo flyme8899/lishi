@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""把 page.html 里的 @image:相对路径 占位符替换为压缩后的 data URI，输出单文件 HTML。
+
+用法: python3 inline.py page.html -o 输出.html
+图片处理: 最长边压到 1600px，转 JPEG quality=82；原图已是 JPEG 且不超尺寸、
+重压缩后不更小时保留原字节。无 Pillow 时退回原字节内嵌（体积变大但可构建）。
+"""
+import argparse, base64, io, os, re, sys
+
+MAX_DIM = 1600
+QUALITY = 82
+PAT = re.compile(r'@image:([^\s"\'\)]+)')
+INLINE_PAT = re.compile(r'/\*@inline ([^*]+)\*/')
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+
+
+def compress(raw):
+    try:
+        from PIL import Image
+    except ImportError:
+        return raw, None
+    try:
+        im = Image.open(io.BytesIO(raw))
+        fmt = im.format
+        if max(im.size) <= MAX_DIM and fmt == 'JPEG':
+            buf = io.BytesIO()
+            im.convert('RGB').save(buf, 'JPEG', quality=QUALITY, optimize=True)
+            out = buf.getvalue()
+            return (out, 'jpeg') if len(out) < len(raw) else (raw, 'jpeg')
+        im = im.convert('RGB')
+        im.thumbnail((MAX_DIM, MAX_DIM), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, 'JPEG', quality=QUALITY, optimize=True)
+        return buf.getvalue(), 'jpeg'
+    except Exception:
+        return raw, None
+
+
+def mime_for(path, forced):
+    if forced:
+        return 'image/' + forced
+    ext = os.path.splitext(path)[1].lower()
+    return {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+            '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml'}.get(ext, 'application/octet-stream')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('page')
+    ap.add_argument('-o', '--out', required=True)
+    args = ap.parse_args()
+    base = os.path.dirname(os.path.abspath(args.page))
+    html = open(args.page, encoding='utf-8').read()
+    cache = {}
+    missing = []
+
+    def repl(m):
+        rel = m.group(1)
+        if rel not in cache:
+            path = os.path.join(base, rel)
+            if not os.path.isfile(path):
+                missing.append(rel)
+                cache[rel] = m.group(0)
+            else:
+                raw = open(path, 'rb').read()
+                data, forced = compress(raw)
+                cache[rel] = 'data:%s;base64,%s' % (mime_for(rel, forced), base64.b64encode(data).decode())
+        return cache[rel]
+
+    html = PAT.sub(repl, html)
+    # /*@inline base.css*/ / /*@inline vendor/three.min.js*/ : 从 tools/ 注入
+    def inline_repl(m):
+        rel = m.group(1).strip()
+        path = os.path.join(TOOLS, rel)
+        if not os.path.isfile(path):
+            missing.append('@inline ' + rel)
+            return m.group(0)
+        return open(path, encoding='utf-8').read()
+    html = INLINE_PAT.sub(inline_repl, html)
+    if missing:
+        print('缺失图片:', sorted(set(missing)), file=sys.stderr)
+        return 1
+    with open(args.out, 'w', encoding='utf-8') as f:
+        f.write(html)
+    print('%s -> %s (%.1f KB, 内嵌图片 %d 张)' % (args.page, args.out, os.path.getsize(args.out) / 1024, len(cache)))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
