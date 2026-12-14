@@ -1,70 +1,83 @@
 {
- "source_sha256": "f4a2650e54559595f56790fc70acb0d3da152187362e2f672a487f84c433fe15",
+ "source_sha256": "d1bd15eb12e79b70b4de33d52cbdcbd4a73594212d96150ea27099f929e1e162",
  "assets": [
   {
    "tok": "@@TEX001@@",
-   "file": "001.jpg",
-   "mime": "jpeg"
+   "file": "tex/001.jpg",
+   "mime": "image/jpeg",
+   "sha256": "344994e17972e46a8be8584f817c175003630bcd2d317faf77c4e978195da4c1"
   },
   {
    "tok": "@@TEX002@@",
-   "file": "002.jpg",
-   "mime": "jpeg"
+   "file": "tex/002.jpg",
+   "mime": "image/jpeg",
+   "sha256": "c38f95f759ac5f65e9a414f9019b3cc6c1895238da975b127bd89786b1f13e30"
   },
   {
    "tok": "@@TEX003@@",
-   "file": "003.jpg",
-   "mime": "jpeg"
+   "file": "tex/003.jpg",
+   "mime": "image/jpeg",
+   "sha256": "ad4ca4f933e02b6dc72acf986342b8b02b23bc32b9d07566be25e76f44d941b8"
   },
   {
    "tok": "@@TEX004@@",
-   "file": "004.jpg",
-   "mime": "jpeg"
+   "file": "tex/004.jpg",
+   "mime": "image/jpeg",
+   "sha256": "9bf124d732fdc91f6496869eeb310b389f0065065a6aecd03a3f80e503665502"
   },
   {
    "tok": "@@TEX005@@",
-   "file": "005.jpg",
-   "mime": "jpeg"
+   "file": "tex/005.jpg",
+   "mime": "image/jpeg",
+   "sha256": "c5b92991972c3038eba08fa2cc0f3465e88ff948705075cd4b9e64129c3194fe"
   },
   {
    "tok": "@@TEX006@@",
-   "file": "006.jpg",
-   "mime": "jpeg"
+   "file": "tex/006.jpg",
+   "mime": "image/jpeg",
+   "sha256": "fb94b03642bacb7c88ca70cfa02d38b03d12fe338dd612f38b6800f12a380397"
   },
   {
    "tok": "@@TEX007@@",
-   "file": "007.jpg",
-   "mime": "jpeg"
+   "file": "tex/007.jpg",
+   "mime": "image/jpeg",
+   "sha256": "59846929a9b4ee22fa21a42e065ca2e66bd11da1877c1f84c0003fb5a0e2c0a2"
   },
   {
    "tok": "@@TEX008@@",
-   "file": "008.jpg",
-   "mime": "jpeg"
+   "file": "tex/008.jpg",
+   "mime": "image/jpeg",
+   "sha256": "f4a940c296801a5cbb3e7da51af2e5deca06105ba4b90f110def9277231cdb24"
   },
   {
    "tok": "@@TEX009@@",
-   "file": "009.jpg",
-   "mime": "jpeg"
+   "file": "tex/009.jpg",
+   "mime": "image/jpeg",
+   "sha256": "ae167180e82370fa4daadd148474a05ec088355d07a764801d92a4247f0e112e"
   },
   {
    "tok": "@@TEX010@@",
-   "file": "010.jpg",
-   "mime": "jpeg"
+   "file": "tex/010.jpg",
+   "mime": "image/jpeg",
+   "sha256": "cd00decfb565e3f64347f7ac7f097e823af6c8936c7fee3b4b8b7f87f4afb213"
   },
   {
    "tok": "@@TEX011@@",
-   "file": "011.jpg",
-   "mime": "jpeg"
+   "file": "tex/011.jpg",
+   "mime": "image/jpeg",
+   "sha256": "40c64664b2ed779816ba9b5040d69e47beaf149c1f222fcbb192d5869a8ab60a"
   },
   {
    "tok": "@@TEX012@@",
-   "file": "012.jpg",
-   "mime": "jpeg"
+   "file": "tex/012.jpg",
+   "mime": "image/jpeg",
+   "sha256": "b3e56796452e8efaf0656fe6d5c79a2c9c31b8c20ec3089ffd706a4e8891a599"
   },
   {
    "tok": "@@TEX013@@",
-   "file": "013.jpg",
-   "mime": "jpeg"
+   "file": "tex/013.jpg",
+   "mime": "image/jpeg",
+   "sha256": "acf999381c9293ed87eb1935c511fc5c6d33ccc0459ef7711ff460113605db4a"
   }
  ]
 }
