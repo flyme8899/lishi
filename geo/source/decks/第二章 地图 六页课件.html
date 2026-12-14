@@ -644,6 +644,16 @@ body.nokp .kp{display:none;}
 .pf-chart canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 #pf-cv{cursor:crosshair;touch-action:none;}
 #pf3d-cv{cursor:grab;touch-action:none;}
+/* p5 左卡修复：旧地图页 align-self:start 会让 .view 高度塌陷为 0，
+   立体/小图两画布被裁掉（右剖面图定高故正常）。左卡拉伸占满行高，
+   清掉旧 G5 的 grid rows/areas 残留，并给视图保底高度。 */
+#p5 .grid{grid-template-rows:minmax(0,1fr);grid-template-areas:none;}
+#p5 .grid > section.card{align-self:stretch;}
+#pf-view{min-height:280px;}
+@media (max-width:900px){
+  #p4 .grid,#p5 .grid{grid-template-columns:1fr;}
+  #ct-view,#pf-view{flex:none;height:62vh;min-height:380px;}
+}
 
 
 </style>
@@ -5097,7 +5107,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (!on) return;
     raf = requestAnimationFrame(frame);
     var w = cv.clientWidth, h = cv.clientHeight;
-    if (w && h && (cv.width !== Math.round(w * renderer.getPixelRatio()))) {
+    if (w && h && (cv.width !== Math.round(w * renderer.getPixelRatio()) || cv.height !== Math.round(h * renderer.getPixelRatio()))) {
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     }
     yaw += (tYaw - yaw) * 0.09; pitch += (tPitch - pitch) * 0.09;
@@ -5358,7 +5368,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (!on) return;
     raf = requestAnimationFrame(frame);
     var w = cv.clientWidth, h = cv.clientHeight;
-    if (w && h && (cv.width !== Math.round(w * renderer.getPixelRatio()))) {
+    if (w && h && (cv.width !== Math.round(w * renderer.getPixelRatio()) || cv.height !== Math.round(h * renderer.getPixelRatio()))) {
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     }
     yaw += (tYaw - yaw) * 0.09; pitch += (tPitch - pitch) * 0.09;
@@ -6000,7 +6010,7 @@ var MAP = (function () {
     '拖动上方<b>水位</b>滑杆，让海水涨起来：被淹没的地方变蓝，新的岸线就是当前水位的那条等高线。水位涨到 400 米时，鞍部以下全成海峡——这正是等高线「同线等高」的用处。'
   ];
   function drawCt() {
-    if (window.CT3) CT3.on();
+    try { if (window.CT3) CT3.on(); } catch (e) { }
     var cv = document.getElementById('ct-flat-cv'); if (!cv) return;
     var o = ctxOf(cv), g = o.g;
     var geo = drawRealCt(g, o.w, o.h, 'color');
@@ -6044,7 +6054,7 @@ var MAP = (function () {
     return { S: S, ox: (w - S) / 2, oy: (h - S) / 2 };
   }
   function drawPf() {
-    if (window.PF3) PF3.on();
+    try { if (window.PF3) PF3.on(); } catch (e) { }
     var cv = document.getElementById('pf-cv'); if (!cv || !window.PF3) return;
     var o = ctxOf(cv), g = o.g, w = o.w, h = o.h;
     drawRealCt(g, w, h, 'line'); /* 与等高线页同一座岛 */
