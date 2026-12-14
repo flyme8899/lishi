@@ -76,6 +76,8 @@
   ];
   var NODE_FILL = ['#0E6E7E', '#0E6E7E', '#0E6E7E', '#0E6E7E', '#0E6E7E', '#0E6E7E'];
   function setStep(i) {
+    stepIdx = i;
+    if (p4api) p4api.setState({ step: i });
     $$('#p4cyc circle.node').forEach(function (c, k) {
       c.setAttribute('fill', k === i ? '#B97213' : NODE_FILL[k]);
       c.setAttribute('r', k === i ? 30 : 27);
@@ -84,11 +86,8 @@
     $('#p4step').innerHTML = '<div class="tt"><i>' + (i + 1) + '</i>' + s.t + '</div><p>' + s.p + '</p>';
   }
   window.drawP4 = function () {
-    if (window.T3) {
-      p4api = T3.mount('c4_chair', 'chair', { h: p4h, tilt: p4a, strong: p4strong });
-      T3.show('c4_chair');
-      if (p4api) p4api.setState({ h: p4h, tilt: p4a, strong: p4strong });
-    }
+    if (!p4api && window.Chair3D) p4api = Chair3D.boot(document.getElementById('c4_chair'));
+    if (p4api) { p4api.resize(); p4api.setState({ h: p4h, tilt: p4a, strong: p4strong, step: stepIdx }); }
     setStep(stepIdx);
   };
   var stepIdx = 0;
@@ -118,7 +117,7 @@
   };
 
   /* ---------------- P5 三球 ---------------- */
-  var p5api = null, p5t = 0.9, p5mode = '';
+  var p5api = null, p5t = 0.9, p5mode = '', p5tilt = 5.1;
   window.P5HOOKS = {
     badge: function (t) {
       var b1 = $('#p5b1'), b2 = $('#p5b2'), sl = $('#p5t'), tv = $('#p5tv');
@@ -129,10 +128,8 @@
     }
   };
   window.drawP5 = function () {
-    if (window.T3) {
-      p5api = T3.mount('c5_sanqiu', 'sanqiu', { t: p5t, mode: p5mode });
-      T3.show('c5_sanqiu');
-    }
+    if (!p5api && window.Sanqiu3D) p5api = Sanqiu3D.boot(document.getElementById('c5_sanqiu'));
+    if (p5api) { p5api.resize(); p5api.setState({ t: p5t, mode: p5mode, tilt: p5tilt }); }
   };
   var NOTE0 = '模型里，太阳固定在中心（LED 灯），地球带着月球绕太阳转。真实比例无法搬进教室，所以模型只保留<b>相对位置与运动关系</b>——这正是它能解释日食月食的原因。';
   var NOTE_S = '<b>日食</b>：月球正好走到太阳与地球之间，月球的影子落到地球上。地球上只有处在影子里的地区，才能看到太阳被遮住。';
@@ -177,10 +174,8 @@
     if (p6api) p6api.setState({ focus: w, zoom: true });
   }
   window.drawP6 = function () {
-    if (window.T3) {
-      p6api = T3.mount('c6_dj', 'dujiang', { wet: p6wet, focus: p6focus });
-      T3.show('c6_dj');
-    }
+    if (!p6api && window.Dujiang3D) p6api = Dujiang3D.boot(document.getElementById('c6_dj'));
+    if (p6api) { p6api.resize(); p6api.setState({ wet: p6wet, focus: p6focus }); }
     setWork(p6focus);
   };
   function setWet(v) {
@@ -303,6 +298,11 @@
       p5mode = 'lunar';
       if (p5api) p5api.setState({ mode: 'lunar' });
       $('#p5note').innerHTML = NOTE_L;
+    });
+    $('#p5tilt').addEventListener('input', function () {
+      p5tilt = +this.value;
+      $('#p5tiltv').textContent = p5tilt.toFixed(1) + '°';
+      if (p5api) p5api.setState({ tilt: p5tilt });
     });
     $('#p5reset').addEventListener('click', function () {
       p5mode = ''; p5t = 0;
