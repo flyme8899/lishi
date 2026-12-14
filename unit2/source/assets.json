@@ -1,5 +1,5 @@
 {
- "source_sha256": "0267cc9f5034c21ef7026fec2b2ff42aa83736deafc4a5de59b3eba8c509afcb",
+ "source_sha256": "1e2271a2d76a0cc24c9886facf13f8636be2ff3551578f9d8e5b62de1ed92775",
  "assets": [
   {
    "tok": "@@TEX001@@",
@@ -233,7 +233,7 @@
    "tok": "@@MOD007@@",
    "file": "models/dujiangyan-detailed.glb",
    "mime": "model/gltf-binary",
-   "sha256": "45ef8701603515294f0f988bc28d645aa8e431faedcc371252d2f9d8d5d5de81"
+   "sha256": "f87977317408103e1722f62f332331727bb53db2c03a911fa70f513f8274e951"
   },
   {
    "tok": "@@MOD008@@",

@@ -11348,7 +11348,7 @@ var DUJ_STEPS = [
   ['岷江来水', '岷江从西北山地冲出山口，水势湍急，还裹着大量泥沙。都江堰不筑高坝拦水，而是顺势把水“分开管”。', 'channels', [-220, 55, -1250], 9.5],
   ['鱼嘴分水', '鱼嘴是伸入江心的分水堤，尖头迎着来水，把岷江劈成内江与外江。内江窄而深、外江宽而浅，形成“四六分水”：枯水期约六成水入内江灌溉，丰水期约六成走外江排洪。', 'yuzui', [-248, 47, -847], 6.5],
   ['金刚堤截流', '鱼嘴向下游延伸为金刚堤，把内、外江彻底隔开，水只能各行其道，不能串流，内江水位由此被稳稳抬住。', 'jingangdi', [-305, 48, -421], 6.5],
-  ['飞沙堰泄洪排沙', '飞沙堰是内江侧的低堰：洪水时内江多余的水漫过堰顶泄回外江，裹挟的泥沙也随弯道环流被甩出内江——“低作堰”的妙处就在这里。', 'feishayan', [-334, 44, -111], 6.5],
+  ['飞沙堰泄洪排沙', '飞沙堰是内江侧的低堰：洪水时内江多余的水漫过堰顶泄回外江，裹挟的泥沙也随弯道环流被甩出内江——“低作堰”的妙处就在这里。', 'feishayan', [-221, 40, -66], 6.5],
   ['宝瓶口引水', '宝瓶口是穿过离堆山体凿出的山口，口宽有限，像瓶口一样控制入水量。内江水由此东入成都平原，灌溉千里沃野。', 'baopingkou', [303, 64, 344], 8.5]
 ];
 function dujDisposeViewer() {
@@ -11370,7 +11370,7 @@ function dujPanel(stage) {
     + '.duj-panel .duj-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:6px 9px;margin-top:7px}'
     + '.duj-panel .duj-bound{font-size:11px;color:#9A8F76;margin-top:7px;line-height:1.55}'
     + '.duj-panel input[type=range]{width:100%;accent-color:#2F5548}'
-    + '.duj-lab{position:absolute;background:rgba(255,255,255,.92);border:1px solid #9FB9C6;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:700;color:#2A6A8C;pointer-events:none;z-index:4}'
+    + '.duj-lab{position:absolute;background:rgba(255,255,255,.92);border:1px solid #9FB9C6;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:700;color:#2A6A8C;pointer-events:none;z-index:4;white-space:nowrap}'
     + '@media (max-width:700px){.duj-panel{width:196px;font-size:11.5px}}';
   document.head.appendChild(style);
   p = document.createElement('div');
@@ -11381,8 +11381,9 @@ function dujPanel(stage) {
 }
 function dujHighlight(obj, name) {
   obj.traverse(function (m) {
-    if (m.isMesh && m.material && m.material.emissive) {
-      if (!m.userData._dujCloned) { m.material = m.material.clone(); m.userData._dujCloned = 1; m.userData._dujEm = m.material.emissive.getHex(); }
+    if (m.isMesh && m.material && m.material.emissive && m.name !== 'channels') {
+      if (!m.userData._dujCloned) { m.material = m.material.clone(); m.userData._dujCloned = 1; }
+      if (m.userData._dujEm == null) m.userData._dujEm = m.material.emissive.getHex();
       m.material.emissive.setHex(m.userData._dujEm);
     }
   });
@@ -11402,13 +11403,13 @@ function dujMakeViewer(stage, mode) {
   st.applyLight(0);
   st.auto = false; st.minDist = 3; st.maxDist = 40;
   st.yaw = -0.5; st.pitch = 0.55; st.dist = 15; st.targetY = 0.5;
-  if (mode === 'section') { st.yaw = 0; st.pitch = 0.38; st.dist = 11; st.targetY = 0.2; }
+  if (mode === 'section') { st.yaw = 0.55; st.pitch = 0.5; st.dist = 9; st.targetY = 0.3; } /* 西南低角度看鱼嘴 */
   st.resize();
-  var v = { st: st, cv: cv, obj: null, raf: 0, tween: null, particles: [], curves: [], t0: performance.now() };
+  var v = { st: st, cv: cv, obj: null, raf: 0, tween: null, particles: [], curves: [], t0: performance.now(), clipL: -650, wetY: 0, cap: null, updateLabels: null };
   _dujViewer = v;
   if (mode === 'section') {
     st.renderer.localClippingEnabled = true;
-    v.plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.2);
+    v.plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.12); /* 常量随 yaw/clipL 在 loop 中更新 */
   }
   function loop() {
     if (_dujViewer !== v) return;
@@ -11433,7 +11434,13 @@ function dujMakeViewer(stage, mode) {
         p.mesh.position.copy(p.curve.getPoint(u));
       });
     }
+    if (v.plane && v.obj) { /* 剖切面固定在模型坐标系, 拖动旋转时切口不漂移 */
+      v.plane.normal.set(-Math.sin(st.yaw), 0, -Math.cos(st.yaw));
+      v.plane.constant = v.obj.position.z + 0.0032 * v.clipL;
+      if (v.cap) v.cap.position.z = v.obj.position.z + 0.0032 * v.clipL;
+    }
     st.render();
+    if (v.updateLabels) v.updateLabels();
     v.raf = requestAnimationFrame(loop);
   }
   loop();
@@ -11443,15 +11450,40 @@ function dujMakeViewer(stage, mode) {
     obj.scale.setScalar(0.0032);
     v.obj = obj;
     st.pivot.add(obj);
+    obj.traverse(function (m) { /* v2 颜色烘焙在顶点 COLOR_0, 确保材质不覆盖 */
+      if (m.isMesh && m.geometry && m.geometry.getAttribute('color') && m.material && !m.material.vertexColors) {
+        m.material = m.material.clone(); m.material.vertexColors = true; m.material.needsUpdate = true;
+        m.userData._dujCloned = 1;
+      }
+    });
     if (mode === 'section') {
       obj.position.set(0.8, 0, 2.2);
       obj.traverse(function (m) {
         if (m.isMesh && m.material) {
           if (!m.userData._dujCloned) { m.material = m.material.clone(); m.userData._dujCloned = 1; }
+          if (m.userData._dujEm == null && m.material.emissive) m.userData._dujEm = m.material.emissive.getHex();
           m.material.side = THREE.DoubleSide;
-          m.material.clippingPlanes = [v.plane];
+          if (m.name !== 'channels') m.material.clippingPlanes = [v.plane];
+          else if (m.material.emissive) { /* 水面不剖切, 剖面下仍看得清内外江 */
+            m.material.emissive.setHex(0x0A3A52); m.material.emissiveIntensity = 0.35;
+          }
         }
       });
+      /* 土色剖切带 + 底座: 给切口实体感, 不再是悬空空心切片 */
+      var cap = new THREE.Mesh(new THREE.PlaneGeometry(10.6, 0.62),
+        new THREE.MeshBasicMaterial({ color: 0xC9A86A, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false }));
+      cap.position.set(0.8, 0.2, 2.2 + 0.0032 * v.clipL);
+      cap.renderOrder = 3;
+      cap.add(new THREE.LineSegments(new THREE.EdgesGeometry(cap.geometry),
+        new THREE.LineBasicMaterial({ color: 0x8A6A34, transparent: true, opacity: 0.85 })));
+      st.pivot.add(cap);
+      v.cap = cap;
+      var plinth = new THREE.Mesh(new THREE.BoxGeometry(10.6, 0.14, 11.6),
+        new THREE.MeshStandardMaterial({ color: 0x9A7F57, roughness: 0.95 }));
+      plinth.material.clippingPlanes = [v.plane];
+      plinth.position.set(0.8, -0.17, 2.2);
+      plinth.receiveShadow = true;
+      st.pivot.add(plinth);
       dujHighlight(obj, 'yuzui');
     }
     if (mode === 'model') {
@@ -11459,11 +11491,11 @@ function dujMakeViewer(stage, mode) {
         return new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
       };
       var curves = [
-        mk([[-250, 78, -1750], [-248, 78, -1150], [-248, 78, -870]]),
-        mk([[-248, 78, -850], [-70, 78, -640], [90, 78, -330], [190, 78, 10], [300, 78, 340], [720, 78, 510], [1250, 78, 660]]),
-        mk([[-248, 72, -850], [-460, 72, -600], [-560, 72, -180], [-500, 72, 420], [-340, 72, 1150]])
+        mk([[-250, 74, -1750], [-248, 70, -1150], [-248, 66, -870]]),
+        mk([[-248, 64, -850], [-70, 60, -640], [90, 56, -330], [190, 52, 10], [300, 48, 340], [720, 44, 510], [1250, 42, 660]]),
+        mk([[-248, 62, -850], [-460, 56, -600], [-560, 50, -180], [-500, 44, 420], [-340, 42, 1150]])
       ];
-      v.overflow = mk([[-250, 86, -120], [-400, 80, -90], [-560, 72, -60]]);
+      v.overflow = mk([[-90, 60, -66], [-221, 56, -66], [-420, 50, -60]]);
       var pgeo = new THREE.SphereGeometry(15, 10, 8);
       var pmat = new THREE.MeshStandardMaterial({ color: 0xEAF6FF, emissive: 0x2A6A8C, emissiveIntensity: 0.55, roughness: 0.3 });
       curves.forEach(function (c, ci) {
@@ -11537,28 +11569,36 @@ function dujModelPanel(stage, v) {
 function dujSectionPanel(stage, v) {
   var p = dujPanel(stage);
   p.innerHTML = '<h4>鱼嘴剖面 · 内江窄深 / 外江宽浅</h4>'
-    + '<div>剖面正对鱼嘴：左侧外江宽而浅、河底高；右侧内江窄而深、河底低。拖动滑块移动剖切面，拖动画布可换角度看切口。</div>'
-    + '<h4>剖切位置</h4><input type="range" data-duj-clip min="-1.6" max="2.6" step="0.05" value="0.2">'
+    + '<div>剖面正对鱼嘴：外江宽而浅、河底高；内江窄而深、河底低。拖动滑块沿河道移动剖切面，拖动画布可换角度看切口。</div>'
+    + '<h4>剖切位置 <span data-duj-clip-lab style="font-weight:400;font-size:11.5px;color:#7A6A4A"></span></h4>'
+    + '<input type="range" data-duj-clip min="-1000" max="300" step="10" value="-650">'
     + '<h4>水位</h4><div class="duj-steps"><button data-duj-lvl="dry" class="on">枯水期</button><button data-duj-lvl="wet">丰水期</button></div>'
     + '<div class="duj-txt">枯水期水位低，外江浅滩过水断面小，约六成水走内江深槽，保灌溉。</div>'
     + '<div class="duj-think"><b>想一想</b> 为什么内江要“窄而深”、外江要“宽而浅”？'
     + ' <button data-duj-reveal="1">看答案</button><div data-duj-ans="1" style="display:none">深槽在低水位时也能引水；宽浅的外江在高水位时过水能力暴涨，把洪水排走。一深一浅，水量自动调节，就是“四六分水”。</div></div>'
-    + '<div class="duj-bound">还原边界：剖切面为模型几何切面，水位升降为示意；地形垂直夸张 1.6 倍，工程位置为教学定位。</div>';
+    + '<div class="duj-bound">还原边界：土色带为剖切面示意，水面不剖切以便看清内外江，水位升降为示意；地形垂直夸张 1.6 倍，工程位置为教学定位。</div>';
   p.style.display = 'block';
   var clip = p.querySelector('[data-duj-clip]');
-  clip.addEventListener('input', function () { if (v.plane) v.plane.constant = +clip.value; });
+  var clipLab = p.querySelector('[data-duj-clip-lab]');
+  function syncClip() {
+    v.clipL = +clip.value;
+    clipLab.textContent = v.clipL < -850 ? '· 鱼嘴上游' : (v.clipL < -450 ? '· 正对鱼嘴—金刚堤' : '· 金刚堤下游');
+  }
+  clip.addEventListener('input', syncClip);
+  syncClip();
   p.querySelectorAll('[data-duj-lvl]').forEach(function (b) {
     b.addEventListener('click', function () {
       p.querySelectorAll('[data-duj-lvl]').forEach(function (x) { x.classList.remove('on'); });
       b.classList.add('on');
       var wet = b.getAttribute('data-duj-lvl') === 'wet';
+      v.wetY = wet ? 22 : 0;
       p.querySelector('.duj-txt').textContent = wet
         ? '丰水期水位抬高，外江宽断面过水能力超过内江，约六成洪水走外江；内江多余的水再漫过飞沙堰泄回外江，并带走泥沙。'
         : '枯水期水位低，外江浅滩过水断面小，约六成水走内江深槽，保灌溉。';
       var apply = function () {
         if (!v.obj) { setTimeout(apply, 200); return; }
         var ch = v.obj.getObjectByName('channels');
-        if (ch) ch.position.y = wet ? 22 : 0;
+        if (ch) ch.position.y = v.wetY;
       };
       apply();
     });
@@ -11568,13 +11608,49 @@ function dujSectionPanel(stage, v) {
     p.querySelector('[data-duj-ans]').style.display = 'block';
     rv.style.display = 'none';
   });
-  [['外江 · 宽浅', '16%', '62%'], ['鱼嘴', '47%', '30%'], ['内江 · 窄深', '66%', '62%']].forEach(function (L) {
+  /* 标签锚定模型坐标投影: 随剖切滑块沿河道移动, 随拖动旋转跟随实物 */
+  var WAI = [[-248, -850], [-460, -600], [-560, -180], [-500, 420], [-340, 1150]];
+  var NEI = [[-248, -850], [-70, -640], [90, -330], [190, 10], [300, 340], [720, 510]];
+  function onLine(line, z) {
+    if (z <= line[0][1]) return line[0][0];
+    for (var i = 1; i < line.length; i++) {
+      if (z <= line[i][1]) {
+        var a = line[i - 1], b = line[i];
+        return a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]);
+      }
+    }
+    return line[line.length - 1][0];
+  }
+  var defs = [
+    ['外江 · 宽浅', function () { var z = Math.max(-850, Math.min(1150, v.clipL)); return [onLine(WAI, z), 66 + v.wetY, z]; }],
+    ['鱼嘴', function () { return [-248, 106, -850]; }],
+    ['内江 · 窄深', function () { var z = Math.max(-850, Math.min(510, v.clipL)); return [onLine(NEI, z), 72 + v.wetY, z]; }]
+  ];
+  var els = defs.map(function (d) {
     var el = document.createElement('div');
     el.className = 'duj-lab';
-    el.textContent = L[0];
-    el.style.left = L[1]; el.style.top = L[2];
+    el.textContent = d[0];
+    el.style.display = 'none';
     stage.appendChild(el);
+    return el;
   });
+  v.updateLabels = function () {
+    if (!v.obj) return;
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    defs.forEach(function (d, i) {
+      var pt = d[1]();
+      var vec = new THREE.Vector3(pt[0], pt[1], pt[2]);
+      v.obj.localToWorld(vec);
+      vec.project(v.st.camera);
+      var x = (vec.x * 0.5 + 0.5) * w, y = (-vec.y * 0.5 + 0.5) * h;
+      var el = els[i];
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      el.style.transform = 'translate(-50%,-140%)';
+      el.style.display = (vec.z < 1 && x > 34 && x < w - 34 && y > 18 && y < h - 8) ? 'block' : 'none';
+    });
+  };
 }
 openDuj3D = function () {
   _openDuj3DOrig();
