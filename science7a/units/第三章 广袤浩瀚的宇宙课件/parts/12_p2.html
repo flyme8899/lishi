@@ -28,7 +28,7 @@
             <div class="card-head"><h3>地球仪上的经纬网</h3><span class="sub">拖动旋转 · 点球面读经纬度</span></div>
             <div class="stage" style="padding:2px 8px 0;"><canvas id="p2-c3d"></canvas></div>
             <div style="padding:0 14px 8px;"><div id="p2-info"><b>赤道</b><span>与南、北两极距离相等的大圆，纬度 0°，是南、北半球的分界线。</span></div></div>
-            <div class="foot">地轴倾斜 66.5°（与水平面），与地表交于北极 N 和南极 S。</div>
+            <div class="foot">地轴倾斜 66.5°（与水平面），与地表交于北极 N 和南极 S。南北半球以赤道分界，东西半球以 20°W 与 160°E 经线圈分界。</div>
           </div>
           <div class="card">
             <div class="card-head"><h3>地球有多大</h3><span class="sub">记住三个数</span></div>
@@ -69,9 +69,12 @@
           </div>
         </div>
         <div class="ctrl">
-          <div class="hint" id="p2-hint">切换“纬线 / 经线 / 经纬网”，再点圆上的线看度数</div>
+          <div class="hint" id="p2-hint">点球面读经纬度；橙线是回归线，紫线是极圈</div>
           <div class="seg" id="p2-mode"><span class="lb">看哪层</span>
             <button data-v="lat" class="on">纬线</button><button data-v="lon">经线</button><button data-v="grid">经纬网</button></div>
+          <div class="seg" id="p2-hemi"><span class="lb">半球</span>
+            <button data-v="all" class="on">全部</button><button data-v="north">北</button><button data-v="south">南</button><button data-v="east">东</button><button data-v="west">西</button></div>
+          <button class="btn" id="p2-term">晨昏线</button>
           <button class="btn" id="p2-mark">标出北京</button>
         </div>
       </section>

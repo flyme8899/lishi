@@ -17,10 +17,10 @@
         </div>
         <div class="grid" style="grid-template-columns:1.18fr 1fr;">
           <div class="card">
-            <div class="card-head"><h3>彗星接近太阳时发生了什么</h3><span class="sub">拖动滑杆改变与太阳的距离</span></div>
+            <div class="card-head"><h3>彗星沿椭圆轨道运行</h3><span class="sub">拖动滑杆 · 点彗核/彗尾看词条</span></div>
             <div class="stage" style="padding:0 8px;"><canvas id="p5-c3d"></canvas></div>
             <div style="padding:0 16px 6px;display:flex;align-items:center;gap:12px;">
-              <span style="font-size:14.6px;color:var(--c-ink2);flex:none;">与太阳的距离</span>
+              <span style="font-size:14.6px;color:var(--c-ink2);flex:none;">轨道位置</span>
               <input id="p5-r" type="range" min="0" max="100" value="18" style="flex:1;accent-color:#0E6E7E;">
               <span id="p5-rv" style="font-family:var(--num);font-size:15px;color:var(--c-teal);min-width:64px;text-align:right;">很远</span>
             </div>
@@ -47,7 +47,7 @@
           </div>
         </div>
         <div class="ctrl">
-          <div class="hint" id="p5-hint">把滑杆从“很远”拖到“很近”，看彗尾怎样变长、变亮</div>
+          <div class="hint" id="p5-hint">拖动滑杆让彗星绕太阳运行：靠近太阳时彗尾变长，方向始终背向太阳</div>
           <button class="btn" id="p5-play" style="margin-left:auto;">自动演示</button>
         </div>
       </section>

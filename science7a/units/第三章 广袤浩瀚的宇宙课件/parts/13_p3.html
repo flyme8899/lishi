@@ -29,9 +29,9 @@
         </div>
         <div class="grid" style="grid-template-columns:1.28fr 1fr;">
           <div class="card">
-            <div class="card-head"><h3>太阳系示意图</h3><span class="sub">点行星看数据（不代表真实比例）</span></div>
+            <div class="card-head"><h3>太阳系示意图</h3><span class="sub">拖动旋转 · 点行星看档案</span></div>
             <div class="stage" style="padding:0 8px;"><canvas id="p3-c3d"></canvas></div>
-            <div class="foot">示意图只表示<strong>位置顺序</strong>：水星、金星、地球、火星、木星、土星、天王星、海王星；小行星带在火星与木星之间。</div>
+            <div class="foot">示意图只表示<strong>位置顺序</strong>，行星大小与轨道距离都已大幅压缩、<strong>不代表真实比例</strong>（真实太阳直径是地球的 109 倍，海王星距太阳约 30 AU）；公转快慢按真实相对关系：越靠近太阳转得越快。小行星带在火星与木星之间。</div>
           </div>
           <div class="card">
             <div class="card-head"><h3>行星档案</h3><span class="sub" id="p3-sub">点上方行星或下面一排</span></div>
@@ -59,6 +59,7 @@
           <div class="hint" id="p3-hint">想一想：体积、质量与地球最接近的是哪颗行星？</div>
           <div class="seg" id="p3-grp"><span class="lb">看哪组</span>
             <button data-v="all" class="on">全部</button><button data-v="ter">类地行星</button><button data-v="jov">巨行星</button></div>
+          <button class="btn" id="p3-play">暂停公转</button>
           <button class="btn" id="p3-next">换一颗 ›</button>
         </div>
       </section>

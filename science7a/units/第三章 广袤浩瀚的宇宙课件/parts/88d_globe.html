@@ -332,7 +332,7 @@
       var ln = new THREE.Mesh(
         new THREE.TorusGeometry(R * inv, R * 0.0028, 7, 96, Math.PI - LON_GAP * 2),
         new THREE.MeshBasicMaterial({ color: 0xFFB85C, transparent: true, opacity: 0.40 }));
-      ln.rotation.z = Math.PI / 2 + LON_GAP;
+      ln.rotation.z = LON_GAP - Math.PI / 2; /* 半圈居中于该经度（东经在 -Z） */
       ln.rotation.y = lo * D2R;
       lonG.add(ln);
     }
@@ -457,17 +457,80 @@
   }
 
   /* ============================================================
-     P1 地球的形状：盖天说 → 船 → 月食 → 环球 → 卫星
+     P1 地球的形状：盖天说 → 船 → 杆影 → 月食 → 环球 → 卫星
+     证据步（船/杆影/月食）可由页面滑杆 scrub；未 scrub 时自动演示，
+     并通过 onDemo 回报进度同步滑杆与读数。
      ============================================================ */
+  function moonTexture() {
+    var W = 512, H = 256, c = U.cv(W, H), g = c.getContext('2d');
+    g.fillStyle = '#D9D5C9'; g.fillRect(0, 0, W, H);
+    for (var i = 0; i < 260; i++) {
+      var x = (i * 149.3) % W, y = (i * 61.7) % H, r = 2 + ((i * 13) % 14);
+      g.fillStyle = 'rgba(122,116,104,' + (0.10 + (i % 7) * 0.03).toFixed(2) + ')';
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1;
+      g.beginPath(); g.arc(x, y, r * 0.92, 0, Math.PI * 2); g.stroke();
+    }
+    for (var j = 0; j < 26; j++) {
+      var mx = (j * 211.7) % W, my = 24 + (j * 47.3) % (H - 48), mr = 7 + (j % 5) * 4;
+      var rg = g.createRadialGradient(mx, my, 1, mx, my, mr);
+      rg.addColorStop(0, 'rgba(108,102,92,.30)'); rg.addColorStop(1, 'rgba(108,102,92,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.fill();
+    }
+    return U.tex(c);
+  }
+
+  /* 船：局部 +Z 船头、+Y 向上 */
+  function buildShip(scale) {
+    var ship = new THREE.Group();
+    var wood = new THREE.MeshPhongMaterial({ color: 0x6B4A2E });
+    var hullMat = new THREE.MeshPhongMaterial({ color: 0x8A5A34 });
+    var hull = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.05, 0.2), hullMat);
+    hull.position.y = 0.025; ship.add(hull);
+    var bow = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 4), hullMat);
+    bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(0, 0.025, 0.145); ship.add(bow);
+    var deck = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.008, 0.17), wood);
+    deck.position.set(0, 0.052, -0.01); ship.add(deck);
+    var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.26, 6), wood);
+    mast.position.set(0, 0.17, -0.01); ship.add(mast);
+    var sailC = U.cv(128, 128), sg = sailC.getContext('2d');
+    sg.fillStyle = '#FDFBF3'; sg.fillRect(0, 0, 128, 128);
+    sg.fillStyle = '#C0392B'; sg.beginPath(); sg.arc(64, 64, 26, 0, Math.PI * 2); sg.fill();
+    sg.strokeStyle = 'rgba(120,90,60,.5)'; sg.lineWidth = 3; sg.strokeRect(2, 2, 124, 124);
+    var sail = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.16),
+      new THREE.MeshPhongMaterial({ map: U.tex(sailC), side: THREE.DoubleSide }));
+    sail.position.set(0, 0.175, 0.012); ship.add(sail);
+    var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.035),
+      new THREE.MeshBasicMaterial({ color: 0xC0392B, side: THREE.DoubleSide }));
+    flag.position.set(0.038, 0.295, -0.01); ship.add(flag);
+    ship.scale.setScalar(scale || 1);
+    return ship;
+  }
+  /* 把船贴到球面：pos 表面点，tangent 行进方向（均为 spin 局部系） */
+  function orientOnSphere(obj, pos, tangent) {
+    var y = pos.clone().normalize();
+    var z = tangent.clone().sub(y.clone().multiplyScalar(tangent.dot(y))).normalize();
+    var x = new THREE.Vector3().crossVectors(y, z).normalize();
+    var y2 = new THREE.Vector3().crossVectors(z, x);
+    var m = new THREE.Matrix4().makeBasis(x, y2, z);
+    obj.quaternion.setFromRotationMatrix(m);
+    obj.position.copy(pos);
+  }
+
   T3.register('shape', function (canvas, renderer) {
     var scene = new THREE.Scene();
-    var cam = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+    var cam = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
     lights(scene);
+    var backdrop = SP3.backdrop(scene, '#04070F', '#0A1424');
+    var starPts = SP3.stars(scene, 800);
+    backdrop.visible = false; starPts.visible = false;
 
     var G = buildGlobe(scene, { R: 1, clouds: true, stand: false, equator: false });
     G.latG.visible = false; G.lonG.visible = false;
+    var fresnel = U.fresnelShell(1.025, 0x6FC4E8, 3.4, 0.85);
+    G.spin.add(fresnel);
 
-    /* --- 盖天说：方形大地 + 半球苍穹 --- */
+    /* --- 盖天说：方形大地（有厚度）+ 半球苍穹 + 星点 --- */
     var flat = new THREE.Group(); scene.add(flat);
     (function () {
       var W = 1024, H = 512, c = U.cv(W, H), g = c.getContext('2d');
@@ -485,178 +548,337 @@
         }
         g.closePath(); g.fill(); g.stroke();
       }
-      var t = U.tex(c);
-      var plane = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.9), new THREE.MeshPhongMaterial({ map: t, shininess: 4 }));
-      plane.rotation.x = -Math.PI / 2; plane.position.y = -0.62; flat.add(plane);
+      var topMat = new THREE.MeshPhongMaterial({ map: U.tex(c), shininess: 4 });
+      var sideMat = new THREE.MeshPhongMaterial({ color: 0x9A7B52 });
+      var slab = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.14, 1.9),
+        [sideMat, sideMat, topMat, sideMat, sideMat, sideMat]);
+      slab.position.y = -0.69; flat.add(slab);
       var dome = new THREE.Mesh(
         new THREE.SphereGeometry(1.62, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2),
-        new THREE.MeshPhongMaterial({ color: 0x8FD3E8, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })
+        new THREE.MeshPhongMaterial({ color: 0x8FD3E8, transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })
       );
       dome.position.y = -0.62; flat.add(dome);
       var wire = new THREE.Mesh(
         new THREE.SphereGeometry(1.625, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-        new THREE.MeshBasicMaterial({ color: 0x9FC9DA, wireframe: true, transparent: true, opacity: 0.18 })
+        new THREE.MeshBasicMaterial({ color: 0x9FC9DA, wireframe: true, transparent: true, opacity: 0.16 })
       );
       wire.position.y = -0.62; flat.add(wire);
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.9, 8), new THREE.MeshPhongMaterial({ color: 0x6B4A2E }));
-      pole.position.set(0.55, -0.18, 0.2); flat.add(pole);
-      var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.16), new THREE.MeshPhongMaterial({ color: 0xF2F7FA, side: THREE.DoubleSide }));
-      flag.position.set(0.68, 0.2, 0.2); flag.rotation.y = -0.7; flat.add(flag);
-    })();
-
-    /* --- 船（局部 +Z 为船头） --- */
-    var ship = new THREE.Group(); scene.add(ship);
-    (function () {
-      var wood = new THREE.MeshPhongMaterial({ color: 0x6B4A2E });
-      var hullMat = new THREE.MeshPhongMaterial({ color: 0xF6EFDD });
-      var hull = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.05, 0.2), hullMat);
-      hull.position.y = 0.025; ship.add(hull);
-      var bow = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 4), hullMat);
-      bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(0, 0.025, 0.145); ship.add(bow);
-      var deck = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.008, 0.17), wood);
-      deck.position.set(0, 0.052, -0.01); ship.add(deck);
-      var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.24, 6), wood);
-      mast.position.set(0, 0.16, -0.01); ship.add(mast);
-      var sail = new THREE.Mesh(new THREE.PlaneGeometry(0.145, 0.15), new THREE.MeshPhongMaterial({ color: 0xFDFBF3, side: THREE.DoubleSide }));
-      sail.position.set(0, 0.165, 0.01); ship.add(sail);
-      ship.scale.setScalar(0.9);
-    })();
-
-    /* --- 月食：太阳、地球、月球、影锥 --- */
-    var eclipse = new THREE.Group(); eclipse.visible = false; scene.add(eclipse);
-    function moonTexture() {
-      var W = 512, H = 256, c = U.cv(W, H), g = c.getContext('2d'), n = U.noise(57);
-      g.fillStyle = '#D9D5C9'; g.fillRect(0, 0, W, H);
+      var spos = [];
       for (var i = 0; i < 260; i++) {
-        var x = (i * 149.3) % W, y = (i * 61.7) % H, r = 2 + ((i * 13) % 14);
-        g.fillStyle = 'rgba(122,116,104,' + (0.10 + (i % 7) * 0.03).toFixed(2) + ')';
-        g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-        g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1; g.beginPath(); g.arc(x, y, r * 0.92, 0, Math.PI * 2); g.stroke();
+        var th = Math.random() * Math.PI * 2, ph = Math.acos(Math.random());
+        spos.push(Math.cos(th) * Math.sin(ph) * 1.6, Math.cos(ph) * 1.6 - 0.62, Math.sin(th) * Math.sin(ph) * 1.6);
       }
-      for (var j = 0; j < 26; j++) {
-        var mx = (j * 211.7) % W, my = 24 + (j * 47.3) % (H - 48), mr = 7 + (j % 5) * 4;
-        var rg = g.createRadialGradient(mx, my, 1, mx, my, mr);
-        rg.addColorStop(0, 'rgba(108,102,92,.30)'); rg.addColorStop(1, 'rgba(108,102,92,0)');
-        g.fillStyle = rg; g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.fill();
+      var sgeo = new THREE.BufferGeometry();
+      sgeo.setAttribute('position', new THREE.Float32BufferAttribute(spos, 3));
+      flat.add(new THREE.Points(sgeo, new THREE.PointsMaterial({
+        color: 0xFFF3C8, size: 0.022, map: U.dotTex(), transparent: true, depthWrite: false })));
+      var sunBall = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14),
+        new THREE.MeshBasicMaterial({ color: 0xFFD36B }));
+      sunBall.position.set(-1.05, 0.55, 0.35); flat.add(sunBall);
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.9, 8),
+        new THREE.MeshPhongMaterial({ color: 0x6B4A2E }));
+      pole.position.set(0.55, -0.18, 0.2); flat.add(pole);
+      var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.16),
+        new THREE.MeshPhongMaterial({ color: 0xF2F7FA, side: THREE.DoubleSide }));
+      flag.position.set(0.68, 0.2, 0.2); flag.rotation.y = -0.7; flat.add(flag);
+      var l1 = U.leaderLabel('天圆如张盖', new THREE.Vector3(-0.7, 0.72, 0.9),
+        new THREE.Vector3(-0.55, 0.42, 0), { px: 30, color: '#FFE9B8', scale: 0.0019 });
+      flat.add(l1);
+      var l2 = U.leaderLabel('地方如棋盘', new THREE.Vector3(1.15, -0.62, 0.75),
+        new THREE.Vector3(0.35, -0.34, 0), { px: 30, color: '#EAF3D8', scale: 0.0019 });
+      flat.add(l2);
+    })();
+
+    /* --- 船（与地球同在 spin 系，航迹贴合球面） --- */
+    var ship = buildShip(1.05);
+    G.spin.add(ship);
+    var wakePts = [];
+    for (var wi = 0; wi <= 60; wi++) wakePts.push(U.lonLat(-14 + wi, 10, 1.004));
+    var wake = U.tubeAlong(wakePts, 0.004, 0xF2A93B, 0.55);
+    G.spin.add(wake);
+    var observer = new THREE.Group(); G.spin.add(observer);
+    (function () {
+      var base = U.lonLat(-14, 10, 1.0);
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.009, 0.16, 8),
+        new THREE.MeshPhongMaterial({ color: 0x6B4A2E }));
+      var up = base.clone().normalize();
+      pole.position.copy(base.clone().add(up.clone().multiplyScalar(0.08)));
+      pole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+      observer.add(pole);
+      var lab = U.labelSprite('观察者', { px: 28, color: '#FFE2C8', scale: 0.0018 });
+      lab.position.copy(U.lonLat(-14, 10, 1.24)); observer.add(lab);
+    })();
+    var sight = U.ptsLine([U.lonLat(-14, 10, 1.16), U.lonLat(38, 10, 1.16)], 0xE08A1E, 0.0);
+    G.spin.add(sight);
+
+    /* --- 杆影（埃拉托色尼）：塞尼无影、亚历山大有影 --- */
+    var rods = new THREE.Group(); rods.visible = false; G.spin.add(rods);
+    var rodParts = {};
+    (function () {
+      var LON = 31, SY = 23.5, AL = 30.7, H = 0.17;
+      function poleAt(lat, color) {
+        var base = U.lonLat(LON, lat, 1.0), up = base.clone().normalize();
+        var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, H, 8),
+          new THREE.MeshPhongMaterial({ color: color }));
+        pole.position.copy(base.clone().add(up.clone().multiplyScalar(H / 2)));
+        pole.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+        rods.add(pole);
+        var tip = base.clone().add(up.clone().multiplyScalar(H));
+        var shadow = U.ptsLine([base, base], 0x33424F, 0.95);
+        rods.add(shadow);
+        return { base: base, up: up, tip: tip, shadow: shadow, lat: lat };
       }
-      return U.tex(c);
+      rodParts.sy = poleAt(SY, 0xB23A2C);
+      rodParts.al = poleAt(AL, 0x0E6E7E);
+      var well = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.012, 20),
+        new THREE.MeshBasicMaterial({ color: 0x2A3A44 }));
+      well.position.copy(U.lonLat(LON, SY, 1.004));
+      well.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), U.lonLat(LON, SY, 1).normalize());
+      rods.add(well);
+      rodParts.rays = new THREE.Group(); rods.add(rodParts.rays);
+      var lSy = U.leaderLabel('塞尼：阳光直射井底', U.lonLat(LON, SY, 1.02),
+        new THREE.Vector3(0.62, -0.1, 0.25), { px: 27, color: '#FFD9CE', scale: 0.0017 });
+      rods.add(lSy);
+      var lAl = U.leaderLabel('亚历山大：杆影有夹角', U.lonLat(LON, AL, 1.02),
+        new THREE.Vector3(0.66, 0.3, 0.2), { px: 27, color: '#C8F0E4', scale: 0.0017 });
+      rods.add(lAl);
+      rodParts.lon = LON; rodParts.h = H;
+    })();
+    function layoutRods(decl) {
+      var sunDir = U.lonLat(rodParts.lon, decl, 1).normalize(); /* 指向太阳 */
+      var rayDir = sunDir.clone().negate();
+      [rodParts.sy, rodParts.al].forEach(function (P) {
+        var cosZ = Math.max(0.08, P.up.dot(sunDir));
+        var d = rayDir.clone().sub(P.up.clone().multiplyScalar(rayDir.dot(P.up)));
+        var len = rodParts.h * d.length() / cosZ;
+        var tip = P.base.clone().add(d.normalize().multiplyScalar(Math.min(len, 0.5)));
+        tip.setLength(1.003);
+        var arr = P.shadow.geometry.attributes.position;
+        arr.setXYZ(0, P.base.x, P.base.y, P.base.z);
+        arr.setXYZ(1, tip.x, tip.y, tip.z);
+        arr.needsUpdate = true;
+      });
+      while (rodParts.rays.children.length) {
+        var ch = rodParts.rays.children.pop();
+        ch.geometry && ch.geometry.dispose();
+        rodParts.rays.remove(ch);
+      }
+      for (var i = -2; i <= 2; i++) {
+        var anchor = U.lonLat(rodParts.lon + i * 7, 27 + Math.abs(i) * 2, 1.0);
+        var from = anchor.clone().add(sunDir.clone().multiplyScalar(0.85));
+        var to = anchor.clone().add(rayDir.clone().multiplyScalar(0.05));
+        rodParts.rays.add(U.ptsLine([from, to], 0xF2B33D, 0.8));
+        var ah = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.05, 8),
+          new THREE.MeshBasicMaterial({ color: 0xF2B33D }));
+        ah.position.copy(to);
+        ah.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), rayDir);
+        rodParts.rays.add(ah);
+      }
     }
+    layoutRods(23.5);
+
+    /* --- 月食：太阳、地球、地影锥、月球穿影 --- */
+    var eclipse = new THREE.Group(); eclipse.visible = false; scene.add(eclipse);
+    var moonMesh, moonMat, arcLab;
     (function () {
-      var sun = new THREE.Mesh(new THREE.SphereGeometry(0.26, 40, 28), new THREE.MeshBasicMaterial({ color: 0xFFD36B }));
+      var sun = new THREE.Mesh(new THREE.SphereGeometry(0.26, 40, 28),
+        new THREE.MeshBasicMaterial({ color: 0xFFD36B }));
       sun.position.set(-1.85, 0.18, 0); eclipse.add(sun);
-      var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: U.glowTex('rgba(255,204,110,.85)', 'rgba(255,190,90,0)', 256), transparent: true, depthWrite: false }));
-      glow.scale.set(1.25, 1.25, 1); glow.position.copy(sun.position); eclipse.add(glow);
-
-      var earth = new THREE.Mesh(new THREE.SphereGeometry(0.46, 64, 44), new THREE.MeshPhongMaterial({ map: earthTexture(), shininess: 10 }));
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: U.glowTex('rgba(255,204,110,.85)', 'rgba(255,190,90,0)', 256),
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      glow.scale.set(1.3, 1.3, 1); glow.position.copy(sun.position); eclipse.add(glow);
+      var earth = new THREE.Mesh(new THREE.SphereGeometry(0.46, 64, 44),
+        new THREE.MeshPhongMaterial({ map: earthTexture(), shininess: 10 }));
       eclipse.add(earth);
-      var moon = new THREE.Mesh(new THREE.SphereGeometry(0.175, 48, 32), new THREE.MeshPhongMaterial({ map: moonTexture(), shininess: 3 }));
-      moon.position.set(1.5, 0.06, 0.12); eclipse.add(moon);
-
-      var cone = new THREE.Mesh(
-        new THREE.ConeGeometry(0.46, 1.75, 48, 1, true),
-        new THREE.MeshBasicMaterial({ color: 0x1E3542, transparent: true, opacity: 0.15, side: THREE.DoubleSide, depthWrite: false })
-      );
+      eclipse.add(U.fresnelShell(0.472, 0x6FC4E8, 3.4, 0.7));
+      moonMat = new THREE.MeshPhongMaterial({ map: moonTexture(), shininess: 3 });
+      moonMesh = new THREE.Mesh(new THREE.SphereGeometry(0.175, 48, 32), moonMat);
+      eclipse.add(moonMesh);
+      var cone = new THREE.Mesh(new THREE.ConeGeometry(0.46, 1.75, 48, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x0E2233, transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false }));
       cone.rotation.z = -Math.PI / 2; cone.position.set(1.325, 0, 0); eclipse.add(cone);
-
-      var uL = U.labelSprite('本影', { px: 26, color: '#FFF1D0', bg: 'rgba(60,40,10,.55)', scale: 0.0015 });
-      uL.position.set(1.02, -0.42, 0); eclipse.add(uL);
+      var pen = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.9, 48, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x35566E, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false }));
+      pen.rotation.z = Math.PI / 2; pen.position.set(1.4, 0, 0); eclipse.add(pen);
+      [-1, 1].forEach(function (s) {
+        eclipse.add(U.ptsLine([
+          new THREE.Vector3(-1.85, 0.18 + s * 0.24, 0),
+          new THREE.Vector3(0, s * 0.46, 0),
+          new THREE.Vector3(2.2, 0, 0)], 0xF2B33D, 0.55));
+      });
       var ring = [];
-      for (var k = 0; k <= 96; k++) { var a2 = k / 96 * Math.PI * 2; ring.push(new THREE.Vector3(Math.cos(a2) * 1.5, Math.sin(a2) * 0.06, Math.sin(a2) * 1.5)); }
-      var orbit = U.ptsLine(ring, 0x9FB6C4, 0.5);
-      eclipse.add(orbit);
-      var l1 = U.labelSprite('太阳', { px: 30, color: '#FFE2A8', scale: 0.0018 }); l1.position.set(-1.85, 0.62, 0); eclipse.add(l1);
-      var l2 = U.labelSprite('地球', { px: 30, color: '#BFE3F2', scale: 0.0018 }); l2.position.set(0, -0.7, 0); eclipse.add(l2);
-      var l3 = U.labelSprite('月球', { px: 30, color: '#E6E2D6', scale: 0.0018 }); l3.position.set(1.5, 0.44, 0); eclipse.add(l3);
+      for (var k = 0; k <= 96; k++) {
+        var a2 = k / 96 * Math.PI * 2;
+        ring.push(new THREE.Vector3(Math.cos(a2) * 1.5, Math.sin(a2) * 0.05, Math.sin(a2) * 1.5));
+      }
+      eclipse.add(U.ptsLine(ring, 0x9FB6C4, 0.45));
+      var l1 = U.labelSprite('太阳', { px: 30, color: '#FFE2A8', scale: 0.0018 });
+      l1.position.set(-1.85, 0.66, 0); eclipse.add(l1);
+      var l2 = U.labelSprite('地球', { px: 30, color: '#BFE3F2', scale: 0.0018 });
+      l2.position.set(0, -0.72, 0); eclipse.add(l2);
+      var uL = U.labelSprite('本影', { px: 26, color: '#FFF1D0', bg: 'rgba(60,40,10,.55)', scale: 0.0015 });
+      uL.position.set(1.05, -0.44, 0); eclipse.add(uL);
+      var pL = U.labelSprite('半影', { px: 26, color: '#D8E8F2', bg: 'rgba(30,50,66,.55)', scale: 0.0015 });
+      pL.position.set(1.62, 0.52, 0); eclipse.add(pL);
+      arcLab = U.labelSprite('地影边缘总是弧形', { px: 28, color: '#FFE9B8', scale: 0.0017 });
+      eclipse.add(arcLab);
     })();
+    function layoutEclipse(v) {
+      var th = 0.65 - v * 1.3; /* 沿月球轨道弧穿过地影 */
+      var x = Math.cos(th) * 1.5, z = Math.sin(th) * 1.5;
+      moonMesh.position.set(x, 0.03, z);
+      var coneR = Math.max(0, 0.46 * (1 - (x - 0.45) / 1.75));
+      var radial = Math.hypot(0.03, z);
+      var inside = THREE.MathUtils.clamp((coneR + 0.175 - radial) / 0.35, 0, 1);
+      var c = new THREE.Color(0xFFFFFF).lerp(new THREE.Color(0x7A3320), inside * 0.92);
+      moonMat.color.copy(c);
+      arcLab.position.set(x, 0.42, z);
+      arcLab.material.opacity = (inside > 0.08 && inside < 0.97) ? 1 : 0.0;
+      arcLab.material.transparent = true;
+      return inside;
+    }
 
-    /* --- 环球航线 --- */
-    var route = new THREE.Group(); route.visible = false; scene.add(route);
+    /* --- 环球航线（麦哲伦） --- */
+    var route = new THREE.Group(); route.visible = false; G.spin.add(route);
+    var routeCurve;
     (function () {
-      var pts = [], i;
-      for (i = 0; i <= 240; i++) {
-        var t = i / 240;
-        var lon = 30 - 360 * t;
-        var lat = 18 + 16 * Math.sin(t * Math.PI * 2.2) * (1 - 0.35 * t);
-        pts.push(U.lonLat(lon, lat, 1.008));
-      }
-      var line = U.ptsLine(pts, 0xF2A93B, 0.95);
-      route.add(line);
-      for (i = 12; i < 240; i += 30) {
-        var p = pts[i], q = pts[i + 4] || pts[0];
-        var dir = q.clone().sub(p).normalize();
-        var arrow = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.07, 10), new THREE.MeshBasicMaterial({ color: 0xF2A93B }));
-        arrow.position.copy(p);
-        arrow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-        route.add(arrow);
-      }
-      var start = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 12), new THREE.MeshBasicMaterial({ color: 0xB23A2C }));
-      start.position.copy(pts[0]); route.add(start);
-      var sl = U.labelSprite('出发 / 返回', { px: 28, color: '#FFD8C8', scale: 0.0017 });
-      sl.position.copy(pts[0]).multiplyScalar(1.12); route.add(sl);
+      var wp = [[-6, 37], [-25, 15], [-45, -10], [-60, -35], [-70, -52], [-90, -45],
+        [-120, -25], [-160, -8], [175, 2], [145, 8], [122, 11], [110, -5],
+        [90, -18], [60, -28], [19, -35], [0, -5], [-6, 25], [-6, 37]];
+      var pts = wp.map(function (o) { return U.lonLat(o[0], o[1], 1.01); });
+      var tube = U.tubeAlong(pts, 0.006, 0xF2A93B, 0.95);
+      routeCurve = tube.userData.curve;
+      route.add(tube);
+      var ports = [['西班牙 出发/返回', -6, 37], ['麦哲伦海峡', -70, -52],
+        ['太平洋', -160, -8], ['菲律宾', 122, 11], ['好望角', 19, -35]];
+      ports.forEach(function (o) {
+        var lab = U.labelSprite(o[0], { px: 26, color: '#FFE2C8', scale: 0.0016 });
+        lab.position.copy(U.lonLat(o[1], o[2], 1.16));
+        route.add(lab);
+        var dot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 10),
+          new THREE.MeshBasicMaterial({ color: 0xB23A2C }));
+        dot.position.copy(U.lonLat(o[1], o[2], 1.012));
+        route.add(dot);
+      });
     })();
 
-    cam.position.set(1.2, 0.3, 4.1);
+    /* --- 卫星（确证步） --- */
+    var sat = new THREE.Group(); sat.visible = false; scene.add(sat);
+    (function () {
+      var body = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.13),
+        new THREE.MeshPhongMaterial({ color: 0xD8DEE4, shininess: 60 }));
+      sat.add(body);
+      [-1, 1].forEach(function (s) {
+        var panel = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.008, 0.11),
+          new THREE.MeshPhongMaterial({ color: 0x2A5C9E, shininess: 80 }));
+        panel.position.x = s * 0.21; sat.add(panel);
+      });
+      var dish = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.04, 16, 1, true),
+        new THREE.MeshPhongMaterial({ color: 0xE8EEF2, side: THREE.DoubleSide }));
+      dish.position.y = -0.07; dish.rotation.x = Math.PI; sat.add(dish);
+      var lab = U.labelSprite('人造卫星', { px: 28, color: '#D8F0FF', scale: 0.0017 });
+      lab.position.set(0, 0.22, 0); sat.add(lab);
+      var orbitPts = [];
+      for (var k = 0; k <= 128; k++) {
+        var a = k / 128 * Math.PI * 2;
+        orbitPts.push(new THREE.Vector3(Math.cos(a) * 1.45, Math.sin(a) * 0.55, Math.sin(a) * 1.32));
+      }
+      var ol = U.ptsLine(orbitPts, 0x8FD3E8, 0.5);
+      ol.name = 'satOrbit';
+      scene.add(ol);
+      sat.userData.orbitLine = ol;
+      ol.visible = false;
+    })();
+
     var st = T3.orbit(cam, canvas, { r: 4.35, theta: 0.55, phi: 1.2, rMin: 1.6, rMax: 9, target: [0, 0.02, 0] });
     st.update(0.016);
 
-    var step = 0, t0 = performance.now() / 1000, shipT = 0;
+    var step = 0, demoV = null, autoT = 0, onDemo = null, spinTarget = 0;
     var PRESET = [
-      { t: 0.55, f: 1.2, r: 4.35, y: 0.05 },
-      { t: 0.32, f: 1.44, r: 3.35, y: 0.02 },
-      { t: 1.0, f: 1.12, r: 3.95, y: 0.0 },
-      { t: Math.PI / 2, f: 1.34, r: 5.0, y: 0.02 },
-      { t: 1.18, f: 1.14, r: 3.7, y: 0.0 },
-      { t: 0.62, f: 1.27, r: 2.95, y: 0.04 }
+      { t: 0.55, f: 1.2, r: 4.35, y: 0.05, spin: 0 },
+      { t: 0.5, f: 1.32, r: 3.1, y: 0.02, spin: -0.62 },
+      { t: 0.62, f: 1.18, r: 3.3, y: 0.05, spin: -1.16 },
+      { t: Math.PI / 2, f: 1.3, r: 5.0, y: 0.02, spin: 0 },
+      { t: 1.0, f: 1.15, r: 3.7, y: 0.0, spin: 0.4 },
+      { t: 0.62, f: 1.24, r: 3.1, y: 0.04, spin: 2.2 }
     ];
-
-    function applyStep(n, instant) {
+    function applyStep(n) {
       step = n;
       flat.visible = (n === 0);
       G.root.visible = (n !== 0 && n !== 3);
-      ship.visible = (n === 1 || n === 4);
       eclipse.visible = (n === 3);
+      backdrop.visible = starPts.visible = (n === 3 || n === 5);
+      ship.visible = (n === 1 || n === 4);
+      wake.visible = observer.visible = (n === 1);
+      sight.visible = (n === 1);
+      rods.visible = (n === 2);
       route.visible = (n === 4);
-      G.clouds && (G.clouds.visible = (n === 5));
-      G.latG.visible = (n === 6);
+      sat.visible = (n === 5);
+      sat.userData.orbitLine.visible = (n === 5);
+      if (G.clouds) G.clouds.visible = (n === 5 || n === 1 || n === 4);
+      G.latG.visible = (n === 2);
+      G.lonG.visible = (n === 2);
       G.eq.visible = (n === 4);
-      if (n === 2) { G.latG.visible = true; G.lonG.visible = true; }
-      if (n === 1 || n === 4) { G.latG.visible = false; G.lonG.visible = false; }
-      if (n === 5) { G.latG.visible = false; G.lonG.visible = false; G.eq.visible = false; }
+      fresnel.visible = (n === 5 || n === 2);
       var pr = PRESET[n] || PRESET[0];
+      spinTarget = pr.spin;
+      G.spin.rotation.y = pr.spin;
       st.set(pr.t, pr.f, pr.r, [n === 3 ? -0.12 : 0, pr.y, 0], true);
+      autoT = (n === 1) ? 0.08 : (n === 3 ? 0.12 : 0);
+      if (n === 2) layoutRods(23.5);
+    }
+    function shipAt(v) {
+      var lon = -8 + v * 62, lat = 10;
+      var p = U.lonLat(lon, lat, 1.006);
+      var tan = new THREE.Vector3(-Math.sin(lon * D2R), 0, -Math.cos(lon * D2R));
+      orientOnSphere(ship, p, tan);
+      sight.material.opacity = v > 0.55 ? 0.65 : 0.0;
     }
 
     return {
       scene: scene, camera: cam,
-      setState: function (s) { applyStep(s.step || 0, true); },
+      setState: function (s) {
+        if (s.onDemo) onDemo = s.onDemo;
+        if (s.step !== undefined && s.step !== step) { demoV = null; applyStep(s.step); }
+        if (s.demo !== undefined) demoV = s.demo;
+        if (demoV !== null) {
+          if (step === 1) shipAt(demoV);
+          else if (step === 2) layoutRods(-23.5 + demoV * 47);
+          else if (step === 3) layoutEclipse(demoV);
+        }
+      },
       update: function (dt, time) {
         st.update(dt);
-        if (step === 1 || step === 4) {
-          shipT = (shipT + dt * (step === 1 ? 0.05 : 0.10)) % 1;
-          var lon = step === 1 ? (6 + shipT * 42) : (30 - 360 * shipT);
-          var lat = step === 1 ? 9 : (18 + 16 * Math.sin(shipT * Math.PI * 2.2) * (1 - 0.35 * shipT));
-          var p = U.lonLat(lon, lat, 1.006);
-          ship.position.copy(p);
-          var up = p.clone().normalize();
-          var east = new THREE.Vector3(-Math.sin(lon * D2R), 0, Math.cos(lon * D2R));
-          if (step === 4) east.negate();
-          ship.up.copy(up);
-          ship.lookAt(p.clone().add(east));
+        if (step === 0) flat.rotation.y = Math.sin(time * 0.12) * 0.04;
+        if (step === 1 || step === 3) {
+          if (demoV === null) {
+            autoT = (autoT + dt * (step === 1 ? 0.045 : 0.055)) % 1.18;
+            var v = Math.min(1, autoT);
+            if (step === 1) shipAt(v); else layoutEclipse(v);
+            if (onDemo) onDemo(v);
+          }
         }
-        if (step === 3) {
-          var a = (time - t0) * 0.18;
-          eclipse.children[3] && (eclipse.children[3].position.y = 0.1 + Math.sin(a) * 0.05);
+        if (step === 4) {
+          G.spin.rotation.y += dt * 0.05;
+          var u = (time * 0.028) % 1;
+          var p = routeCurve.getPointAt(u), tan = routeCurve.getTangentAt(u);
+          orientOnSphere(ship, p.clone().setLength(1.008), tan);
         }
-        if (step === 0) flat.rotation.y = Math.sin((time - t0) * 0.12) * 0.04;
-        if (G.clouds && G.clouds.visible) G.clouds.rotation.y += dt * 0.012;
-        G.spin.rotation.y += dt * 0.02;
+        if (step === 5) {
+          G.spin.rotation.y += dt * 0.03;
+          if (G.clouds) G.clouds.rotation.y += dt * 0.008;
+          var a = time * 0.35;
+          sat.position.set(Math.cos(a) * 1.45, Math.sin(a) * 0.55, Math.sin(a) * 1.32);
+          sat.lookAt(0, 0, 0);
+        }
       },
       resize: function () {}
     };
   });
 
   /* ============================================================
-     P2 地球仪：经纬网、点位拾取、北京标记
+     P2 地球仪：经纬网、特殊纬线、半球、晨昏线、点位拾取
      ============================================================ */
   T3.register('globe', function (canvas, renderer) {
     var scene = new THREE.Scene();
@@ -671,26 +893,92 @@
     G.eq.visible = true;
     G.lonG.visible = false;
     G.spin.rotation.y = 2.62;
+    var spinTarget = null;
+
+    /* 特殊纬线：回归线 / 极圈 */
+    var special = new THREE.Group(); G.spin.add(special);
+    var SPECIAL = [
+      { lat: 23.5, n: '北回归线 23.5°N', c: 0xE07B2A },
+      { lat: -23.5, n: '南回归线 23.5°S', c: 0xE07B2A },
+      { lat: 66.5, n: '北极圈 66.5°N', c: 0x7A5FB0 },
+      { lat: -66.5, n: '南极圈 66.5°S', c: 0x7A5FB0 }
+    ];
+    SPECIAL.forEach(function (o) {
+      var ring = new THREE.Mesh(
+        new THREE.TorusGeometry(Math.cos(o.lat * D2R) * 1.004, 0.0042, 8, 140),
+        new THREE.MeshBasicMaterial({ color: o.c, transparent: true, opacity: 0.9 }));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = Math.sin(o.lat * D2R) * 1.004;
+      special.add(ring);
+      var lab = U.labelSprite(o.n, { px: 25, color: '#FFF3E2', bg: 'rgba(90,50,14,.62)', scale: 0.00145 });
+      lab.position.copy(U.lonLat(168, o.lat, 1.1));
+      special.add(lab);
+    });
+    var eqLab = U.labelSprite('赤道 0°', { px: 25, color: '#FFE2DC', bg: 'rgba(120,30,22,.6)', scale: 0.00145 });
+    eqLab.position.copy(U.lonLat(168, 0, 1.1));
+    special.add(eqLab);
+    var pmLab = U.labelSprite('本初子午线 0°', { px: 25, color: '#DFF2E2', bg: 'rgba(24,80,48,.6)', scale: 0.00145 });
+    pmLab.position.copy(U.lonLat(0, -38, 1.12));
+    G.spin.add(pmLab);
+
+    /* 半球罩 */
+    var capMat = new THREE.MeshBasicMaterial({
+      color: 0x1FA6B7, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide });
+    var caps = {
+      north: new THREE.Mesh(new THREE.SphereGeometry(1.013, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), capMat),
+      south: new THREE.Mesh(new THREE.SphereGeometry(1.013, 64, 32, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), capMat),
+      east: new THREE.Mesh(new THREE.SphereGeometry(1.013, 64, 40, Math.PI - 20 * D2R, Math.PI), capMat),
+      west: new THREE.Mesh(new THREE.SphereGeometry(1.013, 64, 40, Math.PI + 160 * D2R, Math.PI), capMat)
+    };
+    Object.keys(caps).forEach(function (k) { caps[k].visible = false; caps[k].renderOrder = 4; G.spin.add(caps[k]); });
+
+    /* 晨昏线：夜半球遮罩 + 太阳光箭头（世界系，不随球自转） */
+    var night = U.nightShell(1.016);
+    night.visible = false;
+    G.root.add(night);
+    var sunDirW = new THREE.Vector3(1, 0.28, 0.4).normalize();
+    night.material.uniforms.sunDir.value.copy(sunDirW);
+    var sunArrow = new THREE.Group(); sunArrow.visible = false; scene.add(sunArrow);
+    (function () {
+      for (var i = -1; i <= 1; i++) {
+        var off = new THREE.Vector3(0, i * 0.55, i * 0.3);
+        var from = sunDirW.clone().multiplyScalar(2.6).add(off);
+        var to = sunDirW.clone().multiplyScalar(1.25).add(off);
+        sunArrow.add(U.ptsLine([from, to], 0xF2B33D, 0.9));
+        var ah = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 10),
+          new THREE.MeshBasicMaterial({ color: 0xF2B33D }));
+        ah.position.copy(to);
+        ah.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), sunDirW.clone().negate());
+        sunArrow.add(ah);
+      }
+      var lab = U.labelSprite('太阳光', { px: 28, color: '#FFE2AC', scale: 0.0018 });
+      lab.position.copy(sunDirW.clone().multiplyScalar(2.75)).add(new THREE.Vector3(0, 0.35, 0));
+      sunArrow.add(lab);
+      var termDir = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), sunDirW).normalize();
+      var tLab = U.labelSprite('晨昏线', { px: 28, color: '#FFD9B8', scale: 0.0018 });
+      tLab.position.copy(termDir.multiplyScalar(1.22)).add(new THREE.Vector3(0, 0.55, 0));
+      sunArrow.add(tLab);
+      var nLab = U.labelSprite('夜半球', { px: 28, color: '#B8D4F2', scale: 0.0018 });
+      nLab.position.copy(sunDirW.clone().multiplyScalar(-1.3)).add(new THREE.Vector3(0, -0.4, 0));
+      sunArrow.add(nLab);
+    })();
 
     var hl = null;
     function highlight(key) {
       if (hl) { G.spin.remove(hl); hl.geometry.dispose(); hl.material.dispose(); hl = null; }
       var mat = new THREE.MeshBasicMaterial({ color: 0xE23B2E });
-      if (key === 'eq') {
-        hl = new THREE.Mesh(new THREE.TorusGeometry(1.006, 0.009, 10, 180), mat);
-        hl.rotation.x = Math.PI / 2;
-      } else if (/^[ns](30|60|90)$/.test(key)) {
-        var la = parseInt(key.slice(1), 10) * (key[0] === 'n' ? 1 : -1);
-        if (la === 90 || la === -90) {
-          hl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), mat);
-          hl.position.y = la > 0 ? 1.0 : -1.0;
-        } else {
-          hl = new THREE.Mesh(new THREE.TorusGeometry(Math.cos(la * D2R) * 1.006, 0.008, 8, 140), mat);
-          hl.rotation.x = Math.PI / 2; hl.position.y = Math.sin(la * D2R) * 1.006;
-        }
-      } else if (/^m\d+[ew]?$/.test(key) || key === 'm0') {
+      var latMap = { eq: 0, n30: 30, n60: 60, s30: -30, s60: -60, ntrop: 23.5, strop: -23.5, narc: 66.5, sarc: -66.5 };
+      if (key in latMap) {
+        var la = latMap[key];
+        hl = new THREE.Mesh(new THREE.TorusGeometry(Math.cos(la * D2R) * 1.007, 0.0085, 8, 160), mat);
+        hl.rotation.x = Math.PI / 2; hl.position.y = Math.sin(la * D2R) * 1.007;
+      } else if (key === 'n90' || key === 's90') {
+        hl = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), mat);
+        hl.position.y = key === 'n90' ? 1.0 : -1.0;
+      } else if (/^m\d+[ew]?$/.test(key)) {
         var lon = key === 'm0' ? 0 : (key === 'm180' ? 180 : parseInt(key.slice(1), 10) * (key.indexOf('w') > 0 ? -1 : 1));
-        hl = new THREE.Mesh(new THREE.TorusGeometry(1.006, 0.008, 8, 180), mat);
+        hl = new THREE.Mesh(new THREE.TorusGeometry(1.007, 0.008, 8, 180, Math.PI), mat);
+        hl.rotation.z = -Math.PI / 2;
         hl.rotation.y = lon * D2R;
       }
       if (hl) G.spin.add(hl);
@@ -698,21 +986,45 @@
 
     var bj = new THREE.Group(); G.spin.add(bj);
     (function () {
-      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.019, 16, 12), new THREE.MeshBasicMaterial({ color: 0xB23A2C }));
-      dot.position.copy(U.lonLat(116.4, 39.9, 1.005)); bj.add(dot);
-      var lab = U.labelSprite('北京', { px: 30, color: '#FFD9CE', scale: 0.0016 });
-      lab.position.copy(U.lonLat(116.4, 39.9, 1.12)); bj.add(lab);
-      var pin = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.1, 6), new THREE.MeshBasicMaterial({ color: 0xB23A2C }));
-      pin.position.copy(U.lonLat(116.4, 39.9, 1.05)); bj.add(pin);
+      var p = U.lonLat(116.4, 39.9, 1.005), up = p.clone().normalize();
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.019, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0xB23A2C }));
+      dot.position.copy(p); bj.add(dot);
+      var pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.12, 6),
+        new THREE.MeshBasicMaterial({ color: 0xB23A2C }));
+      pin.position.copy(U.lonLat(116.4, 39.9, 1.06));
+      pin.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), up);
+      bj.add(pin);
+      var lab = U.labelSprite('北京 39°56′N, 116°20′E', { px: 27, color: '#FFD9CE', scale: 0.0015 });
+      lab.position.copy(U.lonLat(116.4, 39.9, 1.2)); bj.add(lab);
     })();
     bj.visible = false;
 
-    var pickDot = new THREE.Mesh(new THREE.SphereGeometry(0.016, 14, 10), new THREE.MeshBasicMaterial({ color: 0x2FD08A }));
-    pickDot.visible = false; G.spin.add(pickDot);
+    /* 点选十字线：过该点的纬线圈 + 经线半圈 */
+    var pickG = new THREE.Group(); pickG.visible = false; G.spin.add(pickG);
+    var pickDot = new THREE.Mesh(new THREE.SphereGeometry(0.017, 14, 10),
+      new THREE.MeshBasicMaterial({ color: 0x1FA65A }));
+    pickG.add(pickDot);
+    var pickLat = null, pickLon = null;
+    function showPick(lon, lat) {
+      if (pickLat) { pickG.remove(pickLat); pickLat.geometry.dispose(); }
+      if (pickLon) { pickG.remove(pickLon); pickLon.geometry.dispose(); }
+      var mat = new THREE.MeshBasicMaterial({ color: 0x1FA65A, transparent: true, opacity: 0.85 });
+      pickLat = new THREE.Mesh(
+        new THREE.TorusGeometry(Math.max(0.02, Math.cos(lat * D2R)) * 1.008, 0.0045, 8, 140), mat);
+      pickLat.rotation.x = Math.PI / 2;
+      pickLat.position.y = Math.sin(lat * D2R) * 1.008;
+      pickG.add(pickLat);
+      pickLon = new THREE.Mesh(new THREE.TorusGeometry(1.008, 0.0045, 8, 160, Math.PI), mat);
+      pickLon.rotation.z = -Math.PI / 2;
+      pickLon.rotation.y = lon * D2R;
+      pickG.add(pickLon);
+      pickDot.position.copy(U.lonLat(lon, lat, 1.01));
+      pickG.visible = true;
+    }
 
     var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-    var self = { pickHandler: null, spinHandler: null };
-
+    var self = { pickHandler: null };
     var st = T3.orbit(cam, canvas, {
       r: 6.0, theta: Math.PI / 2, phi: 1.33, rMin: 2.6, rMax: 9, target: [0, 0.10, 0],
       onTap: function (e, x, y) {
@@ -721,12 +1033,20 @@
         if (!hit.length) return;
         var uv = hit[0].uv;
         var lon = uv.x * 360 - 180, lat = 90 - uv.y * 180;
-        var p = U.lonLat(lon, lat, 1.008);
-        pickDot.position.copy(p); pickDot.visible = true;
+        showPick(lon, lat);
         if (self.pickHandler) self.pickHandler(lon, lat);
       }
     });
     st.update(0.016);
+
+    /* 让某经度转到正对相机（相机 theta=π/2 时 spinY = -lon-90°） */
+    function faceLon(lon) {
+      var target = (-lon - 90) * D2R;
+      var cur = G.spin.rotation.y;
+      while (target - cur > Math.PI) target -= Math.PI * 2;
+      while (target - cur < -Math.PI) target += Math.PI * 2;
+      spinTarget = target;
+    }
 
     return {
       scene: scene, camera: cam,
@@ -734,14 +1054,39 @@
         if (s.mode) {
           G.latG.visible = (s.mode !== 'lon');
           G.lonG.visible = (s.mode !== 'lat');
+          special.visible = (s.mode !== 'lon');
+          pmLab.visible = (s.mode !== 'lat');
         }
         if (s.sel) highlight(s.sel);
-        if (s.bj !== undefined) bj.visible = !!s.bj;
-        if (s.pick === null) { pickDot.visible = false; }
+        if (s.bj !== undefined) {
+          bj.visible = !!s.bj;
+          if (s.bj) faceLon(116.4);
+        }
+        if (s.hemi !== undefined) {
+          Object.keys(caps).forEach(function (k) { caps[k].visible = (k === s.hemi); });
+          if (s.hemi === 'north') st.set(Math.PI / 2, 0.62, 6.0, [0, 0.1, 0]);
+          else if (s.hemi === 'south') st.set(Math.PI / 2, 2.3, 6.0, [0, 0.1, 0]);
+          else if (s.hemi === 'east') { st.set(Math.PI / 2, 1.33, 6.0, [0, 0.1, 0]); faceLon(70); }
+          else if (s.hemi === 'west') { st.set(Math.PI / 2, 1.33, 6.0, [0, 0.1, 0]); faceLon(-110); }
+          else st.set(Math.PI / 2, 1.33, 6.0, [0, 0.1, 0]);
+        }
+        if (s.term !== undefined) {
+          night.visible = !!s.term;
+          sunArrow.visible = !!s.term;
+        }
+        if (s.pick === null) pickG.visible = false;
+        else if (s.pick) showPick(s.pick.lon, s.pick.lat);
         if (s.onPick) self.pickHandler = s.onPick;
         if (s.resetView) st.set(Math.PI / 2, 1.33, 6.0, [0, 0.10, 0]);
       },
-      update: function (dt) { st.update(dt); },
+      update: function (dt) {
+        st.update(dt);
+        if (spinTarget !== null) {
+          var d = spinTarget - G.spin.rotation.y;
+          G.spin.rotation.y += d * Math.min(1, dt * 3.2);
+          if (Math.abs(d) < 0.002) spinTarget = null;
+        }
+      },
       resize: function () {}
     };
   });

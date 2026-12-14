@@ -100,13 +100,92 @@ window.T3 = (function () {
     var p = [], i, a;
     for (i = 0; i <= (n || 64); i++) {
       a = -Math.PI / 2 + i / (n || 64) * Math.PI;
-      p.push(new THREE.Vector3(Math.cos(a) * Math.cos(lon * D2R) * R, Math.sin(a) * R, Math.cos(a) * Math.sin(lon * D2R) * R));
+      p.push(new THREE.Vector3(Math.cos(a) * Math.cos(lon * D2R) * R, Math.sin(a) * R, -Math.cos(a) * Math.sin(lon * D2R) * R));
     }
     return p;
   }
   function lonLat(lon, lat, r) {
     var la = lat * D2R, lo = lon * D2R;
-    return new THREE.Vector3(Math.cos(la) * Math.cos(lo) * r, Math.sin(la) * r, Math.cos(la) * Math.sin(lo) * r);
+    /* 与 three 球面 UV 对齐：东经 90° 在 -Z（贴图 u=(lon+180)/360） */
+    return new THREE.Vector3(Math.cos(la) * Math.cos(lo) * r, Math.sin(la) * r, -Math.cos(la) * Math.sin(lo) * r);
+  }
+
+  /* 柔边圆点贴图：粒子不再是硬方块 */
+  var DOT_TEX = null;
+  function dotTex() {
+    if (DOT_TEX) return DOT_TEX;
+    var S = 64, c = cv(S, S), g = c.getContext('2d');
+    var rg = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    rg.addColorStop(0, 'rgba(255,255,255,1)');
+    rg.addColorStop(0.4, 'rgba(255,255,255,.85)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, S, S);
+    DOT_TEX = tex(c);
+    return DOT_TEX;
+  }
+
+  /* 带引线的标注：锚点小圆点 + 引线 + 文字牌，返回 group（userData.setAnchor 可移动） */
+  function leaderLabel(text, anchor, offset, opt) {
+    opt = opt || {};
+    var grp = new THREE.Group();
+    var lab = labelSprite(text, opt);
+    var pos = anchor.clone().add(offset);
+    lab.position.copy(pos);
+    grp.add(lab);
+    var line = ptsLine([anchor.clone(), pos.clone()], opt.lineColor || 0x9FC4D4, 0.75);
+    grp.add(line);
+    var dot = new THREE.Mesh(new THREE.SphereGeometry(opt.dotR || 0.014, 10, 8),
+      new THREE.MeshBasicMaterial({ color: opt.dotColor || 0xF2C14E }));
+    dot.position.copy(anchor);
+    grp.add(dot);
+    grp.userData.lab = lab;
+    return grp;
+  }
+
+  /* 沿点列的实心管线（航线/轨道高亮用，线宽不受 WebGL 限制） */
+  function tubeAlong(points, radius, color, opacity, closed) {
+    var curve = new THREE.CatmullRomCurve3(points, !!closed);
+    var geo = new THREE.TubeGeometry(curve, Math.max(48, points.length * 2), radius, 7, !!closed);
+    var mat = new THREE.MeshBasicMaterial({ color: color, transparent: opacity !== undefined, opacity: opacity === undefined ? 1 : opacity });
+    var m = new THREE.Mesh(geo, mat);
+    m.userData.curve = curve;
+    return m;
+  }
+
+  /* 大气边缘辉光壳（菲涅尔）：只在球体边缘亮 */
+  function fresnelShell(R, color, power, strength) {
+    var mat = new THREE.ShaderMaterial({
+      uniforms: { c: { value: new THREE.Color(color) }, p: { value: power || 3.2 }, s: { value: strength || 1.0 } },
+      vertexShader: 'varying vec3 vN; varying vec3 vW;' +
+        'void main(){ vN = normalize(mat3(modelMatrix) * normal);' +
+        ' vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz;' +
+        ' gl_Position = projectionMatrix * viewMatrix * w; }',
+      fragmentShader: 'uniform vec3 c; uniform float p; uniform float s; varying vec3 vN; varying vec3 vW;' +
+        'void main(){ vec3 V = normalize(cameraPosition - vW);' +
+        ' float f = pow(1.0 - abs(dot(V, normalize(vN))), p);' +
+        ' gl_FragColor = vec4(c, f * s); }',
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide
+    });
+    return new THREE.Mesh(new THREE.SphereGeometry(R, 64, 48), mat);
+  }
+
+  /* 夜半球遮罩壳：sunDir 为世界系太阳方向，晨昏线处平滑过渡 */
+  function nightShell(R) {
+    var mat = new THREE.ShaderMaterial({
+      uniforms: { sunDir: { value: new THREE.Vector3(1, 0.25, 0.35).normalize() } },
+      vertexShader: 'varying vec3 vN;' +
+        'void main(){ vN = normalize(mat3(modelMatrix) * normal);' +
+        ' gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 sunDir; varying vec3 vN;' +
+        'void main(){ float d = dot(normalize(vN), normalize(sunDir));' +
+        ' float a = smoothstep(0.12, -0.18, d) * 0.62;' +
+        ' float rim = smoothstep(0.16, 0.0, abs(d)) * 0.35;' +
+        ' gl_FragColor = vec4(mix(vec3(0.012,0.03,0.07), vec3(0.98,0.55,0.22), rim), a + rim * 0.5); }',
+      transparent: true, depthWrite: false
+    });
+    var m = new THREE.Mesh(new THREE.SphereGeometry(R, 72, 52), mat);
+    m.renderOrder = 5;
+    return m;
   }
 
   /* ---------- 轨道控制（拖拽 + 缩放，带回弹阻尼） ---------- */
@@ -259,7 +338,9 @@ window.T3 = (function () {
     D2R: D2R, register: register, mount: mount, show: show, orbit: orbit,
     util: {
       cv: cv, tex: tex, srgb: srgb, noise: noise, glowTex: glowTex, labelSprite: labelSprite,
-      ptsLine: ptsLine, circlePts: circlePts, meridianPts: meridianPts, lonLat: lonLat
+      ptsLine: ptsLine, circlePts: circlePts, meridianPts: meridianPts, lonLat: lonLat,
+      dotTex: dotTex, leaderLabel: leaderLabel, tubeAlong: tubeAlong,
+      fresnelShell: fresnelShell, nightShell: nightShell
     }
   };
 })();

@@ -40,7 +40,7 @@
         </div>
         <div class="grid" style="grid-template-columns:1.05fr 1fr;">
           <div class="card">
-            <div class="card-head"><h3>太阳的大气层</h3><span class="sub">点太阳切换大气层 · 拖动旋转</span></div>
+            <div class="card-head"><h3>太阳的大气层</h3><span class="sub">点太阳切换层 · 点右侧活动看标注</span></div>
             <div class="stage" style="padding:2px 10px 0;"><canvas id="p4-c3d"></canvas></div>
             <div style="padding:0 14px 8px;"><div id="p4-info"><b>光球层</b><span>太阳大气的<strong>最里层</strong>，就是我们看到的太阳圆面，温度约 5500℃。</span></div></div>
             <div class="foot">由内向外：光球层 → 色球层 → 日冕。太阳活动的类型与所在层对应记。</div>
@@ -79,7 +79,10 @@
         </div>
         <div class="ctrl">
           <div class="hint" id="p4-hint">先记住“光球—色球—日冕”，再对应黑子、耀斑、日珥</div>
-          <div class="stepbox" style="margin-left:auto;"><button class="btn" id="p4-go">看太阳活动 ↗</button></div>
+          <div class="stepbox" style="margin-left:auto;">
+            <button class="btn" id="p4-cut">剖切看三层</button>
+            <button class="btn" id="p4-go">看太阳活动 ↗</button>
+          </div>
         </div>
 
       </section>
