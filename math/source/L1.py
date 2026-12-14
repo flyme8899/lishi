@@ -196,60 +196,189 @@ JS = r"""
       var gg = el('g', { transform: 'translate(' + cx + ',' + cy + ') scale(' + k + ') translate(' + (-cx) + ',' + (-cy) + ')' });
       parent.appendChild(gg); return gg;
     }
-    function drawObj(svg, k, cx, cy){
-      if (k === 0) {
-        svg.appendChild(circle(cx, cy, 52, { fill: 'rgba(168,64,45,.08)', stroke: RED, w: 2.6 }));
-        svg.appendChild(path('M' + (cx - 52) + ',' + cy + ' Q' + cx + ',' + (cy - 30) + ' ' + (cx + 52) + ',' + cy, { stroke: RED, w: 1.8, fill: 'none', opacity: .7 }));
-        svg.appendChild(path('M' + cx + ',' + (cy - 52) + ' Q' + (cx + 30) + ',' + cy + ' ' + cx + ',' + (cy + 52), { stroke: RED, w: 1.8, fill: 'none', opacity: .7 }));
-      } else if (k === 1) {
-        svg.appendChild(rect(cx - 42, cy - 50, 84, 100, { rx: 8, fill: 'rgba(169,121,63,.10)', stroke: BRZ, w: 2.4 }));
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy - 50, rx: 42, ry: 13, fill: 'rgba(251,245,232,.9)', stroke: BRZ, 'stroke-width': 2.2 }));
-        svg.appendChild(line(cx - 42, cy - 30, cx - 42, cy + 30, { stroke: BRZ, w: 1.4, opacity: .5 }));
-        svg.appendChild(line(cx + 42, cy - 30, cx + 42, cy + 30, { stroke: BRZ, w: 1.4, opacity: .5 }));
-      } else if (k === 2) {
-        svg.appendChild(path('M' + cx + ',' + (cy - 56) + ' L' + (cx + 44) + ',' + (cy + 44) + ' L' + (cx - 44) + ',' + (cy + 44) + ' Z', { fill: 'rgba(168,64,45,.08)', stroke: RED, w: 2.4 }));
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy + 44, rx: 52, ry: 14, fill: 'rgba(169,121,63,.12)', stroke: BRZ, 'stroke-width': 2 }));
-        svg.appendChild(line(cx - 22, cy + 6, cx + 22, cy + 6, { stroke: RED, w: 2, opacity: .5 }));
-      } else if (k === 3) {
-        svg.appendChild(rect(cx - 48, cy - 48, 76, 76, { rx: 4, fill: 'rgba(169,121,63,.10)', stroke: BRZ, w: 2.4 }));
-        svg.appendChild(path('M' + (cx + 28) + ',' + (cy - 48) + ' L' + (cx + 52) + ',' + (cy - 60) + ' L' + (cx + 52) + ',' + (cy + 16) + ' L' + (cx + 28) + ',' + (cy + 28) + ' Z', { fill: 'rgba(169,121,63,.16)', stroke: BRZ, w: 2, opacity: .9 }));
-        svg.appendChild(path('M' + (cx - 48) + ',' + (cy - 48) + ' L' + (cx - 24) + ',' + (cy - 60) + ' L' + (cx + 52) + ',' + (cy - 60), { stroke: BRZ, w: 2, fill: 'none', opacity: .8 }));
-        [0, 1, 2].forEach(function(i){ svg.appendChild(line(cx - 48 + i * 25.3, cy - 48, cx - 48 + i * 25.3, cy + 28, { stroke: BRZ, w: 1, opacity: .45 })); });
-        [0, 1, 2].forEach(function(i){ svg.appendChild(line(cx - 48, cy - 48 + i * 25.3, cx + 28, cy - 48 + i * 25.3, { stroke: BRZ, w: 1, opacity: .45 })); });
+    /* ---- 立体感小件：渐变 / 投影 / 多边形（左实物贴近真实，右几何体保持单色抽象） ---- */
+    var _uid = 0;
+    function grad(svg, stops, o){
+      o = o || {};
+      var id = 'mg' + (++_uid), defs = el('defs', {}), g;
+      if (o.radial) {
+        g = el('radialGradient', { id: id, cx: o.cx == null ? .38 : o.cx, cy: o.cy == null ? .32 : o.cy,
+          r: o.r == null ? .85 : o.r, fx: o.cx == null ? .30 : o.cx, fy: o.cy == null ? .26 : o.cy });
       } else {
-        svg.appendChild(rect(cx - 54, cy - 40, 96, 80, { rx: 3, fill: 'rgba(169,121,63,.10)', stroke: BRZ, w: 2.4 }));
-        svg.appendChild(path('M' + (cx + 42) + ',' + (cy - 40) + ' L' + (cx + 62) + ',' + (cy - 50) + ' L' + (cx + 62) + ',' + (cy + 30) + ' L' + (cx + 42) + ',' + (cy + 40) + ' Z', { fill: 'rgba(169,121,63,.16)', stroke: BRZ, w: 2 }));
-        [0, 1, 2].forEach(function(i){ svg.appendChild(line(cx - 40, cy - 22 + i * 22, cx + 32, cy - 22 + i * 22, { stroke: BRZ, w: 1.2, opacity: .5 })); });
+        g = el('linearGradient', { id: id, x1: o.x1 || 0, y1: o.y1 || 0, x2: o.x2 == null ? 1 : o.x2, y2: o.y2 || 0 });
+      }
+      stops.forEach(function(st){
+        var a = { offset: st[0], 'stop-color': st[1] };
+        if (st[2] != null) a['stop-opacity'] = st[2];
+        g.appendChild(el('stop', a));
+      });
+      defs.appendChild(g); svg.appendChild(defs);
+      return 'url(#' + id + ')';
+    }
+    function groundShadow(svg, cx, cy, rx){
+      svg.appendChild(el('ellipse', { cx: cx + rx * .08, cy: cy, rx: rx, ry: rx * .15, fill: 'rgba(96,64,32,.13)' }));
+      svg.appendChild(el('ellipse', { cx: cx + rx * .05, cy: cy, rx: rx * .68, ry: rx * .10, fill: 'rgba(96,64,32,.12)' }));
+    }
+    function poly(svg, pts, fill, stroke, w, opacity){
+      var d = 'M' + pts.map(function(q){ return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' L') + ' Z';
+      var e = path(d, { fill: fill || 'none', stroke: stroke || 'none', w: w || 2, opacity: opacity });
+      e.setAttribute('stroke-linejoin', 'round');
+      svg.appendChild(e); return e;
+    }
+    function clipTo(svg, shapeEl){
+      var id = 'mc' + (++_uid), defs = el('defs', {}), cp = el('clipPath', { id: id });
+      cp.appendChild(shapeEl); defs.appendChild(cp); svg.appendChild(defs);
+      var g = el('g', { 'clip-path': 'url(#' + id + ')' });
+      svg.appendChild(g); return g;
+    }
+    /* 圆柱/圆锥底圆：后半弧虚线（看不见），前半弧实线 */
+    function baseArcs(svg, cx, cy, rx, ry, color, w){
+      svg.appendChild(path('M' + (cx - rx) + ',' + cy + ' A' + rx + ',' + ry + ' 0 0 1 ' + (cx + rx) + ',' + cy,
+        { stroke: color, w: w * .62, dash: '5 5', opacity: .55, fill: 'none' }));
+      svg.appendChild(path('M' + (cx - rx) + ',' + cy + ' A' + rx + ',' + ry + ' 0 0 0 ' + (cx + rx) + ',' + cy,
+        { stroke: color, w: w, fill: 'none' }));
+    }
+    function drawObj(svg, k, cx, cy){
+      if (k === 0) { /* 篮球：皮面渐变 + 四道球缝 + 高光 */
+        groundShadow(svg, cx, cy + 54, 50);
+        var bg = grad(svg, [[0, '#F0B27E'], [.45, '#D97F45'], [.82, '#B85A2C'], [1, '#8F3F1E']], { radial: 1 });
+        svg.appendChild(circle(cx, cy, 52, { fill: bg, stroke: '#7A3418', w: 2.2 }));
+        var cg = clipTo(svg, el('circle', { cx: cx, cy: cy, r: 52 }));
+        var seam = { stroke: '#5E2A14', w: 2.1, fill: 'none', opacity: .85 };
+        cg.appendChild(path('M' + (cx - 52) + ',' + cy + ' Q' + cx + ',' + (cy + 16) + ' ' + (cx + 52) + ',' + cy, seam));
+        cg.appendChild(path('M' + cx + ',' + (cy - 52) + ' Q' + (cx + 15) + ',' + cy + ' ' + cx + ',' + (cy + 52), seam));
+        cg.appendChild(path('M' + (cx - 40) + ',' + (cy - 40) + ' Q' + (cx - 13) + ',' + cy + ' ' + (cx - 40) + ',' + (cy + 40), seam));
+        cg.appendChild(path('M' + (cx + 40) + ',' + (cy - 40) + ' Q' + (cx + 13) + ',' + cy + ' ' + (cx + 40) + ',' + (cy + 40), seam));
+        var hl = el('ellipse', { cx: cx - 20, cy: cy - 26, rx: 17, ry: 9, fill: 'rgba(255,244,220,.5)',
+          transform: 'rotate(-28 ' + (cx - 20) + ' ' + (cy - 26) + ')' });
+        cg.appendChild(hl);
+      } else if (k === 1) { /* 易拉罐：金属渐变 + 罐盖拉环 + 标签带 + 收口底 */
+        groundShadow(svg, cx, cy + 56, 44);
+        var bodyD = 'M' + (cx - 37) + ',' + (cy - 44) + ' L' + (cx - 42) + ',' + (cy + 42) +
+          ' A42,11 0 0 0 ' + (cx + 42) + ',' + (cy + 42) + ' L' + (cx + 37) + ',' + (cy - 44) + ' Z';
+        var metal = grad(svg, [[0, '#B9B0A0'], [.16, '#E9E2D2'], [.34, '#FBF7EC'], [.55, '#D8CFBB'], [.8, '#A99E88'], [1, '#8E8471']]);
+        svg.appendChild(path(bodyD, { fill: metal, stroke: '#7C7260', w: 2 }));
+        var cg1 = clipTo(svg, el('path', { d: bodyD }));
+        cg1.appendChild(rect(cx - 44, cy - 16, 88, 40, { fill: 'rgba(168,64,45,.88)' }));
+        cg1.appendChild(rect(cx - 44, cy - 16, 88, 5, { fill: 'rgba(244,231,202,.9)' }));
+        cg1.appendChild(rect(cx - 44, cy + 19, 88, 5, { fill: 'rgba(244,231,202,.9)' }));
+        cg1.appendChild(rect(cx - 44, cy - 2, 88, 9, { fill: 'rgba(251,245,232,.35)' }));
+        cg1.appendChild(rect(cx - 24, cy - 46, 11, 102, { fill: 'rgba(255,255,255,.38)' }));
+        cg1.appendChild(rect(cx + 24, cy - 46, 15, 102, { fill: 'rgba(70,58,40,.16)' }));
+        svg.appendChild(el('ellipse', { cx: cx, cy: cy - 44, rx: 37, ry: 11, fill: '#E7DFCE', stroke: '#7C7260', 'stroke-width': 2 }));
+        svg.appendChild(el('ellipse', { cx: cx, cy: cy - 44, rx: 29, ry: 8, fill: 'none', stroke: '#A79B84', 'stroke-width': 1.6 }));
+        svg.appendChild(el('ellipse', { cx: cx + 3, cy: cy - 44, rx: 9, ry: 3.6, fill: '#CFC5AE', stroke: '#7C7260', 'stroke-width': 1.4 }));
+        svg.appendChild(circle(cx - 4, cy - 44, 2.6, { fill: '#8E8471', stroke: '#6E6453', w: 1 }));
+        svg.appendChild(path('M' + (cx - 42) + ',' + (cy + 42) + ' A42,11 0 0 0 ' + (cx + 42) + ',' + (cy + 42),
+          { stroke: '#7C7260', w: 2, fill: 'none' }));
+      } else if (k === 2) { /* 交通锥：截顶锥身 + 反光带 + 方形底座 */
+        groundShadow(svg, cx, cy + 56, 54);
+        poly(svg, [[cx - 54, cy + 54], [cx + 54, cy + 54], [cx + 46, cy + 40], [cx - 46, cy + 40]], '#8A4A2A', '#6E3520', 1.8);
+        poly(svg, [[cx - 46, cy + 40], [cx + 46, cy + 40], [cx + 40, cy + 34], [cx - 40, cy + 34]], '#B85A2C', 'none');
+        var coneD = 'M' + (cx - 9) + ',' + (cy - 54) + ' L' + (cx + 9) + ',' + (cy - 54) +
+          ' L' + (cx + 38) + ',' + (cy + 40) + ' A38,9 0 0 1 ' + (cx - 38) + ',' + (cy + 40) + ' Z';
+        var og = grad(svg, [[0, '#C96F3B'], [.3, '#EE9A5C'], [.55, '#E07F42'], [1, '#A34E24']]);
+        svg.appendChild(path(coneD, { fill: og, stroke: '#8F3F1E', w: 2 }));
+        var cg2 = clipTo(svg, el('path', { d: coneD }));
+        poly(cg2, [[cx - 21, cy - 12], [cx + 21, cy - 12], [cx + 28, cy + 14], [cx - 28, cy + 14]], 'rgba(250,246,236,.94)', 'none');
+        poly(cg2, [[cx + 6, cy - 54], [cx + 38, cy + 40], [cx + 18, cy + 40], [cx - 2, cy - 54]], 'rgba(110,50,20,.18)', 'none');
+        cg2.appendChild(rect(cx - 20, cy - 54, 8, 96, { fill: 'rgba(255,240,214,.30)' }));
+        svg.appendChild(el('ellipse', { cx: cx, cy: cy - 54, rx: 9, ry: 3.2, fill: '#7A3418', stroke: '#8F3F1E', 'stroke-width': 1.4 }));
+      } else if (k === 3) { /* 魔方：三面贴纸网格，顶面最亮、侧面最暗 */
+        groundShadow(svg, cx + 4, cy + 46, 56);
+        var s = 78, dx = 30, dy = -22, x0 = cx - (s + dx) / 2, y0 = cy - (s + dy) / 2;
+        var F = [[x0, y0], [x0 + s, y0], [x0 + s, y0 + s], [x0, y0 + s]];
+        var T = [[x0, y0], [x0 + dx, y0 + dy], [x0 + s + dx, y0 + dy], [x0 + s, y0]];
+        var R = [[x0 + s, y0], [x0 + s + dx, y0 + dy], [x0 + s + dx, y0 + s + dy], [x0 + s, y0 + s]];
+        var colsF = ['#C25A44', '#EFE3C8', '#3E6B5B', '#D9A441', '#A8402D', '#4A7186', '#EFE3C8', '#3E6B5B', '#C25A44'];
+        var colsT = ['#EFE3C8', '#D9A441', '#C25A44', '#4A7186', '#EFE3C8', '#3E6B5B', '#D9A441', '#C25A44', '#EFE3C8'];
+        var colsR = ['#33586B', '#8F3F1E', '#B98A35', '#2F5547', '#CFC0A0', '#8F3F1E', '#33586B', '#B98A35', '#2F5547'];
+        function face(quad, cols){
+          poly(svg, quad, '#2E2A24', '#2E2A24', 2);
+          function P(u, v){
+            var top = [quad[0][0] + (quad[3][0] - quad[0][0]) * u, quad[0][1] + (quad[3][1] - quad[0][1]) * u];
+            var bot = [quad[1][0] + (quad[2][0] - quad[1][0]) * u, quad[1][1] + (quad[2][1] - quad[1][1]) * u];
+            return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v];
+          }
+          for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+            var a = .045 + i / 3, b = (i + 1) / 3 - .045, c = .045 + j / 3, d = (j + 1) / 3 - .045;
+            poly(svg, [P(c, a), P(c, b), P(d, b), P(d, a)], cols[i * 3 + j], 'none');
+          }
+        }
+        face(T, colsT); face(R, colsR); face(F, colsF);
+      } else { /* 书本：封面 + 书脊 + 顶/侧页块的页纹 */
+        groundShadow(svg, cx + 4, cy + 54, 56);
+        var w = 86, h = 98, bx = cx - 52, by = cy - 43, px = 18, py = -12;
+        poly(svg, [[bx, by], [bx + px, by + py], [bx + w + px, by + py], [bx + w, by]], '#F3EAD2', BRZ, 1.8);
+        poly(svg, [[bx + w, by], [bx + w + px, by + py], [bx + w + px, by + h + py], [bx + w, by + h]], '#EADFC4', BRZ, 1.8);
+        [0.25, 0.5, 0.75].forEach(function(t){
+          svg.appendChild(line(bx + w + px * t, by + py * t, bx + w + px * t, by + h + py * t, { stroke: 'rgba(169,121,63,.45)', w: 1.1 }));
+          svg.appendChild(line(bx + px * t, by + py * t, bx + w + px * t, by + py * t, { stroke: 'rgba(169,121,63,.4)', w: 1.1 }));
+        });
+        var coverG = grad(svg, [[0, '#4E7D6B'], [.5, '#3E6B5B'], [1, '#2F5547']]);
+        svg.appendChild(rect(bx, by, w, h, { rx: 3, fill: coverG, stroke: '#24443A', w: 2.2 }));
+        svg.appendChild(rect(bx, by, 10, h, { fill: 'rgba(20,40,32,.35)' }));
+        svg.appendChild(line(bx + 10, by, bx + 10, by + h, { stroke: 'rgba(244,231,202,.5)', w: 1.2 }));
+        svg.appendChild(rect(bx + 22, by + 16, 42, 30, { fill: 'none', stroke: 'rgba(217,180,110,.85)', w: 1.6 }));
+        [0, 1].forEach(function(i){
+          svg.appendChild(line(bx + 29, by + 27 + i * 11, bx + 57, by + 27 + i * 11, { stroke: 'rgba(244,231,202,.9)', w: 3, cap: 'round' }));
+        });
+        svg.appendChild(line(bx + 22, by + h - 18, bx + 64, by + h - 18, { stroke: 'rgba(244,231,202,.55)', w: 2, cap: 'round' }));
       }
     }
     function drawSolid(svg, k, cx, cy){
-      var st = { stroke: RED, w: 2.6, fill: 'rgba(168,64,45,.05)' };
+      /* 抽象几何体：单色红，靠明暗分面；看不见的棱/弧用虚线 */
       if (k === 0) {
-        svg.appendChild(circle(cx, cy, 62, st));
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy, rx: 62, ry: 22, fill: 'none', stroke: RED, 'stroke-width': 1.6, 'stroke-dasharray': '6 5', opacity: .6 }));
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy, rx: 22, ry: 62, fill: 'none', stroke: RED, 'stroke-width': 1.4, 'stroke-dasharray': '4 6', opacity: .45 }));
+        groundShadow(svg, cx, cy + 66, 54);
+        var sg = grad(svg, [[0, '#FFF6E6'], [.35, '#F2D9C4'], [.72, '#DFA98C'], [1, '#C07A5A']], { radial: 1 });
+        svg.appendChild(circle(cx, cy, 62, { fill: sg, stroke: RED, w: 2.6 }));
+        svg.appendChild(path('M' + (cx - 62) + ',' + cy + ' A62,22 0 0 1 ' + (cx + 62) + ',' + cy,
+          { stroke: RED, w: 1.5, dash: '6 5', opacity: .55, fill: 'none' }));
+        svg.appendChild(path('M' + (cx - 62) + ',' + cy + ' A62,22 0 0 0 ' + (cx + 62) + ',' + cy,
+          { stroke: RED, w: 1.9, opacity: .85, fill: 'none' }));
+        svg.appendChild(path('M' + cx + ',' + (cy - 62) + ' A22,62 0 0 0 ' + cx + ',' + (cy + 62),
+          { stroke: RED, w: 1.4, dash: '4 6', opacity: .45, fill: 'none' }));
+        svg.appendChild(path('M' + cx + ',' + (cy - 62) + ' A22,62 0 0 1 ' + cx + ',' + (cy + 62),
+          { stroke: RED, w: 1.7, opacity: .7, fill: 'none' }));
+        svg.appendChild(el('ellipse', { cx: cx - 24, cy: cy - 30, rx: 15, ry: 8, fill: 'rgba(255,255,255,.55)',
+          transform: 'rotate(-28 ' + (cx - 24) + ' ' + (cy - 30) + ')' }));
       } else if (k === 1) {
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy - 62, rx: 56, ry: 16, fill: 'none', stroke: RED, 'stroke-width': 2.4 }));
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy + 62, rx: 56, ry: 16, fill: 'none', stroke: RED, 'stroke-width': 2.4 }));
+        groundShadow(svg, cx, cy + 82, 52);
+        var cg = grad(svg, [[0, '#A8402D', .34], [.2, '#A8402D', .10], [.42, '#A8402D', .04], [.72, '#A8402D', .18], [1, '#A8402D', .40]]);
+        svg.appendChild(path('M' + (cx - 56) + ',' + (cy - 62) + ' L' + (cx - 56) + ',' + (cy + 62) +
+          ' A56,16 0 0 0 ' + (cx + 56) + ',' + (cy + 62) + ' L' + (cx + 56) + ',' + (cy - 62) + ' Z',
+          { fill: cg, stroke: 'none' }));
         svg.appendChild(line(cx - 56, cy - 62, cx - 56, cy + 62, { stroke: RED, w: 2.4 }));
         svg.appendChild(line(cx + 56, cy - 62, cx + 56, cy + 62, { stroke: RED, w: 2.4 }));
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy + 62, rx: 56, ry: 16, fill: 'none', stroke: RED, 'stroke-width': 1.2, 'stroke-dasharray': '5 5', opacity: .5 }));
+        baseArcs(svg, cx, cy + 62, 56, 16, RED, 2.4);
+        svg.appendChild(el('ellipse', { cx: cx, cy: cy - 62, rx: 56, ry: 16, fill: 'rgba(255,246,230,.85)', stroke: RED, 'stroke-width': 2.4 }));
       } else if (k === 2) {
-        svg.appendChild(el('ellipse', { cx: cx, cy: cy + 62, rx: 58, ry: 16, fill: 'rgba(168,64,45,.05)', stroke: RED, 'stroke-width': 2.4 }));
-        svg.appendChild(path('M' + cx + ',' + (cy - 78) + ' L' + (cx + 58) + ',' + (cy + 62) + ' M' + cx + ',' + (cy - 78) + ' L' + (cx - 58) + ',' + (cy + 62), { stroke: RED, w: 2.4, fill: 'none' }));
-        svg.appendChild(path('M' + (cx - 58) + ',' + (cy + 62) + ' A58,16 0 0 0 ' + (cx + 58) + ',' + (cy + 62), { stroke: RED, w: 1.2, opacity: .5, fill: 'none' }));
-      } else if (k === 3) {
-        var s = 96, o = 30;
-        svg.appendChild(rect(cx - s / 2, cy - s / 2, s, s, { fill: 'rgba(168,64,45,.05)', stroke: RED, w: 2.4 }));
-        svg.appendChild(path('M' + (cx - s / 2) + ',' + (cy - s / 2) + ' L' + (cx - s / 2 + o) + ',' + (cy - s / 2 - o) + ' L' + (cx + s / 2 + o) + ',' + (cy - s / 2 - o) + ' L' + (cx + s / 2) + ',' + (cy - s / 2), { stroke: RED, w: 2.4, fill: 'none' }));
-        svg.appendChild(path('M' + (cx + s / 2) + ',' + (cy - s / 2) + ' L' + (cx + s / 2 + o) + ',' + (cy - s / 2 - o) + ' L' + (cx + s / 2 + o) + ',' + (cy + s / 2 - o) + ' L' + (cx + s / 2) + ',' + (cy + s / 2), { stroke: RED, w: 2.4, fill: 'none' }));
-        svg.appendChild(line(cx + s / 2 + o, cy - s / 2 - o, cx + s / 2 + o, cy + s / 2 - o, { stroke: RED, w: 2, opacity: .55 }));
+        groundShadow(svg, cx, cy + 82, 54);
+        svg.appendChild(el('ellipse', { cx: cx, cy: cy + 62, rx: 58, ry: 16, fill: 'rgba(168,64,45,.16)', stroke: 'none' }));
+        var kg = grad(svg, [[0, '#A8402D', .30], [.28, '#A8402D', .07], [.55, '#A8402D', .14], [1, '#A8402D', .42]]);
+        svg.appendChild(path('M' + cx + ',' + (cy - 78) + ' L' + (cx + 58) + ',' + (cy + 62) +
+          ' A58,16 0 0 1 ' + (cx - 58) + ',' + (cy + 62) + ' Z', { fill: kg, stroke: 'none' }));
+        poly(svg, [[cx - 7, cy - 60], [cx - 32, cy + 52], [cx - 17, cy + 56], [cx + 3, cy - 52]], 'rgba(255,246,230,.35)', 'none');
+        svg.appendChild(line(cx, cy - 78, cx - 58, cy + 62, { stroke: RED, w: 2.4 }));
+        svg.appendChild(line(cx, cy - 78, cx + 58, cy + 62, { stroke: RED, w: 2.4 }));
+        baseArcs(svg, cx, cy + 62, 58, 16, RED, 2.4);
+        svg.appendChild(circle(cx, cy - 78, 3.4, { fill: RED, stroke: '#FFFCF4', w: 1.4 }));
       } else {
-        var w = 120, h = 76, o2 = 28;
-        svg.appendChild(rect(cx - w / 2, cy - h / 2, w, h, { fill: 'rgba(168,64,45,.05)', stroke: RED, w: 2.4 }));
-        svg.appendChild(path('M' + (cx - w / 2) + ',' + (cy - h / 2) + ' L' + (cx - w / 2 + o2) + ',' + (cy - h / 2 - o2) + ' L' + (cx + w / 2 + o2) + ',' + (cy - h / 2 - o2) + ' L' + (cx + w / 2) + ',' + (cy - h / 2), { stroke: RED, w: 2.4, fill: 'none' }));
-        svg.appendChild(path('M' + (cx + w / 2) + ',' + (cy - h / 2) + ' L' + (cx + w / 2 + o2) + ',' + (cy - h / 2 - o2) + ' L' + (cx + w / 2 + o2) + ',' + (cy + h / 2 - o2) + ' L' + (cx + w / 2) + ',' + (cy + h / 2), { stroke: RED, w: 2.4, fill: 'none' }));
-        svg.appendChild(line(cx + w / 2 + o2, cy - h / 2 - o2, cx + w / 2 + o2, cy + h / 2 - o2, { stroke: RED, w: 2, opacity: .55 }));
+        var w2 = k === 3 ? 92 : 118, h2 = k === 3 ? 92 : 74, dx2 = 34, dy2 = -24;
+        var x0 = cx - (w2 + dx2) / 2, y0 = cy - (h2 + dy2) / 2;
+        groundShadow(svg, cx + 4, y0 + h2 + 12, (w2 + dx2) * .44);
+        poly(svg, [[x0, y0], [x0 + dx2, y0 + dy2], [x0 + w2 + dx2, y0 + dy2], [x0 + w2, y0]], 'rgba(255,246,230,.9)', 'none');
+        poly(svg, [[x0 + w2, y0], [x0 + w2 + dx2, y0 + dy2], [x0 + w2 + dx2, y0 + h2 + dy2], [x0 + w2, y0 + h2]], 'rgba(168,64,45,.26)', 'none');
+        var fg = grad(svg, [[0, '#A8402D', .05], [1, '#A8402D', .16]], { x2: .4, y2: 1 });
+        svg.appendChild(rect(x0, y0, w2, h2, { fill: fg, stroke: 'none' }));
+        /* 被遮住的三条棱：虚线透视，方便数 12 条棱 */
+        var hid = { stroke: RED, w: 1.5, dash: '5 5', opacity: .5 };
+        svg.appendChild(line(x0, y0 + h2, x0 + dx2, y0 + h2 + dy2, hid));
+        svg.appendChild(line(x0 + dx2, y0 + dy2, x0 + dx2, y0 + h2 + dy2, hid));
+        svg.appendChild(line(x0 + dx2, y0 + h2 + dy2, x0 + w2 + dx2, y0 + h2 + dy2, hid));
+        poly(svg, [[x0, y0], [x0 + dx2, y0 + dy2], [x0 + w2 + dx2, y0 + dy2], [x0 + w2, y0]], 'none', RED, 2.4);
+        poly(svg, [[x0 + w2, y0], [x0 + w2 + dx2, y0 + dy2], [x0 + w2 + dx2, y0 + h2 + dy2], [x0 + w2, y0 + h2]], 'none', RED, 2.4);
+        svg.appendChild(rect(x0, y0, w2, h2, { fill: 'none', stroke: RED, w: 2.4 }));
       }
     }
     function drawFig(){
@@ -296,10 +425,13 @@ JS = r"""
         } else {
           svg.appendChild(rect(cx0, cy0 - 24, 12, 48, { rx: 2, fill: 'rgba(168,64,45,.12)', stroke: RED, w: 2 }));
           arrowEnd(svg, cx0 + 22, cy0, cx0 + 52, cy0, BRZ, 2.2);
-          svg.appendChild(el('ellipse', { cx: cx0 + 88, cy: cy0 - 22, rx: 28, ry: 9, fill: 'none', stroke: RED, 'stroke-width': 2.2 }));
-          svg.appendChild(el('ellipse', { cx: cx0 + 88, cy: cy0 + 22, rx: 28, ry: 9, fill: 'none', stroke: RED, 'stroke-width': 2.2 }));
+          svg.appendChild(path('M' + (cx0 + 60) + ',' + (cy0 - 22) + ' L' + (cx0 + 60) + ',' + (cy0 + 22) +
+            ' A28,9 0 0 0 ' + (cx0 + 116) + ',' + (cy0 + 22) + ' L' + (cx0 + 116) + ',' + (cy0 - 22) + ' Z',
+            { fill: 'rgba(168,64,45,.10)', stroke: 'none' }));
           svg.appendChild(line(cx0 + 60, cy0 - 22, cx0 + 60, cy0 + 22, { stroke: RED, w: 2.2 }));
           svg.appendChild(line(cx0 + 116, cy0 - 22, cx0 + 116, cy0 + 22, { stroke: RED, w: 2.2 }));
+          baseArcs(svg, cx0 + 88, cy0 + 22, 28, 9, RED, 2.2);
+          svg.appendChild(el('ellipse', { cx: cx0 + 88, cy: cy0 - 22, rx: 28, ry: 9, fill: 'rgba(255,246,230,.85)', stroke: RED, 'stroke-width': 2.2 }));
         }
         svg.appendChild(txt(bx + 170, cy0 - 6, ['点动成线', '线动成面', '面动成体'][i], { size: 22, fill: INK, anchor: 'start', num: false, weight: 700 }));
         svg.appendChild(txt(bx + 170, cy0 + 26, ['笔尖移动留下笔迹', '雨刷摆动扫出扇面', '长方形旋转得到圆柱'][i], { size: 17, fill: INK3, anchor: 'start', num: false }));
