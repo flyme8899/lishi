@@ -3874,6 +3874,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
     var parts = {}, N = {}, step = 0, type = 'onion', cover = 'good';
     var root = null, ready = false, t0 = 0, phaseCb = null, lastPhase = '';
     var coverPivot = null, droplet = null, bubbles = null, stain = null, paper = null, onion = null;
+    var dropperG = null, bulbG = null, liquidMat = null;   // 程序化滴管（原点=管尖）
     var specBase = new THREE.Color(0xB07A99);
 
     function fit() {
@@ -3938,7 +3939,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       var ph = Math.min(phRaw / 0.78, 1);
       show('bench', true); show('slide', true);
       show('gauze', step === 0);
-      show('dropper', step === 1 || step === 5);
+      if (dropperG) dropperG.visible = (step === 1 || step === 5);
       show('drop', step >= 1 && step <= 4);
       show('spec', step >= 2);
       show('twee', step === 2 || step === 3 || step === 4);
@@ -3950,13 +3951,13 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       if (stain) stain.visible = false;
       if (paper) paper.visible = false;
       /* 复位 */
-      off('gauze', 0, 0, 0); off('dropper', 0, 0, 0); off('twee', 0, 0, 0);
+      off('gauze', 0, 0, 0); off('twee', 0, 0, 0);
       off('spec', SPEC.x, SPEC.y, SPEC.z);
       if (parts.bottle) parts.bottle.forEach(function (g) { g.position.set(0.52, 0.075, 0); g.rotation.z = 0; });
       if (N.BottleCap) N.BottleCap.position.set(0.10, -0.06, 0);   // 瓶盖已取下放在瓶旁
       if (parts.spec) parts.spec.forEach(function (g) { g.scale.setScalar(1); g.rotation.y = 0; });
       if (parts.drop) parts.drop.forEach(function (g) { g.scale.setScalar(1); });
-      if (N.DropperBulb) N.DropperBulb.scale.setScalar(1);
+      if (bulbG) bulbG.scale.set(1, 1, 1);
       if (coverPivot) { coverPivot.rotation.z = 0; coverPivot.position.set(COVER_FIN.x - 0.11, COVER_FIN.y, COVER_FIN.z); }
       if (bubbles && bubbles.visible) bubbles.scale.setScalar(1);
       /* 标本颜色：吸步碘液浸润后才渐变为棕黄（染步只在边缘，不提前染色） */
@@ -3979,18 +3980,25 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
         var gy = 0.018 * (1 - toCover) + 0.002 * toCover;
         off('gauze', gx + 0.52, gy - 0.055, Math.cos(ph * Math.PI * 6) * 0.04 * (1 - toCover));
         phase(toCover < 0.5 ? '擦：纱布擦净载玻片' : '擦：再擦净盖玻片');
-      } else if (step === 1) {                /* 滴：滴管下降、挤压胶头、液滴落下后水滴才出现并长大 */
-        var down = seg(ph, 0.05, 0.35) - seg(ph, 0.72, 0.95);
-        off('dropper', 0, 0.07 - down * 0.07, 0);
-        if (N.DropperBulb) N.DropperBulb.scale.setScalar(1 - 0.18 * seg(ph, 0.35, 0.5) * (1 - seg(ph, 0.6, 0.8)));
-        var fall = seg(ph, 0.48, 0.62);
-        if (droplet && ph > 0.46 && ph < 0.64) {
+      } else if (step === 1) {                /* 滴：管尖对准载玻片中央上方，挤胶头液滴在尖端形成后落下 */
+        var down = seg(ph, 0.05, 0.35), retreat = seg(ph, 0.74, 0.96);
+        var tipY = 0.150 - 0.065 * down + 0.055 * retreat;          // 挤压时管尖高 0.085
+        var tipX = SPEC.x + 0.045 * (1 - down) + 0.035 * retreat;   // 移入对准、滴完撤走
+        if (dropperG) {
+          dropperG.position.set(tipX, tipY, SPEC.z);
+          dropperG.rotation.z = -0.10;
+        }
+        if (liquidMat) { liquidMat.color.setHex(0x8FCBE8); liquidMat.opacity = 0.82; }
+        var sq = seg(ph, 0.38, 0.52) * (1 - seg(ph, 0.62, 0.82));
+        if (bulbG) bulbG.scale.set(1 - 0.16 * sq, 1 - 0.10 * sq, 1 - 0.16 * sq);
+        var form = seg(ph, 0.44, 0.56), fall = seg(ph, 0.56, 0.68);
+        if (droplet && ph > 0.44 && ph < 0.70) {
           droplet.visible = true;
           droplet.material.color.setHex(0xBFE0EE);
-          droplet.position.set(SPEC.x, 0.145 - fall * 0.11, SPEC.z);
-          droplet.scale.set(1, 1 + fall * 0.5, 1);
+          droplet.position.set(SPEC.x, 0.079 - 0.006 * form - fall * 0.049, SPEC.z);
+          droplet.scale.set(0.4 + 0.6 * form, 0.5 + 0.9 * form + fall * 0.3, 0.4 + 0.6 * form);
         }
-        var grow = seg(ph, 0.60, 0.85);
+        var grow = seg(ph, 0.66, 0.88);
         if (parts.drop) parts.drop.forEach(function (g) { g.scale.set(Math.max(0.001, grow), Math.max(0.001, 0.4 + 0.6 * grow), Math.max(0.001, grow)); });
         phase('滴：在载玻片中央滴 1 滴清水');
       } else if (step === 2) {                /* 取：镊子从洋葱鳞片上夹取内表皮，移入水滴后松开撤走 */
@@ -4040,20 +4048,27 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
           }
           phase(dropK < 0.92 ? '盖（错误示范）：平着直接放下' : '盖（错误示范）：空气被封住——出现气泡 ✗');
         }
-      } else if (step === 5) {                /* 染：碘液瓶在旁，滴管在盖玻片一侧滴碘液（不倾倒整瓶） */
-        var dn = seg(ph, 0.10, 0.38) - seg(ph, 0.74, 0.96);
-        off('dropper', 0.13, 0.07 - dn * 0.07, 0);
-        if (N.DropperBulb) N.DropperBulb.scale.setScalar(1 - 0.18 * seg(ph, 0.38, 0.52) * (1 - seg(ph, 0.62, 0.82)));
-        var df = seg(ph, 0.50, 0.64);
-        if (droplet && ph > 0.48 && ph < 0.66) {
+      } else if (step === 5) {                /* 染：管尖对准盖玻片右侧边缘外，滴碘液（不倾倒整瓶） */
+        var dn = seg(ph, 0.10, 0.38), rt5 = seg(ph, 0.76, 0.97);
+        var tipY5 = 0.140 - 0.068 * dn + 0.055 * rt5;               // 挤压时管尖高 0.072
+        var tipX5 = 0.078 + 0.055 * (1 - dn) + 0.040 * rt5;         // 落点 x=0.078，盖玻片右缘 0.06 外
+        if (dropperG) {
+          dropperG.position.set(tipX5, tipY5, SPEC.z);
+          dropperG.rotation.z = -0.17;
+        }
+        if (liquidMat) { liquidMat.color.setHex(0xA96A24); liquidMat.opacity = 0.92; }
+        var sq5 = seg(ph, 0.40, 0.54) * (1 - seg(ph, 0.64, 0.84));
+        if (bulbG) bulbG.scale.set(1 - 0.16 * sq5, 1 - 0.10 * sq5, 1 - 0.16 * sq5);
+        var form5 = seg(ph, 0.46, 0.58), df = seg(ph, 0.58, 0.70);
+        if (droplet && ph > 0.46 && ph < 0.72) {
           droplet.visible = true;
           droplet.material.color.setHex(0xB5762A);
-          droplet.position.set(SPEC.x + 0.13, 0.145 - df * 0.12, SPEC.z);
-          droplet.scale.set(0.9, 1.2, 0.9);
+          droplet.position.set(0.078, 0.066 - 0.006 * form5 - df * 0.034, SPEC.z);
+          droplet.scale.set(0.4 + 0.55 * form5, 0.5 + 0.85 * form5 + df * 0.3, 0.4 + 0.55 * form5);
         }
-        if (stain && ph > 0.62) {             // 碘液先积在盖玻片边缘，尚未浸润标本
+        if (stain && ph > 0.68) {             // 碘液先积在盖玻片边缘，尚未浸润标本
           stain.visible = true;
-          var pk = seg(ph, 0.62, 0.85);
+          var pk = seg(ph, 0.68, 0.88);
           stain.scale.set(Math.max(0.01, 0.34 * pk), 1, Math.max(0.01, 0.34 * pk));
           stain.position.x = SPEC.x + 0.085;
           stain.material.opacity = 0.42 * pk;
@@ -4106,7 +4121,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
         parts[cfg[0]] = [grp];
       });
       /* 程序化小件：液滴 / 气泡 / 碘液浸润面 / 吸水纸 */
-      droplet = new THREE.Mesh(new THREE.SphereGeometry(0.016, 18, 14),
+      droplet = new THREE.Mesh(new THREE.SphereGeometry(0.0115, 18, 14),
         new THREE.MeshStandardMaterial({ color: 0xBFE0EE, roughness: 0.15, metalness: 0, transparent: true, opacity: 0.85 }));
       r.add(droplet);
       bubbles = new THREE.Group();
@@ -4140,6 +4155,53 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       onion.add(onionSkin);
       onion.position.set(0.24, 0.008, SPEC.z);
       r.add(onion);
+
+      /* 程序化滴管：原点在管尖开口，+Y 沿管轴。锥形尖/玻璃管/管内液柱/红色胶头/高光，
+         替代 GLB 烘焙的钝头圆柱+光球胶头（其轴线 z=-0.02 与液滴落点错位）。 */
+      (parts.dropper || []).forEach(function (g) { g.visible = false; });
+      dropperG = new THREE.Group();
+      var glassPts = [[0.0042, 0], [0.0048, 0.012], [0.0075, 0.035], [0.0110, 0.060],
+        [0.0132, 0.085], [0.0135, 0.120], [0.0135, 0.285], [0.0155, 0.300],
+        [0.0160, 0.315], [0.0130, 0.330], [0.0125, 0.340]].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+      var glass = new THREE.Mesh(new THREE.LatheGeometry(glassPts, 40),
+        new THREE.MeshStandardMaterial({ color: 0xDFF2F8, roughness: 0.08, metalness: 0,
+          transparent: true, opacity: 0.34, side: THREE.DoubleSide, depthWrite: false }));
+      glass.renderOrder = 3;
+      dropperG.add(glass);
+      var liqPts = [[0.0032, 0.004], [0.0058, 0.035], [0.0092, 0.060], [0.0112, 0.085],
+        [0.0114, 0.120], [0.0114, 0.185], [0.0, 0.188]].map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+      liquidMat = new THREE.MeshStandardMaterial({ color: 0x8FCBE8, roughness: 0.15, metalness: 0,
+        transparent: true, opacity: 0.82 });
+      var liquid = new THREE.Mesh(new THREE.LatheGeometry(liqPts, 32), liquidMat);
+      liquid.renderOrder = 2;
+      dropperG.add(liquid);
+      var hl = new THREE.Mesh(new THREE.CylinderGeometry(0.0139, 0.0139, 0.19, 16, 1, true, 0.25, 0.5),
+        new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.38,
+          side: THREE.DoubleSide, depthWrite: false }));
+      hl.position.y = 0.19; hl.renderOrder = 4;
+      dropperG.add(hl);
+      bulbG = new THREE.Group();
+      bulbG.position.y = 0.312;
+      var rubber = new THREE.MeshStandardMaterial({ color: 0xA93428, roughness: 0.55, metalness: 0 });
+      var skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.0195, 0.0215, 0.045, 32), rubber);
+      skirt.position.y = 0.0225;
+      bulbG.add(skirt);
+      [0.010, 0.022, 0.034].forEach(function (ry) {
+        var rib = new THREE.Mesh(new THREE.TorusGeometry(0.0208, 0.0017, 10, 36), rubber);
+        rib.rotation.x = Math.PI / 2; rib.position.y = ry;
+        bulbG.add(rib);
+      });
+      var dome = new THREE.Mesh(new THREE.SphereGeometry(0.033, 32, 24), rubber);
+      dome.scale.set(1, 1.28, 1); dome.position.y = 0.075;
+      bulbG.add(dome);
+      var bhl = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.42, depthWrite: false }));
+      bhl.scale.set(0.009, 0.017, 0.004); bhl.position.set(0.015, 0.088, 0.025);
+      bhl.rotation.z = -0.35; bhl.renderOrder = 4;
+      bulbG.add(bhl);
+      dropperG.add(bulbG);
+      dropperG.visible = false;
+      r.add(dropperG);
 
       api.add(r);
       api.target([0, 0, 0.10]);
@@ -4178,6 +4240,9 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
           stainVis: stain ? stain.visible : null,
           paperVis: paper ? paper.visible : null,
           dropletVis: droplet ? droplet.visible : null,
+          dropperVis: dropperG ? dropperG.visible : null,
+          dropperPos: dropperG ? dropperG.position.toArray() : null,
+          dropletPos: droplet ? droplet.position.toArray() : null,
           specScale: parts.spec && parts.spec[0] ? parts.spec[0].scale.toArray() : null };
       }
     };
