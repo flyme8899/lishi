@@ -11563,48 +11563,306 @@ buildCity = function (id, st) {
   }
   return o;
 };
-/* 都江堰弹窗加“真实地形”页签 */
+/* 都江堰弹窗重构：工作原理/剖面/真实地形统一用 DEM 模型，说明随页签切换 */
 var _openDuj3DOrig = openDuj3D;
+var _closeDuj3DOrig = closeDuj3D;
+var _dujViewer = null;
+var DUJ_CAPS = {
+  terrain: '<b>真实地形</b> 岷江出山口实测地形（垂直夸张 1.6 倍）：鱼嘴分水、金刚堤、飞沙堰泄洪排沙、宝瓶口引水东入成都平原。工程位置为教学定位，非测绘坐标。'
+};
+var DUJ_STEPS = [
+  ['岷江来水', '岷江从西北山地冲出山口，水势湍急，还裹着大量泥沙。都江堰不筑高坝拦水，而是顺势把水“分开管”。', 'channels', [-220, 55, -1250], 9.5],
+  ['鱼嘴分水', '鱼嘴是伸入江心的分水堤，尖头迎着来水，把岷江劈成内江与外江。内江窄而深、外江宽而浅，形成“四六分水”：枯水期约六成水入内江灌溉，丰水期约六成走外江排洪。', 'yuzui', [-248, 47, -847], 6.5],
+  ['金刚堤截流', '鱼嘴向下游延伸为金刚堤，把内、外江彻底隔开，水只能各行其道，不能串流，内江水位由此被稳稳抬住。', 'jingangdi', [-305, 48, -421], 6.5],
+  ['飞沙堰泄洪排沙', '飞沙堰是内江侧的低堰：洪水时内江多余的水漫过堰顶泄回外江，裹挟的泥沙也随弯道环流被甩出内江——“低作堰”的妙处就在这里。', 'feishayan', [-334, 44, -111], 6.5],
+  ['宝瓶口引水', '宝瓶口是穿过离堆山体凿出的山口，口宽有限，像瓶口一样控制入水量。内江水由此东入成都平原，灌溉千里沃野。', 'baopingkou', [303, 64, 344], 8.5]
+];
+function dujDisposeViewer() {
+  if (!_dujViewer) return;
+  cancelAnimationFrame(_dujViewer.raf);
+  try { _dujViewer.st.renderer.dispose(); } catch (e) {}
+  if (_dujViewer.cv.parentNode) _dujViewer.cv.parentNode.removeChild(_dujViewer.cv);
+  _dujViewer = null;
+}
+function dujPanel(stage) {
+  var p = stage.querySelector('.duj-panel');
+  if (p) return p;
+  var style = document.createElement('style');
+  style.textContent = '.duj-panel{position:absolute;right:12px;top:12px;width:252px;max-height:calc(100% - 24px);overflow:auto;background:rgba(252,249,238,.95);border:1px solid #D8CCAE;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.65;color:#40524A;z-index:5}'
+    + '.duj-panel h4{margin:4px 0 5px;font-size:13px;color:#22513C;letter-spacing:1px}'
+    + '.duj-panel .duj-steps{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}'
+    + '.duj-panel button{cursor:pointer;border:1px solid #B9C4B2;background:#F4F1E6;border-radius:12px;padding:2px 10px;font-size:12px;color:#41503F}'
+    + '.duj-panel button.on{background:#2F5548;color:#fff;border-color:#2F5548}'
+    + '.duj-panel .duj-think{background:#FBF6E9;border:1px solid #E3D5AE;border-radius:8px;padding:6px 9px;margin-top:7px}'
+    + '.duj-panel .duj-bound{font-size:11px;color:#9A8F76;margin-top:7px;line-height:1.55}'
+    + '.duj-panel input[type=range]{width:100%;accent-color:#2F5548}'
+    + '.duj-lab{position:absolute;background:rgba(255,255,255,.92);border:1px solid #9FB9C6;border-radius:14px;padding:2px 10px;font-size:12px;font-weight:700;color:#2A6A8C;pointer-events:none;z-index:4}'
+    + '@media (max-width:700px){.duj-panel{width:196px;font-size:11.5px}}';
+  document.head.appendChild(style);
+  p = document.createElement('div');
+  p.className = 'duj-panel';
+  p.style.display = 'none';
+  stage.appendChild(p);
+  return p;
+}
+function dujHighlight(obj, name) {
+  obj.traverse(function (m) {
+    if (m.isMesh && m.material && m.material.emissive) {
+      if (!m.userData._dujCloned) { m.material = m.material.clone(); m.userData._dujCloned = 1; m.userData._dujEm = m.material.emissive.getHex(); }
+      m.material.emissive.setHex(m.userData._dujEm);
+    }
+  });
+  var node = obj.getObjectByName(name);
+  if (!node) return;
+  node.traverse(function (m) {
+    if (m.isMesh && m.material && m.material.emissive) m.material.emissive.setHex(0x7A5410);
+  });
+}
+function dujMakeViewer(stage, mode) {
+  dujDisposeViewer();
+  var cv = document.createElement('canvas');
+  cv.className = 'duj-cv';
+  cv.style.width = '100%'; cv.style.height = '100%'; cv.style.display = 'block';
+  stage.appendChild(cv);
+  var st = Stage(cv, { fov: 38, shadowSize: 30 });
+  st.applyLight(0);
+  st.auto = false; st.minDist = 3; st.maxDist = 40;
+  st.yaw = -0.5; st.pitch = 0.55; st.dist = 15; st.targetY = 0.5;
+  if (mode === 'section') { st.yaw = 0; st.pitch = 0.38; st.dist = 11; st.targetY = 0.2; }
+  st.resize();
+  var v = { st: st, cv: cv, obj: null, raf: 0, tween: null, particles: [], curves: [], t0: performance.now() };
+  _dujViewer = v;
+  if (mode === 'section') {
+    st.renderer.localClippingEnabled = true;
+    v.plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.2);
+  }
+  function loop() {
+    if (_dujViewer !== v) return;
+    var now = performance.now();
+    if (v.tween) {
+      var k = Math.min(1, (now - v.tween.t0) / 900);
+      var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var a = v.tween.from, b = v.tween.to;
+      st.yaw = a.yaw + (b.yaw - a.yaw) * e;
+      st.pitch = a.pitch + (b.pitch - a.pitch) * e;
+      st.dist = a.dist + (b.dist - a.dist) * e;
+      st.targetY = a.ty + (b.ty - a.ty) * e;
+      if (v.obj) v.obj.position.set(
+        a.px + (b.px - a.px) * e, a.py + (b.py - a.py) * e, a.pz + (b.pz - a.pz) * e);
+      if (k >= 1) v.tween = null;
+    }
+    if (v.particles.length) {
+      var tt = (now - v.t0) / 1000;
+      v.particles.forEach(function (p) {
+        if (!p.mesh.visible) return;
+        var u = (p.off + tt * p.speed) % 1;
+        p.mesh.position.copy(p.curve.getPoint(u));
+      });
+    }
+    st.render();
+    v.raf = requestAnimationFrame(loop);
+  }
+  loop();
+  loadModel('dujiangyan').then(function (scene) {
+    if (_dujViewer !== v) return;
+    var obj = prepModel(scene);
+    obj.scale.setScalar(0.0032);
+    v.obj = obj;
+    st.pivot.add(obj);
+    if (mode === 'section') {
+      obj.position.set(0.8, 0, 2.2);
+      obj.traverse(function (m) {
+        if (m.isMesh && m.material) {
+          if (!m.userData._dujCloned) { m.material = m.material.clone(); m.userData._dujCloned = 1; }
+          m.material.side = THREE.DoubleSide;
+          m.material.clippingPlanes = [v.plane];
+        }
+      });
+      dujHighlight(obj, 'yuzui');
+    }
+    if (mode === 'model') {
+      var mk = function (pts) {
+        return new THREE.CatmullRomCurve3(pts.map(function (p) { return new THREE.Vector3(p[0], p[1], p[2]); }));
+      };
+      var curves = [
+        mk([[-250, 78, -1750], [-248, 78, -1150], [-248, 78, -870]]),
+        mk([[-248, 78, -850], [-70, 78, -640], [90, 78, -330], [190, 78, 10], [300, 78, 340], [720, 78, 510], [1250, 78, 660]]),
+        mk([[-248, 72, -850], [-460, 72, -600], [-560, 72, -180], [-500, 72, 420], [-340, 72, 1150]])
+      ];
+      v.overflow = mk([[-250, 86, -120], [-400, 80, -90], [-560, 72, -60]]);
+      var pgeo = new THREE.SphereGeometry(15, 10, 8);
+      var pmat = new THREE.MeshStandardMaterial({ color: 0xEAF6FF, emissive: 0x2A6A8C, emissiveIntensity: 0.55, roughness: 0.3 });
+      curves.forEach(function (c, ci) {
+        for (var i = 0; i < 11; i++) {
+          var mesh = new THREE.Mesh(pgeo, pmat);
+          obj.add(mesh);
+          v.particles.push({ mesh: mesh, curve: c, off: i / 11, speed: ci === 0 ? 0.10 : 0.075 });
+        }
+      });
+      for (var j = 0; j < 6; j++) {
+        var om = new THREE.Mesh(pgeo, pmat);
+        om.visible = false;
+        obj.add(om);
+        v.particles.push({ mesh: om, curve: v.overflow, off: j / 6, speed: 0.22, overflow: true });
+      }
+      if (v.pendingStep != null) dujGoStep(v, v.pendingStep);
+    }
+    st.dirty = true;
+  }).catch(function () {
+    var ld = stage.querySelector('.d3-load');
+    if (ld) { ld.textContent = '模型加载失败'; ld.style.display = 'flex'; }
+  });
+  return v;
+}
+function dujFly(v, center, dist, yaw, pitch) {
+  var s = 0.0032;
+  v.tween = {
+    t0: performance.now(),
+    from: { yaw: v.st.yaw, pitch: v.st.pitch, dist: v.st.dist, ty: v.st.targetY,
+      px: v.obj ? v.obj.position.x : 0, py: v.obj ? v.obj.position.y : 0, pz: v.obj ? v.obj.position.z : 0 },
+    to: { yaw: yaw, pitch: pitch, dist: dist, ty: Math.max(0.15, center[1] * s),
+      px: -center[0] * s, py: 0, pz: -center[2] * s }
+  };
+}
+function dujGoStep(v, i) {
+  var s = DUJ_STEPS[i];
+  if (!v.obj) { v.pendingStep = i; return; }
+  dujHighlight(v.obj, s[2]);
+  dujFly(v, s[3], s[4], -0.45, 0.52);
+  v.particles.forEach(function (p) { if (p.overflow) p.mesh.visible = (i === 3); });
+}
+function dujModelPanel(stage, v) {
+  var p = dujPanel(stage);
+  var html = '<h4>分步看 · 渠首怎样工作</h4><div class="duj-steps">';
+  DUJ_STEPS.forEach(function (s, i) {
+    html += '<button data-duj-step="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + (i + 1) + ' ' + s[0] + '</button>';
+  });
+  html += '</div><div class="duj-txt">' + DUJ_STEPS[0][1] + '</div>';
+  html += '<div class="duj-think"><b>想一想</b> 都江堰为什么不修一座大坝把水拦住？'
+    + ' <button data-duj-reveal="1">看答案</button><div data-duj-ans="1" style="display:none">岷江水量大、泥沙多，筑坝拦水容易淤积溃决。李冰顺应地势分水、排沙、控量，让工程“无坝引水”，两千多年仍在发挥作用。</div></div>';
+  html += '<div style="margin-top:7px"><b>记一记</b> 前 256 年李冰主持修建；鱼嘴分水、飞沙堰泄洪排沙、宝瓶口引水；成都平原成为“天府之国”。</div>';
+  html += '<div class="duj-bound">还原边界：真实 DEM 地形（垂直夸张 1.6 倍）；工程为放大示意体块，位置为教学定位；水流粒子为示意。</div>';
+  p.innerHTML = html;
+  p.style.display = 'block';
+  p.querySelectorAll('[data-duj-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      p.querySelectorAll('[data-duj-step]').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var i = +b.getAttribute('data-duj-step');
+      p.querySelector('.duj-txt').textContent = DUJ_STEPS[i][1];
+      dujGoStep(v, i);
+    });
+  });
+  var rv = p.querySelector('[data-duj-reveal]');
+  rv.addEventListener('click', function () {
+    p.querySelector('[data-duj-ans]').style.display = 'block';
+    rv.style.display = 'none';
+  });
+  dujGoStep(v, 0);
+}
+function dujSectionPanel(stage, v) {
+  var p = dujPanel(stage);
+  p.innerHTML = '<h4>鱼嘴剖面 · 内江窄深 / 外江宽浅</h4>'
+    + '<div>剖面正对鱼嘴：左侧外江宽而浅、河底高；右侧内江窄而深、河底低。拖动滑块移动剖切面，拖动画布可换角度看切口。</div>'
+    + '<h4>剖切位置</h4><input type="range" data-duj-clip min="-1.6" max="2.6" step="0.05" value="0.2">'
+    + '<h4>水位</h4><div class="duj-steps"><button data-duj-lvl="dry" class="on">枯水期</button><button data-duj-lvl="wet">丰水期</button></div>'
+    + '<div class="duj-txt">枯水期水位低，外江浅滩过水断面小，约六成水走内江深槽，保灌溉。</div>'
+    + '<div class="duj-think"><b>想一想</b> 为什么内江要“窄而深”、外江要“宽而浅”？'
+    + ' <button data-duj-reveal="1">看答案</button><div data-duj-ans="1" style="display:none">深槽在低水位时也能引水；宽浅的外江在高水位时过水能力暴涨，把洪水排走。一深一浅，水量自动调节，就是“四六分水”。</div></div>'
+    + '<div class="duj-bound">还原边界：剖切面为模型几何切面，水位升降为示意；地形垂直夸张 1.6 倍，工程位置为教学定位。</div>';
+  p.style.display = 'block';
+  var clip = p.querySelector('[data-duj-clip]');
+  clip.addEventListener('input', function () { if (v.plane) v.plane.constant = +clip.value; });
+  p.querySelectorAll('[data-duj-lvl]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      p.querySelectorAll('[data-duj-lvl]').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var wet = b.getAttribute('data-duj-lvl') === 'wet';
+      p.querySelector('.duj-txt').textContent = wet
+        ? '丰水期水位抬高，外江宽断面过水能力超过内江，约六成洪水走外江；内江多余的水再漫过飞沙堰泄回外江，并带走泥沙。'
+        : '枯水期水位低，外江浅滩过水断面小，约六成水走内江深槽，保灌溉。';
+      var apply = function () {
+        if (!v.obj) { setTimeout(apply, 200); return; }
+        var ch = v.obj.getObjectByName('channels');
+        if (ch) ch.position.y = wet ? 22 : 0;
+      };
+      apply();
+    });
+  });
+  var rv = p.querySelector('[data-duj-reveal]');
+  rv.addEventListener('click', function () {
+    p.querySelector('[data-duj-ans]').style.display = 'block';
+    rv.style.display = 'none';
+  });
+  [['外江 · 宽浅', '16%', '62%'], ['鱼嘴', '47%', '30%'], ['内江 · 窄深', '66%', '62%']].forEach(function (L) {
+    var el = document.createElement('div');
+    el.className = 'duj-lab';
+    el.textContent = L[0];
+    el.style.left = L[1]; el.style.top = L[2];
+    stage.appendChild(el);
+  });
+}
 openDuj3D = function () {
   _openDuj3DOrig();
   var m = document.getElementById('duj3d');
-  if (!m || m._bkTab) return;
-  m._bkTab = 1;
+  if (!m) return;
+  var stage = m.querySelector('.d3-stage');
   var tabs = m.querySelector('.d3-tabs');
-  var btn = document.createElement('button');
-  btn.textContent = '真实地形';
-  btn.setAttribute('data-t', 'terrain');
-  tabs.appendChild(btn);
-  btn.addEventListener('click', function () {
-    m.querySelectorAll('.d3-tabs button').forEach(function (x) { x.classList.remove('on'); });
-    btn.classList.add('on');
-    var stage = m.querySelector('.d3-stage');
-    stage.querySelectorAll('.d3-photo,.d3-sec,.d3-cap').forEach(function (e) { e.style.display = 'none'; });
-    var old = stage.querySelector('canvas'); if (old) old.remove();
-    if (typeof DUJ3D !== 'undefined' && DUJ3D) { DUJ3D.dispose(); DUJ3D = null; }
-    var cv = document.createElement('canvas');
-    cv.style.width = '100%'; cv.style.height = '100%'; cv.style.display = 'block';
-    stage.appendChild(cv);
+  if (!tabs.querySelector('[data-t="terrain"]')) {
+    var btn = document.createElement('button');
+    btn.textContent = '真实地形';
+    btn.setAttribute('data-t', 'terrain');
+    tabs.appendChild(btn);
+  }
+  dujDisposeViewer();
+  var panel = dujPanel(stage);
+  panel.style.display = 'none';
+  stage.querySelectorAll('.duj-lab').forEach(function (e) { e.remove(); });
+  function show(mode) {
+    m.querySelectorAll('.d3-tabs button').forEach(function (x) {
+      x.classList.toggle('on', x.getAttribute('data-t') === mode);
+    });
+    var photo = stage.querySelector('.d3-photo');
+    var sec = stage.querySelector('.d3-sec');
     var cap = stage.querySelector('.d3-cap');
-    if (cap) {
-      cap.innerHTML = '<b>真实地形</b> 岷江出山口实测地形（垂直夸张 1.6 倍）：鱼嘴分水、金刚堤、飞沙堰泄洪排沙、宝瓶口引水东入成都平原。工程位置为教学定位，非测绘坐标。';
-      cap.style.display = 'block';
+    var hint = m.querySelector('.d3-hint');
+    var load = stage.querySelector('.d3-load');
+    if (sec) sec.style.display = 'none';
+    stage.querySelectorAll('.duj-lab').forEach(function (e) { e.remove(); });
+    dujDisposeViewer();
+    if (typeof DUJ3D !== 'undefined' && DUJ3D) { DUJ3D.dispose(); DUJ3D = null; }
+    if (load) load.style.display = 'none';
+    if (mode === 'photo') {
+      if (photo) photo.style.display = 'flex';
+      if (cap) cap.style.display = 'none';
+      panel.style.display = 'none';
+      if (hint) hint.style.display = 'none';
+      return;
     }
-    var st = Stage(cv, { fov: 38, shadowSize: 30 });
-    st.applyLight(0);
-    st.yaw = -0.5; st.pitch = 0.55; st.dist = 15; st.targetY = 0.6;
-    st.minDist = 4; st.maxDist = 40; st.auto = false;
-    st.resize();
-    var raf = null;
-    (function loop() { st.render(); raf = requestAnimationFrame(loop); })();
-    loadModel('dujiangyan').then(function (scene) {
-      var obj = prepModel(scene);
-      obj.scale.setScalar(0.0032);
-      st.pivot.add(obj);
-      st.dirty = true;
-    }).catch(function () {});
-    btn._stop = function () { if (raf) cancelAnimationFrame(raf); };
+    if (photo) photo.style.display = 'none';
+    if (hint) hint.style.display = '';
+    if (mode === 'terrain') {
+      panel.style.display = 'none';
+      if (cap) { cap.innerHTML = DUJ_CAPS.terrain; cap.style.display = 'block'; }
+      dujMakeViewer(stage, 'terrain');
+    } else if (mode === 'model') {
+      if (cap) cap.style.display = 'none';
+      var v1 = dujMakeViewer(stage, 'model');
+      dujModelPanel(stage, v1);
+    } else if (mode === 'section') {
+      if (cap) cap.style.display = 'none';
+      var v2 = dujMakeViewer(stage, 'section');
+      dujSectionPanel(stage, v2);
+    }
+  }
+  m.querySelectorAll('.d3-tabs button').forEach(function (b) {
+    b.onclick = function () { show(b.getAttribute('data-t')); };
   });
+  show('photo');
+};
+closeDuj3D = function () {
+  dujDisposeViewer();
+  _closeDuj3DOrig();
 };
 
 </script>
