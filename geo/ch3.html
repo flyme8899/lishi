@@ -551,6 +551,85 @@ body.nokp .kp{display:none;}
 .facts.most2 li>b{display:block;font-size:12.5px;line-height:1.35;}
 .facts.most2 li{font-size:11.5px;line-height:1.45;}
 
+
+/* mobile-768: 手机适配（桌面不变） */
+@media (max-width:768px){
+  html,body{height:auto;overflow-x:clip;-webkit-text-size-adjust:100%}
+  body{overflow-y:auto;font-size:15px}
+  img,svg,video{max-width:100%}
+  canvas{touch-action:none;max-width:100%}
+  .app{height:auto;min-height:100dvh}
+  .nav{height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding:8px 12px;position:sticky;top:0}
+  .brand h1{display:block;font-size:15px}
+  .tabs{order:3;flex:1 1 100%;margin:0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;min-height:44px;padding:10px 13px;font-size:13.5px}
+  .nav .pager{margin-left:auto}
+  .nav .pager button{min-width:44px;min-height:44px;width:auto;height:auto;font-size:16px}
+  .nav .pager #kp-toggle{height:44px;padding:0 14px;font-size:13.5px;line-height:1}
+  main.pages,.pages{overflow:visible;flex:none;min-height:0}
+  .page{position:relative;inset:auto}
+  .page.on{display:flex;flex-direction:column}
+  #p0 .left{width:100% !important;flex:none;padding:28px 20px 10px;gap:14px}
+  #p0 h2{font-size:36px;line-height:1.2}
+  #p0 .sub{font-size:14.5px;line-height:1.7}
+  #p0 .nums{flex-wrap:wrap;gap:16px 24px}
+  #p0 .chips{grid-template-columns:1fr !important;max-width:none;width:100%}
+  #p0 .chips button{min-height:50px;padding:13px 15px;font-size:14.5px;white-space:normal;line-height:1.45}
+  #p0 .right{width:100% !important;height:320px;flex:none;position:relative}
+  #p0 .hintline{position:static;padding:0 20px 20px}
+  .bar{padding:14px 16px 8px;gap:8px}
+  .bar h2{font-size:18px}
+  .bar .desc{font-size:13.5px;line-height:1.6;flex:1 1 100%}
+  .bar .acts{margin-left:0;flex-wrap:wrap}
+  .grid{grid-template-columns:1fr !important;grid-template-rows:auto !important;grid-template-areas:none !important;padding:0 12px 14px;flex:none;gap:12px}
+  .grid>*{min-width:0}
+  .card{overflow:visible;padding:14px 12px}
+  .side,.right,#p1 .right,#p2 .right,#p3 .right,#p4 .right,#p5 .right{overflow:visible !important;min-height:0 !important;max-height:none !important}
+  .card-h h3{font-size:17px;line-height:1.45}
+  .card-h h3 small{display:block;margin:3px 0 0;font-size:13px}
+  .view{flex:none;height:min(62vh,520px);min-height:320px}
+  .view.mini{height:190px;min-height:190px}
+  #ct-view,#pf-view{height:auto;min-height:0}
+  .ct-stage{position:relative;inset:auto;flex-direction:column}
+  .ct-3d,.ct-flat{flex:none;width:100%;height:320px;min-height:320px;border-left:0}
+  .ct-flat{border-top:1px solid #D8E6EE}
+  .pf-chart{height:260px}
+  .view:has(>.dio){display:flex;flex-direction:column;height:auto;min-height:0}
+  .dio{flex:none;width:100%;height:300px;min-height:300px}
+  .cvp{flex-direction:column}
+  .cvp-p{flex:1 1 0;min-height:0;width:100%}
+  .view:has(.ev-set){height:auto;min-height:0}
+  .ev-set{position:relative;inset:auto;grid-template-columns:1fr !important;grid-template-rows:auto !important}
+  .ev-card{min-height:230px}
+  .map-stack{max-height:none}
+  button,.pill{min-height:44px}
+  .pill{padding:10px 14px;font-size:13.5px;white-space:normal}
+  .seg{flex-wrap:wrap}
+  .seg button{flex:1 1 auto;min-height:44px;padding:10px 12px;font-size:13.5px}
+  .g3-steps,.ct-steps{flex-wrap:wrap}
+  .g3-steps button,.ct-steps button{flex:1 1 30%;min-height:48px;font-size:13.5px}
+  .slider{flex-wrap:wrap;min-height:56px;padding:8px 12px;font-size:14px}
+  .slider input[type=range]{width:auto;flex:1;min-width:150px;height:44px}
+  input[type=range]{height:44px;min-width:140px}
+  .rel-ctl input[type=range]{flex:1;width:auto}
+  .ct-ctl .wl{min-height:48px;flex-wrap:wrap}
+  .note,.facts li,.steps3 li,.steps4 li,.parts li,.life-list div{font-size:13.5px !important;line-height:1.7}
+  .side .facts.rows li{white-space:normal}
+  .q-opts,.quiz .opts,.shape-steps,.cl-tips,.facts.most2{grid-template-columns:1fr !important}
+  #cl-legend{grid-template-columns:repeat(2,1fr) !important}
+  .kp{flex-direction:column;margin:4px 12px 14px}
+  .kp-h{width:auto;padding:8px}
+  .kp ul{flex-direction:column}
+  .kp li{min-height:48px;font-size:13.5px;line-height:1.65}
+  #p5 .body{padding:0 12px 14px}
+  .quiz-wrap{padding:16px 14px}
+  .q-opt{min-height:52px;font-size:15px}
+  .heat-chart{width:min(232px,calc(100% - 24px))}
+  .gl-bands,.rel-ctl,.dio-gauge,.heat-chart{max-width:calc(100% - 16px)}
+  table{display:block;max-width:100%;overflow-x:auto}
+}
+
 </style>
 </head>
 <body>
@@ -2563,5 +2642,43 @@ var S2 = (function () {
 })();
 
 </script>
+
+<script>
+/* mobile-768: 双指捏合 -> wheel 缩放（仅 touch、仅 canvas；单指旋转走原 pointer 逻辑） */
+(function(){
+  var pts=new Map(), pinching=false, lastDist=0, acc=0, lastT=0, cv=null;
+  function dist(){var a=[...pts.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);}
+  document.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='touch'||!e.target||e.target.tagName!=='CANVAS')return;
+    if(cv&&cv!==e.target)return;
+    cv=e.target;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){pinching=true;lastDist=dist();acc=0;e.stopPropagation();e.preventDefault();}
+    else if(pinching){e.stopPropagation();e.preventDefault();}
+  },true);
+  document.addEventListener('pointermove',function(e){
+    if(!pts.has(e.pointerId))return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(!pinching)return;
+    e.stopPropagation();e.preventDefault();
+    if(pts.size>=2){
+      var d=dist();acc+=lastDist-d;lastDist=d;
+      var now=Date.now();
+      if(Math.abs(acc)>10&&now-lastT>50){
+        cv.dispatchEvent(new WheelEvent('wheel',{deltaY:acc>0?100:-100,bubbles:true,cancelable:true}));
+        acc=0;lastT=now;
+      }
+    }
+  },true);
+  function end(e){
+    if(!pts.has(e.pointerId))return;
+    if(pinching){e.stopPropagation();}
+    pts.delete(e.pointerId);
+    if(pts.size===0){pinching=false;cv=null;acc=0;}
+  }
+  document.addEventListener('pointerup',end,true);
+  document.addEventListener('pointercancel',end,true);
+})();
+</script>
+
 </body>
 </html>

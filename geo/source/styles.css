@@ -71,3 +71,36 @@ ul.pts li b { color: #1F6E96; }
 .key { background: #F4FBF7; border: 1px dashed #A8CCB2; border-radius: 10px; padding: 10px 13px;
   font-size: 12.6px; line-height: 1.8; color: #2E5A45; }
 .key b { color: #2C6B45; }
+
+/* mobile-768: 手机适配（桌面不变） */
+@media (max-width:768px){
+  html,body{overflow-x:clip;-webkit-text-size-adjust:100%}
+  body{font-size:15px}
+  img,svg,canvas,video{max-width:100%}
+  canvas{touch-action:none}
+  .wrap{padding:14px 14px 22px}
+  .top{flex-wrap:wrap;gap:8px}
+  h1{font-size:20px;line-height:1.35}
+  h1 small{display:block;margin:4px 0 0;font-size:13px}
+  .pages{gap:8px}
+  .pages button{min-height:44px;padding:10px 14px;font-size:14px}
+  .card{padding:16px 14px;min-height:0}
+  .card-h{flex-wrap:wrap}
+  .card-h h2{font-size:18px;line-height:1.4}
+  .sub{font-size:14px;line-height:1.75}
+  .grid2,.grid3{grid-template-columns:1fr !important}
+  .grid2>*,.grid3>*{min-width:0}
+  .figbox{padding:8px}
+  .block p,ul.pts li,.step p{font-size:14px;line-height:1.8}
+  .block b{font-size:14.5px}
+  .q p{font-size:15px;line-height:1.6}
+  .opts{gap:9px}
+  .opts button{min-height:48px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+  .exp{font-size:13.5px;line-height:1.7}
+  .key{font-size:14px;line-height:1.8}
+  .nav{gap:10px}
+  .nav button{min-height:48px;min-width:104px;padding:10px 16px;font-size:14.5px}
+  button,input,select,textarea{font-size:16px}
+  input[type=range]{height:44px;min-width:140px;flex:1}
+  table{display:block;max-width:100%;overflow-x:auto}
+}

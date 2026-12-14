@@ -43,6 +43,11 @@ idx = ['<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">',
        'td a{color:#1F6E96;text-decoration:none;font-weight:600}',
        'td a:hover{text-decoration:underline}',
        '.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:#EAF4FA;color:#1F6E96;margin-right:6px}',
+       # mobile-768: 手机适配（桌面不变）
+       '@media (max-width:768px){html,body{overflow-x:clip;-webkit-text-size-adjust:100%}'
+       '.wrap{padding:18px 14px 28px}h1{font-size:20px;line-height:1.4}p.sub{font-size:13.5px;line-height:1.7}'
+       'table{display:block;overflow-x:auto;max-width:100%}th,td{padding:10px;font-size:13.5px;white-space:nowrap}'
+       'td a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}}',
        '</style></head><body><div class="wrap">',
        '<h1>七年级上册 · 单课教学课件</h1>',
        '<p class="sub">每节一个独立课件，六页结构：导入 · 新知 · 读图 · 活动 · 小结 · 检测。共 ' + str(len(lessons)) + ' 节。</p>',
