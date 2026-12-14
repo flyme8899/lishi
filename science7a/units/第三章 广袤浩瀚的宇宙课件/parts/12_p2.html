@@ -1,0 +1,80 @@
+      <!-- ================= 地球的大小与地球仪 ================= -->
+      <section class="page" id="p2">
+        <style>
+          #p2 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+          #p2 .nums div{border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:9px 12px;}
+          #p2 .nums i{font-style:normal;display:block;font-size:13.2px;color:var(--c-ink3);}
+          #p2 .nums b{display:block;font-family:var(--num);font-size:23px;color:var(--c-teal);line-height:1.25;}
+          #p2 .nums b small{font-family:var(--font-sans);font-size:13px;color:var(--c-ink2);font-weight:600;}
+          #p2-calc{border:1px solid #BFDCE3;border-radius:13px;background:#F4FBFD;padding:10px 13px;}
+          #p2-calc .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+          #p2-calc .f{font-size:14.6px;color:var(--c-ink2);}
+          #p2-calc .big{font-family:var(--num);font-size:26px;color:#0B5A68;font-weight:800;}
+          #p2-calc b{font-size:15.4px;color:#0B5A68;}
+          #p2-info{border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:10px 13px;display:flex;gap:10px;align-items:baseline;}
+          #p2-info b{font-size:16.4px;color:var(--c-teal);flex:none;}
+          #p2-info span{font-size:14.6px;line-height:1.6;color:var(--c-ink2);}
+          #p2 .lite{font-size:13.6px;line-height:1.75;color:var(--c-ink2);}
+          #p2 .lite em{font-style:normal;font-family:var(--num);color:#0B5A68;font-weight:700;}
+          #p2 .stage{background:radial-gradient(118% 92% at 50% 16%,#FBF6EC 0%,#F2E7D6 52%,#E3D2B7 100%);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>地球的大小与地球仪</h2>
+          <span class="desc">两极稍扁、赤道略鼓；用经纬网给地面上任何一点定位</span>
+          <div class="acts"><span class="chip">第 1 节 · 二、三</span><span class="chip accent" id="p2-tag">纬线与纬度</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.1fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>地球仪上的经纬网</h3><span class="sub">拖动旋转 · 点球面读经纬度</span></div>
+            <div class="stage" style="padding:2px 8px 0;"><canvas id="p2-c3d"></canvas></div>
+            <div style="padding:0 14px 8px;"><div id="p2-info"><b>赤道</b><span>与南、北两极距离相等的大圆，纬度 0°，是南、北半球的分界线。</span></div></div>
+            <div class="foot">地轴倾斜 66.5°（与水平面），与地表交于北极 N 和南极 S。南北半球以赤道分界，东西半球以 20°W 与 160°E 经线圈分界。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>地球有多大</h3><span class="sub">记住三个数</span></div>
+            <div class="card-body" style="gap:10px;">
+              <div class="nums">
+                <div><i>赤道半径</i><b>6378<small> km</small></b></div>
+                <div><i>两极半径</i><b>6357<small> km</small></b></div>
+                <div><i>赤道周长</i><b>4×10⁴<small> km</small></b></div>
+              </div>
+              <div id="p2-calc">
+                <div class="row" style="justify-content:space-between;">
+                  <b>沿赤道手拉手，需要多少人？</b>
+                  <span class="f">平均臂展</span>
+                </div>
+                <div class="row" style="margin-top:6px;">
+                  <div class="seg" id="p2-arm" style="padding:3px;">
+                    <button data-v="1.2">1.2 m</button>
+                    <button data-v="1.5" class="on">1.5 m</button>
+                    <button data-v="1.8">1.8 m</button>
+                  </div>
+                  <span class="f">≈</span>
+                  <span class="big" id="p2-people">2670 万</span>
+                  <span class="f">人</span>
+                </div>
+                <div class="lite" style="margin-top:6px;">赤道周长 4×10⁴ km ÷ 1.5 m ≈ 2.67×10⁷ 人。按全国 14 亿人计算，约 <em>2%</em> 的人手拉手就能绕一圈。</div>
+              </div>
+              <div style="border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:10px 13px;">
+                <b style="font-size:16px;color:var(--c-teal);">科学记数法</b>
+                <div class="lite" style="margin-top:4px;">把一个数写成 <em>a×10ⁿ</em> 的形式，其中 1≤a&lt;10。<br>
+                  40000 km ＝ <em>4×10⁴</em> km；0.000022 m ＝ <em>2.2×10⁻⁵</em> m。</div>
+              </div>
+              <div style="border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:10px 13px;">
+                <b style="font-size:16px;color:var(--c-teal);">埃拉托色尼的算法</b>
+                <div class="lite" style="margin-top:4px;">塞尼城夏至正午阳光直射井底，亚历山大同一时刻杆影夹角为圆周的 1/50。
+                  两地相距约 800 km，所以地球周长 ≈ 800×50 ＝ <em>4×10⁴</em> km。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p2-hint">点球面读经纬度；橙线是回归线，紫线是极圈</div>
+          <div class="seg" id="p2-mode"><span class="lb">看哪层</span>
+            <button data-v="lat" class="on">纬线</button><button data-v="lon">经线</button><button data-v="grid">经纬网</button></div>
+          <div class="seg" id="p2-hemi"><span class="lb">半球</span>
+            <button data-v="all" class="on">全部</button><button data-v="north">北</button><button data-v="south">南</button><button data-v="east">东</button><button data-v="west">西</button></div>
+          <button class="btn" id="p2-term">晨昏线</button>
+          <button class="btn" id="p2-mark">标出北京</button>
+        </div>
+      </section>

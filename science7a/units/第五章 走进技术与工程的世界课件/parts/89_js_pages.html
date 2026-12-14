@@ -1,0 +1,349 @@
+<script>
+/* ============================================================
+   第五章 页面脚本：时代长廊 / 三者关系 / 工程领域 / 办公椅 / 三球 / 都江堰 / 练习 / 测验
+   ============================================================ */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- P1 四个时代 ---------------- */
+  var era = 0;
+  function setEra(i) {
+    era = i;
+    $$('#p1 .era-tab').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    $$('#p1 .era-body').forEach(function (b, k) { b.classList.toggle('on', k === i); });
+  }
+  window.drawP1 = function () { setEra(era); };
+
+  /* ---------------- P2 三者关系 ---------------- */
+  var CAP = {
+    sci: '<b>科学：</b>研究“为什么”和“有什么规律”。科学家研究风是怎样形成的、光在光纤中怎样传播，得到的是可以反复验证的<b>知识</b>。',
+    tec: '<b>技术：</b>研究“用什么办法”。工程师与技师把科学原理变成材料、工艺、工具和操作方法，核心是<b>发明</b>。',
+    eng: '<b>工程：</b>研究“怎样造出来、造得可靠”。运用科学原理与技术手段，建造出真实可用的人工物，核心是<b>建造</b>。'
+  };
+  var p2k = 'sci';
+  function setP2(k) {
+    p2k = k;
+    $$('#p2 .node').forEach(function (g) {
+      var on = g.dataset.k === k;
+      var r = g.querySelector('rect.body');
+      var base = g.dataset.k === 'sci' ? '#1D4F7E' : (g.dataset.k === 'tec' ? '#0B5866' : '#8A5A12');
+      if (r) { r.setAttribute('stroke-width', on ? 5 : 2); r.setAttribute('stroke', on ? '#FFD98A' : base); }
+    });
+    if ($('#p2cap')) $('#p2cap').innerHTML = CAP[k] || CAP.sci;
+  }
+  window.drawP2 = function () { setP2(p2k); };
+
+  /* ---------------- P3 工程领域 ---------------- */
+  var FIELDS = [
+    { n: '制造工程', task: '把原材料变成可以使用的产品，并保证质量稳定、成本可控。', cs: '汽车整车生产线、芯片制造厂、家电工厂', sci: '材料力学、半导体物理、机械设计', mix: '材料工程、动力和能源工程、环境工程', eg: '一台汽车有上万个零件，要在一条生产线上按节拍装配出来——这就是制造工程要解决的问题。' },
+    { n: '建筑工程', task: '建造房屋、桥梁、隧道、大坝等各类建筑物，保证安全、适用、耐久。', cs: '国家体育场、港珠澳大桥、城市地铁车站', sci: '结构力学、岩土力学、建筑材料', mix: '结构工程、材料工程、交通运输工程', eg: '超高层建筑要同时抵抗自重、风载与地震，靠的是结构体系与材料强度的精确计算。' },
+    { n: '环境工程', task: '治理水、气、固废污染，保障供水安全，修复受损生态。', cs: '污水处理厂、垃圾焚烧发电厂、黑臭水体治理', sci: '化学、微生物学、流体力学', mix: '化学工程、生物工程、水利工程', eg: '一座污水处理厂要让微生物“吃掉”水中的有机物，再沉淀、消毒，出水才能达标排放。' },
+    { n: '交通运输工程', task: '建设并组织公路、铁路、航道、机场与城市交通系统，让人和货高效流动。', cs: '高速铁路网、城市轨道交通、跨海通道', sci: '运筹学、流体力学、轨道工程', mix: '建筑工程、通信工程、动力和能源工程', eg: '一条高铁线路要同时解决线形、路基沉降、隧道通风与信号控制，任何一环都不能短板。' },
+    { n: '动力和能源工程', task: '把自然界的能量转换为电能并输送出去，发展清洁能源。', cs: '三峡水电站、风电场、特高压输电线路', sci: '电磁学、热力学、流体力学', mix: '建筑、材料、环境工程', eg: '电发出来还要送得走：特高压把西部的水电送到东部，靠的是电压等级与绝缘技术。' },
+    { n: '通信工程', task: '让信息可靠、快速地传到远方，建设网络与终端。', cs: '光纤骨干网、5G 移动通信、北斗卫星导航', sci: '电磁波理论、信息论、光电子学', mix: '光电子、材料、航天工程', eg: '一部手机能视频通话，背后是无线接入、光纤传输、交换路由一整套系统的配合。' },
+    { n: '生物医学工程', task: '研制医疗器械、人工器官与影像设备，服务于诊断与治疗。', cs: 'CT 与核磁共振、内窥镜、人工关节、可穿戴监测', sci: '生理学、材料学、信号处理', mix: '材料、通信、制造工程', eg: 'CT 把穿过人体的 X 射线变成断层图像，需要物理成像与算法重建两方面的技术。' },
+    { n: '水利工程', task: '防洪、灌溉、发电、调水，协调人与水的关系。', cs: '都江堰、三峡水利枢纽、南水北调', sci: '水力学、泥沙运动、水文预报', mix: '环境、建筑、交通运输工程', eg: '都江堰不建高坝，只用鱼嘴、飞沙堰、宝瓶口三件工程，就实现了分水、泄洪与排沙。' },
+    { n: '材料工程', task: '研发与制备新材料，为其他工程提供“物质基础”。', cs: '碳纤维复合材料、硅片与光刻胶、高温合金', sci: '固体物理、化学、冶金学', mix: '制造、建筑、航天工程', eg: '同样一块机翼，换成碳纤维复合材料后更轻更强——材料一升级，整机性能随之改变。' },
+    { n: '航天工程', task: '研制运载火箭、卫星、空间站与深空探测器，把人和设备送入太空。', cs: '长征系列火箭、中国空间站、天问一号', sci: '空气动力学、轨道力学、控制理论', mix: '动力、通信、材料工程', eg: '火箭每一级的质量都要斤斤计较：多一公斤载荷，就少一公斤推进剂。' },
+    { n: '食品工程', task: '把农产品加工成安全、营养、耐储存的食品，并保证规模化生产的稳定。', cs: '乳品加工生产线、冷链物流、食品检测实验室', sci: '食品化学、微生物学、传热传质', mix: '生物、化学、制造工程', eg: '一盒牛奶从牧场到餐桌，要靠杀菌工艺与全程冷链，任何一段断链都会影响安全。' }
+  ];
+  var p3i = 0;
+  function setP3(i) {
+    p3i = i;
+    $$('#p3 .tile').forEach(function (b) { if (b.dataset.f !== undefined) b.classList.toggle('on', +b.dataset.f === i); });
+    var f = FIELDS[i];
+    $('#p3name').textContent = f.n;
+    $('#p3idx').textContent = ('0' + (i + 1)).slice(-2) + ' / 11';
+    $('#p3task').textContent = f.task;
+    $('#p3case').textContent = f.cs;
+    $('#p3sci').textContent = f.sci;
+    if ($('#p3mix') && f.mix) $('#p3mix').textContent = f.mix;
+    $('#p3eg').textContent = f.eg;
+  }
+  window.drawP3 = function () { setP3(p3i); };
+
+  /* ---------------- P4 办公椅 + 六步 ---------------- */
+  var p4api = null, p4phase = 0, p4h = 500, p4a = 12, p4strong = false;
+  var STEPS = [
+    { t: '明确问题', p: '先弄清“为谁解决什么问题”。办公椅的需求被翻译成四组指标：座面高度 450～550 mm 可调、靠背倾角 0°～30°、网布透气、最大荷载 150 kg。' },
+    { t: '设计方案', p: '先做概念设计：画出几种草图（四腿还是五星脚、网布还是海绵），比较优缺点；再做具体设计：定尺寸、选材料、画结构图。' },
+    { t: '实施计划', p: '把设计变成工序：先做五星脚与气压棒，再做座面、靠背与扶手，最后总装；同时备齐钢管、网布、螺钉与量具。' },
+    { t: '检验作品', p: '按指标逐项测：量高度与倾角范围、按 150 kg 逐级加载测座面下沉、侧向推一推看是否倾覆、请人试坐评舒适性。' },
+    { t: '改进完善', p: '第一次测试发现承重不足：钢管壁厚偏小、焊缝应力集中。改用加强钢管并加筋板，重新测试直至下沉量≤5 mm。' },
+    { t: '发布成果', p: '整理图纸、工艺与检测报告，交给供应商批量生产，经经销商推广销售；把用户反馈收集起来，进入下一轮改进。' }
+  ];
+  var NODE_FILL = ['#0E6E7E', '#0E6E7E', '#0E6E7E', '#0E6E7E', '#0E6E7E', '#0E6E7E'];
+  function setStep(i) {
+    stepIdx = i;
+    if (p4api) p4api.setState({ step: i });
+    $$('#p4cyc circle.node').forEach(function (c, k) {
+      c.setAttribute('fill', k === i ? '#B97213' : NODE_FILL[k]);
+      c.setAttribute('r', k === i ? 30 : 27);
+    });
+    var s = STEPS[i];
+    $('#p4step').innerHTML = '<div class="tt"><i>' + (i + 1) + '</i>' + s.t + '</div><p>' + s.p + '</p>';
+  }
+  window.drawP4 = function () {
+    if (!p4api && window.Chair3D) p4api = Chair3D.boot(document.getElementById('c4_chair'));
+    if (p4api) { p4api.resize(); p4api.setState({ h: p4h, tilt: p4a, strong: p4strong, step: stepIdx }); }
+    setStep(stepIdx);
+  };
+  var stepIdx = 0;
+
+  window.P4HOOKS = {
+    badge: function (h, a, load) {
+      var b1 = $('#p4b1'), b2 = $('#p4b2'), b3 = $('#p4b3');
+      if (b1 && b1.textContent != h) b1.textContent = h;
+      if (b2 && b2.textContent != a) b2.textContent = a;
+      if (b3 && b3.textContent != load) b3.textContent = load;
+    },
+    verdict: function (ok, mm) {
+      var v = $('#p4v'), btn = $('#p4test');
+      if (ok) {
+        p4phase = 2;
+        v.className = 'verdict ok';
+        v.innerHTML = '150 kg 加载：座面下沉 <b>' + mm.toFixed(1) + ' mm</b>（允许 5 mm），倾角锁定正常、无倾覆 —— <b>检验通过</b>，可以进入“发布成果”。';
+        btn.textContent = '再测一次';
+      } else {
+        p4phase = 1;
+        v.className = 'verdict bad';
+        v.innerHTML = '150 kg 加载：座面下沉 <b>' + mm.toFixed(1) + ' mm</b>，超过允许的 5 mm —— <b>承重不足</b>。原因：钢管壁厚偏小。回到设计，改用加强钢管后再测。';
+        btn.textContent = '改用加强钢管再测';
+      }
+      btn.disabled = false;
+    }
+  };
+
+  /* ---------------- P5 三球 ---------------- */
+  var p5api = null, p5t = 0.9, p5mode = '', p5tilt = 5.1;
+  window.P5HOOKS = {
+    badge: function (t) {
+      var b1 = $('#p5b1'), b2 = $('#p5b2'), sl = $('#p5t'), tv = $('#p5tv');
+      if (b1) b1.textContent = (t / 12).toFixed(2);
+      if (b2) b2.textContent = t.toFixed(2);
+      if (sl && document.activeElement !== sl) sl.value = t.toFixed(2);
+      if (tv) tv.textContent = t.toFixed(1) + ' 月';
+    }
+  };
+  window.drawP5 = function () {
+    if (!p5api && window.Sanqiu3D) p5api = Sanqiu3D.boot(document.getElementById('c5_sanqiu'));
+    if (p5api) { p5api.resize(); p5api.setState({ t: p5t, mode: p5mode, tilt: p5tilt }); }
+  };
+  var NOTE0 = '模型里，太阳固定在中心（LED 灯），地球带着月球绕太阳转。真实比例无法搬进教室，所以模型只保留<b>相对位置与运动关系</b>——这正是它能解释日食月食的原因。';
+  var NOTE_S = '<b>日食</b>：月球正好走到太阳与地球之间，月球的影子落到地球上。地球上只有处在影子里的地区，才能看到太阳被遮住。';
+  var NOTE_L = '<b>月食</b>：地球走到太阳与月球之间，月球进入地球的影子。因为地球比月球大得多，月食发生时月球会被整块影子遮住，呈暗铜色。';
+
+  /* ---------------- P6 都江堰 ---------------- */
+  var p6api = null, p6wet = false, p6focus = 'yuzui';
+  var WORKS = {
+    yuzui: '<p><span class="tag">做什么</span><b>鱼嘴</b>位于岷江出山口的江心，把一条江分成两条：西边是<b>外江</b>（岷江正流），东边是<b>内江</b>（引水渠）。</p>'
+        + '<p><span class="tag">为什么能分</span>内江窄而深、外江宽而浅。枯水期水位低，水往深处走，六成入内江；丰水期水位高，水漫过宽浅的外江，六成走外江。</p>'
+        + '<p><span class="tag">怎样配合</span>鱼嘴分好水，飞沙堰在丰水期把多余的水与泥沙泄回外江，宝瓶口再把进成都平原的水量卡住。</p>',
+    feisha: '<p><span class="tag">做什么</span><b>飞沙堰</b>是内江右岸一段低矮的溢洪道，堰顶比内江正常水位高一点，不是闸门，没有一件可动部件。</p>'
+        + '<p><span class="tag">为什么能排沙</span>内江水流到堰前会形成回旋，泥沙被甩向外江一侧；水位一高，水连沙一起漫过低堰，泄入外江。</p>'
+        + '<p><span class="tag">怎样配合</span>它把鱼嘴多引进来的水退回去，把宝瓶口“吃不下”的水排掉，是整套系统的安全阀。</p>',
+    baoping: '<p><span class="tag">做什么</span><b>宝瓶口</b>是人工在玉垒山凿开的窄口，宽约 20 米，形似瓶口，是内江进入成都平原的唯一通道。</p>'
+        + '<p><span class="tag">为什么能限流</span>口子宽度固定，水位再高，单位时间能通过的水量也有限，像一道天然的“限流阀”。</p>'
+        + '<p><span class="tag">怎样配合</span>宝瓶口“吃不下”的水，会抬高内江水位，从飞沙堰溢回外江；三者一进一退，系统自己平衡。</p>'
+  };
+  var P6HINT = {
+    yuzui: ['枯水期：水位低，水往深处走，六成入内江保灌溉', '丰水期：水位高，水漫宽浅的外江，六成走外江'],
+    feisha: ['枯水期：水位低于堰顶，水继续走内江，泥沙在堰前回旋', '丰水期：水漫过堰顶，泄洪并把泥沙一起带回外江'],
+    baoping: ['枯水期：来水不多，窄口足以通过，六成水进成都平原', '丰水期：口宽固定，多余的水卡在口前，抬高水位再溢走']
+  };
+  function p6hint() {
+    if ($('#p6hint')) $('#p6hint').textContent = P6HINT[p6focus][p6wet ? 1 : 0];
+  }
+  function p6badge(on) {
+    var cv = $('#c6_dj');
+    if (!cv) return;
+    var el = cv.parentNode.querySelector('.badge3d');
+    if (!el) return;
+    el.style.transition = 'opacity .25s';
+    el.style.opacity = on ? '' : '0';
+  }
+  function paintWork(w) {
+    $$('#p6wk button').forEach(function (b) { b.classList.toggle('on', b.dataset.w === w); });
+    if ($('#p6det')) $('#p6det').innerHTML = WORKS[w];
+  }
+  function setWork(w) {
+    p6focus = w;
+    p6hint(); paintWork(w); p6badge(false);
+    if (p6api) p6api.setState({ focus: w, zoom: true });
+  }
+  window.drawP6 = function () {
+    if (!p6api && window.Dujiang3D) p6api = Dujiang3D.boot(document.getElementById('c6_dj'));
+    if (p6api) { p6api.resize(); p6api.setState({ wet: p6wet, focus: p6focus }); }
+    setWork(p6focus);
+  };
+  function setWet(v) {
+    p6wet = !!v;
+    $$('#p6seg button').forEach(function (b) { b.classList.toggle('on', (+b.dataset.v === (p6wet ? 1 : 0))); });
+    $('#p6mode').textContent = p6wet ? '丰水期' : '枯水期';
+    $('#p6ratio').textContent = p6wet ? '内江约四成 · 外江约六成' : '内江约六成 · 外江约四成';
+    p6hint();
+    if (p6api) p6api.setState({ wet: p6wet });
+  }
+
+  /* ---------------- P8 学习评价 ---------------- */
+  var QUIZ = [
+    { q: '下列活动属于“工程”的是', o: ['研究光的传播规律', '发明一种新型电池材料', '建造一座跨海大桥', '提出板块构造学说'], a: 2, e: '建造大桥是运用科学原理与技术手段建造人工物，属于工程；研究规律属于科学，发明材料属于技术。' },
+    { q: '技术的核心是', o: ['发现', '发明', '建造', '预测'], a: 1, e: '科学的核心是发现，技术的核心是发明，工程的核心是建造。' },
+    { q: '关于科学、技术、工程的关系，正确的是', o: ['三者互不相关', '科学为技术提供原理，技术为工程提供手段', '工程只需动手，不必依靠科学', '技术一定先于科学出现'], a: 1, e: '科学提供原理，技术提供手段，工程提供问题与工具，三者相互促进。' },
+    { q: '下列不属于教材所列工程领域的是', o: ['水利工程', '航天工程', '数学工程', '生物医学工程'], a: 2, e: '教材列出制造、建筑、环境、交通运输、动力和能源、通信、生物医学、水利、材料、航天、食品共 11 个领域，没有“数学工程”。' },
+    { q: '工程设计过程的第一步是', o: ['设计方案', '明确问题', '检验作品', '发布成果'], a: 1, e: '先明确问题：弄清为谁解决什么问题，并把需求写成可测量的指标，之后才好设计方案。' },
+    { q: '办公椅要求“最大荷载 150 kg、下沉不超过 5 mm”，这属于', o: ['设计方案', '验收指标', '制作工艺', '发布成果'], a: 1, e: '这是可以用仪器测量的验收指标；有了指标，检验作品时才能判断合格与否。' },
+    { q: '三球模型中，地球绕太阳 1 圈时，月球绕地球约', o: ['1 圈', '12 圈', '29 圈', '365 圈'], a: 1, e: '一年约 12 个月，月球每月绕地球一圈，所以地球公转 1 圈时月球绕地约 12 圈，模型用齿轮或皮带实现 12∶1。' },
+    { q: '都江堰枯水期，内江与外江的水量大约是', o: ['4∶6', '6∶4', '8∶2', '5∶5'], a: 1, e: '内江窄而深、外江宽而浅：枯水期六成水入内江保灌溉，丰水期反过来，六成水经外江排走。' }
+  ];
+  var answered = {}, score = 0;
+  function renderQuiz() {
+    var box = $('#p8-list'); if (!box) return;
+    box.innerHTML = '';
+    QUIZ.forEach(function (item, qi) {
+      var d = document.createElement('div');
+      d.className = 'q'; d.dataset.i = qi;
+      var h = '<div class="qt"><i>' + (qi + 1) + '.</i>' + item.q + '</div><div class="ops">';
+      item.o.forEach(function (op, oi) { h += '<button data-o="' + oi + '">' + 'ABCD'[oi] + '．' + op + '</button>'; });
+      h += '</div><div class="hint">点选一个选项，即时判对错并显示解析</div><div class="ex">' + item.e + '</div>';
+      d.innerHTML = h;
+      box.appendChild(d);
+      $$('.ops button', d).forEach(function (b) { b.addEventListener('click', function () { answer(qi, +b.dataset.o); }); });
+    });
+    updateScore();
+  }
+  function answer(qi, oi) {
+    if (answered[qi] !== undefined) return;
+    answered[qi] = oi;
+    var d = $('#p8-list .q[data-i="' + qi + '"]'), item = QUIZ[qi];
+    $$('.ops button', d).forEach(function (b, i) {
+      if (i === item.a) b.classList.add('ok');
+      else if (i === oi) b.classList.add('no');
+    });
+    $('.ex', d).classList.add('on');
+    d.classList.add('done');
+    if (oi === item.a) score++;
+    updateScore();
+  }
+  function updateScore() {
+    if ($('#p8-done')) $('#p8-done').textContent = Object.keys(answered).length;
+    if ($('#p8-score')) $('#p8-score').textContent = score;
+  }
+  window.drawP8 = function () { };
+
+  /* ---------------- P7 ---------------- */
+  window.drawP7 = function () { };
+
+  /* ============================================================
+     事件绑定
+     ============================================================ */
+  window.bindAllPages = function () {
+    /* P1 */
+    $$('#p1 .era-tab').forEach(function (b) {
+      b.addEventListener('click', function () { setEra(+b.dataset.era); });
+    });
+
+    /* P2 */
+    $$('#p2 .node').forEach(function (g) {
+      g.addEventListener('click', function () { setP2(g.dataset.k); });
+    });
+
+    /* P3 */
+    $$('#p3 .tile').forEach(function (b) {
+      if (b.dataset.f === undefined) return;
+      b.addEventListener('click', function () { setP3(+b.dataset.f); });
+    });
+
+    /* P4 */
+    setStep(0);
+    $$('#p4cyc circle.node').forEach(function (c) {
+      c.addEventListener('click', function () { stepIdx = +c.dataset.s; setStep(stepIdx); });
+    });
+    $('#p4h').addEventListener('input', function () {
+      p4h = +this.value; $('#p4hv').textContent = p4h;
+      if (p4api) p4api.setState({ h: p4h });
+    });
+    $('#p4a').addEventListener('input', function () {
+      p4a = +this.value; $('#p4av').textContent = p4a + '°';
+      if (p4api) p4api.setState({ tilt: p4a });
+    });
+    $('#p4test').addEventListener('click', function () {
+      var btn = this;
+      if (p4phase === 1) {
+        p4strong = true;
+        if (p4api) p4api.setState({ strong: true, reset: true });
+      }
+      if (p4api) p4api.setState({ test: true });
+      btn.disabled = true; btn.textContent = '测试中…';
+      var v = $('#p4v');
+      v.className = 'verdict';
+      v.innerHTML = '正在按 150 kg 逐级加载，观察座面下沉量……';
+    });
+
+    /* P5 */
+    $('#p5t').addEventListener('input', function () {
+      p5t = +this.value; p5mode = '';
+      if (p5api) p5api.setState({ t: p5t, mode: '' });
+      $('#p5tv').textContent = p5t.toFixed(1) + ' 月';
+      $('#p5note').innerHTML = NOTE0;
+    });
+    $('#p5sun').addEventListener('click', function () {
+      p5mode = 'solar';
+      if (p5api) p5api.setState({ mode: 'solar' });
+      $('#p5note').innerHTML = NOTE_S;
+    });
+    $('#p5moon').addEventListener('click', function () {
+      p5mode = 'lunar';
+      if (p5api) p5api.setState({ mode: 'lunar' });
+      $('#p5note').innerHTML = NOTE_L;
+    });
+    $('#p5tilt').addEventListener('input', function () {
+      p5tilt = +this.value;
+      $('#p5tiltv').textContent = p5tilt.toFixed(1) + '°';
+      if (p5api) p5api.setState({ tilt: p5tilt });
+    });
+    $('#p5reset').addEventListener('click', function () {
+      p5mode = ''; p5t = 0;
+      if (p5api) p5api.setState({ reset: true });
+      $('#p5t').value = 0; $('#p5tv').textContent = '0.0 月';
+      $('#p5note').innerHTML = NOTE0;
+    });
+
+    /* P6 */
+    $$('#p6seg button').forEach(function (b) {
+      b.addEventListener('click', function () { setWet(+b.dataset.v); });
+    });
+    $$('#p6wk button').forEach(function (b) {
+      b.addEventListener('click', function () { setWork(b.dataset.w); });
+    });
+    $('#p6reset').addEventListener('click', function () {
+      if (p6api) p6api.setState({ reset: true });
+    });
+    if ($('#p6all')) $('#p6all').addEventListener('click', function () {
+      p6badge(true);
+      if (p6api) p6api.setState({ zoom: false });
+    });
+
+    /* P7 */
+    $$('#p7 .more').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ans = b.parentNode.querySelector('.ans');
+        var on = ans.classList.toggle('on');
+        b.textContent = on ? '收起要点' : '看参考要点';
+      });
+    });
+
+    /* P8 */
+    renderQuiz();
+    $('#p8-reset').addEventListener('click', function () {
+      answered = {}; score = 0; renderQuiz();
+    });
+  };
+
+  /* 初始渲染（页面首次进入前的静态状态） */
+  setP2('sci');
+  setP3(0);
+})();
+</script>

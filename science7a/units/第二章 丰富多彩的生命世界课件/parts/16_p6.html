@@ -1,0 +1,55 @@
+      <!-- ================= 生物多样性 ================= -->
+      <section class="page" id="p6">
+        <style>
+          #p6 .blk{border:1px solid var(--c-line);border-radius:14px;padding:10px 13px;background:#fff;transition:.2s;}
+          #p6 .blk .t{font-size:15.5px;font-weight:700;color:var(--c-ink);display:flex;align-items:center;gap:8px;}
+          #p6 .blk .t i{font-style:normal;font-family:var(--num);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+            background:var(--c-teal-soft);color:var(--c-teal);font-size:14px;font-weight:700;}
+          #p6 .blk p{margin:5px 0 0;font-size:14px;line-height:1.7;color:var(--c-ink2);}
+          #p6 .blk.on{border-color:#F0C24B;box-shadow:0 0 0 3px #FBEFCF;background:#FFFDF6;}
+          #p6 .blk.on .t i{background:#F0C24B;color:#fff;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>生物多样性</h2>
+          <span class="desc">生物与环境相互影响；种类多、基因多、生态系统多</span>
+          <div class="acts"><span class="chip" id="p6-chip">生态因素</span><span class="chip accent" id="p6-sel">点生物看关系</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.15fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>一片草地上的食物网</h3><span class="sub">点一种生物，看它和谁相连</span></div>
+            <div class="stage" style="padding:2px 6px 2px;"><svg id="p6-svg" viewBox="0 0 620 520" preserveAspectRatio="xMidYMid meet"></svg></div>
+            <div class="foot" id="p6-foot">箭头由“被吃”指向“吃”：草 → 兔 → 鹰，能量沿食物链流动。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>从环境到生物圈</h3><span class="sub">按“下一步”看四层</span></div>
+            <div class="card-body" style="gap:9px;">
+              <div class="blk" id="p6-b1"><div class="t"><i>1</i>生态因素：影响生物生活和分布的因素</div>
+                <p><b>非生物因素</b>：阳光、空气、水分、土壤、温度、湿度。<br>
+                   <b>生物因素</b>：同种生物之间、不同种生物之间——互助互利，也有捕食、竞争、寄生。</p></div>
+              <div class="blk" id="p6-b2"><div class="t"><i>2</i>食物关系是最普遍、最主要的生物关系</div>
+                <p>生物因食物关系形成的联系叫<b>食物链</b>；一种生物常吃多种生物、也被多种生物吃，多条食物链交织成<b>食物网</b>。左图有 <b>3</b> 条食物链。</p></div>
+              <div class="blk" id="p6-b3"><div class="t"><i>3</i>生态系统与生物圈</div>
+                <p>一定区域中<b>所有生物＋非生物因素</b>相互作用形成的统一整体，叫<b>生态系统</b>；森林、草原、湿地、荒漠、湖泊、海洋都是。<br>
+                   地球上最大的生态系统是<b>生物圈</b>：向上约 10 km，向下可达海底约 11 km 或岩石层 2～3 km。</p></div>
+              <div class="blk" id="p6-b4"><div class="t"><i>4</i>保护生物多样性</div>
+                <p>环境污染、乱砍滥伐、气候异常会破坏生态系统的稳定性，加速物种灭绝。<br>
+                   保护生物的<b>栖息环境</b>、保护<b>生态系统的多样性</b>，是保护生物多样性的<b>根本措施</b>。</p></div>
+              <div style="border:1px solid #E1EDF2;border-radius:14px;padding:10px 13px;background:#FAFDFE;">
+                <div style="font-size:14.5px;font-weight:700;color:var(--c-ink);">生物与环境：一面适应，一面影响</div>
+                <div style="font-size:14.1px;line-height:1.8;color:var(--c-ink2);margin-top:3px;">
+                  · 枯叶蝶停息时像一片枯叶、雷鸟换羽后与雪地同色、骆驼少出汗耐干旱——都是<b>适应</b>环境<br>
+                  · 蚯蚓在土壤中钻行使土壤疏松，植树种草能固定沙土——生物也在<b>影响</b>环境
+                </div>
+              </div>
+              <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;" class="tagline">
+                <span>基因多样</span><span>物种多样</span><span class="gold">生态系统多样</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p6-hint">第 1 步：先看环境——影响生物生活和分布的因素叫生态因素</div>
+          <div class="stepbox"><button class="btn" id="p6-prev">上一步</button><span class="num" id="p6-step">1 / 4</span><button class="btn" id="p6-next">下一步</button></div>
+          <button class="btn" id="p6-reset">重置</button>
+        </div>
+      </section>

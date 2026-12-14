@@ -1,0 +1,93 @@
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n = document.createElementNS(SVGNS,tag);
+    for(var k in attrs){ if(attrs[k]!==undefined && attrs[k]!==null) n.setAttribute(k,attrs[k]); }
+    if(parent) parent.appendChild(n); return n;
+  }
+  function txt(parent,x,y,s,cls,attrs){
+    var n = el('text',Object.assign({x:x,y:y},attrs||{}),parent);
+    if(cls) n.setAttribute('class',cls);
+    n.textContent = s; return n;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
+  function round(v,step){ return Math.round(v/step)*step; }
+  function toast(msg){
+    var t = $('#toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+  }
+  function setSeg(box,value){
+    $$('button',box).forEach(function(b){
+      var v = b.dataset.v;
+      b.classList.toggle('on', v !== undefined && String(v) === String(value));
+    });
+  }
+
+  /* ================= 画布缩放 ================= */
+  function fitCanvas(){
+    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale('+s+')';
+    c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
+    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+  }
+  window.addEventListener('resize',fitCanvas); fitCanvas();
+
+  /* ================= 考点 ================= */
+  var KP = {
+    0:{t:'第二章 学习地图',s:'五节 · 一条主线',h:'<div class="kp-item"><b>一条主线</b><p>细胞（生物体的基本单位）→ 植物类群 → 动物类群 → <strong>分类</strong>（把种类理清楚）→ <strong>多样性</strong>（为什么这么多、怎么保护）。</p></div><div class="kp-item"><b>五节内容</b><p>第1节 生物体的基本单位；第2节 形形色色的植物；第3节 多姿多彩的动物；第4节 生物的分类；第5节 生物多样性。</p></div><div class="kp-item"><b>本页交互</b><p>点五张导览卡进入对应页面；“考点”按钮随时打开本页要点。</p></div>'},
+    1:{t:'显微镜与细胞',s:'第1节 · 一、二',h:'<div class="kp-item"><b>生物的特征</b><p>能生长发育和繁殖后代；有遗传和变异；需要营养和能量、排出废物；能对刺激作出反应。除病毒外，生物都由<strong>细胞</strong>构成。</p></div><div class="kp-item"><b>细胞学说</b><p>1665 年胡克在软木栓薄片中发现细胞；19 世纪 30 年代施莱登、施旺提出动植物都由细胞构成；魏尔肖提出新细胞来自已有细胞。要点：所有动植物都由细胞构成，<strong>细胞是生物体结构和功能的基本单位</strong>，新细胞由原来的细胞分裂而来。</p></div><div class="kp-item"><b>放大倍数</b><p>放大倍数＝<strong>目镜倍数 × 物镜倍数</strong>。物镜越长倍数越大，目镜越长倍数<strong>越小</strong>。倍数越大，物像越大，<strong>看到的范围越小、细胞数目越少、视野越暗</strong>。</p></div><div class="kp-item"><b>物像方向</b><p>显微镜成<strong>倒像</strong>：装片往哪移，物像就往<strong>相反</strong>方向移。要把偏左下的物像移到中央，装片也要向<strong>左下</strong>移。</p></div>'},
+    2:{t:'临时装片与细胞结构',s:'第1节 · 三、四',h:'<div class="kp-item"><b>装片六步</b><p>擦 → 滴 → 取 → 展（涂）→ 盖 → 染。植物细胞滴<strong>清水</strong>，口腔上皮滴<strong>生理盐水</strong>；盖盖玻片要<strong>一侧先接触水滴再缓缓放下</strong>，避免气泡；染色用<strong>碘液</strong>，另一侧用吸水纸吸引。</p></div><div class="kp-item"><b>共同结构</b><p>动植物细胞都有<strong>细胞膜、细胞质、细胞核</strong>。细胞膜控制物质进出，细胞质是生命活动的场所，细胞核是<strong>控制中心</strong>（含遗传物质）。</p></div><div class="kp-item"><b>植物特有</b><p>细胞壁（保护和支持）、液泡（含细胞液）、叶绿体（<strong>光合作用</strong>的场所）。</p></div><div class="kp-item"><b>易错</b><p>不是所有植物细胞都有叶绿体（如洋葱鳞片叶内表皮、根细胞）；动物细胞没有细胞壁和液泡。</p></div>'},
+    3:{t:'形形色色的植物',s:'第2节',h:'<div class="kp-item"><b>藻类植物</b><p><strong>没有根、茎、叶的分化</strong>，多生活在水中。代表：衣藻、水绵、紫菜、海带。</p></div><div class="kp-item"><b>苔藓植物</b><p>有<strong>茎和叶，没有真正的根</strong>，生活在阴湿处，植株矮小。代表：葫芦藓、墙藓。</p></div><div class="kp-item"><b>蕨类植物</b><p>有<strong>真正的根、茎、叶</strong>，叶背有孢子囊，靠<strong>孢子</strong>繁殖。代表：肾蕨、芒萁、铁线蕨。</p></div><div class="kp-item"><b>种子植物</b><p>藻类、苔藓、蕨类都不产生种子，合称<strong>孢子植物</strong>。种子植物分两类：种子裸露的是<strong>裸子植物</strong>（马尾松、苏铁、银杏）；种子外有果皮包被的是<strong>被子植物</strong>（绿色开花植物，有花、果实、种子）。</p></div>'},
+    4:{t:'多姿多彩的动物',s:'第3节',h:'<div class="kp-item"><b>无脊椎动物</b><p>刺胞（水母、水螅，辐射对称、一个开口）、扁形（涡虫，两侧对称）、线形（蛔虫，有口有肛门）、环节（蚯蚓，身体分节）、软体（蜗牛、河蚌，身体柔软多有壳）、节肢（<strong>外骨骼＋身体和附肢分节</strong>）、棘皮（海星）。</p></div><div class="kp-item"><b>脊椎动物</b><p>身体背部有由脊椎骨组成的<strong>脊柱</strong>：鱼类（鳃呼吸、鳞片、鳍）、两栖类（幼体蝌蚪用鳃，成体用肺，<strong>由水生向陆生过渡</strong>）、爬行类（肺呼吸、鳞片或甲，真正适应陆地）、鸟类（羽毛、前肢变翼、骨骼轻薄、胸肌发达、<strong>恒温</strong>）、哺乳类（体表被毛、<strong>胎生哺乳</strong>、恒温）。</p></div><div class="kp-item"><b>易错</b><p>章鱼是软体动物，鲸鱼是哺乳动物，甲鱼（鳖）是爬行动物；会飞不一定是鸟（蝙蝠是哺乳动物）。</p></div>'},
+    5:{t:'生物的分类',s:'第4节',h:'<div class="kp-item"><b>分类依据</b><p>先观察研究生物的<strong>形态结构、生理功能、生活习性</strong>等特征，再按特征的差异或有无所做的分类才合理、可统一。</p></div><div class="kp-item"><b>二歧分类法</b><p>每一步按某一方面特征的差异或有无，分成<strong>相对应的两个分支</strong>，逐级分下去，直到列出全部生物。可用<strong>表解形式</strong>或<strong>文字形式</strong>（1a/1b、2a/2b……）表示。</p></div><div class="kp-item"><b>分类等级</b><p>由大到小：<strong>界、门、纲、目、科、属、种</strong>，<strong>种</strong>是最基本的分类单位。两种生物相同的分类等级越多，共同特征越多、亲缘关系越近。</p></div><div class="kp-item"><b>双名制</b><p>林奈提出：物种名＝<strong>属名＋种名</strong>，属名像姓，种名像名。</p></div>'},
+    6:{t:'生物多样性',s:'第5节',h:'<div class="kp-item"><b>生态因素</b><p>环境中影响生物生活和分布的因素，分<strong>非生物因素</strong>（阳光、空气、水分、土壤、温度、湿度）和<strong>生物因素</strong>（种内、种间关系：互助、捕食、竞争、寄生）。</p></div><div class="kp-item"><b>食物链与食物网</b><p>生物因食物关系形成的联系叫食物链，多条食物链交织成<strong>食物网</strong>；最普遍、最主要的生物关系是<strong>食物关系</strong>。</p></div><div class="kp-item"><b>生态系统</b><p>一定区域中<strong>所有生物＋非生物因素</strong>相互作用形成的统一整体。地球上最大的生态系统是<strong>生物圈</strong>（上约 10 km，下至海底约 11 km 或岩石层 2～3 km）。</p></div><div class="kp-item"><b>保护</b><p>保护生物的<strong>栖息环境</strong>、保护生态系统的多样性，是保护生物多样性的<strong>根本措施</strong>。生物多样性是人类赖以生存的条件。</p></div>'},
+    7:{t:'学习评价',s:'8 题 · 即时反馈',h:'<div class="kp-item"><b>考查点</b><p>细胞学说、藻类特征、分类依据、放大倍数、物像方向、裸子与被子、节肢动物特征、生物多样性。</p></div><div class="kp-item"><b>用法</b><p>点选项即时判对错并给理由；答完看总分，点“再做一次”重来。课堂上可先让学生举手预测，再点开验证。</p></div>'}
+  };
+  function setKP(i){
+    var k = KP[i] || KP[0];
+    $('#kp-title').textContent = k.t;
+    $('#kp-sub').textContent = k.s;
+    $('#kp-body').innerHTML = k.h;
+  }
+
+  var cur = 0, TOTAL = 8;
+  function go(i){
+    i = Math.max(0, Math.min(TOTAL-1,i)); cur = i;
+    $$('.page').forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    $$('#tabs button').forEach(function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+    $('#pager').textContent = String(i+1).padStart(2,'0') + ' / 08';
+    setKP(i);
+    $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on');
+    if(i===1 && typeof drawP1==='function') drawP1();
+    if(i===2 && typeof drawP2==='function') drawP2();
+    if(i===3 && typeof drawP3==='function') drawP3();
+    if(i===4 && typeof drawP4==='function') drawP4();
+    if(i===5 && typeof drawP5==='function') drawP5();
+    if(i===6 && typeof drawP6==='function') drawP6();
+    if(i===7 && typeof drawP7==='function') drawP7();
+  }
+  $$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ go(+b.dataset.i); }); });
+  $('#prev').addEventListener('click',function(){ go(cur-1); });
+  $('#next').addEventListener('click',function(){ go(cur+1); });
+  $('#kp-toggle').addEventListener('click',function(){
+    $('#kp-panel').classList.toggle('open'); this.classList.toggle('on');
+  });
+  $('#kp-close').addEventListener('click',function(){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); });
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    if(e.key==='Escape'){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); }
+  });
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(b) go(+b.dataset.go);
+  });
+  setKP(0);

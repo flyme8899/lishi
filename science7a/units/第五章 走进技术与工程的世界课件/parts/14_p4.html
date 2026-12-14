@@ -1,0 +1,127 @@
+      <!-- ================= 工程设计的过程 ================= -->
+      <section class="page" id="p4">
+        <style>
+          #p4 .stage3d{position:relative;}
+          #p4 .badge3d{position:absolute;left:14px;top:12px;background:rgba(10,32,42,.78);color:#E8F4F8;
+            border-radius:10px;padding:8px 13px;font-size:14.6px;line-height:1.55;letter-spacing:.3px;pointer-events:none;}
+          #p4 .badge3d b{font-family:var(--num);font-size:17px;color:#8FE3F0;font-weight:700;}
+          #p4 .test{display:flex;align-items:center;gap:9px;margin-left:auto;}
+          #p4 .verdict{font-size:15px;line-height:1.55;color:var(--c-ink2);}
+          #p4 .verdict b{font-weight:800;}
+          #p4 .verdict.ok b{color:var(--c-green);}
+          #p4 .verdict.bad b{color:var(--c-red);}
+          #p4 .stepbox{min-height:96px;border-radius:12px;background:#F7FBFD;border:1px solid var(--c-line);
+            padding:10px 14px;display:flex;flex-direction:column;gap:3px;flex:none;}
+          #p4 .stepbox .tt{font-size:17.6px;font-weight:800;color:#0B4E59;display:flex;align-items:center;gap:9px;}
+          #p4 .stepbox .tt i{font-style:normal;font-family:var(--num);background:var(--c-teal);color:#fff;
+            width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13.4px;}
+          #p4 .stepbox p{margin:0;font-size:15.2px;line-height:1.66;color:var(--c-ink2);}
+          #p4 circle.node{cursor:pointer;}
+          #p4 table.t{width:100%;border-collapse:collapse;font-size:14.6px;}
+          #p4 table.t th{background:#EEF6F9;color:#0B4E59;font-weight:800;padding:6px 9px;border:1px solid var(--c-line);text-align:left;}
+          #p4 table.t td{padding:6px 9px;border:1px solid var(--c-line);color:var(--c-ink2);line-height:1.55;}
+          #p4 table.t td:first-child{color:var(--c-ink);font-weight:700;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>工程设计的过程</h2>
+          <span class="desc">以办公椅的研发为例：把一句“想要一把好椅子”，变成一串可测量的指标</span>
+          <div class="acts"><span class="chip">5.2 像工程师那样实践</span><span class="chip accent">六步循环</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.34fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>办公椅原型：座高与倾角可调</h3><span class="sub">拖动滑块 · 点承重测试</span></div>
+            <div class="stage stage3d" style="padding:0;">
+              <canvas id="c4_chair"></canvas>
+              <div class="badge3d">座面高度 <b id="p4b1">500</b> mm<br>靠背倾角 <b id="p4b2">12</b>°<br>当前荷载 <b id="p4b3">0</b> kg</div>
+            </div>
+            <div class="ctrl">
+              <div class="slider"><span class="lb">座面高度</span><input type="range" id="p4h" min="450" max="550" step="5" value="500"><span class="val" id="p4hv">500</span></div>
+              <div class="slider"><span class="lb">靠背倾角</span><input type="range" id="p4a" min="0" max="30" step="1" value="12"><span class="val" id="p4av">12°</span></div>
+              <div class="test"><button class="btn primary" id="p4test">承重测试</button></div>
+            </div>
+            <div class="foot" style="padding-top:0;">
+              <span class="verdict" id="p4v">按指标逐项检验：先量高度与倾角范围，再按 150 kg 逐级加载，观察座面下沉与整体稳定性。<b>点“承重测试”开始。</b></span>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-rows:1.22fr .78fr;">
+            <div class="card">
+              <div class="card-head"><h3>工程设计的六个步骤</h3><span class="sub">点击任意一步</span></div>
+              <div class="card-body" style="gap:6px;">
+                <div class="stage" style="padding:0;">
+                  <svg viewBox="0 0 700 432" preserveAspectRatio="xMidYMid meet" id="p4cyc">
+                    <defs>
+                      <marker id="p4ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+                        <path d="M0 0 L10 5 L0 10 z" fill="#7FA6B5"/>
+                      </marker>
+                      <marker id="p4ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+                        <path d="M0 0 L10 5 L0 10 z" fill="#C08A33"/>
+                      </marker>
+                    </defs>
+                    <circle cx="350" cy="218" r="112" fill="#F5FAFC" stroke="#DCE8EE" stroke-width="1.6" stroke-dasharray="6 7"/>
+                    <text x="350" y="206" font-size="21" font-weight="700" fill="#122A36" text-anchor="middle">工程设计</text>
+                    <text x="350" y="234" font-size="16" fill="#8397A1" text-anchor="middle">一般过程</text>
+                    <text x="350" y="258" font-size="15" fill="#A6B8C1" text-anchor="middle">六步，循环往复</text>
+
+                    <path d="M375.5 57.6 L528.7 127.5" stroke="#7FA6B5" stroke-width="3" fill="none" marker-end="url(#p4ar)"/>
+                    <path d="M556 168 L556 268" stroke="#7FA6B5" stroke-width="3" fill="none" marker-end="url(#p4ar)"/>
+                    <path d="M530.5 307.6 L377.3 377.5" stroke="#7FA6B5" stroke-width="3" fill="none" marker-end="url(#p4ar)"/>
+                    <path d="M324.5 378.4 L171.3 308.5" stroke="#7FA6B5" stroke-width="3" fill="none" marker-end="url(#p4ar)"/>
+                    <path d="M144 268 L144 168" stroke="#7FA6B5" stroke-width="3" fill="none" marker-end="url(#p4ar)"/>
+                    <path d="M169.5 128.5 L322.7 57.5" stroke="#7FA6B5" stroke-width="3" fill="none" marker-end="url(#p4ar)"/>
+
+                    <path d="M416 348 C456 340 492 324 516 302" stroke="#C08A33" stroke-width="2.4" fill="none"
+                      stroke-dasharray="7 6" marker-end="url(#p4ar2)"/>
+                    <text x="512" y="390" font-size="13.4" fill="#A8761F" text-anchor="middle">不达标就回头</text>
+
+                    <circle class="node" data-s="0" cx="350" cy="46" r="27" fill="#0E6E7E"/>
+                    <text x="350" y="46" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">1</text>
+                    <text x="312" y="46" font-size="15.6" font-weight="700" fill="#0B4E59" text-anchor="end" dominant-baseline="middle">明确问题</text>
+
+                    <circle class="node" data-s="1" cx="556" cy="140" r="27" fill="#0E6E7E"/>
+                    <text x="556" y="140" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">2</text>
+                    <text x="588" y="140" font-size="15.6" font-weight="700" fill="#0B4E59" text-anchor="start" dominant-baseline="middle">设计方案</text>
+
+                    <circle class="node" data-s="2" cx="556" cy="296" r="27" fill="#0E6E7E"/>
+                    <text x="556" y="296" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">3</text>
+                    <text x="588" y="296" font-size="15.6" font-weight="700" fill="#0B4E59" text-anchor="start" dominant-baseline="middle">实施计划</text>
+
+                    <circle class="node" data-s="3" cx="350" cy="390" r="27" fill="#B97213"/>
+                    <text x="350" y="390" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">4</text>
+                    <text x="314" y="392" font-size="15.6" font-weight="700" fill="#8A5A12" text-anchor="end">检验作品</text>
+
+                    <circle class="node" data-s="4" cx="144" cy="296" r="27" fill="#0E6E7E"/>
+                    <text x="144" y="296" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">5</text>
+                    <text x="112" y="296" font-size="15.6" font-weight="700" fill="#0B4E59" text-anchor="end" dominant-baseline="middle">改进完善</text>
+
+                    <circle class="node" data-s="5" cx="144" cy="140" r="27" fill="#0E6E7E"/>
+                    <text x="144" y="140" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">6</text>
+                    <text x="112" y="140" font-size="15.6" font-weight="700" fill="#0B4E59" text-anchor="end" dominant-baseline="middle">发布成果</text>
+                  </svg>
+                </div>
+                <div class="stepbox" id="p4step">
+                  <div class="tt"><i>1</i>明确问题</div>
+                  <p>先弄清“为谁解决什么问题”。办公椅的需求被翻译成四组指标：座面高度 450～550 mm 可调、靠背倾角 0°～30°、网布透气、最大荷载 150 kg。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>验收指标怎么写</h3><span class="sub">可测量才可检验</span></div>
+              <div class="card-body" style="gap:7px;">
+                <table class="t">
+                  <tr><th style="width:96px;">指标</th><th>要求</th><th style="width:150px;">怎么测</th></tr>
+                  <tr><td>座面高度</td><td>450～550 mm 连续可调</td><td>卷尺量最低、最高位置</td></tr>
+                  <tr><td>靠背倾角</td><td>0°～30° 可调并锁定</td><td>角度尺测量</td></tr>
+                  <tr><td>座面材料</td><td>网布，透气不闷热</td><td>目测 + 试坐体验</td></tr>
+                  <tr><td>最大荷载</td><td>150 kg 下不破坏、下沉≤5 mm</td><td>逐级加载，量下沉量</td></tr>
+                </table>
+                <div style="font-size:14.8px;line-height:1.62;color:var(--c-ink2);">
+                  注意：<b>“舒适”“好看”也要尽量变成可比较的描述</b>，例如“连续坐 2 小时腰部无明显压迫感”，才能写进检验记录。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

@@ -1,0 +1,53 @@
+      <!-- ================= 小行星、彗星与流星 ================= -->
+      <section class="page" id="p5">
+        <style>
+          #p5 .vcard{border:1px solid var(--c-line2);border-radius:12px;background:#fff;padding:9px 12px;}
+          #p5 .vcard b{font-size:15.6px;color:var(--c-teal);}
+          #p5 .vcard p{margin:4px 0 0;font-size:14.4px;line-height:1.68;color:var(--c-ink2);}
+          #p5 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+          #p5 .three button{border:1px solid var(--c-line2);border-radius:11px;background:#fff;padding:8px 10px;cursor:pointer;text-align:left;}
+          #p5 .three button.on{border-color:var(--c-teal);background:var(--c-teal-soft);}
+          #p5 .three b{display:block;font-size:15.4px;}
+          #p5 .three i{font-style:normal;font-size:12.8px;color:var(--c-ink3);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>小行星、彗星与流星</h2>
+          <span class="desc">小行星带在火星与木星之间；彗尾始终背向太阳</span>
+          <div class="acts"><span class="chip">第 2 节 · 四</span><span class="chip accent" id="p5-tag">彗核</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.18fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>彗星沿椭圆轨道运行</h3><span class="sub">拖动滑杆 · 点彗核/彗尾看词条</span></div>
+            <div class="stage" style="padding:0 8px;"><canvas id="p5-c3d"></canvas></div>
+            <div style="padding:0 16px 6px;display:flex;align-items:center;gap:12px;">
+              <span style="font-size:14.6px;color:var(--c-ink2);flex:none;">轨道位置</span>
+              <input id="p5-r" type="range" min="0" max="100" value="18" style="flex:1;accent-color:#0E6E7E;">
+              <span id="p5-rv" style="font-family:var(--num);font-size:15px;color:var(--c-teal);min-width:64px;text-align:right;">很远</span>
+            </div>
+            <div class="foot">彗核是“冰球”；靠近太阳时冰物质升华成气态形成彗发，被太阳风“吹”出长长的彗尾。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>小天体：彗星、小行星、流星</h3><span class="sub">点蓝色卡片切换词条</span></div>
+            <div class="card-body" style="gap:9px;">
+              <div class="vcard" id="p5-x" style="background:#F4FBFD;border-color:#BFDCE3;"></div>
+              <div class="vcard">
+                <b>小行星带在哪里</b>
+                <p>太阳系中数以万计的小行星，大部分集中在<strong>火星与木星之间</strong>。我国天文学家<strong>张钰哲</strong> 1928 年发现的小行星被命名为“中华”。</p>
+                <svg id="p5-belt" viewBox="0 0 460 96" style="width:100%;height:86px;display:block;margin-top:4px;"></svg>
+              </div>
+              <div class="vcard">
+                <b>流星体 · 流星 · 陨星</b>
+                <p>太阳系里还有许多<strong>固体小块和尘埃</strong>，叫流星体。它们闯入地球大气，与大气摩擦<strong>燃烧发光</strong>，就是流星；没有烧尽而落到地面的叫<strong>陨星</strong>，陨星中石质的叫陨石。地面上留下的坑叫陨石坑。</p>
+              </div>
+              <div class="vcard">
+                <b>哈雷彗星</b>
+                <p>英国天文学家哈雷用牛顿理论计算轨道，发现 1531、1607、1682 年出现的是同一颗彗星，周期约 <strong>76 年</strong>，并成功预言 1759 年再次出现——科学理论具有强大的<strong>预测</strong>能力。我国早在公元前 613 年就有记载。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p5-hint">拖动滑杆让彗星绕太阳运行：靠近太阳时彗尾变长，方向始终背向太阳</div>
+          <button class="btn" id="p5-play" style="margin-left:auto;">自动演示</button>
+        </div>
+      </section>

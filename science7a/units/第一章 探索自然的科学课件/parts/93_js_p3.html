@@ -1,0 +1,142 @@
+
+  /* ================= 第3页：体积测量 ================= */
+  var VOL = {
+    x:470, y:650, cap:100, H:480, hw:34, solid:10,
+    INIT:{V:50, eye:0, in:0}, state:{V:50, eye:0, in:0, step:0}
+  };
+  var VSTEPS = [
+    {hint:'第 1 步：先看量程和分度值', eye:0, in:0, V:50},
+    {hint:'第 2 步：平视凹液面最低处', eye:0, in:0, V:50},
+    {hint:'第 3 步：俯视、仰视，读数偏大还是偏小', eye:22, in:0, V:50},
+    {hint:'第 4 步：记下 V₁，再把石块放入', eye:0, in:1, V:50},
+    {hint:'第 5 步：V石 = V₂ − V₁', eye:0, in:1, V:50}
+  ];
+
+  function drawP3(){
+    var s = VOL.state, svg = $('#vol-svg'); if(!svg) return;
+    svg.textContent = '';
+    var x = VOL.x, y = VOL.y, hw = VOL.hw, y0 = VOL.y - 34, pxml = VOL.H/VOL.cap;
+
+    el('rect',{x:20,y:60,width:1110,height:640,rx:18,style:'fill:#F7FBFD;stroke:#E4EFF4'},svg);
+    el('line',{x1:40,y1:y-14,x2:1110,y2:y-14,style:'stroke:#DCE8EE;stroke-width:3px'},svg);
+
+    // 左侧三步提示
+    el('rect',{x:34,y:130,width:306,height:206,rx:12,style:'fill:#FFFFFF;stroke:#DCE8EE'},svg);
+    txt(svg,56,166,'读数三步','sv-label',{'font-size':17,style:'fill:#0E6E7E'});
+    txt(svg,56,206,'① 看量程 100 mL、分度值 1 mL','sv-note',{'font-size':16.2,style:'fill:#4B6472'});
+    txt(svg,56,246,'② 量筒放在水平桌面上','sv-note',{'font-size':16.2,style:'fill:#4B6472'});
+    txt(svg,56,286,'③ 视线与凹液面最低处相平','sv-note',{'font-size':16.2,style:'fill:#4B6472'});
+    txt(svg,56,322,'（1 mL＝1 cm³）','sv-note',{'font-size':15.1});
+
+    // 量筒 + 石块
+    var r = immersedSolid(svg, x, y, {capacity:100, water:s.V, solid:VOL.solid, drop:s.in?1:0, height:VOL.H});
+    var Ym = r.reading;                     // 凹液面最低处的纵坐标
+    var trueV = (y0 - Ym)/pxml;
+
+    // 视差
+    var th = s.eye*Math.PI/180, d = 284;
+    var ex = x + hw + d, ey = Ym - d*Math.tan(th);
+    var yw = Ym - hw*Math.tan(th);
+    var readV = trueV + (Ym - yw)/pxml;
+    var readR = Math.round(readV);
+    var kind = s.eye > 1 ? '俯视' : (s.eye < -1 ? '仰视' : '平视');
+    var cMain = kind === '平视' ? '#16909F' : '#C2761A';
+
+    el('line',{x1:ex-40,y1:ey,x2:x+6,y2:Ym,style:'stroke:'+cMain+';stroke-width:2.5px;stroke-dasharray:9 7'},svg);
+    if(kind !== '平视'){
+      el('line',{x1:x+6,y1:Ym,x2:x+hw+2,y2:yw,style:'stroke:#C2761A;stroke-width:2.5px'},svg);
+    }
+    drawEye(svg, ex, ey);
+    txt(svg, ex, Math.max(28,ey-38), kind, 'sv-pill', {'text-anchor':'middle','font-size':19, style:'fill:'+(kind==='平视'?'#0B5A68':'#9A5B0B')});
+    el('line',{x1:x+hw+40,y1:yw,x2:x+hw+62,y2:yw,style:'stroke:'+cMain+';stroke-width:3px'},svg);
+    el('circle',{cx:x+hw+68,cy:yw,r:5,style:'fill:'+cMain},svg);
+    el('line',{x1:x+hw+68,y1:yw-6,x2:x+hw+68,y2:yw-18,style:'stroke:'+cMain+';stroke-width:2px'},svg);
+    txt(svg,x+hw+76,yw-22,'读数 '+readR+' mL','sv-num',{'font-size':20,style:'fill:'+(kind==='平视'?'#0B5A68':'#9A5B0B')});
+
+    // 凹液面最低处
+    el('circle',{cx:x+2,cy:Ym,r:6,style:'fill:none;stroke:#B23A2C;stroke-width:2.5px'},svg);
+    txt(svg,x-hw-18,Ym+66,'凹液面最低处','sv-label',{'text-anchor':'end','font-size':17.3,style:'fill:#8E3327'});
+    el('path',{d:'M '+(x-hw-20)+' '+(Ym+54)+' L '+(x-hw-2)+' '+(Ym+30)+' L '+(x-4)+' '+(Ym+7),style:'stroke:#B23A2C;stroke-width:1.6px;stroke-dasharray:5 4;fill:none'},svg);
+
+    // 量筒说明
+    txt(svg,x,y+30,'量筒 100 mL','sv-label',{'text-anchor':'middle','font-size':17});
+    txt(svg,x,y+56,'上下拖动液面可以改水量','sv-note',{'text-anchor':'middle','font-size':14.6});
+
+    // 拖液面（整条液面都可以拖）
+    var hd = el('rect',{x:x-hw,y:Ym-15,width:2*hw,height:30,style:'fill:rgba(0,0,0,0);cursor:ns-resize'},svg);
+    el('path',{d:'M '+(x-hw+10)+' '+(Ym-7)+' l 0 -7 l 14 7 l -14 7 Z',style:'fill:#16909F;opacity:.55;pointer-events:none'},svg);
+    el('path',{d:'M '+(x-hw+10)+' '+(Ym+7)+' l 0 7 l 14 -7 l -14 -7 Z',style:'fill:#16909F;opacity:.55;pointer-events:none'},svg);
+
+    // 石块状态
+    if(s.in){
+      txt(svg,x+118,Ym+132,'石块浸没，水面升高','sv-pill',{'text-anchor':'start','font-size':17.3,style:'fill:#0B5A68'});
+      txt(svg,x+118,Ym+162,'V₂ = '+fmt(trueV,0)+' mL','sv-num',{'text-anchor':'start','font-size':19,style:'fill:#0B5A68'});
+    } else {
+      txt(svg,x+108,186,'石块 10 cm³','sv-pill',{'text-anchor':'start','font-size':17.3,style:'fill:#0B5A68'});
+      txt(svg,x+108,214,'用细线系住，缓缓放入','sv-note',{'text-anchor':'start','font-size':15.1});
+    }
+
+    // 面板
+    $('#vol-val').textContent = readR;
+    $('#vol-big').textContent = readR;
+    $('#vol-state').textContent = kind;
+    $('#vol-v1').textContent = fmt(s.V,0);
+    $('#vol-v2').textContent = s.in ? fmt(trueV,0) : '—';
+    $('#vol-vs').textContent = s.in ? fmt(VOL.solid,0) : '—';
+    var diff = Math.abs(readR - Math.round(trueV));
+    $('#vol-note').textContent = kind==='平视'
+      ? '实际液面 '+fmt(trueV,0)+' mL，视线与凹液面最低处相平，读数与液面一致。'
+      : (kind==='俯视'
+        ? '俯视：视线斜向下，落在刻度偏上的位置，读数 '+readR+' mL，比实际 '+fmt(trueV,0)+' mL 偏大 '+diff+' mL。'
+        : '仰视：视线斜向上，落在刻度偏下的位置，读数 '+readR+' mL，比实际 '+fmt(trueV,0)+' mL 偏小 '+diff+' mL。');
+    $('#vol-foot').innerHTML = s.in
+      ? '石块浸没后水面从 V₁ 升到 V₂：石块体积＝V₂－V₁＝'+fmt(trueV-s.V,0)+' cm³（必须完全浸没，水不能溢出）。'
+      : '量筒放在水平桌面上；读数时视线与凹液面最低处相平。图中视差大小按量筒半径估算，只作示意。';
+    $('#vol-step').textContent = (s.step+1)+' / 5';
+    $('#vol-hint').textContent = VSTEPS[s.step].hint;
+    $('#vol-eye-v').textContent = kind;
+    setSeg($('#vol-stone'), s.in ? 1 : 0);
+    $('#vol-eye').value = s.eye;
+
+    var pt = svg.createSVGPoint();
+    function toY(ev){
+      pt.x = ev.clientX; pt.y = ev.clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
+    }
+    hd.addEventListener('pointerdown',function(ev){
+      ev.preventDefault();
+      function move(e2){
+        var yy = toY(e2);
+        var v = (y0 - yy)/pxml;
+        s.V = Math.max(30, Math.min(88, Math.round(v)));
+        drawP3();
+      }
+      function up(){ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); drawP3(); }
+      window.addEventListener('pointermove',move);
+      window.addEventListener('pointerup',up);
+      window.addEventListener('pointercancel',up);
+    });
+  }
+  function drawEye(g,x,y){
+    el('path',{d:'M '+(x-34)+' '+y+' Q '+x+' '+(y-26)+' '+(x+34)+' '+y+' Q '+x+' '+(y+26)+' '+(x-34)+' '+y+' Z',
+      style:'fill:#fff;stroke:#33454E;stroke-width:2.5px'},g);
+    el('circle',{cx:x,cy:y,r:11,style:'fill:#5C8FA8;stroke:#33454E;stroke-width:2px'},g);
+    el('circle',{cx:x,cy:y,r:5,style:'fill:#1B2C36'},g);
+  }
+
+  function volGo(step){
+    step = Math.max(0,Math.min(VSTEPS.length-1,step));
+    var st = VSTEPS[step];
+    VOL.state.step = step; VOL.state.eye = st.eye; VOL.state.in = st.in; VOL.state.V = st.V;
+    drawP3();
+  }
+  $('#vol-prev').addEventListener('click',function(){ volGo(VOL.state.step-1); });
+  $('#vol-next').addEventListener('click',function(){ volGo(VOL.state.step+1); });
+  $('#vol-reset').addEventListener('click',function(){
+    VOL.state.V = VOL.INIT.V; VOL.state.eye = VOL.INIT.eye; VOL.state.in = VOL.INIT.in; VOL.state.step = 0; drawP3();
+  });
+  $('#vol-eye').addEventListener('input',function(){ VOL.state.eye = +this.value; drawP3(); });
+  $('#vol-stone').addEventListener('click',function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    VOL.state.in = +b.dataset.v; drawP3();
+  });

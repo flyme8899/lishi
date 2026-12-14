@@ -1,0 +1,87 @@
+  /* ================= 第6页：生物多样性 ================= */
+  var WEB = [
+    {id:'grass', n:'草', x:300, y:452, k:'p'},
+    {id:'rabbit', n:'兔', x:168, y:352, k:'c'},
+    {id:'mouse', n:'鼠', x:300, y:360, k:'c'},
+    {id:'locust', n:'蝗虫', x:438, y:360, k:'c'},
+    {id:'frog', n:'蛙', x:438, y:268, k:'c'},
+    {id:'snake', n:'蛇', x:356, y:186, k:'c'},
+    {id:'hawk', n:'鹰', x:212, y:120, k:'t'}
+  ];
+  var LINKS = [['grass','rabbit'],['grass','mouse'],['grass','locust'],['rabbit','hawk'],['mouse','hawk'],
+               ['locust','frog'],['frog','snake'],['snake','hawk']];
+  var P6 = { step:0, sel:null };
+  var P6_STEP = ['生态因素','食物关系','生态系统','保护生物多样性'];
+  function drawP6(){
+    var svg = $('#p6-svg'); if(!svg) return;
+    svg.textContent='';
+    var g = el('g',{},svg);
+    var byId = {}; WEB.forEach(function(w){ byId[w.id]=w; });
+    var rel = {};
+    if(P6.sel){
+      LINKS.forEach(function(L){
+        if(L[0]===P6.sel) rel[L[1]] = (rel[L[1]]||'')+'prey';
+        if(L[1]===P6.sel) rel[L[0]] = (rel[L[0]]||'')+'pred';
+      });
+    }
+    LINKS.forEach(function(L){
+      var a = byId[L[0]], b = byId[L[1]];
+      var on = P6.sel && (L[0]===P6.sel || L[1]===P6.sel);
+      var dim = P6.sel && !on;
+      var mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+      el('line',{x1:a.x,y1:a.y-6,x2:b.x,y2:b.y+16,
+        style:'stroke:'+(on?'#B97213':'#BFD6DF')+';stroke-width:'+(on?4:2.4)+'px;opacity:'+(dim?.28:1)},g);
+      var ang = Math.atan2((b.y+16)-(a.y-6),(b.x)-(a.x));
+      var tx = b.x - Math.cos(ang)*24, ty = (b.y+16) - Math.sin(ang)*24;
+      var p1x = tx - Math.cos(ang-0.45)*13, p1y = ty - Math.sin(ang-0.45)*13;
+      var p2x = tx - Math.cos(ang+0.45)*13, p2y = ty - Math.sin(ang+0.45)*13;
+      el('path',{d:'M '+tx+' '+ty+' L '+p1x+' '+p1y+' L '+p2x+' '+p2y+' Z',
+        style:'fill:'+(on?'#B97213':'#BFD6DF')+';opacity:'+(dim?.28:1)},g);
+    });
+    WEB.forEach(function(w){
+      var active = P6.sel===w.id;
+      var dim = P6.sel && !active && !rel[w.id];
+      var col = w.k==='p' ? ['#E3F2EA','#2C8355'] : (w.k==='t' ? ['#FCF1DC','#B97213'] : ['#E1F1F4','#0E6E7E']);
+      if(active){ col = [w.k==='p'?'#2C8355':(w.k==='t'?'#B97213':'#0E6E7E'), '#FFFFFF']; }
+      el('rect',{x:w.x-48,y:w.y-22,width:96,height:44,rx:22,'data-id':w.id,
+        style:'fill:'+col[0]+';stroke:'+col[1]+';stroke-width:'+(active?3.5:2.2)+'px;opacity:'+(dim?.35:1)},g);
+      txt(g,w.x,w.y+7,w.n,'sv-label',{'text-anchor':'middle','font-size':19,'data-id':w.id,
+        style:'cursor:pointer;fill:'+col[1]+';font-weight:'+(active?800:700)+';opacity:'+(dim?.5:1)});
+      if(active) el('rect',{x:w.x-55,y:w.y-29,width:110,height:58,rx:26,
+        style:'fill:none;stroke:#F0C24B;stroke-width:3.5px;stroke-dasharray:9 7'},g);
+    });
+    txt(g,300,502,'生产者：草　　消费者：兔、鼠、蝗虫、蛙、蛇　　顶级消费者：鹰','sv-note',{'text-anchor':'middle','font-size':14.5});
+    // 关系说明
+    if(P6.sel){
+      var w = byId[P6.sel];
+      var eats = LINKS.filter(function(L){ return L[1]===P6.sel; }).map(function(L){ return byId[L[0]].n; });
+      var eaten = LINKS.filter(function(L){ return L[0]===P6.sel; }).map(function(L){ return byId[L[1]].n; });
+      var t = w.n+'：';
+      t += eats.length ? ('它吃 '+eats.join('、')+'；') : '它是生产者，自己制造有机物；';
+      t += eaten.length ? ('它被 '+eaten.join('、')+' 吃。') : '没有动物吃它。';
+      $('#p6-foot').textContent = t;
+      $('#p6-sel').innerHTML = '选中 <b>'+w.n+'</b>';
+    }else{
+      $('#p6-foot').textContent = '箭头由“被吃”指向“吃”：草 → 兔 → 鹰，能量沿食物链流动。点任意一种生物，看它和谁相连。';
+      $('#p6-sel').textContent = '点生物看关系';
+    }
+    for(var i=1;i<=4;i++){
+      var b = $('#p6-b'+i);
+      if(b) b.classList.toggle('on', P6.step===i-1);
+    }
+    $('#p6-chip').textContent = P6_STEP[P6.step];
+    $('#p6-step').textContent = (P6.step+1)+' / 4';
+    $('#p6-hint').textContent = ['第 1 步：先看环境——影响生物生活和分布的因素叫生态因素',
+      '第 2 步：生物之间最普遍的关系是食物关系，交织成食物网',
+      '第 3 步：生物＋环境＝生态系统；最大的是生物圈',
+      '第 4 步：保护栖息环境和生态系统，就是保护生物多样性'][P6.step];
+  }
+  $('#p6-svg').addEventListener('click',function(e){
+    var r = e.target.closest('[data-id]'); if(!r) return;
+    var hit = r.getAttribute('data-id'); if(!hit) return;
+    P6.sel = P6.sel===hit ? null : hit;
+    drawP6();
+  });
+  $('#p6-prev').addEventListener('click',function(){ P6.step=Math.max(0,P6.step-1); drawP6(); });
+  $('#p6-next').addEventListener('click',function(){ P6.step=Math.min(3,P6.step+1); drawP6(); });
+  $('#p6-reset').addEventListener('click',function(){ P6={step:0,sel:null}; drawP6(); });

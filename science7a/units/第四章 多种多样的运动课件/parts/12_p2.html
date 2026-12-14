@@ -1,0 +1,61 @@
+      <!-- ================= P2 速度 ================= -->
+      <section class="page" id="p2">
+        <style>
+          #p2 .vform{display:flex;align-items:center;gap:10px;color:#0E6E7E;font-family:var(--num);font-size:34px;font-weight:700;line-height:1;padding:2px 4px 0 2px;}
+          #p2 .vform .frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:32px;line-height:1.12;}
+          #p2 .vform .frac i{font-style:normal;padding:0 10px;}
+          #p2 .vform .frac i:first-child{border-bottom:2.6px solid #0E6E7E;}
+          #p2 .card-body .case span{line-height:1.62;}
+          @media (max-height:820px){
+            #p2 .vform{font-size:29px;} #p2 .vform .frac{font-size:27px;}
+            #p2 .card-body{gap:6px;}
+            #p2 .case{padding:5px 9px;}
+            #p2 .case b{font-size:13px;margin-bottom:1px;}
+            #p2 .case span{font-size:12.8px;line-height:1.46;}
+          }
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>谁更快？——比较快慢与速度</h2>
+          <span class="desc">相同时间比路程，相同路程比时间；路程与时间之比就是速度</span>
+          <div class="acts"><span class="chip">第 1 节 · 二、三</span><span class="chip accent">可调时间</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.18fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>百米赛跑：相同时间，谁跑的路程长</h3><span class="sub">拖动时间轴观察</span></div>
+            <div class="stage"><canvas id="p2-cv"></canvas></div>
+            <div class="ctrl" style="height:70px;">
+              <button class="btn primary" id="p2-play">暂停</button>
+              <div class="slider"><span>时间</span><input type="range" id="p2-t" min="0" max="14" step="0.1" value="5"><span class="val" id="p2-tv">5.0 s</span></div>
+              <div class="hint" id="p2-hint">同一时刻，甲跑得更远，所以甲更快。</div>
+            </div>
+          </div>
+          <div class="grid" style="grid-template-rows:0.84fr 1.16fr;gap:14px;">
+            <div class="card">
+              <div class="card-head"><h3>路程—时间图像（s-t 图）</h3><span class="sub">直线越陡，速度越大</span></div>
+              <div class="stage" style="padding:4px 8px 6px;"><canvas id="p2g-cv"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>速度：路程与时间之比</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <div style="display:flex;align-items:center;gap:18px;">
+                  <div class="vform">
+                    <span class="eq">υ =</span>
+                    <span class="frac"><i>s</i><i>t</i></span>
+                  </div>
+                  <div style="font-size:15px;line-height:1.65;color:var(--c-ink2);">
+                    <div><b>s</b> 路程（m）　<b>t</b> 时间（s）　<b>υ</b> 速度（m/s）</div>
+                    <div>数值上等于物体<b style="color:var(--c-ink)">单位时间</b>内通过的路程。</div>
+                    <div>变形：s = υt　　t = s / υ</div>
+                  </div>
+                </div>
+                <div class="tagline">
+                  <span>1 m/s = 3.6 km/h</span>
+                  <span class="gold">1 km/h = 1/3.6 m/s ≈ 0.28 m/s</span>
+                </div>
+                <div class="case"><b>例题：羚羊与汽车谁快</b><span>羚羊 20 m/s；汽车 30 km/h ≈ 8.33 m/s，20 &gt; 8.33，羚羊快。也可换算成 72 km/h 再比较。</span></div>
+                <div class="case"><b>匀速与变速</b><span>相等时间内路程相等 → <b>匀速直线运动</b>（s-t 图是过原点的斜线）；路程不等 → <b>变速直线运动</b>，用总路程除以总时间求平均快慢。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

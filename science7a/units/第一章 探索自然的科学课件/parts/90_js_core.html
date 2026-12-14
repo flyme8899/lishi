@@ -1,0 +1,88 @@
+<script>
+(function(){
+  'use strict';
+  var $ = function(s,r){ return (r||document).querySelector(s); };
+  var $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent){
+    var n = document.createElementNS(SVGNS,tag);
+    for(var k in attrs){ if(attrs[k]!==undefined && attrs[k]!==null) n.setAttribute(k,attrs[k]); }
+    if(parent) parent.appendChild(n); return n;
+  }
+  function txt(parent,x,y,s,cls,attrs){
+    var n = el('text',Object.assign({x:x,y:y},attrs||{}),parent);
+    if(cls) n.setAttribute('class',cls);
+    n.textContent = s; return n;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function fmt(v,d){ return Number(v).toFixed(d===undefined?0:d); }
+  function round(v,step){ return Math.round(v/step)*step; }
+  function setSeg(box,value){
+    $$('button',box).forEach(function(b){
+      var v = b.dataset.v;
+      b.classList.toggle('on', v !== undefined && String(v) === String(value));
+    });
+  }
+
+  /* ================= 画布缩放 ================= */
+  function fitCanvas(){
+    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale('+s+')';
+    c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
+    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+  }
+  window.addEventListener('resize',fitCanvas); fitCanvas();
+
+  /* ================= 考点 ================= */
+  var KP = {
+    0:{t:'第一章 学习地图',s:'三节 · 一条主线',h:'<div class="kp-item"><b>一条主线</b><p>科学就在身边 → 用<strong>测量</strong>把现象变成数据 → 用<strong>探究</strong>把数据变成结论。</p></div><div class="kp-item"><b>三节内容</b><p>第1节 科学并不神秘；第2节 科学测量（长度、体积、温度、实验室）；第3节 像科学家那样探究。</p></div><div class="kp-item"><b>本页交互</b><p>点三张导览卡直接进入对应页面；“考点”按钮随时打开本页要点。</p></div>'},
+    1:{t:'科学并不神秘',s:'第1节',h:'<div class="kp-item"><b>科学是什么</b><p>科学以<strong>自然界的各种现象</strong>为研究对象，发现它们产生、发展的<strong>原因和规律</strong>，并对现象及其变化作出解释和预测。</p></div><div class="kp-item"><b>科学改变了认识</b><p>地球形状：天圆地方 → <strong>球体</strong>；宇宙中心：地心 → <strong>日心</strong>（哥白尼、第谷、开普勒 → 牛顿万有引力）；物质构成：五行/四元素 → <strong>分子、原子、离子</strong>；生命来源：自然发生说 → <strong>巴斯德鹅颈瓶实验</strong>。</p></div><div class="kp-item"><b>科学改变生活</b><p>望远镜、电子显微镜拓展了研究尺度（原子—分子—细胞—人类—地球—太阳系—银河系—宇宙）；盾构机、杂交水稻、智慧药房改变了生产与生活。</p></div><div class="kp-item"><b>易错</b><p>科学不是“绝对真理”，它在<strong>质疑和纠错</strong>中前进；技术使用不当也会带来伦理与环境问题。</p></div>'},
+    2:{t:'长度测量',s:'第2节 · 一',h:'<div class="kp-item"><b>单位</b><p>国际单位制中长度的基本单位是<strong>米（m）</strong>。1 km＝1000 m；1 m＝10 dm＝100 cm＝1000 mm；1 mm＝1000 μm；1 μm＝1000 nm。</p></div><div class="kp-item"><b>刻度尺</b><p>使用前看清<strong>零刻线、量程、分度值</strong>；尺边紧贴被测边，零刻线（或某一整刻线）对准一端；视线与尺面<strong>垂直</strong>。</p></div><div class="kp-item"><b>读数</b><p>读数＝<strong>准确值＋一位估读</strong>，估读到分度值的下一位，必须带单位。分度值 1 mm 的尺，18.36 cm 中 18.3 是准确值，0.06 是估读值。</p></div><div class="kp-item"><b>特殊测量</b><p>累积法（100 张纸的厚度 ÷ 100）；声呐、雷达、激光测距都利用波<strong>发出到接收的时间</strong>。</p></div>'},
+    3:{t:'体积测量',s:'第2节 · 二',h:'<div class="kp-item"><b>单位</b><p>固体：m³、cm³；液体：L、mL。1 m³＝1000 L；1 L＝1000 mL；<strong>1 mL＝1 cm³</strong>。</p></div><div class="kp-item"><b>量筒</b><p>先看<strong>量程和分度值</strong>，放在水平桌面上；读数时视线与<strong>凹液面最低处</strong>相平。</p></div><div class="kp-item"><b>视线偏差</b><p><strong>仰视读数偏小，俯视读数偏大</strong>，都要按实际液面修正。</p></div><div class="kp-item"><b>排水法</b><p>不规则固体：V<sub>石</sub>＝V₂－V₁；石块要用细线系住缓慢放入，必须<strong>完全浸没</strong>且水不溢出。</p></div>'},
+    4:{t:'温度测量',s:'第2节 · 三',h:'<div class="kp-item"><b>温度与单位</b><p>温度表示物体的<strong>冷热程度</strong>；常用单位摄氏度（℃）。标准大气压下，冰水混合物为 0 ℃，沸水为 100 ℃。</p></div><div class="kp-item"><b>原理</b><p>液体温度计利用水银、酒精等液体<strong>热胀冷缩</strong>的性质制成。</p></div><div class="kp-item"><b>使用</b><p>玻璃泡<strong>全部浸入</strong>被测液体，不碰容器壁和底；<strong>不能拿出</strong>被测物读数；视线与液面相平；不超量程。</p></div><div class="kp-item"><b>体温计</b><p>量程 35–42 ℃，分度值 0.1 ℃；玻璃泡上方有<strong>缩口</strong>，离开人体后液柱不回落，可离体读数，用前要甩到 35 ℃ 以下。</p></div>'},
+    5:{t:'科学实验室',s:'第2节 · 四',h:'<div class="kp-item"><b>常见器材</b><p>酒精灯、托盘天平、量筒、烧杯、温度计、铁架台等，按用途有序摆放，特殊、危险器材放在规定位置。</p></div><div class="kp-item"><b>安全守则</b><p>听从教师指示；先认清灭火器、急救箱位置；不用湿手接触电源；不试嗅、不直接接触化学试剂；实验后清理桌面、清洗双手。</p></div><div class="kp-item"><b>意外处理</b><p>烧伤烫伤：<strong>大量冷水冲洗</strong>；化学试剂灼伤：<strong>缓缓流水冲洗 1 分钟以上</strong>；较严重立即报告教师并就医；火灾有序撤离并拨 <strong>119</strong>。</p></div>'},
+    6:{t:'像科学家那样探究',s:'第3节',h:'<div class="kp-item"><b>六个环节</b><p>提出问题 → 建立猜想与假设 → 制订计划 → 搜集证据 → 分析证据得出结论 → 表达交流（还要反思评价）。</p></div><div class="kp-item"><b>青蒿素</b><p>屠呦呦受《肘后备急方》启发，用沸点 34.6 ℃ 的<strong>乙醚</strong>低温提取，历经 <strong>190 次</strong>失败；1971 年 10 月抑制率达 <strong>100%</strong>，1972 年分离结晶出青蒿素；2015 年获诺贝尔生理学或医学奖。</p></div><div class="kp-item"><b>关键能力</b><p>猜想要有依据；证据要<strong>足够多、可记录</strong>（表格、图像）；结论必须由证据支持；假设不成立就修改假设继续探究。</p></div>'},
+    7:{t:'学习评价',s:'8 题 · 即时反馈',h:'<div class="kp-item"><b>考查点</b><p>估读与单位、量筒视线、排水法、温度计与体温计、探究环节与控制变量、常见数据估测。</p></div><div class="kp-item"><b>用法</b><p>点选项即时判对错并给出理由；答完看总分，点“再做一次”重来。课堂上可让学生先举手预测，再点开验证。</p></div>'}
+  };
+  function setKP(i){
+    var k = KP[i] || KP[0];
+    $('#kp-title').textContent = k.t;
+    $('#kp-sub').textContent = k.s;
+    $('#kp-body').innerHTML = k.h;
+  }
+
+  var cur = 0, TOTAL = 8;
+  function go(i){
+    i = Math.max(0, Math.min(TOTAL-1,i)); cur = i;
+    $$('.page').forEach(function(p,k){ p.classList.toggle('on',k===i); });
+    $$('#tabs button').forEach(function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+    $('#pager').textContent = String(i+1).padStart(2,'0') + ' / 08';
+    setKP(i);
+    $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on');
+    if(i===1 && typeof drawP1==='function') drawP1();
+    if(i===2 && typeof drawP2==='function') drawP2();
+    if(i===3 && typeof drawP3==='function') drawP3();
+    if(i===4 && typeof drawP4==='function') drawP4();
+    if(i===5 && typeof drawP5==='function') drawP5();
+    if(i===6 && typeof drawP6==='function') drawP6();
+    if(i===7 && typeof drawP7==='function') drawP7();
+  }
+  $$('#tabs button').forEach(function(b){ b.addEventListener('click',function(){ go(+b.dataset.i); }); });
+  $('#prev').addEventListener('click',function(){ go(cur-1); });
+  $('#next').addEventListener('click',function(){ go(cur+1); });
+  $('#kp-toggle').addEventListener('click',function(){
+    $('#kp-panel').classList.toggle('open'); this.classList.toggle('on');
+  });
+  $('#kp-close').addEventListener('click',function(){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); });
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    if(e.key==='Escape'){ $('#kp-panel').classList.remove('open'); $('#kp-toggle').classList.remove('on'); }
+  });
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(b) go(+b.dataset.go);
+  });
+  setKP(0);

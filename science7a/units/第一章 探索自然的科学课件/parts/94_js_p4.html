@@ -1,0 +1,114 @@
+
+  /* ================= 第4页：温度测量 ================= */
+  var TMP = {
+    bx:330, by:655, tx:395, ty:600, cliX:232, cliY:430,
+    INIT:{t:68, mode:0, shaken:false},
+    state:{t:68, mode:0, shaken:false, step:0}
+  };
+  var TSTEPS = [
+    {hint:'第 1 步：玻璃泡全部浸入水中', mode:0},
+    {hint:'第 2 步：玻璃泡碰杯底，测的不是水温', mode:1},
+    {hint:'第 3 步：拿出水面读数，示数会下降', mode:2},
+    {hint:'第 4 步：体温计的量程和分度值', mode:0, clinical:true},
+    {hint:'第 5 步：缩口让液柱不回落', mode:0, clinical:true}
+  ];
+  function drawP4(){
+    var s = TMP.state;
+    drawTmpScene(s);
+    drawClinical(s);
+    var shown = s.mode===1 ? s.t+4 : (s.mode===2 ? Math.max(0,s.t-8) : s.t);
+    $('#tmp-val').textContent = fmt(shown,0);
+    $('#tmp-chip').innerHTML = '实验室温度计 · 分度值 <b>1 ℃</b>';
+    $('#tmp-tv').textContent = fmt(s.t,0)+' ℃';
+    $('#tmp-foot').innerHTML = s.mode===0
+      ? '玻璃泡全部浸入水中、不碰杯壁和杯底，液柱不再上升时读数：'+fmt(s.t,0)+' ℃。'
+      : (s.mode===1
+        ? '玻璃泡碰到杯底，测到的是杯底的温度，示数偏高（'+fmt(shown,0)+' ℃），不是水温。'
+        : '温度计离开液体后液柱下降（示数 '+fmt(shown,0)+' ℃），必须在液体中读数。');
+    $('#tmp-step').textContent = (s.step+1)+' / 5';
+    $('#tmp-hint').textContent = TSTEPS[s.step].hint;
+    setSeg($('#tmp-mode'), s.mode);
+    $('#tmp-t').value = s.t;
+    $('#clinical-card').classList.toggle('spot', !!TSTEPS[s.step].clinical);
+  }
+  function drawTmpScene(s){
+    var svg = $('#tmp-svg'); if(!svg) return;
+    svg.textContent = '';
+    var bx = TMP.bx, by = TMP.by;
+    el('rect',{x:20,y:40,width:920,height:660,rx:18,style:'fill:#F7FBFD;stroke:#E4EFF4'},svg);
+    el('line',{x1:40,y1:by-14,x2:920,y2:by-14,style:'stroke:#DCE8EE;stroke-width:3px'},svg);
+
+    // 水温标牌
+    el('rect',{x:44,y:112,width:196,height:76,rx:12,style:'fill:#FFF8E2;stroke:#EBD79B'},svg);
+    txt(svg,66,138,'水温','sv-label',{'font-size':15.1,style:'fill:#8A6A20'});
+    txt(svg,66,172,fmt(s.t,0)+' ℃','sv-num',{'font-size':27,style:'fill:#7A4E00'});
+
+    // 烧杯与热水
+    beaker(svg, bx, by, {capacity:500, volume:300, step:100});
+    txt(svg,bx-28,by+42,'烧杯（装水 300 mL）','sv-note',{'text-anchor':'end','font-size':15.1});
+
+    // 温度计位置
+    var ty = s.mode===1 ? 630 : (s.mode===2 ? 545 : TMP.ty);
+    var txNow = s.mode===2 ? 735 : TMP.tx;
+    var val = s.mode===2 ? Math.max(0,s.t-8) : (s.mode===1 ? s.t+4 : s.t);
+    thermometer(svg, txNow, ty, {min:-20, max:110, minor:1, major:20, value:val, height:400});
+
+    if(s.mode===0){
+      var colTop = (ty-40) - (val+20)/130*((ty-40)-(ty-390));
+      el('line',{x1:txNow+52,y1:colTop,x2:txNow+150,y2:colTop,style:'stroke:#16909F;stroke-width:2px;stroke-dasharray:7 5'},svg);
+      txt(svg,txNow+158,colTop+6,'视线与液柱顶端相平','sv-note',{'font-size':15.1,style:'fill:#0B5A68'});
+      el('circle',{cx:txNow,cy:ty,r:19,style:'fill:none;stroke:#16909F;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
+      txt(svg,txNow+130,ty+96,'玻璃泡全部浸入水中','sv-label',{'text-anchor':'middle','font-size':17.3,style:'fill:#0B5A68'});
+      txt(svg,txNow+130,ty+122,'不碰杯壁、不碰杯底','sv-note',{'text-anchor':'middle','font-size':15.1});
+      el('path',{d:'M '+(txNow+66)+' '+(ty+90)+' L '+(txNow+24)+' '+(ty+16),style:'stroke:#16909F;stroke-width:1.8px;stroke-dasharray:5 4'},svg);
+    } else if(s.mode===1){
+      el('circle',{cx:txNow,cy:ty,r:19,style:'fill:none;stroke:#B23A2C;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
+      el('line',{x1:bx-108,y1:by-14,x2:bx+108,y2:by-14,style:'stroke:#B23A2C;stroke-width:3px;stroke-dasharray:8 6'},svg);
+      txt(svg,txNow+130,ty+96,'玻璃泡碰到杯底 ✗','sv-label',{'text-anchor':'middle','font-size':17.3,style:'fill:#B23A2C'});
+      txt(svg,txNow+130,ty+122,'测到的是杯底温度，示数偏高','sv-note',{'text-anchor':'middle','font-size':15.1,style:'fill:#B23A2C'});
+      el('path',{d:'M '+(txNow+66)+' '+(ty+90)+' L '+(txNow+24)+' '+(ty+16),style:'stroke:#B23A2C;stroke-width:1.8px;stroke-dasharray:5 4'},svg);
+    } else {
+      el('line',{x1:txNow-40,y1:ty-10,x2:455,y2:ty-46,style:'stroke:#B23A2C;stroke-width:2.5px;stroke-dasharray:7 5'},svg);
+      el('circle',{cx:572,cy:ty-28,r:17,style:'fill:#fff;stroke:#B23A2C;stroke-width:2.5px'},svg);
+      txt(svg,572,ty-21,'✗','sv-label',{'text-anchor':'middle','font-size':20,style:'fill:#B23A2C'});
+      txt(svg,txNow,ty+74,'离开液体再读数','sv-label',{'text-anchor':'middle','font-size':17,style:'fill:#B23A2C'});
+      txt(svg,txNow,ty+102,'液柱在下降，示数不准','sv-note',{'text-anchor':'middle','font-size':15.7,style:'fill:#B23A2C'});
+    }
+  }
+  function drawClinical(s){
+    var svg = $('#cli-svg'); if(!svg) return;
+    svg.textContent = '';
+    var val = s.shaken ? 35.0 : 36.8, cx = 232, cy = 430;
+    thermometer(svg, cx, cy, {min:35, max:42, minor:0.1, major:1, value:val, height:280, clinical:true});
+    // 示数
+    txt(svg,150,116,'示数','sv-label',{'text-anchor':'end','font-size':16.2});
+    txt(svg,150,146,(s.shaken?'35.0':'36.8')+' ℃','sv-num',{'text-anchor':'end','font-size':26,style:'fill:'+(s.shaken?'#4B6472':'#0B5A68')});
+    el('path',{d:'M 156 158 L 224 '+(s.shaken?330:284),style:'stroke:'+(s.shaken?'#8FA5B0':'#16909F')+';stroke-width:1.6px;stroke-dasharray:5 4'},svg);
+    // 缩口
+    el('circle',{cx:cx,cy:cy-80,r:21,style:'fill:none;stroke:#C2761A;stroke-width:2.5px;stroke-dasharray:5 4'},svg);
+    el('path',{d:'M '+(cx-24)+' '+(cy-86)+' L 152 '+(cy-108),style:'stroke:#C2761A;stroke-width:1.8px'},svg);
+    txt(svg,148,cy-112,'缩口','sv-label',{'text-anchor':'end','font-size':18,style:'fill:#9A5B0B'});
+    txt(svg,148,cy-88,'液柱只升不降','sv-note',{'text-anchor':'end','font-size':14.6});
+    $('#cli-shake').textContent = s.shaken ? '夹在腋下测一次（3–5 分钟）' : '甩一甩体温计';
+    $('#cli-note').innerHTML = s.shaken
+      ? '<b style="color:#0B5A68;">已甩到 35 ℃ 以下</b>，可以把体温计夹在腋下 3–5 分钟后读数。'
+      : '夹在腋下 3–5 分钟后读数为 36.8 ℃；离开人体，液柱在缩口处断开，示数不回落。下次使用前要甩一甩。';
+  }
+  function tmpGo(step){
+    step = Math.max(0,Math.min(TSTEPS.length-1,step));
+    TMP.state.step = step; TMP.state.mode = TSTEPS[step].mode;
+    drawP4();
+  }
+  $('#tmp-prev').addEventListener('click',function(){ tmpGo(TMP.state.step-1); });
+  $('#tmp-next').addEventListener('click',function(){ tmpGo(TMP.state.step+1); });
+  $('#tmp-reset').addEventListener('click',function(){
+    TMP.state.t = TMP.INIT.t; TMP.state.mode = TMP.INIT.mode; TMP.state.shaken = TMP.INIT.shaken; TMP.state.step = 0; drawP4();
+  });
+  $('#tmp-t').addEventListener('input',function(){ TMP.state.t = +this.value; drawP4(); });
+  $('#tmp-mode').addEventListener('click',function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    TMP.state.mode = +b.dataset.v; drawP4();
+  });
+  $('#cli-shake').addEventListener('click',function(){
+    TMP.state.shaken = !TMP.state.shaken; drawP4();
+  });

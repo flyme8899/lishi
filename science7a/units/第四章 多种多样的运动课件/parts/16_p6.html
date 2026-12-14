@@ -1,0 +1,54 @@
+      <!-- ================= P6 日食月食 ================= -->
+      <section class="page" id="p6">
+        <style>
+          #p6 .stage{background:radial-gradient(circle at 24% 46%,#1E4A5E 0,#10293A 56%,#07161F 100%);border-radius:10px;}
+          #p6 .card-head .sub{color:#0B5A68;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>日食与月食：三个天体的影子游戏</h2>
+          <span class="desc">光沿直线传播，天体挡住了光，影子落在哪里，哪里就看到食</span>
+          <div class="acts"><span class="chip">第 3 节 · 三、四</span><span class="chip accent">3D 影锥</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.5fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>日、地、月的位置与影锥</h3><span class="sub" id="p6-read">日食：月球在太阳与地球之间</span></div>
+            <div class="stage"><canvas id="p6-cv"></canvas></div>
+            <div class="ctrl" style="height:72px;">
+              <div class="seg" id="p6-mode"><span class="lb">类型</span>
+                <button data-v="0" class="on">日食</button><button data-v="1">月食</button>
+              </div>
+              <div class="slider"><span>月球方位</span><input type="range" id="p6-ang" min="-90" max="90" step="1" value="0"><span class="val" id="p6-angv">0°</span></div>
+              <div class="slider"><span>轨道倾角</span><input type="range" id="p6-tilt" min="0" max="10" step="0.5" value="5"><span class="val" id="p6-tiltv">5°</span></div>
+              <button class="btn" id="p6-play">暂停</button>
+              <div class="hint" id="p6-hint">月球挡住太阳光，影子里看到日食</div>
+            </div>
+            <div class="foot">天体大小与距离未按真实比例；月球轨道面（白道）与黄道面约有 5° 夹角，图中倾角放大示意。把倾角调到 0° 看每月必食，再调回 5° 看影子错过。</div>
+          </div>
+          <div class="grid" style="grid-template-rows:auto auto 1fr;gap:14px;">
+            <div class="card">
+              <div class="card-head"><h3>日食：月球挡住太阳</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <p style="margin:0;font-size:16px;line-height:1.8;color:var(--c-ink2);">月球运行到<b>太阳与地球之间</b>，三者近似成一直线，月球挡住太阳光，就发生日食。此时月球以背光面朝向地球，是<b>新月（农历初一）</b>。</p>
+                <div class="tagline"><span>本影区 → 日全食</span><span class="gold">伪本影区 → 日环食</span><span>半影区 → 日偏食</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>月食：地球挡住太阳光</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <p style="margin:0;font-size:16px;line-height:1.8;color:var(--c-ink2);">地球运行到<b>太阳与月球之间</b>，月球进入地球的影子，就发生月食。此时月球被照亮的一面正对地球，是<b>满月（农历十五前后）</b>。</p>
+                <div class="tagline"><span>全部进入本影 → 月全食</span><span>部分进入本影 → 月偏食</span></div>
+                <div class="case"><b>古铜色的月亮</b><span>地球大气会折射太阳光，所以月全食时月面不是全黑，而呈暗弱的古铜色。</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>为什么不是每个月都有</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <p style="margin:0;font-size:15.8px;line-height:1.78;color:var(--c-ink2);">月球绕地球的轨道面（白道面）与地球绕太阳的轨道面（黄道面）约有 <b>5°</b> 的夹角。大多数月份的朔、望，三者并不严格在一条直线上，月球从太阳的上方或下方经过，影子错开了。</p>
+                <div class="case"><b>一个古老的证据</b><span>月食时地球影子的边缘总是圆弧，这说明地球是个球体。</span></div>
+                <div class="case"><b>一年能看到几次</b><span>全球每年发生日食 2～5 次、月食 0～3 次；但每次只有处在合适地点的观测者才能看到，所以对某一地点来说并不常见。</span></div>
+                <div class="case"><b>观察提示</b><span>观察日食必须使用专用滤光片，绝不能直接用眼睛或普通墨镜看太阳。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

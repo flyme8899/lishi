@@ -1,0 +1,53 @@
+      <!-- ================= 银河系与宇宙尺度 ================= -->
+      <section class="page" id="p7">
+        <style>
+          #p7 .lab{display:grid;gap:7px;}
+          #p7 .lab button{display:grid;grid-template-columns:118px 1fr 132px;align-items:center;gap:10px;
+            border:1px solid var(--c-line2);background:#fff;border-radius:11px;padding:7px 11px;cursor:pointer;transition:.15s;text-align:left;}
+          #p7 .lab button:hover{border-color:var(--c-teal2);background:#F6FCFD;}
+          #p7 .lab button.on{border-color:var(--c-teal);background:var(--c-teal-soft);box-shadow:0 0 0 3px #D8EEF2;}
+          #p7 .lab .nm{font-size:15.4px;font-weight:700;color:var(--c-ink);}
+          #p7 .lab .bar{height:12px;border-radius:7px;background:linear-gradient(90deg,#1FA6B7,#0E6E7E);}
+          #p7 .lab .vv{font-family:var(--num);font-size:13.6px;color:var(--c-ink2);text-align:right;}
+          #p7-x{border:1px solid #BFDCE3;border-radius:12px;background:#F4FBFD;padding:10px 13px;}
+          #p7-x b{font-size:16px;color:#0B5A68;}
+          #p7-x p{margin:4px 0 0;font-size:14.6px;line-height:1.68;color:var(--c-ink2);}
+          #p7 .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+          #p7 .mini div{border:1px solid var(--c-line2);border-radius:11px;background:#fff;padding:7px 11px;}
+          #p7 .mini i{font-style:normal;display:block;font-size:12.6px;color:var(--c-ink3);}
+          #p7 .mini b{font-family:var(--num);font-size:17px;color:var(--c-teal);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>银河系与宇宙的尺度</h2>
+          <span class="desc">太阳不在银河系中心；银河系只是上千亿个星系中的一个</span>
+          <div class="acts"><span class="chip">第 3 节 · 三、四</span><span class="chip accent" id="p7-tag">俯视</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1.05fr;">
+          <div class="card">
+            <div class="card-head"><h3>不同尺度的天体</h3><span class="sub">点一级，右侧换到该尺度</span></div>
+            <div class="card-body" style="gap:8px;">
+              <div class="lab" id="p7-lab"></div>
+              <div id="p7-x"></div>
+              <div class="mini">
+                <div><i>银河系直径</i><b>1.0×10⁵ 光年</b></div>
+                <div><i>中心厚度</i><b>1.2×10⁴ 光年</b></div>
+                <div><i>太阳距中心</i><b>2.6×10⁴ 光年</b></div>
+                <div><i>绕中心一周</i><b>2.4 亿年</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3 id="p7-vt">银河系“俯视图”（模拟）</h3><span class="sub">太阳系在一条旋臂上</span></div>
+            <div class="stage" style="padding:0 8px;"><canvas id="p7-c3d"></canvas></div>
+            <div class="foot" id="p7-foot">银河系是<strong>旋涡星系</strong>：俯视可见旋涡结构，侧视呈扁圆盘状。我们身处银河系内部，看不到自己的旋涡全貌，图是模拟图。</div>
+            <div style="padding:0 14px 10px;display:flex;gap:7px;" class="tagline">
+              <span>旋涡星系</span><span>椭圆星系</span><span>不规则星系</span><span class="gold">仙女星系距地球约 250 万光年</span>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p7-hint">银河系直径 10 万光年，而太阳距中心 2.6 万光年——我们不在中心</div>
+          <div class="seg" id="p7-mode" style="margin-left:auto;"><span class="lb">看</span>
+            <button data-v="top" class="on">俯视</button><button data-v="side">侧视</button></div>
+        </div>
+      </section>

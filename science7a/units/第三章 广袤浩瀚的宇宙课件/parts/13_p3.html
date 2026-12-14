@@ -1,0 +1,65 @@
+      <!-- ================= 太阳系的组成 ================= -->
+      <section class="page" id="p3">
+        <style>
+          #p3 .strip{display:flex;align-items:center;gap:5px;padding:8px 14px 6px;flex-wrap:nowrap;}
+          #p3 .strip button{border:1px solid var(--c-line2);background:#fff;border-radius:10px;padding:7px 8px 6px;cursor:pointer;
+            display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;flex:1;transition:.15s;}
+          #p3 .strip button:hover{border-color:var(--c-teal2);background:#F6FCFD;}
+          #p3 .strip button.on{border-color:var(--c-teal);background:var(--c-teal-soft);box-shadow:0 0 0 3px #D8EEF2;}
+          #p3 .strip .dot{border-radius:50%;display:block;}
+          #p3 .strip span{font-size:13.6px;font-weight:700;color:var(--c-ink);white-space:nowrap;}
+          #p3 .det{border:1px solid #BFDCE3;border-radius:13px;background:#F4FBFD;padding:11px 13px;}
+          #p3 .det h4{margin:0 0 6px;font-size:19px;color:#0B5A68;display:flex;align-items:baseline;gap:8px;}
+          #p3 .det h4 small{font-size:12.8px;color:var(--c-ink3);font-weight:600;letter-spacing:.4px;}
+          #p3 .det .g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:7px;}
+          #p3 .det .g div{background:#fff;border:1px solid #CFE6EC;border-radius:9px;padding:5px 8px;}
+          #p3 .det .g i{font-style:normal;display:block;font-size:12.4px;color:var(--c-ink3);}
+          #p3 .det .g b{font-family:var(--num);font-size:16.4px;color:#0B5A68;}
+          #p3 .det p{margin:0;font-size:15px;line-height:1.72;color:var(--c-ink2);}
+          #p3 table{width:100%;border-collapse:collapse;font-size:13.8px;}
+          #p3 table th,#p3 table td{border:1px solid var(--c-line);padding:4px 6px;text-align:center;}
+          #p3 table th{background:#EDF5F8;color:var(--c-ink2);font-weight:700;}
+          #p3 table td:first-child{color:var(--c-ink2);background:#FAFDFE;}
+          #p3 table tr.on td{background:#FFF6DC;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>太阳系的组成</h2>
+          <span class="desc">太阳占 99.86% 的质量；八大行星同向、同平面公转</span>
+          <div class="acts"><span class="chip">第 2 节 · 一、三</span><span class="chip accent" id="p3-tag">选一颗行星</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.28fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>太阳系示意图</h3><span class="sub">拖动旋转 · 点行星看档案</span></div>
+            <div class="stage" style="padding:0 8px;"><canvas id="p3-c3d"></canvas></div>
+            <div class="foot">示意图只表示<strong>位置顺序</strong>，行星大小与轨道距离都已大幅压缩、<strong>不代表真实比例</strong>（真实太阳直径是地球的 109 倍，海王星距太阳约 30 AU）；公转快慢按真实相对关系：越靠近太阳转得越快。小行星带在火星与木星之间。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>行星档案</h3><span class="sub" id="p3-sub">点上方行星或下面一排</span></div>
+            <div class="strip" id="p3-strip"></div>
+            <div class="card-body" style="gap:9px;padding-top:6px;">
+              <div class="det" id="p3-det"></div>
+              <div style="border:1px solid var(--c-line);border-radius:12px;padding:8px 10px;background:#fff;">
+                <table id="p3-tb">
+                  <tr><th>相对地球</th><th>水星</th><th>金星</th><th>地球</th><th>火星</th><th>木星</th><th>土星</th><th>天王星</th><th>海王星</th></tr>
+                  <tr><td>质量</td><td>0.05</td><td>0.82</td><td>1</td><td>0.11</td><td>317.89</td><td>95.18</td><td>14.63</td><td>17.15</td></tr>
+                  <tr><td>体积</td><td>0.056</td><td>0.856</td><td>1</td><td>0.15</td><td>1316</td><td>745</td><td>65.2</td><td>57.1</td></tr>
+                </table>
+              </div>
+              <div style="border:1px solid #BFDCE3;border-radius:12px;padding:10px 13px;background:#F4FBFD;">
+                <div style="font-size:15px;font-weight:800;color:#0B5A68;margin-bottom:4px;">八颗行星怎么记</div>
+                <div style="font-size:14.6px;line-height:1.75;color:var(--c-ink2);">
+                  由内到外：<strong>水、金、地、火、木、土、天、海</strong>。类地行星（水金地火）体积小、密度大、卫星少；巨行星（木星、土星）体积质量大、以氢氦为主；远日行星（天王星、海王星）遥远寒冷。<br>
+                  比一比：木星质量是地球的 317.89 倍，金星体积只有地球的 0.856 倍——与地球<strong>大小最接近</strong>的是金星。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <div class="hint" id="p3-hint">想一想：体积、质量与地球最接近的是哪颗行星？</div>
+          <div class="seg" id="p3-grp"><span class="lb">看哪组</span>
+            <button data-v="all" class="on">全部</button><button data-v="ter">类地行星</button><button data-v="jov">巨行星</button></div>
+          <button class="btn" id="p3-play">暂停公转</button>
+          <button class="btn" id="p3-next">换一颗 ›</button>
+        </div>
+      </section>

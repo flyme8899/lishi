@@ -1,0 +1,311 @@
+  </div><!-- /canvas -->
+</div><!-- /viewport -->
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- 画布缩放 ---------------- */
+  function fitCanvas() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale(' + s + ')';
+    c.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    c.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  /* ---------------- 翻页 ---------------- */
+  var pages = $$('.page');
+  var TOTAL = pages.length;
+  var startOf = {};
+  pages.forEach(function (p, i) { var c = p.dataset.c; if (!(c in startOf)) startOf[c] = i; });
+  var cur = 0;
+
+  function go(i) {
+    i = Math.max(0, Math.min(TOTAL - 1, i));
+    cur = i;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var c = pages[i].dataset.c;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lesson === c); });
+    $('#pager').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  }
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(startOf[b.dataset.lesson]); });
+  });
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  /* ---------------- 蜡烛实验 ----------------
+     初始状态：无玻璃罩，蜡烛露在空气中。点“罩上玻璃罩”后玻璃罩
+     才从上方降下罩住两根蜡烛；罩到位后长蜡烛先熄灭冒烟。
+     重置 / 重新点燃时玻璃罩升起移走，回到无罩状态。 */
+  var lit = false, covered = false, cdTimer = null;
+  function cdSet() {
+    var jar = $('#cdJar'); if (jar) jar.classList.toggle('on', covered);
+    var on = lit && !covered;
+    ['fl1', 'fl1b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = on ? '1' : '0'; });
+    ['fl2', 'fl2b'].forEach(function (id) { var n = $('#' + id); if (n) n.style.opacity = lit ? '1' : '0'; });
+    var sm = $('#smoke'); if (sm) sm.style.opacity = covered ? '1' : '0';
+  }
+  cdSet();
+  $$('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.dataset.act;
+      if (cdTimer) { clearTimeout(cdTimer); cdTimer = null; }
+      if (a === 'light') {
+        var wasCovered = covered;
+        covered = false; lit = false; cdSet();          /* 先移走玻璃罩 */
+        $('#cdObs').textContent = wasCovered ? '移走玻璃罩，重新点燃……' : '点燃蜡烛……';
+        cdTimer = setTimeout(function () {
+          cdTimer = null; lit = true; cdSet();
+          $('#cdObs').textContent = '两根蜡烛在空气中正常燃烧。准备好后，点“罩上玻璃罩”。';
+        }, wasCovered ? 700 : 150);
+      } else if (a === 'cover') {
+        if (!lit) { $('#cdObs').textContent = '请先点燃蜡烛，再罩上玻璃罩。'; return; }
+        if (covered) return;
+        covered = true;                                  /* 玻璃罩降下（CSS 过渡） */
+        var jar = $('#cdJar'); if (jar) jar.classList.add('on');
+        $('#cdObs').textContent = '罩上玻璃罩，仔细观察：哪一根先熄灭？';
+        cdTimer = setTimeout(function () {               /* 罩到位后长蜡烛先熄 */
+          cdTimer = null; cdSet();
+          $('#cdObs').textContent = '高的那根先熄灭，矮的还亮着——因为热的二氧化碳聚集在罩子上部。';
+        }, 1600);
+      } else {
+        lit = false; covered = false;
+        $('#cdObs').textContent = '已重置，玻璃罩已移走。再点“点燃蜡烛”重新开始。';
+        cdSet();
+      }
+    });
+  });
+
+  /* ---------------- 单位换算 ---------------- */
+  function fmt(x) {
+    if (x === 0) return '0';
+    var a = Math.abs(x);
+    if (a >= 100000 || a < 0.0001) {
+      var e = x.toExponential(3).split('e');
+      return e[0] + '×10' + String(parseInt(e[1], 10)).replace('-', '⁻').replace(/[0-9]/g, function (d) {
+        return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d];
+      });
+    }
+    var v = Math.round(x * 1e7) / 1e7;
+    return String(v);
+  }
+  function conv() {
+    var v = parseFloat($('#uIn').value);
+    if (isNaN(v)) v = 0;
+    var f = parseFloat($('#uSel').value);
+    var m = v * f;
+    $('#uOut').textContent = fmt(m) + ' m';
+    $('#uAll').innerHTML =
+      '千米 ' + fmt(m / 1000) + ' km　·　米 ' + fmt(m) + ' m　·　厘米 ' + fmt(m * 100) +
+      ' cm　·　毫米 ' + fmt(m * 1000) + ' mm　·　微米 ' + fmt(m * 1e6) + ' μm';
+  }
+  if ($('#uIn')) { $('#uIn').addEventListener('input', conv); $('#uSel').addEventListener('change', conv); conv(); }
+
+  /* ---------------- 刻度尺 ---------------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var ticks = $('#ticks');
+  if (ticks) {
+    for (var u = 0; u <= 1000; u += 10) {
+      var x = 40 + u * 0.96;
+      var cm = u % 100 === 0;
+      var l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', x); l.setAttribute('y1', 80);
+      l.setAttribute('x2', x); l.setAttribute('y2', 80 + (cm ? 26 : 13));
+      l.setAttribute('stroke', cm ? '#5A4527' : '#8A7758');
+      l.setAttribute('stroke-width', cm ? 2.2 : 1.2);
+      ticks.appendChild(l);
+      if (cm) {
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', x); t.setAttribute('y', 158);
+        t.setAttribute('font-size', 26); t.setAttribute('fill', '#5A4527');
+        t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-family', 'sans-serif');
+        t.textContent = String(u / 100);
+        ticks.appendChild(t);
+      }
+    }
+  }
+  function ruler() {
+    var v = +$('#rRange').value;
+    $('#objRect').setAttribute('width', Math.max(4, v * 0.96));
+    var cmV = v / 100;
+    var acc = Math.floor(v / 10) / 10;
+    var est = (v % 10) / 100;
+    $('#rRead').textContent = cmV.toFixed(2) + ' cm';
+    $('#rHow').textContent = '准确值 ' + acc.toFixed(1) + ' cm + 估读 ' + est.toFixed(2) + ' cm';
+  }
+
+  /* ---------------- 封面刻度尺 ---------------- */
+  var ct2 = $('#coverTicks');
+  if (ct2) {
+    for (var c = 0; c <= 100; c++) {
+      var cx = 6 + c * 18.56;
+      var big = c % 10 === 0;
+      var cl = document.createElementNS(NS, 'line');
+      cl.setAttribute('x1', cx); cl.setAttribute('y1', 120);
+      cl.setAttribute('x2', cx); cl.setAttribute('y2', 120 + (big ? 62 : 34));
+      cl.setAttribute('stroke', big ? '#B08A38' : '#C9AE79');
+      cl.setAttribute('stroke-width', big ? 3 : 1.6);
+      ct2.appendChild(cl);
+    }
+  }
+  if ($('#rRange')) { $('#rRange').addEventListener('input', ruler); ruler(); }
+
+  /* ---------------- 探究六环节 ---------------- */
+  var TIPS = [
+    '<b>① 提出问题：</b>从现象中提炼一个“可以研究”的问题。判断标准很简单——能不能通过观察或实验找到证据。“摆的快慢与什么有关”可以，“摆为什么好看”不行。',
+    '<b>② 建立假设：</b>假设是对问题答案的猜想，但要有<b>依据</b>：已有的知识、生活经验或初步观察。例如“摆长越长，摆动越慢”，就来自“长绳子晃起来更慢”的经验。',
+    '<b>③ 制订计划：</b>写清三件事——<b>改变什么</b>（自变量）、<b>保持什么</b>（无关变量）、<b>测量什么</b>（因变量）。器材、步骤、记录表格都要提前想好。',
+    '<b>④ 收集证据：</b>按计划观察、测量、记录。数据要<b>如实</b>，反常的数据也要记下来；多次测量，避免一次定结论。',
+    '<b>⑤ 得出结论：</b>把数据和假设对照：支持就写出结论，不支持就分析原因、修改假设。结论要写清<b>条件、关系、适用范围</b>。',
+    '<b>⑥ 交流评价：</b>向同学报告结果，接受质疑；别人能按你的步骤<b>重复</b>出来，结论才站得住。交流常常带来新的问题，探究由此进入下一轮。'
+  ];
+  $$('.stepc').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.stepc').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      $('#stepTip').innerHTML = TIPS[+b.dataset.s];
+    });
+  });
+
+  /* ---------- 控制变量单摆演示 ---------- */
+  (function(){
+    var mode='L', vals={L:50,m:60,a:10}, base={L:50,m:60,a:10};
+    var running=false, ts=0, last=0, done=false, logs={L:[],m:[],a:[]};
+    var DEF={L:{label:'摆长 L',unit:'cm',min:25,max:100,step:5},
+             m:{label:'摆锤质量 m',unit:'g',min:30,max:90,step:30},
+             a:{label:'摆动幅度 θ',unit:'°',min:5,max:15,step:5}};
+    function period(){ return 2*Math.PI*Math.sqrt((vals.L/100)/9.8); }
+    function draw(angle){
+      var len=vals.L*2.05, r=12+vals.m/10; /* L=100 时摆锤底 276，底座顶 296，不穿模 */
+      var g=$('#cvPend'); if(!g) return;
+      g.setAttribute('transform','rotate('+angle+' 300 50)');
+      var st=$('#cvString'); st.setAttribute('y2',50+len);
+      var bob=$('#cvBob'); bob.setAttribute('cy',50+len); bob.setAttribute('r',r);
+      $('#cvLab').textContent='摆长 L = '+vals.L+' cm · m = '+vals.m+' g · θ = '+vals.a+'°';
+    }
+    function ctrls(){
+      var html='';
+      ['L','m','a'].forEach(function(k){
+        var d=DEF[k], on=(k===mode);
+        html+='<label style="display:flex;align-items:center;gap:10px;'+(on?'':'opacity:.45;')+'">'
+          +'<span style="width:128px;font-weight:'+(on?'700':'400')+';">'+d.label+(on?'（改变）':'（锁定）')+'</span>'
+          +'<input type="range" data-k="'+k+'" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" value="'+vals[k]+'" '+(on&&!running?'':'disabled')+' style="flex:1;accent-color:var(--c-teal2);">'
+          +'<b style="width:76px;">'+vals[k]+' '+d.unit+'</b></label>';
+      });
+      $('#cvCtrls').innerHTML=html;
+      $$('#cvCtrls input').forEach(function(inp){
+        inp.addEventListener('input',function(){ vals[inp.dataset.k]=+inp.value; done=false; ts=0; paint(); });
+      });
+    }
+    function paint(){
+      ctrls(); draw(running?vals.a*Math.cos(2*Math.PI*ts/period()):vals.a);
+      var T=period();
+      $('#cvRead').textContent = done
+        ? '10 次总时间 t = '+(10*T).toFixed(1)+' s · 周期 T = '+T.toFixed(2)+' s'
+        : '秒表 t = '+ts.toFixed(1)+' s · 已摆 '+Math.min(10,Math.floor(ts/T))+' / 10 次';
+      var rec=$('#cvRec'); rec.disabled=!done; rec.style.opacity=done?'1':'.45';
+    }
+    function frame(now){
+      if(!running) return;
+      var dt=Math.min(.05,(now-last)/1000); last=now;
+      ts+=dt*1.5; /* 演示加速 ×1.5（×3 摆得过快失真），秒表显示模拟时间，与摆动同速 */
+      var T=period();
+      if(ts>=10*T){ ts=10*T; running=false; done=true; draw(vals.a); paint(); return; }
+      draw(vals.a*Math.cos(2*Math.PI*ts/T));
+      $('#cvRead').textContent='秒表 t = '+ts.toFixed(1)+' s · 已摆 '+Math.floor(ts/T)+' / 10 次';
+      requestAnimationFrame(frame);
+    }
+    $$('#cvMode button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(running) return;
+        mode=b.dataset.m;
+        $$('#cvMode button').forEach(function(x){x.classList.toggle('on',x===b);});
+        vals={L:base.L,m:base.m,a:base.a}; ts=0; done=false; paint(); logPaint();
+      });
+    });
+    $('#cvGo').addEventListener('click',function(){
+      if(running) return;
+      running=true; done=false; ts=0; last=performance.now(); ctrls();
+      requestAnimationFrame(frame);
+    });
+    function logPaint(){
+      $('#cvLog').innerHTML=logs[mode].map(function(r){
+        return '<span style="background:#EFF6F8;border:1px solid var(--c-line);border-radius:8px;padding:5px 11px;font-size:14.5px;">'
+          +DEF[mode].label+' '+r.v+' '+DEF[mode].unit+' → T = '+r.T.toFixed(2)+' s</span>';
+      }).join('');
+      var arr=logs[mode];
+      if(arr.length>=2){
+        var Ts=arr.map(function(r){return r.T;});
+        var spread=Math.max.apply(null,Ts)-Math.min.apply(null,Ts);
+        var msg = mode==='L'
+          ? '<b>结论：</b>摆长越长，周期越长——周期与摆长有关。'
+          : '<b>结论：</b>'+(mode==='m'?'改变摆锤质量，周期基本不变——周期与质量无关。':'幅度在 15° 以内改变，周期基本不变——小角度下周期与幅度无关。');
+        if(spread<0.03 && mode==='L') msg='<b>再试：</b>把摆长改得更大或更小，周期变化会更明显。';
+        $('#cvConcl').innerHTML=msg;
+      }
+    }
+    $('#cvRec').addEventListener('click',function(){
+      if(!done) return;
+      logs[mode].push({v:vals[mode],T:period()});
+      if(logs[mode].length>4) logs[mode].shift();
+      logPaint();
+    });
+    paint();
+  })();
+
+  /* ---------------- 随堂练习 ---------------- */
+  $$('.quiz').forEach(function (box) {
+    $$('.q', box).forEach(function (item) {
+      var a = +item.dataset.a;
+      var btns = $$('.opts button', item);
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('ok', 'no'); });
+          if (idx === a) { btn.classList.add('ok'); }
+          else { btn.classList.add('no'); if (btns[a]) btns[a].classList.add('ok'); }
+          var ans = $('.ans', item); if (ans) ans.classList.add('on');
+        });
+      });
+    });
+  });
+
+
+  /* ---------------- 封面竖向刻度尺 ---------------- */
+  var vt = $('#vTicks');
+  if (vt) {
+    for (var m2 = 0; m2 <= 100; m2++) {
+      var vy = 760 - m2 * 7.2;
+      var vbig = m2 % 10 === 0;
+      var vl = document.createElementNS(NS, 'line');
+      vl.setAttribute('x1', 118); vl.setAttribute('y1', vy);
+      vl.setAttribute('x2', 118 + (vbig ? 62 : (m2 % 5 === 0 ? 40 : 24))); vl.setAttribute('y2', vy);
+      vl.setAttribute('stroke', vbig ? '#7A5F20' : '#A98F5C');
+      vl.setAttribute('stroke-width', vbig ? 2.6 : 1.2);
+      vt.appendChild(vl);
+      if (vbig) {
+        var vtx = document.createElementNS(NS, 'text');
+        vtx.setAttribute('x', 110); vtx.setAttribute('y', vy + 9);
+        vtx.setAttribute('font-size', 26); vtx.setAttribute('fill', '#6B5220');
+        vtx.setAttribute('text-anchor', 'end'); vtx.setAttribute('font-family', 'sans-serif');
+        vtx.textContent = String(m2 / 10);
+        vt.appendChild(vtx);
+      }
+    }
+  }
+
+  go(0);
+})();
+</script>
+</body>
+</html>

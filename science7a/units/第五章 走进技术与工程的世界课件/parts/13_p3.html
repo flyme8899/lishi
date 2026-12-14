@@ -1,0 +1,90 @@
+      <!-- ================= 工程大家族 ================= -->
+      <section class="page" id="p3">
+        <style>
+          #p3 .fam{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:11px;flex:1;min-height:0;}
+          #p3 .tile{position:relative;text-align:left;border:1px solid var(--c-line2);background:#fff;border-radius:13px;
+            padding:0 0 10px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:0;justify-content:flex-start;overflow:hidden;}
+          #p3 .tile img.tc{width:100%;height:136px;object-fit:cover;display:block;flex:none;}
+          #p3 .tile .no{position:absolute;left:9px;top:9px;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.92);
+            color:#0B5A68;font-family:var(--num);font-size:12.8px;font-weight:800;display:grid;place-items:center;
+            box-shadow:0 2px 6px rgba(10,30,40,.18);}
+          #p3 .tile b{font-size:19px;font-weight:800;letter-spacing:.2px;margin:9px 13px 0;}
+          #p3 .tile i{font-style:normal;font-size:13.8px;line-height:1.45;color:var(--c-ink3);}
+          #p3 .tile em{font-style:normal;font-size:14.4px;line-height:1.45;color:var(--c-ink2);margin:3px 13px 0;}
+          #p3 .tile:hover{border-color:var(--c-teal2);transform:translateY(-1px);box-shadow:0 8px 20px rgba(18,52,70,.10);}
+          #p3 .tile.on{background:#fff;border-color:#0B5866;box-shadow:0 0 0 3px rgba(14,110,126,.16),0 12px 26px rgba(14,110,126,.20);}
+          #p3 .tile.on b{color:#0B4E59;}
+          #p3 .tile.on .no{background:#0E6E7E;color:#fff;}
+          #p3 .tile.sum{cursor:default;background:var(--c-amber-soft);border-color:#EBCB9A;padding:16px 15px;justify-content:center;gap:4px;}
+          #p3 .tile.sum b{color:#8A5A12;font-size:17px;}
+          #p3 .tile.sum em{color:#8A5A12;}
+          #p3 .tile.sum .no{position:static;background:#B97213;color:#fff;box-shadow:none;margin-bottom:4px;}
+          #p3 .tile.sum:hover{transform:none;box-shadow:none;border-color:#EBCB9A;}
+          #p3 .dname{font-size:28px;font-weight:800;letter-spacing:.5px;color:#0B4E59;}
+          #p3 .dline{height:3px;width:56px;background:var(--c-teal2);border-radius:2px;margin:4px 0 2px;}
+          #p3 .fld{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:flex-start;font-size:15.8px;line-height:1.66;}
+          #p3 .fld .k{color:var(--c-ink3);font-size:14px;padding-top:2px;}
+          #p3 .fld .v{color:var(--c-ink2);}
+          #p3 .fld .v b{color:var(--c-ink);}
+          #p3 .eg{background:#F7FBFD;border:1px dashed var(--c-line2);border-radius:11px;padding:10px 13px;font-size:15.2px;
+            line-height:1.6;color:#0B4E59;}
+          #p3 .cmon{display:grid;gap:16px;}
+          #p3 .cm{display:flex;gap:11px;align-items:flex-start;font-size:16.2px;line-height:1.68;color:var(--c-ink2);}
+          #p3 .cm i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c-teal2);margin-top:10px;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>工程大家族</h2>
+          <span class="desc">十一个工程领域：每一个都在解决一类具体的现实问题</span>
+          <div class="acts"><span class="chip">5.1 认识技术与工程</span><span class="chip accent">11 个领域</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.62fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>工程的分类</h3><span class="sub">点击任一项，看它做什么 · 配图为 AI 生成示意图</span></div>
+            <div class="card-body" style="gap:8px;">
+              <div class="fam" id="p3fam">
+                <button class="tile on" data-f="0"><img class="tc" src="@image:img/p3_manu.jpg" alt="制造工程"><span class="no">01</span><b>制造工程</b><em>把原料加工成产品</em></button>
+                <button class="tile" data-f="1"><img class="tc" src="@image:img/p3_build.jpg" alt="建筑工程"><span class="no">02</span><b>建筑工程</b><em>造房屋、桥梁、隧道</em></button>
+                <button class="tile" data-f="2"><img class="tc" src="@image:img/p3_env.jpg" alt="环境工程"><span class="no">03</span><b>环境工程</b><em>治污、供水、护生态</em></button>
+                <button class="tile" data-f="3"><img class="tc" src="@image:img/p3_trans.jpg" alt="交通运输工程"><span class="no">04</span><b>交通运输工程</b><em>路、桥、航道、机场</em></button>
+                <button class="tile" data-f="4"><img class="tc" src="@image:img/p3_energy.jpg" alt="动力和能源工程"><span class="no">05</span><b>动力和能源工程</b><em>发电、输电、新能源</em></button>
+                <button class="tile" data-f="5"><img class="tc" src="@image:img/p3_comm.jpg" alt="通信工程"><span class="no">06</span><b>通信工程</b><em>光纤、移动网、卫星</em></button>
+                <button class="tile" data-f="6"><img class="tc" src="@image:img/p3_bio.jpg" alt="生物医学工程"><span class="no">07</span><b>生物医学工程</b><em>医疗器械、人工器官</em></button>
+                <button class="tile" data-f="7"><img class="tc" src="@image:img/p3_water.jpg" alt="水利工程"><span class="no">08</span><b>水利工程</b><em>防洪、灌溉、调水</em></button>
+                <button class="tile" data-f="8"><img class="tc" src="@image:img/p3_mat.jpg" alt="材料工程"><span class="no">09</span><b>材料工程</b><em>合金、复合、半导体</em></button>
+                <button class="tile" data-f="9"><img class="tc" src="@image:img/p3_space.jpg" alt="航天工程"><span class="no">10</span><b>航天工程</b><em>火箭、卫星、空间站</em></button>
+                <button class="tile" data-f="10"><img class="tc" src="@image:img/p3_food.jpg" alt="食品工程"><span class="no">11</span><b>食品工程</b><em>加工、保鲜、检测</em></button>
+                <div class="tile sum"><span class="no">★</span><b>分类的意义</b><em>同一工程常跨多个领域</em><i>建一座水电站：水利 + 动力 + 建筑 + 材料 + 环境</i></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid" style="grid-template-rows:1fr 1fr;">
+            <div class="card">
+              <div class="card-head"><h3>它在做什么</h3><span class="sub" id="p3idx">01 / 11</span></div>
+              <div class="card-body" style="gap:9px;">
+                <div class="dname" id="p3name">制造工程</div>
+                <div class="dline"></div>
+                <div class="fld"><span class="k">解决什么</span><span class="v" id="p3task">把原材料变成可以使用的产品，并保证质量稳定、成本可控。</span></div>
+                <div class="fld"><span class="k">典型工程</span><span class="v" id="p3case">汽车整车生产线、芯片制造厂、家电工厂</span></div>
+                <div class="fld"><span class="k">科学支撑</span><span class="v" id="p3sci">材料力学、半导体物理、机械设计</span></div>
+                <div class="fld"><span class="k">常与谁交叉</span><span class="v" id="p3mix">材料工程、动力和能源工程、环境工程</span></div>
+                <div class="eg" id="p3eg">一台汽车有上万个零件，要在一条生产线上按节拍装配出来——这就是制造工程要解决的问题。</div>
+                <div style="margin-top:6px;border-top:1px dashed var(--c-line2);padding-top:10px;font-size:15px;line-height:1.66;color:#0B4E59;">
+                  <b>想一想：</b>你身边哪件东西的诞生，离不开这个领域？它解决了什么以前解决不了的问题？
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>所有工程的共同点</h3><span class="sub">十一个领域，做法不同，判断标准相同</span></div>
+              <div class="card-body" style="gap:9px;justify-content:center;">
+                <div class="cmon">
+                  <div class="cm"><i></i><span><b>有明确目标</b>：要解决谁的什么问题，说得清楚。</span></div>
+                  <div class="cm"><i></i><span><b>受条件限制</b>：经费、材料、时间、环境、安全，都要算进去。</span></div>
+                  <div class="cm"><i></i><span><b>要权衡取舍</b>：更快往往更贵，更轻往往更脆弱。</span></div>
+                  <div class="cm"><i></i><span><b>对结果负责</b>：建成的东西要经得起使用与时间的检验。</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

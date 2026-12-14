@@ -1,0 +1,168 @@
+      <!-- ================= 5.1 技术与工程的发展 ================= -->
+      <section class="page" id="p1">
+        <style>
+          #p1 .era-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:none;padding:2px 0 0;}
+          #p1 .era-tab{border:1px solid var(--c-line2);background:#fff;border-radius:12px;padding:9px 12px;text-align:left;
+            cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:3px;}
+          #p1 .era-tab b{font-size:18px;font-weight:800;letter-spacing:.3px;}
+          #p1 .era-tab i{font-style:normal;font-family:var(--num);font-size:13.4px;color:var(--c-ink3);letter-spacing:.4px;}
+          #p1 .era-tab:hover{border-color:var(--c-teal2);}
+          #p1 .era-tab.on{background:linear-gradient(180deg,#0E6E7E,#0B5866);border-color:#0B5866;box-shadow:0 8px 20px rgba(14,110,126,.24);}
+          #p1 .era-tab.on b{color:#fff;}
+          #p1 .era-tab.on i{color:#9FD3DC;}
+          #p1 .era-body{display:none;}
+          #p1 .era-body.on{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;}
+          #p1 .objs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;}
+          #p1 .obj{border:1px solid var(--c-line);border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#F7FBFD);
+            padding:12px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;}
+          #p1 .obj svg{width:100%;flex:1;min-height:0;display:block;}
+          #p1 .obj img.ph{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:10px;background:#EDF3F6;display:block;}
+          #p1 .obj .tag{font-size:12.8px;letter-spacing:2px;color:var(--c-teal);font-weight:700;}
+          #p1 .obj .nm{font-size:20px;font-weight:800;letter-spacing:.3px;}
+          #p1 .obj .ds{font-size:15px;line-height:1.55;color:var(--c-ink2);text-align:center;}
+          #p1 .said{border-left:4px solid var(--c-teal2);background:var(--c-teal-soft);border-radius:0 12px 12px 0;
+            padding:11px 15px;font-size:16.2px;line-height:1.72;color:#0B4E59;flex:none;}
+          #p1 .steps4{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;justify-content:space-between;}
+          #p1 .st{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:center;padding:9px 11px;border-radius:12px;
+            background:#F7FBFD;border:1px solid var(--c-line);}
+          #p1 .st .no{font-family:var(--num);font-size:15px;font-weight:800;color:#fff;background:var(--c-teal2);
+            width:30px;height:30px;border-radius:9px;display:grid;place-items:center;justify-self:center;}
+          #p1 .st b{font-size:18.4px;font-weight:800;display:block;letter-spacing:.2px;}
+          #p1 .st em{font-style:normal;font-size:15px;line-height:1.55;color:var(--c-ink2);}
+          #p1 .st.last{background:var(--c-amber-soft);border-color:#EBCB9A;}
+          #p1 .st.last .no{background:var(--c-amber);}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>技术与工程的发展</h2>
+          <span class="desc">从打制石器到空间站：人类用技术改变做法，用工程改变世界</span>
+          <div class="acts"><span class="chip">5.1 认识技术与工程</span><span class="chip accent">四个时代</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.34fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>四个时代：工具、动力与工程</h3><span class="sub">点击时代切换</span></div>
+            <div class="card-body" style="gap:11px;">
+              <div class="era-tabs">
+                <button class="era-tab on" data-era="0"><b>石器时代</b><i>约 300 万年前起</i></button>
+                <button class="era-tab" data-era="1"><b>农耕时代</b><i>约 1 万年前起</i></button>
+                <button class="era-tab" data-era="2"><b>工业时代</b><i>18 世纪起</i></button>
+                <button class="era-tab" data-era="3"><b>信息时代</b><i>20 世纪中期起</i></button>
+              </div>
+
+              <div class="era-body on">
+                <div class="objs">
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_0_0.jpg" alt="打制石斧">
+                    <span class="tag">工具</span><span class="nm">打制 · 磨制石器</span><span class="ds">敲打、磨制石头做成斧、刀、箭头</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_0_1.jpg" alt="篝火">
+                    <span class="tag">动力</span><span class="nm">人力</span><span class="ds">靠双手与火，采集、狩猎、取暖</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_0_2.jpg" alt="史前窝棚">
+                    <span class="tag">工程</span><span class="nm">穴居 · 窝棚</span><span class="ds">用树枝、兽皮搭出遮风挡雨的住所</span>
+                  </div>
+                </div>
+                <div class="said"><b>石器时代：</b>人类第一次有意识地“加工”自然物。把石头敲出锋利的刃口，就把手的力量放大了一点点——这是技术的起点。</div>
+              </div>
+
+              <div class="era-body">
+                <div class="objs">
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_1_0.jpg" alt="铁农具">
+                    <span class="tag">工具</span><span class="nm">青铜器 · 铁农具</span><span class="ds">金属农具让开垦与耕作效率倍增</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_1_1.jpg" alt="木水车">
+                    <span class="tag">动力</span><span class="nm">畜力 · 水力</span><span class="ds">牛耕田、水推轮，人力之外有了新动力</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_1_2.jpg" alt="干栏式建筑">
+                    <span class="tag">工程</span><span class="nm">河姆渡干栏式建筑</span><span class="ds">7000 多年前，木构架架空防潮</span>
+                  </div>
+                </div>
+                <div class="said"><b>农耕时代：</b>人类从“采集”转向“生产”。驯化作物、冶炼金属、兴修水利，工程开始大规模改造山河——都江堰、长城、大运河都诞生在这个漫长的时代。</div>
+              </div>
+
+              <div class="era-body">
+                <div class="objs">
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_2_0.jpg" alt="蒸汽机">
+                    <span class="tag">工具</span><span class="nm">蒸汽机 · 机器</span><span class="ds">机器代替手工，工厂成批生产</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_2_1.jpg" alt="蒸汽机车">
+                    <span class="tag">动力</span><span class="nm">蒸汽 · 电力</span><span class="ds">煤炭与电，让动力可以集中供给</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_2_2.jpg" alt="钢结构铁路桥">
+                    <span class="tag">工程</span><span class="nm">铁路 · 工厂</span><span class="ds">铁路网把原料、产品和人连成一片</span>
+                  </div>
+                </div>
+                <div class="said"><b>工业时代：</b>动力被“装进机器”。蒸汽机、内燃机、电力让生产摆脱人力与畜力的限制，工程从单个建筑走向成体系的网络——铁路、电网、城市供水。</div>
+              </div>
+
+              <div class="era-body">
+                <div class="objs">
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_3_0.jpg" alt="芯片晶圆">
+                    <span class="tag">工具</span><span class="nm">计算机 · 网络</span><span class="ds">信息可以计算、存储、瞬间传遍全球</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_3_1.jpg" alt="数据中心">
+                    <span class="tag">动力</span><span class="nm">电力 · 信息</span><span class="ds">算法与数据本身也成了生产力</span>
+                  </div>
+                  <div class="obj">
+                    <img class="ph" src="@image:img/p1_3_2.jpg" alt="高铁与航天发射塔">
+                    <span class="tag">工程</span><span class="nm">高铁 · 空间站</span><span class="ds">中国高铁、载人航天、天眼、蛟龙号</span>
+                  </div>
+                </div>
+                <div class="said"><b>信息时代：</b>技术开始处理“信息”而不只是“物质与能量”。计算机、互联网、人工智能进入每一个行业，工程的系统性和复杂度前所未有。</div>
+              </div>
+
+              <div class="foot" style="padding:0;margin-top:2px;">注：四个时代并非截然分开，同一时期常常多种技术并存；表中年代为大致范围。配图为 AI 生成示意图，用于呈现各时代的典型场景。</div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-rows:1fr .86fr;">
+            <div class="card">
+              <div class="card-head"><h3>同一件事，四种做法</h3><span class="sub">技术演进</span></div>
+              <div class="card-body" style="gap:9px;">
+                <div class="steps4">
+                  <div class="st"><span class="no">1</span><div><b>用笔手写</b><em>一支笔、一张纸，靠手腕的力量留下字迹</em></div></div>
+                  <div class="st"><span class="no">2</span><div><b>手动打字机</b><em>按键带动字锤击打色带，机械地把字印在纸上</em></div></div>
+                  <div class="st"><span class="no">3</span><div><b>计算机文字处理</b><em>字符变成数据，可编辑、复制、即时传输</em></div></div>
+                  <div class="st last"><span class="no">4</span><div><b>语音自动识别</b><em>说出来的话直接变成文字，输入这一步被“取消”</em></div></div>
+                </div>
+                <div class="foot" style="padding:0;color:#8A5A12;">新技术会取代旧技术的主要用途，但旧技术往往不会消失：今天仍有人用笔写信，因为它的手感与心意无法替代。</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>工程的三个“极限”</h3><span class="sub">规模 · 时间 · 精度</span></div>
+              <div class="card-body" style="gap:12px;justify-content:space-between;">
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                  <div style="background:#F7FBFD;border:1px solid var(--c-line);border-radius:12px;padding:10px;">
+                    <div style="font-family:var(--num);font-size:31px;font-weight:800;color:#0E6E7E;">2.1 万</div>
+                    <div style="font-size:13.6px;color:var(--c-ink2);line-height:1.55;font-size:14px;">千米<br>长城总长（明长城约 8851.8 千米）</div>
+                  </div>
+                  <div style="background:#F7FBFD;border:1px solid var(--c-line);border-radius:12px;padding:10px;">
+                    <div style="font-family:var(--num);font-size:31px;font-weight:800;color:#B97213;">2200</div>
+                    <div style="font-size:13.6px;color:var(--c-ink2);line-height:1.55;font-size:14px;">多年<br>都江堰至今仍在灌溉</div>
+                  </div>
+                  <div style="background:#F7FBFD;border:1px solid var(--c-line);border-radius:12px;padding:10px;">
+                    <div style="font-family:var(--num);font-size:31px;font-weight:800;color:#2A6BA8;">500</div>
+                    <div style="font-size:13.6px;color:var(--c-ink2);line-height:1.55;font-size:14px;">米口径<br>中国天眼（FAST）</div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+                  <div style="border-left:3px solid #0E6E7E;padding-left:9px;font-size:14px;line-height:1.6;color:var(--c-ink2);"><b style="color:#0E6E7E;font-size:15px;">修筑 200 多年</b><br>长城不是一次建成，历代不断加修、改线</div>
+                  <div style="border-left:3px solid #B97213;padding-left:9px;font-size:14px;line-height:1.6;color:var(--c-ink2);"><b style="color:#B97213;font-size:15px;">一次建成</b><br>都江堰约公元前 256 年建成，选址与布局沿用至今</div>
+                  <div style="border-left:3px solid #2A6BA8;padding-left:9px;font-size:14px;line-height:1.6;color:var(--c-ink2);"><b style="color:#2A6BA8;font-size:15px;">4450 块面板</b><br>FAST 的反射面由 4450 块三角形面板拼成</div>
+                </div>
+                <div style="font-size:15.2px;line-height:1.7;color:var(--c-ink2);">工程越大、越久、越精密，就越需要<b style="color:#0B4E59;">科学的判断</b>和<b style="color:#0B4E59;">技术的支撑</b>，也越需要事先论证与规划。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

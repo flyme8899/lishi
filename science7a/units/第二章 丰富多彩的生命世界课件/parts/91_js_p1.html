@@ -1,0 +1,253 @@
+  /* ================= 第1页：显微镜与细胞（3D 场景） ================= */
+  var P1 = {s:{eye:10, obj:10, step:0, ox:-0.62, oy:0.26, focus:20}, app:null, pick:''};
+  var P1_FOPT = {10:62, 40:48, 100:38};
+  function P1_blur(){ return Math.abs(P1.s.focus - (P1_FOPT[P1.s.obj]||55)); }
+  var P1_STEPS = [
+    {n:'取镜安放', hi:['arm','base'], h:'一手握住镜臂、一手托住镜座，把显微镜平稳放到实验台，镜身保持直立。'},
+    {n:'对光', hi:['obj','diaphragm','mirror'], h:'转动物镜转换器让低倍物镜对准通光孔，选较大光圈，转动反光镜直到看见明亮的圆形光斑。'},
+    {n:'放片', hi:['stage'], h:'把玻片放到载物台上，两端用压片夹压住，让观察材料正对通光孔中心。'},
+    {n:'调焦', hi:['coarse','fine'], h:'先从侧面看着物镜，转动粗准焦螺旋让镜筒慢慢下降；再朝目镜里看，反向转动使镜筒上升，看到物像后用细准焦螺旋调清晰。'},
+    {n:'换高倍', hi:['nosepiece','obj'], h:'把要观察的部位移到视野中央，再转动物镜转换器换高倍物镜，只用细准焦螺旋调清晰——换高倍后不能动粗准焦螺旋。'}
+  ];
+  var P1_FUNC = {
+    eyepiece:['目镜','标有放大倍数。镜头越长，放大倍数越小——所以 16× 比 10× 长。'],
+    tube:['镜筒','连接目镜和物镜，是光线进入眼睛的通道。'],
+    nosepiece:['物镜转换器','旋转调换不同放大倍数的物镜。换镜头时要转到位。'],
+    obj:['物镜','靠近载玻片的镜头。镜头越长，放大倍数越大：10× 最短，100× 最长。'],
+    stage:['载物台','放置载玻片，中央有通光孔；两侧的压片夹把玻片固定住。'],
+    diaphragm:['遮光器','在载物台下方，用光圈大小调节通光量：光圈越大，视野越亮。'],
+    mirror:['反光镜','把外界的光反射进镜筒。光线弱时用凹面镜，并把光圈调大。'],
+    coarse:['粗准焦螺旋','大幅度升降镜筒，用来“找到”物像。下降时要从侧面看着物镜。'],
+    fine:['细准焦螺旋','微调物镜与玻片的距离，把物像调清晰；换上高倍物镜后只能动它。'],
+    arm:['镜臂','支撑镜身。取放显微镜时一手握这里，另一只手托镜座。'],
+    base:['镜座','支撑整个显微镜，取放时托住它，保持镜身直立不倾斜。']
+  };
+  var P1_LAB = [['eyepiece','目镜','L',.14],['tube','镜筒','L',.27],['nosepiece','物镜转换器','L',.40],
+                ['obj','物镜','L',.475],['stage','载物台','L',.575],['mirror','反光镜','L',.73],['base','镜座','L',.90],
+                ['coarse','粗准焦螺旋','R',.36],['fine','细准焦螺旋','R',.44],['arm','镜臂','R',.53],['diaphragm','遮光器','R',.635]];
+
+  function P1_mag(){ return P1.s.eye * P1.s.obj; }
+  function P1_dia(){ return 1.8 * 100 / P1_mag(); }
+  function P1_est(){
+    var R = 100, pxmm = R/(P1_dia()/2), cw = 0.16*pxmm, ch = 0.095*pxmm;
+    return Math.round(Math.PI*R*R/(cw*ch)*0.82);
+  }
+  function P1_bright(){ return 1 / (1 + 0.62 * Math.log(P1_mag()/100) / Math.LN2); }
+
+  /* 目镜里的视野（舞台右上角圆形插图） */
+  function P1_field(){
+    var svg = $('#p1-field'); if(!svg) return;
+    svg.textContent = '';
+    var cx=120, cy=120, R=100;
+    el('circle',{cx:cx,cy:cy,r:R+7,style:'fill:#0E2B36'},el('g',{},svg));
+    var g = el('g',{},svg);
+    el('circle',{cx:cx,cy:cy,r:R,style:'fill:#132F3A'},g);
+    var clip = el('clipPath',{id:'p1fclip'},el('defs',{},g));
+    el('circle',{cx:cx,cy:cy,r:R,style:'fill:#132F3A'},clip);
+    var layer = el('g',{'clip-path':'url(#p1fclip)'},g);
+    if(P1.s.step<2){
+      if(P1.s.step<1){
+        el('circle',{cx:cx,cy:cy,r:R,style:'fill:#3A4A52'},layer);
+        $('#p1-fcapt').textContent = '还没对光：视野是暗的';
+      }else{
+        el('circle',{cx:cx,cy:cy,r:R,style:'fill:#FFFDF0'},layer);
+        el('circle',{cx:cx,cy:cy,r:R*0.55,style:'fill:#FFFFFF'},layer);
+        $('#p1-fcapt').textContent = '对光成功：明亮的圆形光斑（还没放玻片）';
+      }
+      el('circle',{cx:cx,cy:cy,r:R,style:'fill:none;stroke:#0E2B36;stroke-width:7px'},g);
+      el('circle',{cx:cx,cy:cy,r:R-3,style:'fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.6px'},g);
+      P1.n = 0;
+      return;
+    }
+    var D = P1_dia(), pxmm = R/(D/2);
+    var cw = 0.16*pxmm, ch = 0.095*pxmm, n = 0;
+    var blur = P1_blur();
+    if(blur > 2){
+      var flt = el('filter',{id:'p1blur',x:'-20%',y:'-20%',width:'140%',height:'140%'},el('defs',{},g));
+      el('feGaussianBlur',{stdDeviation:(blur/9).toFixed(2)},flt);
+      layer.setAttribute('filter','url(#p1blur)');
+    }
+    el('circle',{cx:cx,cy:cy,r:R,style:'fill:#F6FBFC'},layer);
+    var cols = Math.ceil(R/(cw*1.06))+2, rows = Math.ceil(R/(ch*1.4))+2;
+    for(var j=-rows;j<=rows;j++){
+      for(var i=-cols;i<=cols;i++){
+        var x = cx + P1.s.ox*R*0.55 + i*cw*1.06 + (Math.abs(j)%2?cw*0.53:0);
+        var y = cy + P1.s.oy*R*0.55 + j*ch*1.42;
+        var dx = x-cx, dy = y-cy;
+        if(Math.sqrt(dx*dx+dy*dy) > R) continue;
+        n++;
+        var mark = (i===0 && j===0);
+        el('rect',{x:x-cw/2,y:y-ch/2,width:cw,height:ch,rx:Math.min(4,ch*0.3),
+          style:'fill:'+(mark?'#FBEBC4':'#E6F3E9')+';stroke:'+(mark?'#B97213':'#7FAF8C')+';stroke-width:'+(mark?2.6:(cw>14?1.6:1))+'px'},layer);
+        if(cw>18){
+          el('ellipse',{cx:x+(Math.abs(i+j)%2?cw*0.14:-cw*0.14),cy:y,rx:cw*0.13,ry:ch*0.2,style:'fill:#9CC7A6'},layer);
+        }
+      }
+    }
+    var b = P1_bright();
+    el('circle',{cx:cx,cy:cy,r:R,style:'fill:#06212B;opacity:'+((1-b)*0.62).toFixed(3)},layer);
+    el('circle',{cx:cx,cy:cy,r:R,style:'fill:none;stroke:#0E2B36;stroke-width:7px'},g);
+    el('circle',{cx:cx,cy:cy,r:R-3,style:'fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.6px'},g);
+    P1.n = n;
+    $('#p1-fcapt').innerHTML = '视野直径 '+D.toFixed(2)+' mm　·　约 '+n+' 个细胞'+(blur>14?'　·　模糊，调细准焦':(blur>2?'　·　接近清晰':'　·　清晰 ✓'));
+  }
+
+  /* 3D 标注层 */
+  function P1_labBuild(){
+    var box = $('#p1-lab'); if(!box) return;
+    box.querySelectorAll('.p1l').forEach(function(n){ n.remove(); });
+    var svg = el('svg',{style:'position:absolute;inset:0;width:100%;height:100%'},box);
+    svg.id = 'p1-lines';
+    P1_LAB.forEach(function(o){
+      var d = document.createElement('div');
+      d.className = 'p1l';
+      d.textContent = o[1];
+      d.setAttribute('data-part', o[0]);
+      d.style.cssText = 'position:absolute;font-size:14.5px;color:#42596a;white-space:nowrap;transform:translateY(-50%);'+
+        'background:rgba(255,255,255,.9);padding:1px 5px;border-radius:5px;pointer-events:auto;cursor:pointer;'+
+        (o[2]==='L'?'right:70.5%;':'left:70.5%;')+'top:'+(o[3]*100).toFixed(1)+'%;';
+      box.appendChild(d);
+    });
+  }
+  function P1_labDraw(){
+    var box = $('#p1-lab'), svg = $('#p1-lines');
+    if(!box || !svg || !P1.app) return;
+    var W = box.clientWidth, H = box.clientHeight, br = box.getBoundingClientRect(), g = '';
+    Array.prototype.forEach.call(box.querySelectorAll('.p1l'), function(d){
+      var p = P1.app.project(d.getAttribute('data-part'));
+      if(!p || p.z > 1) return;
+      var r = d.getBoundingClientRect();
+      var left = d.style.right ? (r.right-br.left) : (r.left-br.left);
+      var ly = r.top-br.top+r.height/2, ax = p.x*W, ay = p.y*H;
+      var mx = (left+ax)/2;
+      g += '<path d="M'+left+' '+ly+' L'+mx+' '+ly+' L'+ax+' '+ay+'" fill="none" stroke="#9fb6c1" stroke-width="1.3" stroke-dasharray="4 4"/>'+
+           '<circle cx="'+ax+'" cy="'+ay+'" r="3" fill="#fff" stroke="#7fa6b8" stroke-width="1.5"/>';
+    });
+    svg.innerHTML = g;
+  }
+
+  function P1_pickShow(id){
+    var box = $('#p1-pick'); if(!box) return;
+    if(!P1_FUNC[id]){ box.style.display='none'; return; }
+    var f = P1_FUNC[id];
+    box.innerHTML = '<b style="color:#0B5A68;">'+f[0]+'</b>　'+f[1];
+    box.style.display = 'block';
+    P1.pick = id;
+    if(P1.app) P1.app.highlight([id]);
+  }
+
+  function drawP1(){
+    var host = $('#p1-3d');
+    if(!host) return;
+    if(!P1.app && window.Micro3D){
+      P1.app = Micro3D.boot(host, {});
+      if(P1.app){
+        P1.app.onPick(function(id){ P1_pickShow(id); });
+        P1.app.onFrame(P1_labDraw);
+        P1_labBuild();
+      }else{
+        host.innerHTML = '<div style="padding:24px;font-size:14px;color:#a0555">此设备不支持 WebGL，无法显示 3D 显微镜</div>';
+      }
+    }
+    if(P1.app){
+      P1.app.resize();
+      P1.app.setMag(P1.s.obj, P1.s.eye);
+      P1.app.setStep(P1.s.step);
+      if(P1.app.setFocus) P1.app.setFocus(P1.s.focus);
+      if(P1.app.setStage) P1.app.setStage(P1.s.ox, P1.s.oy);
+      P1.app.highlight(P1_STEPS[P1.s.step].hi);
+      P1_labDraw();
+    }
+    var lab = $('#p1-lab');
+    if(lab){ lab.style.opacity = 1; }
+
+    var srow = $('#p1-steps');
+    if(srow){
+      if(!srow.dataset.built){
+        srow.innerHTML = P1_STEPS.map(function(st,i){
+          return '<span class="pstep" data-step="'+i+'"><b>'+(i+1)+'</b>'+st.n+'</span>';
+        }).join('');
+        srow.dataset.built = '1';
+      }
+      $$('.pstep',srow).forEach(function(e,i){ e.classList.toggle('on', i===P1.s.step); });
+    }
+    var fv = $('#p1-focus-v'), bl = P1_blur();
+    if(fv) fv.textContent = bl>14 ? '模糊' : (bl>2 ? '接近清晰' : '清晰 ✓');
+    var fr = $('#p1-focus');
+    if(fr && +fr.value !== P1.s.focus) fr.value = P1.s.focus;
+    P1_field();
+    $('#p1-mag').textContent = P1_mag()+'×';
+    $('#p1-eye').textContent = P1.s.eye+'×';
+    $('#p1-obj').textContent = P1.s.obj+'×';
+    $('#p1-dia').textContent = P1_dia().toFixed(2);
+    $('#p1-num').textContent = P1.n || P1_est();
+    $('#p1-chip').innerHTML = '放大 <b>'+P1_mag()+'×</b>';
+    $('#p1-act').textContent = P1_STEPS[P1.s.step].n;
+    $('#p1-hint').textContent = '第 '+(P1.s.step+1)+' 步：'+P1_STEPS[P1.s.step].n+'——'+P1_STEPS[P1.s.step].h.replace(/。$/,'');
+    $('#p1-foot').textContent = P1_STEPS[P1.s.step].h;
+    $('#p1-t1').textContent = '物像放大 '+P1_mag()+' 倍';
+    var k = P1_mag()/100;
+    $('#p1-t2').textContent = k<1.2 ? '范围最大，看到的细胞多而小' : (k<5 ? '范围变小，细胞变少变大' : '只剩一两个细胞，细节最清楚');
+    $('#p1-t3').style.display = k<1.2 ? 'none' : 'inline-flex';
+    $('#p1-step').textContent = (P1.s.step+1)+' / 5';
+    setSeg($('#p1-eye-seg'), P1.s.eye);
+    setSeg($('#p1-obj-seg'), P1.s.obj);
+    P1_mini();
+  }
+  function P1_mini(){
+    var d = $('#p1-dot'); if(!d) return;
+    d.style.left = (50 + P1.s.ox*50)+'%';
+    d.style.top  = (50 + P1.s.oy*50)+'%';
+    var ok = Math.abs(P1.s.ox)<0.16 && Math.abs(P1.s.oy)<0.16;
+    if(ok){
+      d.style.background = '#B97213';
+      $('#p1-q').textContent = '已对准视野中央 ✓';
+      $('#p1-a').textContent = '装片向左下移动，物像就向右上回到中央——两者方向始终相反。';
+    }else{
+      d.style.background = '#2C8355';
+      $('#p1-q').textContent = '物像偏在'+(P1.s.oy>0.12?'下':'')+(P1.s.ox<-0.12?'左':(P1.s.ox>0.12?'右':''))+'角，装片往哪移？';
+    }
+  }
+  $('#p1-eye-seg').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; P1.s.eye=+b.dataset.v; drawP1();
+  });
+  $('#p1-obj-seg').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; P1.s.obj=+b.dataset.v; $('#p1-pick').style.display='none'; drawP1();
+  });
+  function P1_goStep(n){
+    n = Math.max(0, Math.min(4, n));
+    if(n===4 && P1.s.obj===10){ P1.s.obj=40; }
+    if(n===3 && P1.s.step!==3){ P1.s.focus=18; }   // 调焦步：先模糊，拖滑杆变清晰
+    P1.s.step=n; drawP1();
+  }
+  $('#p1-prev').addEventListener('click',function(){ P1_goStep(P1.s.step-1); });
+  $('#p1-next').addEventListener('click',function(){ P1_goStep(P1.s.step+1); });
+  var _p1steps = $('#p1-steps');
+  if(_p1steps) _p1steps.addEventListener('click',function(e){
+    var t = e.target.closest('.pstep'); if(!t) return;
+    P1_goStep(+t.getAttribute('data-step'));
+  });
+  var _p1focus = $('#p1-focus');
+  if(_p1focus) _p1focus.addEventListener('input',function(){
+    P1.s.focus = +_p1focus.value;
+    if(P1.s.step<2) P1.s.step = 3;
+    drawP1();
+  });
+  $('#p1-reset').addEventListener('click',function(){
+    P1.s={eye:10,obj:10,step:0,ox:-0.62,oy:0.26,focus:20};
+    $('#p1-pick').style.display='none';
+    drawP1();
+  });
+  $('#p1-mini').parentNode.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-mv]'); if(!b) return;
+    var v=b.dataset.mv.split(',').map(Number);
+    P1.s.ox = Math.max(-0.92, Math.min(0.92, P1.s.ox - v[0]*0.30));
+    P1.s.oy = Math.max(-0.92, Math.min(0.92, P1.s.oy - v[1]*0.30));
+    drawP1();   // 玻片按按钮方向移，视野物像反向移（3D+圆形视野同步）
+    if(Math.abs(P1.s.ox)<0.16 && Math.abs(P1.s.oy)<0.16){ toast('对准中央 ✓ 装片与物像移动方向相反'); }
+  });
+  var _p1lab = $('#p1-lab');
+  if(_p1lab) _p1lab.addEventListener('click', function(e){
+    var t = e.target.closest('.p1l'); if(!t) return;
+    P1_pickShow(t.getAttribute('data-part'));
+  });

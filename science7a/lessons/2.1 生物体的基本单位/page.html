@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.1 生物体的基本单位 · 单课时课件</title>
+<style>/*@inline base.css*/</style>
+<style>
+  :root{
+    --c-ink:#122A36; --c-ink2:#4B6472; --c-ink3:#8397A1;
+    --c-card:#FFFFFF; --c-soft:#F5FAFC; --c-line:#DCE8EE; --c-line2:#BED4DE;
+    --c-teal:#0E6E7E; --c-teal2:#16909F; --c-teal-soft:#E1F1F4;
+    --c-blue:#2A6BA8; --c-blue-soft:#E7F0F9;
+    --c-amber:#B97213; --c-amber-soft:#FCF1DC;
+    --c-red:#B23A2C; --c-red-soft:#FBE7E3;
+    --c-green:#2C8355; --c-green-soft:#E3F2EA;
+    --c-violet:#5B4F9E;
+    --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --num:"DIN Alternate","Bahnschrift","Georgia","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;overflow:hidden;}
+  body{font-family:var(--font-sans);color:var(--c-ink);background:#08151B;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;color:inherit;}
+  #viewport{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1A3B47 0,#08151B 72%);}
+  #canvas{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;
+    background:linear-gradient(165deg,#F9FDFE 0%,#EEF7FA 48%,#DFEEF5 100%);
+    box-shadow:0 30px 90px rgba(0,0,0,.55);}
+  #canvas::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(circle at 10% 6%,rgba(255,255,255,.8),transparent 36%),
+               radial-gradient(circle at 90% 92%,rgba(22,144,159,.12),transparent 44%);}
+
+  /* ========== 顶栏 ========== */
+  .nav{position:relative;z-index:6;height:78px;display:flex;align-items:center;gap:16px;padding:0 24px;
+    background:linear-gradient(180deg,#123340,#0B222C);color:#EAF4F7;border-bottom:1px solid rgba(22,144,159,.35);}
+  .brand{display:flex;align-items:center;gap:12px;flex:none;}
+  .logo{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-size:22px;font-weight:700;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);}
+  .brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;}
+  .brand small{display:block;margin-top:3px;color:#8FB3BF;font-size:11.3px;letter-spacing:2.4px;}
+  .tabs{display:flex;gap:2px;margin-left:10px;}
+  .tabs button{border:0;background:transparent;color:#9FBFC9;font-size:16.2px;padding:9px 13px;border-radius:8px;
+    cursor:pointer;white-space:nowrap;transition:.16s;}
+  .tabs button:hover{background:rgba(255,255,255,.08);color:#E6F3F6;}
+  .tabs button.on{background:linear-gradient(180deg,#1FA6B7,#148592);color:#fff;font-weight:700;
+    box-shadow:0 4px 14px rgba(31,166,183,.3);}
+  .pager{margin-left:auto;display:flex;align-items:center;gap:8px;color:#8FB3BF;font-size:13px;letter-spacing:1px;}
+  .pager button{border:1px solid rgba(22,144,159,.4);background:rgba(255,255,255,.05);color:#E4F1F5;
+    border-radius:8px;min-width:32px;height:32px;cursor:pointer;font-size:17.3px;line-height:1;}
+  .pager button:hover{background:rgba(22,144,159,.28);}
+  #kp-toggle{font-size:14px;padding:0 14px;letter-spacing:1px;}
+  #kp-toggle.on{background:#B97213;border-color:#B97213;color:#fff;}
+
+  /* ========== 页面骨架 ========== */
+  .page{position:absolute;left:0;right:0;top:78px;bottom:0;z-index:2;display:none;flex-direction:column;
+    gap:10px;padding:14px 26px 18px;}
+  .page.on{display:flex;}
+  .bar{height:48px;flex:none;display:flex;align-items:center;gap:12px;}
+  .bar .mark{width:5px;height:26px;background:linear-gradient(180deg,#1FB3C4,#0E6E7E);border-radius:3px;flex:none;}
+  .bar h2{margin:0;font-size:29px;line-height:1;font-weight:700;letter-spacing:.6px;}
+  .bar .desc{font-size:15.1px;color:var(--c-ink2);letter-spacing:.2px;}
+  .bar .acts{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--c-line);background:rgba(255,255,255,.72);
+    color:var(--c-ink2);font-size:14px;padding:7px 13px;border-radius:20px;white-space:nowrap;}
+  .chip b{color:var(--c-teal);font-weight:700;}
+  .read{display:flex;align-items:baseline;gap:8px;background:#FFF8E2;border:1px solid #EBD79B;border-radius:12px;
+    padding:6px 16px;box-shadow:0 2px 8px rgba(180,140,40,.1);}
+  .read .rn{font-size:14px;color:#8A6A20;}
+  .read b{font-family:var(--num);font-size:27px;line-height:1.05;color:#7A4E00;font-weight:700;letter-spacing:.5px;}
+  .read b em{font-style:normal;background:#FFE79B;border-radius:4px;padding:0 2px;}
+  .read .ru{font-size:16.2px;color:#8A6A20;font-weight:600;}
+
+  .grid{flex:1;min-height:0;display:grid;gap:16px;}
+  .card{position:relative;display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--c-card);
+    border:1px solid var(--c-line);border-radius:16px;box-shadow:0 10px 28px rgba(18,52,70,.08);}
+  .card-head{height:46px;flex:none;display:flex;align-items:center;gap:10px;padding:0 18px;
+    border-bottom:1px solid #EEF5F8;background:linear-gradient(180deg,#FFFFFF,#FBFDFE);}
+  .card-head h3{margin:0;font-size:17.5px;font-weight:700;letter-spacing:.4px;}
+  .card-head .sub{margin-left:auto;font-size:13px;color:var(--c-ink3);letter-spacing:.3px;}
+  .card-body{flex:1;min-height:0;padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px;}
+  .stage{flex:1;min-height:0;padding:6px 10px 8px;display:flex;}
+  .stage svg{width:100%;height:100%;display:block;}
+  .stage canvas{width:100%;height:100%;display:block;outline:none;}
+  .foot{flex:none;padding:6px 18px 10px;font-size:13.5px;line-height:1.6;color:var(--c-ink3);}
+  .card.spot{box-shadow:0 0 0 3px #F0C24B,0 10px 28px rgba(18,52,70,.12);}
+  .chip.accent{border-color:#F0C24B;background:#FFF8E2;color:#8A6A20;}
+  .chip.accent b{color:#8A6A20;}
+
+  /* ========== 控件行 ========== */
+  .ctrl{height:78px;flex:none;display:flex;align-items:center;gap:16px;padding:0 4px;}
+  .seg{display:inline-flex;align-items:center;background:#E7F0F4;border-radius:12px;padding:4px;gap:4px;}
+  .seg .lb{font-size:14px;color:var(--c-ink2);padding:0 8px;}
+  .seg button{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-size:16.7px;color:var(--c-ink2);
+    cursor:pointer;white-space:nowrap;transition:.15s;}
+  .seg button.on{background:#fff;color:var(--c-teal);font-weight:700;box-shadow:0 2px 8px rgba(15,70,90,.14);}
+  .slider{display:flex;align-items:center;gap:12px;font-size:16.2px;color:var(--c-ink2);}
+  .slider input[type=range]{width:250px;accent-color:var(--c-teal2);}
+  .slider .val{font-family:var(--num);font-size:19px;color:var(--c-ink);min-width:56px;text-align:right;}
+  .btn{border:1px solid var(--c-line2);background:#fff;border-radius:10px;padding:10px 16px;font-size:16.2px;
+    cursor:pointer;color:var(--c-ink);white-space:nowrap;}
+  .btn:hover{background:var(--c-teal-soft);border-color:var(--c-teal2);}
+  .btn.primary{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:600;}
+  .btn.primary:hover{background:#0B5D6B;}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .stepbox{display:flex;align-items:center;gap:10px;}
+  .stepbox .num{font-family:var(--num);font-size:16.2px;color:var(--c-ink2);letter-spacing:1px;min-width:52px;text-align:center;}
+  .hint{font-size:16.2px;color:var(--c-teal);background:var(--c-teal-soft);border:1px dashed #A9D3DB;
+    border-radius:10px;padding:9px 14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  /* ========== 考点面板 ========== */
+  #kp-panel{position:absolute;z-index:8;top:78px;right:0;bottom:0;width:560px;transform:translateX(100%);
+    transition:transform .25s ease;background:#FFFDF6;border-left:1px solid #E4D3A8;
+    box-shadow:-16px 0 40px rgba(20,40,50,.18);display:flex;flex-direction:column;}
+  #kp-panel.open{transform:none;}
+  #kp-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid #EFE2BF;}
+  #kp-head b{font-size:18px;}
+  #kp-head span{font-size:13px;color:var(--c-ink3);}
+  #kp-head button{margin-left:auto;border:0;background:#F0E7CE;border-radius:8px;width:32px;height:32px;
+    font-size:17.3px;cursor:pointer;}
+  #kp-body{flex:1;overflow:auto;padding:14px 20px 24px;font-size:15.7px;line-height:1.85;color:var(--c-ink2);}
+  #kp-body .kp-item{margin-bottom:14px;}
+  #kp-body .kp-item b{display:inline-block;color:#8A5A00;background:#FBEBC4;border-radius:5px;
+    padding:1px 8px;font-size:14px;margin-bottom:4px;}
+  #kp-body p{margin:0;}
+  #kp-body strong{color:var(--c-red);}
+
+  /* ========== SVG 文字 ========== */
+  .sv-title{font-size:24px;font-weight:700;fill:var(--c-ink);}
+  .sv-label{font-size:20px;font-weight:600;fill:var(--c-ink);}
+  .sv-num{font-family:var(--num);font-size:23px;font-weight:700;fill:var(--c-ink);}
+  .sv-note{font-size:17.3px;fill:var(--c-ink3);}
+  .sv-tick{font-family:var(--num);font-size:17.3px;fill:var(--c-ink2);}
+  .sv-pill{font-size:17.3px;font-weight:600;fill:var(--c-teal);}
+  .on-dark{fill:#EAF4F7;}
+
+  .toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,20px);z-index:9;opacity:0;
+    background:rgba(12,42,54,.92);color:#F0F9FB;font-size:16.2px;padding:10px 20px;border-radius:22px;
+    transition:.22s;pointer-events:none;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  /* ========== 现象照片 ========== */
+  .ph{position:relative;display:block;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;
+    background:#0E2B36;cursor:pointer;height:168px;}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.2s;}
+  .ph span{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font-size:15.7px;font-weight:600;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.82),transparent);text-align:left;}
+  .ph:hover img{transform:scale(1.04);}
+  .ph.on{border-color:var(--c-teal2);box-shadow:0 0 0 3px rgba(22,144,159,.18);}
+  .ph.on span{background:linear-gradient(0deg,rgba(8,84,96,.9),transparent);}
+  .case{flex:1;min-width:0;background:#F7FBFC;border:1px solid var(--c-line);border-left:3px solid var(--c-teal2);
+    border-radius:10px;padding:8px 12px;}
+  .case > b{display:block;font-size:14px;color:var(--c-teal);margin-bottom:3px;}
+  .case span b,.case p b{display:inline;font-size:inherit;color:inherit;margin:0;font-weight:700;}
+  .case span{font-size:13.5px;line-height:1.62;color:var(--c-ink2);display:block;}
+  /* ========== 第二章新增 ========== */
+  .mtab{display:flex;flex-wrap:wrap;gap:6px;}
+  .mtab button{border:1px solid var(--c-line);background:#fff;border-radius:9px;padding:7px 13px;font-size:15.1px;
+    color:var(--c-ink2);cursor:pointer;white-space:nowrap;}
+  .mtab button:hover{border-color:var(--c-teal2);color:var(--c-teal);}
+  .mtab button.on{background:var(--c-teal);border-color:var(--c-teal);color:#fff;font-weight:700;
+    box-shadow:0 3px 10px rgba(14,110,126,.24);}
+  .mtab button.mini{padding:5px 10px;font-size:14px;}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .strip figure{margin:0;border-radius:10px;overflow:hidden;background:#0E2B36;position:relative;height:118px;}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block;}
+  .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 5px;font-size:13.5px;color:#fff;
+    background:linear-gradient(0deg,rgba(6,24,32,.85),transparent);}
+  table.kv{width:100%;border-collapse:collapse;font-size:14.6px;}
+  table.kv th,table.kv td{border-bottom:1px solid #EDF4F7;padding:6px 8px;text-align:left;color:var(--c-ink2);}
+  table.kv th{color:var(--c-ink3);font-weight:600;font-size:13.5px;background:#FAFCFD;}
+  table.kv td b{color:var(--c-ink);}
+  table.kv tr.hi td{background:#F1FAFB;color:#0B5A68;font-weight:600;}
+  .tagline{display:flex;gap:8px;flex-wrap:wrap;}
+  .tagline span{border-radius:8px;padding:4px 10px;font-size:13.8px;background:var(--c-teal-soft);color:#0B5A68;}
+  .tagline span.warn{background:#FBE7E3;color:#8E2A1E;}
+  .tagline span.gold{background:#FCF1DC;color:#8A5A00;}
+  .dotlist{margin:0;padding-left:18px;font-size:14.6px;line-height:1.85;color:var(--c-ink2);}
+  .dotlist b{color:var(--c-ink);}
+
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+
+<style>
+  .cover-hero{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;
+    background:#0E2C38;box-shadow:0 14px 40px rgba(10,40,52,.28);}
+  .cover-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+  .cover-hero .veil{position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,30,42,.92) 22%,rgba(8,30,42,.55) 62%,rgba(8,30,42,.25));}
+  .cover-hero .ct{position:absolute;left:56px;top:52px;right:56px;color:#EAF6FA;}
+  .cover-hero .kicker{font-size:16px;letter-spacing:4px;color:#7FD0DE;}
+  .cover-hero h1{margin:14px 0 10px;font-size:62px;line-height:1.12;font-weight:800;letter-spacing:2px;}
+  .cover-hero h1 em{font-style:normal;color:#FFD98A;}
+  .cover-hero .sub{font-size:21px;color:#B9D6E0;letter-spacing:.6px;}
+  .cover-hero .qs{position:absolute;left:56px;bottom:46px;display:flex;gap:12px;flex-wrap:wrap;max-width:1180px;}
+  .cover-hero .qs span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#EAF6FA;
+    font-size:16px;padding:9px 16px;border-radius:22px;backdrop-filter:blur(3px);}
+  .goallist{display:flex;flex-direction:column;gap:14px;}
+  .goallist .g{display:flex;gap:14px;align-items:flex-start;background:#F7FBFC;border:1px solid var(--c-line);
+    border-radius:12px;padding:14px 16px;}
+  .goallist .g .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-family:var(--num);font-size:17px;}
+  .goallist .g b{display:block;font-size:16.5px;margin-bottom:3px;}
+  .goallist .g p{margin:0;font-size:14.6px;line-height:1.7;color:var(--c-ink2);}
+  .flowlist{display:flex;flex-direction:column;gap:10px;}
+  .flowlist .f{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--c-line);
+    border-left:4px solid var(--c-teal2);border-radius:10px;padding:11px 14px;font-size:15.4px;}
+  .flowlist .f b{color:var(--c-teal);flex:none;font-family:var(--num);}
+  .numlist{counter-reset:n;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .numlist li{counter-increment:n;position:relative;padding-left:34px;font-size:15.2px;line-height:1.72;color:var(--c-ink2);}
+  .numlist li::before{content:counter(n);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;
+    background:var(--c-teal-soft);color:var(--c-teal);font-size:13px;font-weight:700;display:grid;place-items:center;}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15.2px;line-height:1.7;}
+  .kv dt{color:var(--c-ink3);}
+  .kv dd{margin:0;color:var(--c-ink);}
+  .bigformula{font-family:var(--num);font-size:30px;color:var(--c-teal);letter-spacing:1px;line-height:1.5;}
+  .quiz{display:flex;flex-direction:column;gap:12px;}
+  .quiz .q{background:#fff;border:1px solid var(--c-line);border-radius:12px;padding:13px 16px;}
+  .quiz .q p{margin:0 0 9px;font-size:15.6px;font-weight:600;}
+  .quiz .opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .quiz .opts button{border:1px solid var(--c-line2);background:#fff;border-radius:9px;padding:8px 14px;
+    font-size:14.6px;cursor:pointer;}
+  .quiz .opts button.ok{background:var(--c-green-soft);border-color:var(--c-green);color:var(--c-green);font-weight:700;}
+  .quiz .opts button.no{background:var(--c-red-soft);border-color:var(--c-red);color:var(--c-red);}
+  .quiz .ans{margin-top:8px;font-size:14px;color:var(--c-ink2);display:none;}
+  .quiz .ans.on{display:block;}
+  .rulerbox{background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;padding:14px 16px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chips span{background:var(--c-teal-soft);color:#0B5D6B;font-size:14.4px;padding:5px 12px;border-radius:16px;}
+  .candlewrap{position:relative;flex:1;min-height:0;display:grid;place-items:center;}
+  .candlewrap svg{width:100%;height:100%;}
+
+  .ph{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#DDEBF0;display:flex;height:100%;min-height:0;align-self:stretch;}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;font-size:14px;color:#fff;
+    background:linear-gradient(0deg,rgba(8,30,42,.85),rgba(8,30,42,0));}
+  .tbl{width:100%;border-collapse:collapse;font-size:14.6px;}
+  .tbl th,.tbl td{border:1px solid var(--c-line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.62;}
+  .tbl th{background:#F1F8FA;font-weight:700;color:var(--c-ink);white-space:nowrap;}
+  .tbl td em{font-style:normal;color:var(--c-teal);font-weight:600;}
+  .callout{border-radius:11px;padding:11px 14px;font-size:15px;line-height:1.72;
+    background:#FFF8E2;border:1px solid #EBD79B;color:#6B4E0E;}
+  .callout b{color:#8A5A00;}
+  .callout.blue{background:var(--c-blue-soft);border-color:#BBD3E9;color:#1E4E79;}
+  .callout.blue b{color:#164168;}
+  .callout.green{background:var(--c-green-soft);border-color:#B7DCC6;color:#1F5C3C;}
+  .callout.green b{color:#17492F;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .duo{display:flex;gap:14px;align-items:stretch;}
+  .duo .box{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:13px 15px;}
+  .duo .box b{display:block;font-size:15.6px;margin-bottom:6px;color:var(--c-teal);}
+  .duo .box p{margin:0;font-size:14.4px;line-height:1.7;color:var(--c-ink2);}
+  .mini{font-size:13.6px;color:var(--c-ink3);line-height:1.6;}
+  .big-q{font-size:19px;line-height:1.66;color:var(--c-ink);font-weight:600;}
+  .big-q em{font-style:normal;color:var(--c-teal);border-bottom:3px solid #BEE3E9;padding-bottom:2px;}
+  .stat{display:flex;gap:18px;}
+  .stat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 14px;text-align:center;}
+  .stat .s .n{font-family:var(--num);font-size:34px;color:var(--c-teal);line-height:1.1;}
+  .stat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:4px;line-height:1.5;}
+  .stepc{text-align:left;border:1px solid var(--c-line);background:#fff;border-radius:11px;
+    padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:.15s;}
+  .stepc b{font-size:18px;color:var(--c-ink);}
+  .stepc span{font-size:15px;color:var(--c-ink2);line-height:1.6;}
+  .stepc:hover{border-color:var(--c-line2);background:#F8FCFD;}
+  .stepc.on{border-color:var(--c-teal2);background:var(--c-teal-soft);box-shadow:0 3px 12px rgba(14,110,126,.14);}
+  .stepc.on b{color:var(--c-teal);}
+  .flame{transition:opacity .5s;}
+  /* 撑满辅助：让内容块按比例吃满卡片高度，避免下半页成片空白 */
+  .flowlist.grow{flex:1;min-height:0;gap:10px;justify-content:space-between;}
+  .flowlist.grow .f{flex:none;align-items:center;font-size:16.4px;line-height:1.78;padding:13px 16px;}
+  .flowlist.grow .f span{line-height:1.8;}
+  .goallist.grow{flex:1;justify-content:space-between;}
+  .goallist.grow .g{flex:none;}
+  .tblw{flex:1;min-height:0;display:flex;flex-direction:column;}
+  .tblw .tbl{height:100%;font-size:15.4px;}
+  .tblw .tbl td{padding:10px 12px;vertical-align:middle;}
+  .tblw .tbl th{vertical-align:middle;}
+  .quiz.grow{flex:1;min-height:0;gap:12px;justify-content:space-between;}
+  .quiz.grow .q{flex:none;padding:16px 18px;}
+  .quiz.grow .q p{font-size:16.4px;}
+  .quiz.grow .opts button{padding:9px 16px;font-size:15.2px;}
+  .grow{flex:1;min-height:0;}
+  .stagebox{flex:1;min-height:0;display:grid;place-items:center;background:#FBFDFE;border:1px dashed var(--c-line2);border-radius:12px;overflow:hidden;}
+  .stagebox svg{width:100%;height:100%;display:block;}
+  .cap{font-size:15px;color:var(--c-ink3);line-height:1.6;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hstat{display:flex;gap:12px;}
+  .hstat .s{flex:1;background:#F7FBFC;border:1px solid var(--c-line);border-radius:12px;padding:12px 10px;text-align:center;}
+  .hstat .s .n{font-family:var(--num);font-size:30px;color:var(--c-teal);line-height:1.15;}
+  .hstat .s .t{font-size:13.6px;color:var(--c-ink2);margin-top:3px;}
+
+  /* 大卡片栅格：条目少时用 2×2 / 1×3 大卡撑满，避免长条之间大片空白 */
+  .k2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .k2.one{grid-template-columns:1fr;}
+  .kc{background:#F8FCFD;border:1px solid var(--c-line);border-radius:13px;padding:18px 20px;
+    display:flex;flex-direction:column;gap:7px;justify-content:center;min-height:0;overflow:hidden;}
+  .kc .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(150deg,#1FB3C4,#0C6A7A);color:#fff;font-weight:800;font-size:15px;font-family:var(--num);}
+  .kc b{font-size:19px;color:var(--c-ink);line-height:1.4;}
+  .kc p{margin:0;font-size:16px;line-height:1.78;color:var(--c-ink2);}
+  .kc .tag{font-size:14.6px;color:var(--c-teal);}
+  .kc.hot{background:#FFF6F4;border-color:#EBC0B8;}
+  .kc.hot b{color:#B03A2E;}
+
+  .stagebox{place-items:stretch;}
+  .stagebox>svg,.stagebox>img{width:100%;height:100%;object-fit:contain;display:block;}
+/*@navCSS*/
+.cvhead{position:absolute;left:0;right:0;top:0;z-index:5;height:58px;display:flex;align-items:center;gap:14px;
+  padding:0 28px;background:linear-gradient(180deg,rgba(6,26,34,.82),rgba(6,26,34,.42) 72%,rgba(6,26,34,0));
+  backdrop-filter:blur(3px);color:#EAF4F7;}
+.cvhead .cvl{font-size:14.6px;letter-spacing:1px;color:#BFD9E2;white-space:nowrap;}
+.cvhead .cvl b{color:#FFD79A;font-weight:700;}
+.cvhead .cvch{display:flex;align-items:center;gap:7px;margin-left:6px;}
+.cvhead .cvch a{text-decoration:none;font-size:13.6px;letter-spacing:.6px;color:#D7E9EF;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.08);border-radius:7px;padding:5px 9px;}
+.cvhead .cvch a:hover{background:rgba(31,166,183,.4);border-color:#7FD3E0;}
+.cvhead .cvch a.on{background:linear-gradient(180deg,#E8A13A,#CF8320);border-color:#F5C377;color:#fff;font-weight:700;}
+.cvhead .cvr{margin-left:auto;display:flex;align-items:center;gap:9px;}
+.cvhead .cvp{text-decoration:none;font-size:14px;letter-spacing:.8px;color:#EAF4F7;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.09);border-radius:8px;padding:7px 13px;white-space:nowrap;}
+.cvhead .cvp:hover{background:rgba(31,166,183,.42);border-color:#8FD8E4;}
+.cvhead .cvp.off{opacity:.42;cursor:not-allowed;}
+.cvhead .cvd{border:1px solid rgba(232,161,58,.7);background:rgba(232,161,58,.2);color:#FFDBA8;
+  border-radius:8px;padding:7px 14px;font-size:14px;letter-spacing:.8px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.cvhead .cvd:hover{background:rgba(232,161,58,.38);color:#fff;}
+#dirOverlay{position:absolute;inset:0;z-index:60;display:none;place-items:center;
+  background:radial-gradient(circle at 50% 40%,rgba(10,34,44,.82),rgba(5,20,27,.92));}
+#dirOverlay.on{display:grid;}
+.dpanel{width:1720px;max-height:960px;background:linear-gradient(168deg,#FBFEFE,#EFF8FA);
+  border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);padding:26px 32px 22px;display:flex;flex-direction:column;gap:18px;}
+.dhead{display:flex;align-items:flex-end;gap:18px;padding-bottom:16px;border-bottom:2px solid #D6E8EE;}
+.dhead .t1{font-size:31px;font-weight:800;color:#0E4C5A;letter-spacing:.5px;}
+.dhead .t2{font-size:16px;color:#5C7783;margin-top:6px;letter-spacing:.6px;}
+.dhead .t2 b{color:#0E6E7E;}
+.dclose{margin-left:auto;border:1px solid #C9DEE6;background:#fff;color:#28505D;border-radius:9px;
+  padding:9px 18px;font-size:15.5px;cursor:pointer;white-space:nowrap;}
+.dclose:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+.dch{background:#fff;border:1px solid #DCE8EE;border-radius:13px;padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;}
+.dch .dh{font-size:15px;color:#0E6E7E;font-weight:700;letter-spacing:.6px;padding-bottom:9px;border-bottom:1px dashed #CFE2E9;}
+.dch .dh span{display:block;font-size:16.4px;color:#122A36;font-weight:700;margin-top:3px;letter-spacing:.3px;}
+.dl{display:flex;align-items:baseline;gap:9px;text-decoration:none;padding:9px 10px;border-radius:9px;
+  border:1px solid #E6F0F4;background:#F8FCFD;transition:.15s;}
+.dl:hover{background:#E8F6FA;border-color:#8FD0DC;}
+.dl i{font-style:normal;font-size:13px;font-weight:700;color:#0C6A7A;letter-spacing:.5px;flex:none;}
+.dl span{font-size:16px;color:#173A46;font-weight:600;letter-spacing:.2px;}
+.dl.cur{background:linear-gradient(180deg,#FFF3DF,#FCE6C4);border-color:#E8A13A;box-shadow:0 2px 8px rgba(232,161,58,.2);}
+.dl.cur i{color:#B97213;}
+.dl.cur span{color:#8A5210;}
+.dcnt{margin-top:auto;padding-top:8px;font-size:12.6px;color:#7A939E;letter-spacing:.5px;text-align:right;}
+.dl.cur::after{content:"当前";margin-left:auto;font-size:12px;color:#B97213;font-weight:700;letter-spacing:.5px;}
+.dfoot{display:flex;align-items:center;gap:14px;padding-top:14px;border-top:1px solid #DCE8EE;}
+.dall{font-size:15.6px;color:#0E6E7E;font-weight:700;text-decoration:none;letter-spacing:.4px;}
+.dall:hover{color:#B97213;}
+.dfoot .sp{flex:1;}
+.dnl{display:flex;gap:10px;}
+.dnl a,.dnl span{font-size:15px;padding:8px 16px;border-radius:9px;border:1px solid #C9DEE6;background:#fff;
+  color:#28505D;text-decoration:none;white-space:nowrap;}
+.dnl a:hover{background:#0E6E7E;color:#fff;border-color:#0E6E7E;}
+.dnl span.hollow{opacity:.45;cursor:not-allowed;}
+/*@navCSSEnd*/
+/*@tabCSS*/
+.tabs{display:flex;gap:2px;margin-left:8px;}
+.tabs button{font-size:15.2px;padding:8px 10px;letter-spacing:.2px;}
+.pager #pgFull{font-size:13.2px;padding:0 11px;letter-spacing:1px;}
+/*@tabCSSEnd*/
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="canvas">
+    <header class="nav">
+      <div class="brand"><span class="logo">科</span><div><b>2.1 生物体的基本单位</b><small>单课时课件 · 七年级上册</small></div></div>
+      <div class="pager">
+        <button id="prev" title="上一页">‹</button>
+        <span id="pager">01 / 25</span>
+        <button id="next" title="下一页">›</button>
+      </div>
+    </header>
+
+<!-- ============ 2.1 生物体的基本单位 ============ -->
+<section class="page" data-c="21">
+  <div class="cover-hero">
+    <img src="@image:img/hero2.jpg" alt="丰富多彩的生命世界">
+    <div class="veil"></div>
+    <div class="ct">
+      <div class="kicker">第 2 章 · 第 1 节</div>
+      <h1>生物体的<em>基本单位</em></h1>
+      <div class="sub">从一朵像石头的生石花，到显微镜下的一小块软木</div>
+    </div>
+    <div class="qs">
+      <span>生石花和石头，怎么区分？</span>
+      <span>细胞是谁先看见的？</span>
+      <span>显微镜里的像为什么是倒的？</span>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="21">
+  <div class="bar"><i class="mark"></i><h2>一、生物是什么</h2><span class="desc">教材 P35–P36 · 图 2.1-1～2.1-4</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.06fr">
+    <div class="card">
+      <div class="card-head"><h3>三个“像与不像”</h3><span class="desc">看外表会骗人，看特征才可靠</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>生石花</b><p>长得像卵石，却会生长、开花、结种子——它是植物，是生物。</p>
+            <span class="tag">拟态：用外形保护自己</span></div>
+          <div class="kc"><b>水滴鱼</b><p>离开深海就变成一团胶状，看起来毫无“生气”，但它会摄食、繁殖——是生物。</p>
+            <span class="tag">深海高压环境下的身体</span></div>
+          <div class="kc hot"><b>机器人</b><p>能走、能说话、能“看”，甚至能回答问题，但它不需要营养、不会繁殖、不能进化——不是生物。</p>
+            <span class="tag">“像活的”不等于“是活的”</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>生物的共同特征</h3><span class="desc">五条里大部分对得上，才判断为生物</span></div>
+      <div class="card-body">
+        <div class="flowlist" style="flex:none;">
+          <div class="f"><b>①</b><span>能<b>生长发育</b>和<b>繁殖后代</b>，使生命代代相传。</span></div>
+          <div class="f"><b>②</b><span>有<b>遗传和变异</b>：子代像亲代，又不会完全相同。</span></div>
+          <div class="f"><b>③</b><span>需要<b>营养和能量</b>，并把废物排出体外。</span></div>
+          <div class="f"><b>④</b><span>能对各种<b>刺激</b>作出反应，趋利避害。</span></div>
+          <div class="f"><b>⑤</b><span>除病毒外，都由<b>细胞</b>构成；生物都在<b>进化</b>。</span></div>
+        </div>
+        <div class="callout"><b>判断思路：</b>先找“有没有细胞结构”，再看“能不能代谢、繁殖、应激”。单看某一项容易误判。</div>
+        <div class="k2" style="flex:1;">
+          <div class="kc"><b>病毒算不算生物？</b>
+            <p>它没有细胞结构，只能寄生在活细胞里才能繁殖。教材把它看作“特殊的生物”。</p>
+            <span class="tag">“除病毒外，都由细胞构成”</span></div>
+          <div class="kc"><b>判断三步</b>
+            <p>① 有没有细胞结构？② 能不能代谢、排出废物？③ 能不能繁殖并把特征传给后代？</p>
+            <span class="tag">三条一起看，别只凭“会动不会动”</span></div>
+        </div>
+        <div class="mini">教材 P36 图 2.1-4：幼苗生长、母猫生小猫、蜥蜴捕食、人排汗、含羞草被触碰后小叶合拢。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="21">
+  <div class="bar"><i class="mark"></i><h2>二、细胞的发现与细胞学说</h2><span class="desc">教材 P37 · 图 2.1-5</span>
+    <span class="chip accent" style="margin-left:auto;">近 200 年，三个人，一个学说</span></div>
+  <div class="grid" style="grid-template-columns:1.02fr 1fr">
+    <div class="card">
+      <div class="card-head"><h3>从软木到细胞</h3><span class="desc">工具一进步，认识就前进一步</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><div class="n">1665</div><b>胡克看见“小室”</b>
+            <p>用自制显微镜观察软木薄片，看到许多蜂窝状的空腔，命名为 cell（细胞）。</p>
+            <span class="tag">他看到的其实是死细胞留下的细胞壁</span></div>
+          <div class="kc"><div class="n">19 世纪 30 年代</div><b>施莱登与施旺</b>
+            <p>分别观察大量植物、动物组织后提出：植物和动物都是由细胞构成的。</p>
+            <span class="tag">细胞是生物体结构和功能的基本单位</span></div>
+          <div class="kc"><div class="n">之后</div><b>魏尔肖补充</b>
+            <p>所有细胞都来自已经存在的活细胞——新细胞由原来的细胞分裂而来。</p>
+            <span class="tag">“细胞来自细胞”</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>细胞学说</h3><span class="desc">三句话，把生物界统一起来</span></div>
+      <div class="card-body">
+        <div class="tblw" style="flex:none;">
+          <table class="tbl">
+            <tr><th style="width:26%">要点</th><th>内容</th></tr>
+            <tr><td>组成</td><td>所有动物和植物都是由细胞构成的</td></tr>
+            <tr><td>地位</td><td>细胞是生物体结构和功能的基本单位</td></tr>
+            <tr><td>来源</td><td>新细胞是由原来的细胞分裂而来的</td></tr>
+          </table>
+        </div>
+        <div class="callout green"><b>意义：</b>在结构上把纷繁复杂的生物界统一了起来——不管是草、鱼还是人，都由细胞搭起来。</div>
+        <div class="callout"><b>思考：</b>胡克看到细胞到细胞学说建立，经历了近 200 年。施莱登和施旺是靠什么得出“动植物都由细胞构成”的？</div>
+        <div class="mini">提示：不是靠推理猜出来的，是靠一台台显微镜下大量的观察证据。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="21">
+  <div class="bar"><i class="mark"></i><h2>三、显微镜：把微小世界拉近</h2><span class="desc">教材 P38–P40 · 图 2.1-6～2.1-9</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.04fr">
+    <div class="card">
+      <div class="card-head"><h3>结构与放大倍数</h3><span class="desc">目镜 × 物镜 = 放大倍数</span></div>
+      <div class="card-body">
+        <div class="flowlist" style="flex:none;">
+          <div class="f"><b>目镜</b><span>靠近眼睛的镜头，越长放大倍数越小。</span></div>
+          <div class="f"><b>物镜</b><span>靠近被观察物体的镜头，越长放大倍数越大。</span></div>
+          <div class="f"><b>准焦螺旋</b><span>粗准焦：大幅升降镜筒；细准焦：小幅微调，让像更清晰。</span></div>
+          <div class="f"><b>反光镜 · 遮光器</b><span>反光镜聚光，遮光器的光圈大小调亮度。</span></div>
+        </div>
+        <div class="callout"><b>算一算：</b>目镜 10×、物镜 40×，放大倍数 = 10 × 40 = <b>400 倍</b>。倍数越大，看到的范围越小。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>四步用起来</h3><span class="desc">对光 → 放片 → 调焦 → 观察</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><div class="n">1</div><b>对光</b><p>低倍物镜对准通光孔，较大光圈对准通光孔，转动反光镜，直到目镜里看到明亮的圆形视野。</p></div>
+          <div class="kc"><div class="n">2</div><b>放片</b><p>装片放在载物台上，用压片夹压住，“上”字正对通光孔中心。</p></div>
+          <div class="kc"><div class="n">3</div><b>调焦</b><p>眼睛从侧面看物镜，转动粗准焦螺旋使镜筒缓缓下降，靠近装片但不碰到；再看着目镜，反向转动使镜筒上升，找到物像后用细准焦螺旋调清晰。</p></div>
+          <div class="kc hot"><div class="n">4</div><b>观察</b><p>物像移动方向与装片移动方向<b>相反</b>；换高倍镜要先把物像移到视野中央，再转换物镜，只用细准焦螺旋。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-c="21">
+  <div class="bar"><i class="mark"></i><h2>课堂小结 · 随堂练习</h2><span class="desc">特征 → 细胞 → 显微镜</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.04fr">
+    <div class="card">
+      <div class="card-head"><h3>一条主线</h3><span class="desc">这一节讲了什么</span></div>
+      <div class="card-body">
+        <div class="k2 one">
+          <div class="kc"><b>生物有共同特征</b><p>生长发育与繁殖、遗传变异、营养与排废、应激性、细胞构成、进化。</p></div>
+          <div class="kc"><b>细胞是基本单位</b><p>胡克命名细胞，施莱登、施旺建立细胞学说，魏尔肖补充来源。</p></div>
+          <div class="kc"><b>显微镜是眼睛的延伸</b><p>放大倍数 = 目镜 × 物镜；对光、放片、调焦、观察四步。</p></div>
+          <div class="kc hot"><b>易错点</b><p>机器人不是生物；胡克看到的是死细胞的细胞壁；物像与装片移动方向相反。</p></div>
+        </div>
+        <div class="callout blue"><b>作业：</b>用显微镜观察写有“上”字的装片，记录物像方向；再解释为什么污点可能在目镜、物镜或装片上。</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>随堂练习</h3><span class="desc">点选项即时判对错</span></div>
+      <div class="card-body quiz grow">
+        <div class="q" data-a="1"><p>1. 下列属于生物的是</p>
+          <div class="opts"><button>A. 会走路的机器人</button><button>B. 会开花的生石花</button><button>C. 会发光的灯泡</button></div>
+          <div class="ans"><b>B。</b>能生长发育、繁殖后代，具备生命特征；机器人、灯泡不能繁殖和代谢。</div></div>
+        <div class="q" data-a="2"><p>2. 用目镜 10×、物镜 40× 的显微镜观察，放大倍数是</p>
+          <div class="opts"><button>A. 50 倍</button><button>B. 30 倍</button><button>C. 400 倍</button></div>
+          <div class="ans"><b>C。</b>放大倍数 = 目镜倍数 × 物镜倍数 = 10 × 40 = 400。</div></div>
+        <div class="q" data-a="0"><p>3. 把装片向右移动，视野中的物像将</p>
+          <div class="opts"><button>A. 向左移动</button><button>B. 向右移动</button><button>C. 不动</button></div>
+          <div class="ans"><b>A。</b>显微镜成倒像，物像移动方向与装片移动方向相反。</div></div>
+        <div class="q" data-a="1"><p>4. 细胞学说中“新细胞来自哪里”的补充者是</p>
+          <div class="opts"><button>A. 胡克</button><button>B. 魏尔肖</button><button>C. 施莱登</button></div>
+          <div class="ans"><b>B。</b>魏尔肖提出：所有细胞都来自已经存在的活细胞。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /canvas -->
+</div><!-- /viewport -->
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- 画布缩放 ---------- */
+  function fitCanvas() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    var c = $('#canvas');
+    c.style.transform = 'scale(' + s + ')';
+    c.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    c.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  /* ---------- 翻页与课时切换 ---------- */
+  var pages = $$('.page');
+  var TOTAL = pages.length;
+  var startOf = {};
+  pages.forEach(function (p, i) { var c = p.dataset.c; if (!(c in startOf)) startOf[c] = i; });
+  var cur = 0;
+
+  function go(i) {
+    i = Math.max(0, Math.min(TOTAL - 1, i));
+    cur = i;
+    pages.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var c = pages[i].dataset.c;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.lesson === c); });
+    $('#pager').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(TOTAL).padStart(2, '0');
+  }
+  $$('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { go(startOf[b.dataset.lesson]); });
+  });
+  $('#prev').addEventListener('click', function () { go(cur - 1); });
+  $('#next').addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  });
+
+  /* ---------- 随堂练习判题 ---------- */
+  $$('.quiz').forEach(function (box) {
+    $$('.q', box).forEach(function (item) {
+      var a = +item.dataset.a;
+      var btns = $$('.opts button', item);
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (x) { x.classList.remove('ok', 'no'); });
+          if (idx === a) { btn.classList.add('ok'); }
+          else { btn.classList.add('no'); if (btns[a]) btns[a].classList.add('ok'); }
+          var ans = $('.ans', item); if (ans) ans.classList.add('on');
+        });
+      });
+    });
+  });
+
+  go(0);
+})();
+
+
+
+
+
+
+
+
+
+
+
+/*@navJS*/
+  /* ---------------- 课时导航（全部课时浮层） ---------------- */
+  (function () {
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var DATA = [["第1章", "探索自然的科学", [["1.1", "科学并不神秘", "1.1 科学并不神秘/1.1 科学并不神秘.html"], ["1.2", "科学测量", "1.2 科学测量/1.2 科学测量.html"], ["1.3", "像科学家那样探究", "1.3 像科学家那样探究/1.3 像科学家那样探究.html"]]], ["第2章", "丰富多彩的生命世界", [["2.1", "生物体的基本单位", "2.1 生物体的基本单位/2.1 生物体的基本单位.html"], ["2.2", "形形色色的植物", "2.2 形形色色的植物/2.2 形形色色的植物.html"], ["2.3", "多姿多彩的动物", "2.3 多姿多彩的动物/2.3 多姿多彩的动物.html"], ["2.4", "生物的分类", "2.4 生物的分类/2.4 生物的分类.html"], ["2.5", "生物多样性", "2.5 生物多样性/2.5 生物多样性.html"]]], ["第3章", "广袤浩瀚的宇宙", [["3.1", "认识地球", "3.1 认识地球/3.1 认识地球.html"], ["3.2", "太阳系的组成与结构", "3.2 太阳系的组成与结构/3.2 太阳系的组成与结构.html"], ["3.3", "人类对宇宙的探索", "3.3 人类对宇宙的探索/3.3 人类对宇宙的探索.html"]]], ["第4章", "多种多样的运动", [["4.1", "机械运动", "4.1 机械运动/4.1 机械运动.html"], ["4.2", "地球的转动", "4.2 地球的转动/4.2 地球的转动.html"], ["4.3", "日地月的相对运动", "4.3 日地月的相对运动/4.3 日地月的相对运动.html"], ["4.4", "地球板块的缓慢运动", "4.4 地球板块的缓慢运动/4.4 地球板块的缓慢运动.html"]]], ["第5章", "走进技术与工程的世界", [["5.1", "认识技术与工程", "5.1 认识技术与工程/5.1 认识技术与工程.html"], ["5.2", "像工程师那样实践", "5.2 像工程师那样实践/5.2 像工程师那样实践.html"]]]];
+    var CUR = "2.1";
+    var BASE = "../";
+    var DIRURL = "../课程总目录.html";
+    var nav = $('.nav');
+    if (!nav) return;
+
+    var hero = $('.cover-hero');
+
+    var order = [], html = '';
+    DATA.forEach(function (ch, ci) {
+      var items = '';
+      ch[2].forEach(function (l) {
+        order.push(l);
+        items += '<a class="dl" data-code="' + l[0] + '" href="' + BASE + l[2] + '">' +
+                 '<i>' + l[0] + '</i><span>' + l[1] + '</span></a>';
+      });
+      html += '<div class="dch"><div class="dh">' + ch[0] + '<span>' + ch[1] + '</span></div>' + items +
+              '<div class="dcnt">共 ' + ch[2].length + ' 课时</div></div>';
+    });
+
+    var curCh = null;
+    DATA.forEach(function (ch) { ch[2].forEach(function (l) { if (l[0] === CUR) curCh = ch; }); });
+    if (hero && curCh) {
+      var chips = '';
+      curCh[2].forEach(function (l) {
+        chips += '<a data-code="' + l[0] + '"' + (l[0] === CUR ? ' class="on"' : '') +
+                 ' href="' + BASE + l[2] + '">' + l[0] + '</a>';
+      });
+      var all = order.length;
+      var idx0 = -1; order.forEach(function (l, i) { if (l[0] === CUR) idx0 = i; });
+      var pv = idx0 > 0 ? order[idx0 - 1] : null, nx = idx0 >= 0 && idx0 < order.length - 1 ? order[idx0 + 1] : null;
+      var head = document.createElement('div');
+      head.className = 'cvhead';
+      head.innerHTML = '<div class="cvl">' + curCh[0] + ' · <b>课时导航</b></div>' +
+        '<div class="cvch">' + chips + '</div>' +
+        '<div class="cvr">' +
+          (pv ? '<a class="cvp" href="' + BASE + pv[2] + '">‹ 上一课</a>' : '<span class="cvp off">‹ 上一课</span>') +
+          '<button class="cvd" type="button">全部课时 · ' + all + '</button>' +
+          (nx ? '<a class="cvp" href="' + BASE + nx[2] + '">下一课 ›</a>' : '<span class="cvp off">下一课 ›</span>') +
+        '</div>';
+      hero.appendChild(head);
+      $('.cvd', head).addEventListener('click', function (e) { e.stopPropagation(); open(); });
+    }
+
+    var ov = document.createElement('div');
+    ov.id = 'dirOverlay';
+    ov.innerHTML = '<div class="dpanel">' +
+      '<div class="dhead"><div><div class="t1">七年级上册 · 科学 · 全部课时</div>' +
+      '<div class="t2"><b>5 章 17 课时</b>｜每课独立成册，5 页：封面 · 知识 · 应用 · 小结与随堂练</div></div>' +
+      '<button class="dclose" type="button">关闭 ×</button></div>' +
+      '<div class="dgrid">' + html + '</div>' +
+      '<div class="dfoot"><a class="dall" href="' + DIRURL + '">打开课程总目录页（含每课简介）›</a>' +
+      '<div class="sp"></div><div class="dnl" id="dnl"></div></div></div>';
+    $('#canvas').appendChild(ov);
+
+    function curCode() { return CUR; }
+    function paint() {
+      var c = curCode();
+      $$('.dl', ov).forEach(function (a) { a.classList.toggle('cur', a.dataset.code === c); });
+      var idx = -1;
+      order.forEach(function (l, i) { if (l[0] === c) idx = i; });
+      var prev = idx > 0 ? order[idx - 1] : null, next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
+      $('#dnl').innerHTML = (prev ? '<a href="' + BASE + prev[2] + '">‹ ' + prev[0] + ' ' + prev[1] + '</a>' : '<span class="hollow">已是最前一课</span>') +
+                            (next ? '<a href="' + BASE + next[2] + '">' + next[0] + ' ' + next[1] + ' ›</a>' : '<span class="hollow">已是最后一课</span>');
+    }
+    function open() { paint(); ov.classList.add('on'); }
+    function close() { ov.classList.remove('on'); }
+    $('.dclose', ov).addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+
+    window.addEventListener('keydown', function (e) {
+      if (ov.classList.contains('on')) {
+        if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown' || e.key === 'PageUp') {
+          e.stopPropagation(); e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === 'Escape') { open(); }
+    }, true);
+  })();
+/*@navJSEnd*/
+
+
+/*@tabJS*/
+  (function(){
+    var $=function(s,r){return (r||document).querySelector(s);};
+    var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+    var nav=$('.nav'); if(!nav) return;
+    if($('#pgFull')) return;
+    var pager=$('.pager');
+    var labels=["封面", "生物是什么", "细胞学说", "显微镜", "小结练习"];
+    var tabs=document.createElement('div');
+    tabs.className='tabs'; tabs.id='tabs';
+    labels.forEach(function(t,i){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=t;
+      b.addEventListener('click',function(e){e.stopPropagation();jump(i);});
+      tabs.appendChild(b);
+    });
+    if(pager) nav.insertBefore(tabs,pager); else nav.appendChild(tabs);
+
+    var fs=document.createElement('button');
+    fs.id='pgFull'; fs.type='button'; fs.title='全屏放映'; fs.textContent='全屏';
+    fs.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(!document.fullscreenElement){ (document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen())||null; }
+      else { document.exitFullscreen&&document.exitFullscreen(); }
+    });
+    document.addEventListener('fullscreenchange',function(){ fs.textContent=document.fullscreenElement?'退出全屏':'全屏'; });
+    if(pager) pager.appendChild(fs);
+
+    function curIdx(){
+      var t=($('#pager')||{}).textContent||'';
+      var m=t.match(/(\d+)\s*\/\s*(\d+)/);
+      return m? (+m[1]-1) : 0;
+    }
+    function jump(i){
+      var c=curIdx(), d=i-c; if(!d) { paint(); return; }
+      var key=d>0?'ArrowRight':'ArrowLeft';
+      for(var k=0;k<Math.abs(d);k++){
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:key,bubbles:true,cancelable:true}));
+      }
+      paint();
+    }
+    function paint(){
+      var c=curIdx();
+      $$('#tabs button').forEach(function(b,k){ b.classList.toggle('on', k===c); });
+    }
+    document.addEventListener('click',function(){ setTimeout(paint,80); });
+    document.addEventListener('keydown',function(){ setTimeout(paint,80); });
+    document.addEventListener('fullscreenchange',function(){ setTimeout(paint,80); });
+    paint();
+  })();
+/*@tabJSEnd*/
+
+</script>
+
+
+</body>
+</html>

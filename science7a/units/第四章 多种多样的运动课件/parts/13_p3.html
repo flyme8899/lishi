@@ -1,0 +1,77 @@
+      <!-- ================= P3 地球自转 ================= -->
+      <section class="page" id="p3">
+        <div class="bar">
+          <span class="mark"></span><h2>地球的自转：昼夜为什么会交替</h2>
+          <span class="desc">太阳只照亮地球的一半，地球自西向东转，昼夜就不停更替</span>
+          <div class="acts"><span class="chip">第 2 节 · 一</span><span class="chip accent">3D 地球</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.52fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>太阳光、晨昏线与北京</h3><span class="sub" id="p3-clock">北京地方时 12:00 · 白天</span></div>
+            <style>
+              #p3 .stage{position:relative;}
+              #p3-ccw{position:absolute;left:14px;top:12px;display:none;align-items:center;gap:8px;
+                background:rgba(255,255,255,.94);border:1px solid #9FD3DE;border-radius:999px;
+                padding:6px 14px 6px 10px;box-shadow:0 4px 14px rgba(18,52,70,.10);}
+              #p3-ccw.on{display:flex;}
+              #p3-ccw .ic{font-size:21px;line-height:1;color:#0E93AC;}
+              #p3-ccw .tx{font-size:14.5px;font-weight:700;color:#14697C;}
+            </style>
+            <div class="stage"><canvas id="p3-cv"></canvas>
+              <div id="p3-ccw"><span class="ic">↺</span><span class="tx">从北极上空看：逆时针</span></div>
+            </div>
+            <div class="ctrl" style="height:72px;">
+              <button class="btn primary" id="p3-play">暂停</button>
+              <div class="seg" id="p3-speed"><span class="lb">转速</span>
+                <button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="4">4×</button>
+              </div>
+              <div class="seg" id="p3-view"><span class="lb">视角</span>
+                <button data-v="0" class="on">侧视</button><button data-v="1">北极上空</button>
+              </div>
+              <div class="hint" id="p3-hint">橙色圈是晨昏线：顺自转方向由夜入昼为晨线（日出），由昼入夜为昏线（日落）；黄色带为东八区。</div>
+            </div>
+            <div class="foot">地球与太阳的大小、距离未按真实比例；北京位置为真实经纬度（116.4°E，39.9°N）。</div>
+          </div>
+          <div class="grid" style="grid-template-rows:auto auto 1fr;gap:14px;">
+            <div class="card">
+              <div class="card-head"><h3>自转的三个要点</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <table class="kv">
+                  <tr><th style="width:30%;">绕转中心</th><td>地轴（假想轴，北端指向北极星附近）</td></tr>
+                  <tr><th>方向</th><td><b>自西向东</b>；从北极上空看呈<b>逆时针</b></td></tr>
+                  <tr><th>周期</th><td>23 小时 56 分 4 秒</td></tr>
+                </table>
+                <div class="tagline"><span>太阳东升西落</span><span>是地球自转造成的</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>昼夜交替</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <p style="margin:0;font-size:16px;line-height:1.8;color:var(--c-ink2);">被太阳照亮的一半是<b style="color:var(--c-amber)">昼半球</b>，照不到的一半是<b style="color:var(--c-teal)">夜半球</b>，二者的分界线叫<b>晨昏线</b>。地球不停自转，昼夜就不断更替，周期约 <b>24 小时</b>，即一天。</p>
+                <div class="case"><b>晨线与昏线</b><span>顺着自转方向，由夜进入昼的是晨线（日出），由昼进入夜的是昏线（日落）。</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>时区与北京时间</h3></div>
+              <div class="card-body" style="gap:8px;">
+                <p style="margin:0;font-size:15.8px;line-height:1.8;color:var(--c-ink2);">全球按经度每 <b>15°</b> 划为一个时区，共 24 个时区，相邻时区相差 <b>1 小时</b>，东边早、西边晚。我国统一采用东八区区时，叫<b>北京时间</b>。</p>
+                <div class="case"><b>算一算</b><span>杭州（东八区）第 19 届亚运会开幕式在 2023 年 9 月 23 日 20:00 举行；伦敦在中时区，比东八区晚 8 小时，应在当地 <b>12:00</b> 收看直播。</span></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <div style="background:#F3F8FA;border:1px solid var(--c-line);border-radius:10px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:13px;color:var(--c-ink3);">伦敦 · 中时区</div>
+                    <div style="font-family:var(--num);font-size:24px;font-weight:700;color:var(--c-ink);">12:00</div>
+                  </div>
+                  <div style="background:#E1F1F4;border:1px solid #A9D3DB;border-radius:10px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:13px;color:#0B5A68;">北京 · 东八区</div>
+                    <div style="font-family:var(--num);font-size:24px;font-weight:700;color:var(--c-teal);">20:00</div>
+                  </div>
+                  <div style="background:#F3F8FA;border:1px solid var(--c-line);border-radius:10px;padding:8px 10px;text-align:center;">
+                    <div style="font-size:13px;color:var(--c-ink3);">东京 · 东九区</div>
+                    <div style="font-family:var(--num);font-size:24px;font-weight:700;color:var(--c-ink);">21:00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

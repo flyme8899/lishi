@@ -1,0 +1,99 @@
+      <!-- ================= 三球运动演示模型 ================= -->
+      <section class="page" id="p5">
+        <style>
+          #p5 .stage3d{position:relative;}
+          #p5 .badge3d{position:absolute;left:14px;top:12px;background:rgba(10,32,42,.78);color:#E8F4F8;
+            border-radius:10px;padding:9px 14px;font-size:14.6px;line-height:1.62;letter-spacing:.3px;pointer-events:none;}
+          #p5 .badge3d b{font-family:var(--num);font-size:17px;color:#8FE3F0;font-weight:700;}
+          #p5 .badge3d i{font-style:normal;color:#A9C7D2;}
+          #p5 table.st{width:100%;border-collapse:collapse;font-size:14.4px;}
+          #p5 table.st th{background:#EEF6F9;color:#0B4E59;font-weight:800;padding:6px 8px;border:1px solid var(--c-line);text-align:left;}
+          #p5 table.st td{padding:6px 8px;border:1px solid var(--c-line);color:var(--c-ink2);line-height:1.5;}
+          #p5 table.st td:first-child{color:var(--c-ink);font-weight:700;white-space:nowrap;}
+          #p5 .star{color:#D89A22;letter-spacing:1.5px;font-size:13.4px;white-space:nowrap;}
+          #p5 .mats{display:flex;flex-wrap:wrap;gap:6px;}
+          #p5 .mats span{font-size:13.8px;background:var(--c-teal-soft);color:#0B5A68;border-radius:7px;padding:3px 9px;}
+          #p5 .ratio{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.6;color:var(--c-ink2);}
+          #p5 .ratio b{font-family:var(--num);font-size:24px;color:#8A5A12;}
+        </style>
+        <div class="bar">
+          <span class="mark"></span><h2>我们的工程实践：三球运动演示模型</h2>
+          <span class="desc">用木板、小球和一只 LED 灯，把日食月食的成因“装”进一个能转的模型</span>
+          <div class="acts"><span class="chip">5.2 像工程师那样实践</span><span class="chip accent">12∶1 传动</span></div>
+        </div>
+        <div class="grid" style="grid-template-columns:1.34fr 1fr;">
+          <div class="card">
+            <div class="card-head"><h3>模型运行示意（可拖动旋转）</h3><span class="sub">拖动滑块看一年如何转完</span></div>
+            <div class="stage stage3d" style="padding:0;">
+              <canvas id="c5_sanqiu"></canvas>
+              <div class="badge3d">
+                地球公转 <b id="p5b1">0.00</b> 圈 &nbsp;·&nbsp; 月球绕地 <b id="p5b2">0.00</b> 圈<br>
+                <i>每当地球绕日 1 圈，月球绕地 12 圈</i>
+              </div>
+            </div>
+            <div class="ctrl">
+              <div class="slider"><span class="lb">时间</span><input type="range" id="p5t" min="0" max="12" step="0.05" value="0.9"><span class="val" id="p5tv">0.9 月</span></div>
+              <div class="slider"><span class="lb">月球轨道倾角</span><input type="range" id="p5tilt" min="0" max="30" step="0.1" value="5.1"><span class="val" id="p5tiltv">5.1°</span></div>
+              <button class="btn" id="p5sun">演示日食</button>
+              <button class="btn" id="p5moon">演示月食</button>
+              <button class="btn" id="p5reset">复位</button>
+            </div>
+            <div class="foot" style="padding-top:0;" id="p5note">模型里，太阳固定在中心（LED 灯），地球带着月球绕太阳转。真实比例无法搬进教室，所以模型只保留<b>相对位置与运动关系</b>——这正是它能解释日食月食的原因。</div>
+          </div>
+
+          <div class="grid" style="grid-template-rows:.9fr 1.06fr .76fr;">
+            <div class="card">
+              <div class="card-head"><h3>任务与验收标准</h3><span class="sub">教材表 5.2-1</span></div>
+              <div class="card-body" style="gap:8px;">
+                <div style="font-size:14.8px;line-height:1.6;color:var(--c-ink2);">任务：制作一个能演示<b>日食、月食成因</b>的三球运动模型。</div>
+                <div class="mats"><span>木板</span><span>地球模型</span><span>月球模型</span><span>LED 灯</span><span>刻度尺</span><span>锯子</span><span>砂纸</span></div>
+                <table class="st">
+                  <tr><th style="width:88px;">维度</th><th>★★★ 的标准</th></tr>
+                  <tr><td>科学原理</td><td>三者位置关系正确，能说明日食月食发生在什么时刻</td></tr>
+                  <tr><td>可靠程度</td><td>连续转动 10 分钟不卡顿、不掉件</td></tr>
+                  <tr><td>制作工艺</td><td>接缝平整，轴心不晃，表面打磨光滑</td></tr>
+                  <tr><td>演示效果</td><td>后排同学也能看清谁挡住了谁</td></tr>
+                </table>
+                <div style="font-size:13.6px;color:var(--c-ink3);">评价方式：自评 + 同伴评 + 教师评，每项按 ★～★★★ 记。</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>关键难题：12∶1 怎么实现</h3><span class="sub">齿轮或皮带</span></div>
+              <div class="card-body" style="gap:7px;">
+                <div style="display:flex;align-items:center;gap:16px;flex:none;">
+                  <svg viewBox="0 0 322 150" style="width:322px;height:150px;flex:none;">
+                    <circle cx="72" cy="72" r="40" fill="none" stroke="#0E6E7E" stroke-width="13" stroke-dasharray="8 6"/>
+                    <circle cx="72" cy="72" r="13" fill="#0E6E7E"/>
+                    <circle cx="176" cy="72" r="64" fill="none" stroke="#B97213" stroke-width="13" stroke-dasharray="8 6"/>
+                    <circle cx="176" cy="72" r="15" fill="#B97213"/>
+                    <text x="112" y="145" font-size="12.6" fill="#4B6472" text-anchor="middle">啮合</text>
+                  </svg>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-family:var(--num);font-size:27px;font-weight:800;color:#8A5A12;line-height:1.2;">144 ÷ 12 = 12</div>
+                    <div style="font-size:14px;color:#4B6472;margin-top:3px;">齿数比 = 转数比</div>
+                    <div style="font-size:14.6px;color:#0B4E59;font-weight:700;margin-top:11px;">● 主动轮 12 齿</div>
+                    <div style="font-size:14.6px;color:#8A5A12;font-weight:700;margin-top:3px;">● 从动轮 144 齿</div>
+                  </div>
+                </div>
+                <div class="ratio"><span>主动轮转 1 圈</span><b>→</b><span>从动轮转 1/12 圈，月球臂因此每年绕地 12 圈</span></div>
+                <div style="font-size:14.2px;line-height:1.55;color:var(--c-ink2);">也可用皮带：小轮直径 10 mm、大轮 120 mm，同样得到 12∶1；皮带打滑会丢转数，所以要张紧。</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>模型不是缩小版</h3><span class="sub">保留什么，舍弃什么</span></div>
+              <div class="card-body" style="gap:8px;justify-content:flex-start;">
+                <div style="font-size:14.6px;line-height:1.68;color:var(--c-ink2);">
+                  真实数据：太阳直径约为地球的 <b>109 倍</b>；日地平均距离约 <b>1.5 亿千米</b>；月地距离约 <b>38.4 万千米</b>。按真实比例做，模型要有一间教室那么大。
+                </div>
+                <div style="font-size:14.6px;line-height:1.68;color:#0B4E59;background:var(--c-teal-soft);border-radius:9px;padding:8px 11px;">
+                  保留：<b>三者的相对位置</b>、公转方向、<b>12∶1 的周期比</b>；舍弃：真实大小与距离。
+                </div>
+                <div style="font-size:14.2px;line-height:1.62;color:var(--c-ink2);">所以模型的关键不是“像”，而是“关系对”：太阳—地球—月球连成一线时，才会出现日食或月食。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+

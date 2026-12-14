@@ -1,0 +1,133 @@
+  /* ================= 第4页：多姿多彩的动物 ================= */
+  var AN = [
+    {id:'cnid', grp:'无脊椎动物', name:'刺胞动物', photo:'@image:img/an_hydra.jpg', cap:'水螅（水母、珊瑚虫同类）',
+     sub:'体表有刺细胞，用来攻击和防卫',
+     feats:[['体形','<em>辐射对称</em>，没有背腹、左右之分'],['开口','身体只有一个开口，食物和残渣都由此进出'],['结构','身体结构简单，有触手和刺细胞'],['环境','大多生活在海洋中，少数在淡水']],
+     key:'看到身体像伞或圆筒那样“转一圈都一样”（辐射对称）、只有一个开口，就是刺胞动物。水母会蜇人，靠的就是刺细胞。',
+     rep:['水母','水螅','珊瑚虫'],
+     tags:['辐射对称','一个开口','刺细胞']},
+    {id:'flat', grp:'无脊椎动物', name:'扁形动物', photo:'@image:img/an_planaria.jpg', cap:'涡虫',
+     sub:'身体背腹扁平、形似柳叶，前端有两个眼点',
+     feats:[['体形','<em>两侧对称</em>，有背腹、前后之分'],['开口','身体只有一个开口'],['感觉','前端背面有两个可以感光的黑色眼点'],['环境','清澈溪流的石块下；血吸虫等寄生在人体的血管里']],
+     key:'身体扁平、能分出前后左右（两侧对称）、只有一个开口——扁形动物。涡虫是自由生活的，血吸虫是寄生的。',
+     rep:['涡虫','血吸虫'],
+     tags:['两侧对称','背腹扁平','一个开口']},
+    {id:'nema', grp:'无脊椎动物', name:'线形动物', photo:'@image:img/an_roundworm.jpg', cap:'蛔虫',
+     sub:'体形细长如线，前端有口、后端有肛门',
+     feats:[['体形','细长如线、两端尖'],['消化道','<em>前端有口，后端有肛门</em>——两头都通'],['生活方式','大多寄生在人、禽畜、植物体内'],['危害','蛔虫寄生在小肠里夺取营养，引起营养不良']],
+     key:'细长如线，而且“有口又有肛门”（两头通），就是线形动物；蚯蚓虽然也细长，但身体分节，是环节动物。',
+     rep:['蛔虫','蛲虫'],
+     tags:['细长如线','有口有肛门','多寄生']},
+    {id:'anne', grp:'无脊椎动物', name:'环节动物', photo:'@image:img/an_earthworm.jpg', cap:'蚯蚓',
+     sub:'身体由许多环形的体节构成',
+     feats:[['体形','细长，<em>身体由许多体节构成</em>'],['运动','身体分节大大提高了运动能力'],['生活','潮湿的土壤中，取食腐烂树叶等有机物'],['作用','疏松土壤、增加土壤肥力']],
+     key:'同样细长，但身体一节一节（分节），就是环节动物。蚯蚓、沙蚕、水蛭都是。',
+     rep:['蚯蚓','沙蚕','水蛭'],
+     tags:['身体分节','土壤里','疏松土壤']},
+    {id:'moll', grp:'无脊椎动物', name:'软体动物', photo:'@image:img/an_snail.jpg', cap:'蜗牛（河蚌、乌贼同类）',
+     sub:'身体柔软，外面大多有坚硬的壳',
+     feats:[['体表','身体非常柔软，<em>外面大多有坚硬的壳</em>保护'],['分布','海洋、淡水、陆地都有'],['感觉','有触角、眼、足等结构'],['代表','河蚌、田螺、蜗牛、乌贼、章鱼']],
+     key:'身体柔软、外面有壳（乌贼、章鱼的壳退到体内），就是软体动物。<b>章鱼名字带“鱼”，但不是鱼。</b>',
+     rep:['河蚌','蜗牛','乌贼','章鱼'],
+     tags:['身体柔软','多有壳','章鱼不是鱼']},
+    {id:'arth', grp:'无脊椎动物', name:'节肢动物', photo:'@image:img/an_locus.jpg', cap:'蝗虫（虾、蜘蛛、蜈蚣同类）',
+     sub:'体表有坚韧的外骨骼，身体和附肢都分节',
+     feats:[['体表','有<em>坚韧的外骨骼</em>，保护身体、减少水分散失'],['分节','<em>身体和附肢都分节</em>，运动灵活'],['种类','已被命名的有 120 万种以上，是<b>最大的动物类群</b>'],['昆虫','身体分头、胸、腹，有 3 对足、2 对翅，是节肢动物中最多的一类']],
+     key:'有外骨骼＋身体和附肢分节，就是节肢动物。昆虫、虾、蟹、蜘蛛、蜈蚣都算——蜘蛛和蜈蚣不是昆虫。',
+     rep:['蝗虫','蝴蝶','虾','蜘蛛','蜈蚣'],
+     tags:['外骨骼','身体分节','附肢分节','种类最多']},
+    {id:'echi', grp:'无脊椎动物', name:'棘皮动物', photo:'@image:img/an_starfish.jpg', cap:'海星（海胆、海参同类）',
+     sub:'体表长满棘',
+     feats:[['体表','<em>体表长满棘</em>'],['环境','都生活在海洋中'],['代表','海星、海胆、海参'],['地位','与脊椎动物的亲缘关系比其它无脊椎动物更近']],
+     key:'生活在海里、体表有棘、呈五辐射对称（海星），就是棘皮动物。',
+     rep:['海星','海胆','海参'],
+     tags:['海生','体表有棘']},
+    {id:'fish', grp:'脊椎动物', name:'鱼类', photo:'@image:img/an_fish.jpg', cap:'鲫鱼',
+     sub:'用鳃呼吸，体表覆盖鳞片',
+     feats:[['呼吸','用<em>鳃</em>呼吸（鳃丝鲜红，内含丰富的毛细血管）'],['体表','覆盖<em>鳞片</em>，体表有黏液，减小阻力'],['运动','躯干和尾部摆动＋鳍的协调，身体呈<em>流线型</em>'],['体温','变温动物'],['地位','脊椎动物中种类最多的一个类群']],
+     key:'终生生活在水中、用鳃呼吸、有鳍和鳞片，就是鱼。<b>鲸鱼用肺呼吸、胎生哺乳，是哺乳动物。</b>',
+     rep:['鲫鱼','鲨鱼','带鱼','金鱼'],
+     tags:['鳃呼吸','鳞片','鳍','变温']},
+    {id:'amph', grp:'脊椎动物', name:'两栖类', photo:'@image:img/an_frog.jpg', cap:'青蛙',
+     sub:'幼体蝌蚪用鳃呼吸，成体用肺呼吸',
+     feats:[['幼体','蝌蚪：有尾、无四肢，用<em>鳃</em>呼吸，只能生活在水中'],['成体','尾和鳃消失，出现<em>四肢和肺</em>，可以在陆地上生活'],['体温','变温动物'],['地位','脊椎动物<em>由水生向陆生过渡</em>的类型'],['代表','青蛙、蟾蜍、蝾螈（大鲵）']],
+     key:'小时候在水里用鳃、长大上陆用肺，经历“变态发育”，就是两栖类。',
+     rep:['青蛙','蟾蜍','蝾螈'],
+     tags:['幼体用鳃','成体用肺','变态发育','过渡类型']},
+    {id:'rept', grp:'脊椎动物', name:'爬行类', photo:'@image:img/an_lizard.jpg', cap:'蜥蜴（蛇、龟、鳄同类）',
+     sub:'用肺呼吸，体表覆盖鳞片或甲',
+     feats:[['呼吸','用<em>肺</em>呼吸'],['体表','覆盖<em>鳞片或甲</em>，既能保护身体，又能减少水分散失'],['生殖','体内受精，卵外有坚韧的卵壳'],['体温','变温动物'],['地位','<em>真正适应陆地环境</em>的脊椎动物']],
+     key:'体表有鳞片或甲、用肺呼吸、在陆地上产卵，就是爬行类。<b>甲鱼（鳖）是爬行动物，不是鱼。</b>',
+     rep:['蜥蜴','蛇','龟','鳖','鳄'],
+     tags:['肺呼吸','鳞片或甲','真正适应陆地']},
+    {id:'bird', grp:'脊椎动物', name:'鸟类', photo:'@image:img/an_sparrow.jpg', cap:'麻雀（天鹅、丹顶鹤同类）',
+     sub:'体表覆羽毛，前肢变成翼',
+     feats:[['体形','身体呈<em>流线型</em>，减小飞行阻力'],['体表','覆盖<em>羽毛</em>，前肢变成<em>翼</em>'],['骨骼','骨骼<em>轻薄而坚固</em>，有的骨中空'],['肌肉','<em>胸肌发达</em>，牵动两翼完成飞行动作'],['体温','<em>恒温动物</em>']],
+     key:'有羽毛、前肢是翼、恒温，就是鸟。<b>蝙蝠会飞但有毛、胎生哺乳，是哺乳动物；企鹅、鸵鸟是鸟但不会飞。</b>',
+     rep:['麻雀','鹦鹉','天鹅','丹顶鹤'],
+     tags:['羽毛','前肢变翼','骨骼轻薄','恒温']},
+    {id:'mamm', grp:'脊椎动物', name:'哺乳类', photo:'@image:img/an_tiger.jpg', cap:'虎（鲸、蝙蝠同类）',
+     sub:'体表被毛，胎生哺乳',
+     feats:[['体表','<em>体表被毛</em>，体毛有保温作用（鲸、豚等水生种类除外）'],['生殖','<em>胎生、哺乳</em>——胚胎在母体内发育，母体用乳汁哺育幼体'],['体温','<em>恒温动物</em>'],['意义','胎生哺乳大大提高了后代的成活率']],
+     key:'体表被毛、胎生哺乳，就是哺乳动物。<b>鲸、蝙蝠都是哺乳动物；鸭嘴兽虽卵生，但也哺乳。</b>',
+     rep:['虎','马','猴','鲸','蝙蝠','大熊猫'],
+     tags:['被毛','胎生','哺乳','恒温']}
+  ];
+  var P4 = { i:0 };
+  function drawP4(){
+    var d = AN[P4.i];
+    $('#p4-h3').textContent = d.name;
+    $('#p4-h3b').textContent = d.name+'：这一类长什么样、靠什么活着';
+    $('#p4-name').textContent = d.name;
+    $('#p4-grp').textContent = d.grp;
+    $('#p4-img').src = d.photo;
+    $('#p4-img').alt = d.cap;
+    $('#p4-cap').textContent = d.cap;
+    $('#p4-sub').textContent = d.sub;
+    $('#p4-feat').innerHTML = d.feats.map(function(f){ return '<b>'+f[0]+'</b><span>'+f[1]+'</span>'; }).join('');
+    $('#p4-key').innerHTML = d.key;
+    $('#p4-rep').innerHTML = d.rep.map(function(r){ return '<span class="gold">'+r+'</span>'; }).join('');
+    $('#p4-tags').innerHTML = d.tags.map(function(t){ return '<span>'+t+'</span>'; }).join('');
+    $('#p4-step').textContent = (P4.i+1)+' / 12';
+    $('#p4-hint').textContent = '第 '+(P4.i+1)+' 类：'+d.name+'——'+d.sub;
+    var t1 = $('#p4-tabs1'), t2 = $('#p4-tabs2');
+    if(!t1.dataset.built){
+      t1.innerHTML = '<span style="font-size:13.5px;color:#8397A1;align-self:center;margin-right:2px;">无脊椎</span>'
+        + AN.slice(0,7).map(function(a,i){ return '<button class="mini" data-i="'+i+'">'+a.name.replace('动物','')+'</button>'; }).join('');
+      t2.innerHTML = '<span style="font-size:13.5px;color:#8397A1;align-self:center;margin-right:2px;">脊椎</span>'
+        + AN.slice(7).map(function(a,i){ return '<button class="mini" data-i="'+(i+7)+'">'+a.name.replace('类','')+'</button>'; }).join('');
+      t1.dataset.built='1';
+    }
+    var MEMO = ['辐射对称一口','扁平两侧对称','细长两头通','身体分节','柔软多有壳','外骨骼＋分节','五辐射对称',
+                '鳃·鳞片·鳍','幼时水生·成体陆生','肺·鳞片或甲','羽毛·前肢变翼·恒温','被毛·胎生哺乳'];
+    var memo = $('#p4-memo');
+    if(memo && !memo.dataset.built){
+      memo.innerHTML = AN.map(function(a,i){
+        return '<button data-i="'+i+'" style="text-align:left;border:1px solid var(--c-line2);background:#fff;border-radius:9px;padding:6px 8px;cursor:pointer;transition:.15s;">'
+          + '<b style="display:block;font-size:14.2px;color:var(--c-ink);">'+a.name.replace('动物','').replace('类','')+'</b>'
+          + '<span style="display:block;font-size:12.9px;color:var(--c-ink3);line-height:1.35;margin-top:1px;">'+MEMO[i]+'</span></button>';
+      }).join('');
+      memo.dataset.built='1';
+    }
+    if(memo){ $$('button',memo).forEach(function(b,i){
+      var on = i===P4.i;
+      b.style.borderColor = on ? '#16909F' : 'var(--c-line2)';
+      b.style.background = on ? '#E9F6F8' : '#fff';
+      b.style.boxShadow = on ? '0 0 0 2px #D8EEF2' : 'none';
+    }); }
+    $$('button',t1).forEach(function(b,i){ b.classList.toggle('on', i===P4.i); });
+    $$('button',t2).forEach(function(b,i){ b.classList.toggle('on', i+7===P4.i); });
+  }
+  $('#p4-tabs1').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; P4.i=+b.dataset.i; drawP4();
+  });
+  $('#p4-memo').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-i]'); if(!b) return;
+    P4.i=+b.dataset.i; drawP4();
+  });
+  $('#p4-tabs2').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; P4.i=+b.dataset.i; drawP4();
+  });
+  $('#p4-prev').addEventListener('click',function(){ P4.i=Math.max(0,P4.i-1); drawP4(); });
+  $('#p4-next').addEventListener('click',function(){ P4.i=Math.min(AN.length-1,P4.i+1); drawP4(); });
+  $('#p4-reset').addEventListener('click',function(){ P4.i=0; drawP4(); });
