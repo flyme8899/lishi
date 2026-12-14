@@ -677,6 +677,74 @@
 .nav .pager #prev,.nav .pager #next{font-size:23px!important;}
 .nav .pager #pager{min-width:71px!important;}
 </style>
+
+<style>
+/* mobile-768: 手机适配（桌面不变；解除 1920x1080 固定画布缩放，改为流式单列） */
+@media (max-width:768px){
+  html,body{height:auto;overflow-x:clip;-webkit-text-size-adjust:100%}
+  body{overflow-y:auto;font-size:15px}
+  img,svg,video{max-width:100%}
+  canvas{touch-action:none;max-width:100%}
+  #viewport{position:static;overflow:visible;height:auto}
+  #canvas{position:relative;left:0!important;top:0!important;width:100%;height:auto;min-height:100dvh;transform:none!important;overflow:visible;display:flex;flex-direction:column}
+
+  .nav{height:auto!important;min-height:56px;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;padding:8px 12px!important;position:sticky;top:0;z-index:60}
+  .nav .brand{gap:8px!important;min-width:0}
+  .nav .brand .logo{width:36px!important;height:36px!important;font-size:20px!important;border-radius:7px!important;flex:none}
+  .nav .brand h1,.nav .brand b{font-size:15px!important;max-width:52vw!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav .tabs{order:3;flex:1 1 100%;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none;padding-bottom:2px}
+  .nav .tabs::-webkit-scrollbar{display:none}
+  .nav .tabs button{flex:none;height:44px!important;min-height:44px;padding:10px 13px!important;font-size:14px!important}
+  .nav .pager{margin-left:auto;gap:6px!important}
+  .nav .pager button{min-width:44px!important;min-height:44px!important;height:44px!important;padding:0 12px!important;font-size:16px!important}
+  .nav .pager #kp-toggle{padding:0 14px!important;font-size:14px!important}
+  .nav .pager #pager{display:none!important}
+
+  #pages,main#pages{flex:none;min-height:0}
+  .page{position:relative;inset:auto!important;padding:12px 12px 18px;gap:12px}
+  .page.on{display:flex;flex-direction:column}
+
+  #p0{padding:16px 14px 20px}
+  .cover,#p0 .cover{grid-template-columns:1fr!important;gap:16px;flex:none}
+  .cover-left,#p0 .cover-left{padding:4px 2px;min-width:0}
+  #p0 h1,.cover-left h1{font-size:34px!important;line-height:1.3!important}
+  .cover-sub,#p0 .cover-sub{font-size:15px!important;line-height:1.75!important}
+  .stats,#p0 .stats{grid-template-columns:repeat(2,1fr)!important;gap:14px;margin:20px 0 18px}
+  .cover-btns button{flex:1 1 100%;min-height:50px;padding:13px 15px!important;font-size:14.5px!important;text-align:left}
+  .hero-frame,#p0 .hero-frame{height:320px;min-height:320px;flex:none;width:100%}
+  .bar{flex-wrap:wrap;height:auto!important;padding:12px 14px 8px;gap:8px;align-items:center}
+  .bar h2{font-size:19px!important;line-height:1.4}
+  .bar .desc{flex:1 1 100%;font-size:13.5px!important;line-height:1.6;white-space:normal!important}
+  .bar .acts{margin-left:0!important;flex-wrap:wrap;gap:8px}
+  button,.pill,.chip{min-height:44px}
+  .pill,.chip{display:inline-flex;align-items:center;padding:10px 14px!important;font-size:13.5px!important;white-space:normal}
+  input[type=range]{height:44px;min-width:140px}
+  input,select,textarea{font-size:16px}
+  table{display:block;max-width:100%;overflow-x:auto}
+  .kp{flex-direction:column;margin:10px 12px 14px}
+  .kp-h{width:auto!important;padding:10px 12px}
+  .kp ul{flex-direction:column}
+  .kp li{min-height:48px;padding:12px!important;font-size:14px;line-height:1.65}
+
+  .p1-grid,.p2-grid,.p3-grid,.p4-grid,.ring-card,.eh-grid,.silk-grid,.culture-grid,.chain-bottom,
+  .p5-pane.on,.p5-pane#p5-2{grid-template-columns:1fr!important;height:auto!important;min-height:0!important;flex:none;gap:12px}
+  .p1-grid>*,.p2-grid>*,.p3-grid>*,.p4-grid>*{min-width:0;min-height:0;max-height:none}
+  .p1-side,.p4-left,.p5-body{flex:none;position:static;overflow:visible;max-height:none}
+  .p5-body{min-height:0}
+  .p5-pane{height:auto}
+  .p5-tabs,.p5-sub{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:none;padding-bottom:2px}
+  .p5-tabs::-webkit-scrollbar,.p5-sub::-webkit-scrollbar{display:none}
+  .p5-tabs button,.p5-sub button,.period-switch button{flex:none;min-height:44px;padding:10px 14px!important;font-size:14px!important}
+  .measure-grid,.chain,.culture-cards,.found-grid,.factor-row,.output-row,.p4-mini,.blend-grid,
+  .cd-timeline,.eh-cards,.goods-grid,.mig-list,.cd-points,.chain-detail ul,.measure-detail ul,
+  .cd-facts,.culture-map,.p4-bottom{grid-template-columns:1fr!important}
+  .card{max-height:none}
+  .map-card svg,#map-svg{width:100%;height:auto}
+  .card p,.card li{font-size:14px;line-height:1.7}
+  .tl-item,.p3-time-row,.p4-tl-row{min-height:44px}
+  .slider-row input[type=range],.rl-row input[type=range]{width:100%}
+}
+</style>
 </head>
 <body>
 <div id="viewport">
