@@ -35,8 +35,8 @@ a{color:inherit;text-decoration:none;}
 .hero-stats b{display:block;font-family:var(--num);font-size:31px;color:#E6C98D;line-height:1;}
 .hero-stats span{display:block;font-size:10.5px;color:#A9987E;margin-top:6px;letter-spacing:1px;}
 .hero-right{position:relative;min-height:300px;overflow:hidden;}
-.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center 72%;display:block;filter:saturate(.92);}
-.hero-right::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,18,13,.45),transparent 35%),linear-gradient(0deg,rgba(23,18,13,.5),transparent 45%);}
+.hero-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;filter:saturate(1.02) brightness(1.05);}
+.hero-right::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,18,13,.28),transparent 30%),linear-gradient(0deg,rgba(23,18,13,.38),transparent 42%);}
 .hero-caption{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;color:#F4E8D2;}
 .hero-caption b{display:block;font-family:var(--serif);font-size:20px;letter-spacing:1.2px;margin-bottom:5px;}
 .hero-caption span{font-size:11px;line-height:1.6;color:#D6C4A4;}
@@ -165,8 +165,8 @@ a{color:inherit;text-decoration:none;}
   border-radius:11px;overflow:hidden;min-height:370px;transition:transform .18s,box-shadow .18s,border-color .18s;}
 .grade-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(63,44,20,.14);border-color:rgba(169,121,63,.52);}
 .gc-cover{height:158px;position:relative;overflow:hidden;background:#D9C9AD;flex:none;}
-.gc-cover img{width:100%;height:100%;object-fit:cover;object-position:center 72%;display:block;filter:saturate(.88);}
-.gc-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,17,11,.55),rgba(24,17,11,.06) 62%);}
+.gc-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;filter:saturate(1.02) brightness(1.05);}
+.gc-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,17,11,.42),transparent 55%);}
 .gc-badge{position:absolute;z-index:3;right:11px;top:11px;font-size:9.5px;color:#F5E7CE;background:rgba(27,20,13,.62);
   border:1px solid rgba(244,232,210,.3);padding:3px 8px;border-radius:10px;}
 .gc-grade{position:absolute;z-index:2;left:17px;bottom:12px;font-family:var(--serif);font-size:39px;color:#FFF2DB;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.38);}
@@ -550,7 +550,7 @@ body.gate-dismissed .course-gate{display:none!important;}
     <div class="grade-grid">
       <a class="grade-card live" href="#/qishang">
         <div class="gc-cover">
-          <img src="3.1 认识地球/img/cover.jpg" alt="七年级上册 科学">
+          <img src="img/cover-earth.jpg" alt="七年级上册 科学">
           <span class="gc-badge">5 章 · 17 课时</span>
           <span class="gc-grade">七上</span>
         </div>
@@ -598,7 +598,7 @@ body.gate-dismissed .course-gate{display:none!important;}
       <div class="hero-stats"><div><b>17</b><span>课时</span></div><div><b>5</b><span>章节</span></div><div><b>5–7</b><span>页 / 课</span></div><div><b>1</b><span>册已上线</span></div></div>
     </div>
     <div class="hero-right">
-      <img src="3.1 认识地球/img/cover.jpg" alt="从太空看地球">
+      <img src="img/cover-earth.jpg" alt="从太空看地球">
       <div class="hero-caption"><b>一条主线</b><span>从身边的科学现象，到宇宙、运动与技术工程</span></div>
     </div>
   </header>
@@ -717,7 +717,7 @@ body.gate-dismissed .course-gate{display:none!important;}
         </div>
         <div class="lesson-grid count-3">
         <a class="lesson-card" href="#/lesson/9" data-search="认识地球 地球 形状 大小 经纬网 地球仪 定位 地球是什么形状？怎样给地面上任何一点定位？" data-unit="3" data-id="9">
-          <div class="thumb"><img src="3.1 认识地球/img/cover.jpg" alt="认识地球" loading="eager" decoding="async"><span class="no">09</span><span class="unit-tag">广袤浩瀚的宇宙</span></div>
+          <div class="thumb"><img src="img/cover-earth.jpg" alt="认识地球" loading="eager" decoding="async"><span class="no">09</span><span class="unit-tag">广袤浩瀚的宇宙</span></div>
           <div class="lc-body">
             <div class="lc-kicker">3.1 · 第3章</div>
             <h3>认识地球</h3>
