@@ -25,6 +25,16 @@ EXTRA = """<style>
   .qa .formula{font-size:21px;}
   .badge{display:inline-block;padding:2px 10px;border-radius:20px;background:rgba(62,107,91,.1);
     color:#3E6B5B;font-size:15px;margin-left:8px;letter-spacing:.5px;}
+  @media (max-width:768px){
+    .tree-row{grid-template-columns:88px 1fr;gap:10px;}
+    .tree-row b{font-size:17px;}
+    .tree-row span{font-size:16.5px;}
+    .step-line{grid-template-columns:44px 1fr;gap:10px;padding:8px 14px;}
+    .step-line div{font-size:17px;}
+    .formula{font-size:20px;}
+    .qa .formula{font-size:18px;}
+    .badge{font-size:13.5px;}
+  }
 </style>"""
 
 

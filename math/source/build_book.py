@@ -70,7 +70,7 @@ for c in CH:
         <div class="unit-act"><span class="unit-count">{len(c['ls'])} 个课时</span></div></div>
       <div class="lesson-grid">{cards}</div></section>'''
 
-page=f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>数学小册 · 浙教版七年级上册</title>
+page=f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>数学小册 · 浙教版七年级上册</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 :root{{--paper:#F3EBDC;--paper2:#EDE2CD;--surface:#FBF6EA;--ink:#211C16;--ink2:#635847;--ink3:#91836D;
@@ -168,6 +168,58 @@ a{{color:inherit;text-decoration:none}}
 .lv-bar b{{font-weight:600;letter-spacing:.5px}}
 #lesson-frame{{width:100%;height:100%;border:0;background:#000}}
 @media(max-width:1200px){{.lesson-grid{{grid-template-columns:repeat(3,1fr)}}.gtitle{{font-size:84px}}.hero{{gap:30px}}}}
+@media(max-width:900px){{.hero{{grid-template-columns:1fr;gap:28px}}.grade-grid,.lesson-grid{{grid-template-columns:repeat(2,1fr)}}.gtitle{{font-size:72px}}}}
+@media(max-width:768px){{
+html,body{{overflow-x:hidden}}body{{-webkit-text-size-adjust:100%}}
+button,a{{touch-action:manipulation}}
+.topbar{{flex-wrap:wrap;gap:8px;padding:10px 14px}}
+.brand-seal{{width:36px;height:36px;font-size:19px}}
+.brand b{{font-size:17px}}.brand span{{font-size:12.5px}}
+.tabs{{order:3;width:100%;margin-left:0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}}
+.tabs button{{flex:none;min-height:44px;padding:10px 14px;font-size:15px}}
+.wrap{{padding:0 16px}}
+.hero{{grid-template-columns:1fr;gap:24px;padding:28px 0 24px}}
+.kicker{{font-size:13px;letter-spacing:1.5px;flex-wrap:wrap}}
+.gtitle{{font-size:56px;letter-spacing:3px;margin-top:14px}}
+.lead{{font-size:16px;line-height:1.8;margin-top:16px}}
+.cta{{flex-direction:column;gap:10px}}
+.btn{{min-height:50px;font-size:16px;padding:13px 18px}}
+.stats{{flex-wrap:wrap;gap:22px;margin-top:24px}}
+.stats b{{font-size:28px}}.stats span{{font-size:13px}}
+.board{{padding:18px 16px 8px}}
+.board h3{{font-size:22px}}
+.pb-row{{min-height:56px;padding:12px 0}}
+.pb-main b{{font-size:17px}}.pb-main i{{font-size:13px}}
+.sec-head{{margin:34px 0 14px}}
+.sec-head h2{{font-size:26px;flex-wrap:wrap;gap:6px 12px}}
+.sec-head span{{font-size:13.5px;line-height:1.6}}
+.grade-grid,.lesson-grid{{grid-template-columns:1fr;gap:12px}}
+.gc-cover{{height:130px}}
+.gc-body b{{font-size:19px}}.gc-body i{{font-size:14px}}
+.gc-k{{font-size:12.5px}}
+.grade-tabs button,.unit-jump button{{min-height:44px;padding:10px 16px;font-size:14.5px}}
+.unit-jump{{position:static}}
+.unit-head{{flex-wrap:wrap;gap:10px}}
+.unit-no{{font-size:32px}}
+.ut-row{{flex-wrap:wrap}}
+.unit-title b{{font-size:22px}}
+.unit-sub{{font-size:14px;line-height:1.6}}
+.unit-act{{margin-left:0}}
+.unit-btn{{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;font-size:14px}}
+.lesson-card{{min-height:88px;padding:16px}}
+.lc-body b{{font-size:17px}}
+.lc-kicker{{font-size:12.5px}}
+.lc-tags i{{font-size:12px;padding:3px 7px}}
+.lc-foot{{font-size:12.5px}}
+.placeholder{{padding:44px 0 56px}}
+.placeholder .mark{{font-size:56px}}
+.placeholder p{{font-size:15.5px}}
+.placeholder a{{display:inline-block;padding:6px 2px}}
+.site-foot{{flex-wrap:wrap;padding:16px;font-size:13px}}
+#lesson-view{{grid-template-rows:auto 1fr}}
+.lv-bar{{flex-wrap:wrap;gap:8px;padding:8px 12px;font-size:14px}}
+.lv-bar .back,.lv-bar .ext{{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:14px}}
+}}
 </style></head><body>
 <header class="topbar">
   <div class="brand-seal">数</div>

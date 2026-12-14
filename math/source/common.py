@@ -32,7 +32,22 @@ EXTRA_CSS = """<style>
   .kp-list div{justify-content:flex-start;gap:14px;}
   .kp-list div span{margin-left:0;}
   .kp-wide{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;}
-</style>""" 
+  @media (max-width:768px){
+    .qa{padding:14px 14px 12px;}
+    .qa .qs{font-size:18px;line-height:1.65;}
+    .qa .reveal{min-height:48px;padding:12px 20px;font-size:16px;}
+    .qa .ans{font-size:17px;}
+    .q-hero{font-size:21px;line-height:1.65;}
+    .sub-q{font-size:16px;}
+    .num-big{font-size:42px;}
+    .law-item{font-size:17px;}
+    .warn>div span{font-size:15.5px;}
+    .mini-note{font-size:14.5px;}
+    .note-band{font-size:16px;}
+    .cmp th,.cmp td{font-size:15px;padding:8px 6px;}
+    .kp-wide{grid-template-columns:1fr;column-gap:0;}
+  }
+</style>"""
 
 FW_A = r"""
     /* ================= 框架 ================= */
@@ -42,6 +57,7 @@ FW_A = r"""
     var ST = { k: 0, qi: 0, ans: [] };
 
     function scaleCanvas(){
+      if (window.innerWidth <= 768) { canvas.style.transform = 'none'; return; }
       var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
       canvas.style.transform = 'translate(' + Math.round((window.innerWidth - 1920 * s) / 2) + 'px,' +
         Math.round((window.innerHeight - 1080 * s) / 2) + 'px) scale(' + s + ')';

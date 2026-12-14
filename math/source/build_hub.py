@@ -67,7 +67,7 @@ for i,c in enumerate(CH):
         <div class="tip"><b>小测</b><span>第 6 页点选项即时判分并给解析，适合当堂检测。</span></div>
       </div>
     </section>''')
-page = f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+page = f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>浙教版七年级上册数学 · 全册互动课件</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -122,6 +122,34 @@ section.panel.on{{display:flex;flex-direction:column}}
 .tip span{{font-size:13.5px;line-height:1.6;color:#6E6453}}
 footer{{flex:none;height:52px;display:flex;align-items:center;gap:18px;padding:0 40px;border-top:1px solid rgba(120,100,70,.16);font-size:13px;color:#8B8170}}
 footer .dot{{width:5px;height:5px;border-radius:50%;background:#C9A227}}
+@media(max-width:768px){{
+html,body{{height:auto;overflow-x:hidden;overflow-y:auto}}
+body{{-webkit-text-size-adjust:100%}}
+button,a{{touch-action:manipulation}}
+#stage{{position:static;width:100%;height:auto;min-height:100dvh;transform:none!important}}
+header{{height:auto;flex-wrap:wrap;gap:10px;padding:12px 16px}}
+header .back{{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:14px}}
+.seal{{width:38px;height:38px;font-size:20px}}
+h1{{font-size:20px;line-height:1.4;flex:1 1 200px}}
+header .meta{{margin-left:0;width:100%;font-size:14px}}
+main{{display:flex;flex-direction:column}}
+nav{{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px;gap:8px;border-right:0;border-bottom:1px solid rgba(120,100,70,.18)}}
+.ch{{flex:none;min-width:176px;min-height:60px;padding:12px}}
+.cno{{font-size:26px}}.cname{{font-size:16px}}.cnum{{font-size:13px}}
+section.panel{{padding:18px 16px 22px;overflow:visible}}
+.phead{{flex-wrap:wrap;gap:10px}}
+.ptitle h2{{font-size:28px}}
+.pact{{flex-wrap:wrap}}
+.unit{{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;font-size:15px}}
+.pnote{{font-size:13.5px}}
+.psub{{font-size:15.5px;line-height:1.7}}
+.grid,.keypts,.tips{{grid-template-columns:1fr}}
+.ls{{min-height:68px;padding:16px}}
+.lt{{font-size:18px}}.lgo{{font-size:13px}}
+.keypts li{{font-size:15px}}
+.tip span{{font-size:14.5px}}
+footer{{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5px}}
+}}
 </style></head><body>
 <div id="stage">
   <header><a class="back" href="shelf.html" target="_blank" rel="noopener">← 课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
@@ -132,7 +160,7 @@ footer .dot{{width:5px;height:5px;border-radius:50%;background:#C9A227}}
 </div>
 <script>
 var W=1920,H=1080,stage=document.getElementById('stage');
-function fit(){{var s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate('+((innerWidth-W*s)/2)+'px,'+((innerHeight-H*s)/2)+'px) scale('+s+')';}}
+function fit(){{if(innerWidth<=768){{stage.style.transform='none';return;}}var s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate('+((innerWidth-W*s)/2)+'px,'+((innerHeight-H*s)/2)+'px) scale('+s+')';}}
 addEventListener('resize',fit);fit();
 var chs=[].slice.call(document.querySelectorAll('.ch')),ps=[].slice.call(document.querySelectorAll('.panel'));
 function go(i){{i=Math.max(0,Math.min(chs.length-1,i));chs.forEach(function(b,k){{b.classList.toggle('on',k===i)}});ps.forEach(function(p,k){{p.classList.toggle('on',k===i)}});}}

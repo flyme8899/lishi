@@ -61,6 +61,9 @@
     function view(svg, baseW){
       var r = svg.getBoundingClientRect();
       var W = baseW || 1800;
+      /* 手机：坐标宽随实宽收缩，图内文字不被压到不可读（桌面不变） */
+      if (window.innerWidth <= 768 && r.width > 40)
+        W = Math.max(520, Math.min(680, Math.round(r.width * 1.55)));
       var H = (r.width > 40 && r.height > 40) ? Math.round(W * r.height / r.width) : Math.round(W * 0.4);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.textContent = '';
@@ -292,7 +295,7 @@
       var cvs = document.getElementById('canvas');
       if (!cvs) return;
       var box = cvs.getBoundingClientRect();
-      var sc = box.width / 1920;
+      var sc = box.width / (cvs.offsetWidth || 1920);
       if (!(sc > 0)) sc = 1;
       var list = $$('.page.on .rad', cvs);
       var datas = [];
