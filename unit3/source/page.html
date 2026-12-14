@@ -387,6 +387,8 @@
   .qin-new{animation:qinIn .45s ease-out both;}
   @keyframes qinFront{0%{stroke-dashoffset:48;opacity:1;}72%{opacity:.82;}100%{stroke-dashoffset:0;opacity:0;}}
   .qin-front{animation:qinFront 1.2s ease-out both;}
+  .war-fx{pointer-events:none;}
+  @media (prefers-reduced-motion:reduce){.qin-new,.qin-front{animation:none;}}
   .measure-tip{flex:none;margin:0 14px 12px;padding:7px 10px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.5;color:var(--ink-2);background:rgba(242,229,201,.35);border-radius:4px;}
   .m-card{justify-content:center;}
   .m-card p.eff{margin-top:5px;font-size:10px;line-height:1.4;color:var(--jade);}
@@ -1240,6 +1242,11 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
   ];
   var QIN_PTS=[[104.2,32.0],[104.5,35.0],[105.8,38.0],[108.5,40.0],[110.8,40.0],[110.8,37.2],[110.8,35.2],[110.2,33.8],[110.0,31.5],[107.0,29.8],[105.0,30.8]];
   var P2={done:0,inst:'emperor',tab:0};
+  /* 出兵进攻特效状态：dir=1 进军并入，dir=-1 上一步收回 */
+  var warFx=null,warFxRaf=null,warFxToken=0;
+  var WAR_REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function warFxStart(idx,dir){ if(WAR_REDUCED||idx<0||idx>5){warFx=null;return;} warFx={idx:idx,dir:dir,t0:performance.now()}; }
+  function warFxClear(){ warFx=null; warFxToken++; if(warFxRaf){cancelAnimationFrame(warFxRaf);warFxRaf=null;} }
   function drawWar(){
     var S=$('#war-svg'); if(!S) return;
     var W=1000,H=700,b=[104,28,123,43],pad=22;
@@ -1274,6 +1281,12 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
       txt(g0,X(111.8),Y(29.2),'长江','map-label small',{'text-anchor':'middle'});
     }
     var done=P2.done;
+    var fx=null;
+    if(warFx&&!WAR_REDUCED){
+      var fxDur=warFx.dir>0?1750:1150;
+      if(performance.now()-warFx.t0<fxDur&&((warFx.dir>0&&warFx.idx===done-1)||(warFx.dir<0&&warFx.idx===done))) fx=warFx;
+      else if(performance.now()-warFx.t0>=fxDur) warFx=null;
+    }
     // 未灭六国：先铺底，边界逐次重绘
     WAR.forEach(function(w,k){
       if(k<done) return;
@@ -1287,12 +1300,13 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     var qinRegions=[{pts:QIN_PTS,core:true}].concat(WAR.slice(0,done));
     qinRegions.forEach(function(r,i){
       var isNew=(!r.core && i===qinRegions.length-1);
-      var qp=el('path',{d:pathOf(r.pts),fill:r.core?'#8E3124':'#9A3A28','fill-opacity':r.core?.70:.64,
-        stroke:'#5E1D15','stroke-width':r.core?2.2:1.2,'stroke-opacity':.8,'stroke-linejoin':'round'},S);
-      if(isNew) qp.setAttribute('class','qin-new');
+      var fxTint=!!(fx&&fx.dir>0&&isNew); // 进军特效期间先保持原色，红色由扫入层推进
+      var qp=el('path',{d:pathOf(r.pts),fill:fxTint?(r.tint||'#EDE1CB'):(r.core?'#8E3124':'#9A3A28'),'fill-opacity':fxTint?.72:(r.core?.70:.64),
+        stroke:fxTint?'#A8402D':'#5E1D15','stroke-width':(r.core||fxTint)?2.2:1.2,'stroke-opacity':.8,'stroke-linejoin':'round'},S);
+      if(isNew&&!fx) qp.setAttribute('class','qin-new');
     });
     // 最新并入区域的推进虚线
-    if(done>0){
+    if(done>0&&!fx){
       var last=WAR[done-1];
       el('path',{d:pathOf(last.pts),fill:'none',stroke:'#F4D9A6','stroke-width':2.4,'stroke-dasharray':'9 7','stroke-linecap':'round',class:'qin-front','pointer-events':'none'},S);
     }
@@ -1303,6 +1317,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     if(done===6) txt(S,X(108.71),Y(34.33)-26,'前221 统一','map-label white',{'text-anchor':'middle','font-size':'9.5px'});
     // 已并入地区的年份（不再显示国名）
     WAR.slice(0,done).forEach(function(w){
+      if(fx&&fx.dir>0&&w===WAR[fx.idx]) return; // 扫入完成后再落年份
       var c=w.labelAt;
       txt(S,X(c[0]),Y(c[1]),w.year,'map-label white',{'text-anchor':'middle','font-size':'10px',opacity:.95});
     });
@@ -1328,6 +1343,80 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
       txt(g,944,102,'N','svg-note',{'text-anchor':'middle','font-size':'9px','fill':'#5A4029'});
       txt(g,22,682,'真实地形沙盘 · 依教材战国形势图意绘 · 不画国界','svg-note',{'font-size':'9px','fill':'#5A4029',opacity:.86});
     })();
+    // 出兵进攻特效：咸阳出兵箭头 → 都城交战闪烁 → 红色扫入疆域（上一步反向收回）
+    if(fx){
+      var fw=WAR[fx.idx];
+      var capX2=X(fw.capAt[0]),capY2=Y(fw.capAt[1]);
+      var orgX=X(108.71),orgY=Y(34.33);
+      var adx=capX2-orgX,ady=capY2-orgY,adist=Math.hypot(adx,ady)||1;
+      var apx=-ady/adist,apy=adx/adist; if(apy>0){apx=-apx;apy=-apy;}
+      var bow=Math.min(90,adist*0.20);
+      var acx=(orgX+capX2)/2+apx*bow,acy=(orgY+capY2)/2+apy*bow;
+      var arrowD='M'+orgX.toFixed(1)+','+orgY.toFixed(1)+' Q'+acx.toFixed(1)+','+acy.toFixed(1)+' '+capX2.toFixed(1)+','+capY2.toFixed(1);
+      var maxR=0; fw.pts.forEach(function(p){var dd=Math.hypot(X(p[0])-capX2,Y(p[1])-capY2); if(dd>maxR)maxR=dd;}); maxR+=14;
+      var clip=el('clipPath',{id:'war-fx-clip'},defs);
+      var clipC=el('circle',{cx:capX2,cy:capY2,r:fx.dir>0?0:maxR},clip);
+      var fg=el('g',{class:'war-fx','pointer-events':'none'},S);
+      el('path',{d:pathOf(fw.pts),fill:'#9A3A28','fill-opacity':.64,stroke:'#5E1D15','stroke-width':1.2,'stroke-opacity':.8,'stroke-linejoin':'round','clip-path':'url(#war-fx-clip)'},fg);
+      var ring=el('circle',{cx:capX2,cy:capY2,r:0,fill:'none',stroke:'#F4D9A6','stroke-width':2.5,opacity:0},fg);
+      var casing=el('path',{d:arrowD,fill:'none',stroke:'#FFF3D6','stroke-width':10,'stroke-linecap':'round',opacity:.85},fg);
+      var arrow=el('path',{d:arrowD,fill:'none',stroke:'#A8402D','stroke-width':5.5,'stroke-linecap':'round'},fg);
+      var pulses=[0,1,2].map(function(){return el('circle',{r:4.2,fill:'#F4D9A6',stroke:'#A8402D','stroke-width':1.6,opacity:0},fg);});
+      var head=el('path',{d:'M0,-13 L8,7 L0,2 L-8,7 Z',fill:'#A8402D',stroke:'#FFF3D6','stroke-width':1.6,'stroke-linejoin':'round',opacity:0},fg);
+      var flashes=[0,1,2].map(function(i){return el('circle',{cx:capX2,cy:capY2,r:6,fill:'none',stroke:i?'#D97706':'#A8402D','stroke-width':3,opacity:0},fg);});
+      var burst=el('g',{opacity:0},fg);
+      for(var bi=0;bi<8;bi++){var ba=bi*Math.PI/4;
+        el('line',{x1:capX2+Math.cos(ba)*10,y1:capY2+Math.sin(ba)*10,x2:capX2+Math.cos(ba)*24,y2:capY2+Math.sin(ba)*24,stroke:'#D97706','stroke-width':3,'stroke-linecap':'round'},burst);}
+      var orgPulse=el('circle',{cx:orgX,cy:orgY,r:6,fill:'none',stroke:'#F4D9A6','stroke-width':2.5,opacity:0},fg);
+      var aLen=arrow.getTotalLength();
+      casing.style.strokeDasharray=aLen; arrow.style.strokeDasharray=aLen;
+      var token=++warFxToken;
+      if(warFxRaf) cancelAnimationFrame(warFxRaf);
+      var DUR=fx.dir>0?1750:1150;
+      function clamp01(v){return Math.max(0,Math.min(1,v));}
+      function easeIO(v){return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;}
+      function easeO(v){return 1-Math.pow(1-v,3);}
+      function frame(now){
+        if(token!==warFxToken) return;
+        var t=clamp01((now-fx.t0)/DUR);
+        var ap,sp,fp;
+        if(fx.dir>0){ ap=easeIO(clamp01(t/0.52)); sp=easeO(clamp01((t-0.55)/0.45)); fp=clamp01((t-0.48)/0.37); }
+        else { ap=1-easeIO(clamp01((t-0.15)/0.7)); sp=1-easeO(clamp01(t/0.6)); fp=clamp01(t/0.4); }
+        var off=aLen*(1-ap);
+        casing.style.strokeDashoffset=off; arrow.style.strokeDashoffset=off;
+        var fade=fx.dir>0?1-clamp01((t-0.82)/0.18):1-clamp01((t-0.75)/0.25);
+        casing.setAttribute('opacity',.85*fade); arrow.setAttribute('opacity',fade);
+        if(ap>0.02){
+          var tip=arrow.getPointAtLength(aLen*ap),tip2=arrow.getPointAtLength(Math.max(0,aLen*ap-2));
+          var ang=Math.atan2(tip.y-tip2.y,tip.x-tip2.x)*180/Math.PI+90;
+          var hs=fx.dir>0?Math.min(1,ap*3):fade;
+          head.setAttribute('transform','translate('+tip.x+','+tip.y+') rotate('+ang+') scale('+hs+')');
+          head.setAttribute('opacity',fade);
+        } else head.setAttribute('opacity',0);
+        pulses.forEach(function(c,i){
+          var pp=ap-0.14*(i+1);
+          if(pp>0&&ap<1){var pt=arrow.getPointAtLength(aLen*pp);
+            c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('opacity',.95*fade);}
+          else c.setAttribute('opacity',0);
+        });
+        orgPulse.setAttribute('r',6+16*clamp01(t/0.3));
+        orgPulse.setAttribute('opacity',.9*(1-clamp01(t/0.3))*fade);
+        flashes.forEach(function(c,i){
+          var lp=clamp01(fp*1.4-i*0.22);
+          c.setAttribute('r',6+34*easeO(lp));
+          c.setAttribute('opacity',(fp>0&&lp<1)?.85*(1-lp):0);
+        });
+        var bp=fx.dir>0?clamp01((t-0.48)/0.3):clamp01(t/0.35);
+        burst.setAttribute('opacity',(bp>0&&bp<1)?Math.sin(bp*Math.PI)*.95:0);
+        burst.setAttribute('transform','rotate('+(bp*28)+' '+capX2+' '+capY2+')');
+        clipC.setAttribute('r',maxR*sp);
+        ring.setAttribute('r',maxR*sp);
+        ring.setAttribute('opacity',(sp>0&&sp<1)?.75:0);
+        if(t<1){ warFxRaf=requestAnimationFrame(frame); }
+        else { warFx=null; warFxRaf=null; drawWar(); }
+      }
+      warFxRaf=requestAnimationFrame(frame);
+    }
     // 当前阶段
     if(done>0){
       var l=WAR[done-1];
@@ -1355,6 +1444,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     }
     warStop();
     P2.done++;
+    warFxStart(P2.done-1,1);
     warHint();
     drawWar();
   }
@@ -1364,7 +1454,11 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
     $('#war-hint').innerHTML=P2.done<6?'<b>'+l.year+' · 秦灭'+l.n+'</b> '+l.note+' 下一个：<b>'+WAR[P2.done].n+'</b>（'+WAR[P2.done].year+'）。':'<b>前221年，秦灭六国，完成统一。</b> '+l.note+' 建立秦朝，定都咸阳，嬴政称始皇帝。';
   }
   function warStep(d){
-    P2.done=Math.max(0,Math.min(6,P2.done+d)); warHint(); drawWar();
+    var before=P2.done;
+    P2.done=Math.max(0,Math.min(6,P2.done+d));
+    if(P2.done>before) warFxStart(P2.done-1,1);
+    else if(P2.done<before) warFxStart(P2.done,-1);
+    warHint(); drawWar();
   }
   var warTimer=null;
   function warStop(){ if(warTimer){clearInterval(warTimer);warTimer=null;var b=$('#war-play');if(b)b.textContent='▶ 推演播放';} }
@@ -1382,7 +1476,7 @@ GEO_BASEMAPS['eurasia'] = {"name":"亚欧大陆","bounds":[-15,-15,150,75],"size
       if(P2.done>=6) warStop();
     },2200);
   });
-  $('#p2-reset').addEventListener('click',function(){warStop();P2.done=0;warHint();drawWar();});
+  $('#p2-reset').addEventListener('click',function(){warStop();warFxClear();P2.done=0;warHint();drawWar();});
 
   var INST={
     emperor:['<b>皇帝：</b>国家最高统治者，总揽全国政治、军事、财政等一切大权；中央和地方官员都要服从皇帝。'],
