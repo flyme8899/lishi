@@ -42,14 +42,15 @@
      ============================================================ */
   var P2 = { t: 5, play: true, va: 8.0, vb: 6.5, dur: 14 };
 
-  function runner(ctx, x, y, color, dir) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(dir || 1, 1);
+  function runner(ctx, x, y, color, phase) {
+    var sw = Math.sin(phase || 0) * 11, sw2 = Math.sin((phase || 0) + Math.PI) * 11;
+    ctx.save(); ctx.translate(x, y + Math.abs(Math.sin(phase || 0)) * -2.5);
     ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, -8); ctx.stroke();          // 躯干
-    ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(-9, 4); ctx.stroke();           // 后腿
-    ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(9, 4); ctx.stroke();            // 前腿
-    ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(-10, -16); ctx.stroke();       // 后臂
-    ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(11, -20); ctx.stroke();        // 前臂
+    ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(2, -8); ctx.stroke();          // 躯干（前倾）
+    ctx.beginPath(); ctx.moveTo(2, -8); ctx.lineTo(sw2, 4); ctx.stroke();          // 后腿
+    ctx.beginPath(); ctx.moveTo(2, -8); ctx.lineTo(sw, 4); ctx.stroke();           // 前腿
+    ctx.beginPath(); ctx.moveTo(1, -26); ctx.lineTo(sw * 0.8, -15); ctx.stroke();  // 后臂
+    ctx.beginPath(); ctx.moveTo(1, -26); ctx.lineTo(sw2 * 0.8, -15); ctx.stroke(); // 前臂
     ctx.fillStyle = color; ctx.beginPath(); ctx.arc(0, -38, 8.2, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
@@ -100,8 +101,21 @@
     /* 两位运动员 */
     var sa = Math.min(100, P2.va * P2.t), sb = Math.min(100, P2.vb * P2.t);
     var xa = padL + sa / 100 * trackW, xb = padL + sb / 100 * trackW;
-    runner(ctx, xa, yA + 6, '#C0453A');
-    runner(ctx, xb, yB + 6, '#2C6DA6');
+    /* 频闪点：每 1 s 的位置，等距 = 匀速 */
+    [[P2.va, yA, '#C0453A'], [P2.vb, yB, '#2C6DA6']].forEach(function (row) {
+      for (var ft = 1; ft <= Math.floor(P2.t); ft++) {
+        var fs = row[0] * ft; if (fs > 100) break;
+        ctx.fillStyle = row[2]; ctx.globalAlpha = 0.38;
+        ctx.beginPath(); ctx.arc(padL + fs / 100 * trackW, row[1] + 34, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+    ctx.fillStyle = '#8397A1'; ctx.font = '500 12px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('圆点 = 每 1 s 的位置（频闪），间距相等 → 匀速', padL, yB + 72);
+    runner(ctx, xa, yA + 6, '#C0453A', sa * 0.55);
+    runner(ctx, xb, yB + 6, '#2C6DA6', sb * 0.55);
+    if (sa >= 100) chip(ctx, xa - 118, yA - 78, '甲到达终点 · 用时 12.5 s', '#B23A2C', '#fff', 14);
+    if (P2.t >= 13.9 && sb < 100) chip(ctx, xb - 130, yB - 78, '乙还差 ' + (100 - sb).toFixed(0) + ' m（需 15.4 s）', '#2C6DA6', '#fff', 14);
     ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.font = '700 15px ' + FONT;
     ctx.fillStyle = '#C0453A'; ctx.fillText('甲 ' + sa.toFixed(1) + ' m', xa, yA - 46);
     ctx.fillStyle = '#2C6DA6'; ctx.fillText('乙 ' + sb.toFixed(1) + ' m', xb, yB - 46);
@@ -166,6 +180,15 @@
       ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(sMax / v), Y(sMax)); ctx.stroke();
     }
     line(P2.va, '#C0453A'); line(P2.vb, '#2C6DA6');
+    /* 斜率三角形：Δs/Δt = v */
+    var triT = Math.min(Math.max(P2.t, 2), 10);
+    ctx.strokeStyle = 'rgba(192,69,58,.55)'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(X(triT), Y(0)); ctx.lineTo(X(triT), Y(P2.va * triT)); ctx.lineTo(X(0), Y(P2.va * triT));
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#C0453A'; ctx.font = '600 12.5px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('Δs=' + (P2.va * triT).toFixed(0) + ' m', X(triT) + 6, Y(P2.va * triT / 2));
+    ctx.fillText('Δt=' + triT.toFixed(1) + ' s', X(triT / 2) - 24, Y(0) - 12);
     /* 当前点 */
     [[P2.va, '#C0453A'], [P2.vb, '#2C6DA6']].forEach(function (p) {
       var t = Math.min(P2.t, sMax / p[0]);
@@ -186,7 +209,7 @@
   /* ============================================================
      P5 小孔成像
      ============================================================ */
-  var P5 = { u: 30, v: 20, h: 6 };
+  var P5 = { u: 30, v: 20, h: 6, shape: 'circle' };
 
   /* P5 改为三维实物模型（T3 场景 hole），此处只保留入口 */
   var p5api = null;
@@ -236,9 +259,16 @@
   ];
 
   var HOTSPOTS = [
-    { x: 86, y: 33, r: 46, t: '喜马拉雅山脉', s: '亚欧板块与印度洋板块碰撞挤压，地壳隆起形成世界最高的山脉。' },
-    { x: 35, y: 3, r: 44, t: '东非大裂谷', s: '非洲板块内部张裂，地壳下陷形成巨大的裂谷，未来可能成为新的海洋。' },
-    { x: -30, y: 2, r: 46, t: '大西洋中脊', s: '美洲板块与非洲板块张裂，岩浆上涌推动洋壳向两侧扩张，大西洋在变宽。' }
+    { x: 86, y: 33, r: 46, kind: 'collide', t: '喜马拉雅山脉（碰撞挤压）', s: '亚欧板块与印度洋板块碰撞挤压，地壳隆起形成世界最高的山脉，至今仍在缓慢升高。' },
+    { x: 35, y: 3, r: 44, kind: 'rift', t: '东非大裂谷（张裂）', s: '非洲板块内部张裂，地壳下陷形成巨大的裂谷，未来可能成为新的海洋。' },
+    { x: -30, y: 2, r: 46, kind: 'rift', t: '大西洋中脊（张裂扩张）', s: '美洲板块与非洲板块张裂，岩浆上涌推动洋壳向两侧扩张，大西洋在变宽。' },
+    { x: -72, y: -22, r: 44, kind: 'collide', t: '安第斯山脉（碰撞挤压）', s: '太平洋板块与美洲板块碰撞挤压（俯冲），隆起安第斯山脉，沿岸多火山地震。' },
+    { x: 142, y: 38, r: 44, kind: 'collide', t: '日本群岛（碰撞挤压）', s: '太平洋板块与亚欧板块碰撞挤压，日本多火山地震；我国东部也受其影响。' }
+  ];
+  /* 板块运动方向（示意箭头：起点经纬 → 方向） */
+  var PLATE_ARROWS = [
+    [78, -18, 0, -1, '印度洋板块向北'], [-158, 8, -1, 0.15, '太平洋板块向西'],
+    [-52, -18, -1, 0, ''], [22, -16, 0.8, -0.4, ''], [-104, 58, -0.5, -0.6, '']
   ];
 
   function drawP7() {
@@ -312,9 +342,9 @@
         ctx.strokeStyle = on ? '#fff' : '#B23A2C'; ctx.lineWidth = 3; ctx.stroke();
         ctx.fillStyle = on ? '#fff' : '#B23A2C'; ctx.font = '700 13px ' + NUM;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i + 1, x, y + 0.5);
-        /* 双向箭头 */
+        /* 双向箭头：碰撞向内、张裂向外 */
         ctx.strokeStyle = on ? '#B23A2C' : 'rgba(178,58,44,.8)'; ctx.lineWidth = 2.5;
-        if (i === 0) {
+        if (h.kind === 'collide') {
           [-1, 1].forEach(function (s) {
             ctx.beginPath(); ctx.moveTo(x + s * 26, y + 16); ctx.lineTo(x + s * 8, y + 4); ctx.stroke();
           });
@@ -326,8 +356,32 @@
           });
         }
       });
-      ctx.fillStyle = 'rgba(20,60,78,.7)'; ctx.font = '600 12.5px ' + FONT; ctx.textAlign = 'left';
-      ctx.fillText('● 数字为板块边界示例，点击查看', L + 6, B - 8);
+      /* 板块运动箭头 */
+      ctx.strokeStyle = 'rgba(14,110,126,.85)'; ctx.fillStyle = 'rgba(14,110,126,.85)'; ctx.lineWidth = 3;
+      PLATE_ARROWS.forEach(function (pa) {
+        var ax = X(pa[0]), ay = Y(pa[1]), len = 34;
+        var dx = pa[2], dy = pa[3], m = Math.sqrt(dx * dx + dy * dy);
+        var ex2 = ax + dx / m * len, ey2 = ay + dy / m * len;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex2, ey2); ctx.stroke();
+        var ang = Math.atan2(ey2 - ay, ex2 - ax);
+        ctx.beginPath();
+        ctx.moveTo(ex2, ey2);
+        ctx.lineTo(ex2 - 10 * Math.cos(ang - 0.45), ey2 - 10 * Math.sin(ang - 0.45));
+        ctx.lineTo(ex2 - 10 * Math.cos(ang + 0.45), ey2 - 10 * Math.sin(ang + 0.45));
+        ctx.closePath(); ctx.fill();
+        if (pa[4]) {
+          ctx.font = '600 12px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(pa[4], ax, ay + 20);
+        }
+      });
+      /* 图例 */
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; roundRect(ctx, L + 6, B - 58, 330, 50, 9); ctx.fill();
+      ctx.strokeStyle = 'rgba(120,160,175,.5)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.font = '600 12.5px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#B23A2C'; ctx.fillText('→← 碰撞挤压（山脉/海沟）', L + 16, B - 43);
+      ctx.fillStyle = '#0E6E7E'; ctx.fillText('←→ 张裂（裂谷/大洋中脊）', L + 176, B - 43);
+      ctx.fillStyle = 'rgba(20,60,78,.75)';
+      ctx.fillText('数字为边界示例，点击查看；箭头为板块运动方向', L + 16, B - 21);
     } else {
       /* 大陆漂移视图 */
       var tt = 1 - P7.t / 100;
@@ -357,6 +411,21 @@
         ctx.strokeText('泛 大 陆', X(-8), Y(30));
         ctx.fillStyle = 'rgba(28,74,94,.8)';
         ctx.fillText('泛 大 陆', X(-8), Y(30));
+      }
+      /* 各大陆漂移方向箭头（随时间推进显现） */
+      if (tt < 0.92) {
+        ctx.strokeStyle = 'rgba(14,110,126,.9)'; ctx.fillStyle = 'rgba(14,110,126,.9)'; ctx.lineWidth = 3;
+        [[-78, 34, -1, 0.1], [-52, -16, -1, -0.15], [112, -34, 0.8, 0.5], [66, 40, 0.5, 0.55]].forEach(function (pa) {
+          var ax = X(pa[0]), ay = Y(pa[1]), len = 36;
+          var m = Math.sqrt(pa[2] * pa[2] + pa[3] * pa[3]);
+          var ex2 = ax + pa[2] / m * len, ey2 = ay + pa[3] / m * len;
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ex2, ey2); ctx.stroke();
+          var ang = Math.atan2(ey2 - ay, ex2 - ax);
+          ctx.beginPath(); ctx.moveTo(ex2, ey2);
+          ctx.lineTo(ex2 - 10 * Math.cos(ang - 0.45), ey2 - 10 * Math.sin(ang - 0.45));
+          ctx.lineTo(ex2 - 10 * Math.cos(ang + 0.45), ey2 - 10 * Math.sin(ang + 0.45));
+          ctx.closePath(); ctx.fill();
+        });
       }
       /* 大西洋张开提示 */
       if (tt < 0.8) {
@@ -437,10 +506,10 @@
      页面绘制入口
      ============================================================ */
   var p1api = null, p3api = null, p4api = null, p6api = null, p7api = null;
-  var st1 = { ref: 0, playing: true };
+  var st1 = { ref: 0, play: true };
   var st3 = { play: true, speed: 1, view: 0 };
   var st4 = { day: 172, play: false };
-  var st6 = { mode: 0, ang: 180, play: true };
+  var st6 = { mode: 0, ang: 0, play: true, tilt: 5 };
   var raf2 = 0;
 
   /* --- P1 --- */
@@ -458,7 +527,7 @@
       var sl = $('#p2-t'); if (sl) sl.value = P2.t.toFixed(1);
       if ($('#p2-tv')) $('#p2-tv').textContent = P2.t.toFixed(1) + ' s';
     }
-    drawP2();
+    drawP2(); drawP2G();
     raf2 = requestAnimationFrame(loopP2);
   }
   window.drawP2 = function () {
@@ -490,7 +559,9 @@
     var txt = (m + 1) + ' 月 ' + dd + ' 日';
     var decTxt = Math.abs(dec) < 0.4 ? '直射赤道' : ('直射 ' + Math.abs(dec).toFixed(1) + '°' + (dec > 0 ? 'N' : 'S'));
     var season = day >= 80 && day < 172 ? '北半球春季' : day >= 172 && day < 266 ? '北半球夏季' : day >= 266 && day < 355 ? '北半球秋季' : '北半球冬季';
-    if ($('#p4-read')) $('#p4-read').textContent = txt + ' · ' + decTxt;
+    var cosH = Math.max(-1, Math.min(1, -Math.tan(39.9 * Math.PI / 180) * Math.tan(dec * Math.PI / 180)));
+    var dayLen = 2 * Math.acos(cosH) * 180 / Math.PI / 15;
+    if ($('#p4-read')) $('#p4-read').textContent = txt + ' · ' + decTxt + ' · ' + season + ' · 北京昼长约 ' + dayLen.toFixed(1) + ' h';
     $$('#p4-jq button').forEach(function (x) { x.classList.toggle('on', Math.abs(+x.dataset.v - day) < 1.2); });
     if ($('#p4-dayv')) $('#p4-dayv').textContent = (m + 1) + '.' + dd;
   }
@@ -502,14 +573,33 @@
     var box = b.parentNode;
     for (var i = 0; i < box.children.length; i++) box.children[i].classList.remove('on');
     b.classList.add('on');
+    if (b.getAttribute('data-shape')) {
+      P5.shape = b.getAttribute('data-shape');
+      if (p5api) p5api.setState(P5);
+      var names = { circle: '圆孔', triangle: '三角孔', square: '方孔' };
+      if ($('#p5-hint')) $('#p5-hint').textContent = '已换成' + names[P5.shape] + '：屏上仍是倒立的蜡烛像——像的形状由物体决定，与孔形无关';
+      return;
+    }
     if (p5api && p5api.view) p5api.view(+b.getAttribute('data-v'));
   });
 
   /* --- P5 --- */
-  window.drawP5 = function () { drawP5(); };
+  window.drawP5 = function () { drawP5(); refreshP5Read(); };
 
   /* --- P6 --- */
   window.drawP6 = function () {
+    st6.onReadout = function (r) {
+      if (!$('#p6') || !$('#p6').classList.contains('on')) return;
+      if ($('#p6-read')) $('#p6-read').textContent = (r.mode ? '月食' : '日食') + '：' + r.verdict;
+      if ($('#p6-hint')) $('#p6-hint').textContent = r.kind === 'miss'
+        ? '轨道倾角 ' + r.tilt + '° 时朔/望不在交点附近，影子错开——所以食不每月发生'
+        : r.kind === 'none' ? '月球绕地球运行，接近日地连线时才可能发生食'
+        : (r.mode ? '地球挡住太阳光，月球进入地影' : '月球挡住太阳光，月影落在地面');
+      if (st6.play && Math.abs(r.slider) <= 90) {
+        if ($('#p6-ang')) $('#p6-ang').value = Math.round(r.slider);
+        if ($('#p6-angv')) $('#p6-angv').textContent = Math.round(r.slider) + '°';
+      }
+    };
     if (!p6api) p6api = T3.mount('p6-cv', 'eclipse', st6);
     if (p6api) { p6api.setState(st6); T3.show('p6-cv'); }
   };
@@ -545,8 +635,8 @@
       });
     });
     $('#p1-play').addEventListener('click', function () {
-      st1.playing = !st1.playing;
-      this.textContent = st1.playing ? '暂停' : '继续';
+      st1.play = !st1.play;
+      this.textContent = st1.play ? '暂停' : '继续';
       if (p1api) p1api.setState(st1);
     });
 
@@ -558,7 +648,7 @@
     $('#p2-t').addEventListener('input', function () {
       P2.t = +this.value; P2.play = false; $('#p2-play').textContent = '继续';
       if ($('#p2-tv')) $('#p2-tv').textContent = P2.t.toFixed(1) + ' s';
-      drawP2();
+      drawP2(); drawP2G();
     });
 
     /* P3 */
@@ -577,15 +667,19 @@
       b.addEventListener('click', function () {
         $$('#p3-view button').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on'); st3.view = +b.dataset.v;
+        if ($('#p3-ccw')) $('#p3-ccw').classList.toggle('on', st3.view === 1);
         if (p3api) p3api.setState(st3);
       });
     });
     setInterval(function () {
       if (!p3api || !$('#p3') || !$('#p3').classList.contains('on')) return;
       var h = p3api.hour();
-      var hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
+      function fmt(x) {
+        x = ((x % 24) + 24) % 24;
+        return String(Math.floor(x)).padStart(2, '0') + ':' + String(Math.floor((x % 1) * 60)).padStart(2, '0');
+      }
       var day = h >= 6 && h < 18;
-      $('#p3-clock').textContent = '北京地方时 ' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + (day ? ' · 白天' : ' · 黑夜');
+      $('#p3-clock').textContent = '北京 ' + fmt(h) + (day ? ' 白天' : ' 黑夜') + ' · 伦敦 ' + fmt(h - 8) + ' · 东京 ' + fmt(h + 1);
     }, 260);
 
     /* P4 */
@@ -622,21 +716,23 @@
       b.addEventListener('click', function () {
         $$('#p6-mode button').forEach(function (x) { x.classList.remove('on'); });
         b.classList.add('on');
-        st6.mode = +b.dataset.v; st6.ang = st6.mode ? 0 : 180;
+        st6.mode = +b.dataset.v;
+        st6.ang = st6.mode ? 180 : 0; st6._fromSlider = true;
         $('#p6-ang').value = 0; $('#p6-angv').textContent = '0°';
         if (p6api) p6api.setState(st6);
-        $('#p6-read').textContent = st6.mode ? '月食：地球在太阳与月球之间' : '日食：月球在太阳与地球之间';
-        $('#p6-hint').textContent = st6.mode
-          ? '月球进入地球影子，本影内看到月全食'
-          : '月球挡住太阳光，影子里看到日食';
       });
     });
     $('#p6-ang').addEventListener('input', function () {
       var v = +this.value;
-      st6.ang = st6.mode ? v : 180 + v;
+      st6.ang = (st6.mode ? 180 : 0) + v; st6._fromSlider = true;
       st6.play = false; $('#p6-play').textContent = '继续';
       $('#p6-angv').textContent = v + '°';
-      if (p6api) p6api.setState({ mode: st6.mode, ang: st6.ang, play: false });
+      if (p6api) p6api.setState(st6);
+    });
+    $('#p6-tilt').addEventListener('input', function () {
+      st6.tilt = +this.value;
+      $('#p6-tiltv').textContent = st6.tilt + '°';
+      if (p6api) p6api.setState(st6);
     });
     $('#p6-play').addEventListener('click', function () {
       st6.play = !st6.play; this.textContent = st6.play ? '暂停' : '继续';
@@ -708,7 +804,47 @@
 
   function refreshP5Read() {
     var ih = P5.h * P5.v / P5.u;
-    if ($('#p5-read')) $('#p5-read').textContent = '物距 ' + P5.u + ' cm · 屏距 ' + P5.v + ' cm · 像高 ' + ih.toFixed(1) + ' cm';
+    if ($('#p5-read')) $('#p5-read').textContent = '物距 ' + P5.u + ' cm · 屏距 ' + P5.v + ' cm · 像高 ' + ih.toFixed(1) + ' cm · 放大率 ' + (P5.v / P5.u).toFixed(2);
+    drawP5Inset();
+  }
+  /* 2D 光路小图（侧视图）：物箭头 → 小孔 → 倒立像箭头 */
+  function drawP5Inset() {
+    var cv = $('#p5-inset'); if (!cv) return;
+    var ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    var axisY = H * 0.52, x0 = 34, x1 = W - 30;
+    var total = P5.u + P5.v;
+    var xAp = x0 + (x1 - x0) * P5.u / total;
+    var objH = 44, imgH = Math.min(58, objH * P5.v / P5.u);
+    ctx.strokeStyle = '#C9D8E0'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(10, axisY); ctx.lineTo(W - 10, axisY); ctx.stroke(); ctx.setLineDash([]);
+    /* 光线 */
+    ctx.strokeStyle = '#E89A1C'; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(x0, axisY - objH); ctx.lineTo(xAp, axisY); ctx.lineTo(x1, axisY + imgH);
+    ctx.moveTo(x0, axisY + objH * 0.35); ctx.lineTo(xAp, axisY); ctx.lineTo(x1, axisY - imgH * 0.35);
+    ctx.stroke();
+    /* 物箭头（上）与像箭头（倒立） */
+    function arrow(x, yTop, yBot, color) {
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x, yBot); ctx.lineTo(x, yTop); ctx.stroke();
+      var dir = yTop < yBot ? -1 : 1;
+      ctx.beginPath(); ctx.moveTo(x, yTop + dir * 2); ctx.lineTo(x - 5, yTop - dir * 9); ctx.lineTo(x + 5, yTop - dir * 9); ctx.closePath(); ctx.fill();
+    }
+    arrow(x0, axisY - objH, axisY + objH * 0.35, '#C0453A');
+    arrow(x1, axisY + imgH, axisY - imgH * 0.35, '#2C6DA6');
+    /* 小孔板 */
+    ctx.fillStyle = '#2E4A56';
+    ctx.fillRect(xAp - 2.5, axisY - 52, 5, 47);
+    ctx.fillRect(xAp - 2.5, axisY + 5, 5, 47);
+    ctx.font = '600 12.5px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#C0453A'; ctx.fillText('物 6 cm', x0 + 4, axisY - objH - 12);
+    ctx.fillStyle = '#31505e'; ctx.fillText('小孔', xAp, axisY - 62);
+    ctx.fillStyle = '#2C6DA6'; ctx.fillText('倒立像 ' + (P5.h * P5.v / P5.u).toFixed(1) + ' cm', x1 - 8, axisY + imgH + 14);
+    ctx.fillStyle = '#4B6472';
+    ctx.fillText('u=' + P5.u + ' cm', (x0 + xAp) / 2, H - 12);
+    ctx.fillText('v=' + P5.v + ' cm', (xAp + x1) / 2, H - 12);
+    ctx.fillText('光路侧视图', 52, 14);
   }
 })();
 </script>

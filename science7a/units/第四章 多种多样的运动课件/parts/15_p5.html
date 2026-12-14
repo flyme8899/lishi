@@ -24,13 +24,19 @@
                 <button data-v="1">正视光路</button>
                 <button data-v="2">看光屏</button>
               </div>
+              <div class="p5-views" style="left:auto;right:12px;">
+                <button data-shape="circle" class="on">圆孔</button>
+                <button data-shape="triangle">三角孔</button>
+                <button data-shape="square">方孔</button>
+              </div>
+              <canvas id="p5-inset" width="330" height="168" style="position:absolute;left:12px;bottom:12px;width:330px;height:168px;z-index:3;background:rgba(255,255,255,.92);border:1px solid rgba(20,90,105,.18);border-radius:10px;box-shadow:0 2px 8px rgba(15,52,66,.10);"></canvas>
             </div>
             <div class="ctrl" style="height:72px;">
               <div class="slider"><span>物距 u</span><input type="range" id="p5-u" min="15" max="45" step="1" value="30"><span class="val" id="p5-uv">30 cm</span></div>
               <div class="slider"><span>屏距 v</span><input type="range" id="p5-v" min="8" max="40" step="1" value="20"><span class="val" id="p5-vv">20 cm</span></div>
-              <div class="hint">像高与物高之比＝屏距与物距之比</div>
+              <div class="hint" id="p5-hint">像高与物高之比＝屏距与物距之比</div>
             </div>
-            <div class="foot">蜡烛高 6 cm，小孔为圆形；可直接拖动蜡烛或光屏沿导轨移动，拖动空白处转视角，滚轮缩放。</div>
+            <div class="foot">蜡烛高 6 cm；可拖动蜡烛、小孔板或光屏沿导轨移动，拖动空白处转视角，滚轮缩放。换孔形后像的形状不变——像由物体决定。</div>
           </div>
           <div class="grid" style="grid-template-rows:auto 1fr auto;gap:14px;">
             <div class="card">
