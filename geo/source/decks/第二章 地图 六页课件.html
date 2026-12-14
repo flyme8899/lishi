@@ -606,8 +606,18 @@ body.nokp .kp{display:none;}
 /* 等高线 3D */
 #ct-view{position:relative}
 .ct3d{position:absolute;inset:0;display:none;border-radius:12px;overflow:hidden;background:#F4FAFD;}
-.ct3d.on{display:block;}
-.ct3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;}
+.ct3d.on{display:flex;}
+.ct3d-main{position:relative;flex:1.35;min-width:0;}
+.ct3d-side{position:relative;flex:1;min-width:0;border-left:1px solid #DCE9F0;background:#FCF9F2;}
+.ct3d-side canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.ct3d-side .side-cap{position:absolute;left:10px;top:8px;z-index:2;font-size:11.5px;font-weight:700;color:#5C7280;
+  background:rgba(255,255,255,.88);border:1px solid #E4EFF5;border-radius:7px;padding:3px 8px;pointer-events:none;}
+.ct3d canvas#ct3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;}
+.ct-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ct-ctl .wl{display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:5px 10px;font-size:12px;color:var(--ink2);white-space:nowrap;}
+.ct-ctl input[type=range]{width:110px;accent-color:#2E7FA8;}
+.ct-ctl .wl b{color:#2E7FA8;min-width:52px;}
 .ct3d-info{position:absolute;left:10px;right:10px;bottom:8px;font-size:11.5px;color:#3B5561;
   background:rgba(255,255,255,.88);border:1px solid #E4EFF5;border-radius:8px;padding:5px 9px;}
 
@@ -812,10 +822,18 @@ body.nokp .kp{display:none;}
         <span class="mark"></span><h2>等高线地形图</h2>
         <span class="desc">同一条线上的点，海拔相同</span>
         <div class="acts">
-          <div class="seg" id="ct-btns">
-            <button data-c="line" class="on">等高线</button>
-            <button data-c="color">分层设色</button>
-            <button data-c="3d">立体示意</button>
+          <div class="ct-ctl">
+            <div class="seg" id="ct-btns">
+              <button data-c="line" class="on">等高线</button>
+              <button data-c="color">分层设色</button>
+              <button data-c="3d">立体示意</button>
+            </div>
+            <div class="seg" id="ct-int" title="等高距">
+              <button data-v="50">50m</button>
+              <button data-v="100" class="on">等高距100m</button>
+              <button data-v="200">200m</button>
+            </div>
+            <label class="wl">水位<input type="range" id="ct-water" min="290" max="1100" step="10" value="290"><b id="ct-water-v">290 米</b></label>
           </div>
         </div>
       </div>
@@ -823,10 +841,15 @@ body.nokp .kp{display:none;}
         <section class="card">
           <div class="card-h"><span class="tag blue">判读</span><h3>五个部位，各有各的样子<small>点部位名称，图上去定位</small></h3></div>
           <div class="view" id="ct-view"><canvas id="ct-cv"></canvas>
-            <div class="ct3d" id="ct-3d"><canvas id="ct3d-cv"></canvas>
-              <div class="ct3d-info" id="ct3d-info">拖动旋转 · 滚轮缩放 · 点击地形测海拔</div>
+            <div class="ct3d" id="ct-3d">
+              <div class="ct3d-main"><canvas id="ct3d-cv"></canvas>
+                <div class="ct3d-info" id="ct3d-info">拖动旋转 · 滚轮缩放 · 点击地形测海拔</div>
+              </div>
+              <div class="ct3d-side"><canvas id="ct-flat-cv"></canvas>
+                <div class="side-cap">平面等高线图 · 与立体同步</div>
+              </div>
             </div>
-            <div class="v-badge" id="ct-badge">等高距 100 米 · 山峰 1200 米</div></div>
+            <div class="v-badge" id="ct-badge">黄山真实地形 · 等高距 100 米 · 山峰 1803 米</div></div>
         </section>
         <div class="right">
           <section class="card">
@@ -4787,6 +4810,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   var H = null, scn, cam, rnd, mesh, group, raf = 0, on = false, ready = false;
   var theta = -0.62, phi = 1.03, R = 2.95, tgt = new THREE.Vector3(0, 0.16, 0);
   var drag = null, pts = [], info, cv, labelSprites = [];
+  var interval = 100, water = HMIN, contourLine = null, waterMesh = null;
+  CT3.state = { interval: interval, water: water };
 
   function dec() {
     var s = atob(B64), n = s.length / 2, a = new Int16Array(n);
@@ -4820,7 +4845,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function contourGeom() {
     var levels = [];
-    for (var v = 400; v <= 1600; v += 200) levels.push(v);
+    for (var v = Math.ceil((HMIN + 1) / interval) * interval; v <= HMAX; v += interval) levels.push(v);
     var pos = [], cols = [];
     for (var li = 0; li < levels.length; li++) {
       var L = levels[li], y = wy(L) + 0.0035;
@@ -4894,8 +4919,24 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       }
     }
     ni = gi; nj = gj; minv = gv;
+    /* 山脊：沿一方向为局部最高（脊线）、海拔中高、离峰有距的点 */
+    var ri = mi, rj = mj, rbest = -1e9;
+    for (var j5 = 3; j5 < N - 3; j5 += 2) for (var i5 = 3; i5 < N - 3; i5 += 2) {
+      var d5 = Math.hypot(i5 - mi, j5 - mj);
+      if (d5 < 14 || d5 > 58) continue;
+      var v5 = H[j5 * N + i5];
+      if (v5 < 850 || v5 > 1450) continue;
+      var crestX = v5 >= H[j5 * N + i5 - 2] && v5 >= H[j5 * N + i5 + 2];
+      var crestY = v5 >= H[(j5 - 2) * N + i5] && v5 >= H[(j5 + 2) * N + i5];
+      if (!crestX && !crestY) continue;
+      var drop = (2 * v5 - H[j5 * N + i5 - 3] - H[j5 * N + i5 + 3])
+               + (2 * v5 - H[(j5 - 3) * N + i5] - H[(j5 + 3) * N + i5]);
+      var score = drop + v5 * 0.05 - Math.abs(d5 - 34);
+      if (score > rbest) { rbest = score; ri = i5; rj = j5; }
+    }
     return {
       peak: [wx(mi), wz(mj), wy(maxv)],
+      ridge: [wx(ri), wz(rj), wy(H[rj * N + ri])],
       saddle: [wx(li), wz(lj), wy(low)],
       valley: [wx(ni), wz(nj), wy(minv)],
       cliff: [wx(ci), wz(cj), wy(H[cj * N + ci])]
@@ -4939,17 +4980,54 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       });
       group.add(mesh);
       ready = true;
+    }, undefined, function () {
+      /* GLB 加载失败：用同一 DEM 高度场程序化建地形（顶点色）兜底 */
+      var seg = 128, pos = [], col = [], idx = [];
+      var ramp = [[290,[196,218,178]],[700,[150,192,128]],[1050,[206,196,138]],[1400,[196,158,116]],[1803,[238,238,234]]];
+      function rc(h) {
+        for (var q = 0; q < ramp.length - 1; q++) {
+          if (h <= ramp[q + 1][0]) {
+            var t = (h - ramp[q][0]) / (ramp[q + 1][0] - ramp[q][0]);
+            return [0,1,2].map(function (k) { return (ramp[q][1][k] + (ramp[q+1][1][k]-ramp[q][1][k]) * t) / 255; });
+          }
+        }
+        return [0.93, 0.93, 0.92];
+      }
+      for (var j = 0; j <= seg; j++) for (var i = 0; i <= seg; i++) {
+        var h = H[Math.round(j / seg * (N - 1)) * N + Math.round(i / seg * (N - 1))];
+        pos.push(wx(i / seg * (N - 1)), wy(h), wz(j / seg * (N - 1)));
+        var c = rc(h); col.push(c[0], c[1], c[2]);
+      }
+      for (var j2 = 0; j2 < seg; j2++) for (var i2 = 0; i2 < seg; i2++) {
+        var a = j2 * (seg + 1) + i2, b = a + 1, c2 = a + seg + 1, d = c2 + 1;
+        idx.push(a, c2, b, b, c2, d);
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      geo.setIndex(idx); geo.computeVertexNormals();
+      mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
+      group.add(mesh);
+      ready = true;
     });
 
-    var cl = new THREE.LineSegments(
+    contourLine = new THREE.LineSegments(
       contourGeom(),
       new THREE.LineBasicMaterial({ color: 0xF6FBF2, transparent: true, opacity: .52 })
     );
-    group.add(cl);
+    group.add(contourLine);
+    waterMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.02, 2.02),
+      new THREE.MeshStandardMaterial({ color: 0x3E8FB8, transparent: true, opacity: 0.72, roughness: 0.25 })
+    );
+    waterMesh.rotation.x = -Math.PI / 2;
+    waterMesh.position.y = wy(water);
+    waterMesh.visible = water > HMIN + 5;
+    group.add(waterMesh);
 
     var parts = findParts();
-    var markCol = { peak: '#C9402C', saddle: '#C08A3E', valley: '#2E7FA8', cliff: '#7A4F14' };
-    var markTxt = { peak: '山峰', saddle: '鞍部', valley: '山谷', cliff: '陡崖' };
+    var markCol = { peak: '#C9402C', ridge: '#B26A1E', saddle: '#C08A3E', valley: '#2E7FA8', cliff: '#7A4F14' };
+    var markTxt = { peak: '山峰', ridge: '山脊', saddle: '鞍部', valley: '山谷', cliff: '陡崖' };
     Object.keys(parts).forEach(function (k) {
       var p = parts[k];
       var sp = label(markTxt[k], '#FFFFFF', markCol[k]);
@@ -5015,7 +5093,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function updateInfo() {
     if (!info) return;
-    if (!pts.length) { info.textContent = '等高距 100 米 · 拖动旋转 · 滚轮缩放 · 点击地形测海拔'; return; }
+    if (!pts.length) { info.textContent = '等高距 ' + interval + ' 米 · 水位 ' + water + ' 米 · 拖动旋转 · 点击地形测海拔'; return; }
     if (pts.length === 1) info.textContent = '① 海拔 ' + pts[0].m + ' 米　再点一处作比较';
     else {
       var d = Math.abs(pts[0].m - pts[1].m);
@@ -5063,6 +5141,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   };
   CT3.parts = function () { return findParts(); };
 
+  CT3.setInterval = function (v) {
+    interval = v; CT3.state.interval = v;
+    if (contourLine) {
+      contourLine.geometry.dispose();
+      contourLine.geometry = contourGeom();
+    }
+    updateInfo();
+  };
+  CT3.setWater = function (v) {
+    water = v; CT3.state.water = v;
+    if (waterMesh) {
+      waterMesh.position.y = wy(water);
+      waterMesh.visible = water > HMIN + 5;
+    }
+  };
   CT3.on = function () {
     var box = document.getElementById('ct-3d');
     if (box) box.classList.add('on');
@@ -5641,30 +5734,40 @@ var MAP = (function () {
     g.fillStyle = '#FCF9F2';
     g.fillRect(0, 0, w, h);
     var N = 161;
-    if (mode === 'color') {
-      var HM = window.CT3 && CT3.H;
-      if (HM) {
-        var tmp = document.createElement('canvas');
-        tmp.width = N; tmp.height = N;
-        var ic = tmp.getContext('2d'), id = ic.createImageData(N, N);
-        for (var jj = 0; jj < N; jj++) {
-          for (var ii = 0; ii < N; ii++) {
-            var c = colorOf(HM[jj * N + ii]);
-            var p4 = (jj * N + ii) * 4;
+    var interval = (window.CT3 && CT3.state) ? CT3.state.interval : 100;
+    var waterLv = (window.CT3 && CT3.state) ? CT3.state.water : 290;
+    var HM = window.CT3 && CT3.H;
+    if (HM && (mode === 'color' || waterLv > 295)) {
+      var tmp = document.createElement('canvas');
+      tmp.width = N; tmp.height = N;
+      var ic = tmp.getContext('2d'), id = ic.createImageData(N, N);
+      for (var jj = 0; jj < N; jj++) {
+        for (var ii = 0; ii < N; ii++) {
+          var hv = HM[jj * N + ii];
+          var c = colorOf(hv);
+          var p4 = (jj * N + ii) * 4;
+          if (hv < waterLv) { /* 水位以下淹没 */
+            id.data[p4] = 62; id.data[p4 + 1] = 143; id.data[p4 + 2] = 184;
+            id.data[p4 + 3] = mode === 'color' ? 255 : 150;
+          } else if (mode === 'color') {
             id.data[p4] = c[0]; id.data[p4 + 1] = c[1]; id.data[p4 + 2] = c[2]; id.data[p4 + 3] = 255;
+          } else {
+            id.data[p4 + 3] = 0;
           }
         }
-        ic.putImageData(id, 0, 0);
-        g.imageSmoothingEnabled = true;
-        g.drawImage(tmp, ox, oy, S, S);
       }
+      ic.putImageData(id, 0, 0);
+      g.imageSmoothingEnabled = true;
+      g.drawImage(tmp, ox, oy, S, S);
     }
     var levels = [];
-    for (var lv = 400; lv <= 1600; lv += 200) levels.push(lv);
-    g.lineWidth = 1.05;
-    g.strokeStyle = mode === 'color' ? 'rgba(92,66,40,.80)' : '#B08A5E';
+    for (var lv = Math.ceil(291 / interval) * interval; lv <= 1800; lv += interval) levels.push(lv);
+    if (waterLv > 295) levels.push(waterLv); /* 岸线 */
     g.lineCap = 'round';
     levels.forEach(function (L) {
+      var shore = waterLv > 295 && L === waterLv;
+      g.lineWidth = shore ? 2 : (L % 500 === 0 ? 1.5 : 1.0);
+      g.strokeStyle = shore ? '#2E7FA8' : (mode === 'color' ? 'rgba(92,66,40,.80)' : '#B08A5E');
       var segs = [];
       for (var j = 0; j < N - 1; j++) {
         for (var i = 0; i < N - 1; i++) {
@@ -5696,35 +5799,49 @@ var MAP = (function () {
         var k = Math.floor(segs.length * 0.42);
         var px2 = ox + S * segs[k][0][0] / (N - 1), py2 = oy + S * segs[k][0][1] / (N - 1);
         g.font = '600 10px ' + F; g.fillStyle = '#8A5A2A'; g.textAlign = 'center';
-        if (L % 400 === 0) g.fillText(L + 'm', px2, py2 - 3);
+        if (!shore && L % 500 === 0) g.fillText(L + 'm', px2, py2 - 3);
       }
     });
     var parts = window.CT3 ? CT3.parts() : null;
     if (parts) {
-      var cols = { peak: '#C9402C', saddle: '#C08A3E', valley: '#2E7FA8', cliff: '#7A4F14' };
-      var names = { peak: '山峰', saddle: '鞍部', valley: '山谷', cliff: '陡崖' };
+      var cols = { peak: '#C9402C', ridge: '#B26A1E', saddle: '#C08A3E', valley: '#2E7FA8', cliff: '#7A4F14' };
+      var names = { peak: '山峰', ridge: '山脊', saddle: '鞍部', valley: '山谷', cliff: '陡崖' };
       Object.keys(parts).forEach(function (k2) {
         var p3 = parts[k2];
         var X = ox + S * ((p3[0] + 1) / 2), Y = oy + S * ((1 - p3[1]) / 2);
         g.beginPath(); g.arc(X, Y, 3.4, 0, 6.2832);
         g.fillStyle = cols[k2]; g.fill();
         g.strokeStyle = '#fff'; g.lineWidth = 1.2; g.stroke();
+        g.font = '700 11px ' + F; g.textAlign = 'left';
+        var tw3 = g.measureText(names[k2]).width;
+        var lx3 = Math.min(X + 8, ox + S - tw3 - 12), ly3 = Math.max(Y - 16, oy + 4);
+        rr(g, lx3, ly3, tw3 + 10, 17, 5);
+        g.fillStyle = 'rgba(255,255,255,.9)'; g.fill();
+        g.fillStyle = cols[k2];
+        g.fillText(names[k2], lx3 + 5, ly3 + 12.5);
         if (PART === k2) {
           g.beginPath(); g.arc(X, Y, 15, 0, 6.2832);
           g.strokeStyle = cols[k2]; g.lineWidth = 2.2; g.stroke();
-          g.font = '700 12px ' + F; g.fillStyle = cols[k2]; g.textAlign = 'left';
-          g.fillText(names[k2], X + 19, Y + 4);
         }
       });
     }
   }
 
   var CT = 'line', PART = '', PTS = [];
+  function drawFlatSync() {
+    var cv = document.getElementById('ct-flat-cv'); if (!cv) return;
+    var o = ctxOf(cv);
+    drawRealCt(o.g, o.w, o.h, 'color');
+  }
   function drawCt() {
     var badge0 = document.getElementById('ct-badge');
+    if (badge0 && window.CT3 && CT3.state) {
+      badge0.textContent = '黄山真实地形 · 等高距 ' + CT3.state.interval + ' 米 · 水位 ' + CT3.state.water + ' 米 · 山峰 1803 米';
+    }
     if (CT === '3d') {
       if (badge0) badge0.style.display = 'none';
       if (window.CT3) CT3.on();
+      requestAnimationFrame(drawFlatSync);
       return;
     }
     if (window.CT3) CT3.off();
@@ -5780,19 +5897,22 @@ var MAP = (function () {
       text(g, msg, bx0, hh + 24, 11.5, '#A2413A', true, 'left');
     }
     var badge = document.getElementById('ct-badge');
-    if (badge) badge.style.display = 'none';
+    if (badge) badge.style.display = '';
   }
 
   /* ================= p5 剖面 ================= */
   var PLY = .66;
+  function pfGeom(w, h) {
+    var S = Math.min(w * .96, h * .965);
+    return { S: S, ox: (w - S) / 2, oy: (h - S) / 2 };
+  }
   function drawPf(init) {
     var cv = document.getElementById('pf-cv'); if (!cv) return;
     var o = ctxOf(cv), g = o.g, w = o.w, h = o.h;
-    drawTerrain(g, w, h, 'line');
-    g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(0, 0, w, h);
-    drawTerrain(g, w, h, 'line');
+    drawRealCt(g, w, h, 'line'); /* 与等高线页同一黄山 DEM */
+    var pg = pfGeom(w, h);
     /* 剖面线 */
-    var y = PLY * h, x0 = w * .06, x1 = w * .94;
+    var y = pg.oy + PLY * pg.S, x0 = pg.ox + pg.S * .06, x1 = pg.ox + pg.S * .94;
     g.strokeStyle = '#C9402C'; g.lineWidth = 2.4; g.setLineDash([8, 5]);
     g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
     g.setLineDash([]);
@@ -5802,7 +5922,7 @@ var MAP = (function () {
       g.font = '700 12px ' + F; g.fillStyle = '#C9402C'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(p[1], p[0], y + .5);
     });
-    text(g, '剖面线 A—B（拖动可平移）', w * .5, y - 14, 11.5, '#A2413A', true, 'center');
+    text(g, '剖面线 A—B（拖动可平移）', pg.ox + pg.S * .5, y - 14, 11.5, '#A2413A', true, 'center');
     /* 小剖面 */
     drawPfc();
   }
@@ -5812,12 +5932,12 @@ var MAP = (function () {
     g.fillStyle = '#FBFDFE'; g.fillRect(0, 0, w, h);
     var padL = 30, padR = 10, padT = 12, padB = 20;
     var iw = w - padL - padR, ih = h - padT - padB;
-    var maxH = 1350;
+    var maxH = 1900;
     /* 轴 */
     g.strokeStyle = '#C9D8E0'; g.lineWidth = 1;
     g.beginPath(); g.moveTo(padL, padT); g.lineTo(padL, padT + ih); g.lineTo(padL + iw, padT + ih); g.stroke();
     g.font = '500 9.5px ' + F; g.fillStyle = '#8298A2'; g.textAlign = 'right';
-    [0, 500, 1000].forEach(function (v) {
+    [0, 500, 1000, 1500].forEach(function (v) {
       var yy = padT + ih - ih * v / maxH;
       g.fillText(v, padL - 4, yy + 3);
       g.strokeStyle = '#EDF3F6'; g.beginPath(); g.moveTo(padL, yy); g.lineTo(padL + iw, yy); g.stroke();
@@ -5826,7 +5946,7 @@ var MAP = (function () {
     var pts = [], N = 200, raw = [];
     for (var i = 0; i <= N; i++) {
       var x = .06 + .88 * i / N;
-      raw.push(hs(x, PLY));
+      raw.push(window.CT3 ? CT3.hAt(x, 1 - PLY) : hs(x, PLY));
     }
     raw = raw.map(function (v, i, a) {
       var p0 = a[Math.max(0, i - 1)], p1 = a[Math.min(a.length - 1, i + 1)];
@@ -5844,6 +5964,18 @@ var MAP = (function () {
     g.beginPath();
     pts.forEach(function (p, i) { if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); });
     g.strokeStyle = '#8A6A4A'; g.lineWidth = 1.8; g.stroke();
+    /* 与等高线交点：找点步骤可视化 */
+    var iv = (window.CT3 && CT3.state) ? CT3.state.interval : 100;
+    g.fillStyle = '#C9402C';
+    for (var i3 = 1; i3 <= N; i3++) {
+      var lo = Math.min(raw[i3 - 1], raw[i3]), hi = Math.max(raw[i3 - 1], raw[i3]);
+      for (var lv2 = Math.ceil(lo / iv) * iv; lv2 <= hi; lv2 += iv) {
+        var tt = (lv2 - raw[i3 - 1]) / ((raw[i3] - raw[i3 - 1]) || 1);
+        var cx3 = padL + iw * (i3 - 1 + tt) / N;
+        var cy3 = padT + ih - ih * lv2 / maxH;
+        g.beginPath(); g.arc(cx3, cy3, 2.6, 0, 6.2832); g.fill();
+      }
+    }
     g.font = '500 9.5px ' + F; g.fillStyle = '#8298A2'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
     g.fillText('A', padL, h - 6); g.fillText('B', padL + iw, h - 6);
     g.textAlign = 'right'; g.fillStyle = '#8298A2';
@@ -5939,7 +6071,7 @@ var MAP = (function () {
         if (PTS.length >= 2) PTS = [];
         PART = '';
         document.querySelectorAll('#ct-parts li').forEach(function (x) { x.classList.remove('on'); });
-        PTS.push({ x: X, y: Y, m: Math.round(window.CT3 ? CT3.hAt(X, Y) : hs(X, Y)) });
+        PTS.push({ x: X, y: Y, m: Math.round(window.CT3 ? CT3.hAt(X, 1 - Y) : hs(X, Y)) });
         drawCt();
       });
     }
@@ -5990,6 +6122,20 @@ var MAP = (function () {
         CT = b.dataset.c; drawCt();
       });
     });
+    document.querySelectorAll('#ct-int button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#ct-int button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        if (window.CT3) CT3.setInterval(+b.dataset.v);
+        drawCt();
+      });
+    });
+    var wl = document.getElementById('ct-water');
+    if (wl) wl.addEventListener('input', function () {
+      var v = +wl.value;
+      document.getElementById('ct-water-v').textContent = v + ' 米';
+      if (window.CT3) CT3.setWater(v);
+      drawCt();
+    });
     document.querySelectorAll('#ct-parts li').forEach(function (li) {
       li.addEventListener('click', function () {
         var on = li.classList.contains('on');
@@ -6008,7 +6154,8 @@ var MAP = (function () {
       function setY(ev) {
         var r = pf.getBoundingClientRect();
         var y = (ev.touches ? ev.touches[0].clientY : ev.clientY) - r.top;
-        PLY = Math.max(.18, Math.min(.94, y / r.height));
+        var pg2 = pfGeom(r.width, r.height);
+        PLY = Math.max(.06, Math.min(.94, (y - pg2.oy) / pg2.S));
         drawPf();
       }
       pf.addEventListener('mousedown', function (e) { dragging = true; setY(e); });
