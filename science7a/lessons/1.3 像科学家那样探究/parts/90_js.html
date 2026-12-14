@@ -86,7 +86,7 @@
              a:{label:'摆动幅度 θ',unit:'°',min:5,max:15,step:5}};
     function period(){ return 2*Math.PI*Math.sqrt((vals.L/100)/9.8); }
     function draw(angle){
-      var len=vals.L*2.35, r=12+vals.m/10;
+      var len=vals.L*2.05, r=12+vals.m/10; /* L=100 时摆锤底 276，底座顶 296，不穿模 */
       var g=$('#cvPend'); if(!g) return;
       g.setAttribute('transform','rotate('+angle+' 300 50)');
       var st=$('#cvString'); st.setAttribute('y2',50+len);
@@ -108,7 +108,7 @@
       });
     }
     function paint(){
-      ctrls(); draw(running?0:vals.a);
+      ctrls(); draw(running?vals.a*Math.cos(2*Math.PI*ts/period()):vals.a);
       var T=period();
       $('#cvRead').textContent = done
         ? '10 次总时间 t = '+(10*T).toFixed(1)+' s · 周期 T = '+T.toFixed(2)+' s'
@@ -118,7 +118,7 @@
     function frame(now){
       if(!running) return;
       var dt=Math.min(.05,(now-last)/1000); last=now;
-      ts+=dt*3; /* 演示加速 ×3，秒表显示模拟时间 */
+      ts+=dt*1.5; /* 演示加速 ×1.5（×3 摆得过快失真），秒表显示模拟时间，与摆动同速 */
       var T=period();
       if(ts>=10*T){ ts=10*T; running=false; done=true; draw(vals.a); paint(); return; }
       draw(vals.a*Math.cos(2*Math.PI*ts/T));
