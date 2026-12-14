@@ -590,10 +590,11 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
 })();
 </script>
 <script>
-/* Slide3D · 临时装片六步演示（Phase B 重构）
-   擦→滴→取→展→盖→染（吸）：每步循环动画（工具动作+材料变化），
-   盖步可切换“正确盖法（一侧先触水滴缓缓放下）/平放（气泡）”对比；
-   染步含滴碘液→浸润→吸水纸吸引。接口：boot/setStep/setType/setCover/resize/onPhase */
+/* Slide3D · 临时装片七步演示
+   擦→滴→取→展→盖→染→吸：每步动画演完停顿再循环，工具与材料状态前后衔接；
+   盖步可切换“正确盖法（一侧先触水滴缓缓放下）/平放（气泡，气泡在染/吸步仍保留）”对比；
+   染步用滴管在盖玻片一侧滴碘液，吸步再用吸水纸从另一侧吸引浸润。
+   接口：boot/setStep/setType/setCover/resize/onPhase */
 (function () {
   'use strict';
   var A = window.B3D_ASSETS || {};
@@ -618,7 +619,7 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
     var api = B3D.make(canvas, { autoRotate: false, fov: 36, exposure: 1.08 });
     var parts = {}, N = {}, step = 0, type = 'onion', cover = 'good';
     var root = null, ready = false, t0 = 0, phaseCb = null, lastPhase = '';
-    var coverPivot = null, droplet = null, bubbles = null, stain = null, paper = null;
+    var coverPivot = null, droplet = null, bubbles = null, stain = null, paper = null, onion = null;
     var specBase = new THREE.Color(0xB07A99);
 
     function fit() {
@@ -663,9 +664,12 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
         });
       });
     }
-    function setCover(m) { cover = m === 'flat' ? 'flat' : 'good'; }
+    function setCover(m) {
+      cover = m === 'flat' ? 'flat' : 'good';
+      if (step === 4) { t0 = 0; pose(0); }   // 正在盖步时切换盖法，从头重演这一盖
+    }
     function setStep(s) {
-      step = Math.max(0, Math.min(5, +s || 0));
+      step = Math.max(0, Math.min(6, +s || 0));
       t0 = 0; lastPhase = '';
       pose(0);
     }
@@ -673,31 +677,36 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
       if (txt !== lastPhase) { lastPhase = txt; if (phaseCb) phaseCb(txt); }
     }
 
-    /* 每步姿态：ph 为 0..1 循环相位，纯函数便于无头冒烟 */
-    function pose(ph) {
+    /* 每步姿态：phRaw 为 0..1 循环相位，前 78% 演动作、后 22% 停在完成状态，
+       避免刚演完就瞬间跳回起点。纯函数便于无头冒烟。 */
+    function pose(phRaw) {
       if (!root) return;
+      var ph = Math.min(phRaw / 0.78, 1);
       show('bench', true); show('slide', true);
       show('gauze', step === 0);
-      show('dropper', step === 1);
+      show('dropper', step === 1 || step === 5);
       show('drop', step >= 1 && step <= 4);
       show('spec', step >= 2);
       show('twee', step === 2 || step === 3 || step === 4);
       show('bottle', step === 5);
+      if (onion) onion.visible = (step === 2);
       if (coverPivot) coverPivot.visible = (step === 0 || step >= 4);
       if (droplet) droplet.visible = false;
-      if (bubbles) bubbles.visible = false;
+      if (bubbles) bubbles.visible = (cover === 'flat' && step > 4);
       if (stain) stain.visible = false;
       if (paper) paper.visible = false;
       /* 复位 */
       off('gauze', 0, 0, 0); off('dropper', 0, 0, 0); off('twee', 0, 0, 0);
       off('spec', SPEC.x, SPEC.y, SPEC.z);
       if (parts.bottle) parts.bottle.forEach(function (g) { g.position.set(0.52, 0.075, 0); g.rotation.z = 0; });
+      if (N.BottleCap) N.BottleCap.position.set(0.10, -0.06, 0);   // 瓶盖已取下放在瓶旁
       if (parts.spec) parts.spec.forEach(function (g) { g.scale.setScalar(1); g.rotation.y = 0; });
       if (parts.drop) parts.drop.forEach(function (g) { g.scale.setScalar(1); });
       if (N.DropperBulb) N.DropperBulb.scale.setScalar(1);
       if (coverPivot) { coverPivot.rotation.z = 0; coverPivot.position.set(COVER_FIN.x - 0.11, COVER_FIN.y, COVER_FIN.z); }
-      /* 标本颜色：染步渐变为碘液棕黄 */
-      var stainK = step === 5 ? seg(ph, 0.45, 0.9) : 0;
+      if (bubbles && bubbles.visible) bubbles.scale.setScalar(1);
+      /* 标本颜色：吸步碘液浸润后才渐变为棕黄（染步只在边缘，不提前染色） */
+      var stainK = step === 6 ? seg(ph, 0.25, 0.85) : 0;
       if (parts.spec) parts.spec.forEach(function (g) {
         g.traverse(function (o) {
           if (o.isMesh && o.material && o.material.color) {
@@ -705,95 +714,115 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
           }
         });
       });
+      /* 镊子尖端烘焙中心约 (0.20, 0.133, -0.02)，按目标尖端位置反算偏移 */
+      function tweeTip(x, y, z) { off('twee', x - 0.20, y - 0.133, (z == null ? SPEC.z : z) + 0.02); }
 
-      if (step === 0) {                       /* 擦：纱布在载玻片上来回擦拭 */
-        var sw = Math.sin(ph * Math.PI * 4);
-        off('gauze', 0.52 + sw * 0.26, -0.040, Math.cos(ph * Math.PI * 4) * 0.05);
-        if (coverPivot) coverPivot.position.set(COVER_CTR.x - 0.11, COVER_CTR.y, COVER_CTR.z);
-        phase('擦：纱布擦净载玻片和盖玻片');
-      } else if (step === 1) {                /* 滴：滴管下降、挤压胶头、液滴落下、水滴长大 */
+      if (step === 0) {                       /* 擦：先擦载玻片，再擦放在台面上的盖玻片 */
+        if (coverPivot) coverPivot.position.set(0.27, -0.012, 0);   // 盖玻片平放在台面上，不悬空
+        var toCover = seg(ph, 0.52, 0.66);
+        var sw = Math.sin(ph * Math.PI * 6);
+        var gx = (sw * 0.24) * (1 - toCover) + (0.38 + sw * 0.045) * toCover;
+        var gy = 0.018 * (1 - toCover) + 0.002 * toCover;
+        off('gauze', gx + 0.52, gy - 0.055, Math.cos(ph * Math.PI * 6) * 0.04 * (1 - toCover));
+        phase(toCover < 0.5 ? '擦：纱布擦净载玻片' : '擦：再擦净盖玻片');
+      } else if (step === 1) {                /* 滴：滴管下降、挤压胶头、液滴落下后水滴才出现并长大 */
         var down = seg(ph, 0.05, 0.35) - seg(ph, 0.72, 0.95);
         off('dropper', 0, 0.07 - down * 0.07, 0);
         if (N.DropperBulb) N.DropperBulb.scale.setScalar(1 - 0.18 * seg(ph, 0.35, 0.5) * (1 - seg(ph, 0.6, 0.8)));
         var fall = seg(ph, 0.48, 0.62);
-        if (droplet && ph > 0.46 && ph < 0.66) {
+        if (droplet && ph > 0.46 && ph < 0.64) {
           droplet.visible = true;
-          droplet.material.color.setHex(type === 'animal' ? 0xE8EEF2 : 0xBFE0EE);
+          droplet.material.color.setHex(0xBFE0EE);
           droplet.position.set(SPEC.x, 0.145 - fall * 0.11, SPEC.z);
           droplet.scale.set(1, 1 + fall * 0.5, 1);
         }
-        var grow = 0.15 + 0.85 * seg(ph, 0.58, 0.85);
-        if (parts.drop) parts.drop.forEach(function (g) { g.scale.set(grow, 0.4 + 0.6 * grow, grow); });
-        phase(type === 'animal' ? '滴：滴 1 滴生理盐水（口腔上皮）' : '滴：滴 1 滴清水');
-      } else if (step === 2) {                /* 取：镊子夹着表皮移入水滴 */
-        var mv = seg(ph, 0.08, 0.55), dip = seg(ph, 0.55, 0.8);
-        var tx = -0.25 * mv, ty = 0.05 - 0.05 * mv - 0.085 * dip + 0.06 * seg(ph, 0.85, 1);
-        off('twee', tx, ty, 0.01 * mv);
-        if (N.TweeA) N.TweeA.position.z += 0.006 * mv;
-        if (N.TweeB) N.TweeB.position.z -= 0.006 * mv;
-        var sy = (1 - dip) * 0.10 * mv;
-        off('spec', SPEC.x + (1 - mv) * 0.25, SPEC.y + sy, SPEC.z + (1 - mv) * 0.01);
+        var grow = seg(ph, 0.60, 0.85);
+        if (parts.drop) parts.drop.forEach(function (g) { g.scale.set(Math.max(0.001, grow), Math.max(0.001, 0.4 + 0.6 * grow), Math.max(0.001, grow)); });
+        phase('滴：在载玻片中央滴 1 滴清水');
+      } else if (step === 2) {                /* 取：镊子从洋葱鳞片上夹取内表皮，移入水滴后松开撤走 */
+        var mv = seg(ph, 0.12, 0.58), dip = seg(ph, 0.58, 0.82), away = seg(ph, 0.86, 1);
+        var sx = 0.20 + (SPEC.x - 0.20) * mv;
+        var sy = 0.048 + Math.sin(mv * Math.PI) * 0.055 - dip * 0.024;
+        off('spec', sx, sy, SPEC.z);
         if (parts.spec) parts.spec.forEach(function (g) { g.scale.setScalar(0.8); });
-        phase('取：镊子撕取内表皮，浸入水滴');
-      } else if (step === 3) {                /* 展：镊子轻拨展平，标本摊开 */
-        var ex = seg(ph, 0.1, 0.85);
+        tweeTip(sx + away * 0.16, sy + 0.012 + away * 0.07, SPEC.z);
+        phase(ph < 0.12 ? '取：刀片划小块，镊子撕取内表皮' : (dip < 1 ? '取：把内表皮浸入水滴' : '取：松开镊子，表皮留在水滴中'));
+      } else if (step === 3) {                /* 展：镊子尖贴着标本轻拨，标本由皱缩摊开 */
+        var ex = seg(ph, 0.08, 0.88);
         var a = ph * Math.PI * 4;
-        off('twee', -0.25 + Math.cos(a) * 0.045, -0.085 + Math.abs(Math.sin(a)) * 0.02, 0.01 + Math.sin(a) * 0.045);
+        tweeTip(SPEC.x + Math.cos(a) * 0.04, 0.034, SPEC.z + Math.sin(a) * 0.04);
         if (parts.spec) parts.spec.forEach(function (g) {
           var sc = 0.8 + 0.2 * ex;
           g.scale.set(sc, 1, sc);
           g.rotation.y = (1 - ex) * 0.35;
         });
         phase('展：用解剖针/镊子展平，避免重叠折叠');
-      } else if (step === 4) {                /* 盖：正确（一侧先触、缓缓放下）vs 平放（气泡） */
-        off('twee', -0.13, -0.02, 0.01);      // 镊子夹住盖玻片一侧
+      } else if (step === 4) {                /* 盖：镊子夹住一侧跟随盖玻片；正确（一侧先触、缓缓放下）vs 平放（气泡） */
         if (cover === 'good') {
-          var k = seg(ph, 0.15, 0.85);
-          if (coverPivot) coverPivot.rotation.z = 0.62 * (1 - k);
-          phase(k < 0.98 ? '盖：盖玻片一侧先接触水滴，再缓缓放下' : '盖：放平——没有气泡 ✓');
+          var approach = seg(ph, 0.02, 0.30), k = seg(ph, 0.32, 0.90);
+          var ang = 0.62 * (1 - k);
+          if (coverPivot) {
+            coverPivot.rotation.z = ang;
+            coverPivot.position.set(
+              (COVER_FIN.x - 0.11) + 0.07 * (1 - approach),
+              COVER_FIN.y + 0.075 * (1 - approach),
+              COVER_FIN.z);
+          }
+          var ex2 = coverPivot.position.x + 0.22 * Math.cos(ang);
+          var ey2 = coverPivot.position.y + 0.22 * Math.sin(ang);
+          tweeTip(ex2, ey2 + 0.006, SPEC.z);
+          phase(approach < 1 ? '盖：镊子夹起盖玻片，一侧先接触水滴' :
+            (k < 0.98 ? '盖：缓缓放下另一侧，赶走空气' : '盖：放平——没有气泡 ✓'));
         } else {
-          var dropK = seg(ph, 0.25, 0.45);
+          var dropK = seg(ph, 0.30, 0.52);
           if (coverPivot) {
             coverPivot.rotation.z = 0;
             coverPivot.position.y = COVER_FIN.y + 0.13 * (1 - dropK);
           }
-          if (bubbles && dropK > 0.9) {
+          tweeTip(COVER_FIN.x + 0.10, coverPivot.position.y + 0.012, SPEC.z);
+          if (bubbles && dropK > 0.92) {
             bubbles.visible = true;
-            var bs = seg(ph, 0.45, 0.65);
-            bubbles.scale.setScalar(Math.max(0.01, bs));
+            bubbles.scale.setScalar(Math.max(0.01, seg(ph, 0.52, 0.72)));
           }
-          phase(dropK < 0.9 ? '盖（错误示范）：平着直接放下' : '盖（错误示范）：空气被封住——出现气泡 ✗');
+          phase(dropK < 0.92 ? '盖（错误示范）：平着直接放下' : '盖（错误示范）：空气被封住——出现气泡 ✗');
         }
-      } else if (step === 5) {                /* 染→吸：一侧滴碘液，另一侧吸水纸吸引 */
-        var tilt = seg(ph, 0.08, 0.3) - seg(ph, 0.42, 0.6);
-        if (parts.bottle) parts.bottle.forEach(function (g) {
-          g.position.set(0.52 - 0.36 * seg(ph, 0.05, 0.25), 0.075 + 0.10 * tilt, 0);
-          g.rotation.z = -0.65 * tilt;
-        });
-        var df = seg(ph, 0.32, 0.46);
-        if (droplet && ph > 0.3 && ph < 0.5) {
+      } else if (step === 5) {                /* 染：碘液瓶在旁，滴管在盖玻片一侧滴碘液（不倾倒整瓶） */
+        var dn = seg(ph, 0.10, 0.38) - seg(ph, 0.74, 0.96);
+        off('dropper', 0.13, 0.07 - dn * 0.07, 0);
+        if (N.DropperBulb) N.DropperBulb.scale.setScalar(1 - 0.18 * seg(ph, 0.38, 0.52) * (1 - seg(ph, 0.62, 0.82)));
+        var df = seg(ph, 0.50, 0.64);
+        if (droplet && ph > 0.48 && ph < 0.66) {
           droplet.visible = true;
           droplet.material.color.setHex(0xB5762A);
-          droplet.position.set(SPEC.x + 0.13, 0.16 - df * 0.12, SPEC.z);
+          droplet.position.set(SPEC.x + 0.13, 0.145 - df * 0.12, SPEC.z);
           droplet.scale.set(0.9, 1.2, 0.9);
         }
+        if (stain && ph > 0.62) {             // 碘液先积在盖玻片边缘，尚未浸润标本
+          stain.visible = true;
+          var pk = seg(ph, 0.62, 0.85);
+          stain.scale.set(Math.max(0.01, 0.34 * pk), 1, Math.max(0.01, 0.34 * pk));
+          stain.position.x = SPEC.x + 0.085;
+          stain.material.opacity = 0.42 * pk;
+        }
+        phase('染：盖玻片一侧滴 1～2 滴碘液');
+      } else if (step === 6) {                /* 吸：吸水纸从另一侧贴近吸引，碘液横贯标本 */
         if (stain) {
-          stain.visible = ph > 0.44;
-          var sk = seg(ph, 0.45, 0.9);
-          stain.scale.set(Math.max(0.01, sk), 1, Math.max(0.01, sk));
-          stain.position.x = SPEC.x + 0.11 * (1 - sk);
-          stain.material.opacity = 0.38 * sk;
+          stain.visible = true;
+          var sk = seg(ph, 0.22, 0.88);
+          var sc2 = 0.34 + 0.66 * sk;
+          stain.scale.set(sc2, 1, sc2);
+          stain.position.x = (SPEC.x + 0.085) * (1 - sk) + SPEC.x * sk;
+          stain.material.opacity = 0.42;
         }
         if (paper) {
-          paper.visible = ph > 0.5;
-          var pk = seg(ph, 0.5, 0.65);
-          paper.position.x = SPEC.x - 0.20 + 0.055 * pk;
-          paper.material.color.setHex(0xFFFFFF).lerp(new THREE.Color(0xD9A860), seg(ph, 0.6, 0.95));
+          paper.visible = true;
+          var pk2 = seg(ph, 0.02, 0.30);
+          paper.position.x = -0.36 + 0.165 * pk2;
+          paper.material.color.setHex(0xFFFFFF).lerp(new THREE.Color(0xD9A860), seg(ph, 0.35, 0.92));
         }
-        phase(ph < 0.5 ? '染：盖玻片一侧滴 1～2 滴碘液' : '吸：另一侧用吸水纸吸引，碘液浸润标本');
+        phase(ph < 0.30 ? '吸：吸水纸贴近盖玻片另一侧' : '吸：吸引碘液浸润标本全部');
       }
     }
-
     B3D.load(A.slide, function (r) {
       root = r;
       r.traverse(function (o) {
@@ -845,6 +874,18 @@ window.B3D_ASSETS={"micro": "data:model/gltf-binary;base64,Z2xURgIAAABAPAIA3EsAA
         new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.95, metalness: 0 }));
       paper.position.set(SPEC.x - 0.145, 0.016, SPEC.z);
       r.add(paper);
+      onion = new THREE.Group();
+      var onionBody = new THREE.Mesh(new THREE.SphereGeometry(0.11, 28, 18),
+        new THREE.MeshStandardMaterial({ color: 0xE9DCEB, roughness: 0.55, metalness: 0 }));
+      onionBody.scale.set(1, 0.34, 0.82);
+      onion.add(onionBody);
+      var onionSkin = new THREE.Mesh(new THREE.CircleGeometry(0.075, 28),
+        new THREE.MeshStandardMaterial({ color: 0xC9A3C4, roughness: 0.7, metalness: 0, side: THREE.DoubleSide }));
+      onionSkin.rotation.x = -Math.PI / 2;
+      onionSkin.position.y = 0.032;
+      onion.add(onionSkin);
+      onion.position.set(0.24, 0.008, SPEC.z);
+      r.add(onion);
 
       api.add(r);
       api.target([0, 0, 0.10]);

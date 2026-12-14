@@ -6,7 +6,8 @@
     {n:'取', h:'用刀片在洋葱鳞片叶内侧划出约 0.5 cm×0.5 cm 的小块，用镊子撕取内表皮。'},
     {n:'展', h:'把内表皮浸入水滴中，用解剖针展平——不展平细胞会重叠、甚至折叠。'},
     {n:'盖', h:'用镊子夹起盖玻片，让它的一侧先接触水滴，再缓缓放下，避免出现气泡。'},
-    {n:'染', h:'在盖玻片一侧滴 1～2 滴碘液，另一侧用吸水纸吸引，使碘液浸润标本全部。'}
+    {n:'染', h:'在盖玻片一侧滴 1～2 滴碘液——先只滴在边缘，不要直接滴到标本上。'},
+    {n:'吸', h:'在盖玻片另一侧用吸水纸吸引，使碘液浸润标本全部，细胞核着色更清楚。'}
   ];
   var P2_INFO = {
     '细胞壁':['细胞壁','位于细胞膜外侧，主要由纤维素组成，起保护和支持细胞的作用——植物细胞特有。'],
@@ -16,7 +17,7 @@
     '液泡':['液泡','成熟植物细胞中常有较大的液泡，里面的液体叫细胞液，溶解着糖分、色素等物质。'],
     '叶绿体':['叶绿体','含有叶绿素，是植物进行光合作用、制造有机物的场所——植物细胞特有。']
   };
-  var P2_TOOL = ['纱布','滴管','镊子·刀片','解剖针','盖玻片','碘液·吸水纸'];
+  var P2_TOOL = ['纱布','滴管','镊子·刀片','解剖针','盖玻片','滴管·碘液','吸水纸'];
   function drawP2(){
     var host = $('#p2-3d');
     if(host){
@@ -27,11 +28,14 @@
         });
         if(!P2.app) host.innerHTML = '<div style="padding:24px;color:#fff;font-size:14px;">此设备不支持 WebGL，无法显示 3D 场景</div>';
       }
-      if(P2.app){ P2.app.resize(); if(P2.app.setCover) P2.app.setCover(P2.s.cover);
-        P2.app.setStep(P2.s.step); if(P2.app.setType) P2.app.setType(P2.s.type); }
+      /* 只在步骤/盖法真正变化时通知 3D，避免点细胞结构等无关重绘把动画打回起点；
+         左侧演示固定为洋葱表皮装片，右侧“看哪种”只切换细胞结构图，不改变制作对象。 */
+      if(P2.app){ P2.app.resize();
+        if(P2._sentCover !== P2.s.cover){ if(P2.app.setCover) P2.app.setCover(P2.s.cover); P2._sentCover = P2.s.cover; }
+        if(P2._sentStep !== P2.s.step){ P2.app.setStep(P2.s.step); P2._sentStep = P2.s.step; } }
     }
     var box = $('#p2-steps'); if(box && !box.dataset.built){
-      box.innerHTML = P2_STEPS.map(function(s,i){ return '<span>'+['①','②','③','④','⑤','⑥'][i]+' '+s.n+'</span>'; }).join('');
+      box.innerHTML = P2_STEPS.map(function(s,i){ return '<span>'+['①','②','③','④','⑤','⑥','⑦'][i]+' '+s.n+'</span>'; }).join('');
       box.dataset.built='1';
     }
     if(box){ $$('span',box).forEach(function(e,i){ e.className = i===P2.s.step?'on':(i<P2.s.step?'done':''); }); }
@@ -39,7 +43,7 @@
     if(bd && !P2.app) bd.textContent = '第 '+(P2.s.step+1)+' 步 · '+P2_STEPS[P2.s.step].n+'（'+P2_TOOL[P2.s.step]+'）';
     $('#p2-act').textContent = P2_STEPS[P2.s.step].n;
     $('#p2-chip').textContent = P2.s.type==='animal'?'人口腔上皮细胞':(P2.s.type==='leaf'?'叶肉细胞':'洋葱表皮细胞');
-    $('#p2-step').textContent = (P2.s.step+1)+' / 6';
+    $('#p2-step').textContent = (P2.s.step+1)+' / '+P2_STEPS.length;
     $('#p2-hint').textContent = '第 '+(P2.s.step+1)+' 步：'+P2_STEPS[P2.s.step].n+'——'+P2_STEPS[P2.s.step].h;
     $('#p2-foot').textContent = P2_STEPS[P2.s.step].n+'：'+P2_STEPS[P2.s.step].h;
     setSeg($('#p2-type'), P2.s.type);
@@ -136,9 +140,9 @@
   $('#p2-cover').addEventListener('click',function(e){
     var b=e.target.closest('button'); if(!b) return;
     P2.s.cover=b.dataset.v;
-    if(P2.s.step!==4) P2.s.step=4;   // 切盖法直接跳到“盖”步对比
+    if(P2.s.step<4) P2.s.step=4;   // 还没盖时跳到“盖”步对比；已在染/吸步则留在原步看气泡后果
     drawP2();
   });
   $('#p2-prev').addEventListener('click',function(){ P2.s.step=Math.max(0,P2.s.step-1); drawP2(); });
-  $('#p2-next').addEventListener('click',function(){ P2.s.step=Math.min(5,P2.s.step+1); drawP2(); });
-  $('#p2-reset').addEventListener('click',function(){ P2.s={step:0,type:'onion',sel:'细胞壁',cover:'good'}; drawP2(); });
+  $('#p2-next').addEventListener('click',function(){ P2.s.step=Math.min(P2_STEPS.length-1,P2.s.step+1); drawP2(); });
+  $('#p2-reset').addEventListener('click',function(){ P2.s={step:0,type:'onion',sel:'细胞壁',cover:'good'}; P2._sentStep=-1; drawP2(); });
