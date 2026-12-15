@@ -77,6 +77,7 @@
 
 ## 源码
 
-- 源码包（含 23 课数据与全部生成脚本）：https://aka.doubaocdn.com/s/0DNUpgQruA
+- 仓库源码目录：`qixia/source/`，含 `theme.css`、`lessons_data.py`、`build_lessons.py`、`build_index.py`；执行 `python3 build_lessons.py && python3 build_index.py` 可重建 23 个课时页与目录页，产物与线上版本逐字节一致。
+- 离线源码包（同上四文件 + 单元脚本）：https://aka.doubaocdn.com/s/0DNUpgQruA
 - 包内 `build_lessons.py`（五屏模板 + `fit()` + 可覆盖页标题 / 标签 / 栏目名）、`lessons_data.py`（23 课数据，字段 `n/t/u/k/q/y/p/s/e/z`，活动课与学法课额外用 `ui/l1/c1/tag1/no`）、`build_index.py`（目录与短码）。
 - 单元课件生成脚本同在包内：`sec_u1.py`、`ext_css.py`、`patch_u1.py`、`build_v3.py`、`build_units.py`，配套 `unit1_v2.html`、`unit2_body.html`、`unit3_body.html`、`viewer_tpl.js` 等。
