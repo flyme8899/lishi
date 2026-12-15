@@ -61,7 +61,5 @@
 ## 源码
 
 - 源码包（16 个文件，含 21 课数据与全部生成脚本）：https://aka.doubaocdn.com/s/mKrfneM55n
-- `qixia/source/build_lessons.py`：单课时生成器（含五屏模板与 `fit()` 缩放）。
-- `qixia/source/lessons_data.py`：21 课数据，字段 `n/t/u/k/q/y/p/s/e/z`，`e` 为教材要点。
-- `qixia/source/build_index.py`：课时目录生成器（21 个短码在此维护）。
-- 单元课件源码（本地 `l7x/`）：`unit1_v2.html` + `sec_u1.py` / `ext_css.py` / `patch_u1.py` / `build_v3.py`；`unit2_body.html` / `unit3_body.html` + `unit2_js.js` / `unit3_js.js` / `viewer_tpl.js` / `build_units.py`。
+- 包内 `build_lessons.py`：单课时生成器（含五屏模板与 `fit()` 缩放）；`lessons_data.py`：21 课数据，字段 `n/t/u/k/q/y/p/s/e/z`，`e` 为教材要点；`build_index.py`：课时目录生成器。
+- 单元课件生成脚本同在包内：`sec_u1.py`、`ext_css.py`、`patch_u1.py`、`build_v3.py`、`build_units.py`，配套 `unit1_v2.html`、`unit2_body.html`、`unit3_body.html`、`viewer_tpl.js` 等。
