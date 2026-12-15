@@ -31,6 +31,13 @@ nav{border-right:1px solid rgba(120,100,70,.18);padding:22px 18px;display:flex;f
 .cnum{font-size:12.5px;color:#8B8170;margin-top:3px}
 section.panel{display:none;padding:26px 34px 22px;min-height:0;overflow:auto}
 section.panel.on{display:flex;flex-direction:column}
+.cover{position:relative;flex:none;border-radius:18px;overflow:hidden;margin-bottom:20px;border:1px solid #E3D9C8}
+.cover img{width:100%;height:168px;object-fit:cover;object-position:center 42%;display:block}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,26,60,.32))}
+.cbadge{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
+ border-radius:999px;padding:6px 14px;background:#7A4FA3;color:#fff;font-size:12.5px;font-weight:700;
+ letter-spacing:1px;box-shadow:0 6px 16px rgba(94,59,130,.35);font-family:"Noto Sans CJK SC",sans-serif}
+.cbadge b{font-family:Georgia,serif;font-size:15px}
 .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .ptitle{display:flex;align-items:baseline;gap:12px}
 .ptitle b{font-size:15px;color:#7A4FA3;letter-spacing:2px}
@@ -76,6 +83,7 @@ nav{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:
 .ch{flex:none;min-width:176px;min-height:60px;padding:12px}
 .cno{font-size:26px}.cname{font-size:16px}.cnum{font-size:13px}
 section.panel{padding:18px 16px 22px;overflow:visible}
+.cover img{height:132px}
 .phead{flex-wrap:wrap;gap:10px}
 .ptitle h2{font-size:28px}
 .pact{flex-wrap:wrap}
@@ -112,6 +120,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <span class="cno">06</span>
       <span class="cname">第6章 · 图形的初步知识</span>
       <span class="cnum">8 课时</span></button></nav><section class="panel on" data-i="0">
+      <div class="cover"><img src="ch1.jpg" alt="第一章 有理数封面"><span class="cbadge"><b>01</b>第一章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第1章</b><h2>有理数</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>
@@ -134,6 +143,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
         <div class="tip"><b>小测</b><span>第 6 页点选项即时判分并给解析，适合当堂检测。</span></div>
       </div>
     </section><section class="panel" data-i="1">
+      <div class="cover"><img src="ch2.jpg" alt="第二章 有理数的运算封面"><span class="cbadge"><b>02</b>第二章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第2章</b><h2>有理数的运算</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>
@@ -162,6 +172,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
         <div class="tip"><b>小测</b><span>第 6 页点选项即时判分并给解析，适合当堂检测。</span></div>
       </div>
     </section><section class="panel" data-i="2">
+      <div class="cover"><img src="ch3.jpg" alt="第三章 实数封面"><span class="cbadge"><b>03</b>第三章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第3章</b><h2>实数</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>
@@ -184,6 +195,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
         <div class="tip"><b>小测</b><span>第 6 页点选项即时判分并给解析，适合当堂检测。</span></div>
       </div>
     </section><section class="panel" data-i="3">
+      <div class="cover"><img src="ch4.jpg" alt="第四章 代数式封面"><span class="cbadge"><b>04</b>第四章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第4章</b><h2>代数式</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>
@@ -208,6 +220,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
         <div class="tip"><b>小测</b><span>第 6 页点选项即时判分并给解析，适合当堂检测。</span></div>
       </div>
     </section><section class="panel" data-i="4">
+      <div class="cover"><img src="ch5.jpg" alt="第五章 一元一次方程封面"><span class="cbadge"><b>05</b>第五章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第5章</b><h2>一元一次方程</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>
@@ -232,6 +245,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
         <div class="tip"><b>小测</b><span>第 6 页点选项即时判分并给解析，适合当堂检测。</span></div>
       </div>
     </section><section class="panel" data-i="5">
+      <div class="cover"><img src="ch6.jpg" alt="第六章 图形的初步知识封面"><span class="cbadge"><b>06</b>第六章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第6章</b><h2>图形的初步知识</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>

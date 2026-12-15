@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import base64, html, os
+import base64, html, os, shutil
 # 本地课时链接：build.py 把 33 份课时生成到 source/，门户页在 math/，
 # 故相对链接为 source/<课时文件>。第 6 章文件名用简称，与 L1..L8 的 short 一致。
 SHORT6 = {'6.2':'线段射线直线','6.3':'线段比较','6.4':'线段和差','6.5':'角的度量',
@@ -37,6 +37,12 @@ if not os.path.exists(_cover_path):
         open(_cover_path, 'wb').write(base64.b64decode(''.join(open(_b64, encoding='utf-8').read().split())))
 cover_src = ('data:image/jpeg;base64,%s' % base64.b64encode(open(_cover_path, 'rb').read()).decode()) \
     if os.path.exists(_cover_path) else ''  # 封面由 img/hero_s.jpg.b64 本地解码，不再外链
+# 章节封面 ch1..6.jpg：源图在 source/img/（tools/make_covers.py 程序化生成），
+# 构建时复制到 math/ 与 index.html 同级，重建不会丢图。
+for _i in range(1, 7):
+    _src = os.path.join(_here, 'img', 'ch%d.jpg' % _i)
+    if os.path.exists(_src):
+        shutil.copyfile(_src, os.path.join(os.getcwd(), 'ch%d.jpg' % _i))
 
 # ---- 统一改版：学科主页（纸面底 / 白卡 / 数学紫 #7A4FA3 / hero 渐变带）----
 board = ''.join(
@@ -45,6 +51,7 @@ board = ''.join(
     '<span class="pb-count">%d 课时</span><span class="pb-arrow" aria-hidden="true">›</span></a>'
     % (c['no'], c['no'], c['no'], c['name'], c['pts'], len(c['ls'])) for c in CH)
 
+CN = ['一', '二', '三', '四', '五', '六']
 chapters = ''
 for c in CH:
     lessons = ''.join(
@@ -52,13 +59,20 @@ for c in CH:
         '<span class="lt">%s</span><span class="lgo" aria-hidden="true">›</span></a>'
         % (lesson_href(no, title), no, html.escape(title))
         for no, title, app in c['ls'])
+    chips = '<span class="chip">%d 个课时</span>' % len(c['ls']) + ''.join(
+        '<span class="chip">%s</span>' % html.escape(x.strip()) for x in c['pts'].split('·'))
     chapters += (
-        '<section class="chapter" id="unit-%d">'
-        '<div class="ch-head"><span class="ch-no">%02d</span><div>'
-        '<h2>第%d章 · %s</h2><p>%s</p></div>'
-        '<span class="ch-count">%d 个课时</span></div>'
-        '<div class="lessons">%s</div></section>'
-        % (c['no'], c['no'], c['no'], c['name'], c['sub'], len(c['ls']), lessons))
+        '<section class="card" id="unit-%d">'
+        '<div class="thumb"><img src="ch%d.jpg" alt="第%s章 %s封面" loading="lazy">'
+        '<span class="badge"><b>%02d</b>第%s章</span></div>'
+        '<div class="body"><h2>%s</h2><p class="desc">%s</p>'
+        '<div class="chips">%s</div>'
+        '<div class="lessons">%s</div>'
+        '<div class="enter"><a class="btn" href="%s">进入课件<span class="arr">→</span></a></div>'
+        '</div></section>'
+        % (c['no'], c['no'], CN[c['no']-1], c['name'], c['no'], CN[c['no']-1],
+           c['name'], c['sub'], chips, lessons,
+           lesson_href(c['ls'][0][0], c['ls'][0][1])))
 
 page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,33 +138,57 @@ h1 em{{font-style:normal;color:#F3D9A4}}
 .pb-main i{{font-style:normal;font-size:12.5px;color:var(--muted);display:block;margin-top:2px}}
 .pb-count{{font-size:12.5px;color:var(--muted);white-space:nowrap}}
 .pb-arrow{{color:var(--accent);font-size:24px;line-height:1;text-align:center}}
-.sec-head{{margin:30px 0 18px}}
-.sec-head h2{{font-family:var(--serif);font-size:30px}}
-.sec-head p{{margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.7}}
-.chapter{{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:76px}}
-.ch-head{{display:flex;align-items:center;gap:18px}}
-.ch-no{{flex:none;width:58px;height:58px;display:grid;place-items:center;font-family:Georgia,serif;
- font-size:24px;font-weight:700;line-height:1;color:var(--accent);background:var(--accent-soft);
- border:1px solid rgba(122,79,163,.30);border-radius:var(--radius)}}
-.ch-head h2{{font-family:var(--serif);font-size:26px;letter-spacing:1px}}
-.ch-head p{{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.6}}
-.ch-count{{margin-left:auto;flex:none;font-size:13px;color:var(--accent);font-weight:600;
- background:var(--accent-soft);border:1px solid rgba(122,79,163,.28);border-radius:999px;padding:7px 13px}}
-.lessons{{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}}
-.lesson{{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;
- border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:.16s}}
+.sec-head{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 0}}
+.sec-head h2{{font-family:var(--serif);font-size:26px;letter-spacing:1px}}
+.sec-head .tag{{font-size:12px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:5px 12px;
+ color:#fff;background:var(--accent)}}
+.sec-head .tag.soon{{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}}
+.sec-head p{{color:var(--muted);font-size:13.5px}}
+.grid{{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}}
+.card{{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+ border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:44px;scroll-margin-top:76px;
+ transition:transform .18s ease,box-shadow .18s ease}}
+.thumb{{position:relative;flex:none}}
+.thumb img{{width:100%;height:196px;object-fit:cover;object-position:center 42%;display:block}}
+.thumb::after{{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,transparent 55%,rgba(43,26,60,.32))}}
+.badge{{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
+ border-radius:999px;padding:6px 14px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;
+ letter-spacing:1px;box-shadow:0 6px 16px rgba(94,59,130,.35)}}
+.badge b{{font-family:Georgia,"Times New Roman",serif;font-size:15px}}
+.body{{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}}
+.body h2{{font-family:var(--serif);font-size:24px;line-height:1.35;letter-spacing:.5px;margin-bottom:6px}}
+.body .desc{{color:var(--muted);font-size:14px;line-height:1.75}}
+.chips{{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}}
+.chip{{font-size:12px;border-radius:999px;padding:5px 12px;color:var(--accent);
+ background:rgba(122,79,163,.09);border:1px solid rgba(122,79,163,.22)}}
+.lessons{{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}}
+.lesson{{display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 14px;
+ border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:.16s}}
 @media(hover:hover) and (min-width:769px){{.lesson:hover,.pb-row:hover{{transform:translateY(-2px);
- border-color:rgba(122,79,163,.45);box-shadow:0 12px 24px rgba(90,70,40,.12)}}}}
+ border-color:rgba(122,79,163,.45);box-shadow:0 12px 24px rgba(90,70,40,.12)}}
+.card:hover{{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,45,20,.16)}}
+.card:hover .btn{{box-shadow:0 8px 20px rgba(94,59,130,.30)}}
+.card:hover .btn .arr{{transform:translateX(3px)}}}}
 .lno{{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--accent);flex:none;min-width:50px;
  text-align:center;background:var(--accent-soft);border:1px solid rgba(122,79,163,.25);
  border-radius:999px;padding:6px 8px}}
 .lt{{font-size:16px;font-weight:600;line-height:1.4}}
 .lgo{{margin-left:auto;flex:none;font-size:26px;line-height:1;color:var(--accent)}}
-.reserved{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}}
-.reserved div{{border:1px dashed var(--line);border-radius:var(--radius);padding:20px;color:var(--muted)}}
-.reserved b{{font-family:var(--serif);font-size:20px;color:var(--ink);display:block;margin-bottom:6px}}
-.reserved span{{font-size:13.5px;line-height:1.7}}
+.enter{{margin-top:auto;padding-top:18px}}
+.btn{{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;
+ padding:11px 22px;font-size:14.5px;font-weight:700;background:var(--accent);color:#fff;
+ transition:transform .18s ease,box-shadow .18s ease}}
+.btn .arr{{transition:transform .18s ease}}
+.grid.reserve{{grid-template-columns:repeat(3,1fr)}}
+.card.soon{{border-style:dashed;border-color:#CBBFA5;background:rgba(255,253,248,.55);box-shadow:none;color:var(--muted)}}
+.card.soon .thumb-soon{{height:120px;display:grid;place-items:center;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,rgba(122,79,163,.10),rgba(107,98,87,.14))}}
+.card.soon .thumb-soon::after{{content:none}}
+.card.soon .thumb-soon .glyph2{{font-family:var(--serif);font-size:52px;font-weight:700;letter-spacing:4px;color:rgba(107,98,87,.28);line-height:1}}
+.card.soon .badge{{background:#8A7E6B;box-shadow:none}}
+.card.soon .chip{{color:var(--muted);background:rgba(107,98,87,.08);border-color:rgba(107,98,87,.22)}}
+.btn.soon{{background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}}
 .site-foot{{border-top:1px solid var(--line);padding:20px 28px;display:flex;flex-wrap:wrap;gap:8px 16px;
  font-size:13px;color:var(--muted)}}
 .site-foot a{{color:var(--accent);display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
@@ -172,14 +210,13 @@ h1{{font-size:42px;letter-spacing:1px}}
 .stats{{gap:8px}}
 .board{{padding:18px 16px 8px}}
 .pb-row{{min-height:60px}}
-.sec-head h2{{font-size:25px}}
-.chapter{{padding:20px 16px;scroll-margin-top:64px}}
-.ch-head{{gap:12px;flex-wrap:wrap}}
-.ch-no{{width:50px;height:50px;font-size:21px}}
-.ch-head h2{{font-size:22px}}
-.ch-count{{margin-left:0}}
-.lessons,.reserved{{grid-template-columns:1fr}}
-.lesson{{min-height:60px;padding:14px 16px}}
+.sec-head{{margin-top:26px}}.sec-head h2{{font-size:22px}}
+.grid,.grid.reserve{{grid-template-columns:1fr;gap:16px;margin-top:18px}}
+.card{{scroll-margin-top:64px}}
+.thumb img{{height:176px}}
+.body{{padding:18px 20px 20px}}
+.lesson{{min-height:56px;padding:12px 14px}}
+.btn{{width:100%;justify-content:center;min-height:48px}}
 .lt{{font-size:16.5px}}
 .site-foot{{padding:14px 16px}}
 }}
@@ -199,14 +236,32 @@ h1{{font-size:42px;letter-spacing:1px}}
     </div>
     <aside class="board"><h3>本册目录<i>已上线</i></h3>{board}</aside>
   </section>
-  <div class="sec-head"><h2>六章课时</h2><p>按章进入课时；课时页顶部面包屑可返回门户、数学主页或本章。</p></div>
-  {chapters}
-  <div class="sec-head"><h2>后续册次</h2><p>位置已留，内容暂空置。</p></div>
-  <section class="reserved">
-    <div><b>七年级下册</b><span>待建设</span></div>
-    <div><b>八年级上册</b><span>待建设</span></div>
-    <div><b>八年级下册</b><span>待建设</span></div>
-  </section>
+  <div class="sec-head"><h2>七年级上册</h2><span class="tag">已上线</span><p>六章三十三课时 · 按章进入课时，课时页顶部面包屑可返回门户、数学主页或本章</p></div>
+  <div class="grid">{chapters}</div>
+  <div class="sec-head"><h2>后续学期</h2><span class="tag soon">预留 · 建设中</span><p>位置已预留，课件制作中，敬请期待</p></div>
+  <div class="grid reserve" aria-label="预留学期">
+    <div class="card soon" aria-disabled="true">
+      <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">七下</span>
+        <span class="badge">七年级下册</span></div>
+      <div class="body"><h2>七下 · 数学</h2>
+        <p class="desc">位置已预留，课件制作中</p>
+        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+    <div class="card soon" aria-disabled="true">
+      <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">八上</span>
+        <span class="badge">八年级上册</span></div>
+      <div class="body"><h2>八上 · 数学</h2>
+        <p class="desc">位置已预留，课件制作中</p>
+        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+    <div class="card soon" aria-disabled="true">
+      <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">八下</span>
+        <span class="badge">八年级下册</span></div>
+      <div class="body"><h2>八下 · 数学</h2>
+        <p class="desc">位置已预留，课件制作中</p>
+        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+  </div>
 </main>
 <footer class="site-foot"><span>浙教版 · 七年级上册数学</span><span>投屏建议 F11 全屏</span>
 <a href="hub.html">课件库（旧版入口）</a><a href="shelf.html">四册总目录（旧版入口）</a></footer>

@@ -52,7 +52,9 @@ for i,c in enumerate(CH):
     L = ''.join(f'''<a class="ls" href="{lesson_href(no,title)}" target="_blank" rel="noopener">
         <span class="lno">{no}</span><span class="lt">{html.escape(title)}</span>
         <span class="lgo" aria-hidden="true">›</span></a>''' for no,title,app in c['lessons'])
+    cn = '一二三四五六'[c['no']-1]
     cards.append(f'''<section class="panel{' on' if i==0 else ''}" data-i="{i}">
+      <div class="cover"><img src="ch{c['no']}.jpg" alt="第{cn}章 {c['name']}封面"><span class="cbadge"><b>{c['no']:02d}</b>第{cn}章</span></div>
       <div class="phead">
         <div class="ptitle"><b>第{c['no']}章</b><h2>{c['name']}</h2></div>
         <div class="pact"><span class="unit">本章课时见下方 ↓</span>
@@ -100,6 +102,13 @@ nav{{border-right:1px solid rgba(120,100,70,.18);padding:22px 18px;display:flex;
 .cnum{{font-size:12.5px;color:#8B8170;margin-top:3px}}
 section.panel{{display:none;padding:26px 34px 22px;min-height:0;overflow:auto}}
 section.panel.on{{display:flex;flex-direction:column}}
+.cover{{position:relative;flex:none;border-radius:18px;overflow:hidden;margin-bottom:20px;border:1px solid #E3D9C8}}
+.cover img{{width:100%;height:168px;object-fit:cover;object-position:center 42%;display:block}}
+.cover::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(43,26,60,.32))}}
+.cbadge{{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
+ border-radius:999px;padding:6px 14px;background:#7A4FA3;color:#fff;font-size:12.5px;font-weight:700;
+ letter-spacing:1px;box-shadow:0 6px 16px rgba(94,59,130,.35);font-family:"Noto Sans CJK SC",sans-serif}}
+.cbadge b{{font-family:Georgia,serif;font-size:15px}}
 .phead{{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}}
 .ptitle{{display:flex;align-items:baseline;gap:12px}}
 .ptitle b{{font-size:15px;color:#7A4FA3;letter-spacing:2px}}
@@ -145,6 +154,7 @@ nav{{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;padding
 .ch{{flex:none;min-width:176px;min-height:60px;padding:12px}}
 .cno{{font-size:26px}}.cname{{font-size:16px}}.cnum{{font-size:13px}}
 section.panel{{padding:18px 16px 22px;overflow:visible}}
+.cover img{{height:132px}}
 .phead{{flex-wrap:wrap;gap:10px}}
 .ptitle h2{{font-size:28px}}
 .pact{{flex-wrap:wrap}}

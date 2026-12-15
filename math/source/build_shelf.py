@@ -16,7 +16,9 @@ BOOKS = [
 ]
 cards=[]
 for i,b in enumerate(BOOKS):
-    inner = f'''<div class="tag">{b['tag']}</div>
+    thumb = (f'<div class="tagimg"><img src="ch1.jpg" alt="七年级上册数学封面"><span class="cbadge">{b["tag"]}</span></div>'
+             if b['on'] else f'<div class="tag">{b["tag"]}</div>')
+    inner = f'''{thumb}
       <div class="info">
         <div class="row1"><h2>{b['name']}</h2><span class="state{' on' if b['on'] else ''}">{b['state']}</span></div>
         <div class="data">{b['data']}</div>
@@ -51,10 +53,14 @@ main{{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 
 .book{{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:26px;padding:26px 30px;border-radius:18px;
   background:#FFFDF8;border:1px solid #E3D9C8;box-shadow:0 10px 28px rgba(90,70,40,.08)}}
 .book.on{{border-color:rgba(122,79,163,.42);box-shadow:0 12px 28px rgba(90,70,40,.14)}}
-.book:not(.on){{background:rgba(250,246,236,.55);border-style:dashed}}
+.book:not(.on){{background:rgba(255,253,248,.55);border-style:dashed;border-color:#CBBFA5;box-shadow:none;color:#6B6257}}
 .tag{{width:150px;height:150px;align-self:center;display:grid;place-items:center;border-radius:18px;font-size:44px;letter-spacing:2px;
-  background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.28);color:#7A4FA3;font-weight:700}}
-.book:not(.on) .tag{{background:rgba(120,100,70,.08);color:#B3A894}}
+  background:linear-gradient(135deg,rgba(122,79,163,.10),rgba(107,98,87,.14));border:1px dashed #CBBFA5;color:rgba(107,98,87,.45);font-weight:700}}
+.tagimg{{position:relative;width:150px;height:150px;align-self:center;border-radius:18px;overflow:hidden;border:1px solid #E3D9C8}}
+.tagimg img{{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}}
+.cbadge{{position:absolute;left:10px;top:10px;border-radius:999px;padding:5px 12px;background:#7A4FA3;color:#fff;
+  font-size:12.5px;font-weight:700;letter-spacing:1px;box-shadow:0 6px 16px rgba(94,59,130,.35);
+  font-family:"Noto Sans CJK SC",sans-serif}}
 .info{{display:flex;flex-direction:column;min-width:0}}
 .row1{{display:flex;align-items:center;gap:12px}}
 h2{{font-size:31px;letter-spacing:1px}}
@@ -67,7 +73,7 @@ h2{{font-size:31px;letter-spacing:1px}}
 .enter,.soon{{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:999px;font-size:15.5px;text-decoration:none;transition:.16s}}
 .enter{{background:#7A4FA3;color:#FFFDF8;font-weight:600;box-shadow:0 8px 20px rgba(122,79,163,.24)}}
 @media(hover:hover) and (min-width:769px){{.enter:hover{{background:#654184;transform:translateY(-2px);box-shadow:0 12px 24px rgba(90,70,40,.14)}}}}
-.soon{{border:1px dashed rgba(122,79,163,.38);color:#8B8170;background:transparent}}
+.soon{{border:1.5px dashed #B9AB93;color:#6B6257;background:transparent;cursor:default}}
 footer{{flex:none;height:52px;display:flex;align-items:center;gap:18px;padding:0 40px;border-top:1px solid rgba(120,100,70,.16);font-size:13px;color:#8B8170}}
 footer .dot{{width:5px;height:5px;border-radius:50%;background:#C9A227}}
 @media(max-width:768px){{
@@ -82,6 +88,7 @@ header .meta{{margin-left:0;width:100%;font-size:14px}}
 main{{grid-template-columns:1fr;grid-template-rows:none;align-content:start;gap:14px;padding:16px}}
 .book{{grid-template-columns:1fr;gap:14px;padding:18px}}
 .tag{{width:76px;height:76px;font-size:30px}}
+.tagimg{{width:100%;height:132px}}
 h2{{font-size:24px}}
 .state{{font-size:13px;padding:4px 9px}}
 .data{{font-size:15px}}
