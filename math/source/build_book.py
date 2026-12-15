@@ -79,7 +79,10 @@ a{{color:inherit;text-decoration:none}}
 .topbar{{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;
  padding:0 28px;background:rgba(246,241,231,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
 .home{{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:2px;margin-right:14px;
- display:inline-flex;align-items:center;min-height:44px}}
+ display:inline-flex;align-items:center;gap:11px;min-height:44px}}
+.seal{{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;flex:none;
+ background:linear-gradient(150deg,#9773B8,var(--accent-deep));color:#FFFDF8;
+ font-family:var(--serif);font-size:22px;line-height:1;letter-spacing:0;box-shadow:0 3px 10px rgba(122,79,163,.3)}}
 .crumb{{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--muted);white-space:nowrap}}
 .crumb a{{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}}
 .crumb a:hover{{color:var(--accent)}}
@@ -158,7 +161,8 @@ h1 em{{font-style:normal;color:#F3D9A4}}
 html,body{{overflow-x:hidden}}body{{-webkit-text-size-adjust:100%}}
 a,button{{touch-action:manipulation}}
 .topbar{{padding:0 14px;flex-wrap:wrap;gap:2px 8px}}
-.home{{font-size:17px;margin-right:6px}}
+.home{{font-size:17px;margin-right:6px;gap:8px}}
+.seal{{width:34px;height:34px;font-size:20px;border-radius:9px}}
 .topbar .meta{{display:none}}
 .wrap{{padding:0 16px 48px}}
 .hero{{margin-top:16px;padding:26px 18px 22px;gap:24px}}
@@ -181,7 +185,7 @@ h1{{font-size:42px;letter-spacing:1px}}
 }}
 </style></head><body>
 <header class="topbar">
-  <a class="home" href="../">初中三年</a>
+  <a class="home" href="../"><span class="seal" aria-hidden="true">数</span>初中三年</a>
   <nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span>/</span><span class="cur">数学</span></nav>
   <span class="meta">七年级上册 · 浙教版</span>
 </header>
