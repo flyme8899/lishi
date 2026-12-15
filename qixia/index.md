@@ -1,11 +1,15 @@
-# 七年级下册 · 课时目录（21 课）
+# 七年级下册页面（最终版）
 
-四册门户：https://aka.doubaocdn.com/s/QS9OBApOE3
-单册目录页：https://aka.doubaocdn.com/s/ntZgzb6U1Y
+线上页：https://aka.doubaocdn.com/s/ZK6gSf71vu
 
-## 结构
+单页即入口：不再需要四册门户页。页内结构为
 
-册次 → 单元 → 课时。每个单元表头旁两个入口：单元课件（6 屏）、单元总结；表头下方为该单元 7 个单课时（4 屏：导入 / 时空定位 / 核心考点 / 当堂检测）。八上、八下保留空位。
+- 页头：七年级下册封面（清明上河图虹桥）+ 21 课时 / 3 单元 / 3 单元课件 / 5 件 3D 文物
+- 单元横条：隋唐时期 / 辽宋夏金元 / 明清时期，点击滚动到对应单元
+- 每个单元表头：单元名右侧并排“单元课件 6 屏”“单元总结”；表头下方 7 个课时卡
+- 课时卡：课号 + 课题 + 导入问题 + 三个关键词，点击进入 4 屏单课时
+
+单元课件：隋唐 https://aka.doubaocdn.com/s/fdJKcuVr6f ｜ 辽宋夏金元 https://aka.doubaocdn.com/s/UrJ3BiGqkA ｜ 明清 https://aka.doubaocdn.com/s/kXdDhb60AI
 
 ## 课时链接
 
@@ -31,11 +35,9 @@
 - 20 明清时期社会经济的发展 https://aka.doubaocdn.com/s/u8J1ZUEcbP
 - 21 明清时期的科技与文化 https://aka.doubaocdn.com/s/SD1sER3Dos
 
-单元课件：隋唐 https://aka.doubaocdn.com/s/fdJKcuVr6f ｜ 辽宋夏金元 https://aka.doubaocdn.com/s/UrJ3BiGqkA ｜ 明清 https://aka.doubaocdn.com/s/kXdDhb60AI
-
 ## 源码（本地）
 
-- l7x/build_portal.py → out/历史小册_四册门户.html
-- l7x/build_index.py → out/七下课时目录.html
+- l7x/out/七下_三单元21课.html（成品，单文件，样式与三单元页同源）
+- l7x/build_portal.py（七下段落生成逻辑，可复用生成该页）
 - l7x/lessons/data.py、l7x/lessons/build.py → 21 个单课时
 - l7x/unit1_v2.html、l7x/build_units.py → 三份单元课件
