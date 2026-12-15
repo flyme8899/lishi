@@ -2591,21 +2591,27 @@ text.bd-an-inner { font-size: var(--size-l4); }
   p,li,td,th,span,b{overflow-wrap:break-word;}
 }
 
-/* ===== 统一重设计：站点面包屑（inline.py 注入，门户→科学→本章） ===== */
+/* ===== 统一重设计：站点面包屑顶栏（inline.py 注入，品牌 + 门户/科学/本章） =====
+ * 顶栏占 44px 独立空间，不再浮层压原顶栏：桌面 #viewport 下移 44px，
+ * fitCanvas 同步按 innerHeight-44 缩放；手机顶栏 sticky 在文档流内。 */
 :root{--uni-accent:#2B6CB0;--uni-paper:#F6F1E7;--uni-surface:#FFFDF8;--uni-ink:#23201B;--uni-muted:#6B6257;--uni-line:#E3D9C8;}
-.uni-crumb{position:fixed;top:10px;left:10px;z-index:45;display:flex;align-items:center;gap:6px;
-  padding:6px 12px;border:1px solid var(--uni-line);border-radius:999px;
-  background:rgba(246,241,231,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  box-shadow:0 2px 10px rgba(35,32,27,.10);
-  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:12.5px;line-height:1.4;color:var(--uni-muted);}
-.uni-crumb a{color:var(--uni-muted);text-decoration:none;white-space:nowrap;}
+.uni-crumb{position:fixed;top:0;left:0;right:0;height:44px;z-index:70;display:flex;align-items:center;gap:8px;
+  padding:0 20px;border-bottom:1px solid var(--uni-line);
+  background:rgba(246,241,231,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px;line-height:1.4;color:var(--uni-muted);
+  white-space:nowrap;overflow:hidden;}
+.uni-crumb a{color:var(--uni-muted);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;}
 .uni-crumb a:hover{color:var(--uni-accent);}
-.uni-crumb a.uni-brand{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:700;color:var(--uni-ink);letter-spacing:1px;}
+.uni-crumb a.uni-brand{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:15px;font-weight:700;color:var(--uni-ink);letter-spacing:1px;margin-right:8px;gap:7px;}
+.uni-crumb a.uni-brand::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--uni-accent);flex:none;}
 .uni-crumb i{font-style:normal;color:var(--uni-line);}
 .uni-crumb .uni-cur{color:var(--uni-accent);font-weight:700;white-space:nowrap;}
+@media (min-width:769px){
+  #viewport{inset:44px 0 0!important;}
+}
 @media (max-width:768px){
-  .uni-crumb{top:8px;left:8px;font-size:13px;padding:2px 10px;max-width:calc(100vw - 16px);overflow-x:auto;}
-  .uni-crumb a,.uni-crumb .uni-cur{display:inline-flex;align-items:center;min-height:44px;}
+  .uni-crumb{position:sticky;top:0;padding:0 12px;font-size:12.5px;overflow-x:auto;}
+  .nav{top:44px!important;}
 }
 </style>
 <style>
@@ -2751,7 +2757,7 @@ text.bd-an-inner { font-size: var(--size-l4); }
   .case span{font-size:13.5px;line-height:1.62;color:var(--c-ink2);display:block;}
 </style>
 </head>
-<body><nav class="uni-crumb" aria-label="面包屑"><a class="uni-brand" href="../../../">初中三年</a><i>/</i><a href="../../../">门户</a><i>/</i><a href="../../lessons/课程总目录.html">科学</a><i>/</i><a class="uni-cur" href="../../lessons/课程总目录.html#/qishang/unit-1">第1章</a></nav>
+<body><nav class="uni-crumb" aria-label="面包屑"><a class="uni-brand" href="../../../">初中三年</a><a href="../../../">门户</a><i>/</i><a href="../../lessons/课程总目录.html">科学</a><i>/</i><a class="uni-cur" href="../../lessons/课程总目录.html#/qishang/unit-1">第1章</a></nav>
 <div id="viewport">
   <div id="canvas">
     <header class="nav">
@@ -3335,11 +3341,11 @@ text.bd-an-inner { font-size: var(--size-l4); }
 
   /* ================= 画布缩放 ================= */
   function fitCanvas(){
-    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var s = Math.min(window.innerWidth/1920, (window.innerHeight-(window.innerWidth>768?44:0))/1080);
     var c = $('#canvas');
     c.style.transform = 'scale('+s+')';
     c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
-    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+    c.style.top = Math.max(0,((window.innerHeight-(window.innerWidth>768?44:0))-1080*s)/2)+'px';
   }
   window.addEventListener('resize',fitCanvas); fitCanvas();
 
