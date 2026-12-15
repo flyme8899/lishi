@@ -5,67 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>初中三年 · 互动课件</title>
 <style>
-:root{--paper:#F6F1E7;--surface:#FFFDF8;--ink:#23201B;--muted:#6B6257;--line:#E3D9C8;
---serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
---sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+:root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--muted:#6B6257;--line:#E3D9C8;
+--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
+--sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+--shadow:0 10px 30px rgba(60,45,20,.10)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+background-color:var(--paper);
+background-image:radial-gradient(rgba(120,95,55,.10) 1px,transparent 1.4px),
+linear-gradient(rgba(120,95,55,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(120,95,55,.035) 1px,transparent 1px);
+background-size:22px 22px,44px 44px,44px 44px}
 a{color:inherit;text-decoration:none}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;
-background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:2px}
-.crumb{color:var(--muted);font-size:13px}
-.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 56px}
-.hero{padding:34px 6px 10px}
-.hero .eyebrow{font-size:12px;letter-spacing:3px;color:var(--muted)}
-.hero h1{font-family:var(--serif);font-size:46px;margin:10px 0 8px;letter-spacing:2px}
-.hero p{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
-.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px;
-box-shadow:0 6px 20px rgba(60,45,20,.06);transition:transform .18s,box-shadow .18s;min-height:44px}
-a.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,45,20,.12)}
-.card .tag{display:inline-block;font-size:12px;letter-spacing:2px;color:#fff;border-radius:999px;padding:3px 12px;background:var(--c)}
-.card h2{font-family:var(--serif);font-size:30px;margin:14px 0 6px;letter-spacing:1px}
-.card .sub{color:var(--muted);font-size:14px;line-height:1.7}
-.card .meta{margin-top:16px;font-size:13px;color:var(--c);font-weight:600}
-.card.soon{opacity:.55}
-.card.soon .tag{background:#9A8F7D}.card.soon .meta{color:var(--muted)}
-footer{max-width:1080px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:12.5px}
-@media (max-width:768px){.grid{grid-template-columns:1fr}.hero h1{font-size:34px}.wrap{padding:22px 16px 44px}.card{padding:22px}}
+:focus-visible{outline:2px solid #B23A2E;outline-offset:2px;border-radius:6px}
+/* 顶栏：固定 44px（与课时页 fitCanvas 占位一致），只换肤 */
+.topbar{position:sticky;top:0;z-index:20;height:44px;display:flex;align-items:center;gap:10px;padding:0 22px;
+background:rgba(246,241,231,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:2px;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.brand i{width:8px;height:8px;border-radius:50%;background:#B23A2E;flex:none}
+.crumb{display:flex;align-items:center;gap:8px;min-width:0}
+.crumb .sep{color:#C9BBA0}
+.crumb .cur{color:#B23A2E;font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 22px 20px}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+border-radius:18px;box-shadow:var(--shadow);padding:48px 48px 40px}
+.hero .pattern{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero .seal{position:absolute;right:44px;top:40px;width:64px;height:64px;border-radius:14px;
+background:#B23A2E;color:#FFF6E8;font-family:var(--serif);font-size:30px;font-weight:700;
+display:grid;place-items:center;transform:rotate(4deg);box-shadow:0 10px 24px rgba(178,58,46,.28)}
+.hero .eyebrow{position:relative;font-size:12px;letter-spacing:4px;color:#B23A2E;font-weight:600;
+display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:34px;height:1.5px;background:#B23A2E}
+.hero h1{position:relative;font-family:var(--serif);font-size:64px;line-height:1.12;letter-spacing:4px;margin:16px 0 12px}
+.hero h1 em{font-style:normal;color:#B23A2E}
+.hero .sub{position:relative;color:var(--muted);font-size:15.5px;line-height:1.9;margin:0;max-width:620px}
+.stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stat{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;
+background:rgba(178,58,46,.08);border:1px solid rgba(178,58,46,.18);font-size:13px;color:var(--muted)}
+.stat b{font-family:Georgia,"Times New Roman",serif;font-size:19px;color:#B23A2E;line-height:1}
+.stat:nth-child(2){background:rgba(46,125,91,.09);border-color:rgba(46,125,91,.20)}
+.stat:nth-child(2) b{color:#2E7D5B}
+.stat:nth-child(3){background:rgba(37,99,168,.09);border-color:rgba(37,99,168,.20)}
+.stat:nth-child(3) b{color:#2563A8}
+.stat:nth-child(4){background:rgba(122,79,163,.09);border-color:rgba(122,79,163,.20)}
+.stat:nth-child(4) b{color:#7A4FA3;font-family:var(--serif);font-size:15px}
+/* 学科卡 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-height:44px;
+transition:transform .18s ease,box-shadow .18s ease}
+.band{position:relative;height:92px;flex:none;overflow:hidden;
+background:linear-gradient(120deg,var(--c),var(--c2))}
+.band .glyph{position:absolute;right:14px;top:50%;transform:translateY(-50%);
+font-family:var(--serif);font-size:88px;font-weight:700;line-height:1;color:rgba(255,253,248,.22)}
+.band .disc{position:absolute;left:24px;top:50%;transform:translateY(-50%);width:56px;height:56px;
+border-radius:50%;background:rgba(255,253,248,.94);color:var(--c);display:grid;place-items:center;
+box-shadow:0 6px 16px rgba(40,25,5,.18)}
+.band .disc svg{width:30px;height:30px}
+.band .book{position:absolute;left:96px;top:50%;transform:translateY(-50%);color:#FFF9EE;
+font-size:13px;letter-spacing:2px}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+.body h2{font-family:var(--serif);font-size:28px;letter-spacing:1px;margin:0 0 6px}
+.body .desc{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12px;border-radius:999px;padding:5px 12px;color:var(--c);
+background:color-mix(in srgb,var(--c) 10%,transparent);
+border:1px solid color-mix(in srgb,var(--c) 24%,transparent)}
+.enter{margin-top:auto;padding-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;
+padding:11px 22px;font-size:14.5px;font-weight:700;background:var(--c);color:#fff;
+transition:transform .18s ease,box-shadow .18s ease}
+.btn .arr{transition:transform .18s ease}
+@media (hover:hover) and (min-width:769px){
+a.card:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,45,20,.16)}
+a.card:hover .btn{box-shadow:0 8px 20px rgba(60,45,20,.22)}
+a.card:hover .btn .arr{transform:translateX(3px)}
+}
+/* 预留学科 */
+.card.soon{--c:#9A8F7D;--c2:#B4A992;color:var(--muted)}
+.card.soon .band{background:linear-gradient(120deg,#A79B86,#C2B6A0)}
+.card.soon .body h2{color:#7A7160}
+.btn.ghost{background:transparent;color:#8A7F6C;border:1.5px solid #CFC4AE;font-weight:600}
+footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
+display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+footer .dot{width:4px;height:4px;border-radius:50%;background:#C9BBA0}
+@media (max-width:768px){
+.wrap{padding:20px 16px 8px}
+.topbar{padding:0 14px}
+.hero{padding:32px 22px 28px}
+.hero h1{font-size:42px;letter-spacing:2px}
+.hero .seal{right:20px;top:24px;width:48px;height:48px;font-size:23px;border-radius:11px}
+.hero .sub{font-size:14.5px}
+.grid{grid-template-columns:1fr;gap:16px;margin-top:18px}
+.band{height:80px}.band .disc{left:18px;width:50px;height:50px}
+.band .book{left:82px}.band .glyph{font-size:72px}
+.body{padding:18px 20px 20px}
+.btn{width:100%;justify-content:center;min-height:48px}
+footer{padding:22px 16px 36px}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><span class="logo">初中三年</span><span class="crumb">互动课件</span></header>
+<header class="topbar"><span class="brand"><i></i>初中三年</span>
+<nav class="crumb" aria-label="面包屑"><span class="cur">门户</span><span class="sep">›</span><span>选择学科</span></nav></header>
 <main class="wrap">
   <section class="hero">
+    <svg class="pattern" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1080 320">
+      <defs>
+        <pattern id="hui" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M6 50 V6 H50 V38 H20 V20 H36" fill="none" stroke="#D8C8AE" stroke-width="1.4"/>
+        </pattern>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.3" fill="#E0D2B6"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="320" fill="url(#dots)"/>
+      <rect x="700" width="380" height="320" fill="url(#hui)" opacity=".5"/>
+      <circle cx="980" cy="60" r="120" fill="none" stroke="#E7DAC2" stroke-width="1.5"/>
+      <circle cx="980" cy="60" r="84" fill="none" stroke="#EFE3CC" stroke-width="1.5"/>
+    </svg>
+    <div class="seal" aria-hidden="true">初</div>
     <div class="eyebrow">七年级上册 · 互动课件</div>
-    <h1>选择学科</h1>
-    <p>进入学科后选择章节与课时。3D 交互、实验演示与地图探究，手机与电脑均可打开。</p>
+    <h1>初中<em>三年</em></h1>
+    <p class="sub">一册一学科，一课一探究。3D 器物、真实地形、实验演示与几何作图，
+    进入学科后选择章节与课时，动手转一转、拖一拖、量一量。</p>
+    <div class="stats">
+      <span class="stat"><b>4</b>学科已上线</span>
+      <span class="stat"><b>20</b>章与单元</span>
+      <span class="stat"><b>69</b>单元 / 课时入口</span>
+      <span class="stat"><b>3D</b>互动模块</span>
+    </div>
   </section>
-  <nav class="grid">
-    <a class="card" style="--c:#A8402D" href="history/">
-      <span class="tag">历史</span><h2>中国历史</h2>
-      <div class="sub">七年级上册 · 史前时期到三国两晋南北朝</div>
-      <div class="meta">四个单元 →</div></a>
-    <a class="card" style="--c:#2E7D6B" href="geo/">
-      <span class="tag">地理</span><h2>地理</h2>
-      <div class="sub">七年级上册 · 地球、地图、陆地和海洋</div>
-      <div class="meta">五章十五节 →</div></a>
-    <a class="card" style="--c:#2B6CB0" href="science7a/">
-      <span class="tag">科学</span><h2>科学</h2>
-      <div class="sub">七年级上册（浙教版）· 探索自然、生命世界与宇宙</div>
-      <div class="meta">五章十七节 →</div></a>
-    <a class="card" style="--c:#7C4D9E" href="math/">
-      <span class="tag">数学</span><h2>数学</h2>
-      <div class="sub">七年级上册（浙教版）· 有理数到几何图形初步</div>
-      <div class="meta">六章三十三课时 →</div></a>
-    <div class="card soon"><span class="tag">语文</span><h2>语文</h2>
-      <div class="sub">筹备中</div><div class="meta">敬请期待</div></div>
-    <div class="card soon"><span class="tag">英语</span><h2>英语</h2>
-      <div class="sub">筹备中</div><div class="meta">敬请期待</div></div>
-    <div class="card soon"><span class="tag">道德与法治</span><h2>道德与法治</h2>
-      <div class="sub">筹备中</div><div class="meta">敬请期待</div></div>
+
+  <nav class="grid" aria-label="学科入口">
+    <a class="card" style="--c:#B23A2E;--c2:#D96A4A" href="history/">
+      <div class="band"><span class="glyph" aria-hidden="true">史</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v13"/><path d="M5 4v13a3 3 0 0 0 3 3h11"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6M9 11h4"/></svg></span>
+        <span class="book">中国历史 · 七年级上册</span></div>
+      <div class="body"><h2>历史</h2>
+        <p class="desc">从史前时期到三国两晋南北朝：3D 器物、真实地形与王朝沙盘。</p>
+        <div class="chips"><span class="chip">4 个单元</span><span class="chip">每单元六页</span><span class="chip">3D 互动</span></div>
+        <div class="enter"><span class="btn">进入学科<span class="arr">→</span></span></div></div></a>
+
+    <a class="card" style="--c:#2E7D5B;--c2:#4FA37E" href="geo/">
+      <div class="band"><span class="glyph" aria-hidden="true">地</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg></span>
+        <span class="book">地理 · 七年级上册</span></div>
+      <div class="body"><h2>地理</h2>
+        <p class="desc">地球、地图、陆地和海洋、天气与气候、居民与聚落。</p>
+        <div class="chips"><span class="chip">5 章</span><span class="chip">15 节</span><span class="chip">地图探究</span></div>
+        <div class="enter"><span class="btn">进入学科<span class="arr">→</span></span></div></div></a>
+
+    <a class="card" style="--c:#2563A8;--c2:#4A8AC4" href="science7a/">
+      <div class="band"><span class="glyph" aria-hidden="true">科</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4M11 3v5.2L5.6 18a2 2 0 0 0 1.8 3h9.2a2 2 0 0 0 1.8-3L13 8.2V3"/><path d="M8 15h8"/><circle cx="11" cy="18" r=".6" fill="currentColor"/><circle cx="14" cy="17" r=".6" fill="currentColor"/></svg></span>
+        <span class="book">科学 · 七年级上册（浙教版）</span></div>
+      <div class="body"><h2>科学</h2>
+        <p class="desc">探索自然、丰富多彩的生命世界与广袤浩瀚的宇宙。</p>
+        <div class="chips"><span class="chip">5 章</span><span class="chip">17 节</span><span class="chip">实验演示</span></div>
+        <div class="enter"><span class="btn">进入学科<span class="arr">→</span></span></div></div></a>
+
+    <a class="card" style="--c:#7A4FA3;--c2:#9B73C2" href="math/">
+      <div class="band"><span class="glyph" aria-hidden="true">数</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 12 5l8 15z"/><circle cx="12" cy="15.5" r="3.2"/></svg></span>
+        <span class="book">数学 · 七年级上册（浙教版）</span></div>
+      <div class="body"><h2>数学</h2>
+        <p class="desc">有理数、实数、代数式、一元一次方程到几何图形初步。</p>
+        <div class="chips"><span class="chip">6 章</span><span class="chip">33 课时</span><span class="chip">几何作图</span></div>
+        <div class="enter"><span class="btn">进入学科<span class="arr">→</span></span></div></div></a>
+
+    <div class="card soon" aria-disabled="true">
+      <div class="band"><span class="glyph" aria-hidden="true">语</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.4-4.2-2-8-2v14c3.8 0 6.2.6 8 2 1.8-1.4 4.2-2 8-2V4c-3.8 0-6.2.6-8 2z"/><path d="M12 6v14"/></svg></span>
+        <span class="book">语文 · 筹备中</span></div>
+      <div class="body"><h2>语文</h2>
+        <p class="desc">课件筹备中，敬请期待。</p>
+        <div class="chips"><span class="chip">预留</span></div>
+        <div class="enter"><span class="btn ghost">敬请期待</span></div></div></div>
+
+    <div class="card soon" aria-disabled="true">
+      <div class="band"><span class="glyph" aria-hidden="true">英</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M15.5 19v-7.5a2.5 2.5 0 0 1 5 0V19M15.5 15.5h5"/></svg></span>
+        <span class="book">英语 · 筹备中</span></div>
+      <div class="body"><h2>英语</h2>
+        <p class="desc">课件筹备中，敬请期待。</p>
+        <div class="chips"><span class="chip">预留</span></div>
+        <div class="enter"><span class="btn ghost">敬请期待</span></div></div></div>
+
+    <div class="card soon" aria-disabled="true">
+      <div class="band"><span class="glyph" aria-hidden="true">道</span>
+        <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M12 6 5 8m7-2 7 2"/><path d="M5 8l-2.2 5a3.4 3.4 0 0 0 4.4 0L5 8zM19 8l-2.2 5a3.4 3.4 0 0 0 4.4 0L19 8z"/></svg></span>
+        <span class="book">道德与法治 · 筹备中</span></div>
+      <div class="body"><h2>道德与法治</h2>
+        <p class="desc">课件筹备中，敬请期待。</p>
+        <div class="chips"><span class="chip">预留</span></div>
+        <div class="enter"><span class="btn ghost">敬请期待</span></div></div></div>
   </nav>
 </main>
-<footer>初中三年 · 互动课件</footer>
+<footer><span>初中三年 · 互动课件</span><span class="dot"></span>
+<span>手机与电脑均可打开</span><span class="dot"></span>
+<span>进入学科后选择章节与课时</span></footer>
 </body>
 </html>

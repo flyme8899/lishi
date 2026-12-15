@@ -746,18 +746,66 @@
 }
 </style>
 
+<style id="unified-shell-ui">
+/* 统一外壳 UI（2026-12-15）：只换肤顶栏/面包屑/按钮/卡片/页签/滑杆，内容与 3D 逻辑不动；面包屑栏高度保持 44px */
+:root{--ui-paper:#F6F1E7;--ui-card:#FFFDF8;--ui-ink:#2B2620;--ui-muted:#6B6257;--ui-line:#E3D9C8;--ui-accent:#B23A2E;
+--ui-serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
+--ui-shadow:0 10px 30px rgba(60,45,20,.10)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+outline:2px solid var(--ui-accent)!important;outline-offset:2px}
+/* 课时顶栏 .nav：纸面半透明毛玻璃（高度不变） */
+.nav{background:rgba(246,241,231,.88)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+border-bottom:1px solid var(--ui-line)!important;color:var(--ui-ink)}
+.nav .brand .logo,.nav .logo{background:var(--ui-accent)!important;color:#FFF6E8!important;border-radius:10px}
+.nav .brand h1,.nav .brand b{font-family:var(--ui-serif);color:var(--ui-ink);letter-spacing:1px}
+.nav .brand small{color:var(--ui-muted)}
+.nav .tabs button{border-radius:999px;color:var(--ui-muted);transition:transform .16s ease,background .16s ease,color .16s ease}
+.nav .tabs button:hover{background:rgba(178,58,46,.08);color:var(--ui-accent)}
+.nav .tabs button.on,.nav .tabs button[aria-selected="true"]{background:var(--ui-accent)!important;color:#fff!important;
+font-weight:700;box-shadow:0 6px 16px rgba(178,58,46,.28)}
+.nav .pager{color:var(--ui-muted)}
+.nav .pager button{border-radius:999px;border:1.5px solid var(--ui-line);background:var(--ui-card);
+color:var(--ui-ink);transition:transform .16s ease,border-color .16s ease,color .16s ease}
+.nav .pager button:hover{border-color:var(--ui-accent);color:var(--ui-accent);background:var(--ui-card)}
+.nav .pager #kp-toggle.on{background:var(--ui-accent);border-color:var(--ui-accent);color:#fff}
+/* 页面标题与卡片 */
+.bar h2{font-family:var(--ui-serif)}
+.card{border-radius:18px;box-shadow:var(--ui-shadow)}
+/* 按钮 / pill / chip：胶囊形，primary 强调色填充，ghost 1.5px 描边 */
+.pill{border-radius:999px!important;border:1.5px solid var(--ui-line);background:var(--ui-card);
+transition:transform .16s ease,border-color .16s ease,color .16s ease,background .16s ease}
+.pill:hover{border-color:var(--ui-accent);color:var(--ui-accent)}
+.pill.on{background:var(--ui-accent)!important;border-color:var(--ui-accent)!important;color:#fff!important;font-weight:700}
+.chip{border-radius:999px;background:rgba(178,58,46,.08);border:1px solid rgba(178,58,46,.22);color:var(--ui-muted)}
+.chip b{color:var(--ui-accent)}
+.cover-btns button,#p0 .cover-btns button{border-radius:999px!important;
+transition:transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
+.p5-tabs button,.p5-sub button,.period-switch button,.d3-tabs button,.ev-strip button{border-radius:999px!important}
+/* 滑杆 */
+input[type=range]{accent-color:var(--ui-accent)}
+input[type=range]::-webkit-slider-thumb{background:var(--ui-accent);border:2px solid #FFFDF8;
+box-shadow:0 2px 8px rgba(120,35,20,.35)}
+input[type=range]::-moz-range-thumb{background:var(--ui-accent);border:2px solid #FFFDF8;
+box-shadow:0 2px 8px rgba(120,35,20,.35)}
+/* 悬停上浮仅桌面 */
+@media (hover:hover) and (min-width:769px){
+.pill:hover,.nav .tabs button:hover,.nav .pager button:hover,
+.cover-btns button:hover,#p0 .cover-btns button:hover{transform:translateY(-2px)}
+}
+</style>
 <style id="unified-crumb-bar">
-.cz-crumb{flex:none;height:44px;display:flex;align-items:center;gap:8px;padding:0 20px;background:rgba(246,241,231,.95);border-bottom:1px solid #E3D9C8;font:13px/1.4 "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#6B6257;white-space:nowrap;overflow:hidden;position:relative;z-index:70}
-.cz-crumb .cz-brand{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:#23201B;text-decoration:none;margin-right:8px;display:inline-flex;align-items:center;gap:7px}
-.cz-crumb .cz-brand i{width:8px;height:8px;border-radius:50%;background:#A8402D;flex:none}
+.cz-crumb{flex:none;height:44px;display:flex;align-items:center;gap:8px;padding:0 20px;background:rgba(246,241,231,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #E3D9C8;font:13px/1.4 "Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#6B6257;white-space:nowrap;overflow:hidden;position:relative;z-index:70}
+.cz-crumb .cz-brand{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:#2B2620;text-decoration:none;margin-right:8px;min-height:44px;display:inline-flex;align-items:center;gap:7px}
+.cz-crumb .cz-brand i{width:8px;height:8px;border-radius:50%;background:#B23A2E;flex:none}
 .cz-crumb a{color:#6B6257;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.cz-crumb a:hover{color:#A8402D}
-.cz-crumb .cz-sep{color:#E3D9C8}
-.cz-crumb .cz-cur{color:#A8402D;font-weight:600}
+.cz-crumb a:hover{color:#B23A2E}
+.cz-crumb a:focus-visible{outline:2px solid #B23A2E;outline-offset:-2px;border-radius:6px}
+.cz-crumb .cz-sep{color:#C9BBA0}
+.cz-crumb .cz-cur{color:#B23A2E;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:768px){.cz-crumb{position:sticky;top:0;padding:0 12px;font-size:12.5px}}
 </style>
 <style>@media (min-width:769px){#viewport{inset:44px 0 0}.cz-crumb{position:fixed;top:0;left:0;right:0}}@media (max-width:768px){.nav{top:44px!important}}</style></head>
-<body><header class="cz-crumb"><a class="cz-brand" href="./"><i></i>初中三年</a><nav aria-label="面包屑" style="display:flex;align-items:center;gap:8px"><a href="./">门户</a><span class="cz-sep">/</span><a href="history/">历史</a><span class="cz-sep">/</span><span class="cz-cur">第三单元 秦汉时期</span></nav></header>
+<body><header class="cz-crumb"><a class="cz-brand" href="./"><i></i>初中三年</a><nav aria-label="面包屑" style="display:flex;align-items:center;gap:8px"><a href="./">门户</a><span class="cz-sep">›</span><a href="history/">历史</a><span class="cz-sep">›</span><span class="cz-cur">第三单元 秦汉时期</span></nav></header>
 <div id="viewport">
   <div id="canvas">
       <header class="nav">
