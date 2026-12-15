@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>历史 · 七年级上册《中国历史》· 初中三年</title>
+<title>历史 · 《中国历史》· 初中三年</title>
 <style>
 :root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--muted:#6B6257;--line:#E3D9C8;--c:#B23A2E;--c2:#D96A4A;
 --serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
@@ -80,6 +80,22 @@ transition:transform .18s ease,box-shadow .18s ease}
 .card:hover .btn{box-shadow:0 8px 20px rgba(150,45,30,.30)}
 .card:hover .btn .arr{transform:translateX(3px)}
 }
+
+/* 学期结构：已上线 + 预留 */
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+.sec-head h2{font-family:var(--serif);font-size:26px;letter-spacing:1px;margin:0}
+.sec-head .tag{font-size:12px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:5px 12px;
+color:#fff;background:var(--c)}
+.sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.grid.reserve{grid-template-columns:repeat(3,1fr)}
+.card.soon{border-style:dashed;border-color:#CBBFA5;background:rgba(255,253,248,.55);box-shadow:none;color:var(--muted)}
+.card.soon .thumb-soon{height:120px;display:grid;place-items:center;position:relative;overflow:hidden;
+background:linear-gradient(135deg,rgba(178,58,46,.10),rgba(107,98,87,.14))}
+.card.soon .thumb-soon .glyph2{font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(107,98,87,.28);line-height:1}
+.card.soon .badge{background:#8A7E6B;box-shadow:none}
+.card.soon .chip{color:var(--muted);background:rgba(107,98,87,.08);border-color:rgba(107,98,87,.22)}
+.btn.soon{background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}
 footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
 display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 footer .dot{width:4px;height:4px;border-radius:50%;background:#C9BBA0}
@@ -91,7 +107,8 @@ footer .dot{width:4px;height:4px;border-radius:50%;background:#C9BBA0}
 .hero .disc{width:52px;height:52px}.hero .disc svg{width:28px;height:28px}
 .hero h1{font-size:36px;letter-spacing:2px}
 .hero p{font-size:14.5px}
-.grid{grid-template-columns:1fr;gap:16px;margin-top:18px}
+.grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
+.sec-head{margin-top:26px}.sec-head h2{font-size:22px}
 .thumb img{height:176px}
 .body{padding:18px 20px 20px}
 .btn{width:100%;justify-content:center;min-height:48px}
@@ -117,7 +134,7 @@ footer{padding:22px 16px 36px}
     <span class="glyph" aria-hidden="true">史</span>
     <div class="head">
       <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v13"/><path d="M5 4v13a3 3 0 0 0 3 3h11"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6M9 11h4"/></svg></span>
-      <div><div class="eyebrow">七年级上册 · 中国历史</div><h1>历史</h1></div>
+      <div><div class="eyebrow">中国历史 · 七上已上线</div><h1>历史</h1></div>
     </div>
     <p>从史前时期到三国两晋南北朝，四个单元互动课件：3D 器物、真实地形与王朝沙盘，
     每一单元六页，动手探究文明的起源与王朝的更替。</p>
@@ -128,7 +145,8 @@ footer{padding:22px 16px 36px}
     </div>
   </section>
 
-  <nav class="grid" aria-label="单元入口">
+  <div class="sec-head"><h2>七年级上册</h2><span class="tag">已上线</span><p>中国古代史 · 史前时期至三国两晋南北朝</p></div>
+  <nav class="grid" aria-label="七年级上册单元入口">
     <a class="card" href="../unit1.html">
       <div class="thumb"><img src="unit1.jpg" alt="第一单元 史前时期预览">
         <span class="badge"><b>01</b>第一单元</span></div>
@@ -161,6 +179,31 @@ footer{padding:22px 16px 36px}
         <div class="chips"><span class="chip">六页课件</span><span class="chip">真实地形</span></div>
         <div class="enter"><span class="btn">进入课件<span class="arr">→</span></span></div></div></a>
   </nav>
+
+  <div class="sec-head"><h2>后续学期</h2><span class="tag soon">预留 · 建设中</span><p>位置已预留，课件制作中，敬请期待</p></div>
+  <div class="grid reserve" aria-label="预留学期">
+    <div class="card soon" aria-disabled="true">
+      <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">唐</span>
+        <span class="badge">七年级下册</span></div>
+      <div class="body"><h2>七下 · 中国古代史</h2>
+        <p class="desc">隋唐时期至明清时期</p>
+        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+    <div class="card soon" aria-disabled="true">
+      <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">近</span>
+        <span class="badge">八年级上册</span></div>
+      <div class="body"><h2>八上 · 中国近代史</h2>
+        <p class="desc">鸦片战争至解放战争</p>
+        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+    <div class="card soon" aria-disabled="true">
+      <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">今</span>
+        <span class="badge">八年级下册</span></div>
+      <div class="body"><h2>八下 · 中国现代史</h2>
+        <p class="desc">中华人民共和国的成立至新时代</p>
+        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+  </div>
 </main>
 <footer><span>初中三年 · 历史</span><span class="dot"></span>
 <span>手机与电脑均可打开</span></footer>
