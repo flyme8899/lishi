@@ -29,7 +29,7 @@ def breadcrumb(html, page_path):
     home = '../' * depth + 'lessons/课程总目录.html'
     chap = ('<i>/</i><a class="uni-cur" href="%s#/qishang/unit-%d">第%d章</a>' % (home, n, n)) if n else ''
     nav = ('<nav class="uni-crumb" aria-label="面包屑">'
-           '<a class="uni-brand" href="%s">初中三年</a><i>/</i>'
+           '<a class="uni-brand" href="%s">初中三年</a>'
            '<a href="%s">门户</a><i>/</i><a href="%s">科学</a>%s</nav>' % (portal, portal, home, chap))
     return re.sub(r'(<body[^>]*>)', r'\1' + nav, html, count=1)
 

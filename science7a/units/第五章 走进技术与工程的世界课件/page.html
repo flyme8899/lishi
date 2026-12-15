@@ -2545,11 +2545,11 @@ window.Dujiang3D = (function () {
 
   /* ================= 画布缩放 ================= */
   function fitCanvas(){
-    var s = Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    var s = Math.min(window.innerWidth/1920, (window.innerHeight-(window.innerWidth>768?44:0))/1080);
     var c = $('#canvas');
     c.style.transform = 'scale('+s+')';
     c.style.left = Math.max(0,(window.innerWidth-1920*s)/2)+'px';
-    c.style.top = Math.max(0,(window.innerHeight-1080*s)/2)+'px';
+    c.style.top = Math.max(0,((window.innerHeight-(window.innerWidth>768?44:0))-1080*s)/2)+'px';
   }
   window.addEventListener('resize',fitCanvas); fitCanvas();
 
