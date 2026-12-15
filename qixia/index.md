@@ -70,6 +70,6 @@
 
 ## 源码
 
-- 源码包（含 22 课数据与全部生成脚本）：https://aka.doubaocdn.com/s/mKrfneM55n
+- 源码包（含 22 课数据与全部生成脚本）：https://aka.doubaocdn.com/s/PJA4YfqZ9a
 - 包内 `build_lessons.py`（五屏模板 + `fit()` + 可覆盖的页标题 / 标签 / 栏目名）、`lessons_data.py`（22 课数据，字段 `n/t/u/k/q/y/p/s/e/z`，活动课额外用 `ui/l1/c1/tag1/no`）、`build_index.py`（目录与短码）。
 - 单元课件生成脚本同在包内：`sec_u1.py`、`ext_css.py`、`patch_u1.py`、`build_v3.py`、`build_units.py`，配套 `unit1_v2.html`、`unit2_body.html`、`unit3_body.html`、`viewer_tpl.js` 等。
