@@ -3,62 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>历史 · 七年级上册《中国历史》</title>
+<title>历史 · 七年级上册《中国历史》· 初中三年</title>
 <style>
-:root{--paper:#F6F1E7;--surface:#FFFDF8;--ink:#23201B;--muted:#6B6257;--line:#E3D9C8;--c:#A8402D;
---serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
---sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+:root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--muted:#6B6257;--line:#E3D9C8;--c:#B23A2E;--c2:#D96A4A;
+--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
+--sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+--shadow:0 10px 30px rgba(60,45,20,.10)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+background-color:var(--paper);
+background-image:radial-gradient(rgba(120,95,55,.10) 1px,transparent 1.4px),
+linear-gradient(rgba(120,95,55,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(120,95,55,.035) 1px,transparent 1px);
+background-size:22px 22px,44px 44px,44px 44px}
 a{color:inherit;text-decoration:none}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 22px;
-background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13.5px}
-.logo{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:2px;margin-right:8px}
-.crumb{color:var(--muted)}.crumb a:hover{color:var(--c)}.crumb b{color:var(--ink);font-weight:600}
-.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 56px}
-.hero{border-radius:16px;padding:36px 34px;color:#FBF3E4;background:linear-gradient(135deg,#8C3524,#A8402D 60%,#C05A3A);
-box-shadow:0 16px 36px rgba(120,50,30,.25)}
-.hero .eyebrow{font-size:12px;letter-spacing:3px;opacity:.85}
-.hero h1{font-family:var(--serif);font-size:40px;margin:10px 0 8px;letter-spacing:2px}
-.hero p{margin:0;font-size:14.5px;line-height:1.8;opacity:.92}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
-.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
-box-shadow:0 6px 20px rgba(60,45,20,.06);transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,45,20,.12)}
-.card img{width:100%;height:190px;object-fit:cover;display:block}
-.card .body{padding:20px 22px 18px}
-.card .no{font-size:12.5px;letter-spacing:2px;color:var(--c);font-weight:700}
-.card h2{font-family:var(--serif);font-size:23px;margin:8px 0 6px;line-height:1.4}
-.card .sub{color:var(--muted);font-size:13.5px;line-height:1.7}
-.card .meta{margin-top:14px;font-size:13px;color:var(--c);font-weight:600}
-footer{max-width:1080px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:12.5px}
-@media (max-width:768px){.grid{grid-template-columns:1fr}.hero{padding:28px 22px}.hero h1{font-size:30px}
-.wrap{padding:22px 16px 44px}.card img{height:170px}.topbar{padding:10px 16px}}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+/* 顶栏：固定 44px（与课时页 fitCanvas 占位一致），只换肤 */
+.topbar{position:sticky;top:0;z-index:20;height:44px;display:flex;align-items:center;gap:10px;padding:0 22px;
+background:rgba(246,241,231,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:2px;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;min-height:44px;flex:none}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.crumb{display:flex;align-items:center;gap:8px;min-width:0}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}
+.crumb a:hover{color:var(--c)}
+.crumb .sep{color:#C9BBA0}
+.crumb .cur{color:var(--c);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 22px 20px}
+/* 学科 Hero */
+.hero{position:relative;overflow:hidden;border-radius:18px;color:#FFF6E8;
+background:linear-gradient(120deg,#8E2B20,var(--c) 55%,var(--c2));
+box-shadow:0 16px 38px rgba(150,45,30,.28);padding:44px 48px 38px}
+.hero .pattern{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.hero .glyph{position:absolute;right:26px;top:50%;transform:translateY(-50%);
+font-family:var(--serif);font-size:170px;font-weight:700;line-height:1;color:rgba(255,246,232,.16)}
+.hero .head{position:relative;display:flex;align-items:center;gap:18px}
+.hero .disc{width:64px;height:64px;flex:none;border-radius:50%;background:rgba(255,253,248,.95);
+color:var(--c);display:grid;place-items:center;box-shadow:0 8px 20px rgba(60,15,5,.25)}
+.hero .disc svg{width:34px;height:34px}
+.hero .eyebrow{font-size:12px;letter-spacing:4px;opacity:.88}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.12;letter-spacing:3px;margin:6px 0 0}
+.hero p{position:relative;margin:18px 0 0;font-size:15px;line-height:1.9;opacity:.94;max-width:640px}
+.stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;
+background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-size:13px}
+.stat b{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1}
+.stat:last-child b{font-family:var(--serif);font-size:15px}
+/* 单元卡 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-height:44px;
+transition:transform .18s ease,box-shadow .18s ease}
+.thumb{position:relative;flex:none}
+.thumb img{width:100%;height:196px;object-fit:cover;display:block}
+.thumb::after{content:"";position:absolute;inset:0;
+background:linear-gradient(180deg,transparent 55%,rgba(43,26,12,.38))}
+.badge{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
+border-radius:999px;padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;
+letter-spacing:1px;box-shadow:0 6px 16px rgba(120,35,20,.35)}
+.badge b{font-family:Georgia,"Times New Roman",serif;font-size:15px}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+.body h2{font-family:var(--serif);font-size:24px;line-height:1.35;letter-spacing:.5px;margin:0 0 6px}
+.body .desc{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12px;border-radius:999px;padding:5px 12px;color:var(--c);
+background:rgba(178,58,46,.09);border:1px solid rgba(178,58,46,.22)}
+.enter{margin-top:auto;padding-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;
+padding:11px 22px;font-size:14.5px;font-weight:700;background:var(--c);color:#fff;
+transition:transform .18s ease,box-shadow .18s ease}
+.btn .arr{transition:transform .18s ease}
+@media (hover:hover) and (min-width:769px){
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,45,20,.16)}
+.card:hover .btn{box-shadow:0 8px 20px rgba(150,45,30,.30)}
+.card:hover .btn .arr{transform:translateX(3px)}
+}
+footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
+display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+footer .dot{width:4px;height:4px;border-radius:50%;background:#C9BBA0}
+@media (max-width:768px){
+.wrap{padding:20px 16px 8px}
+.topbar{padding:0 14px}
+.hero{padding:30px 22px 28px}
+.hero .glyph{font-size:110px;right:8px}
+.hero .disc{width:52px;height:52px}.hero .disc svg{width:28px;height:28px}
+.hero h1{font-size:36px;letter-spacing:2px}
+.hero p{font-size:14.5px}
+.grid{grid-template-columns:1fr;gap:16px;margin-top:18px}
+.thumb img{height:176px}
+.body{padding:18px 20px 20px}
+.btn{width:100%;justify-content:center;min-height:48px}
+footer{padding:22px 16px 36px}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="logo" href="../">初中三年</a>
-<nav class="crumb"><a href="../">门户</a> / <b>历史</b></nav></header>
+<header class="topbar"><a class="brand" href="../"><i></i>初中三年</a>
+<nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span class="sep">›</span><span class="cur">历史</span></nav></header>
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">七年级上册 · 中国历史</div>
-    <h1>历史</h1>
-    <p>从史前时期到三国两晋南北朝，四个单元互动课件：3D 器物、真实地形与王朝沙盘。</p>
+    <svg class="pattern" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1080 300">
+      <defs>
+        <pattern id="hui" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M6 50 V6 H50 V38 H20 V20 H36" fill="none" stroke="rgba(255,240,220,.35)" stroke-width="1.4"/>
+        </pattern>
+      </defs>
+      <rect x="680" width="400" height="300" fill="url(#hui)"/>
+      <circle cx="1000" cy="40" r="110" fill="none" stroke="rgba(255,240,220,.30)" stroke-width="1.5"/>
+      <circle cx="1000" cy="40" r="76" fill="none" stroke="rgba(255,240,220,.22)" stroke-width="1.5"/>
+    </svg>
+    <span class="glyph" aria-hidden="true">史</span>
+    <div class="head">
+      <span class="disc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v13"/><path d="M5 4v13a3 3 0 0 0 3 3h11"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6M9 11h4"/></svg></span>
+      <div><div class="eyebrow">七年级上册 · 中国历史</div><h1>历史</h1></div>
+    </div>
+    <p>从史前时期到三国两晋南北朝，四个单元互动课件：3D 器物、真实地形与王朝沙盘，
+    每一单元六页，动手探究文明的起源与王朝的更替。</p>
+    <div class="stats">
+      <span class="stat"><b>4</b>个单元</span>
+      <span class="stat"><b>6</b>页 / 单元</span>
+      <span class="stat"><b>3D</b>互动模块</span>
+    </div>
   </section>
-  <nav class="grid">
-    <a class="card" href="../unit1.html"><img src="unit1.jpg" alt="第一单元预览">
-      <div class="body"><div class="no">第一单元</div><h2>史前时期</h2>
-      <div class="sub">原始社会与中华文明的起源</div><div class="meta">进入课件 →</div></div></a>
-    <a class="card" href="../unit2.html"><img src="unit2.jpg" alt="第二单元预览">
-      <div class="body"><div class="no">第二单元</div><h2>夏商周时期</h2>
-      <div class="sub">奴隶制王朝的更替和向封建社会的过渡</div><div class="meta">进入课件 →</div></div></a>
-    <a class="card" href="../unit3.html"><img src="unit3.jpg" alt="第三单元预览">
-      <div class="body"><div class="no">第三单元</div><h2>秦汉时期</h2>
-      <div class="sub">统一多民族封建国家的建立和巩固</div><div class="meta">进入课件 →</div></div></a>
-    <a class="card" href="../unit4.html"><img src="unit4.jpg" alt="第四单元预览">
-      <div class="body"><div class="no">第四单元</div><h2>三国两晋南北朝时期</h2>
-      <div class="sub">政权分立与民族交融</div><div class="meta">进入课件 →</div></div></a>
+
+  <nav class="grid" aria-label="单元入口">
+    <a class="card" href="../unit1.html">
+      <div class="thumb"><img src="unit1.jpg" alt="第一单元 史前时期预览">
+        <span class="badge"><b>01</b>第一单元</span></div>
+      <div class="body"><h2>史前时期</h2>
+        <p class="desc">原始社会与中华文明的起源</p>
+        <div class="chips"><span class="chip">六页课件</span><span class="chip">3D 器物</span></div>
+        <div class="enter"><span class="btn">进入课件<span class="arr">→</span></span></div></div></a>
+
+    <a class="card" href="../unit2.html">
+      <div class="thumb"><img src="unit2.jpg" alt="第二单元 夏商周时期预览">
+        <span class="badge"><b>02</b>第二单元</span></div>
+      <div class="body"><h2>夏商周时期</h2>
+        <p class="desc">奴隶制王朝的更替和向封建社会的过渡</p>
+        <div class="chips"><span class="chip">六页课件</span><span class="chip">青铜器物</span></div>
+        <div class="enter"><span class="btn">进入课件<span class="arr">→</span></span></div></div></a>
+
+    <a class="card" href="../unit3.html">
+      <div class="thumb"><img src="unit3.jpg" alt="第三单元 秦汉时期预览">
+        <span class="badge"><b>03</b>第三单元</span></div>
+      <div class="body"><h2>秦汉时期</h2>
+        <p class="desc">统一多民族封建国家的建立和巩固</p>
+        <div class="chips"><span class="chip">六页课件</span><span class="chip">王朝沙盘</span></div>
+        <div class="enter"><span class="btn">进入课件<span class="arr">→</span></span></div></div></a>
+
+    <a class="card" href="../unit4.html">
+      <div class="thumb"><img src="unit4.jpg" alt="第四单元 三国两晋南北朝时期预览">
+        <span class="badge"><b>04</b>第四单元</span></div>
+      <div class="body"><h2>三国两晋南北朝时期</h2>
+        <p class="desc">政权分立与民族交融</p>
+        <div class="chips"><span class="chip">六页课件</span><span class="chip">真实地形</span></div>
+        <div class="enter"><span class="btn">进入课件<span class="arr">→</span></span></div></div></a>
   </nav>
 </main>
-<footer>初中三年 · 历史</footer>
+<footer><span>初中三年 · 历史</span><span class="dot"></span>
+<span>手机与电脑均可打开</span></footer>
 </body>
 </html>
