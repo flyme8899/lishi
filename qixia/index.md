@@ -2,7 +2,7 @@
 
 ## 入口
 
-- 七下课时目录：https://aka.doubaocdn.com/s/676pspSnDQ
+- 七下课时目录：https://aka.doubaocdn.com/s/GPWuEvUSKL
 
 结构：册次 → 单元 → 课时。单元表头旁只有一个「单元课件」入口（第一单元 11 屏，第二、三单元各 7 屏）；表头下方是本单元 7 个单课时。八上、八下保留空位。
 
@@ -16,25 +16,25 @@
 
 ## 单课时（21 课 · 5 屏版）
 
-01 xYPddOGC6E｜02 YsCHXf6hYH｜03 zIBJMcsOLO｜04 xg8OVW1ZKw｜05 6GmnOFwVLe｜06 seSO7LfLDU｜07 gupn9K7BNs
+01 5SESLCQnWp｜02 O0xLqtfaJe｜03 8I40Yj7r8c｜04 3DInkRtNKR｜05 zBmLu0jbS7｜06 MrQylOuBuZ｜07 OpSYWa87kj
 
-08 0jXjA2EKGU｜09 kiM6wpp2TZ｜10 B8vt94uiSI｜11 XdKfQ7OIKb｜12 YLkbdBUDOc｜13 l4ULTInVC0｜14 ff5mVmtXqk
+08 FjIHfxqZMD｜09 dQ8HLAXVsS｜10 RLebo8fnjk｜11 kix3sqUpjH｜12 JGnEjr6TyX｜13 wpx4YgXgb7｜14 LvROAeeuvg
 
-15 Dte88lnUZx｜16 JbQyTcxZaU｜17 z25VgkG2PT｜18 4lWEzrR3yH｜19 yCAf2O3KGo｜20 B0ERWT7f1b｜21 WACQDOdiCQ
+15 OIAiLFqFO2｜16 d0mPcoYtIO｜17 iZDIUtSr1U｜18 oXBCiCeVjF｜19 Dn3mgXOMxZ｜20 IdbWTTI0dM｜21 UCmy3Knlne
 
 （前缀 https://aka.doubaocdn.com/s/）
 
-## 单课时五屏结构（本轮改造）
+## 单课时五屏结构
 
 1. 导入：课号、课题、关键词、导入问题、本课子目、本课脉络（4 个年份轴点）。
 2. 时空定位：左侧四件大事时间轴，右侧背景 / 经过 / 影响。
-3. 核心考点：2×2 四张考点卡 + 一条史料研读。
-4. 教材要点（新增）：按教材子目逐条展开，每条 80–110 字，补年份、机制与影响，左侧子目名、右侧正文。
+3. 核心考点：2×2 四张考点卡（右上角 01–04 序号）+ 一条史料研读。
+4. 教材要点：按教材子目逐条展开，每条 80–110 字，补年份、机制与影响，左侧子目名、右侧正文。
 5. 当堂检测：两道选择题 + 答案解析 + 本课小结（子目线索 + 关键词）。
 
 教材要点共 21 课 × 4 条 = 84 条，正文按教材原文表述，不引入教材以外的说法。
 
-## 本轮知识点补齐（对照教材子目）
+## 知识点补齐（对照教材子目）
 
 - 第1课：开创科举（分科考试、进士科）、营建东都、三征辽东。
 - 第2课：唐朝建立、均田与租庸调、武则天（改唐为周、为开元铺路）。
