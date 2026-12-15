@@ -1,0 +1,42 @@
+name: import-science7b-source
+
+on:
+  push:
+    branches: [science7b-source]
+    paths:
+      - '.github/workflows/import-science7b-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: science7b-source
+          fetch-depth: 0
+
+      - name: Download source bundle
+        run: |
+          curl -L --fail --retry 3 -o /tmp/src.zip "https://aka.doubaocdn.com/s/AhkFtcn8SW"
+          echo "0342f9d62a7d51f05d9a15cb0a2722f4f48164c18f81138a869e35afb9a8ed9a  /tmp/src.zip" | sha256sum -c -
+
+      - name: Unpack into science7b
+        run: |
+          mkdir -p science7b
+          unzip -q -o /tmp/src.zip -d science7b
+          rm -f "science7b/七年级下册科学课件源码.zip"
+          find science7b -maxdepth 2 -type d | sort
+
+      - name: Commit source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A science7b
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "science7b: import source code (decks, blender, models, tpl)"
+          git push origin HEAD:science7b-source
