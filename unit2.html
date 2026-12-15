@@ -1009,21 +1009,23 @@
 --ui-shadow:0 10px 30px rgba(60,45,20,.10)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
 outline:2px solid var(--ui-accent)!important;outline-offset:2px}
-/* 课时顶栏 .nav：纸面半透明毛玻璃（高度不变） */
+/* 课时顶栏 .nav：纸面半透明毛玻璃（高度不变）；前景色须 !important，否则被上方 unified-nav-style 深色顶栏的近白字压住 */
 .nav{background:rgba(246,241,231,.88)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-border-bottom:1px solid var(--ui-line)!important;color:var(--ui-ink)}
+border-bottom:1px solid var(--ui-line)!important;color:var(--ui-ink)!important}
 .nav .brand .logo,.nav .logo{background:var(--ui-accent)!important;color:#FFF6E8!important;border-radius:10px}
-.nav .brand h1,.nav .brand b{font-family:var(--ui-serif);color:var(--ui-ink);letter-spacing:1px}
-.nav .brand small{color:var(--ui-muted)}
-.nav .tabs button{border-radius:999px;color:var(--ui-muted);transition:transform .16s ease,background .16s ease,color .16s ease}
-.nav .tabs button:hover{background:rgba(178,58,46,.08);color:var(--ui-accent)}
+.nav .brand h1,.nav .brand b{font-family:var(--ui-serif);color:var(--ui-ink)!important;letter-spacing:1px}
+.nav .brand small{color:var(--ui-muted)!important}
+.nav .tabs button{border-radius:999px;color:var(--ui-ink)!important;transition:transform .16s ease,background .16s ease,color .16s ease}
+.nav .tabs button:hover{background:rgba(178,58,46,.08)!important;color:var(--ui-accent)!important}
 .nav .tabs button.on,.nav .tabs button[aria-selected="true"]{background:var(--ui-accent)!important;color:#fff!important;
 font-weight:700;box-shadow:0 6px 16px rgba(178,58,46,.28)}
-.nav .pager{color:var(--ui-muted)}
-.nav .pager button{border-radius:999px;border:1.5px solid var(--ui-line);background:var(--ui-card);
-color:var(--ui-ink);transition:transform .16s ease,border-color .16s ease,color .16s ease}
-.nav .pager button:hover{border-color:var(--ui-accent);color:var(--ui-accent);background:var(--ui-card)}
-.nav .pager #kp-toggle.on{background:var(--ui-accent);border-color:var(--ui-accent);color:#fff}
+.nav .pager{color:var(--ui-muted)!important}
+.nav .pager #pager{color:var(--ui-muted)!important}
+.nav .pager button{border-radius:999px;border:1.5px solid var(--ui-line)!important;background:var(--ui-card)!important;
+color:var(--ui-ink)!important;transition:transform .16s ease,border-color .16s ease,color .16s ease}
+.nav .pager button:hover{border-color:var(--ui-accent)!important;color:var(--ui-accent)!important;background:var(--ui-card)!important}
+.nav .pager button:disabled{opacity:.6!important}
+.nav .pager #kp-toggle.on{background:var(--ui-accent)!important;border-color:var(--ui-accent)!important;color:#fff!important}
 /* 页面标题与卡片 */
 .bar h2{font-family:var(--ui-serif)}
 .card{border-radius:18px;box-shadow:var(--ui-shadow)}

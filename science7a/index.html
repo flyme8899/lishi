@@ -84,6 +84,25 @@ h1 em{font-style:normal;color:#FFE1A8;}
 .lessons .t{font-size:15.5px;font-weight:600;letter-spacing:.3px;}
 .lessons .arrow{margin-left:auto;color:var(--muted);font-size:16px;flex:none;}
 .lessons a:hover .arrow{color:var(--accent);}
+
+/* 学期结构：已上线 + 预留（同历史首页 reserve 样式，科学蓝配色） */
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+.sec-head h2{font-family:var(--serif);font-size:26px;letter-spacing:1px;margin:0}
+.sec-head .tag{font-size:12px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:5px 12px;color:#fff;background:var(--accent)}
+.sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.reserve-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.soon-card{border:1.5px dashed #B9AB93;border-radius:18px;background:rgba(255,253,248,.55);box-shadow:none;color:var(--muted);overflow:hidden;display:flex;flex-direction:column}
+.soon-thumb{height:120px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(37,99,168,.10),rgba(107,98,87,.14))}
+.soon-thumb .glyph2{font-family:var(--serif);font-size:46px;font-weight:700;letter-spacing:4px;color:rgba(107,98,87,.30);line-height:1}
+.soon-badge{position:absolute;left:14px;top:12px;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:#8A7E6B;border-radius:999px;padding:5px 12px}
+.soon-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.soon-body h3{font-family:var(--serif);font-size:20px;margin:0 0 8px;color:var(--muted)}
+.soon-body .desc{margin:0 0 14px;font-size:14px;line-height:1.7}
+.soon-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.soon-chips .chip{font-size:12px;color:var(--muted);background:rgba(107,98,87,.08);border:1px solid rgba(107,98,87,.22);border-radius:999px;padding:4px 11px}
+.btn-soon{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;padding:10px 22px;font-size:14px;font-weight:700;background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}
+
 .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);
   display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;
   color:var(--muted);font-size:13px;line-height:1.7;}
@@ -105,6 +124,9 @@ h1 em{font-style:normal;color:#FFE1A8;}
   .ch-unit{margin-left:60px;}
   .lessons a{min-height:54px;padding:9px 8px;}
   .lessons .t{font-size:15px;}
+  .sec-head{margin-top:26px}.sec-head h2{font-size:22px}
+  .reserve-grid{grid-template-columns:1fr;gap:16px;margin-top:18px}
+  .btn-soon{width:100%;min-height:48px}
 }
 </style>
 </head>
@@ -127,7 +149,7 @@ h1 em{font-style:normal;color:#FFE1A8;}
       <circle cx="57" cy="174" r="6" fill="#BCD6EE"/>
     </svg>
     <div class="hero-in">
-      <div class="eyebrow">浙教版 · 七年级上册</div>
+      <div class="eyebrow">浙教版 · 七年级上册 · 已上线</div>
       <h1>科学 · <em>探索自然</em></h1>
       <p class="lead">五章十七节：探索自然的科学、丰富多彩的生命世界、广袤浩瀚的宇宙、多种多样的运动、走进技术与工程的世界。每章有整章课件，每节有单课时课件。</p>
       <div class="hero-acts">
@@ -142,6 +164,7 @@ h1 em{font-style:normal;color:#FFE1A8;}
     </div>
   </section>
 
+  <div class="sec-head"><h2>七年级上册</h2><span class="tag">已上线</span><p>浙教版科学 · 五章十七节</p></div>
   <div class="chapters">
     <section class="chapter">
       <div class="ch-head"><span class="ch-no">1</span>
@@ -199,6 +222,32 @@ h1 em{font-style:normal;color:#FFE1A8;}
         <li><a href="lessons/5.2 像工程师那样实践/5.2 像工程师那样实践.html"><span class="code">5.2</span><span class="t">像工程师那样实践</span><span class="arrow">→</span></a></li>
       </ul>
     </section>
+  </div>
+
+
+  <div class="sec-head"><h2>后续学期</h2><span class="tag soon">预留 · 建设中</span><p>位置已预留，课件制作中，敬请期待</p></div>
+  <div class="reserve-grid" aria-label="预留学期">
+    <div class="soon-card" aria-disabled="true">
+      <div class="soon-thumb"><span class="glyph2" aria-hidden="true">七下</span>
+        <span class="soon-badge">七年级下册</span></div>
+      <div class="soon-body"><h3>七下 · 科学</h3>
+        <p class="desc">浙教版科学后续学期，建设中</p>
+        <div class="soon-chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <span class="btn-soon">敬请期待</span></div></div>
+    <div class="soon-card" aria-disabled="true">
+      <div class="soon-thumb"><span class="glyph2" aria-hidden="true">八上</span>
+        <span class="soon-badge">八年级上册</span></div>
+      <div class="soon-body"><h3>八上 · 科学</h3>
+        <p class="desc">浙教版科学后续学期，建设中</p>
+        <div class="soon-chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <span class="btn-soon">敬请期待</span></div></div>
+    <div class="soon-card" aria-disabled="true">
+      <div class="soon-thumb"><span class="glyph2" aria-hidden="true">八下</span>
+        <span class="soon-badge">八年级下册</span></div>
+      <div class="soon-body"><h3>八下 · 科学</h3>
+        <p class="desc">浙教版科学后续学期，建设中</p>
+        <div class="soon-chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
+        <span class="btn-soon">敬请期待</span></div></div>
   </div>
 
   <footer class="foot">
