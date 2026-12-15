@@ -3,53 +3,61 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#1c1913;overflow:hidden}
-body{font-family:"Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;color:#2A241B}
+body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#2B2620}
+h1,h2,.seal,.cname,.ptitle{font-family:"Noto Serif SC","Songti SC",serif}
+a:focus-visible,button:focus-visible{outline:3px solid rgba(122,79,163,.45);outline-offset:2px}
+input[type=range]{accent-color:#7A4FA3;min-height:44px}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;
-  background:#F6F1E7;display:flex;flex-direction:column}
-header{height:84px;flex:none;display:flex;align-items:center;gap:18px;padding:0 40px;background:#2A241D;color:#F6EEDF}
-.seal{width:44px;height:44px;border:1.5px solid #8F63B3;color:#C9AEE0;display:grid;place-items:center;font-size:24px;font-weight:700;border-radius:6px}
+  background-color:#F6F1E7;background-image:radial-gradient(rgba(122,79,163,.055) 1px,transparent 1.4px);
+  background-size:22px 22px;display:flex;flex-direction:column}
+header{height:84px;flex:none;display:flex;align-items:center;gap:14px;padding:0 40px;color:#FFFDF8;
+  background:linear-gradient(135deg,#5E3B82 0%,#7A4FA3 58%,#9773B8 100%)}
+.seal{width:46px;height:46px;flex:none;border:1px solid rgba(255,253,248,.45);background:rgba(255,253,248,.14);color:#FFFDF8;display:grid;place-items:center;font-size:24px;font-weight:700;border-radius:14px}
 h1{font-size:27px;font-weight:600;letter-spacing:.5px}
-header .back{font-size:13.5px;color:#D8C6A8;text-decoration:none;border:1px solid rgba(216,198,168,.4);padding:5px 10px;border-radius:6px;letter-spacing:.5px}
-header .back:hover{color:#FFF3DF;border-color:rgba(255,243,223,.6)}
-header .meta{margin-left:auto;font-size:15px;color:#C9B79B;letter-spacing:.4px}
-header .meta b{color:#F0D9A8;font-weight:600}
+header .back{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;color:#FFFDF8;text-decoration:none;
+  border:1px solid rgba(255,253,248,.45);background:rgba(255,253,248,.10);padding:8px 15px;border-radius:999px;letter-spacing:.5px;transition:.16s}
+header .back:hover{background:rgba(255,253,248,.22)}
+header .meta{margin-left:auto;font-size:15px;color:rgba(255,253,248,.88);letter-spacing:.4px}
+header .meta b{color:#F3D9A4;font-weight:700}
 main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
 nav{border-right:1px solid rgba(120,100,70,.18);padding:22px 18px;display:flex;flex-direction:column;gap:10px;background:rgba(255,252,244,.45)}
 .ch{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;
-  padding:12px 14px;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;font-family:inherit}
+  padding:12px 14px;border:1px solid transparent;border-radius:18px;background:transparent;cursor:pointer;font-family:inherit;min-height:64px;transition:.16s}
 .ch:hover{background:rgba(255,255,255,.6)}
-.ch.on{background:#FFFDF6;border-color:rgba(124,77,158,.35);box-shadow:0 6px 18px rgba(90,70,40,.10)}
-.cno{grid-row:1/3;font-size:30px;line-height:1;color:#C9A227;font-family:Georgia,serif;align-self:center}
-.cname{font-size:17px;font-weight:600;color:#2A241B}
+.ch.on{background:#FFFDF8;border-color:rgba(122,79,163,.42);box-shadow:0 10px 28px rgba(90,70,40,.08)}
+.cno{grid-row:1/3;width:46px;height:46px;display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;
+  color:#7A4FA3;background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.28);border-radius:14px;font-family:Georgia,serif;align-self:center}
+.cname{font-size:17px;font-weight:600;color:#2B2620}
 .cnum{font-size:12.5px;color:#8B8170;margin-top:3px}
 section.panel{display:none;padding:26px 34px 22px;min-height:0;overflow:auto}
 section.panel.on{display:flex;flex-direction:column}
 .phead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .ptitle{display:flex;align-items:baseline;gap:12px}
-.ptitle b{font-size:15px;color:#7C4D9E;letter-spacing:2px}
+.ptitle b{font-size:15px;color:#7A4FA3;letter-spacing:2px}
 .ptitle h2{font-size:36px;font-weight:700;letter-spacing:1px}
 .pact{display:flex;align-items:center;gap:16px}
-.unit{display:inline-block;padding:10px 18px;border-radius:8px;background:#7C4D9E;color:#FFF8EC;
-  text-decoration:none;font-size:15.5px;letter-spacing:.5px;box-shadow:0 6px 16px rgba(124,77,158,.22)}
-.unit:hover{background:#68408A}
+.unit{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.32);color:#7A4FA3;font-weight:600;
+  text-decoration:none;font-size:15.5px;letter-spacing:.5px}
+.unit:hover{background:rgba(122,79,163,.16)}
 .pnote{font-size:13px;color:#8B8170}
 .psub{margin:10px 0 20px;font-size:15.5px;color:#6E6453;border-left:3px solid #C9A227;padding-left:12px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start}
 .ls{position:relative;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;align-items:center;
-  padding:16px 18px;background:rgba(255,253,246,.92);border:1px solid rgba(120,100,70,.20);border-radius:12px;
-  text-decoration:none;color:inherit;transition:.18s;box-shadow:0 2px 6px rgba(90,70,40,.05)}
-.ls:hover{transform:translateY(-3px);border-color:rgba(124,77,158,.45);box-shadow:0 10px 24px rgba(90,70,40,.14)}
-.lno{grid-row:1/3;font-family:Georgia,serif;font-size:22px;color:#7C4D9E;align-self:center}
+  padding:16px 18px;background:#FFFDF8;border:1px solid #E3D9C8;border-radius:18px;
+  text-decoration:none;color:inherit;transition:.18s;box-shadow:0 10px 28px rgba(90,70,40,.08)}
+@media(hover:hover) and (min-width:769px){.ls:hover,.ch:hover{transform:translateY(-2px);border-color:rgba(122,79,163,.45);box-shadow:0 12px 24px rgba(90,70,40,.12)}}
+.lno{grid-row:1/3;justify-self:start;font-family:Georgia,serif;font-size:15px;font-weight:700;color:#7A4FA3;
+  background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.25);border-radius:999px;padding:6px 10px;align-self:center}
 .lt{font-size:19px;font-weight:600;line-height:1.25}
-.lgo{font-size:12.5px;color:#8B8170;margin-top:6px}
-.keybox{margin-top:20px;background:rgba(255,252,244,.55);border-left:3px solid #C9A227;border-radius:0 8px 8px 0;padding:14px 18px 12px}
-.keybox>b{font-size:13px;letter-spacing:2px;color:#7C4D9E}
+.lgo{font-size:24px;line-height:1;color:#7A4FA3;margin-top:2px}
+.keybox{margin-top:20px;background:#FFFDF8;border:1px solid #E3D9C8;border-left:3px solid #7A4FA3;border-radius:18px;box-shadow:0 10px 28px rgba(90,70,40,.08);padding:14px 18px 12px}
+.keybox>b{font-size:13px;letter-spacing:2px;color:#7A4FA3}
 .keypts{list-style:none;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
 .keypts li{position:relative;padding-left:14px;font-size:14px;line-height:1.7;color:#5A5242}
 .keypts li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#C9A227}
 .tips{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:22px}
-.tip{background:rgba(255,252,244,.6);border:1px dashed rgba(120,100,70,.28);border-radius:10px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
-.tip b{flex:none;font-size:13px;color:#7C4D9E;letter-spacing:1px;border:1px solid rgba(124,77,158,.35);border-radius:4px;padding:2px 6px}
+.tip{background:#FFFDF8;border:1px dashed rgba(122,79,163,.35);border-radius:18px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
+.tip b{flex:none;font-size:13px;color:#7A4FA3;letter-spacing:1px;background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.30);border-radius:999px;padding:4px 10px}
 .tip span{font-size:13.5px;line-height:1.6;color:#6E6453}
 footer{flex:none;height:52px;display:flex;align-items:center;gap:18px;padding:0 40px;border-top:1px solid rgba(120,100,70,.16);font-size:13px;color:#8B8170}
 footer .dot{width:5px;height:5px;border-radius:50%;background:#C9A227}
@@ -83,7 +91,7 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
 }
 </style></head><body>
 <div id="stage">
-  <header><a class="back" href="../">初中三年</a><a class="back" href="../">门户</a><span style="color:#C9B79B">/</span><a class="back" href="index.html">数学</a><a class="back" href="shelf.html">课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
+  <header><a class="back" href="../">初中三年</a><a class="back" href="../">门户</a><span style="color:rgba(255,253,248,.65)">/</span><a class="back" href="index.html">数学</a><a class="back" href="shelf.html">课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
     <div class="meta"><b>6</b> 个单元 · <b>33</b> 个课时 · 每课 6 页 · 点卡片新标签打开</div></header>
   <main><nav><button class="ch on" data-i="0">
       <span class="cno">01</span>
@@ -112,13 +120,13 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <p class="psub">从自然数到有理数，建立数轴与绝对值的直观</p>
       <div class="grid"><a class="ls" href="source/1.1%20%E4%BB%8E%E8%87%AA%E7%84%B6%E6%95%B0%E5%88%B0%E6%9C%89%E7%90%86%E6%95%B0%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">1.1</span><span class="lt">从自然数到有理数</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/1.2%20%E6%95%B0%E8%BD%B4%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/1.2%20%E6%95%B0%E8%BD%B4%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">1.2</span><span class="lt">数轴</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/1.3%20%E7%BB%9D%E5%AF%B9%E5%80%BC%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/1.3%20%E7%BB%9D%E5%AF%B9%E5%80%BC%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">1.3</span><span class="lt">绝对值</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/1.4%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E5%A4%A7%E5%B0%8F%E6%AF%94%E8%BE%83%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/1.4%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E5%A4%A7%E5%B0%8F%E6%AF%94%E8%BE%83%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">1.4</span><span class="lt">有理数的大小比较</span>
-        <span class="lgo">打开 →</span></a></div>
+        <span class="lgo" aria-hidden="true">›</span></a></div>
       <div class="keybox"><b>本章要点</b><ul class="keypts"><li>正数与负数：用正负数表示相反意义的量</li><li>有理数＝整数＋分数，可写成有限小数或循环小数</li><li>数轴三要素：原点、正方向、单位长度</li><li>绝对值是到原点的距离，永远不为负</li><li>比较大小：数轴上右边的数总比左边大</li></ul></div>
       <div class="tips">
         <div class="tip"><b>投影</b><span>按 F11 全屏，画面按 1920×1080 等比缩放，投到白板不会错位。</span></div>
@@ -134,19 +142,19 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <p class="psub">加减乘除与乘方，先定符号再算绝对值</p>
       <div class="grid"><a class="ls" href="source/2.1%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E5%8A%A0%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.1</span><span class="lt">有理数的加法</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/2.2%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E5%87%8F%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/2.2%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E5%87%8F%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.2</span><span class="lt">有理数的减法</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/2.3%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E4%B9%98%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/2.3%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E4%B9%98%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.3</span><span class="lt">有理数的乘法</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/2.4%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E9%99%A4%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/2.4%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E9%99%A4%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.4</span><span class="lt">有理数的除法</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/2.5%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E4%B9%98%E6%96%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/2.5%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E4%B9%98%E6%96%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.5</span><span class="lt">有理数的乘方</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/2.6%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E6%B7%B7%E5%90%88%E8%BF%90%E7%AE%97%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/2.6%20%E6%9C%89%E7%90%86%E6%95%B0%E7%9A%84%E6%B7%B7%E5%90%88%E8%BF%90%E7%AE%97%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.6</span><span class="lt">有理数的混合运算</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/2.7%20%E8%BF%91%E4%BC%BC%E6%95%B0%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/2.7%20%E8%BF%91%E4%BC%BC%E6%95%B0%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">2.7</span><span class="lt">近似数</span>
-        <span class="lgo">打开 →</span></a></div>
+        <span class="lgo" aria-hidden="true">›</span></a></div>
       <div class="keybox"><b>本章要点</b><ul class="keypts"><li>加法：先定符号，再算绝对值</li><li>减法统一成加法：减去一个数等于加它的相反数</li><li>乘除：同号得正、异号得负，绝对值照常乘除</li><li>乘方：底数、指数、幂，注意 −2⁴ 与 (−2)⁴ 不同</li><li>混合运算：先括号，再乘方，然后乘除，最后加减</li></ul></div>
       <div class="tips">
         <div class="tip"><b>投影</b><span>按 F11 全屏，画面按 1920×1080 等比缩放，投到白板不会错位。</span></div>
@@ -162,13 +170,13 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <p class="psub">平方根、立方根与无理数，数轴上的点一一对应</p>
       <div class="grid"><a class="ls" href="source/3.1%20%E5%B9%B3%E6%96%B9%E6%A0%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">3.1</span><span class="lt">平方根</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/3.2%20%E4%BB%8E%E6%9C%89%E7%90%86%E6%95%B0%E5%88%B0%E5%AE%9E%E6%95%B0%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/3.2%20%E4%BB%8E%E6%9C%89%E7%90%86%E6%95%B0%E5%88%B0%E5%AE%9E%E6%95%B0%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">3.2</span><span class="lt">从有理数到实数</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/3.3%20%E7%AB%8B%E6%96%B9%E6%A0%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/3.3%20%E7%AB%8B%E6%96%B9%E6%A0%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">3.3</span><span class="lt">立方根</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/3.4%20%E5%AE%9E%E6%95%B0%E7%9A%84%E8%BF%90%E7%AE%97%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/3.4%20%E5%AE%9E%E6%95%B0%E7%9A%84%E8%BF%90%E7%AE%97%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">3.4</span><span class="lt">实数的运算</span>
-        <span class="lgo">打开 →</span></a></div>
+        <span class="lgo" aria-hidden="true">›</span></a></div>
       <div class="keybox"><b>本章要点</b><ul class="keypts"><li>平方根：正数有两个，互为相反数；0 只有一个</li><li>算术平方根取正的，√a ≥ 0</li><li>无理数：无限不循环小数，不能写成分数</li><li>实数与数轴上的点一一对应</li><li>立方根：正负都可开，符号与原数一致</li></ul></div>
       <div class="tips">
         <div class="tip"><b>投影</b><span>按 F11 全屏，画面按 1920×1080 等比缩放，投到白板不会错位。</span></div>
@@ -184,15 +192,15 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <p class="psub">用字母表示数，列式、求值、整式与合并同类项</p>
       <div class="grid"><a class="ls" href="source/4.1%20%E5%88%97%E4%BB%A3%E6%95%B0%E5%BC%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">4.1</span><span class="lt">列代数式</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/4.2%20%E4%BB%A3%E6%95%B0%E5%BC%8F%E7%9A%84%E5%80%BC%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/4.2%20%E4%BB%A3%E6%95%B0%E5%BC%8F%E7%9A%84%E5%80%BC%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">4.2</span><span class="lt">代数式的值</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/4.3%20%E6%95%B4%E5%BC%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/4.3%20%E6%95%B4%E5%BC%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">4.3</span><span class="lt">整式</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/4.4%20%E5%90%88%E5%B9%B6%E5%90%8C%E7%B1%BB%E9%A1%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/4.4%20%E5%90%88%E5%B9%B6%E5%90%8C%E7%B1%BB%E9%A1%B9%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">4.4</span><span class="lt">合并同类项</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/4.5%20%E6%95%B4%E5%BC%8F%E7%9A%84%E5%8A%A0%E5%87%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/4.5%20%E6%95%B4%E5%BC%8F%E7%9A%84%E5%8A%A0%E5%87%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">4.5</span><span class="lt">整式的加减</span>
-        <span class="lgo">打开 →</span></a></div>
+        <span class="lgo" aria-hidden="true">›</span></a></div>
       <div class="keybox"><b>本章要点</b><ul class="keypts"><li>用字母表示数，书写要规范：1×a 写成 a</li><li>列代数式：先找数量关系，再写式子</li><li>代数式求值：代入加括号，按运算顺序算</li><li>单项式看系数与次数，多项式看项数与次数</li><li>合并同类项：系数相加，字母和指数不变</li></ul></div>
       <div class="tips">
         <div class="tip"><b>投影</b><span>按 F11 全屏，画面按 1920×1080 等比缩放，投到白板不会错位。</span></div>
@@ -208,15 +216,15 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <p class="psub">等式性质、解方程五步与应用题建模</p>
       <div class="grid"><a class="ls" href="source/5.1%20%E8%AE%A4%E8%AF%86%E6%96%B9%E7%A8%8B%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">5.1</span><span class="lt">认识方程</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/5.2%20%E7%AD%89%E5%BC%8F%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%80%A7%E8%B4%A8%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/5.2%20%E7%AD%89%E5%BC%8F%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%80%A7%E8%B4%A8%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">5.2</span><span class="lt">等式的基本性质</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/5.3%20%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E5%92%8C%E5%AE%83%E7%9A%84%E8%A7%A3%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/5.3%20%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E5%92%8C%E5%AE%83%E7%9A%84%E8%A7%A3%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">5.3</span><span class="lt">一元一次方程和它的解</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/5.4%20%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E8%A7%A3%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/5.4%20%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E8%A7%A3%E6%B3%95%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">5.4</span><span class="lt">一元一次方程的解法</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/5.5%20%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E5%BA%94%E7%94%A8%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/5.5%20%E4%B8%80%E5%85%83%E4%B8%80%E6%AC%A1%E6%96%B9%E7%A8%8B%E7%9A%84%E5%BA%94%E7%94%A8%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">5.5</span><span class="lt">一元一次方程的应用</span>
-        <span class="lgo">打开 →</span></a></div>
+        <span class="lgo" aria-hidden="true">›</span></a></div>
       <div class="keybox"><b>本章要点</b><ul class="keypts"><li>一元一次方程：只含一个未知数、次数为 1、两边是整式</li><li>等式性质：两边同加同减、同乘同除（除数不为 0）</li><li>移项要变号，去括号注意符号</li><li>解方程五步：去分母、去括号、移项、合并、系数化 1</li><li>应用题：设未知数，找等量关系，检验作答</li></ul></div>
       <div class="tips">
         <div class="tip"><b>投影</b><span>按 F11 全屏，画面按 1920×1080 等比缩放，投到白板不会错位。</span></div>
@@ -232,21 +240,21 @@ footer{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5p
       <p class="psub">几何图形、线段与角，从实物抽象到图形</p>
       <div class="grid"><a class="ls" href="source/6.1%20%E5%87%A0%E4%BD%95%E5%9B%BE%E5%BD%A2%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.1</span><span class="lt">几何图形</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.2%20%E7%BA%BF%E6%AE%B5%E5%B0%84%E7%BA%BF%E7%9B%B4%E7%BA%BF%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.2%20%E7%BA%BF%E6%AE%B5%E5%B0%84%E7%BA%BF%E7%9B%B4%E7%BA%BF%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.2</span><span class="lt">线段、射线和直线</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.3%20%E7%BA%BF%E6%AE%B5%E6%AF%94%E8%BE%83%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.3%20%E7%BA%BF%E6%AE%B5%E6%AF%94%E8%BE%83%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.3</span><span class="lt">线段的长短比较</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.4%20%E7%BA%BF%E6%AE%B5%E5%92%8C%E5%B7%AE%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.4%20%E7%BA%BF%E6%AE%B5%E5%92%8C%E5%B7%AE%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.4</span><span class="lt">线段的和差</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.5%20%E8%A7%92%E7%9A%84%E5%BA%A6%E9%87%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.5%20%E8%A7%92%E7%9A%84%E5%BA%A6%E9%87%8F%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.5</span><span class="lt">角与角的度量</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.6%20%E8%A7%92%E6%AF%94%E8%BE%83%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.6%20%E8%A7%92%E6%AF%94%E8%BE%83%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.6</span><span class="lt">角的大小比较</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.7%20%E8%A7%92%E5%B9%B3%E5%88%86%E7%BA%BF%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.7%20%E8%A7%92%E5%B9%B3%E5%88%86%E7%BA%BF%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.7</span><span class="lt">角的和差与角平分线</span>
-        <span class="lgo">打开 →</span></a><a class="ls" href="source/6.8%20%E4%BD%99%E8%A7%92%E8%A1%A5%E8%A7%92%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
+        <span class="lgo" aria-hidden="true">›</span></a><a class="ls" href="source/6.8%20%E4%BD%99%E8%A7%92%E8%A1%A5%E8%A7%92%C2%B7%E4%BA%92%E5%8A%A8%E8%AF%BE%E4%BB%B6.html" target="_blank" rel="noopener">
         <span class="lno">6.8</span><span class="lt">余角和补角</span>
-        <span class="lgo">打开 →</span></a></div>
+        <span class="lgo" aria-hidden="true">›</span></a></div>
       <div class="keybox"><b>本章要点</b><ul class="keypts"><li>几何图形从实物抽象而来，分立体与平面</li><li>线段有两个端点，射线一个，直线没有</li><li>两点之间线段最短；两点确定一条直线</li><li>线段的和差与中点：把一条线段分成两条相等线段</li><li>角的度量与比较；余角互补角和为 90°、180°</li></ul></div>
       <div class="tips">
         <div class="tip"><b>投影</b><span>按 F11 全屏，画面按 1920×1080 等比缩放，投到白板不会错位。</span></div>

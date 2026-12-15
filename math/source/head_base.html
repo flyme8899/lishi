@@ -7,13 +7,13 @@
 <style>
   :root{
     --paper:#F6F1E7; --surface:#FFFDF8;
-    --ink:#23201B; --ink2:#6B6257; --ink3:#8B8170;
+    --ink:#2B2620; --ink2:#6B6257; --ink3:#8B8170;
     --line:#E3D9C8; --line2:#C7B493;
-    --accent:#7C4D9E; --red:#7C4D9E; --red2:#8F63B3; --red-soft:#EDE4F5; --wrong:#A8402D;
+    --accent:#7A4FA3; --red:#7A4FA3; --red2:#9773B8; --red-soft:#EDE4F5; --wrong:#A8402D;
     --gold:#C6A15B; --bronze:#A9793F; --gold-soft:#F4E7CA;
     --jade:#3E6B5B; --jade-soft:#DFEDE4;
     --blue:#3E6378; --blue-soft:#DFEAF0;
-    --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    --serif:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
     --sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --num:"Georgia","Times New Roman",serif;
   }
@@ -424,6 +424,57 @@
     .p5table th{font-weight:600;color:var(--ink3);font-size:13.5px;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(122,96,60,.22);}
     .p5table td{padding:7px 8px;border-bottom:1px dashed rgba(122,96,60,.18);color:var(--ink2);line-height:1.5;}
     .p5table td b{color:var(--ink);}
+
+  /* ================= 统一 UI 规范（数学紫 #7A4FA3 / 纸面 / 18px 卡） ================= */
+  :root{--radius:18px;--accent-soft:rgba(122,79,163,.10);
+    --shadow:0 10px 28px rgba(90,70,40,.08);--serif:"Noto Serif SC","Songti SC",serif;}
+  body{background-color:var(--paper);
+    background-image:radial-gradient(rgba(122,79,163,.055) 1px,transparent 1.4px);
+    background-size:22px 22px;}
+  a,button,input,select,textarea{accent-color:var(--accent);}
+  input[type="range"]{accent-color:var(--accent);min-height:44px;cursor:pointer;}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+    outline:3px solid rgba(122,79,163,.45);outline-offset:2px;}
+  /* 面包屑：仅 restyle，44px 顶栏占位不变 */
+  .crumb{background:rgba(246,241,231,.94);box-shadow:0 4px 16px rgba(90,70,40,.05);}
+  .crumb a{border-radius:999px;padding:0 8px;transition:background .15s,color .15s;}
+  .crumb a:hover{background:var(--accent-soft);}
+  .crumb .home{color:var(--accent);}
+  /* 卡片 */
+  .card,.hero-frame{border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);}
+  .q-explain,.note-band,.result-strip{border-radius:var(--radius);}
+  .logo{border-radius:12px;background:linear-gradient(135deg,var(--accent),#9773B8);}
+  /* 按钮：pill，主按钮强调色填充，次按钮幽灵描边 */
+  .btn,.seg button,.cover-btns button,.num-chips button,.term-row button{
+    border-radius:999px;border:1px solid rgba(122,79,163,.38);background:rgba(255,253,248,.92);
+    color:var(--ink);min-height:44px;transition:transform .16s,box-shadow .16s,background .16s,border-color .16s;}
+  .btn.primary,.seg button.on,.num-chips button.on,.term-row button.on{
+    background:var(--accent);border-color:var(--accent);color:#FFFDF8;font-weight:600;
+    box-shadow:0 8px 20px rgba(122,79,163,.24);}
+  .btn.primary:hover,.seg button.on:hover,.num-chips button.on:hover,.term-row button.on:hover{background:#654184;}
+  /* 页签 / 翻页 */
+  .tabs{gap:6px;}
+  .tabs button{border-radius:999px;min-height:44px;padding:9px 15px;border:1px solid transparent;}
+  .tabs button.on{background:linear-gradient(135deg,var(--accent),#9773B8);color:#FFFDF8;
+    box-shadow:0 8px 20px rgba(122,79,163,.30);}
+  .pager button{border-radius:999px;min-width:44px;height:44px;padding:0 12px;}
+  /* chips：强调色浅底 pill */
+  .chip,.hero-tags span,.tag-row span,.q-target span,.classify-out .tags span{
+    border-radius:999px;background:var(--accent-soft);border:1px solid rgba(122,79,163,.28);color:var(--ink2);}
+  .chip b{color:var(--accent);}
+  /* 选项 */
+  .opt{border-radius:var(--radius);background:var(--surface);box-shadow:0 4px 14px rgba(90,70,40,.05);
+    transition:transform .16s,box-shadow .16s,border-color .16s,background .16s;}
+  .opt i{background:var(--accent-soft);color:var(--accent);font-weight:700;}
+  .opt:hover{border-color:rgba(122,79,163,.55);}
+  .dots i{border-radius:999px;}
+  .dots i.cur{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  @media (hover:hover) and (min-width:769px){
+    .btn:hover,.seg button:hover,.cover-btns button:hover,.num-chips button:hover,
+    .term-row button:hover,.tabs button:hover,.pager button:hover,.opt:hover{
+      transform:translateY(-2px);box-shadow:0 12px 24px rgba(90,70,40,.13);}
+    .opt.ok:hover,.opt.no:hover{transform:none;}
+  }
 
   /* ================= 手机适配（≤768px）：取消 1920 画布缩放，单列纵向滚动 ================= */
   @media (max-width:768px){

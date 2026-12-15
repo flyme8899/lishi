@@ -51,7 +51,7 @@ cards = []
 for i,c in enumerate(CH):
     L = ''.join(f'''<a class="ls" href="{lesson_href(no,title)}" target="_blank" rel="noopener">
         <span class="lno">{no}</span><span class="lt">{html.escape(title)}</span>
-        <span class="lgo">打开 →</span></a>''' for no,title,app in c['lessons'])
+        <span class="lgo" aria-hidden="true">›</span></a>''' for no,title,app in c['lessons'])
     cards.append(f'''<section class="panel{' on' if i==0 else ''}" data-i="{i}">
       <div class="phead">
         <div class="ptitle"><b>第{c['no']}章</b><h2>{c['name']}</h2></div>
@@ -72,53 +72,61 @@ page = f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta n
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{height:100%;background:#1c1913;overflow:hidden}}
-body{{font-family:"Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;color:#2A241B}}
+body{{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#2B2620}}
+h1,h2,.seal,.cname,.ptitle{{font-family:"Noto Serif SC","Songti SC",serif}}
+a:focus-visible,button:focus-visible{{outline:3px solid rgba(122,79,163,.45);outline-offset:2px}}
+input[type=range]{{accent-color:#7A4FA3;min-height:44px}}
 #stage{{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;
-  background:#F6F1E7;display:flex;flex-direction:column}}
-header{{height:84px;flex:none;display:flex;align-items:center;gap:18px;padding:0 40px;background:#2A241D;color:#F6EEDF}}
-.seal{{width:44px;height:44px;border:1.5px solid #8F63B3;color:#C9AEE0;display:grid;place-items:center;font-size:24px;font-weight:700;border-radius:6px}}
+  background-color:#F6F1E7;background-image:radial-gradient(rgba(122,79,163,.055) 1px,transparent 1.4px);
+  background-size:22px 22px;display:flex;flex-direction:column}}
+header{{height:84px;flex:none;display:flex;align-items:center;gap:14px;padding:0 40px;color:#FFFDF8;
+  background:linear-gradient(135deg,#5E3B82 0%,#7A4FA3 58%,#9773B8 100%)}}
+.seal{{width:46px;height:46px;flex:none;border:1px solid rgba(255,253,248,.45);background:rgba(255,253,248,.14);color:#FFFDF8;display:grid;place-items:center;font-size:24px;font-weight:700;border-radius:14px}}
 h1{{font-size:27px;font-weight:600;letter-spacing:.5px}}
-header .back{{font-size:13.5px;color:#D8C6A8;text-decoration:none;border:1px solid rgba(216,198,168,.4);padding:5px 10px;border-radius:6px;letter-spacing:.5px}}
-header .back:hover{{color:#FFF3DF;border-color:rgba(255,243,223,.6)}}
-header .meta{{margin-left:auto;font-size:15px;color:#C9B79B;letter-spacing:.4px}}
-header .meta b{{color:#F0D9A8;font-weight:600}}
+header .back{{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;color:#FFFDF8;text-decoration:none;
+  border:1px solid rgba(255,253,248,.45);background:rgba(255,253,248,.10);padding:8px 15px;border-radius:999px;letter-spacing:.5px;transition:.16s}}
+header .back:hover{{background:rgba(255,253,248,.22)}}
+header .meta{{margin-left:auto;font-size:15px;color:rgba(255,253,248,.88);letter-spacing:.4px}}
+header .meta b{{color:#F3D9A4;font-weight:700}}
 main{{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}}
 nav{{border-right:1px solid rgba(120,100,70,.18);padding:22px 18px;display:flex;flex-direction:column;gap:10px;background:rgba(255,252,244,.45)}}
 .ch{{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;
-  padding:12px 14px;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;font-family:inherit}}
+  padding:12px 14px;border:1px solid transparent;border-radius:18px;background:transparent;cursor:pointer;font-family:inherit;min-height:64px;transition:.16s}}
 .ch:hover{{background:rgba(255,255,255,.6)}}
-.ch.on{{background:#FFFDF6;border-color:rgba(124,77,158,.35);box-shadow:0 6px 18px rgba(90,70,40,.10)}}
-.cno{{grid-row:1/3;font-size:30px;line-height:1;color:#C9A227;font-family:Georgia,serif;align-self:center}}
-.cname{{font-size:17px;font-weight:600;color:#2A241B}}
+.ch.on{{background:#FFFDF8;border-color:rgba(122,79,163,.42);box-shadow:0 10px 28px rgba(90,70,40,.08)}}
+.cno{{grid-row:1/3;width:46px;height:46px;display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;
+  color:#7A4FA3;background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.28);border-radius:14px;font-family:Georgia,serif;align-self:center}}
+.cname{{font-size:17px;font-weight:600;color:#2B2620}}
 .cnum{{font-size:12.5px;color:#8B8170;margin-top:3px}}
 section.panel{{display:none;padding:26px 34px 22px;min-height:0;overflow:auto}}
 section.panel.on{{display:flex;flex-direction:column}}
 .phead{{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}}
 .ptitle{{display:flex;align-items:baseline;gap:12px}}
-.ptitle b{{font-size:15px;color:#7C4D9E;letter-spacing:2px}}
+.ptitle b{{font-size:15px;color:#7A4FA3;letter-spacing:2px}}
 .ptitle h2{{font-size:36px;font-weight:700;letter-spacing:1px}}
 .pact{{display:flex;align-items:center;gap:16px}}
-.unit{{display:inline-block;padding:10px 18px;border-radius:8px;background:#7C4D9E;color:#FFF8EC;
-  text-decoration:none;font-size:15.5px;letter-spacing:.5px;box-shadow:0 6px 16px rgba(124,77,158,.22)}}
-.unit:hover{{background:#68408A}}
+.unit{{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.32);color:#7A4FA3;font-weight:600;
+  text-decoration:none;font-size:15.5px;letter-spacing:.5px}}
+.unit:hover{{background:rgba(122,79,163,.16)}}
 .pnote{{font-size:13px;color:#8B8170}}
 .psub{{margin:10px 0 20px;font-size:15.5px;color:#6E6453;border-left:3px solid #C9A227;padding-left:12px}}
 .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start}}
 .ls{{position:relative;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;align-items:center;
-  padding:16px 18px;background:rgba(255,253,246,.92);border:1px solid rgba(120,100,70,.20);border-radius:12px;
-  text-decoration:none;color:inherit;transition:.18s;box-shadow:0 2px 6px rgba(90,70,40,.05)}}
-.ls:hover{{transform:translateY(-3px);border-color:rgba(124,77,158,.45);box-shadow:0 10px 24px rgba(90,70,40,.14)}}
-.lno{{grid-row:1/3;font-family:Georgia,serif;font-size:22px;color:#7C4D9E;align-self:center}}
+  padding:16px 18px;background:#FFFDF8;border:1px solid #E3D9C8;border-radius:18px;
+  text-decoration:none;color:inherit;transition:.18s;box-shadow:0 10px 28px rgba(90,70,40,.08)}}
+@media(hover:hover) and (min-width:769px){{.ls:hover,.ch:hover{{transform:translateY(-2px);border-color:rgba(122,79,163,.45);box-shadow:0 12px 24px rgba(90,70,40,.12)}}}}
+.lno{{grid-row:1/3;justify-self:start;font-family:Georgia,serif;font-size:15px;font-weight:700;color:#7A4FA3;
+  background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.25);border-radius:999px;padding:6px 10px;align-self:center}}
 .lt{{font-size:19px;font-weight:600;line-height:1.25}}
-.lgo{{font-size:12.5px;color:#8B8170;margin-top:6px}}
-.keybox{{margin-top:20px;background:rgba(255,252,244,.55);border-left:3px solid #C9A227;border-radius:0 8px 8px 0;padding:14px 18px 12px}}
-.keybox>b{{font-size:13px;letter-spacing:2px;color:#7C4D9E}}
+.lgo{{font-size:24px;line-height:1;color:#7A4FA3;margin-top:2px}}
+.keybox{{margin-top:20px;background:#FFFDF8;border:1px solid #E3D9C8;border-left:3px solid #7A4FA3;border-radius:18px;box-shadow:0 10px 28px rgba(90,70,40,.08);padding:14px 18px 12px}}
+.keybox>b{{font-size:13px;letter-spacing:2px;color:#7A4FA3}}
 .keypts{{list-style:none;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}}
 .keypts li{{position:relative;padding-left:14px;font-size:14px;line-height:1.7;color:#5A5242}}
 .keypts li::before{{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#C9A227}}
 .tips{{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:22px}}
-.tip{{background:rgba(255,252,244,.6);border:1px dashed rgba(120,100,70,.28);border-radius:10px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}}
-.tip b{{flex:none;font-size:13px;color:#7C4D9E;letter-spacing:1px;border:1px solid rgba(124,77,158,.35);border-radius:4px;padding:2px 6px}}
+.tip{{background:#FFFDF8;border:1px dashed rgba(122,79,163,.35);border-radius:18px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}}
+.tip b{{flex:none;font-size:13px;color:#7A4FA3;letter-spacing:1px;background:rgba(122,79,163,.10);border:1px solid rgba(122,79,163,.30);border-radius:999px;padding:4px 10px}}
 .tip span{{font-size:13.5px;line-height:1.6;color:#6E6453}}
 footer{{flex:none;height:52px;display:flex;align-items:center;gap:18px;padding:0 40px;border-top:1px solid rgba(120,100,70,.16);font-size:13px;color:#8B8170}}
 footer .dot{{width:5px;height:5px;border-radius:50%;background:#C9A227}}
@@ -152,7 +160,7 @@ footer{{height:auto;flex-wrap:wrap;gap:8px 14px;padding:14px 16px;font-size:13.5
 }}
 </style></head><body>
 <div id="stage">
-  <header><a class="back" href="../">初中三年</a><a class="back" href="../">门户</a><span style="color:#C9B79B">/</span><a class="back" href="index.html">数学</a><a class="back" href="shelf.html">课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
+  <header><a class="back" href="../">初中三年</a><a class="back" href="../">门户</a><span style="color:rgba(255,253,248,.65)">/</span><a class="back" href="index.html">数学</a><a class="back" href="shelf.html">课件库总目录</a><div class="seal">形</div><h1>浙教版 · 七年级上册 数学 · 全册互动课件</h1>
     <div class="meta"><b>6</b> 个单元 · <b>{total}</b> 个课时 · 每课 6 页 · 点卡片新标签打开</div></header>
   <main><nav>{''.join(rail)}</nav>{''.join(cards)}</main>
   <footer><span>浙教版 2024 秋版 · 七年级上册</span><span class="dot"></span>

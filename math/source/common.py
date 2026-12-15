@@ -11,17 +11,19 @@ PREFIX = open(os.path.join(ROOT, 'prefix.txt'), encoding='utf-8').read()
 EXTRA_CSS = """<style>
   .qa{padding:16px 2px 12px;border-top:1px dashed rgba(185,155,107,.4);}
   .qa:first-child{border-top:0;padding-top:4px;}
-  .qa .qs{font-size:21px;line-height:1.65;color:#1F1B14;}
-  .qa .qs b{color:#7C4D9E;font-weight:600;}
-  .qa .reveal{margin-top:10px;border:1px solid rgba(124,77,158,.38);background:rgba(124,77,158,.05);
-    color:#7C4D9E;border-radius:9px;padding:6px 16px;font-size:15px;cursor:pointer;letter-spacing:.5px;}
-  .qa .reveal:hover{background:rgba(124,77,158,.1);}
+  .qa .qs{font-size:21px;line-height:1.65;color:#2B2620;}
+  .qa .qs b{color:#7A4FA3;font-weight:600;}
+  .qa .reveal{margin-top:10px;border:1px solid rgba(122,79,163,.42);background:rgba(122,79,163,.08);
+    color:#7A4FA3;border-radius:999px;padding:10px 20px;min-height:44px;font-size:15px;cursor:pointer;letter-spacing:.5px;
+    transition:transform .16s,box-shadow .16s,background .16s;}
+  .qa .reveal:hover{background:rgba(122,79,163,.14);}
+  @media (hover:hover) and (min-width:769px){.qa .reveal:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(90,70,40,.12);}}
   .qa .ans{display:none;margin-top:10px;font-size:19px;color:#3E6B5B;line-height:1.7;}
   .qa .ans.on{display:block;}
-  .q-hero{font-size:29px;line-height:1.7;color:#1F1B14;letter-spacing:.3px;}
-  .q-hero em{color:#7C4D9E;font-style:normal;font-weight:700;}
+  .q-hero{font-size:29px;line-height:1.7;color:#2B2620;letter-spacing:.3px;}
+  .q-hero em{color:#7A4FA3;font-style:normal;font-weight:700;}
   .sub-q{font-size:19px;color:#5A5242;line-height:1.8;margin-top:10px;}
-  .num-big{font-size:56px;line-height:1;color:#7C4D9E;font-family:Georgia,"Times New Roman",serif;}
+  .num-big{font-size:56px;line-height:1;color:#7A4FA3;font-family:Georgia,"Times New Roman",serif;}
   .law-item{font-size:18px;line-height:1.8;}
   .law-item b{margin-right:12px;}
   .warn>div span{font-size:17.5px;line-height:1.75;}
@@ -52,7 +54,7 @@ EXTRA_CSS = """<style>
 FW_A = r"""
     /* ================= 框架 ================= */
     var canvas = $('#canvas'), page = 0, TOTAL = 6;
-    var INK = '#1F1B14', INK2 = '#5A5242', INK3 = '#8B8170', RED = '#7C4D9E',
+    var INK = '#2B2620', INK2 = '#5A5242', INK3 = '#8B8170', RED = '#7A4FA3',
         BRZ = '#A9793F', JADE = '#3E6B5B', BLUE = '#3E6378', LN = '#DACDB2', PAPER = '#FBF5E8';
     var ST = { k: 0, qi: 0, ans: [] };
 

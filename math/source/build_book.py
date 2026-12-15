@@ -38,18 +38,18 @@ if not os.path.exists(_cover_path):
 cover_src = ('data:image/jpeg;base64,%s' % base64.b64encode(open(_cover_path, 'rb').read()).decode()) \
     if os.path.exists(_cover_path) else ''  # 封面由 img/hero_s.jpg.b64 本地解码，不再外链
 
-# ---- 统一改版：学科主页（纸面底 / 白卡 / 数学紫 #7C4D9E）----
+# ---- 统一改版：学科主页（纸面底 / 白卡 / 数学紫 #7A4FA3 / hero 渐变带）----
 board = ''.join(
     '<a class="pb-row" href="#unit-%d"><span class="pb-no">%02d</span>'
     '<span class="pb-main"><b>第%d章 · %s</b><i>%s</i></span>'
-    '<span class="pb-count">%d 课时</span><span class="pb-arrow">→</span></a>'
+    '<span class="pb-count">%d 课时</span><span class="pb-arrow" aria-hidden="true">›</span></a>'
     % (c['no'], c['no'], c['no'], c['name'], c['pts'], len(c['ls'])) for c in CH)
 
 chapters = ''
 for c in CH:
     lessons = ''.join(
         '<a class="lesson" href="%s"><span class="lno">%s</span>'
-        '<span class="lt">%s</span><span class="lgo">打开 →</span></a>'
+        '<span class="lt">%s</span><span class="lgo" aria-hidden="true">›</span></a>'
         % (lesson_href(no, title), no, html.escape(title))
         for no, title, app in c['ls'])
     chapters += (
@@ -65,12 +65,16 @@ page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>数学 · 七年级上册（浙教版）| 初中三年</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-:root{{--bg:#F6F1E7;--surface:#FFFDF8;--ink:#23201B;--muted:#6B6257;--line:#E3D9C8;
- --accent:#7C4D9E;--accent-soft:rgba(124,77,158,.08);--radius:16px;
- --serif:"Noto Serif CJK SC","Songti SC",serif;
+:root{{--bg:#F6F1E7;--surface:#FFFDF8;--ink:#2B2620;--muted:#6B6257;--line:#E3D9C8;
+ --accent:#7A4FA3;--accent-deep:#5E3B82;--accent-soft:rgba(122,79,163,.10);--radius:18px;
+ --shadow:0 10px 28px rgba(90,70,40,.08);
+ --serif:"Noto Serif SC","Songti SC",serif;
  --sans:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}}
 html{{scroll-behavior:smooth}}
-body{{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}}
+body{{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;background-color:var(--bg);
+ background-image:radial-gradient(rgba(122,79,163,.055) 1px,transparent 1.4px);background-size:22px 22px}}
+a:focus-visible,button:focus-visible{{outline:3px solid rgba(122,79,163,.45);outline-offset:2px}}
+input[type=range]{{accent-color:var(--accent);min-height:44px}}
 a{{color:inherit;text-decoration:none}}
 .topbar{{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;
  padding:0 28px;background:rgba(246,241,231,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
@@ -82,54 +86,73 @@ a{{color:inherit;text-decoration:none}}
 .crumb .cur{{color:var(--accent);font-weight:600}}
 .topbar .meta{{margin-left:auto;font-size:13.5px;color:var(--muted)}}
 .wrap{{max-width:1180px;margin:0 auto;padding:0 28px 64px}}
-.hero{{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;padding:52px 0 36px}}
-.kicker{{font-size:13px;letter-spacing:2.5px;color:var(--accent);font-weight:600}}
+.hero{{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;
+ margin-top:28px;padding:42px 42px 38px;border-radius:var(--radius);color:#FFFDF8;
+ background:linear-gradient(135deg,var(--accent-deep) 0%,var(--accent) 58%,#9773B8 100%);
+ box-shadow:0 18px 40px rgba(94,59,130,.28)}}
+.hero::before,.hero::after{{content:"";position:absolute;border:1.5px solid rgba(255,253,248,.20);border-radius:50%;pointer-events:none}}
+.hero::before{{width:340px;height:340px;right:-130px;top:-170px}}
+.hero::after{{width:210px;height:210px;left:-90px;bottom:-130px}}
+.hero>*{{position:relative;z-index:1}}
+.hero-top{{display:flex;align-items:center;gap:16px}}
+.hero-icon{{flex:none;width:64px;height:64px;padding:10px;border-radius:18px;color:#FFFDF8;
+ background:rgba(255,253,248,.14);border:1px solid rgba(255,253,248,.35)}}
+.kicker{{font-size:13px;letter-spacing:2.5px;color:rgba(255,253,248,.86);font-weight:600;line-height:1.7}}
 h1{{font-family:var(--serif);font-size:64px;line-height:1.12;letter-spacing:2px;margin-top:16px}}
-h1 em{{font-style:normal;color:var(--accent)}}
-.lead{{margin-top:20px;font-size:16.5px;line-height:1.9;color:var(--muted);max-width:540px}}
-.stats{{display:flex;gap:40px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}}
-.stats b{{font-family:Georgia,serif;font-size:32px;color:var(--accent)}}
-.stats span{{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}}
+h1 em{{font-style:normal;color:#F3D9A4}}
+.lead{{margin-top:20px;font-size:16.5px;line-height:1.9;color:rgba(255,253,248,.90);max-width:540px}}
+.stats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}}
+.stats div{{display:inline-flex;align-items:baseline;gap:7px;min-height:44px;padding:9px 16px;border-radius:999px;
+ background:rgba(255,253,248,.15);border:1px solid rgba(255,253,248,.38)}}
+.stats b{{font-family:Georgia,serif;font-size:24px;line-height:1;color:#FFFDF8}}
+.stats span{{font-size:13.5px;color:rgba(255,253,248,.88)}}
 .board{{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- padding:22px 24px 12px;box-shadow:0 10px 28px rgba(90,70,40,.07)}}
+ padding:22px 24px 12px;box-shadow:0 16px 36px rgba(43,38,32,.20);color:var(--ink)}}
 .board h3{{font-family:var(--serif);font-size:22px;display:flex;align-items:center;gap:12px}}
 .board h3 i{{margin-left:auto;font-style:normal;font-family:var(--sans);font-size:11.5px;color:var(--accent);
- border:1px solid rgba(124,77,158,.4);border-radius:999px;padding:3px 10px}}
-.pb-row{{display:grid;grid-template-columns:38px 1fr auto 20px;gap:12px;align-items:center;
+ background:var(--accent-soft);border:1px solid rgba(122,79,163,.32);border-radius:999px;padding:5px 11px}}
+.pb-row{{display:grid;grid-template-columns:48px 1fr auto 20px;gap:12px;align-items:center;
  min-height:56px;padding:10px 4px;border-bottom:1px dashed var(--line);border-radius:8px}}
 .pb-row:last-of-type{{border-bottom:0}}
 .pb-row:hover{{background:var(--accent-soft)}}
-.pb-no{{font-family:Georgia,serif;font-size:15px;color:var(--accent)}}
+.pb-no{{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--accent);text-align:center;
+ background:var(--accent-soft);border:1px solid rgba(122,79,163,.25);border-radius:999px;padding:6px 0}}
 .pb-main b{{display:block;font-size:16.5px}}
 .pb-main i{{font-style:normal;font-size:12.5px;color:var(--muted);display:block;margin-top:2px}}
 .pb-count{{font-size:12.5px;color:var(--muted);white-space:nowrap}}
-.pb-arrow{{color:var(--accent)}}
+.pb-arrow{{color:var(--accent);font-size:24px;line-height:1;text-align:center}}
 .sec-head{{margin:30px 0 18px}}
 .sec-head h2{{font-family:var(--serif);font-size:30px}}
 .sec-head p{{margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.7}}
 .chapter{{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
- padding:26px 28px;margin-bottom:20px;box-shadow:0 6px 20px rgba(90,70,40,.05);scroll-margin-top:76px}}
+ padding:26px 28px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:76px}}
 .ch-head{{display:flex;align-items:center;gap:18px}}
-.ch-no{{font-family:Georgia,serif;font-size:40px;line-height:1;color:var(--accent)}}
+.ch-no{{flex:none;width:58px;height:58px;display:grid;place-items:center;font-family:Georgia,serif;
+ font-size:24px;font-weight:700;line-height:1;color:var(--accent);background:var(--accent-soft);
+ border:1px solid rgba(122,79,163,.30);border-radius:var(--radius)}}
 .ch-head h2{{font-family:var(--serif);font-size:26px;letter-spacing:1px}}
 .ch-head p{{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.6}}
-.ch-count{{margin-left:auto;flex:none;font-size:13px;color:var(--muted);
- border:1px solid var(--line);border-radius:999px;padding:5px 12px}}
+.ch-count{{margin-left:auto;flex:none;font-size:13px;color:var(--accent);font-weight:600;
+ background:var(--accent-soft);border:1px solid rgba(122,79,163,.28);border-radius:999px;padding:7px 13px}}
 .lessons{{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}}
 .lesson{{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;
- border:1px solid var(--line);border-radius:12px;background:#fff;transition:.16s}}
-.lesson:hover{{transform:translateY(-2px);border-color:rgba(124,77,158,.45);
- box-shadow:0 10px 22px rgba(90,70,40,.10)}}
-.lno{{font-family:Georgia,serif;font-size:17px;color:var(--accent);flex:none;min-width:34px}}
+ border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);transition:.16s}}
+@media(hover:hover) and (min-width:769px){{.lesson:hover,.pb-row:hover{{transform:translateY(-2px);
+ border-color:rgba(122,79,163,.45);box-shadow:0 12px 24px rgba(90,70,40,.12)}}}}
+.lno{{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--accent);flex:none;min-width:50px;
+ text-align:center;background:var(--accent-soft);border:1px solid rgba(122,79,163,.25);
+ border-radius:999px;padding:6px 8px}}
 .lt{{font-size:16px;font-weight:600;line-height:1.4}}
-.lgo{{margin-left:auto;flex:none;font-size:13px;color:var(--accent)}}
+.lgo{{margin-left:auto;flex:none;font-size:26px;line-height:1;color:var(--accent)}}
 .reserved{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}}
 .reserved div{{border:1px dashed var(--line);border-radius:var(--radius);padding:20px;color:var(--muted)}}
 .reserved b{{font-family:var(--serif);font-size:20px;color:var(--ink);display:block;margin-bottom:6px}}
 .reserved span{{font-size:13.5px;line-height:1.7}}
 .site-foot{{border-top:1px solid var(--line);padding:20px 28px;display:flex;flex-wrap:wrap;gap:8px 16px;
  font-size:13px;color:var(--muted)}}
-.site-foot a{{color:var(--accent);display:inline-flex;align-items:center;min-height:44px}}
+.site-foot a{{color:var(--accent);display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;
+ border:1px solid rgba(122,79,163,.38);border-radius:999px;background:rgba(255,253,248,.7);transition:.16s}}
+@media(hover:hover) and (min-width:769px){{.site-foot a:hover{{transform:translateY(-2px);background:var(--accent-soft)}}}}
 @media(max-width:900px){{.hero{{grid-template-columns:1fr;gap:28px}}h1{{font-size:52px}}}}
 @media(max-width:768px){{
 html,body{{overflow-x:hidden}}body{{-webkit-text-size-adjust:100%}}
@@ -138,16 +161,17 @@ a,button{{touch-action:manipulation}}
 .home{{font-size:17px;margin-right:6px}}
 .topbar .meta{{display:none}}
 .wrap{{padding:0 16px 48px}}
-.hero{{padding:32px 0 24px}}
+.hero{{margin-top:16px;padding:26px 18px 22px;gap:24px}}
+.hero-icon{{width:52px;height:52px;padding:8px;border-radius:14px}}
 h1{{font-size:42px;letter-spacing:1px}}
 .lead{{font-size:16px}}
-.stats{{gap:26px;flex-wrap:wrap}}
+.stats{{gap:8px}}
 .board{{padding:18px 16px 8px}}
 .pb-row{{min-height:60px}}
 .sec-head h2{{font-size:25px}}
 .chapter{{padding:20px 16px;scroll-margin-top:64px}}
 .ch-head{{gap:12px;flex-wrap:wrap}}
-.ch-no{{font-size:32px}}
+.ch-no{{width:50px;height:50px;font-size:21px}}
 .ch-head h2{{font-size:22px}}
 .ch-count{{margin-left:0}}
 .lessons,.reserved{{grid-template-columns:1fr}}
@@ -164,7 +188,7 @@ h1{{font-size:42px;letter-spacing:1px}}
 <main class="wrap">
   <section class="hero">
     <div>
-      <div class="kicker">数学 · 七年级上册 · 浙教版</div>
+      <div class="hero-top"><svg class="hero-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M32 14 L50 46 L14 46 Z"/><path d="M25 46 A10 10 0 0 1 29 37"/><circle cx="32" cy="32" r="2.4" fill="currentColor" stroke="none"/></svg><div class="kicker">数学 · 七年级上册<br>浙教版</div></div>
       <h1>数学<br><em>七年级上册</em></h1>
       <p class="lead">六章三十三课时，每课六页：情境导入、探究、例题、归纳、练习、小测。点课时直接打开课件，页内用页签或 ← → 翻页。</p>
       <div class="stats"><div><b>6</b><span>章</span></div><div><b>{TOTAL}</b><span>课时</span></div><div><b>6</b><span>页 / 课</span></div></div>

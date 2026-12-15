@@ -13,15 +13,15 @@ EXTRA = """<style>
   .tree-row{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;
     padding:10px 0;border-bottom:1px dashed rgba(185,155,107,.45);}
   .tree-row:last-child{border-bottom:0;}
-  .tree-row b{font-size:20px;color:#7C4D9E;font-weight:600;text-align:right;}
+  .tree-row b{font-size:20px;color:#7A4FA3;font-weight:600;text-align:right;}
   .tree-row span{font-size:18.5px;line-height:1.7;color:#3A3427;}
   .step-line{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:9px 0;}
-  .step-line i{width:38px;height:38px;border-radius:50%;background:rgba(124,77,158,.08);
-    border:1px solid rgba(124,77,158,.35);color:#7C4D9E;font-style:normal;font-size:17px;
+  .step-line i{width:38px;height:38px;border-radius:50%;background:rgba(122,79,163,.08);
+    border:1px solid rgba(122,79,163,.35);color:#7A4FA3;font-style:normal;font-size:17px;
     display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;margin-top:2px;}
   .step-line div{font-size:19px;line-height:1.7;color:#2C271D;}
-  .step-line div em{color:#7C4D9E;font-style:normal;}
-  .formula{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:#1F1B14;letter-spacing:.5px;}
+  .step-line div em{color:#7A4FA3;font-style:normal;}
+  .formula{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:#2B2620;letter-spacing:.5px;}
   .qa .formula{font-size:21px;}
   .badge{display:inline-block;padding:2px 10px;border-radius:20px;background:rgba(62,107,91,.1);
     color:#3E6B5B;font-size:15px;margin-left:8px;letter-spacing:.5px;}
