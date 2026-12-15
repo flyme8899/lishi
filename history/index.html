@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>历史 · 七年级上册《中国历史》</title>
+<style>
+:root{--paper:#F6F1E7;--surface:#FFFDF8;--ink:#23201B;--muted:#6B6257;--line:#E3D9C8;--c:#A8402D;
+--serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;
+--sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 22px;
+background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13.5px}
+.logo{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:2px;margin-right:8px}
+.crumb{color:var(--muted)}.crumb a:hover{color:var(--c)}.crumb b{color:var(--ink);font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 22px 56px}
+.hero{border-radius:16px;padding:36px 34px;color:#FBF3E4;background:linear-gradient(135deg,#8C3524,#A8402D 60%,#C05A3A);
+box-shadow:0 16px 36px rgba(120,50,30,.25)}
+.hero .eyebrow{font-size:12px;letter-spacing:3px;opacity:.85}
+.hero h1{font-family:var(--serif);font-size:40px;margin:10px 0 8px;letter-spacing:2px}
+.hero p{margin:0;font-size:14.5px;line-height:1.8;opacity:.92}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+box-shadow:0 6px 20px rgba(60,45,20,.06);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,45,20,.12)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .body{padding:20px 22px 18px}
+.card .no{font-size:12.5px;letter-spacing:2px;color:var(--c);font-weight:700}
+.card h2{font-family:var(--serif);font-size:23px;margin:8px 0 6px;line-height:1.4}
+.card .sub{color:var(--muted);font-size:13.5px;line-height:1.7}
+.card .meta{margin-top:14px;font-size:13px;color:var(--c);font-weight:600}
+footer{max-width:1080px;margin:0 auto;padding:0 22px 40px;color:var(--muted);font-size:12.5px}
+@media (max-width:768px){.grid{grid-template-columns:1fr}.hero{padding:28px 22px}.hero h1{font-size:30px}
+.wrap{padding:22px 16px 44px}.card img{height:170px}.topbar{padding:10px 16px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="logo" href="../">初中三年</a>
+<nav class="crumb"><a href="../">门户</a> / <b>历史</b></nav></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">七年级上册 · 中国历史</div>
+    <h1>历史</h1>
+    <p>从史前时期到三国两晋南北朝，四个单元互动课件：3D 器物、真实地形与王朝沙盘。</p>
+  </section>
+  <nav class="grid">
+    <a class="card" href="../unit1.html"><img src="unit1.jpg" alt="第一单元预览">
+      <div class="body"><div class="no">第一单元</div><h2>史前时期</h2>
+      <div class="sub">原始社会与中华文明的起源</div><div class="meta">进入课件 →</div></div></a>
+    <a class="card" href="../unit2.html"><img src="unit2.jpg" alt="第二单元预览">
+      <div class="body"><div class="no">第二单元</div><h2>夏商周时期</h2>
+      <div class="sub">奴隶制王朝的更替和向封建社会的过渡</div><div class="meta">进入课件 →</div></div></a>
+    <a class="card" href="../unit3.html"><img src="unit3.jpg" alt="第三单元预览">
+      <div class="body"><div class="no">第三单元</div><h2>秦汉时期</h2>
+      <div class="sub">统一多民族封建国家的建立和巩固</div><div class="meta">进入课件 →</div></div></a>
+    <a class="card" href="../unit4.html"><img src="unit4.jpg" alt="第四单元预览">
+      <div class="body"><div class="no">第四单元</div><h2>三国两晋南北朝时期</h2>
+      <div class="sub">政权分立与民族交融</div><div class="meta">进入课件 →</div></div></a>
+  </nav>
+</main>
+<footer>初中三年 · 历史</footer>
+</body>
+</html>
