@@ -3,163 +3,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>地理小册 · 七年级上册课时课件</title>
+<title>地理 · 七年级上册 · 初中三年</title>
 <style>
 :root{
-  --paper:#F2EFE4; --paper-2:#EBE6D6; --surface:#FBF8EF; --surface-2:#F6F2E6;
-  --ink:#222A2C; --ink-2:#5A6663; --ink-3:#8B958E; --line:#D7D0BE; --line-2:#E5DFCF;
-  --indigo:#2F5D7C; --seal:#A8402D; --gold:#B08A4A; --teal:#3E7A78;
-  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  --paper:#F6F1E7; --surface:#FFFDF8; --ink:#23201B; --muted:#6B6257; --line:#E3D9C8;
+  --accent:#2E7D6B; --accent-soft:#E6F0EB; --radius:16px;
+  --serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
-  background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0)),repeating-linear-gradient(90deg,rgba(160,145,110,.045) 0 1px,transparent 1px 26px);}
+  -webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .view{display:none}
 .view.on{display:block}
+h1,h2,h3{font-family:var(--serif)}
 
-/* ============ 首页 portal ============ */
-.portal{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;padding:52px 0 30px;align-items:stretch}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.seal{width:44px;height:44px;border-radius:8px;background:var(--seal);color:#FBF6EA;display:grid;place-items:center;
-  font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:1px;line-height:1.1;text-align:center;
-  box-shadow:0 2px 0 rgba(120,40,25,.35), inset 0 0 0 2px rgba(255,255,255,.22)}
-.brand-text{font-size:12px;letter-spacing:.22em;color:var(--ink-3)}
-h1.portal-title{font-family:var(--serif);font-size:64px;line-height:1.02;margin:0 0 10px;letter-spacing:.02em}
-h1.portal-title em{font-style:normal;color:var(--indigo)}
-.portal-kicker{font-size:12px;letter-spacing:.18em;color:var(--gold);margin-bottom:14px}
-.portal-lead{font-size:15px;line-height:1.9;color:var(--ink-2);max-width:30em;margin:0 0 22px}
-.portal-actions{display:flex;gap:10px;margin-bottom:26px}
-.btn-primary{background:var(--indigo);color:#F7F4E9;padding:11px 20px;border-radius:6px;font-size:14px;font-weight:600;box-shadow:0 6px 16px rgba(47,93,124,.22)}
-.btn-ghost{border:1px solid var(--line);background:var(--surface);padding:11px 18px;border-radius:6px;font-size:14px;color:var(--ink-2)}
-.portal-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid var(--line);padding-top:18px;max-width:520px}
-.portal-stats b{display:block;font-family:var(--serif);font-size:26px;color:var(--indigo);line-height:1}
-.portal-stats span{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}
-.board{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 0 0;
-  box-shadow:0 18px 44px rgba(60,50,30,.10);position:relative}
-.board::before{content:"";position:absolute;inset:8px;border:1px solid var(--line-2);border-radius:6px;pointer-events:none}
-.board-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px;border-bottom:1px dashed var(--line)}
-.board-head b{font-family:var(--serif);font-size:15px;letter-spacing:.04em}
-.board-head span{font-size:11px;color:var(--teal);border:1px solid rgba(62,122,120,.35);padding:2px 7px;border-radius:4px}
-.unit-row{display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px dashed var(--line-2)}
-.unit-row:hover{background:rgba(47,93,124,.045)}
-.unit-row i{font-family:"Georgia",serif;font-style:normal;font-size:12px;color:#fff;background:var(--uc,#2F5D7C);width:26px;height:26px;border-radius:5px;display:grid;place-items:center}
-.unit-row b{display:block;font-size:13.5px;letter-spacing:.02em}
-.unit-row small{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
-.unit-row .ar{margin-left:auto;color:var(--ink-3);font-size:13px}
-.board-foot{display:flex;justify-content:space-between;padding:12px 20px;font-size:11px;color:var(--ink-3)}
+/* ============ 顶栏 ============ */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,241,231,.86);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:0 24px;min-height:56px;
+  display:flex;align-items:center;gap:18px}
+.brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.06em;
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{color:var(--line)}
+.crumb .cur{color:var(--accent);font-weight:600}
+.topbar .spacer{flex:1}
+.top-link{font-size:13px;color:var(--muted);white-space:nowrap}
+.top-link:hover{color:var(--accent)}
 
-.section-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 14px}
-.section-head h2{font-family:var(--serif);font-size:20px;margin:0}
-.section-head p{font-size:12.5px;color:var(--ink-3);margin:0}
+/* ============ 学科首页 hero ============ */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;padding:48px 0 26px;align-items:center}
+.kicker{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:600;margin-bottom:12px}
+h1.hero-title{font-size:64px;line-height:1.05;margin:0 0 12px;letter-spacing:.02em}
+h1.hero-title small{display:block;font-family:var(--sans);font-size:16px;font-weight:600;
+  color:var(--muted);letter-spacing:.08em;margin-top:12px}
+.hero-lead{font-size:15px;line-height:1.9;color:var(--muted);max-width:32em;margin:0 0 22px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.btn-primary{background:var(--accent);color:#FFFDF8;padding:11px 20px;border-radius:12px;
+  font-size:14px;font-weight:600;box-shadow:0 6px 16px rgba(46,125,107,.22)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);background:var(--surface);padding:11px 18px;
+  border-radius:12px;font-size:14px;color:var(--muted)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  border-top:1px solid var(--line);padding-top:18px;max-width:520px}
+.hero-stats b{display:block;font-family:var(--serif);font-size:26px;color:var(--accent);line-height:1}
+.hero-stats span{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.hero-art{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 30px rgba(60,50,30,.07)}
+.hero-art svg{display:block;max-width:100%;height:auto}
+
+.section-head{display:flex;align-items:baseline;gap:14px;margin:30px 0 14px;flex-wrap:wrap}
+.section-head h2{font-size:22px;margin:0}
+.section-head p{font-size:12.5px;color:var(--muted);margin:0}
+
+/* ============ 章节卡 ============ */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ch-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px 14px;box-shadow:0 4px 16px rgba(60,50,30,.05);
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.ch-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(60,50,30,.12);
+  border-color:var(--accent)}
+.ch-head{display:flex;align-items:flex-start;gap:14px}
+.ch-no{font-family:var(--serif);font-size:30px;line-height:1;color:var(--accent);flex:none}
+.ch-head h3{font-size:19px;margin:0}
+.ch-head h3 a:hover{color:var(--accent)}
+.ch-sub{font-size:12.5px;color:var(--muted);margin:4px 0 0;line-height:1.7}
+.ch-sum{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.ch-sum:hover{background:var(--accent);color:#FFFDF8}
+.ch-lessons{list-style:none;margin:14px 0 0;padding:0;border-top:1px dashed var(--line)}
+.ch-lessons a{display:flex;align-items:center;gap:10px;padding:10px 2px;
+  border-bottom:1px dashed var(--line);font-size:14px}
+.ch-lessons li:last-child a{border-bottom:0}
+.ch-lessons a:hover{color:var(--accent)}
+.ch-lessons .lid{font-family:Georgia,serif;font-size:12px;color:var(--muted);flex:none}
+.ch-lessons .ar{margin-left:auto;color:var(--muted);font-size:13px}
+
+/* ============ 册次 ============ */
 .grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.gcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:120px 1fr;min-height:150px}
-.gcard:hover{border-color:var(--indigo)}
-.cover{background:linear-gradient(150deg,#2F5D7C,#3E7A78);position:relative;color:#F5EFDE;display:grid;place-items:center}
+.gcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:grid;grid-template-columns:120px 1fr;min-height:150px;
+  box-shadow:0 4px 16px rgba(60,50,30,.05);transition:transform .18s,box-shadow .18s,border-color .18s}
+.gcard:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(60,50,30,.12);border-color:var(--accent)}
+.cover{background:linear-gradient(150deg,var(--accent),#4A9B86);position:relative;color:#FFFDF8;
+  display:grid;place-items:center}
 .cover .gi{font-family:var(--serif);font-size:30px;letter-spacing:.06em}
-.cover .tag{position:absolute;top:10px;left:10px;font-size:10px;border:1px solid rgba(255,255,255,.4);padding:2px 6px;border-radius:4px}
-.gcard.ph .cover{background:repeating-linear-gradient(135deg,#E7E1D0,#E7E1D0 8px,#E2DBc8 8px,#E2DBC8 16px);color:#9A927E;font-size:13px}
-.gbody{padding:14px 16px}
-.gk{font-size:10.5px;letter-spacing:.14em;color:var(--gold);margin-bottom:5px}
-.gbody h3{font-family:var(--serif);font-size:18px;margin:0 0 6px}
-.gbody p{font-size:12px;color:var(--ink-2);line-height:1.7;margin:0 0 10px}
-.gul{list-style:none;margin:0;padding:0;font-size:11.5px;color:var(--ink-2);display:grid;gap:4px}
-.gul li b{font-family:"Georgia",serif;color:var(--indigo);margin-right:6px}
-.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11.5px;color:var(--ink-3);border-top:1px dashed var(--line-2);padding-top:9px}
-.gfoot b{color:var(--indigo)}
+.cover .tag{position:absolute;top:10px;left:10px;font-size:10px;
+  border:1px solid rgba(255,253,248,.45);padding:2px 6px;border-radius:6px}
+.gcard.ph .cover{background:repeating-linear-gradient(135deg,#EFE8D8,#EFE8D8 8px,#E9E0CC 8px,#E9E0CC 16px);
+  color:var(--muted);font-family:var(--serif);font-size:22px}
+.gbody{padding:16px 18px}
+.gk{font-size:10.5px;letter-spacing:.14em;color:var(--accent);margin-bottom:5px}
+.gcard.ph .gk{color:var(--muted)}
+.gbody h3{font-size:18px;margin:0 0 6px}
+.gbody p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 10px}
+.gul{list-style:none;margin:0;padding:0;font-size:11.5px;color:var(--muted);display:grid;gap:4px}
+.gul li b{font-family:Georgia,serif;color:var(--accent);margin-right:6px}
+.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;
+  font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.gfoot b{color:var(--accent)}
 
-/* ============ 册页 ============ */
+/* ============ 册页（五章目录） ============ */
 .home{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 0 8px}
-.home-left h1{font-family:var(--serif);font-size:40px;margin:0 0 8px}
-.home-left h1 small{font-size:14px;font-family:var(--sans);color:var(--ink-3);margin-left:10px;letter-spacing:.1em}
-.home-left p{font-size:13.5px;color:var(--ink-2);line-height:1.8;margin:0;max-width:34em}
-.home-art{width:300px;height:150px;flex:none;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:grid;place-items:center;overflow:hidden}
+.home-left h1{font-size:40px;margin:0 0 8px}
+.home-left h1 small{font-size:14px;font-family:var(--sans);color:var(--muted);
+  margin-left:10px;letter-spacing:.1em}
+.home-left p{font-size:13.5px;color:var(--muted);line-height:1.8;margin:0;max-width:34em}
 .uj{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0 6px}
-.uj a{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:block;border-top:3px solid var(--uc)}
-.uj a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,50,30,.08)}
-.uj b{font-family:"Georgia",serif;font-size:11px;color:var(--uc)}
+.uj a{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);
+  border-radius:12px;padding:10px 12px;display:block;transition:transform .18s,box-shadow .18s}
+.uj a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,50,30,.09)}
+.uj b{font-family:Georgia,serif;font-size:11px;color:var(--accent)}
 .uj span{display:block;font-size:13px;font-weight:600;margin:3px 0 2px}
-.uj small{font-size:10.5px;color:var(--ink-3)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 4px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px}
+.uj small{font-size:10.5px;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 4px;
+  padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .toolbar b{font-size:13px}
-.toolbar span{font-size:11.5px;color:var(--ink-3);margin-left:8px}
+.toolbar span{font-size:11.5px;color:var(--muted);margin-left:8px}
 .search{display:flex;align-items:center;gap:8px}
-input[type=search]{width:270px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12.5px;color:var(--ink);outline:none}
-input[type=search]:focus{border-color:var(--indigo)}
-#count{font-size:11px;color:var(--ink-3);min-width:46px}
-.unit-sec{padding:26px 0 8px;border-top:1px solid var(--line-2);margin-top:18px}
+input[type=search]{width:270px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;font-size:12.5px;color:var(--ink);outline:none;font-family:inherit}
+input[type=search]:focus{border-color:var(--accent)}
+#count{font-size:11px;color:var(--muted);min-width:46px}
+.unit-sec{padding:26px 0 8px;border-top:1px solid var(--line);margin-top:18px;scroll-margin-top:72px}
 .unit-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px}
-.uno{font-family:"Georgia",serif;font-size:34px;line-height:.9;color:var(--uc);opacity:.85}
-.utitle h2{font-family:var(--serif);font-size:22px;margin:0}
-.utitle h2 small{font-size:13px;color:var(--ink-3);font-family:var(--sans);margin-left:8px}
-.utitle p{font-size:12.5px;color:var(--ink-2);margin:4px 0 0}
+.uno{font-family:var(--serif);font-size:34px;line-height:.9;color:var(--accent)}
+.utitle h2{font-size:22px;margin:0}
+.utitle p{font-size:12.5px;color:var(--muted);margin:4px 0 0}
 .urow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .uacts{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
-.ucount{font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);padding:4px 9px;border-radius:5px;background:var(--surface)}
-.upill.c{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(168,64,45,.32);background:rgba(168,64,45,.05);border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--seal);white-space:nowrap}
-.upill.c:hover{background:rgba(168,64,45,.10);border-color:var(--seal)}
+.ucount{font-size:11.5px;color:var(--muted);border:1px solid var(--line);
+  padding:4px 9px;border-radius:8px;background:var(--surface)}
+.upill.c{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:4px 11px;font-size:11.5px;
+  color:var(--accent);white-space:nowrap;font-weight:600}
+.upill.c:hover{background:var(--accent);color:#FFFDF8}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.lcard{background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
-.lcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(60,50,30,.13);border-color:var(--uc)}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 4px 16px rgba(60,50,30,.05);transition:transform .18s,box-shadow .18s,border-color .18s}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(60,50,30,.12);border-color:var(--accent)}
 .thumb{height:104px;position:relative;
-  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 14px),linear-gradient(135deg,var(--uc),color-mix(in srgb,var(--uc) 38%,#ffffff));
+  background-image:repeating-linear-gradient(0deg,rgba(255,253,248,.16) 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(90deg,rgba(255,253,248,.16) 0 1px,transparent 1px 14px),
+    linear-gradient(135deg,var(--accent),#6FAF9C);
   display:flex;align-items:flex-end;justify-content:space-between;padding:10px 12px}
-.thumb .no{font-family:"Georgia",serif;font-size:34px;color:rgba(255,255,255,.92);line-height:1}
-.thumb .ut{font-size:10px;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.4);padding:2px 6px;border-radius:4px}
+.thumb .no{font-family:Georgia,serif;font-size:34px;color:rgba(255,253,248,.95);line-height:1}
+.thumb .ut{font-size:10px;color:rgba(255,253,248,.9);
+  border:1px solid rgba(255,253,248,.45);padding:2px 6px;border-radius:6px}
 .lbody{padding:12px 14px 0;flex:1;display:flex;flex-direction:column}
-.lk{font-size:10px;letter-spacing:.1em;color:var(--ink-3);margin-bottom:4px}
-.lbody h3{font-family:var(--serif);font-size:16.5px;margin:0 0 7px;line-height:1.35}
-.lbody p{font-size:11.8px;line-height:1.7;color:var(--ink-2);margin:0 0 9px;flex:1}
+.lk{font-size:10px;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.lbody h3{font-size:16.5px;margin:0 0 7px;line-height:1.35}
+.lbody p{font-size:11.8px;line-height:1.7;color:var(--muted);margin:0 0 9px;flex:1}
 .ltags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
-.ltags span{font-size:10.5px;color:var(--uc);background:color-mix(in srgb,var(--uc) 8%, #fff);border:1px solid color-mix(in srgb,var(--uc) 22%, #fff);padding:2px 7px;border-radius:20px}
-.lfoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-3);border-top:1px dashed var(--line-2);padding:8px 0 10px}
-.lfoot b{color:var(--indigo)}
+.ltags span{font-size:10.5px;color:var(--accent);background:var(--accent-soft);
+  border:1px solid #C9DDD4;padding:2px 7px;border-radius:20px}
+.lfoot{display:flex;justify-content:space-between;align-items:center;font-size:11px;
+  color:var(--muted);border-top:1px dashed var(--line);padding:8px 0 10px}
+.lfoot b{color:var(--accent)}
 
 /* ============ 课时 ============ */
 .lesson-bar{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.lesson-bar a{font-size:12.5px;color:var(--ink-2)}
-.lesson-bar a:hover{color:var(--indigo)}
+.lesson-bar a{font-size:12.5px;color:var(--muted)}
+.lesson-bar a:hover{color:var(--accent)}
 .lnow{font-family:var(--serif);font-size:14px}
-.lnow em{font-style:normal;color:var(--ink-3);font-size:11.5px;margin-left:8px;font-family:var(--sans)}
+.lnow em{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:8px;font-family:var(--sans)}
 .lnav{margin-left:auto;display:flex;gap:8px}
-.lnav a{border:1px solid var(--line);background:var(--surface);padding:6px 11px;border-radius:5px;font-size:12px}
-.lnav a:hover{border-color:var(--indigo);color:var(--indigo)}
-.frame-wrap{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;
-  height:calc(100vh - 118px);min-height:520px}
+.lnav a{border:1px solid var(--line);background:var(--surface);padding:6px 11px;border-radius:10px;font-size:12px}
+.lnav a:hover{border-color:var(--accent);color:var(--accent)}
+.frame-wrap{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;background:#fff;height:calc(100dvh - 176px);min-height:520px;
+  box-shadow:0 10px 30px rgba(60,50,30,.07)}
 iframe{width:100%;height:100%;border:0;display:block}
-.tipbar{display:none;margin-top:10px;font-size:12px;color:var(--ink-3)}
+.tipbar{display:none;margin-top:10px;font-size:12px;color:var(--muted)}
+.foot{padding:26px 0 40px;font-size:12px;color:var(--muted);line-height:1.8}
+
 @media (max-width:860px){
-  .portal{grid-template-columns:1fr;padding-top:30px}
-  h1.portal-title{font-size:46px}
-  .grade-grid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .hero-art{display:none}
+  .ch-grid,.grade-grid{grid-template-columns:1fr}
   .uj{grid-template-columns:repeat(2,1fr)}
   .grid{grid-template-columns:1fr}
-  .home-art{display:none}
   .toolbar{flex-direction:column;align-items:flex-start}
   input[type=search]{width:100%}
-  .frame-wrap{height:76vh}
+  .frame-wrap{height:72dvh}
   .tipbar{display:block}
 }
 
-/* mobile-768: 手机适配（桌面不变） */
+/* mobile-768: 手机适配——单列、触控 ≥44px */
 @media (max-width:768px){
   html,body{overflow-x:clip;-webkit-text-size-adjust:100%}
   body{font-size:15px}
   img,svg,canvas,video{max-width:100%}
   canvas{touch-action:none}
   .wrap{padding:0 16px}
-  .portal{padding:28px 0 22px;gap:22px}
-  h1.portal-title{font-size:38px;line-height:1.15}
-  .portal-lead{font-size:15px}
-  .portal-actions{flex-wrap:wrap}
-  .btn-primary,.btn-ghost{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;font-size:15px}
-  .portal-stats{grid-template-columns:repeat(2,1fr);gap:14px}
-  .unit-row{min-height:56px;padding:12px 16px}
-  .unit-row b{font-size:14.5px}
-  .unit-row small{font-size:12px}
-  .section-head{flex-wrap:wrap;gap:6px}
+  .topbar-in{padding:0 16px;gap:12px;min-height:52px}
+  .brand,.crumb a,.top-link{display:inline-flex;align-items:center;min-height:44px}
+  .crumb{font-size:12.5px;gap:6px}
+  .hero{padding:28px 0 20px;gap:20px}
+  h1.hero-title{font-size:40px}
+  h1.hero-title small{font-size:14px}
+  .hero-lead{font-size:15px}
+  .btn-primary,.btn-ghost{display:inline-flex;align-items:center;min-height:48px;
+    padding:12px 18px;font-size:15px}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:14px}
+  .ch-grid,.grade-grid,.grid,.uj{grid-template-columns:1fr}
+  .ch-card{padding:18px 18px 10px}
+  .ch-sum{min-height:44px;padding:10px 14px;font-size:13px}
+  .ch-lessons a{min-height:48px;padding:12px 2px;font-size:15px}
   .gcard{grid-template-columns:84px 1fr;min-height:0}
   .gbody{padding:14px}
   .gbody p,.gul{font-size:13px;line-height:1.7}
@@ -178,45 +238,64 @@ iframe{width:100%;height:100%;border:0;display:block}
   .lbody h3{font-size:17px}
   .lbody p{font-size:13px}
   .lesson-bar{flex-wrap:wrap;gap:10px}
-  .lesson-bar a,.lnav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;font-size:14px}
+  .lesson-bar a,.lnav a{display:inline-flex;align-items:center;min-height:44px;
+    padding:10px 14px;font-size:14px}
   .lnav{margin-left:0}
-  .frame-wrap{height:calc(100dvh - 170px);min-height:420px}
+  .frame-wrap{height:calc(100dvh - 220px);min-height:420px}
   table{display:block;max-width:100%;overflow-x:auto}
 }
-
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../"><i></i>初中三年</a>
+    <nav class="crumb" id="crumb" aria-label="面包屑"></nav>
+    <span class="spacer"></span>
+    <a class="top-link" href="catalog.html">表格目录</a>
+  </div>
+</header>
 <div class="wrap">
 
-  <!-- ============ 首页 ============ -->
+  <!-- ============ 学科首页 ============ -->
   <section class="view" id="v-portal">
-    <div class="portal">
+    <div class="hero">
       <div>
-        <div class="brand">
-          <div class="seal">地理<br>小册</div>
-          <div class="brand-text">GEOGRAPHY · 课时课件</div>
-        </div>
-        <div class="portal-kicker">人教版 · 七年级上册</div>
-        <h1 class="portal-title">地理<em>小册</em></h1>
-        <p class="portal-lead">把一节课收进六页：导入、新知、读图、活动、小结、检测。按"册次 → 章 → 节"组织，上课投屏，课后也能自己翻。</p>
-        <div class="portal-actions">
-          <a class="btn-primary" href="#/qishang">进入七年级上册 →</a>
+        <div class="kicker">人教版 · 课时课件</div>
+        <h1 class="hero-title">地理<small>七年级上册 · 五章十五节</small></h1>
+        <p class="hero-lead">把一节课收进六页：导入、新知、读图、活动、小结、检测。按"章 → 节"组织，上课投屏，课后也能自己翻。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#/qishang">进入五章目录 →</a>
           <a class="btn-ghost" href="#/portal/grades">查看四个册次</a>
         </div>
-        <div class="portal-stats">
+        <div class="hero-stats">
           <div><b>4</b><span>册次位置</span></div>
           <div><b>1</b><span>册已上线</span></div>
           <div><b>15</b><span>课时</span></div>
           <div><b>6</b><span>页 / 课</span></div>
         </div>
       </div>
-      <aside class="board">
-        <div class="board-head"><b>七年级上册 · 地理</b><span>已上线</span></div>
-        <div id="boardRows"></div>
-        <div class="board-foot"><span>5 章 · 15 节</span><span>5 份章总结</span></div>
-      </aside>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 300 190" width="360" height="228">
+          <rect width="300" height="190" fill="#FFFDF8"/>
+          <circle cx="86" cy="92" r="52" fill="#2E7D6B" opacity=".10"/>
+          <circle cx="86" cy="92" r="52" fill="none" stroke="#2E7D6B" stroke-width="1.2"/>
+          <ellipse cx="86" cy="92" rx="52" ry="18" fill="none" stroke="#2E7D6B" stroke-width="1" opacity=".8"/>
+          <ellipse cx="86" cy="92" rx="20" ry="52" fill="none" stroke="#2E7D6B" stroke-width="1" opacity=".8"/>
+          <line x1="34" y1="92" x2="138" y2="92" stroke="#2E7D6B" stroke-width="1" opacity=".8"/>
+          <path d="M162 146 C 188 118, 218 158, 244 122 S 282 134, 294 108" fill="none" stroke="#2E7D6B" stroke-width="1.6"/>
+          <g stroke="#B08A4A" stroke-width="1.2" fill="none" opacity=".9">
+            <path d="M164 136 C 190 108, 220 148, 246 112 S 282 122, 294 98"/>
+            <path d="M164 126 C 190 98, 220 138, 246 102 S 282 112, 294 88"/>
+          </g>
+          <path d="M160 160 h134" stroke="#E3D9C8"/>
+          <text x="20" y="34" font-family="Georgia,serif" font-size="11" fill="#B08A4A">EARTH · MAP · OCEAN</text>
+        </svg>
+      </div>
     </div>
+
+    <div class="section-head"><h2>五章 · 十五节</h2><p>点课时直接进入课件；每章另有一份章总结。</p></div>
+    <div class="ch-grid" id="chCards"></div>
 
     <div class="section-head" id="grades"><h2>选择册次</h2><p>七上已上线；七下、八上、八下的位置已经留好，暂不放入内容。</p></div>
     <div class="grade-grid">
@@ -264,33 +343,16 @@ iframe{width:100%;height:100%;border:0;display:block}
         </div>
       </a>
     </div>
-    <div style="height:40px"></div>
+    <p class="foot">教材知识、示意图与数据依据人教版《地理》七年级上册整理，仅供教学交流与备课参考；如教材版本或学校要求不同，请以本校教材为准。</p>
   </section>
 
   <!-- ============ 册页 ============ -->
   <section class="view" id="v-home">
     <div class="home">
       <div class="home-left">
-        <div class="portal-kicker">七年级上册 · 人教版</div>
+        <div class="kicker">七年级上册 · 人教版</div>
         <h1>地理 <small>五章 · 十五节</small></h1>
         <p>每一节一个独立课件，六页一屏一环节。点开封面卡即进入投屏页，页内可切换导入、新知、读图、活动、小结、检测。</p>
-      </div>
-      <div class="home-art">
-        <svg viewBox="0 0 300 150" width="300" height="150">
-          <rect width="300" height="150" fill="#F7F4E8"/>
-          <circle cx="76" cy="72" r="42" fill="#2F5D7C" opacity=".14"/>
-          <circle cx="76" cy="72" r="42" fill="none" stroke="#2F5D7C" stroke-width="1.1"/>
-          <ellipse cx="76" cy="72" rx="42" ry="15" fill="none" stroke="#2F5D7C" stroke-width="1" opacity=".8"/>
-          <ellipse cx="76" cy="72" rx="16" ry="42" fill="none" stroke="#2F5D7C" stroke-width="1" opacity=".8"/>
-          <line x1="34" y1="72" x2="118" y2="72" stroke="#2F5D7C" stroke-width="1" opacity=".8"/>
-          <path d="M150 118 C 175 92, 205 128, 232 96 S 275 108, 288 84" fill="none" stroke="#3E7A78" stroke-width="1.6"/>
-          <g stroke="#B08A4A" stroke-width="1.2" fill="none" opacity=".9">
-            <path d="M152 110 C 176 86, 206 122, 234 90 S 274 100, 288 78"/>
-            <path d="M152 102 C 176 78, 206 114, 234 82 S 274 92, 288 70"/>
-          </g>
-          <path d="M150 128 h138" stroke="#D7D0BE"/>
-          <text x="18" y="30" font-family="Georgia,serif" font-size="11" fill="#B08A4A">EARTH · MAP · OCEAN</text>
-        </svg>
       </div>
     </div>
     <nav class="uj" id="uj"></nav>
@@ -311,28 +373,29 @@ iframe{width:100%;height:100%;border:0;display:block}
     </div>
     <div class="frame-wrap"><iframe id="frame" title="课时课件" allowfullscreen></iframe></div>
     <div class="tipbar">建议横屏或全屏投屏观看；课件为单文件网页，可离线保存。</div>
+    <div style="height:24px"></div>
   </section>
 </div>
 
 <script>
 var UNITS = [
- {no:'01', title:'第一章 地球', sub:'地球的宇宙环境 · 地球仪 · 地球的运动', color:'#2F5D7C', lessons:[
+ {no:'01', title:'第一章 地球', sub:'地球的宇宙环境 · 地球仪 · 地球的运动', lessons:[
    {id:1, t:'地球的宇宙环境', q:'地球在宇宙中处于什么位置？', tags:['太阳系','八大行星','地球形状']},
    {id:2, t:'地球与地球仪', q:'怎样说清一个地方的位置？', tags:['经纬线','经纬度','半球划分']},
    {id:3, t:'地球的运动', q:'为什么有昼夜、有四季？', tags:['自转','公转','二分二至']}]},
- {no:'02', title:'第二章 地图', sub:'地图的阅读 · 地形图的判读', color:'#A9793F', lessons:[
+ {no:'02', title:'第二章 地图', sub:'地图的阅读 · 地形图的判读', lessons:[
    {id:4, t:'地图的阅读', q:'一张地图能告诉我们什么？', tags:['比例尺','方向','图例']},
    {id:5, t:'地形图的判读', q:'平面地图怎样表现立体的山？', tags:['海拔','等高线','五种部位']}]},
- {no:'03', title:'第三章 陆地和海洋', sub:'大洲和大洋 · 世界的地形 · 海陆的变迁', color:'#3E7A78', lessons:[
+ {no:'03', title:'第三章 陆地和海洋', sub:'大洲和大洋 · 世界的地形 · 海陆的变迁', lessons:[
    {id:6, t:'大洲和大洋', q:'地球表面是"水球"还是"陆球"？', tags:['七大洲','四大洋','海陆比例']},
    {id:7, t:'世界的地形', q:'陆地表面为什么高低不平？', tags:['五种地形','山脉带','世界之最']},
    {id:8, t:'海陆的变迁', q:'高山上有海洋生物化石？', tags:['大陆漂移','板块','火山地震']}]},
- {no:'04', title:'第四章 天气与气候', sub:'天气 · 气温 · 降水 · 世界的气候', color:'#A85A3C', lessons:[
+ {no:'04', title:'第四章 天气与气候', sub:'天气 · 气温 · 降水 · 世界的气候', lessons:[
    {id:9, t:'多变的天气', q:'明天的天气靠什么判断？', tags:['天气与气候','卫星云图','空气质量']},
    {id:10, t:'气温的变化与分布', q:'一天中最热在几点？', tags:['日均温','年较差','分布规律']},
    {id:11, t:'降水的变化与分布', q:'同一天，为什么有的地方暴雨有的地方干旱？', tags:['柱状图','三类型','分布规律']},
    {id:12, t:'世界的气候', q:'为什么同纬度的地方气候不同？', tags:['影响因素','气候类型','以温定带']}]},
- {no:'05', title:'第五章 居民与聚落', sub:'人口与人种 · 语言和宗教 · 聚落', color:'#6D5A7A', lessons:[
+ {no:'05', title:'第五章 居民与聚落', sub:'人口与人种 · 语言和宗教 · 聚落', lessons:[
    {id:13, t:'人口与人种', q:'世界人口为什么增长越来越快？', tags:['自然增长率','人口密度','三大人种']},
    {id:14, t:'语言和宗教', q:'走出国门，先过"语言关"', tags:['六种语言','三大宗教','建筑景观']},
    {id:15, t:'人类的聚居地——聚落', q:'为什么有的村落依山，有的傍水？', tags:['乡村与城市','形成条件','民居与环境']}]}
@@ -343,20 +406,41 @@ var TITLE = {}; UNITS.forEach(function (u) { u.lessons.forEach(function (l) { TI
 var CNUM = ['一','二','三','四','五'];
 var UNIT_OF = {}; UNITS.forEach(function (u, i) { u.lessons.forEach(function (l) { UNIT_OF[l.id] = i; }); });
 
-/* 首页索引板 */
+/* 面包屑：门户 / 地理 [/ 章节] */
+function setCrumb(chapter) {
+  var h = '<a href="../">门户</a><span class="sep">/</span>';
+  if (chapter) {
+    h += '<a href="#/">地理</a><span class="sep">/</span><span class="cur">' + chapter + '</span>';
+  } else {
+    h += '<span class="cur">地理</span>';
+  }
+  document.getElementById('crumb').innerHTML = h;
+}
+
+/* 首页章节卡（含课时链接与章总结） */
 (function () {
   var h = '';
-  UNITS.forEach(function (u) {
-    h += '<a class="unit-row" href="#/qishang/unit-' + (UNITS.indexOf(u) + 1) + '" style="--uc:' + u.color + '"><i>' + u.no + '</i><span><b>' + u.title.replace(/第[一二三四五]章\s*/, '') + '</b><small>' + u.sub + '</small></span><span class="ar">→</span></a>';
+  UNITS.forEach(function (u, ui) {
+    h += '<article class="ch-card"><div class="ch-head"><div class="ch-no">' + u.no + '</div>';
+    h += '<div><h3><a href="#/qishang/unit-' + (ui + 1) + '">' + u.title + '</a></h3>';
+    h += '<p class="ch-sub">' + u.sub + '</p></div>';
+    h += '<a class="ch-sum" href="#/chap/' + (ui + 1) + '">第' + CNUM[ui] + '章总结 →</a></div>';
+    h += '<ul class="ch-lessons">';
+    u.lessons.forEach(function (l, li) {
+      h += '<li><a href="#/lesson/' + l.id + '"><span class="lid">' + (ui + 1) + '.' + (li + 1) +
+        '</span><span>' + l.t + '</span><span class="ar">→</span></a></li>';
+    });
+    h += '</ul></article>';
   });
-  document.getElementById('boardRows').innerHTML = h;
+  document.getElementById('chCards').innerHTML = h;
 })();
 
 /* 章快速导航 */
 (function () {
   var h = '';
   UNITS.forEach(function (u, i) {
-    h += '<a href="#/qishang/unit-' + (i + 1) + '" style="--uc:' + u.color + '"><b>0' + (i + 1) + '</b><span>' + u.title.replace(/第[一二三四五]章\s*/, '') + '</span><small>' + u.lessons.length + ' 节</small></a>';
+    h += '<a href="#/qishang/unit-' + (i + 1) + '"><b>0' + (i + 1) + '</b><span>' +
+      u.title.replace(/第[一二三四五]章\s*/, '') + '</span><small>' + u.lessons.length + ' 节</small></a>';
   });
   document.getElementById('uj').innerHTML = h;
 })();
@@ -365,7 +449,7 @@ var UNIT_OF = {}; UNITS.forEach(function (u, i) { u.lessons.forEach(function (l)
 (function () {
   var h = '';
   UNITS.forEach(function (u, ui) {
-    h += '<section class="unit-sec" id="unit-' + (ui + 1) + '" style="--uc:' + u.color + '">';
+    h += '<section class="unit-sec" id="unit-' + (ui + 1) + '">';
     h += '<div class="unit-head"><div class="uno">' + u.no + '</div>';
     h += '<div class="utitle"><div class="urow"><h2>' + u.title + '</h2>';
     h += '<a class="upill c" href="#/chap/' + (ui + 1) + '">第' + CNUM[ui] + '章总结 →</a></div>';
@@ -374,8 +458,9 @@ var UNIT_OF = {}; UNITS.forEach(function (u, i) { u.lessons.forEach(function (l)
     h += '<div class="grid">';
     u.lessons.forEach(function (l) {
       var search = (l.t + ' ' + l.q + ' ' + l.tags.join(' ') + ' ' + u.title).toLowerCase();
-      h += '<a class="lcard" data-search="' + search + '" href="#/lesson/' + l.id + '" style="--uc:' + u.color + '">';
-      h += '<div class="thumb"><span class="no">' + (l.id < 10 ? '0' + l.id : l.id) + '</span><span class="ut">' + u.title.replace(/第[一二三四五]章\s*/, '') + '</span></div>';
+      h += '<a class="lcard" data-search="' + search + '" href="#/lesson/' + l.id + '">';
+      h += '<div class="thumb"><span class="no">' + (l.id < 10 ? '0' + l.id : l.id) +
+        '</span><span class="ut">' + u.title.replace(/第[一二三四五]章\s*/, '') + '</span></div>';
       h += '<div class="lbody"><div class="lk">第 ' + (ui + 1) + ' 章 · 第 ' + (u.lessons.indexOf(l) + 1) + ' 节</div>';
       h += '<h3>' + l.t + '</h3><p>' + l.q + '</p>';
       h += '<div class="ltags">' + l.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
@@ -426,6 +511,7 @@ function route() {
     var n = +cm[1], un = UNITS[n - 1];
     openFrame('ch' + n + '.html',
       '第 ' + CNUM[n - 1] + ' 章 <em>总结 · ' + un.title.replace(/第[一二三四五]章\s*/, '') + '</em>', 'chap', n);
+    setCrumb(un.title);
     show('v-lesson');
     return;
   }
@@ -440,17 +526,27 @@ function route() {
     document.getElementById('lprev').setAttribute('href', '#/lesson/' + (id - 1));
     document.getElementById('lnext').style.visibility = id < 15 ? 'visible' : 'hidden';
     document.getElementById('lnext').setAttribute('href', '#/lesson/' + (id + 1));
+    setCrumb(UNITS[unit].title);
     show('v-lesson');
     return;
   }
   var u = h.match(/^\/qishang\/unit-(\d+)/);
   if (u) {
+    setCrumb(UNITS[+u[1] - 1] ? UNITS[+u[1] - 1].title : null);
     show('v-home');
     var sec = document.getElementById('unit-' + u[1]);
     if (sec) setTimeout(function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
     return;
   }
-  if (h === '/qishang') { show('v-home'); return; }
+  if (h === '/qishang') { setCrumb(null); show('v-home'); return; }
+  if (h === '/portal/grades') {
+    setCrumb(null);
+    show('v-portal');
+    var g = document.getElementById('grades');
+    if (g) setTimeout(function () { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    return;
+  }
+  setCrumb(null);
   show('v-portal');
 }
 window.addEventListener('hashchange', route);

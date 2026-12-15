@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>科学小册 · 七年级上册课时课件</title>
+<title>科学 · 七年级上册（浙教版）· 初中三年</title>
 <style>
 :root{
   --paper:#F3EBDC; --paper-2:#EDE2CD; --surface:#FBF6EA;
@@ -529,18 +529,99 @@ body.gate-dismissed .course-gate{display:none!important;}
   .thumb{height:170px;}
 }
 </style>
+
+<style>
+/* ===== 统一重设计（全站设计系统 · 科学 accent #2B6CB0） ===== */
+:root{
+  --paper:#F6F1E7; --paper-2:#F6F1E7; --surface:#FFFDF8;
+  --ink:#23201B; --ink-2:#6B6257; --ink-3:#6B6257;
+  --line:#E3D9C8; --red:#2B6CB0; --gold:#2B6CB0; --bronze:#2B6CB0;
+  --serif:"Noto Serif CJK SC","Songti SC",serif;
+}
+body{background:#F6F1E7;color:#23201B;}
+.site-head{background:rgba(246,241,231,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #E3D9C8;}
+.brand-seal{background:#2B6CB0;color:#FFFDF8;border-radius:8px;box-shadow:none;}
+.site-brand b{font-family:var(--serif);}
+.uni-crumb-top{display:flex;align-items:center;gap:7px;font-size:13px;color:#6B6257;white-space:nowrap;}
+.uni-crumb-top a{color:#6B6257;} .uni-crumb-top a:hover{color:#2B6CB0;}
+.uni-crumb-top i{font-style:normal;color:#E3D9C8;}
+.uni-crumb-top .cur{color:#2B6CB0;font-weight:700;}
+.grade-tabs a{border-radius:999px;color:#6B6257;}
+.grade-tabs a:hover{background:rgba(43,108,176,.08);color:#23201B;}
+.grade-tabs a.on{background:#2B6CB0;color:#FFFDF8;}
+.grade-tabs a .live-dot{background:#FFFDF8;}
+.site-head-link{color:#6B6257;border-left:1px solid #E3D9C8;}
+.site-head-link:hover{color:#2B6CB0;}
+.breadcrumb{font-size:13px;color:#6B6257;}
+.breadcrumb a{color:#6B6257;} .breadcrumb a:hover{color:#2B6CB0;}
+.breadcrumb i{color:#E3D9C8;}
+.home-hero{background:#FFFDF8;border:1px solid #E3D9C8;border-radius:16px;box-shadow:0 4px 24px rgba(35,32,27,.06);}
+.hero-eyebrow{color:#2B6CB0;} .hero-eyebrow::before{background:#2B6CB0;}
+.hero-left h1{color:#23201B;} .hero-left h1 em{color:#2B6CB0;}
+.hero-desc{color:#6B6257;}
+.hero-stats{border-top:1px solid #E3D9C8;}
+.hero-stats b{color:#2B6CB0;} .hero-stats span{color:#6B6257;}
+.hero-actions a{border:1px solid #E3D9C8;color:#23201B;background:#FFFDF8;border-radius:999px;}
+.hero-actions a:hover{border-color:#2B6CB0;color:#2B6CB0;background:#FFFDF8;}
+.hero-actions .primary{background:#2B6CB0;border-color:#2B6CB0;color:#FFFDF8;}
+.hero-actions .primary:hover{background:#245A94;color:#FFFDF8;}
+.portal-intro h1{color:#23201B;} .portal-intro h1 em{color:#2B6CB0;}
+.portal-eyebrow{color:#2B6CB0;} .portal-eyebrow::before{background:#2B6CB0;}
+.portal-actions .primary{background:#2B6CB0;color:#FFFDF8;box-shadow:none;border-radius:999px;}
+.portal-actions .primary:hover{background:#245A94;}
+.portal-actions .ghost{border:1px solid #E3D9C8;color:#6B6257;background:#FFFDF8;border-radius:999px;}
+.portal-stats b{color:#2B6CB0;}
+.portal-board,.grade-card,.lesson-card,.uw-card,.uj-item,.placeholder-card,.placeholder-note{
+  background:#FFFDF8;border:1px solid #E3D9C8;border-radius:16px;box-shadow:0 2px 12px rgba(35,32,27,.05);}
+.portal-board{transform:none;}
+.lesson-card,.uw-card,.grade-card{transition:transform .18s ease,box-shadow .18s ease;}
+.lesson-card:hover,.uw-card:hover,.grade-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(35,32,27,.10);border-color:#E3D9C8;}
+.uj-item{border-left:4px solid var(--uc,#2B6CB0);border-radius:12px;}
+.uj-item:hover{background:#FFFDF8;box-shadow:0 6px 16px rgba(35,32,27,.08);}
+.unit-jump{background:rgba(246,241,231,.92);backdrop-filter:blur(8px);}
+.unit-head{border-bottom:1px solid #E3D9C8;}
+.unit-no{background:#2B6CB0;color:#FFFDF8;}
+.unit-head h2 small{color:#2B6CB0;}
+.unit-summary{border:1px solid rgba(43,108,176,.4);background:rgba(43,108,176,.06);color:#2B6CB0;border-radius:999px;}
+.unit-summary:hover{background:#2B6CB0;border-color:#2B6CB0;color:#FFFDF8;}
+.unit-summary:hover em{color:#D6E6F5;}
+.lc-foot{border-top:1px dashed #E3D9C8;} .lc-foot b{color:#2B6CB0;}
+.lc-tags span{color:#2B6CB0;border:1px solid rgba(43,108,176,.3);background:rgba(43,108,176,.05);}
+.unitware{background:#FFFDF8;border:1px solid #E3D9C8;border-radius:16px;box-shadow:0 2px 12px rgba(35,32,27,.05);}
+.uw-kicker,.uw-meta,.uw-foot b{color:#2B6CB0;}
+.uw-badge{background:rgba(35,32,27,.85);color:#FFFDF8;border-color:transparent;}
+.search input{border:1px solid #E3D9C8;background:#FFFDF8;border-radius:999px;color:#23201B;}
+.search input:focus{border-color:#2B6CB0;box-shadow:0 0 0 3px rgba(43,108,176,.12);}
+.home-toolbar{background:transparent;border-bottom:1px solid #E3D9C8;}
+.filters button{border:1px solid #E3D9C8;background:#FFFDF8;color:#6B6257;border-radius:999px;}
+.filters button.on{background:#2B6CB0;border-color:#2B6CB0;color:#FFFDF8;}
+.home-foot,.site-foot{border-top:1px solid #E3D9C8;color:#6B6257;}
+.gate-card{background:#FFFDF8;border:1px solid #E3D9C8;border-radius:16px;}
+.gate-kicker{color:#2B6CB0;} .gate-kicker::before{background:#2B6CB0;}
+.gate-primary{border-color:#2B6CB0;background:#2B6CB0;}
+.gate-secondary{border:1px solid #E3D9C8;background:#FFFDF8;color:#6B6257;}
+@media (max-width:768px){
+  .lesson-grid,.lesson-grid.count-3,.lesson-grid.count-2{grid-template-columns:1fr;gap:12px;}
+  .uw-grid{grid-template-columns:1fr;gap:12px;}
+  .uni-crumb-top a,.uni-crumb-top .cur{display:inline-flex;align-items:center;min-height:44px;}
+  .site-brand{min-height:44px;}
+  .unit-jump .uj-item{min-height:48px;}
+  .lesson-card,.uw-card{min-height:44px;}
+}
+</style>
 </head>
 <body>
 <header class="site-head">
   <div class="site-head-inner">
-    <a class="site-brand" href="#/"><span class="brand-seal">科</span><span><b>科学小册</b><small>浙教版 2024 秋 · 初中科学</small></span></a>
+    <a class="site-brand" href="../../"><span class="brand-seal">科</span><span><b>初中三年</b><small>科学 · 七年级上册（浙教版）</small></span></a>
+    <nav class="uni-crumb-top" aria-label="面包屑"><a href="../../">门户</a><i>/</i><span class="cur">科学</span></nav>
     <nav class="grade-tabs" aria-label="册次导航">
       <a href="#/qishang" data-view="qishang" class="on">七年级上册<span class="live-dot"></span></a>
       <a href="#/qixia">七年级下册</a>
       <a href="#/bashang">八年级上册</a>
       <a href="#/baxia">八年级下册</a>
     </nav>
-    <a class="site-head-link" href="#/">总目录</a>
+    <a class="site-head-link" href="../../">← 门户</a>
   </div>
 </header>
 
@@ -629,13 +710,13 @@ body.gate-dismissed .course-gate{display:none!important;}
 </footer></section>
 
 <section class="site-view" id="view-qishang"><div class="home-wrap qishang-page">
-  <div class="breadcrumb"><a href="#/">总目录</a><i>/</i><span>七年级上册</span></div>
+  <div class="breadcrumb"><a href="../../">门户</a><i>/</i><span>科学</span><i>/</i><span>七年级上册</span></div>
   <header class="home-hero">
     <div class="hero-left">
-      <div class="hero-eyebrow">浙教版 · 2024 秋 · 七年级上册</div>
-      <h1>七年级上册<br><em>科学</em></h1>
-      <p class="hero-desc">五章 17 课时。点课时直接在本页阅读 5–7 页课件：封面、知识线、实验或原理、应用、小结与随堂练；真实实验图与单屏投屏版式。</p>
-      <div class="hero-actions"><a class="primary" href="#/lesson/1">从第 1 课开始 →</a><a href="#/">← 返回总目录</a></div>
+      <div class="hero-eyebrow">浙教版 · 五章十七节</div>
+      <h1>科学 · <em>七年级上册</em></h1>
+      <p class="hero-desc">五章十七节。点课时直接在本页阅读 5–7 页课件：封面、知识线、实验或原理、应用、小结与随堂练；真实实验图与单屏投屏版式。</p>
+      <div class="hero-actions"><a class="primary" href="#/lesson/1">从第 1 课开始 →</a><a href="#/portal">册次总览</a></div>
       <div class="hero-stats"><div><b>17</b><span>课时</span></div><div><b>5</b><span>章节</span></div><div><b>5–7</b><span>页 / 课</span></div><div><b>1</b><span>册已上线</span></div></div>
     </div>
     <div class="hero-right">
@@ -870,9 +951,9 @@ body.gate-dismissed .course-gate{display:none!important;}
   </main>
 </div></section>
 
-<section class="site-view" id="view-qixia"><div class="home-wrap"><div class="breadcrumb"><a href="#/">总目录</a><i>/</i><span>七年级下册</span></div><div class="placeholder-note"><b>七年级下册</b><p>位置已经留好，教材内容与课时清单确认后按七上同一套模板制作。</p><a href="#/qishang">← 回七年级上册</a></div></div></section>
-<section class="site-view" id="view-bashang"><div class="home-wrap"><div class="breadcrumb"><a href="#/">总目录</a><i>/</i><span>八年级上册</span></div><div class="placeholder-note"><b>八年级上册</b><p>位置已经留好，暂不放入内容。</p><a href="#/qishang">← 回七年级上册</a></div></div></section>
-<section class="site-view" id="view-baxia"><div class="home-wrap"><div class="breadcrumb"><a href="#/">总目录</a><i>/</i><span>八年级下册</span></div><div class="placeholder-note"><b>八年级下册</b><p>位置已经留好，暂不放入内容。</p><a href="#/qishang">← 回七年级上册</a></div></div></section>
+<section class="site-view" id="view-qixia"><div class="home-wrap"><div class="breadcrumb"><a href="#/portal">册次总览</a><i>/</i><span>七年级下册</span></div><div class="placeholder-note"><b>七年级下册</b><p>位置已经留好，教材内容与课时清单确认后按七上同一套模板制作。</p><a href="#/qishang">← 回七年级上册</a></div></div></section>
+<section class="site-view" id="view-bashang"><div class="home-wrap"><div class="breadcrumb"><a href="#/portal">册次总览</a><i>/</i><span>八年级上册</span></div><div class="placeholder-note"><b>八年级上册</b><p>位置已经留好，暂不放入内容。</p><a href="#/qishang">← 回七年级上册</a></div></div></section>
+<section class="site-view" id="view-baxia"><div class="home-wrap"><div class="breadcrumb"><a href="#/portal">册次总览</a><i>/</i><span>八年级下册</span></div><div class="placeholder-note"><b>八年级下册</b><p>位置已经留好，暂不放入内容。</p><a href="#/qishang">← 回七年级上册</a></div></div></section>
 
 <section class="site-view" id="view-lesson">
   <iframe id="lesson-frame" title="课时课件" allow="fullscreen" allowfullscreen></iframe><div class="lesson-load" id="lesson-load"><div class="sp"></div><div class="t">正在载入课件…</div><div class="s">首次打开约需数秒</div></div>
@@ -905,7 +986,7 @@ body.gate-dismissed .course-gate{display:none!important;}
   var TOTAL=17;
   var UNITS=5;
   var views={portal:document.getElementById('view-portal'),qishang:document.getElementById('view-qishang'),qixia:document.getElementById('view-qixia'),bashang:document.getElementById('view-bashang'),baxia:document.getElementById('view-baxia'),lesson:document.getElementById('view-lesson')};
-  var titles={portal:'科学小册 · 七年级上册',qishang:'七年级上册 · 科学小册',qixia:'七年级下册 · 位置已预留 · 科学小册',bashang:'八年级上册 · 位置已预留 · 科学小册',baxia:'八年级下册 · 位置已预留 · 科学小册'};
+  var titles={portal:'科学 · 册次总览 · 初中三年',qishang:'科学 · 七年级上册（浙教版）· 初中三年',qixia:'七年级下册 · 位置已预留 · 科学小册',bashang:'八年级上册 · 位置已预留 · 科学小册',baxia:'八年级下册 · 位置已预留 · 科学小册'};
   var frame=document.getElementById('lesson-frame');
   var ldT1=null,ldT2=null;
   function loadOn(){ var x=document.getElementById('lesson-load'); if(!x)return;
@@ -991,13 +1072,13 @@ body.gate-dismissed .course-gate{display:none!important;}
   function show(){
     var raw=(location.hash||'').replace(/^#\/?/, '');
     var parts=raw.split('/');
-    var name=parts[0]||'portal';
+    var name=parts[0]||'qishang';
     if(name==='lesson'){ openLesson(parseInt(parts[1]||'1',10)||1); return; }
     if(name==='unitware'){ openUnitware(parseInt(parts[1]||'1',10)||1); return; }
     document.body.classList.remove('lesson-mode','gate-dismissed','portrait-preview');
     gate.classList.remove('on');
     if(frame.getAttribute('src') && frame.getAttribute('src')!=='about:blank') frame.setAttribute('src','about:blank');
-    if(!views[name]) name='portal';
+    if(!views[name]) name='qishang';
     Object.keys(views).forEach(function(k){ views[k].classList.toggle('on',k===name); });
     document.querySelectorAll('.grade-tabs a').forEach(function(a){ a.classList.toggle('on',a.getAttribute('data-view')===name); });
     document.title=titles[name];

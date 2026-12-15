@@ -142,6 +142,8 @@
   }
 
   document.getElementById('chip').textContent = L.ch || '地理';
+  var crumbCh = document.getElementById('crumb-ch');
+  if (crumbCh) crumbCh.textContent = L.ch || '本章';
   document.getElementById('title').innerHTML = L.title + '<small id="subtitle">' + (L.sub || '') + '</small>';
   document.title = L.title + ' · 教学课件';
   buildNav();

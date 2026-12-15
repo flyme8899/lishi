@@ -4,7 +4,7 @@ import os, sys, subprocess, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from common import HEAD, PREFIX, EXTRA_CSS, FW_A, FW_B, law, warn, card, bar, page, quiz_page, nav  # noqa
+from common import HEAD, PREFIX, EXTRA_CSS, FW_A, FW_B, law, warn, card, bar, page, quiz_page, nav, breadcrumb  # noqa
 
 SKILL = os.environ.get('INLINE_PY') or os.path.join(ROOT, 'tools', 'inline.py')
 TABS = ['导入', '探究', '例题', '归纳', '练习', '小测']
@@ -13,14 +13,14 @@ EXTRA = """<style>
   .tree-row{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;
     padding:10px 0;border-bottom:1px dashed rgba(185,155,107,.45);}
   .tree-row:last-child{border-bottom:0;}
-  .tree-row b{font-size:20px;color:#A8402D;font-weight:600;text-align:right;}
+  .tree-row b{font-size:20px;color:#7C4D9E;font-weight:600;text-align:right;}
   .tree-row span{font-size:18.5px;line-height:1.7;color:#3A3427;}
   .step-line{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:9px 0;}
-  .step-line i{width:38px;height:38px;border-radius:50%;background:rgba(168,64,45,.08);
-    border:1px solid rgba(168,64,45,.35);color:#A8402D;font-style:normal;font-size:17px;
+  .step-line i{width:38px;height:38px;border-radius:50%;background:rgba(124,77,158,.08);
+    border:1px solid rgba(124,77,158,.35);color:#7C4D9E;font-style:normal;font-size:17px;
     display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;margin-top:2px;}
   .step-line div{font-size:19px;line-height:1.7;color:#2C271D;}
-  .step-line div em{color:#A8402D;font-style:normal;}
+  .step-line div em{color:#7C4D9E;font-style:normal;}
   .formula{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:#1F1B14;letter-spacing:.5px;}
   .qa .formula{font-size:21px;}
   .badge{display:inline-block;padding:2px 10px;border-radius:20px;background:rgba(62,107,91,.1);
@@ -150,7 +150,8 @@ def build(L):
     head = HEAD.replace('<title>第6章 图形的初步知识 · 七年级上册数学互动课件</title>',
                         '<title>%s %s · 七年级上册数学互动课件</title>' % (no, short))
     head = head.replace('</head>', EXTRA_CSS + EXTRA + '</head>')
-    body = ('<div id="viewport"><div id="canvas">' +
+    body = (breadcrumb(L['ch'], '%s %s' % (no, short)) +
+            '<div id="viewport"><div id="canvas">' +
             nav('第 %s 章 · %s %s' % (L['ch'], no, L['short']), L['short'], L['tabs']) +
             ''.join(L['pages']) + '</div></div>')
     js = PREFIX + FW_A + EXTRA_JS + L['js'] + FW_B

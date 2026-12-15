@@ -12,16 +12,16 @@ EXTRA_CSS = """<style>
   .qa{padding:16px 2px 12px;border-top:1px dashed rgba(185,155,107,.4);}
   .qa:first-child{border-top:0;padding-top:4px;}
   .qa .qs{font-size:21px;line-height:1.65;color:#1F1B14;}
-  .qa .qs b{color:#A8402D;font-weight:600;}
-  .qa .reveal{margin-top:10px;border:1px solid rgba(168,64,45,.38);background:rgba(168,64,45,.05);
-    color:#A8402D;border-radius:9px;padding:6px 16px;font-size:15px;cursor:pointer;letter-spacing:.5px;}
-  .qa .reveal:hover{background:rgba(168,64,45,.1);}
+  .qa .qs b{color:#7C4D9E;font-weight:600;}
+  .qa .reveal{margin-top:10px;border:1px solid rgba(124,77,158,.38);background:rgba(124,77,158,.05);
+    color:#7C4D9E;border-radius:9px;padding:6px 16px;font-size:15px;cursor:pointer;letter-spacing:.5px;}
+  .qa .reveal:hover{background:rgba(124,77,158,.1);}
   .qa .ans{display:none;margin-top:10px;font-size:19px;color:#3E6B5B;line-height:1.7;}
   .qa .ans.on{display:block;}
   .q-hero{font-size:29px;line-height:1.7;color:#1F1B14;letter-spacing:.3px;}
-  .q-hero em{color:#A8402D;font-style:normal;font-weight:700;}
+  .q-hero em{color:#7C4D9E;font-style:normal;font-weight:700;}
   .sub-q{font-size:19px;color:#5A5242;line-height:1.8;margin-top:10px;}
-  .num-big{font-size:56px;line-height:1;color:#A8402D;font-family:Georgia,"Times New Roman",serif;}
+  .num-big{font-size:56px;line-height:1;color:#7C4D9E;font-family:Georgia,"Times New Roman",serif;}
   .law-item{font-size:18px;line-height:1.8;}
   .law-item b{margin-right:12px;}
   .warn>div span{font-size:17.5px;line-height:1.75;}
@@ -52,15 +52,15 @@ EXTRA_CSS = """<style>
 FW_A = r"""
     /* ================= 框架 ================= */
     var canvas = $('#canvas'), page = 0, TOTAL = 6;
-    var INK = '#1F1B14', INK2 = '#5A5242', INK3 = '#8B8170', RED = '#A8402D',
+    var INK = '#1F1B14', INK2 = '#5A5242', INK3 = '#8B8170', RED = '#7C4D9E',
         BRZ = '#A9793F', JADE = '#3E6B5B', BLUE = '#3E6378', LN = '#DACDB2', PAPER = '#FBF5E8';
     var ST = { k: 0, qi: 0, ans: [] };
 
     function scaleCanvas(){
       if (window.innerWidth <= 768) { canvas.style.transform = 'none'; return; }
-      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      var s = Math.min(window.innerWidth / 1920, (window.innerHeight - 44) / 1080);
       canvas.style.transform = 'translate(' + Math.round((window.innerWidth - 1920 * s) / 2) + 'px,' +
-        Math.round((window.innerHeight - 1080 * s) / 2) + 'px) scale(' + s + ')';
+        Math.round((window.innerHeight - 44 - 1080 * s) / 2) + 'px) scale(' + s + ')';
     }
     function go(i){
       page = clamp(i, 0, TOTAL - 1);
@@ -244,6 +244,24 @@ FW_B = r"""
   """
 
 
+
+CHAPTER_NAMES = {1: '有理数', 2: '有理数的运算', 3: '实数', 4: '代数式',
+                 5: '一元一次方程', 6: '图形的初步知识'}
+
+
+def breadcrumb(ch, lesson_label):
+    """统一瘦面包屑：初中三年 | 门户 / 数学 / 第N章·章名 / 课时。
+    课时页位于 math/source/，故门户=../../、数学主页=../、本章=../#unit-N。
+    target=_top 使其在主页 iframe 内打开时也能跳出。"""
+    name = CHAPTER_NAMES.get(ch, '')
+    return ('<nav class="crumb" aria-label="面包屑">'
+            '<a class="home" href="../../" target="_top">初中三年</a>'
+            '<a href="../../" target="_top">门户</a><span class="sep">/</span>'
+            '<a href="../" target="_top">数学</a><span class="sep">/</span>'
+            '<a href="../#unit-%s" target="_top">第%s章 · %s</a><span class="sep">/</span>'
+            '<span class="cur">%s</span><span class="sp"></span>'
+            '<span class="meta">七年级上册 · 浙教版</span></nav>' % (ch, ch, name, lesson_label))
+
 # ---------------- HTML 片段 ----------------
 def law(items):
     out = []
@@ -293,7 +311,7 @@ def cover(no, title_html, sub, sub2, stats, btns, cap, tags):
 
 def nav(brand_title, short, tabs):
     btns = ''.join('<button data-p="%d">%s</button>' % (i, t) for i, t in enumerate(tabs))
-    return ('<div class="nav"><div class="brand"><div class="logo">形</div>'
+    return ('<div class="nav"><div class="brand"><div class="logo">数</div>'
             '<div><b>%s</b><small>浙教版 · 七年级上册</small></div></div>'
             '<div class="tabs" id="tabs">%s</div>'
             '<div class="pager"><button id="pg-prev" aria-label="上一页">‹</button>'
@@ -343,7 +361,8 @@ def build(lesson):
     head = HEAD.replace('<title>第6章 图形的初步知识 · 七年级上册数学互动课件</title>',
                         '<title>6.%s %s · 七年级上册数学互动课件</title>' % (lesson['no'], title))
     head = head.replace('</head>', EXTRA_CSS + '</head>')
-    body = ('<div id="viewport"><div id="canvas">' +
+    body = (breadcrumb(6, '6.%s %s' % (lesson['no'], lesson['short'])) +
+            '<div id="viewport"><div id="canvas">' +
             nav('第 6 章 · 6.%s %s' % (lesson['no'], lesson['short']), lesson['short'], lesson['tabs']) +
             ''.join(lesson['pages']) +
             '</div></div>')

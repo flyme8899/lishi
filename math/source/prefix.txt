@@ -39,7 +39,7 @@
     }
     function circle(cx, cy, r, o){
       o = o || {};
-      var a = { cx: cx, cy: cy, r: r, fill: o.fill || '#A8402D', stroke: o.stroke || '#FFFCF4', 'stroke-width': o.w || 2.5 };
+      var a = { cx: cx, cy: cy, r: r, fill: o.fill || '#7C4D9E', stroke: o.stroke || '#FFFCF4', 'stroke-width': o.w || 2.5 };
       if (o.opacity != null) a.opacity = o.opacity;
       return el('circle', a);
     }

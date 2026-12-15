@@ -9,6 +9,31 @@
 """
 import argparse, base64, io, os, re, sys
 
+# 统一重设计：给课件页（引用 base.css 者）注入站点面包屑 门户→科学→本章。
+# 目录页不引用 base.css，不注入。章节由 <title> 推导，链接按页面深度相对计算。
+_CH = {'一':1,'二':2,'三':3,'四':4,'五':5}
+def breadcrumb(html, page_path):
+    if '@inline base.css' not in html or 'uni-crumb' in html:
+        return html
+    m = re.search(r'<title>([^<]*)</title>', html)
+    title = m.group(1) if m else ''
+    n = None
+    m2 = re.match(r'\s*(\d)\.', title)
+    m3 = re.match(r'\s*第([一二三四五])章', title)
+    if m2: n = int(m2.group(1))
+    elif m3: n = _CH[m3.group(1)]
+    sci = os.path.dirname(TOOLS)  # science7a/
+    rel = os.path.relpath(os.path.dirname(os.path.abspath(page_path)), sci)
+    depth = 0 if rel == '.' else len(rel.split(os.sep))
+    portal = '../' * (depth + 1)
+    home = '../' * depth + 'lessons/课程总目录.html'
+    chap = ('<i>/</i><a class="uni-cur" href="%s#/qishang/unit-%d">第%d章</a>' % (home, n, n)) if n else ''
+    nav = ('<nav class="uni-crumb" aria-label="面包屑">'
+           '<a class="uni-brand" href="%s">初中三年</a><i>/</i>'
+           '<a href="%s">门户</a><i>/</i><a href="%s">科学</a>%s</nav>' % (portal, portal, home, chap))
+    return re.sub(r'(<body[^>]*>)', r'\1' + nav, html, count=1)
+
+
 MAX_DIM = 1600
 QUALITY = 82
 PAT = re.compile(r'@image:([^\s"\'\)]+)')
@@ -55,7 +80,7 @@ def main():
     args = ap.parse_args()
     globals()['MAX_DIM'] = args.max_dim
     base = os.path.dirname(os.path.abspath(args.page))
-    html = open(args.page, encoding='utf-8').read()
+    html = breadcrumb(open(args.page, encoding='utf-8').read(), args.page)
     cache = {}
     missing = []
 
