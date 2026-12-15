@@ -2,23 +2,23 @@
  * 页面的全部颜色、字号、间距、圆角、阴影只在 :root 定义；改主题只改这一段。 */
 
 :root {
-  /* 中性色：墨蓝灰 */
-  --surface: #FFFFFF;   /* 画布、讲解面板；图中标签的白色描边 */
-  --page: #F3F6FA;      /* 画布底色：标题行、控件行，衬出白色实验区卡片 */
-  --fill: #E4E9EF;      /* 画布外背景、状态标签、讲解进度条未完成段 */
-  --line: #C9D2DC;      /* 网格线、滑轨、分隔线 */
-  --guide: #7D8C9C;     /* 坐标轴、刻度线、标注线、示意线 */
-  --text-2: #566475;    /* 操作提示、读数名称、刻度数字 */
-  --text-1: #1F2D3D;    /* 正文、标题、读数；键盘焦点轮廓 */
-  --mask: rgba(31, 45, 61, 0.45);
+  /* 中性色：纸面暖灰（统一规范：paper #F6F1E7 / ink #2B2620 / card #FFFDF8 / 科学 accent #2563A8） */
+  --surface: #FFFDF8;   /* 画布、讲解面板；图中标签的白色描边 */
+  --page: #F6F1E7;      /* 画布底色：标题行、控件行，衬出白色实验区卡片 */
+  --fill: #EFE7D8;      /* 画布外背景、状态标签、讲解进度条未完成段 */
+  --line: #E3D9C8;      /* 网格线、滑轨、分隔线 */
+  --guide: #A79B87;     /* 坐标轴、刻度线、标注线、示意线 */
+  --text-2: #6B6257;    /* 操作提示、读数名称、刻度数字 */
+  --text-1: #2B2620;    /* 正文、标题、读数；键盘焦点轮廓 */
+  --mask: rgba(43, 38, 32, 0.45);
   /* 功能色 */
-  --brand-tint: #DDFCE5;    /* 浅绿：讲解页章节标签、要点条 */
-  --on-fill: #1AC87C;       /* 绿：开启状态、当前选项 */
+  --brand-tint: #E3EDF7;    /* 科学蓝浅底：讲解页章节标签、要点条 */
+  --on-fill: #2563A8;       /* 科学 accent：开启状态、当前选项（配白字） */
   --correct-text: #00784E;  /* 正确反馈 */
   --emphasis-fill: #FFF0A0; /* 荧光笔黄：焦点读数、结论、所求 */
   /* 质感：实验区、讲解面板是浮在 --page 上的卡片；按钮、切换组、工具条轻微凸起 */
-  --shadow-card: 0 4px 24px rgba(31, 45, 61, 0.08), 0 1px 3px rgba(31, 45, 61, 0.06);
-  --shadow-raise: 0 2px 6px rgba(31, 45, 61, 0.10);
+  --shadow-card: 0 4px 24px rgba(43, 38, 32, 0.07), 0 1px 3px rgba(43, 38, 32, 0.05);
+  --shadow-raise: 0 2px 6px rgba(43, 38, 32, 0.10);
   /* 语义色：线条 / 区域填充。橙、紫对白底不到 3:1，观察对象同时要有名称标签和线型。 */
   --subject-line: #2D55B2; --subject-fill: #B2DDFF; /* 主体：器材、已知图形 */
   --observe-line: #FE752D; --observe-fill: #FFDAB0; /* 焦点：光线、动点、轨迹、函数图像、所求面积 */
@@ -57,6 +57,7 @@
   --scene-sky: #E3F2FD; --scene-water: #BFE3F5; --scene-land: #EFE4CC; --scene-plant: #C8E6B9; --scene-rock: #D9DDE2;
   /* 字体：设备自带，页面其他地方只写 var(--font-*) */
   --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; /* 汉字：Mac / Windows 希沃 / 安卓白板 */
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif; /* 标题衬线（统一规范） */
   --font-num: "DIN Alternate", Bahnschrift, sans-serif; /* 读数与滑块数值，配 tabular-nums */
   --font-math: "Times New Roman", serif;                 /* 公式与图中数字 */
   --font-kai: KaiTi, "Kaiti SC", STKaiti, serif;          /* 原文、引文：Windows 楷体 / Mac 楷体 */
@@ -73,9 +74,9 @@
   --space-32: 32px;
   --space-48: 48px;
   /* 圆角：sm 文字里的高亮和图上标签，md 按钮和块，lg 居中面板 */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 18px;
   /* 线条 */
   --stroke-main: 5px;
   --stroke-focus: 6px;
@@ -2588,7 +2589,7 @@ text.bd-an-inner { font-size: var(--size-l4); }
 /* ===== 统一重设计：站点面包屑顶栏（inline.py 注入，品牌 + 门户/科学/本章） =====
  * 顶栏占 44px 独立空间，不再浮层压原顶栏：桌面 #viewport 下移 44px，
  * fitCanvas 同步按 innerHeight-44 缩放；手机顶栏 sticky 在文档流内。 */
-:root{--uni-accent:#2B6CB0;--uni-paper:#F6F1E7;--uni-surface:#FFFDF8;--uni-ink:#23201B;--uni-muted:#6B6257;--uni-line:#E3D9C8;}
+:root{--uni-accent:#2563A8;--uni-paper:#F6F1E7;--uni-surface:#FFFDF8;--uni-ink:#2B2620;--uni-muted:#6B6257;--uni-line:#E3D9C8;}
 .uni-crumb{position:fixed;top:0;left:0;right:0;height:44px;z-index:70;display:flex;align-items:center;gap:8px;
   padding:0 20px;border-bottom:1px solid var(--uni-line);
   background:rgba(246,241,231,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -2606,4 +2607,103 @@ text.bd-an-inner { font-size: var(--size-l4); }
 @media (max-width:768px){
   .uni-crumb{position:sticky;top:0;padding:0 12px;font-size:12.5px;overflow-x:auto;}
   .nav{top:44px!important;}
+}
+
+/* ===== 统一重设计（2026-12-15）：课时/整章页 UI 层 =====
+ * 本文件在页面自身 <style> 之前注入，故用 html:root / html body 提高特异性
+ * 重映射页面 --c-* token 与主要 chrome；内容、3D、语义色（红/绿/琥珀/紫）、
+ * 器材与示意图颜色一律不动。面包屑 .uni-crumb 高度仍为 44px（见上）。 */
+html:root{
+  --c-ink:#2B2620; --c-ink2:#5C554B; --c-ink3:#8A7F6F;
+  --c-card:#FFFDF8; --c-soft:#F6F1E7; --c-line:#E3D9C8; --c-line2:#D5C8B0;
+  --c-teal:#2563A8; --c-teal2:#3A7BC0; --c-teal-soft:#E3EDF7;
+  --c-blue:#2563A8; --c-blue-soft:#E3EDF7;
+}
+html body{background:#EFE7D8;color:#2B2620;}
+html body #viewport{background:
+  radial-gradient(rgba(43,38,32,.05) 1px,transparent 1.4px) 0 0/22px 22px,
+  linear-gradient(180deg,#F6F1E7,#EFE7D8);}
+html body #canvas{background:
+  radial-gradient(rgba(43,38,32,.04) 1px,transparent 1.4px) 0 0/22px 22px,
+  linear-gradient(165deg,#FFFDF8 0%,#F6F1E7 55%,#F1E9D9 100%);
+  box-shadow:0 24px 70px rgba(43,38,32,.22);}
+html body #canvas::before{background:
+  radial-gradient(circle at 10% 6%,rgba(255,255,255,.8),transparent 36%),
+  radial-gradient(circle at 90% 92%,rgba(37,99,168,.08),transparent 44%);}
+
+/* 顶栏（课内 nav；站点面包屑在上，44px 不变） */
+html body .nav{background:rgba(255,253,248,.92);color:#2B2620;
+  border-bottom:1px solid #E3D9C8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+html body .logo{background:linear-gradient(150deg,#3A7BC0,#1D4E82);color:#FFFDF8;
+  border-radius:12px;box-shadow:0 3px 10px rgba(37,99,168,.3);font-family:var(--font-serif);}
+html body .brand b{font-family:var(--font-serif);}
+html body .brand small{color:#8A7F6F;}
+html body .tabs{gap:6px;}
+html body .tabs button{color:#6B6257;border-radius:999px;padding:9px 16px;}
+html body .tabs button:hover{background:#E3EDF7;color:#2563A8;}
+html body .tabs button.on{background:#2563A8;color:#FFFDF8;box-shadow:0 4px 14px rgba(37,99,168,.3);}
+html body .pager{color:#8A7F6F;}
+html body .pager button{border:1px solid #D5C8B0;background:#FFFDF8;color:#2B2620;border-radius:999px;}
+html body .pager button:hover{background:#E3EDF7;border-color:#2563A8;color:#2563A8;}
+
+/* 标题与卡片 */
+html body .bar .mark{background:linear-gradient(180deg,#3A7BC0,#2563A8);border-radius:999px;}
+html body .bar h2{font-family:var(--font-serif);letter-spacing:1px;}
+html body .card{background:#FFFDF8;border:1px solid #E3D9C8;border-radius:18px;
+  box-shadow:0 4px 24px rgba(43,38,32,.07),0 1px 3px rgba(43,38,32,.05);}
+html body .card-head{border-bottom:1px solid #EFE7D8;
+  background:linear-gradient(180deg,#FFFDF8,#FAF5EA);}
+html body .card-head h3{font-family:var(--font-serif);letter-spacing:.8px;}
+html body .chip{border:1px solid #E3D9C8;background:rgba(255,253,248,.85);color:#6B6257;border-radius:999px;}
+html body .chip b{color:#2563A8;}
+html body .read{border-radius:999px;}
+
+/* 控件：pill 按钮 / segmented / 滑块 */
+html body .seg{background:#EFE7D8;border:1px solid #E3D9C8;border-radius:999px;padding:4px;}
+html body .seg button{border-radius:999px;color:#6B6257;}
+html body .seg button.on{background:#2563A8;color:#FFFDF8;box-shadow:0 3px 10px rgba(37,99,168,.28);}
+html body .btn{border:1px solid #D5C8B0;background:#FFFDF8;border-radius:999px;color:#2B2620;
+  box-shadow:0 2px 6px rgba(43,38,32,.08);transition:.15s;}
+html body .btn:hover{background:#E3EDF7;border-color:#2563A8;color:#1D4E82;}
+html body .btn.primary{background:#2563A8;border-color:#2563A8;color:#FFFDF8;font-weight:700;}
+html body .btn.primary:hover{background:#1D4E82;color:#FFFDF8;}
+html body .slider input[type=range]{accent-color:#2563A8;}
+html body .hint{color:#1D4E82;background:#E3EDF7;border:1px dashed #A9C6E2;border-radius:14px;}
+html body .mtab button{border:1px solid #E3D9C8;background:#FFFDF8;border-radius:999px;color:#6B6257;}
+html body .mtab button:hover{border-color:#2563A8;color:#2563A8;}
+html body .mtab button.on{background:#2563A8;border-color:#2563A8;color:#FFFDF8;
+  box-shadow:0 3px 10px rgba(37,99,168,.28);}
+html body .case{background:#FAF5EA;border:1px solid #E3D9C8;border-left:3px solid #2563A8;border-radius:14px;}
+html body .case > b{color:#2563A8;}
+html body .tagline span{border-radius:999px;background:#E3EDF7;color:#1D4E82;}
+html body table.kv th,html body table.kv td{border-bottom:1px solid #EFE7D8;}
+html body table.kv th{background:#FAF5EA;}
+html body table.kv tr.hi td{background:#E3EDF7;color:#1D4E82;}
+html body .toast{background:rgba(43,38,32,.94);color:#F6F1E7;border-radius:999px;}
+html body #kp-panel{background:#FFFDF8;border-left:1px solid #E3D9C8;
+  box-shadow:-16px 0 40px rgba(43,38,32,.16);}
+html body #kp-head{border-bottom:1px solid #EFE7D8;}
+html body #kp-head b{font-family:var(--font-serif);}
+html body .ph{border-radius:14px;}
+html body .ph.on{border-color:#3A7BC0;box-shadow:0 0 0 3px rgba(37,99,168,.2);}
+
+/* 白板设计系统控件（bd-*）同步 pill / accent */
+html body .bd-btn{border-radius:999px;border:1px solid #E3D9C8;}
+html body .bd-btn[aria-pressed="true"]{background:#2563A8;color:#FFFDF8;border-color:#2563A8;}
+html body .bd-seg{border-radius:999px;border:1px solid #E3D9C8;}
+html body .bd-seg button + button{border-left:1px solid #EFE7D8;}
+html body .bd-seg button[aria-checked="true"]{background:#2563A8;color:#FFFDF8;}
+html body .bd-slider input{accent-color:#2563A8;}
+html body .bd-slider input::-webkit-slider-thumb{border-color:#2563A8;}
+html body .bd-slider input::-moz-range-thumb{border-color:#2563A8;}
+html body .bd-state{border-radius:999px;}
+html body .bd-heading{font-family:var(--font-serif);}
+
+/* 手机 ≤768：沿用上方 mobile-768 布局，仅补触控与防溢出 */
+@media (max-width:768px){
+  html body .nav{top:44px;}
+  html body .tabs button,html body .seg button,html body .btn,
+  html body .mtab button,html body .pager button{min-height:44px;}
+  html body .chip{min-height:32px;}
+  html body .card{border-radius:18px;}
 }
