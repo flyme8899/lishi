@@ -106,6 +106,23 @@
     }));
   });
 
+  // 页签溢出箭头：可横滚时显示，点击滚动一屏
+  const tabsEl = document.getElementById('tabs');
+  if(tabsEl){
+    const wrap = document.createElement('div'); wrap.className = 'tabwrap';
+    tabsEl.parentNode.insertBefore(wrap, tabsEl); wrap.appendChild(tabsEl);
+    const mk = (cls, txt, label) => { const b=document.createElement('button');
+      b.type='button'; b.className='tabarrow '+cls; b.textContent=txt; b.setAttribute('aria-label',label);
+      b.addEventListener('click',()=>tabsEl.scrollBy({left:(cls==='left'?-1:1)*tabsEl.clientWidth*.7,behavior:'smooth'}));
+      return b; };
+    wrap.insertBefore(mk('left','\u2039','页签向左滚动'), tabsEl);
+    wrap.appendChild(mk('right','\u203a','页签向右滚动'));
+    const upd = () => { wrap.classList.toggle('can-left', tabsEl.scrollLeft > 4);
+      wrap.classList.toggle('can-right', tabsEl.scrollLeft + tabsEl.clientWidth < tabsEl.scrollWidth - 4); };
+    tabsEl.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd); setTimeout(upd, 60); upd();
+  }
+
   const q = new URLSearchParams(location.search);
   go(q.has('p') ? +q.get('p') : 0);
 })();

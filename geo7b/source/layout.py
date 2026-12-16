@@ -34,6 +34,14 @@ CRUMB = ('<div class="uni-crumb"><a class="uc-brand" href="../"><i></i>初中三
          '<nav><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span>'
          '<b>{cur}</b></nav></div>')
 
+NAV_SHORT = {
+    "asia_profile": "亚洲地势水系", "monsoon": "亚洲季风", "japan_subduction": "日本板块俯冲",
+    "malacca": "马六甲海峡", "africa_climate": "非洲气候带", "rift": "东非大裂谷",
+    "europe_westerlies": "欧洲西风暖流", "oil_routes": "西亚石油路线", "russia_rail": "俄罗斯大铁路",
+    "usa_profile": "美国剖面农业", "australia_rain": "澳大利亚降水", "brazil_carbon": "巴西雨林碳汇",
+    "antarctic_ice": "南极冰盖科考", "polar_compare": "两极对比",
+}
+
 def anim_pages(keys):
     """左大舞台动画 + 右讲解（想一想/记一记），单课与章课件引用同一页。"""
     out, names = [], []
@@ -41,7 +49,7 @@ def anim_pages(keys):
         a = ANIMS.get(k)
         if not a:
             continue
-        names.append(a.get("nav") or a["title"][:6])
+        names.append(a.get("nav") or NAV_SHORT.get(k) or a["title"])
         out.append(
             '<section class="page animpage"><div class="bar"><span class="mark"></span>'
             '<h2>%s</h2><span class="tag">动画演示 · 左舞台右讲解</span></div>'
@@ -95,6 +103,21 @@ background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
 .think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+/* 页签溢出：左右箭头按钮（app.js 注入），渐隐只作辅助 */
+.tabwrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.tabwrap nav.tabs{flex:1 1 auto;min-width:0}
+.tabarrow{flex:none;width:36px;height:44px;border:1px solid var(--line);background:#FFFDF8;border-radius:999px;
+cursor:pointer;font-size:18px;line-height:1;color:var(--accent);display:none;place-items:center;z-index:2}
+.tabwrap.can-left .tabarrow.left,.tabwrap.can-right .tabarrow.right{display:grid}
+.tabarrow:hover{border-color:var(--accent)}
+/* 配图等比框：素材均为 3:2，框随图走，消除上下空白带、标签放大可读 */
+.hero{align-items:center}
+.hero .right{aspect-ratio:3/2;height:auto;max-height:100%}
+figure{justify-content:center}
+figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
+figure .frame img{width:100%;height:100%;object-fit:contain}
+figure.band{justify-content:flex-start}
+figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
 body.anim-paused .animstage *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
