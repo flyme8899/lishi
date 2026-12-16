@@ -44,10 +44,13 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
 .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
-.grid.reserve{grid-template-columns:repeat(3,1fr)}
+.grid.reserve{grid-template-columns:repeat(2,1fr)}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.card.wide{grid-column:1/-1}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:0 0 44%;display:flex;align-items:center}
+.card.wide .body{min-width:0}
+.nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
@@ -85,10 +88,13 @@ font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradie
 .nav .ttl{flex:none;line-height:1.25}
 .nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
 .nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;
-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth}
+.tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
+.tab-arrow.show{display:grid}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
+.tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
 background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
 .tab.on{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
 .pager{display:flex;gap:8px;flex:none;align-items:center;font-size:13px;color:var(--muted)}
@@ -102,6 +108,13 @@ cursor:pointer;font-size:17px;color:var(--ink)}
 .eyebrow2{font-size:12px;letter-spacing:3px;color:var(--c);font-weight:700}
 .panel h2{font-family:var(--serif);font-size:34px;letter-spacing:1px;margin:8px 0 6px;line-height:1.3}
 .panel .sub{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+.coverbox{max-width:840px;margin:20px auto 0;border-radius:14px;overflow:hidden}
+.coverbox svg{width:100%;height:min(44vh,420px);display:block}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;
+border-top:1px dashed var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+.route b{color:var(--c);letter-spacing:2px}
+.route .rstep{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink)}
+.route .rarr{color:#C9BBA0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .qbox{margin-top:20px;border-left:4px solid var(--c);background:rgba(178,58,46,.06);
 border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size:19px;line-height:1.8}
@@ -168,7 +181,7 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{flex:none}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
@@ -185,7 +198,7 @@ footer{padding:22px 16px 36px}
 <div class="eyebrow">中国历史 · 七年级下册 · 验收中</div>
 <h1>隋唐至明清</h1>
 <p>三个单元、23 课：大运河与长安坊市、辽宋夏金元并立、郑和航线与北京城中轴线。
-每课一个互动模块，章课件与单课套用同一模块，分步联动、动画可暂停拖动。</p>
+每课一个<span class="nowrap">互动模块</span>，章课件与单课套用<span class="nowrap">同一模块</span>，<span class="nowrap">分步联动</span>、动画可暂停拖动。</p>
 <div class="stats"><span class="stat"><b>3</b>个单元</span>
 <span class="stat"><b>23</b>课</span><span class="stat"><b>23</b>个互动模块</span>
 <span class="stat"><b>46</b>道检测题</span></div></section>
@@ -222,7 +235,7 @@ footer{padding:22px 16px 36px}
 <div class="enter"><a class="btn" href="unit1.html">进入整章课件 →</a></div>
 </div></article><article class="card"><div class="thumb"><svg viewBox="0 0 1200 800" role="img" aria-label="活字与市井示意封面">
 <defs><linearGradient id="c2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7C8"/><stop offset="1" stop-color="#EFD3A8"/></linearGradient><linearGradient id="c2w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB3B0"/><stop offset="1" stop-color="#3E7C7B"/></linearGradient></defs><rect width="1200" height="800" fill="url(#c2s)"/>
-<circle cx="140" cy="120" r="54" fill="#E8A34C" opacity=".8"/>
+<circle cx="1075" cy="118" r="54" fill="#E8A34C" opacity=".8"/>
 <path d="M0 470 L1200 470 L1200 800 L0 800Z" fill="#C9B28C"/>
 <path d="M0 620 Q300 580 620 620 T1200 610 L1200 800 L0 800Z" fill="url(#c2w)"/>
 <rect x="90" y="350" width="150" height="120" fill="#E4D3B2" stroke="#A98F68" stroke-width="3"/><path d="M74 350 L165.0 292 L256 350Z" fill="#5A4632"/><rect x="149.0" y="408" width="32" height="62" fill="#6B4A2E"/><rect x="270" y="375" width="120" height="95" fill="#DCC7A4" stroke="#A98F68" stroke-width="3"/><path d="M254 375 L330.0 317 L406 375Z" fill="#5A4632"/><rect x="314.0" y="408" width="32" height="62" fill="#6B4A2E"/><rect x="700" y="360" width="140" height="110" fill="#E4D3B2" stroke="#A98F68" stroke-width="3"/><path d="M684 360 L770.0 302 L856 360Z" fill="#5A4632"/><rect x="754.0" y="408" width="32" height="62" fill="#6B4A2E"/><rect x="870" y="340" width="160" height="130" fill="#D8C09A" stroke="#A98F68" stroke-width="3"/><path d="M854 340 L950.0 282 L1046 340Z" fill="#5A4632"/><rect x="934.0" y="408" width="32" height="62" fill="#6B4A2E"/>

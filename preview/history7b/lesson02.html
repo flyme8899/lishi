@@ -44,10 +44,13 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
 .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
-.grid.reserve{grid-template-columns:repeat(3,1fr)}
+.grid.reserve{grid-template-columns:repeat(2,1fr)}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.card.wide{grid-column:1/-1}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:0 0 44%;display:flex;align-items:center}
+.card.wide .body{min-width:0}
+.nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
@@ -85,10 +88,13 @@ font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradie
 .nav .ttl{flex:none;line-height:1.25}
 .nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
 .nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;
-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth}
+.tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
+.tab-arrow.show{display:grid}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
+.tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
 background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
 .tab.on{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
 .pager{display:flex;gap:8px;flex:none;align-items:center;font-size:13px;color:var(--muted)}
@@ -102,6 +108,13 @@ cursor:pointer;font-size:17px;color:var(--ink)}
 .eyebrow2{font-size:12px;letter-spacing:3px;color:var(--c);font-weight:700}
 .panel h2{font-family:var(--serif);font-size:34px;letter-spacing:1px;margin:8px 0 6px;line-height:1.3}
 .panel .sub{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+.coverbox{max-width:840px;margin:20px auto 0;border-radius:14px;overflow:hidden}
+.coverbox svg{width:100%;height:min(44vh,420px);display:block}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;
+border-top:1px dashed var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+.route b{color:var(--c);letter-spacing:2px}
+.route .rstep{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink)}
+.route .rarr{color:#C9BBA0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .qbox{margin-top:20px;border-left:4px solid var(--c);background:rgba(178,58,46,.06);
 border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size:19px;line-height:1.8}
@@ -168,7 +181,7 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{flex:none}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
@@ -183,12 +196,19 @@ footer{padding:22px 16px 36px}
 <body><header class="topbar"><a class="brand" href="../"><i></i>初中三年</a><nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span class="sep">›</span><a href="../history/">历史</a><span class="sep">›</span><span class="cur">七下 · 第2课</span></nav></header><main class="deck">
 <div class="nav"><span class="logo">史</span>
 <div class="ttl"><b>第 2 课 · 唐朝建立与“贞观之治”</b><small>第一单元 隋唐时期 · 七年级下册</small></div>
-<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">三省六部政令流转</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<div class="tabs-shell"><button type="button" class="tab-arrow" id="tabLeft" aria-label="页签向左滚动">‹</button>
+<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">三省六部</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<button type="button" class="tab-arrow" id="tabRight" aria-label="页签向右滚动">›</button></div>
 <div class="pager"><button type="button" id="prev" aria-label="上一屏">‹</button>
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">第一单元 隋唐时期 · 第 2 课</div>
 <h2>唐朝建立与“贞观之治”</h2><div class="kw"><span class="chip">贞观</span><span class="chip">纳谏</span><span class="chip">均田</span></div>
-<div class="qbox">同样承接着短命的上一朝，唐太宗为什么没有重蹈隋炀帝的覆辙？</div><div class="axis"><div class="ev"><span class="yr">618</span><b>李渊建唐</b><p>定都长安</p></div><div class="ev"><span class="yr">626</span><b>玄武门之变</b><p>李世民即位，次年改元贞观</p></div><div class="ev"><span class="yr">630</span><b>灭东突厥</b><p>被尊为“天可汗”</p></div><div class="ev"><span class="yr">649</span><b>太宗去世</b><p>贞观之治结束</p></div></div></div></section><section class="screen"><div class="split" data-module>
+<div class="qbox">同样承接着短命的上一朝，唐太宗为什么没有重蹈隋炀帝的覆辙？</div><div class="axis"><div class="ev"><span class="yr">618</span><b>李渊建唐</b><p>定都长安</p></div><div class="ev"><span class="yr">626</span><b>玄武门之变</b><p>李世民即位，次年改元贞观</p></div><div class="ev"><span class="yr">630</span><b>灭东突厥</b><p>被尊为“天可汗”</p></div><div class="ev"><span class="yr">649</span><b>太宗去世</b><p>贞观之治结束</p></div></div>
+<div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
+<span class="rstep">三省六部互动</span><span class="rarr">→</span>
+<span class="rstep">核心考点</span><span class="rarr">→</span>
+<span class="rstep">教材要点</span><span class="rarr">→</span>
+<span class="rstep">当堂检测</span></div></div></section><section class="screen"><div class="split" data-module>
 <div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="三省六部制 · 政令如何流转"><defs><linearGradient id="m2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8efdb"/><stop offset="1" stop-color="#ead9b4"/></linearGradient></defs><style>.an{transform-box:fill-box;transform-origin:center}@keyframes m2k1{to{stroke-dashoffset:-48}}@keyframes m2k2{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}@keyframes m2k3{from{transform:translateY(-4px)}to{transform:translateY(5px)}}@keyframes m2k4{from{opacity:.35}to{opacity:1}}@keyframes m2k5{from{transform:translateX(-7px)}to{transform:translateX(9px)}}</style><rect x="4" y="4" width="952" height="592" rx="18" fill="url(#m2-bg)" stroke="#b99b6b" stroke-width="3"/><text x="36" y="48" font-size="29" text-anchor="start" fill="#43301c" font-weight="bold" >三省六部制 · 政令如何流转</text><text x="36" y="78" font-size="18" text-anchor="start" fill="#7a6440" font-weight="normal" >隋确立、唐完善：草拟—审核—执行，分工而制衡</text><path d="M90,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M174,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M258,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M342,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M426,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M510,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M594,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M678,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M762,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M846,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><g data-step="4"><rect x="380" y="96" width="200" height="74" rx="16" fill="#f3d9a4" stroke="#8a6d45" stroke-width="3"/><text x="480.0" y="129.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >皇帝</text><text x="480.0" y="163.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >政令源头 · 批复</text></g><path d="M452,96 L480,66 L508,96 Z" fill="#c8432b"/><circle cx="480" cy="62" r="8" fill="#d9a441"/><g data-step="0"><rect x="96" y="238" width="216" height="104" rx="16" fill="#f6e3bd" stroke="#8a6d45" stroke-width="3"/><text x="204.0" y="286.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >中书省</text><text x="204.0" y="320.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >草拟诏令</text></g><g data-step="1"><rect x="372" y="238" width="216" height="104" rx="16" fill="#e8efd2" stroke="#8a6d45" stroke-width="3"/><text x="480.0" y="286.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >门下省</text><text x="480.0" y="320.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >审核 · 封驳</text></g><g data-step="2"><rect x="648" y="238" width="216" height="104" rx="16" fill="#dbe9f2" stroke="#8a6d45" stroke-width="3"/><text x="756.0" y="286.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >尚书省</text><text x="756.0" y="320.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >执行政令</text></g><path class="an" style="animation:m2k1 1s linear infinite" d="M430,170 L300,205 L230,232" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M230,232 L243.05294087157915,216.8467582807157 L249.8477651579768,234.46296939359843 Z" fill="#8a5a2b"/><path class="an" style="animation:m2k1 1s linear infinite" d="M312,290 L366,290" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M366,290 L348.3683560824343,299.44061082579765 L348.3683560824343,280.55938917420235 Z" fill="#8a5a2b"/><path class="an" style="animation:m2k1 1s linear infinite" d="M588,290 L642,290" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M642,290 L624.3683560824343,299.44061082579765 L624.3683560824343,280.55938917420235 Z" fill="#8a5a2b"/><path class="an" style="animation:m2k1 1s linear infinite" d="M480,238 L480,178" fill="none" stroke="#7a8b4f" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M480,178 L489.44061082579765,195.63164391756573 L470.55938917420235,195.63164391756573 Z" fill="#7a8b4f"/><text x="508" y="212" font-size="18" text-anchor="start" fill="#5d6e38" font-weight="bold" >封驳回奏</text><path class="an" style="animation:m2k1 1s linear infinite" d="M756,342 L756,398" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M756,398 L746.5593891742024,380.3683560824343 L765.4406108257976,380.3683560824343 Z" fill="#8a5a2b"/><g data-step="3"><path d="M120,398 H840" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M118,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="52" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="118.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >吏部</text><text x="118.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >官员任免</text><path d="M266,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="200" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="266.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >户部</text><text x="266.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >户籍赋税</text><path d="M414,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="348" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="414.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >礼部</text><text x="414.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >礼仪科举</text><path d="M562,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="496" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="562.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >兵部</text><text x="562.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >军事</text><path d="M710,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="644" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="710.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >刑部</text><text x="710.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >司法刑狱</text><path d="M858,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="792" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="858.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >工部</text><text x="858.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >工程营造</text></g><text x="480" y="552" font-size="20" text-anchor="middle" fill="#5a4326" font-weight="bold" >六部分理政务 → 政令下达地方州县</text><g data-step="4"><rect x="96" y="352" width="430" height="40" rx="12" fill="#fffaf0" opacity=".94" stroke="#7a8b4f" stroke-width="2.5"/><text x="311" y="379" font-size="19" text-anchor="middle" fill="#4d5e2c" font-weight="bold" >分工合作 · 相互制衡，减少决策失误</text></g><g class="an" style="animation:m2k3 1.7s ease-in-out infinite alternate"><rect x="168" y="196" width="54" height="30" rx="8" fill="#fffaf0" stroke="#b3392e" stroke-width="3"/><text x="195" y="219" font-size="17" text-anchor="middle" fill="#8c2b1d" font-weight="bold" >诏令</text></g><g><rect x="52" y="96" width="218" height="94" rx="12" fill="#fffaf0" opacity=".92" stroke="#b99b6b" stroke-width="2"/><text x="68" y="123" font-size="19" text-anchor="start" fill="#5a4326" font-weight="bold" >图例</text><path d="M68,142 H110" stroke="#8a5a2b" stroke-width="5" stroke-dasharray="9 7" fill="none"/><text x="120" y="148" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >政令流转</text><rect x="68" y="163" width="42" height="18" rx="4" fill="#e8efd2" stroke="#8a6d45"/><text x="120" y="178" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >审核把关</text></g><text x="905" y="575" font-size="17" text-anchor="end" fill="#7a6440" font-weight="normal" >流程示意图</text><g class="hot" data-step="0"><circle cx="204" cy="222" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="204" cy="222" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="204" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >1</text></g><g class="hot" data-step="1"><circle cx="480" cy="222" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="480" cy="222" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="480" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >2</text></g><g class="hot" data-step="2"><circle cx="756" cy="222" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="756" cy="222" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="756" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >3</text></g><g class="hot" data-step="3"><circle cx="480" cy="410" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="480" cy="410" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="480" y="416" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >4</text></g><g class="hot" data-step="4"><circle cx="640" cy="128" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="640" cy="128" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="640" y="134" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >5</text></g></svg></div>
 <div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
 <input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
@@ -264,7 +284,18 @@ document.querySelectorAll('[data-module]').forEach(function(box){
   stage.classList.remove('paused');if(play)play.textContent='⏸ 暂停';
   anims().forEach(function(a){try{a.currentTime=0}catch(e){}});});
 });
-go(0);
+var tabsBox=document.querySelector('.tabs');
+var arrL=document.getElementById('tabLeft'),arrR=document.getElementById('tabRight');
+function updArrows(){if(!tabsBox)return;
+ var max=tabsBox.scrollWidth-tabsBox.clientWidth;
+ if(arrL)arrL.classList.toggle('show',tabsBox.scrollLeft>4);
+ if(arrR)arrR.classList.toggle('show',max>4&&tabsBox.scrollLeft<max-4);}
+if(tabsBox){tabsBox.addEventListener('scroll',updArrows);
+ window.addEventListener('resize',updArrows);
+ if(arrL)arrL.addEventListener('click',function(){tabsBox.scrollBy({left:-320,behavior:'smooth'})});
+ if(arrR)arrR.addEventListener('click',function(){tabsBox.scrollBy({left:320,behavior:'smooth'})});
+ setTimeout(updArrows,60);}
+go(0);setTimeout(updArrows,400);
 })();
 </script>
 </body></html>

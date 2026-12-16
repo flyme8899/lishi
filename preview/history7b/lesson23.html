@@ -44,10 +44,13 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
 .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
-.grid.reserve{grid-template-columns:repeat(3,1fr)}
+.grid.reserve{grid-template-columns:repeat(2,1fr)}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.card.wide{grid-column:1/-1}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:0 0 44%;display:flex;align-items:center}
+.card.wide .body{min-width:0}
+.nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
@@ -85,10 +88,13 @@ font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradie
 .nav .ttl{flex:none;line-height:1.25}
 .nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
 .nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;
-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth}
+.tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
+.tab-arrow.show{display:grid}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
+.tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
 background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
 .tab.on{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
 .pager{display:flex;gap:8px;flex:none;align-items:center;font-size:13px;color:var(--muted)}
@@ -102,6 +108,13 @@ cursor:pointer;font-size:17px;color:var(--ink)}
 .eyebrow2{font-size:12px;letter-spacing:3px;color:var(--c);font-weight:700}
 .panel h2{font-family:var(--serif);font-size:34px;letter-spacing:1px;margin:8px 0 6px;line-height:1.3}
 .panel .sub{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+.coverbox{max-width:840px;margin:20px auto 0;border-radius:14px;overflow:hidden}
+.coverbox svg{width:100%;height:min(44vh,420px);display:block}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;
+border-top:1px dashed var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+.route b{color:var(--c);letter-spacing:2px}
+.route .rstep{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink)}
+.route .rarr{color:#C9BBA0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .qbox{margin-top:20px;border-left:4px solid var(--c);background:rgba(178,58,46,.06);
 border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size:19px;line-height:1.8}
@@ -168,7 +181,7 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{flex:none}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
@@ -183,12 +196,19 @@ footer{padding:22px 16px 36px}
 <body><header class="topbar"><a class="brand" href="../"><i></i>初中三年</a><nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span class="sep">›</span><a href="../history/">历史</a><span class="sep">›</span><span class="cur">七下 · 第23课</span></nav></header><main class="deck">
 <div class="nav"><span class="logo">史</span>
 <div class="ttl"><b>第 23 课 · 学史方法</b><small>读史料 · 记史事 · 七年级下册</small></div>
-<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">史料互证操作台</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<div class="tabs-shell"><button type="button" class="tab-arrow" id="tabLeft" aria-label="页签向左滚动">‹</button>
+<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">史料互证</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<button type="button" class="tab-arrow" id="tabRight" aria-label="页签向右滚动">›</button></div>
 <div class="pager"><button type="button" id="prev" aria-label="上一屏">‹</button>
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">读史料 · 记史事 · 第 23 课</div>
 <h2>学史方法</h2><div class="kw"><span class="chip">文献史料</span><span class="chip">史事要素</span><span class="chip">互证</span></div>
-<div class="qbox">“以人为镜，可以明得失”，这句话该怎么读才不走样？</div><div class="axis"><div class="ev"><span class="yr">01</span><b>看出处</b><p>谁写的、何时写、主题是什么</p></div><div class="ev"><span class="yr">02</span><b>解字词</b><p>铜镜、镜鉴、纳谏各指什么</p></div><div class="ev"><span class="yr">03</span><b>通大意</b><p>先直译，再串成完整意思</p></div><div class="ev"><span class="yr">04</span><b>互印证</b><p>与《新唐书》等材料对照</p></div></div></div></section><section class="screen"><div class="split" data-module>
+<div class="qbox">“以人为镜，可以明得失”，这句话该怎么读才不走样？</div><div class="axis"><div class="ev"><span class="yr">01</span><b>看出处</b><p>谁写的、何时写、主题是什么</p></div><div class="ev"><span class="yr">02</span><b>解字词</b><p>铜镜、镜鉴、纳谏各指什么</p></div><div class="ev"><span class="yr">03</span><b>通大意</b><p>先直译，再串成完整意思</p></div><div class="ev"><span class="yr">04</span><b>互印证</b><p>与《新唐书》等材料对照</p></div></div>
+<div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
+<span class="rstep">史料互证互动</span><span class="rarr">→</span>
+<span class="rstep">核心考点</span><span class="rarr">→</span>
+<span class="rstep">教材要点</span><span class="rarr">→</span>
+<span class="rstep">当堂检测</span></div></div></section><section class="screen"><div class="split" data-module>
 <div class="stagebox"><div class="stage"><svg class="m23s" viewBox="0 0 960 600" role="img" aria-label="第23课互动示意图"><style>.m23s text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@keyframes m23kflow{to{stroke-dashoffset:-30}}@keyframes m23kbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes m23kpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.13);opacity:.82}}@keyframes m23ksway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes m23kspin{to{transform:rotate(360deg)}}@keyframes m23kflicker{0%,100%{opacity:1}50%{opacity:.35}}@keyframes m23kdrift{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}</style><defs><linearGradient id="m23-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#f0dcb4"/></linearGradient><linearGradient id="m23-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d67c"/><stop offset="1" stop-color="#c9971c"/></linearGradient><linearGradient id="m23-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d95f4b"/><stop offset="1" stop-color="#9c2f23"/></linearGradient><linearGradient id="m23-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3a1"/><stop offset="1" stop-color="#1f7a6d"/></linearGradient><linearGradient id="m23-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2d9"/><stop offset="1" stop-color="#2e5f8a"/></linearGradient><linearGradient id="m23-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#7fb8cf"/></linearGradient><marker id="m23-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#b03a2e"/></marker><marker id="m23-arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2e5f8a"/></marker></defs><rect x="4" y="4" width="952" height="592" rx="22" fill="url(#m23-bg)" stroke="#a98a56" stroke-width="3"/><rect x="18" y="18" width="924" height="564" rx="16" fill="none" stroke="#d8bd8a" stroke-width="2" stroke-dasharray="3 7"/><rect x="28" y="22" width="560" height="58" rx="16" fill="rgba(255,253,244,0.92)" stroke="#a98a56" stroke-width="2" opacity="1" /><text x="52" y="60" font-size="27" fill="#33261a" text-anchor="start" font-weight="800" >史料互证操作台 · 三镜与靖康之变</text><text x="612" y="60" font-size="18" fill="#7a5c2e" text-anchor="start" font-weight="600" >文献 · 实物 · 图像</text><rect x="838" y="24" width="94" height="42" rx="21" fill="#b03a2e" stroke="#b03a2e" stroke-width="1" opacity="1" /><text x="885" y="52" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" >示意图</text><g data-step="0"><rect x="52" y="100" width="856" height="104" rx="18" fill="#fdf3da" stroke="#b98d4f" stroke-width="2" opacity="1" /><text x="84" y="142" font-size="22" fill="#33261a" text-anchor="start" font-weight="700" >唐太宗“三镜”</text><text x="84" y="176" font-size="17" fill="#6b5433" text-anchor="start" font-weight="600" >读史先明出处</text><circle cx="330" cy="142" r="38" fill="#e8eef2" stroke="#c9971c" stroke-width="5" opacity="1" style="animation:m23kpulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center"/><text x="330" y="138" font-size="21" fill="#33261a" text-anchor="middle" font-weight="700" >铜镜</text><text x="330" y="164" font-size="17" fill="#c9971c" text-anchor="middle" font-weight="600" >正衣冠</text><circle cx="520" cy="142" r="38" fill="#e8eef2" stroke="#1f7a6d" stroke-width="5" opacity="1" style="animation:m23kpulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center"/><text x="520" y="138" font-size="21" fill="#33261a" text-anchor="middle" font-weight="700" >史镜</text><text x="520" y="164" font-size="17" fill="#1f7a6d" text-anchor="middle" font-weight="600" >知兴替</text><circle cx="710" cy="142" r="38" fill="#e8eef2" stroke="#b03a2e" stroke-width="5" opacity="1" style="animation:m23kpulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center"/><text x="710" y="138" font-size="21" fill="#33261a" text-anchor="middle" font-weight="700" >人镜</text><text x="710" y="164" font-size="17" fill="#b03a2e" text-anchor="middle" font-weight="600" >明得失</text><text x="872" y="176" font-size="18" fill="#b03a2e" text-anchor="end" font-weight="700" ><tspan x="872" dy="0">问题：1127 靖康之变</tspan><tspan x="872" dy="22">北宋如何灭亡？</tspan></text><circle class="hot" data-step="0" cx="884" cy="122" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="904" cy="102" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="904" y="108" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >1</text></g><g data-step="1"><rect x="52" y="226" width="272" height="232" rx="18" fill="#fffdf4" stroke="#2e5f8a" stroke-width="3" opacity="1" /><rect x="52" y="226" width="272" height="52" rx="18" fill="#2e5f8a" stroke="#2e5f8a" stroke-width="1" opacity="1" /><text x="188" y="261" font-size="24" fill="#fff" text-anchor="middle" font-weight="700" >文献史料</text><rect x="88" y="292" width="200" height="62" rx="8" fill="#fff6dc" stroke="#a98a56" stroke-width="2" opacity="1" /><circle cx="92" cy="323.0" r="10" fill="#c9a86a" stroke="#8a6d3b" stroke-width="2" opacity="1" /><circle cx="284" cy="323.0" r="10" fill="#c9a86a" stroke="#8a6d3b" stroke-width="2" opacity="1" /><text x="188.0" y="326" font-size="19" fill="#33261a" text-anchor="middle" font-weight="650" >靖康二年……</text><text x="188" y="386" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >《宋史》《金史》记载</text><text x="188" y="413" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >看出处 · 作者 · 年代</text><text x="188" y="440" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >金军攻破开封</text><text x="188" y="467" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >徽钦二帝被俘</text><circle class="hot" data-step="1" cx="288" cy="252" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="308" cy="232" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="308" y="238" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >2</text></g><g data-step="2"><rect x="344" y="226" width="272" height="232" rx="18" fill="#fffdf4" stroke="#1f7a6d" stroke-width="3" opacity="1" /><rect x="344" y="226" width="272" height="52" rx="18" fill="#1f7a6d" stroke="#1f7a6d" stroke-width="1" opacity="1" /><text x="480" y="261" font-size="24" fill="#fff" text-anchor="middle" font-weight="700" >实物史料</text><path d="M384,354 L430,300 L476,354 L522,300 L568,354" fill="none" stroke="#8a7a62" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><circle cx="544" cy="330" r="22" fill="url(#m23-gold)" stroke="#8a6d1c" stroke-width="3" opacity="1" /><text x="544" y="337" font-size="17" fill="#33261a" text-anchor="middle" font-weight="700" >钱</text><text x="480" y="386" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >城墙遗址 · 兵器钱币</text><text x="480" y="413" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >（示意，非原件）</text><text x="480" y="440" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >年代测定 · 出土地点</text><text x="480" y="467" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >印证战争与生活</text><circle class="hot" data-step="2" cx="580" cy="252" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="600" cy="232" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="600" y="238" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >3</text></g><g data-step="3"><rect x="636" y="226" width="272" height="232" rx="18" fill="#fffdf4" stroke="#8a5aa0" stroke-width="3" opacity="1" /><rect x="636" y="226" width="272" height="52" rx="18" fill="#8a5aa0" stroke="#8a5aa0" stroke-width="1" opacity="1" /><text x="772" y="261" font-size="24" fill="#fff" text-anchor="middle" font-weight="700" >图像史料</text><rect x="672" y="292" width="200" height="62" rx="8" fill="#e8d5f2" stroke="#8a5aa0" stroke-width="2" opacity="1" /><path d="M688,350 L728.0,308 L768,350 Z" fill="#b5a8d8" stroke="#6d8a74" stroke-width="2"/><path d="M712.0,336 L728.0,308 L744.0,336 L733.0,328 L723.0,336 Z" fill="#fff"/><circle cx="832" cy="314" r="15" fill="#f6d67c" stroke="#c9971c" stroke-width="2" opacity="1" /><text x="772" y="386" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >后世绘画描绘</text><text x="772" y="413" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >先辨创作年代</text><text x="772" y="440" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >画家是否亲历？</text><text x="772" y="467" font-size="18" fill="#33261a" text-anchor="middle" font-weight="650" >想象成分要剔除</text><circle class="hot" data-step="3" cx="872" cy="252" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="892" cy="232" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="892" y="238" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >4</text></g><g data-step="4"><path d="M188,458 Q480,512 772,458" fill="none" stroke="#b03a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="11 8" marker-end="url(#m23-arr)" style="animation:m23kflow 1s linear infinite" /><rect x="252" y="492" width="456" height="58" rx="16" fill="url(#m23-gold)" stroke="#a98a56" stroke-width="2" opacity="1" /><text x="480" y="518" font-size="22" fill="#33261a" text-anchor="middle" font-weight="700" >互证结论：三类史料指向一致</text><text x="480" y="542" font-size="18" fill="#6b5433" text-anchor="middle" font-weight="600" >1127 年金灭北宋 —— 可信</text><g style="animation:m23kdrift 2.6s ease-in-out infinite"><circle cx="806" cy="512" r="30" fill="rgba(191,224,234,0.45)" stroke="#33261a" stroke-width="5" opacity="1" /><path d="M828,534 L862,568" fill="none" stroke="#33261a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="1" /></g><circle class="hot" data-step="4" cx="884" cy="520" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="904" cy="500" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="904" y="506" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >5</text></g><g data-step="5"><text x="64" y="574" font-size="19" fill="#b03a2e" text-anchor="start" font-weight="700" >真伪辨析：孤证不立 · 后出材料要降格使用 · 与常识冲突先存疑</text><circle class="hot" data-step="5" cx="884" cy="562" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="904" cy="542" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="904" y="548" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >6</text></g></svg></div>
 <div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
 <input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
@@ -264,7 +284,18 @@ document.querySelectorAll('[data-module]').forEach(function(box){
   stage.classList.remove('paused');if(play)play.textContent='⏸ 暂停';
   anims().forEach(function(a){try{a.currentTime=0}catch(e){}});});
 });
-go(0);
+var tabsBox=document.querySelector('.tabs');
+var arrL=document.getElementById('tabLeft'),arrR=document.getElementById('tabRight');
+function updArrows(){if(!tabsBox)return;
+ var max=tabsBox.scrollWidth-tabsBox.clientWidth;
+ if(arrL)arrL.classList.toggle('show',tabsBox.scrollLeft>4);
+ if(arrR)arrR.classList.toggle('show',max>4&&tabsBox.scrollLeft<max-4);}
+if(tabsBox){tabsBox.addEventListener('scroll',updArrows);
+ window.addEventListener('resize',updArrows);
+ if(arrL)arrL.addEventListener('click',function(){tabsBox.scrollBy({left:-320,behavior:'smooth'})});
+ if(arrR)arrR.addEventListener('click',function(){tabsBox.scrollBy({left:320,behavior:'smooth'})});
+ setTimeout(updArrows,60);}
+go(0);setTimeout(updArrows,400);
 })();
 </script>
 </body></html>

@@ -44,10 +44,13 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
 .sec-head p{margin:0;color:var(--muted);font-size:13.5px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
-.grid.reserve{grid-template-columns:repeat(3,1fr)}
+.grid.reserve{grid-template-columns:repeat(2,1fr)}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.card.wide{grid-column:1/-1}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:0 0 44%;display:flex;align-items:center}
+.card.wide .body{min-width:0}
+.nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
@@ -85,10 +88,13 @@ font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradie
 .nav .ttl{flex:none;line-height:1.25}
 .nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
 .nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;
-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth}
+.tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
+.tab-arrow.show{display:grid}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
+.tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
 background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
 .tab.on{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
 .pager{display:flex;gap:8px;flex:none;align-items:center;font-size:13px;color:var(--muted)}
@@ -102,6 +108,13 @@ cursor:pointer;font-size:17px;color:var(--ink)}
 .eyebrow2{font-size:12px;letter-spacing:3px;color:var(--c);font-weight:700}
 .panel h2{font-family:var(--serif);font-size:34px;letter-spacing:1px;margin:8px 0 6px;line-height:1.3}
 .panel .sub{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+.coverbox{max-width:840px;margin:20px auto 0;border-radius:14px;overflow:hidden}
+.coverbox svg{width:100%;height:min(44vh,420px);display:block}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;
+border-top:1px dashed var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+.route b{color:var(--c);letter-spacing:2px}
+.route .rstep{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink)}
+.route .rarr{color:#C9BBA0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .qbox{margin-top:20px;border-left:4px solid var(--c);background:rgba(178,58,46,.06);
 border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size:19px;line-height:1.8}
@@ -168,7 +181,7 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{flex:none}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
@@ -183,12 +196,19 @@ footer{padding:22px 16px 36px}
 <body><header class="topbar"><a class="brand" href="../"><i></i>初中三年</a><nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span class="sep">›</span><a href="../history/">历史</a><span class="sep">›</span><span class="cur">七下 · 第18课</span></nav></header><main class="deck">
 <div class="nav"><span class="logo">史</span>
 <div class="ttl"><b>第 18 课 · 清朝的边疆治理</b><small>第三单元 明清时期 · 七年级下册</small></div>
-<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">清朝边疆治理：四</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<div class="tabs-shell"><button type="button" class="tab-arrow" id="tabLeft" aria-label="页签向左滚动">‹</button>
+<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">边疆治理</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<button type="button" class="tab-arrow" id="tabRight" aria-label="页签向右滚动">›</button></div>
 <div class="pager"><button type="button" id="prev" aria-label="上一屏">‹</button>
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">第三单元 明清时期 · 第 18 课</div>
 <h2>清朝的边疆治理</h2><div class="kw"><span class="chip">台湾</span><span class="chip">西藏</span><span class="chip">新疆</span></div>
-<div class="qbox">清朝为什么能在如此辽阔的疆域上实现长期有效治理？</div><div class="axis"><div class="ev"><span class="yr">1662</span><b>郑成功收复台湾</b><p>驱逐荷兰殖民者</p></div><div class="ev"><span class="yr">1684</span><b>设台湾府</b><p>隶属福建省</p></div><div class="ev"><span class="yr">1689</span><b>《尼布楚条约》</b><p>划定中俄东段边界</p></div><div class="ev"><span class="yr">1727</span><b>设驻藏大臣</b><p>代表中央管理西藏</p></div></div></div></section><section class="screen"><div class="split" data-module>
+<div class="qbox">清朝为什么能在如此辽阔的疆域上实现长期有效治理？</div><div class="axis"><div class="ev"><span class="yr">1662</span><b>郑成功收复台湾</b><p>驱逐荷兰殖民者</p></div><div class="ev"><span class="yr">1684</span><b>设台湾府</b><p>隶属福建省</p></div><div class="ev"><span class="yr">1689</span><b>《尼布楚条约》</b><p>划定中俄东段边界</p></div><div class="ev"><span class="yr">1727</span><b>设驻藏大臣</b><p>代表中央管理西藏</p></div></div>
+<div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
+<span class="rstep">边疆治理互动</span><span class="rarr">→</span>
+<span class="rstep">核心考点</span><span class="rarr">→</span>
+<span class="rstep">教材要点</span><span class="rarr">→</span>
+<span class="rstep">当堂检测</span></div></div></section><section class="screen"><div class="split" data-module>
 <div class="stagebox"><div class="stage"><svg class="m18s" viewBox="0 0 960 600" role="img" aria-label="第18课互动示意图"><style>.m18s text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@keyframes m18kflow{to{stroke-dashoffset:-30}}@keyframes m18kbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes m18kpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.13);opacity:.82}}@keyframes m18ksway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes m18kspin{to{transform:rotate(360deg)}}@keyframes m18kflicker{0%,100%{opacity:1}50%{opacity:.35}}@keyframes m18kdrift{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}</style><defs><linearGradient id="m18-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#f0dcb4"/></linearGradient><linearGradient id="m18-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d67c"/><stop offset="1" stop-color="#c9971c"/></linearGradient><linearGradient id="m18-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d95f4b"/><stop offset="1" stop-color="#9c2f23"/></linearGradient><linearGradient id="m18-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3a1"/><stop offset="1" stop-color="#1f7a6d"/></linearGradient><linearGradient id="m18-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2d9"/><stop offset="1" stop-color="#2e5f8a"/></linearGradient><linearGradient id="m18-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ea"/><stop offset="1" stop-color="#7fb8cf"/></linearGradient><marker id="m18-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#b03a2e"/></marker><marker id="m18-arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2e5f8a"/></marker></defs><rect x="4" y="4" width="952" height="592" rx="22" fill="url(#m18-bg)" stroke="#a98a56" stroke-width="3"/><rect x="18" y="18" width="924" height="564" rx="16" fill="none" stroke="#d8bd8a" stroke-width="2" stroke-dasharray="3 7"/><rect x="28" y="22" width="560" height="58" rx="16" fill="rgba(255,253,244,0.92)" stroke="#a98a56" stroke-width="2" opacity="1" /><text x="52" y="60" font-size="27" fill="#33261a" text-anchor="start" font-weight="800" >清朝边疆治理 · 四个方向</text><text x="612" y="60" font-size="18" fill="#7a5c2e" text-anchor="start" font-weight="600" >因地制宜 · 加强管辖</text><rect x="838" y="24" width="94" height="42" rx="21" fill="#b03a2e" stroke="#b03a2e" stroke-width="1" opacity="1" /><text x="885" y="52" font-size="20" fill="#fff" text-anchor="middle" font-weight="700" >示意图</text><path d="M300,180 Q480,120 660,175 Q760,250 720,390 Q640,505 480,512 Q320,505 250,395 Q215,265 300,180 Z" fill="#e2e8c4" stroke="#8aa86b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><text x="480" y="300" font-size="26" fill="#4d6b35" text-anchor="middle" font-weight="700" >清朝疆域</text><text x="480" y="332" font-size="17" fill="#6b7a4d" text-anchor="middle" font-weight="600" >（轮廓示意）</text><circle cx="590" cy="262" r="14" fill="#c9971c" stroke="#fff" stroke-width="3" opacity="1" /><text x="590" y="238" font-size="20" fill="#33261a" text-anchor="middle" font-weight="700" >北京</text><path d="M330,420 L375.0,366 L420,420 Z" fill="#b5c9a8" stroke="#6d8a74" stroke-width="2"/><path d="M359.0,394 L375.0,366 L391.0,394 L380.0,386 L370.0,394 Z" fill="#fff"/><path d="M400,455 L445.0,401 L490,455 Z" fill="#b5c9a8" stroke="#6d8a74" stroke-width="2"/><path d="M429.0,429 L445.0,401 L461.0,429 L450.0,421 L440.0,429 Z" fill="#fff"/><path d="M620,430 L665.0,376 L710,430 Z" fill="#b5c9a8" stroke="#6d8a74" stroke-width="2"/><path d="M649.0,404 L665.0,376 L681.0,404 L670.0,396 L660.0,404 Z" fill="#fff"/><path d="M250,470 Q480,530 720,465" fill="none" stroke="#2e5f8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.45" /><g data-step="0"><path d="M618,278 Q700,360 742,448" fill="none" stroke="#1f7a6d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="10 8" marker-end="url(#m18-arr)" style="animation:m18kflow 1.1s linear infinite" /><path d="M742,428 Q786,440 778,500 Q748,540 724,498 Q716,452 742,428 Z" fill="#a8d8c8" stroke="#1f7a6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><rect x="640" y="478" width="252" height="78" rx="14" fill="url(#m18-teal)" stroke="#7a5c2e" stroke-width="2" opacity="1" /><text x="766.0" y="515.0" font-size="23" fill="#fff" text-anchor="middle" font-weight="700" >东南 · 台湾府</text><text x="766.0" y="544.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="600" >1662 郑成功收复 → 1684 设府隶闽</text><path d="M748,486 L748,412" fill="none" stroke="#5d4a2f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><path d="M748,412 L806,424 L748,438 Z" fill="#1f7a6d" stroke="#5d4a2f" stroke-width="2"/><text x="772" y="430" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >府</text><circle class="hot" data-step="0" cx="872" cy="452" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="892" cy="432" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="892" y="438" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >1</text></g><g data-step="1"><path d="M604,250 Q700,190 756,150" fill="none" stroke="#2e5f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="10 8" marker-end="url(#m18-arrb)" style="animation:m18kflow 1.1s linear infinite" /><rect x="622" y="104" width="286" height="96" rx="8" fill="#fff6dc" stroke="#a98a56" stroke-width="2" opacity="1" /><circle cx="626" cy="152.0" r="10" fill="#c9a86a" stroke="#8a6d3b" stroke-width="2" opacity="1" /><circle cx="904" cy="152.0" r="10" fill="#c9a86a" stroke="#8a6d3b" stroke-width="2" opacity="1" /><text x="765.0" y="138" font-size="19" fill="#33261a" text-anchor="middle" font-weight="650" >东北 · 雅克萨之战</text><text x="765.0" y="165" font-size="19" fill="#33261a" text-anchor="middle" font-weight="650" >1689《尼布楚条约》</text><text x="765.0" y="192" font-size="19" fill="#33261a" text-anchor="middle" font-weight="650" >划定中俄东段边界</text><path d="M640,232 Q760,205 880,228" fill="none" stroke="#2e5f8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6" /><text x="760" y="258" font-size="18" fill="#2e5f8a" text-anchor="middle" font-weight="600" >黑龙江流域</text><circle class="hot" data-step="1" cx="884" cy="122" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="904" cy="102" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="904" y="108" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >2</text></g><g data-step="2"><path d="M560,292 Q430,350 300,392" fill="none" stroke="#8a5aa0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="10 8" marker-end="url(#m18-arr)" style="animation:m18kflow 1.1s linear infinite" /><path d="M82,392 L171.0,350 L260,392 L240,396 L102,396 Z" fill="#8a5aa0" stroke="#5d3a22" stroke-width="2"/><rect x="96" y="392" width="150" height="92" rx="4" fill="#f3e8f7" stroke="#8a6d3b" stroke-width="2" opacity="1" /><rect x="156.0" y="432" width="30" height="52" rx="3" fill="#7a3b2e" stroke="#5d2a20" stroke-width="2" opacity="1" /><rect x="110" y="410" width="30" height="30" rx="3" fill="#ffe9a8" stroke="#8a6d3b" stroke-width="2" opacity="1" /><rect x="202" y="410" width="30" height="30" rx="3" fill="#ffe9a8" stroke="#8a6d3b" stroke-width="2" opacity="1" /><path d="M140,392 L171,338 L202,392 Z" fill="#e8d5f2" stroke="#c9a8d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><rect x="52" y="492" width="300" height="78" rx="14" fill="#8a5aa0" stroke="#7a5c2e" stroke-width="2" opacity="1" /><text x="202.0" y="529.0" font-size="23" fill="#fff" text-anchor="middle" font-weight="700" >西藏 · 驻藏大臣</text><text x="202.0" y="558.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="600" >1727 设置 · 册封达赖班禅 · 金瓶掣签</text><circle class="hot" data-step="2" cx="84" cy="356" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="104" cy="336" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="104" y="342" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >3</text></g><g data-step="3"><path d="M562,252 Q420,200 300,196" fill="none" stroke="#b03a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" stroke-dasharray="10 8" marker-end="url(#m18-arr)" style="animation:m18kflow 1.1s linear infinite" /><rect x="96" y="150" width="150" height="92" rx="10" fill="#fbe3d5" stroke="#a98a56" stroke-width="2" opacity="1" /><path d="M86,152 L171,104 L256,152 Z" fill="url(#m18-red)" stroke="#b03a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><text x="171" y="196" font-size="21" fill="#33261a" text-anchor="middle" font-weight="700" >伊犁将军府</text><path d="M228,150 L228,76" fill="none" stroke="#5d4a2f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="1" /><path d="M228,76 L286,88 L228,102 Z" fill="#b03a2e" stroke="#5d4a2f" stroke-width="2"/><text x="252" y="94" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >伊犁</text><rect x="52" y="252" width="300" height="78" rx="14" fill="url(#m18-red)" stroke="#7a5c2e" stroke-width="2" opacity="1" /><text x="202.0" y="289.0" font-size="23" fill="#fff" text-anchor="middle" font-weight="700" >西北 · 伊犁将军</text><text x="202.0" y="318.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="600" >平定准噶尔、大小和卓 → 1762 设置</text><circle class="hot" data-step="3" cx="84" cy="122" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="104" cy="102" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="104" y="108" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >4</text></g><g data-step="4"><rect x="386" y="522" width="330" height="52" rx="16" fill="url(#m18-gold)" stroke="#a98a56" stroke-width="2" opacity="1" /><text x="551" y="556" font-size="19" fill="#33261a" text-anchor="middle" font-weight="700" >西跨葱岭 · 东临太平洋 · 多民族统一国家巩固</text><circle class="hot" data-step="4" cx="884" cy="548" r="28" fill="rgba(255,255,255,0.03)" stroke="#b03a2e" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="904" cy="528" r="14" fill="#b03a2e" stroke="#fff" stroke-width="2" opacity="1" /><text x="904" y="534" font-size="17" fill="#fff" text-anchor="middle" font-weight="700" >5</text></g></svg></div>
 <div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
 <input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
@@ -264,7 +284,18 @@ document.querySelectorAll('[data-module]').forEach(function(box){
   stage.classList.remove('paused');if(play)play.textContent='⏸ 暂停';
   anims().forEach(function(a){try{a.currentTime=0}catch(e){}});});
 });
-go(0);
+var tabsBox=document.querySelector('.tabs');
+var arrL=document.getElementById('tabLeft'),arrR=document.getElementById('tabRight');
+function updArrows(){if(!tabsBox)return;
+ var max=tabsBox.scrollWidth-tabsBox.clientWidth;
+ if(arrL)arrL.classList.toggle('show',tabsBox.scrollLeft>4);
+ if(arrR)arrR.classList.toggle('show',max>4&&tabsBox.scrollLeft<max-4);}
+if(tabsBox){tabsBox.addEventListener('scroll',updArrows);
+ window.addEventListener('resize',updArrows);
+ if(arrL)arrL.addEventListener('click',function(){tabsBox.scrollBy({left:-320,behavior:'smooth'})});
+ if(arrR)arrR.addEventListener('click',function(){tabsBox.scrollBy({left:320,behavior:'smooth'})});
+ setTimeout(updArrows,60);}
+go(0);setTimeout(updArrows,400);
 })();
 </script>
 </body></html>
