@@ -293,67 +293,297 @@ def _vessel(cx, base, fill, stroke, glaze=None, crack=False):
 
 
 def fig_ceramic(w=1000, h=468):
-    b = [defs(AMBER, RED, BLUE, GREEN, GRAY),
-         _grads('c', [('kiln', [('0%', '#F6C453'), ('100%', '#C94F2E')])])]
-    steps = [('揉泥', '排出气泡', ''), ('制坯', '拉坯成型', ''), ('干燥', '自然晾干', ''),
-             ('素烧', '坯体变牢固', '800~900 ℃'), ('施釉', '浸淋刷荡喷', ''),
-             ('烧制', '釉熔于表面', '瓷 >1200 ℃')]
-    for i, (name, note, temp) in enumerate(steps):
-        x = 24 + i * 160
-        y = 36
-        b.append(_card(x, y, 146, 216, AMBER))
-        b.append(f'<circle cx="{x + 24}" cy="{y + 24}" r="13" fill="#FCF3E4" stroke="{AMBER}" stroke-width="1.4"/>')
-        b.append(txt(x + 24, y + 29, str(i + 1), fs=13, fill=AMBER, weight=700))
-        b.append(txt(x + 46, y + 30, name, fs=16, fill=AMBER, weight=700, anchor='start'))
-        cx, base = x + 73, y + 152
-        if i == 0:  # 泥团 + 双手挤压示意（压痕）
-            b.append(f'<ellipse cx="{cx}" cy="{base - 34}" rx="42" ry="34" fill="#B99A7A" stroke="#8C6B45" stroke-width="1.8"/>')
-            for dx in (-20, 0, 20):
-                b.append(f'<path d="M {cx + dx - 8} {base - 52} q 8 10 16 0" fill="none" stroke="#8C6B45" stroke-width="2"/>')
-            b.append(arrow(cx - 52, base - 70, cx - 34, base - 54, color=AMBER, w=2.4))
-            b.append(arrow(cx + 52, base - 70, cx + 34, base - 54, color=AMBER, w=2.4))
-        elif i == 1:  # 拉坯机转盘
-            b.append(_vessel(cx, base - 8, '#C8A87E', '#8C6B45'))
-            b.append(f'<ellipse cx="{cx}" cy="{base - 4}" rx="48" ry="9" fill="{STEEL}" stroke="{STEEL_D}" stroke-width="1.6"/>')
-            b.append(f'<path d="M {cx - 30} {base + 14} q 30 10 60 0" fill="none" stroke="{STEEL_D}" stroke-width="2.4"/>')
-        elif i == 2:  # 干燥：水汽逸出、坯色变浅
-            b.append(_vessel(cx, base, '#E4D3B2', '#A98F63'))
-            for dx in (-30, 0, 30):
-                b.append(f'<path d="M {cx + dx} {base - 104} q -7 -10 0 -19 q 7 -9 0 -18" fill="none" stroke="{BLUE}" stroke-width="2.2" opacity=".7"/>')
-        elif i == 3:  # 素烧：窑火
-            b.append(f'<path d="M {cx - 52} {base + 6} v -62 q 0 -34 52 -34 q 52 0 52 34 v 62 Z" fill="#F3E2D2" stroke="#B98A63" stroke-width="1.8"/>')
-            b.append(_vessel(cx, base, '#D9B98C', '#8C6B45'))
-            for dx in (-34, 34):
-                b.append(f'<path d="M {cx + dx} {base + 2} q -8 -16 0 -28 q 8 12 0 28" fill="url(#c-kiln)"/>')
-        elif i == 4:  # 施釉：釉浆淋下
-            b.append(_vessel(cx, base, '#E9EFE4', '#7A9A6B', glaze='#9CC4A4'))
-            for dx in (-22, 0, 22):
-                b.append(f'<path d="M {cx + dx} {base - 128} v 22" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
-                b.append(f'<circle cx="{cx + dx}" cy="{base - 100}" r="3.6" fill="{GREEN}"/>')
-        else:  # 烧制：高温窑 + 成瓷光泽
-            b.append(f'<path d="M {cx - 52} {base + 6} v -62 q 0 -34 52 -34 q 52 0 52 34 v 62 Z" fill="#F6D9C8" stroke="{RED}" stroke-width="1.8"/>')
-            b.append(_vessel(cx, base, '#F4EFE2', '#8C7A5B', glaze='#7FB3C8'))
-            for dx in (-36, 0, 36):
-                b.append(f'<path d="M {cx + dx} {base + 4} q -9 -18 0 -32 q 9 14 0 32" fill="url(#c-kiln)"/>')
-        b.append(txt(cx, y + 182, note, fs=13.5, fill=MUT))
-        if temp:
-            b.append(txt(cx, y + 204, temp, fs=13.5, fill=RED, weight=700))
-        if i < 5:
-            b.append(arrow(x + 148, y + 100, x + 158, y + 100, color=GRAY, w=2.2))
-    # 陶 vs 瓷：胎体剖面（多孔粗糙 vs 致密玻化 + 釉层）
-    b.append(box(24, 272, 952, 128, '', color=RED, fill='#FFFCFB'))
-    b.append(txt(500, 300, '陶器与瓷器：原料与温度决定成品', fs=15.5, fill=RED, weight=700))
-    for cx, name, note, porous in ((250, '陶 · 约 900 ℃', '陶土含铁多 · 胎体多孔', True),
-                                   (750, '瓷 · 1200 ℃以上', '瓷土含铝高 · 胎体致密', False)):
-        b.append(f'<rect x="{cx - 110}" y="318" width="120" height="52" rx="6" fill="{"#C8A87E" if porous else "#EFE8D8"}" '
-                 f'stroke="#8C6B45" stroke-width="1.6"/>')
-        if porous:
-            for dx, dy in ((-84, 332), (-52, 352), (-24, 330), (-66, 362), (-36, 344)):
-                b.append(f'<circle cx="{cx + dx}" cy="{dy}" r="4" fill="#8C6B45" opacity=".55"/>')
-        else:
-            b.append(f'<rect x="{cx - 110}" y="318" width="120" height="12" rx="6" fill="#7FB3C8"/>')
-            b.append(txt(cx - 50, 312, '釉层', fs=13, fill='#2A6BA8', weight=600))
-        b.append(txt(cx + 78, 340, name, fs=15, fill=RED if porous else BLUE, weight=700, anchor='start'))
-        b.append(txt(cx + 78, 364, note, fs=13, fill=MUT, anchor='start'))
-    b.append(txt(500, 436, '发展：陶器 → 瓷器；青瓷 → 白瓷 → 彩瓷', fs=14, fill=MUT, weight=600))
-    return svg(w, h, ''.join(b))
+    """陶瓷六步可播放动画：同一梅瓶 揉泥→拉坯制坯→干燥→素烧→施釉→烧制。
+
+    单舞台 SVG + 内联 CSS/JS（ca- 前缀，无外部资源）；播放/暂停与
+    1–6 步按钮可点选跳转。底部保留陶 vs 瓷对比与发展线静态条。
+    """
+    strip = (
+        '<div class="ca-strip">'
+        '<div class="ca-cmp"><svg viewBox="0 0 140 105" aria-hidden="true">'
+        + _vessel(70, 98, '#C8A87E', '#8C6B45')
+        + '<circle cx="52" cy="52" r="3.4" fill="#8C6B45" opacity=".55"/>'
+          '<circle cx="76" cy="66" r="3" fill="#8C6B45" opacity=".55"/>'
+          '<circle cx="62" cy="80" r="2.6" fill="#8C6B45" opacity=".55"/>'
+          '<circle cx="88" cy="46" r="2.4" fill="#8C6B45" opacity=".55"/></svg>'
+          '<div><b style="color:#B23A2C">陶 · 约 900 ℃</b><span>陶土含铁多 · 胎体多孔粗糙</span></div></div>'
+        '<div class="ca-cmp"><svg viewBox="0 0 140 105" aria-hidden="true">'
+        + _vessel(70, 98, '#F4EFE2', '#8C7A5B', glaze='#7FB3C8')
+        + '</svg><div><b style="color:#2A6BA8">瓷 · 1200 ℃以上</b>'
+          '<span>瓷土含铝高 · 胎体致密 · 釉层玻化光亮</span></div></div>'
+        '<div class="ca-dev">发展：陶器 → 瓷器<br>青瓷 → 白瓷 → 彩瓷</div>'
+        '</div>'
+    )
+    return _CA_HTML + strip + '</div>'
+
+
+_CA_HTML = r'''
+<div class="ca-wrap" id="ca-wrap" data-step="1">
+<style>
+.ca-wrap{max-width:1000px;margin:0 auto;font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;color:#22323B}
+.ca-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}
+.ca-btn{border:1.4px solid #D8C3A5;background:#FFFDF8;color:#8C6B45;border-radius:999px;
+ padding:5px 13px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.35}
+.ca-btn:hover{border-color:#B97213;color:#B97213}
+.ca-btn.ca-on{background:#B97213;border-color:#B97213;color:#fff}
+.ca-play{background:#0E6E7E;border-color:#0E6E7E;color:#fff;min-width:92px}
+.ca-play:hover{background:#0A5A68;color:#fff}
+.ca-prog{flex:1 1 90px;height:6px;border-radius:3px;background:#EFE6D8;overflow:hidden;min-width:70px}
+.ca-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B97213,#B23A2C)}
+.ca-stage{width:100%;height:auto;display:block}
+.ca-paused .ca-anim{animation-play-state:paused!important}
+.ca-flame{transform-box:fill-box;transform-origin:50% 100%;animation:ca-flick .55s ease-in-out infinite alternate}
+@keyframes ca-flick{from{transform:scaleY(.82) skewX(-4deg)}to{transform:scaleY(1.18) skewX(5deg)}}
+.ca-vapor{animation:ca-rise 2.2s ease-in-out infinite}
+@keyframes ca-rise{0%{transform:translateY(8px);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px);opacity:0}}
+.ca-bubble{transform-box:fill-box;transform-origin:center;animation:ca-bub 1.7s ease-in infinite}
+@keyframes ca-bub{0%{transform:translateY(6px) scale(.6);opacity:0}30%{opacity:.95}85%{opacity:.9}100%{transform:translateY(-52px) scale(1.25);opacity:0}}
+.ca-drop{animation:ca-fall 1.05s ease-in infinite}
+@keyframes ca-fall{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(58px);opacity:0}}
+.ca-wheelspin{animation:ca-dash 1.1s linear infinite}
+@keyframes ca-dash{to{stroke-dashoffset:-44}}
+.ca-spark{transform-box:fill-box;transform-origin:center;animation:ca-tw 1.3s ease-in-out infinite alternate}
+@keyframes ca-tw{from{opacity:.15;transform:scale(.6) rotate(0deg)}to{opacity:1;transform:scale(1.25) rotate(25deg)}}
+.ca-strip{display:flex;gap:10px;align-items:stretch;margin-top:6px}
+.ca-cmp{flex:1;display:flex;gap:10px;align-items:center;background:#FFFCFB;border:1.3px solid #E8CFC4;
+ border-radius:12px;padding:4px 14px 4px 8px}
+.ca-cmp svg{width:64px;height:48px;flex:none}
+.ca-cmp b{display:block;font-size:15px}
+.ca-cmp span{display:block;font-size:13px;color:#5A6E78;margin-top:2px}
+.ca-dev{flex:.72;display:flex;align-items:center;justify-content:center;text-align:center;
+ background:#F7FBFC;border:1.3px solid #CFE3E8;border-radius:12px;padding:6px 10px;
+ font-size:14px;font-weight:600;color:#3A5563;line-height:1.55}
+@media(max-width:640px){.ca-strip{flex-direction:column}.ca-btn{padding:4px 9px;font-size:13px}}
+</style>
+<div class="ca-ctl" role="group" aria-label="陶瓷制作六步动画控制">
+<button class="ca-btn ca-play" id="ca-play" type="button">❚❚ 暂停</button>
+<button class="ca-btn ca-step ca-on" type="button" data-s="1">1 揉泥</button>
+<button class="ca-btn ca-step" type="button" data-s="2">2 拉坯制坯</button>
+<button class="ca-btn ca-step" type="button" data-s="3">3 干燥</button>
+<button class="ca-btn ca-step" type="button" data-s="4">4 素烧</button>
+<button class="ca-btn ca-step" type="button" data-s="5">5 施釉</button>
+<button class="ca-btn ca-step" type="button" data-s="6">6 烧制</button>
+<div class="ca-prog"><i id="ca-prog"></i></div>
+</div>
+<svg class="ca-stage" viewBox="0 0 1000 350" xmlns="http://www.w3.org/2000/svg" role="img"
+ aria-label="梅瓶制作六步：揉泥、拉坯制坯、干燥、素烧800到900摄氏度、施釉、烧制1200摄氏度以上">
+<defs>
+<linearGradient id="ca-kilng" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#F6C453"/><stop offset="100%" stop-color="#C94F2E"/></linearGradient>
+<linearGradient id="ca-glg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="35%" stop-color="#FFFFFF" stop-opacity="0"/>
+<stop offset="100%" stop-color="#1D4E63" stop-opacity=".28"/></linearGradient>
+<clipPath id="ca-glazec"><rect id="ca-glazeclip" x="408" y="104" width="224" height="0"/></clipPath>
+<clipPath id="ca-vesselc"><path d="M498 110 H542 Q545 130 558 142 Q610 162 618 210 Q624 258 592 280 L588 296 H452 L448 280 Q416 258 422 210 Q430 162 482 142 Q495 130 498 110 Z"/></clipPath>
+</defs>
+<rect x="8" y="8" width="984" height="334" rx="16" fill="#FFFDF8" stroke="#EADFCB" stroke-width="1.4"/>
+<!-- 左侧说明 -->
+<circle cx="58" cy="58" r="17" fill="#FCF3E4" stroke="#B97213" stroke-width="1.6"/>
+<text id="ca-num" x="58" y="65" font-size="17" font-weight="700" fill="#B97213" text-anchor="middle">1</text>
+<text id="ca-title" x="88" y="68" font-size="30" font-weight="700" fill="#22323B">揉泥</text>
+<text id="ca-desc1" x="40" y="112" font-size="17" fill="#3A5563">反复揉压泥团，</text>
+<text id="ca-desc2" x="40" y="140" font-size="17" fill="#3A5563">排出气泡、使泥均匀。</text>
+<rect x="40" y="162" width="252" height="36" rx="18" fill="#FCF3E4" stroke="#E3CDA6"/>
+<text id="ca-note" x="166" y="186" font-size="16" font-weight="700" fill="#B97213" text-anchor="middle">常温 · 先把泥揉匀</text>
+<text x="40" y="318" font-size="13.5" fill="#8FA3AD">同一只梅瓶，走完六步</text>
+<!-- 地面与工作台 -->
+<path d="M330 314 H730" stroke="#D8C3A5" stroke-width="3" stroke-linecap="round"/>
+<g id="ca-bench">
+<rect x="372" y="300" width="296" height="13" rx="4" fill="#C8A87E" stroke="#8C6B45" stroke-width="1.4"/>
+<path d="M398 313 v20 M642 313 v20" stroke="#8C6B45" stroke-width="7" stroke-linecap="round"/>
+</g>
+<!-- 窑（素烧 / 烧制） -->
+<g id="ca-kiln" opacity="0">
+<path d="M372 314 V150 Q372 62 520 62 Q668 62 668 150 V314 Z" fill="#F3E2D2" stroke="#B98A63" stroke-width="2.4"/>
+<path d="M402 314 V158 Q402 92 520 92 Q638 92 638 158 V314 Z" fill="#4A2E22"/>
+<path d="M372 150 Q520 96 668 150 M386 112 Q520 66 654 112" fill="none" stroke="#B98A63" stroke-width="1.6" opacity=".7"/>
+<rect x="496" y="34" width="48" height="36" rx="5" fill="#D9B98C" stroke="#B98A63" stroke-width="1.8"/>
+<g id="ca-flames">
+<path class="ca-anim ca-flame" d="M424 312 q-16-34 0-58 q16 24 0 58" fill="url(#ca-kilng)"/>
+<path class="ca-anim ca-flame" style="animation-delay:.14s" d="M462 314 q-18-42 0-70 q18 28 0 70" fill="url(#ca-kilng)"/>
+<path class="ca-anim ca-flame" style="animation-delay:.28s" d="M578 314 q-18-42 0-70 q18 28 0 70" fill="url(#ca-kilng)"/>
+<path class="ca-anim ca-flame" style="animation-delay:.07s" d="M616 312 q-16-34 0-58 q16 24 0 58" fill="url(#ca-kilng)"/>
+<path class="ca-anim ca-flame" style="animation-delay:.2s" d="M520 314 q-13-30 0-50 q13 20 0 50" fill="#F6C453"/>
+</g>
+<ellipse cx="520" cy="306" rx="112" ry="12" fill="#F6C453" opacity=".28"/>
+</g>
+<!-- 干燥：太阳与水汽 -->
+<g id="ca-sun" opacity="0">
+<circle cx="648" cy="66" r="24" fill="#F6C453" stroke="#E0A52E" stroke-width="2"/>
+<g stroke="#E0A52E" stroke-width="3.4" stroke-linecap="round">
+<path d="M648 28 v-12 M648 104 v12 M610 66 h-12 M686 66 h12 M621 39 l-9-9 M675 39 l9-9 M621 93 l-9 9 M675 93 l9 9"/></g>
+</g>
+<g id="ca-vapor" opacity="0" fill="none" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round">
+<path class="ca-anim ca-vapor" d="M462 96 q-10-14 0-27 q10-13 0-26"/>
+<path class="ca-anim ca-vapor" style="animation-delay:.7s" d="M520 88 q-10-14 0-27 q10-13 0-26"/>
+<path class="ca-anim ca-vapor" style="animation-delay:1.4s" d="M578 96 q-10-14 0-27 q10-13 0-26"/>
+</g>
+<!-- 拉坯转盘 -->
+<g id="ca-wheel" opacity="0">
+<ellipse cx="520" cy="300" rx="132" ry="17" fill="#9AA7B1" stroke="#6E7C87" stroke-width="2"/>
+<ellipse class="ca-anim ca-wheelspin" cx="520" cy="300" rx="104" ry="12" fill="none"
+ stroke="#5A6E78" stroke-width="4" stroke-dasharray="16 12"/>
+<path d="M492 314 h56 l10 20 h-76 Z" fill="#6E7C87"/>
+</g>
+<!-- 揉泥：泥团与气泡 -->
+<g id="ca-lump">
+<ellipse id="ca-clay" cx="520" cy="248" rx="98" ry="56" fill="#B99A7A" stroke="#8C6B45" stroke-width="2.2"/>
+<path d="M462 232 q16 14 32 0 M506 220 q16 14 32 0 M548 236 q14 12 28 0" fill="none" stroke="#8C6B45" stroke-width="2.6"/>
+<path d="M478 262 q20 10 42 0 M528 268 q18 8 36 0" fill="none" stroke="#8C6B45" stroke-width="2.2" opacity=".7"/>
+</g>
+<g id="ca-bubbles" fill="#EAF4FB" stroke="#2A6BA8" stroke-width="1.6">
+<circle class="ca-anim ca-bubble" cx="468" cy="212" r="8"/>
+<circle class="ca-anim ca-bubble" style="animation-delay:.45s" cx="512" cy="200" r="10"/>
+<circle class="ca-anim ca-bubble" style="animation-delay:.9s" cx="556" cy="210" r="7"/>
+<circle class="ca-anim ca-bubble" style="animation-delay:1.25s" cx="492" cy="206" r="6"/>
+<circle class="ca-anim ca-bubble" style="animation-delay:.2s" cx="540" cy="198" r="5.4"/>
+</g>
+<!-- 梅瓶（同一器型贯穿六步） -->
+<g id="ca-vessel" opacity="0">
+<path id="ca-body" d="M498 110 H542 Q545 130 558 142 Q610 162 618 210 Q624 258 592 280 L588 296 H452 L448 280 Q416 258 422 210 Q430 162 482 142 Q495 130 498 110 Z"
+ fill="#C8A87E" stroke="#8C6B45" stroke-width="2.2"/>
+<g clip-path="url(#ca-vesselc)">
+<g clip-path="url(#ca-glazec)">
+<rect id="ca-glaze" x="408" y="100" width="224" height="202" fill="#A8C8A8" opacity=".88"/>
+<rect id="ca-gloss" x="408" y="100" width="224" height="202" fill="url(#ca-glg)" opacity="0"/>
+<path id="ca-shine" d="M462 150 q-16 62 2 122" fill="none" stroke="#FFFFFF" stroke-width="11"
+ stroke-linecap="round" opacity="0"/>
+</g>
+</g>
+<ellipse cx="520" cy="110" rx="22" ry="5.4" fill="#FFFDF8" stroke="#8C6B45" stroke-width="1.8"/>
+</g>
+<g id="ca-sparks" opacity="0" fill="#F6C453">
+<path class="ca-anim ca-spark" d="M430 138 l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/>
+<path class="ca-anim ca-spark" style="animation-delay:.4s" d="M616 176 l3.4 10 10 3.4-10 3.4-3.4 10-3.4-10-10-3.4 10-3.4Z"/>
+<path class="ca-anim ca-spark" style="animation-delay:.8s" d="M596 96 l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+</g>
+<!-- 施釉：釉勺与淋釉 -->
+<g id="ca-ladle" opacity="0">
+<path d="M596 44 l64-20 8 14-58 26Z" fill="#8C6B45"/>
+<path d="M548 52 q44-16 66 6 q-4 30-38 32 q-30-2-28-38Z" fill="#7A9A6B" stroke="#4E6B45" stroke-width="2"/>
+<ellipse cx="580" cy="62" rx="27" ry="9" fill="#A8C8A8"/>
+<path d="M556 86 q-14 26-20 52" fill="none" stroke="#7FB08A" stroke-width="6" stroke-linecap="round"/>
+<circle class="ca-anim ca-drop" cx="532" cy="140" r="5" fill="#7FB08A"/>
+<circle class="ca-anim ca-drop" style="animation-delay:.35s" cx="552" cy="132" r="4.2" fill="#7FB08A"/>
+<circle class="ca-anim ca-drop" style="animation-delay:.7s" cx="514" cy="146" r="4.6" fill="#7FB08A"/>
+</g>
+<!-- 双手（揉泥 / 拉坯） -->
+<g id="ca-handL">
+<path d="M-64-16 h34 q10 0 12 12 l2 22 q1 12-11 13 h-37Z" fill="#2A6BA8"/>
+<ellipse cx="6" cy="8" rx="30" ry="24" fill="#F2C49B" stroke="#C98F5F" stroke-width="2"/>
+<path d="M22-8 q16 2 15 12 M26 6 q15 3 13 13 M20 20 q13 4 9 13" fill="none"
+ stroke="#C98F5F" stroke-width="5.4" stroke-linecap="round"/>
+</g>
+<g id="ca-handR">
+<path d="M64-16 h-34 q-10 0-12 12 l-2 22 q-1 12 11 13 h37Z" fill="#2A6BA8"/>
+<ellipse cx="-6" cy="8" rx="30" ry="24" fill="#F2C49B" stroke="#C98F5F" stroke-width="2"/>
+<path d="M-22-8 q-16 2-15 12 M-26 6 q-15 3-13 13 M-20 20 q-13 4-9 13" fill="none"
+ stroke="#C98F5F" stroke-width="5.4" stroke-linecap="round"/>
+</g>
+<!-- 温度计 -->
+<g>
+<text x="868" y="44" font-size="16" font-weight="700" fill="#3A5563" text-anchor="middle">温度</text>
+<rect x="857" y="58" width="22" height="238" rx="11" fill="#EDF3F8" stroke="#8FA3AD" stroke-width="2"/>
+<rect id="ca-tfill" x="862" y="291" width="12" height="5" rx="6" fill="#2A6BA8"/>
+<circle cx="868" cy="306" r="19" fill="#EDF3F8" stroke="#8FA3AD" stroke-width="2"/>
+<circle id="ca-tbulb" cx="868" cy="306" r="13" fill="#2A6BA8"/>
+<g font-size="13" fill="#5A6E78">
+<text x="890" y="310">0</text><text x="890" y="256">300</text><text x="890" y="201">600</text>
+<text x="890" y="147">900</text><text x="890" y="92">1200</text></g>
+<g stroke="#8FA3AD" stroke-width="1.6">
+<path d="M879 306 h7 M879 252 h7 M879 197 h7 M879 143 h7 M879 88 h7"/></g>
+<text id="ca-tnum" x="868" y="342" font-size="19" font-weight="700" fill="#B23A2C" text-anchor="middle">25 ℃</text>
+</g>
+</svg>
+<script>
+(function(){
+var root=document.getElementById('ca-wrap');if(!root)return;
+function $(id){return document.getElementById(id);}
+var STEPS=[
+ {t:'揉泥',d:['反复揉压泥团，','排出气泡、使泥均匀。'],note:'常温 · 先把泥揉匀',tf:25,tt:25,c0:'#B99A7A',c1:'#B99A7A'},
+ {t:'拉坯制坯',d:['泥团放上转盘旋转，','双手提拉成梅瓶坯体。'],note:'常温 · 转盘拉坯成型',tf:25,tt:25,c0:'#B98A5E',c1:'#C8A87E'},
+ {t:'干燥',d:['坯体自然晾干，','水分慢慢蒸发、颜色变浅。'],note:'常温 · 水分蒸发',tf:25,tt:35,c0:'#C8A87E',c1:'#E4D3B2'},
+ {t:'素烧',d:['入窑素烧，坯体变牢固，','便于后续施釉。'],note:'素烧 800~900 ℃',tf:35,tt:850,c0:'#E4D3B2',c1:'#D9A06B'},
+ {t:'施釉',d:['冷却后浸、淋、刷、荡、喷，','给坯体披上一层釉浆。'],note:'冷却后施釉 · 常温',tf:850,tt:40,c0:'#D9A06B',c1:'#E9EFE4'},
+ {t:'烧制',d:['再次入窑高温烧制，','釉熔融玻化、光亮如镜。'],note:'烧制 1200 ℃以上',tf:40,tt:1250,c0:'#E9EFE4',c1:'#F4EFE2'}];
+var step=1,playing=true,start=performance.now(),pausedAt=0,DUR=3000,HOLD=1400;
+function lerp(a,b,t){return a+(b-a)*t;}
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
+function mix(c0,c1,t){var a=hex(c0),b=hex(c1);return 'rgb('+a.map(function(v,i){
+ return Math.round(lerp(v,b[i],t));}).join(',')+')';}
+function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function clamp(v){return Math.max(0,Math.min(1,v));}
+var btns=root.querySelectorAll('.ca-step'),playBtn=$('ca-play');
+function render(t){
+ var s=STEPS[step-1],e=ease(t),now=performance.now();
+ root.setAttribute('data-step',step);
+ $('ca-num').textContent=step;$('ca-title').textContent=s.t;
+ $('ca-desc1').textContent=s.d[0];$('ca-desc2').textContent=s.d[1];
+ $('ca-note').textContent=s.note;
+ btns.forEach(function(b){b.classList.toggle('ca-on',+b.getAttribute('data-s')===step);});
+ $('ca-prog').style.width=((step-1+t)/6*100)+'%';
+ // 泥团与气泡（第1步，压扁回弹）
+ var press=(Math.sin(now/300)+1)/2;
+ $('ca-lump').setAttribute('opacity',step===1?1:(step===2?clamp(1-t*3):0));
+ $('ca-clay').setAttribute('transform','translate(520 304) scale('+(1+.07*press)+' '+(1-.13*press)+') translate(-520 -304)');
+ $('ca-bubbles').setAttribute('opacity',step===1?1:0);
+ // 梅瓶：拉坯时由矮胖长高，之后保持同一器型
+ var vo=step===1?0:(step===2?clamp(t*3):1);
+ var sy=step===2?.32+.68*e:1,sx=step===2?1.18-.18*e:1;
+ var wob=step===2?Math.sin(now/240)*1.4*(1-t):0;
+ $('ca-vessel').setAttribute('opacity',vo);
+ $('ca-vessel').setAttribute('transform','translate(520 300) rotate('+wob+') scale('+sx+' '+sy+') translate(-520 -300)');
+ $('ca-body').setAttribute('fill',mix(s.c0,s.c1,e));
+ // 转盘 / 太阳水汽 / 窑与火焰
+ $('ca-wheel').setAttribute('opacity',step===2?1:(step===3?clamp(1-t*2.5):0));
+ $('ca-sun').setAttribute('opacity',step===3?clamp(t*3)*clamp((1-t)*4+.4):0);
+ $('ca-vapor').setAttribute('opacity',step===3?clamp(t*3):0);
+ var ko=(step===4||step===6)?clamp(t*2.2):(step===5?clamp(1-t*2.5):0);
+ $('ca-kiln').setAttribute('opacity',ko);
+ $('ca-flames').setAttribute('transform','translate(520 314) scale(1 '+(step===6?1.22:.9)+') translate(-520 -314)');
+ $('ca-bench').setAttribute('opacity',1-ko*.85);
+ // 釉层：第5步自上而下披覆，第6步熔融变色发亮
+ $('ca-glazeclip').setAttribute('height',step<5?0:(step===5?202*e:202));
+ $('ca-glaze').setAttribute('fill',step===6?mix('#A8C8A8','#6FA8C0',e):'#A8C8A8');
+ $('ca-gloss').setAttribute('opacity',step===6?.95*e:0);
+ $('ca-shine').setAttribute('opacity',step===6?.75*e:0);
+ $('ca-sparks').setAttribute('opacity',step===6?e:0);
+ $('ca-ladle').setAttribute('opacity',step===5?clamp(t*4)*clamp((1-t)*5+.25):0);
+ // 双手：揉泥挤压 / 拉坯扶壁上提
+ var hx,hy,ho=1;
+ if(step===1){hx=104-press*20;hy=232+press*7;}
+ else if(step===2){hx=112-14*e+Math.sin(now/300)*3;hy=272-86*e;}
+ else{ho=0;hx=104;hy=232;}
+ $('ca-handL').setAttribute('opacity',ho);
+ $('ca-handR').setAttribute('opacity',ho);
+ $('ca-handL').setAttribute('transform','translate('+(520-hx)+' '+hy+')');
+ $('ca-handR').setAttribute('transform','translate('+(520+hx)+' '+hy+')');
+ // 温度计：计数 + 液柱填充
+ var temp=lerp(s.tf,s.tt,e),frac=clamp(temp/1300),fh=Math.max(5,frac*238);
+ $('ca-tfill').setAttribute('y',306-fh);$('ca-tfill').setAttribute('height',fh);
+ var tc=mix('#2A6BA8','#C94F2E',clamp(frac*1.25));
+ $('ca-tfill').setAttribute('fill',tc);$('ca-tbulb').setAttribute('fill',tc);
+ $('ca-tnum').textContent=Math.round(temp)+' ℃';
+}
+function frame(now){
+ if(!playing)return;
+ var el=now-start,lim=DUR+(step===6?HOLD:0);
+ if(el>=lim){step=step%6+1;start=now;el=0;}
+ render(clamp(el/DUR));
+ requestAnimationFrame(frame);
+}
+function setPlaying(p){
+ playing=p;root.classList.toggle('ca-paused',!p);
+ playBtn.textContent=p?'❚❚ 暂停':'▶ 播放';
+ if(p){start=performance.now()-pausedAt;requestAnimationFrame(frame);}
+ else{pausedAt=performance.now()-start;}
+}
+playBtn.addEventListener('click',function(){setPlaying(!playing);});
+btns.forEach(function(b){b.addEventListener('click',function(){
+ step=+b.getAttribute('data-s');pausedAt=0;start=performance.now();render(0);});});
+render(0);
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){setPlaying(false);}
+else{requestAnimationFrame(frame);}
+})();
+</script>
+'''
