@@ -93,6 +93,18 @@ body.hide-kp .kps{display:none;}
   background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
 .viewer canvas{display:block;width:100%;height:100%;}
 .viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
+  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;}
+.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
+.viewer .vpanel .stat{font-size:13px;line-height:1.55;}
+.viewer .vpanel .stat b{color:#0E6E7E;}
+.viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
@@ -172,14 +184,14 @@ body.hide-kp .kps{display:none;}
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>地球里面是什么样</h2><p class="lead">地球内部从外到内分为地壳、地幔、地核三层，密度依次增大。地壳与地幔顶部岩石合称岩石圈；此外还有大气圈、水圈和生物圈，四个圈层共同作用，才有了土壤和生命。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>地壳·地幔·地核</em>三个内部圈层</h3><p><b>地壳</b>是很薄的一层岩石，大陆厚、海洋薄；<b>地幔</b>密度较小，上部有软流层；<b>地核</b>密度最大、温度压力极高。三层靠<b>地震波</b>探测得知。</p></div><div class="card blue"><h3><em>岩石圈</em>岩石圈与软流层</h3><p><b>岩石圈</b>包括地壳和地幔顶部岩石，是板块运动的“硬壳”；其下的软流层物质可以缓慢流动，是岩浆的主要发源地。</p></div><div class="card green"><h3><em>圈层</em>四个外部圈层</h3><p><b>大气圈</b>保护并保温，<b>水圈</b>覆盖约 71% 地表，<b>岩石圈</b>提供骨架，<b>生物圈</b>是生物及其环境的总和。土壤正是四个圈层共同作用的产物。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>用一句话说明“土壤为什么是四个圈层共同的产物”，并举出一种成分对应的圈层。</p></div><div class="tip"><b>易错</b>岩石圈不等于地壳：岩石圈还包括地幔顶部；软流层属于地幔，不属于岩石圈。</div></div>
-      <div class="figbox"><div class="fig-title">地球的圈层结构</div><svg class="" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker></defs><defs><radialGradient id="e-mantle" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F3C98B"/><stop offset="70%" stop-color="#E0A35C"/><stop offset="100%" stop-color="#C47F3A"/></radialGradient><radialGradient id="e-core" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F6B26B"/><stop offset="65%" stop-color="#E07B39"/><stop offset="100%" stop-color="#B84A24"/></radialGradient><radialGradient id="e-inner" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#FFE3A3"/><stop offset="100%" stop-color="#F2A93B"/></radialGradient><radialGradient id="e-ocean" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#7FB6D9"/><stop offset="70%" stop-color="#3E7FA8"/><stop offset="100%" stop-color="#2A5F86"/></radialGradient></defs><circle cx="262" cy="258" r="212" fill="none" stroke="#2A6BA8" stroke-width="10" opacity=".14"/><circle cx="262" cy="258" r="203" fill="none" stroke="#2A6BA8" stroke-width="2" opacity=".35" stroke-dasharray="3 6"/><circle cx="262" cy="258" r="196" fill="url(#e-ocean)"/><defs><clipPath id="e-globe"><circle cx="262" cy="258" r="196"/></clipPath></defs><g clip-path="url(#e-globe)"><path d="M 150 128 q 34 -26 72 -14 q 30 10 26 34 q -4 22 -30 30 q 14 26 -2 52 q -14 24 -34 44 q -16 18 -30 8 q -12 -10 -4 -34 q 6 -20 -8 -34 q -16 -16 -10 -44 q 4 -24 20 -42 Z" fill="#7FA85C" stroke="#5F8C34" stroke-width="1.6"/><path d="M 330 96 q 44 -14 70 12 q 20 20 6 40 q -16 22 -46 16 q -34 -6 -40 -34 q -4 -24 10 -34 Z" fill="#8FB56B" stroke="#5F8C34" stroke-width="1.6"/><path d="M 96 210 q 60 -18 118 -4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 120 330 q 70 16 128 2" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 300 150 q 52 -12 96 4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/></g><path d="M 262 258 L 458 258 A 196 196 0 0 1 262 454 Z" fill="url(#e-mantle)" stroke="#A9793F" stroke-width="2"/><path d="M 444 258 A 182 182 0 0 1 262 440 L 262 428 A 170 170 0 0 0 432 258 Z" fill="#C94F2E" opacity=".45"/><path d="M 262 258 L 369 258 A 107 107 0 0 1 262 365 Z" fill="url(#e-core)" stroke="#9E3B1E" stroke-width="2"/><path d="M 262 258 L 300 258 A 38 38 0 0 1 262 296 Z" fill="url(#e-inner)" stroke="#B97213" stroke-width="2"/><path d="M 458 258 A 196 196 0 0 1 262 454 L 262 449 A 191 191 0 0 0 453 258 Z" fill="#6B5327"/><path d="M 262 258 L 458 258 M 262 258 L 262 454" stroke="#FFF3D6" stroke-width="1.6" opacity=".8"/><text x="166" y="36" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><path d="M 412 380 L 456.0 380 L 456.0 114 L 486 114" fill="none" stroke="#8C7A5B" stroke-width="1.3"/><circle cx="412" cy="380" r="3.2" fill="#fff" stroke="#8C7A5B" stroke-width="1.8"/><text x="492" y="118" font-size="16" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地壳</text><text x="492" y="140" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">大陆 30~40 km · 海洋数 km（放大绘制）</text><path d="M 380 354 L 441.6 354 L 441.6 178 L 486 178" fill="none" stroke="#A9793F" stroke-width="1.3"/><circle cx="380" cy="354" r="3.2" fill="#fff" stroke="#A9793F" stroke-width="1.8"/><text x="492" y="182" font-size="16" fill="#A9793F" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地幔</text><text x="492" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">深度至 2890 km · 上部有软流层</text><path d="M 324 316 L 416.4 316 L 416.4 242 L 486 242" fill="none" stroke="#B23A2C" stroke-width="1.3"/><circle cx="324" cy="316" r="3.2" fill="#fff" stroke="#B23A2C" stroke-width="1.8"/><text x="492" y="246" font-size="16" fill="#B23A2C" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">外核</text><text x="492" y="268" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">液态铁镍 · 深度 2890~5150 km</text><path d="M 282 278 L 397.5 278 L 397.5 306 L 486 306" fill="none" stroke="#B97213" stroke-width="1.3"/><circle cx="282" cy="278" r="3.2" fill="#fff" stroke="#B97213" stroke-width="1.8"/><text x="492" y="310" font-size="16" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">内核</text><text x="492" y="332" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">固态铁镍 · 半径约 1220 km</text><path d="M 400 396 L 450.6 396 L 450.6 370 L 486 370" fill="none" stroke="#2C8355" stroke-width="1.3"/><circle cx="400" cy="396" r="3.2" fill="#fff" stroke="#2C8355" stroke-width="1.8"/><text x="492" y="374" font-size="16" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="492" y="396" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">地壳 + 地幔顶部 · 厚约 100 km</text><text x="262" y="500" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">圈层半径按真实比例；地震波波速突变处即分界面</text><rect x="752" y="84" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.3"/><rect x="752" y="84" width="7" height="62" rx="3" fill="#2A6BA8"/><text x="772" y="110" font-size="15" fill="#2A6BA8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><text x="772" y="132" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">气体包层 · 保温防辐射</text><rect x="752" y="156" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A8FB8" stroke-width="1.3"/><rect x="752" y="156" width="7" height="62" rx="3" fill="#2A8FB8"/><text x="772" y="182" font-size="15" fill="#2A8FB8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">水圈</text><text x="772" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">海洋约占地表 71%</text><rect x="752" y="228" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#8C7A5B" stroke-width="1.3"/><rect x="752" y="228" width="7" height="62" rx="3" fill="#8C7A5B"/><text x="772" y="254" font-size="15" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="772" y="276" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">坚硬岩石外壳</text><rect x="752" y="300" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><rect x="752" y="300" width="7" height="62" rx="3" fill="#2C8355"/><text x="772" y="326" font-size="15" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">生物圈</text><text x="772" y="348" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">生物及其生存环境</text><rect x="752" y="374" width="228" height="78" rx="12" fill="#FFFCF5" stroke="#B97213" stroke-width="1.3"/><text x="866" y="402" font-size="15" fill="#B97213" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">土壤</text><text x="866" y="426" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">四圈层共同作用的产物</text></svg><div class="cap">地球内部三层结构与四个外部圈层。注意岩石圈≠地壳。</div></div>
+      <div class="figbox"><div class="fig-title">地球的圈层结构</div><svg class="" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker></defs><defs><radialGradient id="e-mantle" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F3C98B"/><stop offset="70%" stop-color="#E0A35C"/><stop offset="100%" stop-color="#C47F3A"/></radialGradient><radialGradient id="e-core" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F6B26B"/><stop offset="65%" stop-color="#E07B39"/><stop offset="100%" stop-color="#B84A24"/></radialGradient><radialGradient id="e-inner" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#FFE3A3"/><stop offset="100%" stop-color="#F2A93B"/></radialGradient><radialGradient id="e-ocean" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#7FB6D9"/><stop offset="70%" stop-color="#3E7FA8"/><stop offset="100%" stop-color="#2A5F86"/></radialGradient></defs><circle cx="262" cy="258" r="212" fill="none" stroke="#2A6BA8" stroke-width="10" opacity=".14"/><circle cx="262" cy="258" r="203" fill="none" stroke="#2A6BA8" stroke-width="2" opacity=".35" stroke-dasharray="3 6"/><circle cx="262" cy="258" r="196" fill="url(#e-ocean)"/><defs><clipPath id="e-globe"><circle cx="262" cy="258" r="196"/></clipPath></defs><g clip-path="url(#e-globe)"><path d="M 150 128 q 34 -26 72 -14 q 30 10 26 34 q -4 22 -30 30 q 14 26 -2 52 q -14 24 -34 44 q -16 18 -30 8 q -12 -10 -4 -34 q 6 -20 -8 -34 q -16 -16 -10 -44 q 4 -24 20 -42 Z" fill="#7FA85C" stroke="#5F8C34" stroke-width="1.6"/><path d="M 330 96 q 44 -14 70 12 q 20 20 6 40 q -16 22 -46 16 q -34 -6 -40 -34 q -4 -24 10 -34 Z" fill="#8FB56B" stroke="#5F8C34" stroke-width="1.6"/><path d="M 96 210 q 60 -18 118 -4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 120 330 q 70 16 128 2" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 300 150 q 52 -12 96 4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/></g><path d="M 262 258 L 458 258 A 196 196 0 0 1 262 454 Z" fill="url(#e-mantle)" stroke="#A9793F" stroke-width="2"/><path d="M 444 258 A 182 182 0 0 1 262 440 L 262 428 A 170 170 0 0 0 432 258 Z" fill="#C94F2E" opacity=".45"/><path d="M 262 258 L 369 258 A 107 107 0 0 1 262 365 Z" fill="url(#e-core)" stroke="#9E3B1E" stroke-width="2"/><path d="M 262 258 L 300 258 A 38 38 0 0 1 262 296 Z" fill="url(#e-inner)" stroke="#B97213" stroke-width="2"/><path d="M 458 258 A 196 196 0 0 1 262 454 L 262 449 A 191 191 0 0 0 453 258 Z" fill="#6B5327"/><path d="M 262 258 L 458 258 M 262 258 L 262 454" stroke="#FFF3D6" stroke-width="1.6" opacity=".8"/><text x="166" y="36" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><path d="M 412 380 L 456.0 380 L 456.0 114 L 486 114" fill="none" stroke="#8C7A5B" stroke-width="1.3"/><circle cx="412" cy="380" r="3.2" fill="#fff" stroke="#8C7A5B" stroke-width="1.8"/><text x="492" y="118" font-size="16" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地壳</text><text x="492" y="140" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">大陆 30~40 km · 海洋数 km（放大绘制）</text><path d="M 380 354 L 441.6 354 L 441.6 178 L 486 178" fill="none" stroke="#A9793F" stroke-width="1.3"/><circle cx="380" cy="354" r="3.2" fill="#fff" stroke="#A9793F" stroke-width="1.8"/><text x="492" y="182" font-size="16" fill="#A9793F" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地幔</text><text x="492" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">深度至 2890 km · 上部有软流层</text><path d="M 324 316 L 416.4 316 L 416.4 242 L 486 242" fill="none" stroke="#B23A2C" stroke-width="1.3"/><circle cx="324" cy="316" r="3.2" fill="#fff" stroke="#B23A2C" stroke-width="1.8"/><text x="492" y="246" font-size="16" fill="#B23A2C" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">外核</text><text x="492" y="268" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">液态铁镍 · 深度 2890~5150 km</text><path d="M 282 278 L 397.5 278 L 397.5 306 L 486 306" fill="none" stroke="#B97213" stroke-width="1.3"/><circle cx="282" cy="278" r="3.2" fill="#fff" stroke="#B97213" stroke-width="1.8"/><text x="492" y="310" font-size="16" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">内核</text><text x="492" y="332" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">固态铁镍 · 半径约 1220 km</text><path d="M 400 396 L 450.6 396 L 450.6 370 L 486 370" fill="none" stroke="#2C8355" stroke-width="1.3"/><circle cx="400" cy="396" r="3.2" fill="#fff" stroke="#2C8355" stroke-width="1.8"/><text x="492" y="374" font-size="16" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="492" y="396" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">地壳 + 地幔顶部 · 厚约 100 km</text><text x="262" y="500" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">圈层半径按真实比例；地震波波速突变处即分界面</text><rect x="752" y="84" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.3"/><rect x="752" y="84" width="7" height="62" rx="3" fill="#2A6BA8"/><text x="772" y="110" font-size="15" fill="#2A6BA8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><text x="772" y="132" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">气体包层 · 保温防辐射</text><rect x="752" y="156" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A8FB8" stroke-width="1.3"/><rect x="752" y="156" width="7" height="62" rx="3" fill="#2A8FB8"/><text x="772" y="182" font-size="15" fill="#2A8FB8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">水圈</text><text x="772" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">海洋约占地表 71%</text><rect x="752" y="228" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#8C7A5B" stroke-width="1.3"/><rect x="752" y="228" width="7" height="62" rx="3" fill="#8C7A5B"/><text x="772" y="254" font-size="15" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="772" y="276" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">坚硬岩石外壳</text><rect x="752" y="300" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><rect x="752" y="300" width="7" height="62" rx="3" fill="#2C8355"/><text x="772" y="326" font-size="15" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">生物圈</text><text x="772" y="348" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">生物及其生存环境</text><rect x="752" y="374" width="228" height="78" rx="12" fill="#FFFCF5" stroke="#B97213" stroke-width="1.3"/><text x="866" y="402" font-size="15" fill="#B97213" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">土壤</text><text x="866" y="426" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">四圈层共同作用的产物</text></svg><div class="cap">地球内部三层结构与四个外部圈层。注意岩石圈≠地壳。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>地球内部分地壳、地幔、地核</li><li>岩石圈＝地壳＋地幔顶部</li><li>土壤是四个圈层共同作用的产物</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>谁在塑造地表：内力与外力</h2><p class="lead">喜马拉雅山上发现海洋生物化石，说明地壳在抬升。地表形态是内力与外力共同作用的结果：内力使地表起伏，外力削高填低。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>地球内部</em>内力作用</h3><p>来自地球内部，表现为地壳运动、火山和地震。岩层受挤压<b>弯曲</b>形成褶皱，断裂<b>错动</b>形成断层，这是山脉和谷地形成的重要原因。</p></div><div class="card blue"><h3><em>太阳能与重力</em>外力作用</h3><p>风化使岩石崩解，流水侵蚀、搬运、堆积，风力搬运沙粒，冰川刨蚀——外力总体使地表趋于<b>平缓</b>，形成三角洲、冲积平原、沙丘等。</p></div><div class="card green"><h3><em>综合</em>两者同时进行</h3><p>内力抬升造山，外力削低填平，二者同时进行、相互对抗。今天的地貌，是它们长期“拉锯”的结果。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>判断下列地貌主要由哪种作用形成：长江三角洲、黄土高原沟壑、喜马拉雅山、风蚀蘑菇。</p></div><div class="tip"><b>证据</b>高山上的海洋化石说明地壳抬升；采石场弯曲的岩层说明岩层曾受挤压；悬崖上的断裂面说明岩层曾错动。</div></div>
-      <div class="figbox"><div class="fig-title">内力与外力</div><svg class="" viewBox="0 0 1010 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker></defs><defs><radialGradient id="l-rock" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#E9D2B0"/><stop offset="100%" stop-color="#C9A24A"/></radialGradient></defs><rect x="10" y="10" width="486" height="450" rx="12" fill="#FFFCFB" stroke="#B23A2C" stroke-width="1.2" opacity="1"/><rect x="514" y="10" width="486" height="450" rx="12" fill="#FBFEFB" stroke="#2C8355" stroke-width="1.2" opacity="1"/><text x="253" y="44" font-size="18" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内力作用 · 来自地球内部</text><text x="757" y="44" font-size="18" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">外力作用 · 太阳能与重力</text><text x="253" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表高低起伏</text><text x="757" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表趋于平缓</text><path d="M 70 118 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#E8C98F" stroke-width="13" stroke-linecap="round"/><path d="M 70 135 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#D9A86C" stroke-width="13" stroke-linecap="round"/><path d="M 70 152 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#B97F45" stroke-width="13" stroke-linecap="round"/><path d="M 34 128 L 62 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/><path d="M 472 128 L 444 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/><text x="253" y="196" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">水平挤压 → 岩层弯曲成褶皱（背斜成山）</text><path d="M 56 232 L 232 232 L 218 254 L 56 254 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 262 L 450 262 L 450 284 L 244 284 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 256 L 232 256 L 218 278 L 56 278 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 286 L 450 286 L 450 308 L 244 308 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 280 L 232 280 L 218 302 L 56 302 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 310 L 450 310 L 450 332 L 244 332 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/><path d="M 244 222 L 216 332" stroke="#B23A2C" stroke-width="3"/><path d="M 150 224 L 150 204" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><path d="M 360 352 L 360 372" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><text x="253" y="404" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">岩层断裂错动 → 断层（裂谷、陡崖）</text><text x="253" y="432" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">火山、地震是地壳运动的激烈表现</text><rect x="556" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 582 186 L 592 128 L 614 108 L 642 120 L 656 186 Z" fill="url(#l-rock)" stroke="#8C7A5B" stroke-width="1.6"/><path d="M 614 108 L 608 140 L 622 158 L 616 186 M 608 140 L 588 152 M 622 158 L 648 146" fill="none" stroke="#6B5327" stroke-width="1.8"/><circle cx="588" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle cx="610" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle cx="634" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle cx="652" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><text x="618" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风化</text><text x="618" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冷热、冰劈使岩石崩解</text><rect x="695" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 713 104 L 745 104 L 757 158 L 769 104 L 801 104 L 801 196 L 713 196 Z" fill="#DCE8C8" stroke="#8CA86B" stroke-width="1.4"/><path d="M 757 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="#2A6BA8" stroke-width="5" stroke-linecap="round"/><path d="M 765 190 q 24 -12 38 -2 q -18 10 -38 2 Z" fill="#EAD9A8" stroke="#C9A24A"/><text x="757" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">流水</text><text x="757" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">上游侵蚀 · 下游堆积</text><rect x="834" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 848 196 q 26 -52 58 -44 q 30 8 40 44 Z" fill="#F0DFB4" stroke="#C9A24A" stroke-width="1.6"/><path d="M 906 152 q 22 10 34 40" fill="none" stroke="#C9A24A" stroke-width="2"/><path d="M 850 116 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path d="M 850 130 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path d="M 850 144 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><circle cx="876" cy="108" r="2.4" fill="#C9A24A"/><circle cx="902" cy="100" r="2.4" fill="#C9A24A"/><circle cx="924" cy="112" r="2.4" fill="#C9A24A"/><text x="896" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风力</text><text x="896" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">搬运沙粒 · 堆积成丘</text><text x="757" y="312" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">长江三角洲是流水堆积，黄土沟壑是流水侵蚀</text><text x="757" y="340" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冰川刨蚀、海浪拍击同样雕塑地表</text><rect x="566" y="368" width="382" height="62" rx="12" fill="#F4FAF2" stroke="#2C8355" stroke-width="1.3"/><text x="757" y="394" font-size="14.5" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内外力同时作用</text><text x="757" y="418" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内力造山，外力削平</text></svg><div class="cap">内力使地表起伏，外力使地表平缓。地震波、化石、岩层弯曲都是地壳变动的证据。</div></div>
+      <div class="figbox"><div class="fig-title">内力与外力</div><svg class="" viewBox="0 0 1010 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker></defs><defs><radialGradient id="l-rock" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#E9D2B0"/><stop offset="100%" stop-color="#C9A24A"/></radialGradient></defs><rect x="10" y="10" width="486" height="450" rx="12" fill="#FFFCFB" stroke="#B23A2C" stroke-width="1.2" opacity="1"/><rect x="514" y="10" width="486" height="450" rx="12" fill="#FBFEFB" stroke="#2C8355" stroke-width="1.2" opacity="1"/><text x="253" y="44" font-size="18" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内力作用 · 来自地球内部</text><text x="757" y="44" font-size="18" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">外力作用 · 太阳能与重力</text><text x="253" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表高低起伏</text><text x="757" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表趋于平缓</text><path d="M 70 118 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#E8C98F" stroke-width="13" stroke-linecap="round"/><path d="M 70 135 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#D9A86C" stroke-width="13" stroke-linecap="round"/><path d="M 70 152 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#B97F45" stroke-width="13" stroke-linecap="round"/><path d="M 34 128 L 62 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/><path d="M 472 128 L 444 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/><text x="253" y="196" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">水平挤压 → 岩层弯曲成褶皱（背斜成山）</text><path d="M 56 232 L 232 232 L 218 254 L 56 254 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 262 L 450 262 L 450 284 L 244 284 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 256 L 232 256 L 218 278 L 56 278 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 286 L 450 286 L 450 308 L 244 308 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 280 L 232 280 L 218 302 L 56 302 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 310 L 450 310 L 450 332 L 244 332 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/><path d="M 244 222 L 216 332" stroke="#B23A2C" stroke-width="3"/><path d="M 150 224 L 150 204" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><path d="M 360 352 L 360 372" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><text x="253" y="404" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">岩层断裂错动 → 断层（裂谷、陡崖）</text><text x="253" y="432" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">火山、地震是地壳运动的激烈表现</text><rect x="556" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 582 186 L 592 128 L 614 108 L 642 120 L 656 186 Z" fill="url(#l-rock)" stroke="#8C7A5B" stroke-width="1.6"/><path d="M 614 108 L 608 140 L 622 158 L 616 186 M 608 140 L 588 152 M 622 158 L 648 146" fill="none" stroke="#6B5327" stroke-width="1.8"/><circle cx="588" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle cx="610" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle cx="634" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle cx="652" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><text x="618" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风化</text><text x="618" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冷热、冰劈使岩石崩解</text><rect x="695" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 713 104 L 745 104 L 757 158 L 769 104 L 801 104 L 801 196 L 713 196 Z" fill="#DCE8C8" stroke="#8CA86B" stroke-width="1.4"/><path d="M 757 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="#2A6BA8" stroke-width="5" stroke-linecap="round"/><path d="M 765 190 q 24 -12 38 -2 q -18 10 -38 2 Z" fill="#EAD9A8" stroke="#C9A24A"/><text x="757" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">流水</text><text x="757" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">上游侵蚀 · 下游堆积</text><rect x="834" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 848 196 q 26 -52 58 -44 q 30 8 40 44 Z" fill="#F0DFB4" stroke="#C9A24A" stroke-width="1.6"/><path d="M 906 152 q 22 10 34 40" fill="none" stroke="#C9A24A" stroke-width="2"/><path d="M 850 116 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path d="M 850 130 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path d="M 850 144 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><circle cx="876" cy="108" r="2.4" fill="#C9A24A"/><circle cx="902" cy="100" r="2.4" fill="#C9A24A"/><circle cx="924" cy="112" r="2.4" fill="#C9A24A"/><text x="896" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风力</text><text x="896" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">搬运沙粒 · 堆积成丘</text><text x="757" y="312" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">长江三角洲是流水堆积，黄土沟壑是流水侵蚀</text><text x="757" y="340" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冰川刨蚀、海浪拍击同样雕塑地表</text><rect x="566" y="368" width="382" height="62" rx="12" fill="#F4FAF2" stroke="#2C8355" stroke-width="1.3"/><text x="757" y="394" font-size="14.5" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内外力同时作用</text><text x="757" y="418" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内力造山，外力削平</text></svg><div class="cap">内力使地表起伏，外力使地表平缓。地震波、化石、岩层弯曲都是地壳变动的证据。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>内力：地壳运动、火山、地震</li><li>外力：风化、流水、风力、冰川</li><li>褶皱、断层是内力作用留下的证据</li></ul></div>
 </section><section class="page">
@@ -306,11 +318,66 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return group;
   }
 
+  var nodeObjs = {};
   function build(g) {
+    nodeObjs = {};
     var root = new THREE.Group();
     var scene = g.json.scenes[g.json.scene || 0];
     (scene.nodes || []).forEach(function (ni) { root.add(node(g, ni)); });
+    root.userData.nodeObjs = nodeObjs;
     return root;
+  }
+
+  /* glTF 动画采样（线性插值；旋转用四元数 slerp） */
+  function animation(g, root, name) {
+    var anims = g.json.animations || [];
+    var anim = null;
+    for (var i = 0; i < anims.length; i++)
+      if (!name || anims[i].name === name) { anim = anims[i]; break; }
+    if (!anim) return null;
+    var objs = root.userData.nodeObjs || {};
+    var tracks = [], duration = 0;
+    anim.channels.forEach(function (ch) {
+      var obj = objs[ch.target.node];
+      if (!obj) return;
+      var smp = anim.samplers[ch.sampler];
+      var times = accessorData(g, smp.input).data;
+      var vals = accessorData(g, smp.output);
+      duration = Math.max(duration, times[times.length - 1]);
+      tracks.push({ obj: obj, path: ch.target.path, times: times,
+                    data: vals.data, n: vals.n });
+    });
+    function sample(tr, t) {
+      var times = tr.times, last = times.length - 1;
+      if (t <= times[0]) return 0;
+      if (t >= times[last]) return last;
+      var lo = 0, hi = last;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1;
+        if (times[mid] <= t) lo = mid; else hi = mid; }
+      return lo;
+    }
+    var qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+    function setTime(t) {
+      t = Math.max(0, Math.min(duration, t));
+      tracks.forEach(function (tr) {
+        var k = sample(tr, t), k2 = Math.min(k + 1, tr.times.length - 1);
+        var span = tr.times[k2] - tr.times[k];
+        var f = span > 0 ? (t - tr.times[k]) / span : 0;
+        var a = k * tr.n, b = k2 * tr.n, d = tr.data;
+        if (tr.path === 'rotation') {
+          qa.set(d[a], d[a + 1], d[a + 2], d[a + 3]);
+          qb.set(d[b], d[b + 1], d[b + 2], d[b + 3]);
+          qa.slerp(qb, f);
+          tr.obj.quaternion.copy(qa);
+        } else {
+          var v = tr.path === 'translation' ? tr.obj.position : tr.obj.scale;
+          v.set(d[a] + (d[b] - d[a]) * f,
+                d[a + 1] + (d[b + 1] - d[a + 1]) * f,
+                d[a + 2] + (d[b + 2] - d[a + 2]) * f);
+        }
+      });
+    }
+    return { duration: duration, setTime: setTime, name: anim.name };
   }
 
   function node(g, ni) {
@@ -318,6 +385,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     if (nd.mesh !== undefined) obj = mesh(g, nd.mesh);
     else obj = new THREE.Group();
     if (nd.name) obj.name = nd.name;
+    nodeObjs[ni] = obj;
     if (nd.translation) obj.position.fromArray(nd.translation);
     if (nd.rotation) obj.quaternion.fromArray(nd.rotation);
     if (nd.scale) obj.scale.fromArray(nd.scale);
@@ -532,7 +600,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return new THREE.Mesh(g, m);
   }
 
-  return { load: load, make: make, atmosphere: atmosphere, clouds: clouds, stars: stars, tail: tail, grid: grid, parseGLB: parseGLB, D2R: D2R, util: {} };
+  return { load: load, make: make, animation: animation, atmosphere: atmosphere, clouds: clouds, stars: stars, tail: tail, grid: grid, parseGLB: parseGLB, D2R: D2R, util: {} };
 })();
 
 </script>
@@ -602,11 +670,257 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     });
   });
   /* 3D */
+
+  /* ---------- 3D 互动面板（分子/天平/桃花/打印机） ---------- */
+  function findNode(root,name){ var hit=null;
+    root.traverse(function(o){ if(!hit && o.name===name) hit=o; }); return hit; }
+  function vpanel(box){
+    var d=document.createElement('div'); d.className='vpanel';
+    ['pointerdown','pointermove','wheel','touchstart'].forEach(function(ev){
+      d.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+    box.appendChild(d); return d;
+  }
+  function vbtn(parent,text,fn){
+    var b=document.createElement('button'); b.textContent=text;
+    b.onclick=function(){ fn(b); }; parent.appendChild(b); return b;
+  }
+  function vrow(parent){ var r=document.createElement('div');
+    r.className='row'; parent.appendChild(r); return r; }
+
+  function moleculeUI(box,root){
+    var bs=findNode(root,'mode_ballstick'), sf=findNode(root,'mode_spacefill');
+    if(!bs||!sf) return;
+    var panel=vpanel(box), row=vrow(panel);
+    var stat=document.createElement('div'); stat.className='stat';
+    function set(mode){
+      bs.visible = mode==='bs'; sf.visible = mode==='sf';
+      b1.classList.toggle('on',mode==='bs'); b2.classList.toggle('on',mode==='sf');
+      stat.innerHTML = mode==='bs'
+        ? '球棍模型看<b>连接关系</b>：水分子键角 104.5°；金色键是中心 Na⁺ 与 6 个 Cl⁻ 的配位。'
+        : '比例模型看<b>真实大小与堆积</b>：Cl⁻ 明显大于 Na⁺，离子相切、交替排列，个数比 1∶1。';
+    }
+    var b1=vbtn(row,'球棍模型',function(){ set('bs'); });
+    var b2=vbtn(row,'比例模型',function(){ set('sf'); });
+    panel.appendChild(stat); set('bs');
+  }
+
+  function balanceUI(box,root){
+    var beam=findNode(root,'横梁组'), lp=findNode(root,'左盘组'),
+        rp=findNode(root,'右盘组'), rider=findNode(root,'游码');
+    if(!beam||!lp||!rp||!rider) return;
+    var defs=[['砝码50g',50],['砝码20g甲',20],['砝码20g乙',20],['砝码10g',10],['砝码5g',5]];
+    var weights=defs.map(function(d){ return {node:findNode(root,d[0]),g:d[1],on:false}; })
+                    .filter(function(w){ return w.node; });
+    var target=52.4, riderG=2.4, angle=0, vel=0;
+    var lp0=lp.position.clone(), rp0=rp.position.clone();
+    var arm=Math.abs(rp0.x-beam.position.x);
+    var panel=vpanel(box);
+    var row=vrow(panel);
+    var label=document.createElement('span'); label.textContent='砝码(g)：'; row.appendChild(label);
+    var btns=weights.map(function(w){
+      return vbtn(row,String(w.g),function(b){
+        w.on=!w.on; w.node.visible=w.on; b.classList.toggle('on',w.on); update(); });
+    });
+    var row2=vrow(panel);
+    var rl=document.createElement('span'); rl.textContent='游码'; row2.appendChild(rl);
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='5'; slider.step='0.1'; slider.value='2.4';
+    row2.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat'; panel.appendChild(stat);
+    var row3=vrow(panel);
+    vbtn(row3,'换一个物体',function(){
+      target=Math.round((8+Math.random()*72)*10)/10;
+      weights.forEach(function(w,i){ w.on=false; w.node.visible=false;
+        btns[i].classList.remove('on'); });
+      riderG=0; slider.value='0'; update();
+    });
+    function rightMass(){
+      return weights.reduce(function(a,w){ return a+(w.on?w.g:0); },0)+riderG;
+    }
+    function update(){
+      riderG=parseFloat(slider.value);
+      rider.position.x=0.12*(riderG-2.4);
+      var m=rightMass(), diff=m-target;
+      var state=Math.abs(diff)<0.05 ? '<span class="ok">平衡 ✓ 读数就是物体质量</span>'
+        : (diff>0 ? '右盘偏重（指针偏左）' : '右盘偏轻（指针偏右）');
+      stat.innerHTML='读数 = 砝码 + 游码 = <b>'+m.toFixed(1)+' g</b>（游码 '+riderG.toFixed(1)+' g）<br>'+state;
+    }
+    slider.addEventListener('input',update);
+    weights.forEach(function(w,i){
+      w.on = w.g===50; w.node.visible=w.on; btns[i].classList.toggle('on',w.on); });
+    update();
+    (function anim(){
+      requestAnimationFrame(anim);
+      var diff=rightMass()-target;
+      var want=Math.max(-0.085,Math.min(0.085,diff*0.007));
+      vel += (want-angle)*0.045 - vel*0.10;   /* 阻尼摆动 */
+      angle += vel;
+      beam.rotation.z=-angle;
+      var dy=Math.sin(angle)*arm, dx=(1-Math.cos(angle))*arm;
+      rp.position.set(rp0.x-dx, rp0.y-dy, rp0.z);
+      lp.position.set(lp0.x+dx, lp0.y+dy, lp0.z);
+    })();
+  }
+
+  function flowerUI(box,root,api){
+    var info={'花瓣':'<b>花瓣</b>：5 枚，颜色鲜艳，吸引昆虫来传粉。',
+      '萼片':'<b>萼片</b>：5 枚绿色，保护未开放的花蕾。',
+      '雄蕊':'<b>雄蕊</b>：花药里有花粉，花丝支撑花药。',
+      '雌蕊':'<b>雌蕊</b>：柱头接受花粉，花柱连接子房；子房内有胚珠，受精后子房→果实、胚珠→种子。',
+      '花托':'<b>花托</b>：连接花柄，支撑整朵花。'};
+    var groups={}; Object.keys(info).forEach(function(k){ groups[k]=findNode(root,k); });
+    if(!groups['花瓣']) return;
+    var base={};
+    Object.keys(groups).forEach(function(k){ var g=groups[k]; if(!g) return;
+      base[k]={g:g.position.clone(),kids:g.children.map(function(c){ return c.position.clone(); })}; });
+    var panel=vpanel(box);
+    var row=vrow(panel);
+    var dl=document.createElement('span'); dl.textContent='分解视图'; row.appendChild(dl);
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='100'; slider.value='0';
+    row.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat';
+    stat.innerHTML='点选花的部位看说明，或拖动分解视图。';
+    var row2=vrow(panel);
+    var pollenBtn=vbtn(row2,'传粉演示',function(){ pollinate(); });
+    panel.appendChild(stat);
+    function explode(f){
+      ['花瓣','萼片'].forEach(function(k){ var g=groups[k]; if(!g) return;
+        g.children.forEach(function(c,i){ var b=base[k].kids[i];
+          var len=Math.hypot(b.x,b.z)||1;
+          c.position.set(b.x+b.x/len*0.34*f,
+                         b.y+(k==='花瓣'?0.30:-0.20)*f,
+                         b.z+b.z/len*0.34*f); }); });
+      if(groups['雄蕊']) groups['雄蕊'].position.y=base['雄蕊'].g.y+0.20*f;
+      if(groups['雌蕊']) groups['雌蕊'].position.y=base['雌蕊'].g.y+0.46*f;
+      if(groups['花托']) groups['花托'].position.y=base['花托'].g.y-0.30*f;
+    }
+    slider.addEventListener('input',function(){ explode(slider.value/100); });
+    /* 点选部位高亮 */
+    var selected=null;
+    function highlight(name){
+      Object.keys(groups).forEach(function(k){ var g=groups[k]; if(!g) return;
+        g.traverse(function(o){ if(o.isMesh){
+          if(!o.userData._mat){ o.material=o.material.clone(); o.userData._mat=1; }
+          if(o.material.emissive) o.material.emissive.setHex(k===name?0x7A3A10:0x000000);
+        }}); });
+      selected=name;
+      if(name) stat.innerHTML=info[name];
+    }
+    var downPos=null;
+    api.renderer.domElement.addEventListener('pointerdown',function(e){
+      downPos=[e.clientX,e.clientY]; });
+    api.renderer.domElement.addEventListener('pointerup',function(e){
+      if(!downPos) return;
+      var moved=Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1]); downPos=null;
+      if(moved>6) return;
+      var r=api.renderer.domElement.getBoundingClientRect();
+      var ray=new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(
+        ((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1), api.camera);
+      var hits=ray.intersectObject(root,true);
+      if(!hits.length){ highlight(null); return; }
+      var o=hits[0].object;
+      while(o && !info[o.name]) o=o.parent;
+      highlight(o?o.name:null);
+    });
+    /* 传粉：花粉粒从花药飞向柱头，随后花粉管沿花柱生长 */
+    var pollen=null, tube=null, animating=false;
+    function pollinate(){
+      if(animating) return; animating=true;
+      slider.value='0'; explode(0); highlight('雌蕊');
+      root.updateMatrixWorld(true);
+      var stigma=findNode(root,'雌蕊-柱头'), ovary=findNode(root,'雌蕊-胚珠1');
+      var sPos=new THREE.Vector3(), oPos=new THREE.Vector3();
+      if(stigma) stigma.getWorldPosition(sPos);
+      if(ovary) ovary.getWorldPosition(oPos);
+      var N=70, pos=new Float32Array(N*3), starts=[];
+      for(var i=0;i<N;i++){
+        var a=Math.random()*Math.PI*2, rr=0.20+Math.random()*0.16;
+        starts.push(new THREE.Vector3(Math.cos(a)*rr, sPos.y-0.34+Math.random()*0.10,
+                                      Math.sin(a)*rr));
+      }
+      if(pollen) api.scene.remove(pollen);
+      var geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      pollen=new THREE.Points(geo,new THREE.PointsMaterial(
+        {color:0xF2A93B,size:0.045,transparent:true,opacity:0.95}));
+      api.scene.add(pollen);
+      if(tube) api.scene.remove(tube);
+      var tGeo=new THREE.BufferGeometry().setFromPoints([sPos,oPos]);
+      tube=new THREE.Line(tGeo,new THREE.LineBasicMaterial({color:0x2C8355}));
+      tube.geometry.setDrawRange(0,0); api.scene.add(tube);
+      var t0=performance.now();
+      stat.innerHTML='<b>传粉</b>：昆虫把花粉带到柱头上…';
+      (function step(now){
+        var t=(now-t0)/4200;
+        if(t<0.55){
+          var f=t/0.55, e=f*f*(3-2*f);
+          for(var i=0;i<N;i++){
+            var p=starts[i].clone().lerp(sPos,e);
+            p.y+=Math.sin(e*Math.PI)*0.16;
+            pos.set([p.x,p.y,p.z],i*3);
+          }
+          geo.attributes.position.needsUpdate=true;
+          requestAnimationFrame(step);
+        } else if(t<1){
+          stat.innerHTML='<b>受精</b>：花粉萌发花粉管，精子沿花柱进入胚珠…';
+          tube.geometry.setDrawRange(0,2);
+          pollen.material.opacity=Math.max(0,0.95-(t-0.55)*2.2);
+          requestAnimationFrame(step);
+        } else {
+          stat.innerHTML='<b>传粉受精完成</b>：此后子房发育成果实，胚珠发育成种子。';
+          animating=false;
+        }
+      })(t0);
+    }
+  }
+
+  function printerUI(box,root,g){
+    if(!B3D.animation) return;
+    var anim=B3D.animation(g,root,'逐层打印');
+    if(!anim) return;
+    var panel=vpanel(box), row=vrow(panel);
+    var playing=false, t=anim.duration, last=0;
+    var playBtn=vbtn(row,'▶ 逐层打印',function(){
+      if(!playing && t>=anim.duration-0.001) t=0;
+      playing=!playing;
+      playBtn.textContent=playing?'⏸ 暂停':'▶ 逐层打印';
+      last=performance.now();
+      if(playing) requestAnimationFrame(step);
+    });
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='1000'; slider.value='1000';
+    row.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat'; panel.appendChild(stat);
+    function show(){
+      anim.setTime(t);
+      slider.value=String(Math.round(t/anim.duration*1000));
+      var layer=Math.min(26,Math.max(0,Math.ceil(t/anim.duration*26)));
+      stat.innerHTML='打印进度 <b>'+Math.round(t/anim.duration*100)+'%</b> · 第 '+layer+' / 26 层'
+        +(t>=anim.duration-0.001?' · <span class="ok">打印完成</span>':'');
+    }
+    function step(now){
+      if(!playing) return;
+      t+=(now-last)/1000*(anim.duration/14); last=now;   /* 全程约 14 秒 */
+      if(t>=anim.duration){ t=anim.duration; playing=false;
+        playBtn.textContent='▶ 逐层打印'; }
+      show();
+      if(playing) requestAnimationFrame(step);
+    }
+    slider.addEventListener('input',function(){
+      playing=false; playBtn.textContent='▶ 逐层打印';
+      t=slider.value/1000*anim.duration; show();
+    });
+    show();
+  }
+
   function initViewer(box){
     var key=box.dataset.model, data=window.B3D_ASSETS&&window.B3D_ASSETS[key];
     if(!data||!window.B3D){box.innerHTML='<div style="padding:30px;color:#8397A1">3D 资源未加载</div>';return;}
-    B3D.load(data,function(root){
-      var api=B3D.make(box,{autoRotate:true,exposure:1.0,fov:34});
+    B3D.load(data,function(root,g){
+      var api=B3D.make(box,{autoRotate:(key==='molecule'||key==='terrain'),
+                            exposure:1.0,fov:34});
       api.add(root);
       root.updateMatrixWorld(true);
       var box3=new THREE.Box3().setFromObject(root), size=new THREE.Vector3(), ctr=new THREE.Vector3();
@@ -616,6 +930,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       api.view({dist:maxd*2.05,phi:1.25,theta:0.6});
       var hint=document.createElement('div'); hint.className='hint'; hint.textContent='拖动旋转 · 滚轮缩放';
       box.appendChild(hint);
+      if(key==='molecule') moleculeUI(box,root);
+      else if(key==='balance'){ api.view({dist:maxd*2.05,phi:1.22,theta:0.35}); balanceUI(box,root); }
+      else if(key==='flower') flowerUI(box,root,api);
+      else if(key==='printer') printerUI(box,root,g);
       window['_v_'+box.id]=api;
       setTimeout(function(){api.resize();},80);
     });

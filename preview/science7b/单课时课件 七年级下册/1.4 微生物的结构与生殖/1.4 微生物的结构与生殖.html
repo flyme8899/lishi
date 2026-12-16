@@ -93,6 +93,18 @@ body.hide-kp .kps{display:none;}
   background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
 .viewer canvas{display:block;width:100%;height:100%;}
 .viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
+  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;}
+.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
+.viewer .vpanel .stat{font-size:13px;line-height:1.55;}
+.viewer .vpanel .stat b{color:#0E6E7E;}
+.viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
@@ -168,7 +180,7 @@ body.hide-kp .kps{display:none;}
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>一个细胞也是一个个体</h2><p class="lead">草履虫、衣藻、变形虫都由单个细胞构成，却能完成运动、摄食、呼吸、排泄和生殖等全部生命活动。它们说明：细胞是生命活动的基本单位。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>单细胞动物</em>草履虫</h3><p>身体表面布满<b>纤毛</b>，靠纤毛摆动旋转前进；<b>口沟</b>处的纤毛把食物送入口中，形成<b>食物泡</b>消化；<b>伸缩泡</b>排出多余水分，<b>大核</b>控制代谢。</p></div><div class="card green"><h3><em>单细胞植物</em>衣藻</h3><p>有细胞壁、<b>叶绿体</b>，能进行光合作用；前端有<b>鞭毛</b>可游动，<b>眼点</b>能感光，靠光“找”到合适的位置。</p></div><div class="card blue"><h3><em>关系</em>单细胞生物与人类</h3><p>酵母菌用于发面、酿酒；草履虫能吞食细菌、净化污水；但疟原虫、痢疾内变形虫等会致病，赤潮中的单细胞藻类还会破坏水质。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>画一个草履虫简图，标出纤毛、口沟、食物泡、伸缩泡，并说明各部分的作用。</p></div><div class="tip"><b>比较</b>草履虫是动物（无细胞壁、无叶绿体），衣藻是植物（有细胞壁、有叶绿体）；两者都没有组织、器官的分化。</div></div>
-      <div class="figbox"><div class="fig-title">两种单细胞生物</div><svg class="" viewBox="0 0 1000 506" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker><marker id="ah-C4667E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C4667E"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-0E6E7E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E6E7E"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><radialGradient id="pr-para" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#F0FAF8" stop-opacity="1"/><stop offset="1" stop-color="#CDE9E2" stop-opacity="1"/></radialGradient><radialGradient id="pr-chlamy" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#F2FAEC" stop-opacity="1"/><stop offset="1" stop-color="#D8EFC8" stop-opacity="1"/></radialGradient><linearGradient id="pr-chloro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8D68F" stop-opacity="1"/><stop offset="1" stop-color="#5F9E4E" stop-opacity="1"/></linearGradient></defs><path d="M 114 200 C 112 134 192 114 268 122 C 358 132 420 174 412 220 C 402 270 324 306 244 304 C 166 302 116 262 114 200 Z" fill="url(#pr-para)" stroke="#0E6E7E" stroke-width="2.6"/><path d="M 414 218 q 9 -2 15 0" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 413 227 q 9 -1 15 1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 411 236 q 9 -1 15 2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 407 245 q 9 -0 15 3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 402 254 q 8 1 14 4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 396 262 q 8 1 14 5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 388 270 q 8 2 13 6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 379 278 q 8 2 13 7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 369 284 q 7 3 12 8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 358 291 q 7 3 11 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 346 296 q 6 3 10 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 334 301 q 6 4 9 10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 320 305 q 5 4 8 10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 306 308 q 4 4 7 11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 190 301 q -1 4 -1 10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 178 296 q -1 3 -2 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 166 291 q -2 3 -3 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 155 284 q -2 3 -4 8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 145 278 q -3 2 -5 7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 136 270 q -3 2 -5 6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 128 262 q -3 1 -6 5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 122 254 q -4 1 -6 4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 117 245 q -4 -0 -7 3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 113 236 q -4 -1 -7 2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 111 227 q -4 -1 -7 1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 110 218 q -4 -2 -7 0" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 111 209 q -4 -3 -7 -1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 113 200 q -4 -3 -7 -2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 117 191 q -4 -4 -7 -3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 122 182 q -4 -5 -6 -4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 128 174 q -3 -5 -6 -5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 136 166 q -3 -6 -5 -6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 145 158 q -3 -6 -5 -7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 155 152 q -2 -7 -4 -8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 166 145 q -2 -7 -3 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 178 140 q -1 -7 -2 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 190 135 q -1 -8 -1 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 204 131 q -0 -8 -0 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 218 128 q 0 -8 1 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 232 126 q 1 -8 2 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 247 124 q 2 -9 3 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 262 124 q 2 -9 4 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 277 124 q 3 -9 5 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 292 126 q 4 -8 6 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 306 128 q 4 -8 7 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 320 131 q 5 -8 8 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 334 135 q 6 -8 9 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 346 140 q 6 -7 10 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 358 145 q 7 -7 11 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 369 152 q 7 -7 12 -8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 379 158 q 8 -6 13 -7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 388 166 q 8 -6 13 -6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 396 174 q 8 -5 14 -5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 402 182 q 8 -5 14 -4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 407 191 q 9 -4 15 -3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 411 200 q 9 -3 15 -2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 413 209 q 9 -3 15 -1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 124 176 Q 262 160 402 183" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 194 Q 262 184 402 198" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 211 Q 262 208 402 212" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 230 Q 262 234 402 228" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 248 Q 262 260 402 243" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 266 Q 262 284 402 258" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 158 258 C 202 244 240 234 276 232 C 244 248 208 266 170 280 C 158 274 154 266 158 258 Z" fill="#D8EEE9" stroke="#0E6E7E" stroke-width="1.7"/><path d="M 174 270 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 189 265 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 204 260 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 219 255 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 234 250 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 249 245 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 264 240 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><circle cx="276" cy="238" r="9" fill="#BFE3DA" stroke="#0E6E7E" stroke-width="1.5"/><path d="M 214 182 C 246 164 284 178 282 204 C 280 226 250 232 226 220 C 234 212 234 202 224 194 C 216 188 208 188 214 182 Z" fill="#D9D0F2" stroke="#5B4F9E" stroke-width="1.8"/><circle cx="292" cy="192" r="10" fill="#EFEAF9" stroke="#5B4F9E" stroke-width="1.6"/><circle cx="292" cy="192" r="3.4" fill="#5B4F9E"/><path d="M 158 166 L 183 174" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 163 191" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 139 183" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 133 158" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 153 141" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 177 149" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><circle cx="158" cy="166" r="13" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.8"/><circle cx="158" cy="166" r="5" fill="#DCEBF7"/><path d="M 366 262 L 391 270" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 371 287" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 347 279" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 341 254" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 361 237" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 385 245" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><circle cx="366" cy="262" r="13" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.8"/><circle cx="366" cy="262" r="5" fill="#DCEBF7"/><circle cx="320" cy="166" r="17" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="315" cy="163" r="2.6" fill="#B97213" opacity=".75"/><circle cx="324" cy="168" r="2.6" fill="#B97213" opacity=".75"/><circle cx="319" cy="172" r="2.6" fill="#B97213" opacity=".75"/><circle cx="358" cy="204" r="14" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="353" cy="201" r="2.6" fill="#B97213" opacity=".75"/><circle cx="362" cy="206" r="2.6" fill="#B97213" opacity=".75"/><circle cx="357" cy="210" r="2.6" fill="#B97213" opacity=".75"/><circle cx="328" cy="248" r="12" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="323" cy="245" r="2.6" fill="#B97213" opacity=".75"/><circle cx="332" cy="250" r="2.6" fill="#B97213" opacity=".75"/><circle cx="327" cy="254" r="2.6" fill="#B97213" opacity=".75"/><circle cx="260" cy="274" r="15" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="255" cy="271" r="2.6" fill="#B97213" opacity=".75"/><circle cx="264" cy="276" r="2.6" fill="#B97213" opacity=".75"/><circle cx="259" cy="280" r="2.6" fill="#B97213" opacity=".75"/><circle cx="190" cy="212" r="12" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="185" cy="209" r="2.6" fill="#B97213" opacity=".75"/><circle cx="194" cy="214" r="2.6" fill="#B97213" opacity=".75"/><circle cx="189" cy="218" r="2.6" fill="#B97213" opacity=".75"/><path d="M 112 178 L 110 178 L 110 99" fill="none" stroke="#0E6E7E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="112" cy="178" r="3.4" fill="#0E6E7E" stroke="#FFFFFF" stroke-width="1.2"/><text x="96" y="104" font-size="15.5" fill="#0E6E7E" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">纤毛</text><text x="96" y="124" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">摆动旋转前进</text><path d="M 158 166 L 110 166 L 110 163" fill="none" stroke="#2A6BA8" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="158" cy="166" r="3.4" fill="#2A6BA8" stroke="#FFFFFF" stroke-width="1.2"/><text x="96" y="168" font-size="15.5" fill="#2A6BA8" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">伸缩泡</text><text x="96" y="188" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">排多余水分</text><path d="M 242 196 L 408 196 L 408 87" fill="none" stroke="#5B4F9E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="242" cy="196" r="3.4" fill="#5B4F9E" stroke="#FFFFFF" stroke-width="1.2"/><text x="422" y="92" font-size="15.5" fill="#5B4F9E" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">大核</text><text x="422" y="112" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">控制代谢</text><path d="M 292 192 L 408 192 L 408 143" fill="none" stroke="#5B4F9E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="292" cy="192" r="3.4" fill="#5B4F9E" stroke="#FFFFFF" stroke-width="1.2"/><text x="422" y="148" font-size="15.5" fill="#5B4F9E" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">小核</text><text x="422" y="168" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">与生殖有关</text><path d="M 320 166 L 408 166 L 408 199" fill="none" stroke="#B97213" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="320" cy="166" r="3.4" fill="#B97213" stroke="#FFFFFF" stroke-width="1.2"/><text x="422" y="204" font-size="15.5" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">食物泡</text><text x="422" y="224" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">消化食物</text><path d="M 200 262 L 106 262 L 106 351" fill="none" stroke="#B97213" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="200" cy="262" r="3.4" fill="#B97213" stroke="#FFFFFF" stroke-width="1.2"/><text x="120" y="356" font-size="15.5" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">口沟</text><text x="120" y="376" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">食物由此进入</text><text x="262" y="424" font-size="17" fill="#0E6E7E" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">草履虫（单细胞动物）</text><text x="262" y="450" font-size="13" fill="#5C7280" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">一个细胞完成运动、摄食、呼吸、排泄、生殖</text><path d="M 734 124 C 698 82 658 74 624 92" fill="none" stroke="#2C8355" stroke-width="3.2" stroke-linecap="round"/><path d="M 750 124 C 786 82 826 74 860 92" fill="none" stroke="#2C8355" stroke-width="3.2" stroke-linecap="round"/><path d="M 742 120 C 804 128 830 180 826 246 C 822 314 786 348 742 348 C 698 348 662 314 658 246 C 654 180 680 128 742 120 Z" fill="url(#pr-chlamy)" stroke="#2C8355" stroke-width="2.6"/><path d="M 732 120 q 10 -10 20 0" fill="none" stroke="#2C8355" stroke-width="2.4"/><path d="M 676 186 C 672 266 702 328 742 332 C 782 328 812 266 808 186 C 788 230 778 258 742 266 C 706 258 696 230 676 186 Z" fill="url(#pr-chloro)" stroke="#4E7D3A" stroke-width="1.8" opacity=".92"/><path d="M 685 230 Q 742 280 799 230" fill="none" stroke="#3E6B2E" stroke-width="1.2" opacity=".45"/><path d="M 690 247 Q 742 295 794 247" fill="none" stroke="#3E6B2E" stroke-width="1.2" opacity=".45"/><path d="M 695 264 Q 742 310 789 264" fill="none" stroke="#3E6B2E" stroke-width="1.2" opacity=".45"/><circle cx="742" cy="310" r="15" fill="#EAF6E3" stroke="#4E7D3A" stroke-width="1.6"/><circle cx="742" cy="310" r="6" fill="#BFDCA0"/><circle cx="742" cy="210" r="21" fill="#EFEAF9" stroke="#5B4F9E" stroke-width="1.8"/><circle cx="742" cy="210" r="7" fill="#5B4F9E"/><circle cx="718" cy="144" r="7.5" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.6"/><circle cx="766" cy="144" r="7.5" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.6"/><ellipse cx="690" cy="174" rx="13" ry="8" fill="#E86A4E" stroke="#C23B22" stroke-width="1.6" transform="rotate(-32 690 174)"/><path d="M 834 84 L 862 84 L 862 61" fill="none" stroke="#2C8355" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="834" cy="84" r="3.4" fill="#2C8355" stroke="#FFFFFF" stroke-width="1.2"/><text x="876" y="66" font-size="15.5" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">鞭毛</text><text x="876" y="86" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">两根，划水游动</text><path d="M 690 174 L 654 174 L 654 113" fill="none" stroke="#C23B22" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="690" cy="174" r="3.4" fill="#C23B22" stroke="#FFFFFF" stroke-width="1.2"/><text x="640" y="118" font-size="15.5" fill="#C23B22" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">眼点</text><text x="640" y="138" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">感光</text><path d="M 742 210 L 862 210 L 862 171" fill="none" stroke="#5B4F9E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="742" cy="210" r="3.4" fill="#5B4F9E" stroke="#FFFFFF" stroke-width="1.2"/><text x="876" y="176" font-size="15.5" fill="#5B4F9E" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">细胞核</text><path d="M 800 284 L 862 284 L 862 247" fill="none" stroke="#4E7D3A" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="800" cy="284" r="3.4" fill="#4E7D3A" stroke="#FFFFFF" stroke-width="1.2"/><text x="876" y="252" font-size="15.5" fill="#4E7D3A" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">叶绿体</text><text x="876" y="272" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">杯状，光合作用</text><path d="M 662 294 L 654 294 L 654 325" fill="none" stroke="#5C7280" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="662" cy="294" r="3.4" fill="#5C7280" stroke="#FFFFFF" stroke-width="1.2"/><text x="640" y="330" font-size="15.5" fill="#5C7280" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">细胞壁</text><text x="640" y="350" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">与草履虫的区别</text><text x="742" y="424" font-size="17" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">衣藻（单细胞植物）</text><text x="742" y="450" font-size="13" fill="#5C7280" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">有细胞壁和叶绿体，能光合作用，靠鞭毛游动</text><text x="500" y="486" font-size="13.5" fill="#7E939E" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">单细胞生物：一个细胞就能完成全部生命活动</text></svg><div class="cap">草履虫与衣藻的结构。一个细胞就具备完整的生活能力。</div></div>
+      <div class="figbox"><div class="fig-title">两种单细胞生物</div><svg class="" viewBox="0 0 1000 506" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-0E6E7E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E6E7E"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker><marker id="ah-C4667E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#C4667E"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><radialGradient id="pr-para" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#F0FAF8" stop-opacity="1"/><stop offset="1" stop-color="#CDE9E2" stop-opacity="1"/></radialGradient><radialGradient id="pr-chlamy" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#F2FAEC" stop-opacity="1"/><stop offset="1" stop-color="#D8EFC8" stop-opacity="1"/></radialGradient><linearGradient id="pr-chloro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8D68F" stop-opacity="1"/><stop offset="1" stop-color="#5F9E4E" stop-opacity="1"/></linearGradient></defs><path d="M 114 200 C 112 134 192 114 268 122 C 358 132 420 174 412 220 C 402 270 324 306 244 304 C 166 302 116 262 114 200 Z" fill="url(#pr-para)" stroke="#0E6E7E" stroke-width="2.6"/><path d="M 414 218 q 9 -2 15 0" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 413 227 q 9 -1 15 1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 411 236 q 9 -1 15 2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 407 245 q 9 -0 15 3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 402 254 q 8 1 14 4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 396 262 q 8 1 14 5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 388 270 q 8 2 13 6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 379 278 q 8 2 13 7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 369 284 q 7 3 12 8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 358 291 q 7 3 11 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 346 296 q 6 3 10 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 334 301 q 6 4 9 10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 320 305 q 5 4 8 10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 306 308 q 4 4 7 11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 190 301 q -1 4 -1 10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 178 296 q -1 3 -2 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 166 291 q -2 3 -3 9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 155 284 q -2 3 -4 8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 145 278 q -3 2 -5 7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 136 270 q -3 2 -5 6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 128 262 q -3 1 -6 5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 122 254 q -4 1 -6 4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 117 245 q -4 -0 -7 3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 113 236 q -4 -1 -7 2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 111 227 q -4 -1 -7 1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 110 218 q -4 -2 -7 0" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 111 209 q -4 -3 -7 -1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 113 200 q -4 -3 -7 -2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 117 191 q -4 -4 -7 -3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 122 182 q -4 -5 -6 -4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 128 174 q -3 -5 -6 -5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 136 166 q -3 -6 -5 -6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 145 158 q -3 -6 -5 -7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 155 152 q -2 -7 -4 -8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 166 145 q -2 -7 -3 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 178 140 q -1 -7 -2 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 190 135 q -1 -8 -1 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 204 131 q -0 -8 -0 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 218 128 q 0 -8 1 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 232 126 q 1 -8 2 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 247 124 q 2 -9 3 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 262 124 q 2 -9 4 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 277 124 q 3 -9 5 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 292 126 q 4 -8 6 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 306 128 q 4 -8 7 -11" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 320 131 q 5 -8 8 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 334 135 q 6 -8 9 -10" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 346 140 q 6 -7 10 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 358 145 q 7 -7 11 -9" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 369 152 q 7 -7 12 -8" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 379 158 q 8 -6 13 -7" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 388 166 q 8 -6 13 -6" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 396 174 q 8 -5 14 -5" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 402 182 q 8 -5 14 -4" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 407 191 q 9 -4 15 -3" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 411 200 q 9 -3 15 -2" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 413 209 q 9 -3 15 -1" fill="none" stroke="#0E6E7E" stroke-width="1.4" opacity=".6"/><path d="M 124 176 Q 262 160 402 183" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 194 Q 262 184 402 198" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 211 Q 262 208 402 212" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 230 Q 262 234 402 228" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 248 Q 262 260 402 243" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 124 266 Q 262 284 402 258" fill="none" stroke="#0E6E7E" stroke-width="1.1" opacity=".28"/><path d="M 158 258 C 202 244 240 234 276 232 C 244 248 208 266 170 280 C 158 274 154 266 158 258 Z" fill="#D8EEE9" stroke="#0E6E7E" stroke-width="1.7"/><path d="M 174 270 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 189 265 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 204 260 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 219 255 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 234 250 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 249 245 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><path d="M 264 240 q 3 -9 8 -12" fill="none" stroke="#0E6E7E" stroke-width="1.3" opacity=".7"/><circle cx="276" cy="238" r="9" fill="#BFE3DA" stroke="#0E6E7E" stroke-width="1.5"/><path d="M 214 182 C 246 164 284 178 282 204 C 280 226 250 232 226 220 C 234 212 234 202 224 194 C 216 188 208 188 214 182 Z" fill="#D9D0F2" stroke="#5B4F9E" stroke-width="1.8"/><circle cx="292" cy="192" r="10" fill="#EFEAF9" stroke="#5B4F9E" stroke-width="1.6"/><circle cx="292" cy="192" r="3.4" fill="#5B4F9E"/><path d="M 158 166 L 183 174" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 163 191" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 139 183" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 133 158" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 153 141" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 158 166 L 177 149" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><circle cx="158" cy="166" r="13" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.8"/><circle cx="158" cy="166" r="5" fill="#DCEBF7"/><path d="M 366 262 L 391 270" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 371 287" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 347 279" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 341 254" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 361 237" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><path d="M 366 262 L 385 245" stroke="#2A6BA8" stroke-width="3.4" stroke-linecap="round" opacity=".55"/><circle cx="366" cy="262" r="13" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.8"/><circle cx="366" cy="262" r="5" fill="#DCEBF7"/><circle cx="320" cy="166" r="17" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="315" cy="163" r="2.6" fill="#B97213" opacity=".75"/><circle cx="324" cy="168" r="2.6" fill="#B97213" opacity=".75"/><circle cx="319" cy="172" r="2.6" fill="#B97213" opacity=".75"/><circle cx="358" cy="204" r="14" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="353" cy="201" r="2.6" fill="#B97213" opacity=".75"/><circle cx="362" cy="206" r="2.6" fill="#B97213" opacity=".75"/><circle cx="357" cy="210" r="2.6" fill="#B97213" opacity=".75"/><circle cx="328" cy="248" r="12" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="323" cy="245" r="2.6" fill="#B97213" opacity=".75"/><circle cx="332" cy="250" r="2.6" fill="#B97213" opacity=".75"/><circle cx="327" cy="254" r="2.6" fill="#B97213" opacity=".75"/><circle cx="260" cy="274" r="15" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="255" cy="271" r="2.6" fill="#B97213" opacity=".75"/><circle cx="264" cy="276" r="2.6" fill="#B97213" opacity=".75"/><circle cx="259" cy="280" r="2.6" fill="#B97213" opacity=".75"/><circle cx="190" cy="212" r="12" fill="#FDF3DF" stroke="#B97213" stroke-width="1.6"/><circle cx="185" cy="209" r="2.6" fill="#B97213" opacity=".75"/><circle cx="194" cy="214" r="2.6" fill="#B97213" opacity=".75"/><circle cx="189" cy="218" r="2.6" fill="#B97213" opacity=".75"/><path d="M 112 178 L 110 178 L 110 99" fill="none" stroke="#0E6E7E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="112" cy="178" r="3.4" fill="#0E6E7E" stroke="#FFFFFF" stroke-width="1.2"/><text x="96" y="104" font-size="15.5" fill="#0E6E7E" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">纤毛</text><text x="96" y="124" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">摆动旋转前进</text><path d="M 158 166 L 110 166 L 110 163" fill="none" stroke="#2A6BA8" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="158" cy="166" r="3.4" fill="#2A6BA8" stroke="#FFFFFF" stroke-width="1.2"/><text x="96" y="168" font-size="15.5" fill="#2A6BA8" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">伸缩泡</text><text x="96" y="188" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">排多余水分</text><path d="M 242 196 L 408 196 L 408 87" fill="none" stroke="#5B4F9E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="242" cy="196" r="3.4" fill="#5B4F9E" stroke="#FFFFFF" stroke-width="1.2"/><text x="422" y="92" font-size="15.5" fill="#5B4F9E" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">大核</text><text x="422" y="112" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">控制代谢</text><path d="M 292 192 L 408 192 L 408 143" fill="none" stroke="#5B4F9E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="292" cy="192" r="3.4" fill="#5B4F9E" stroke="#FFFFFF" stroke-width="1.2"/><text x="422" y="148" font-size="15.5" fill="#5B4F9E" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">小核</text><text x="422" y="168" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">与生殖有关</text><path d="M 320 166 L 408 166 L 408 199" fill="none" stroke="#B97213" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="320" cy="166" r="3.4" fill="#B97213" stroke="#FFFFFF" stroke-width="1.2"/><text x="422" y="204" font-size="15.5" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">食物泡</text><text x="422" y="224" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">消化食物</text><path d="M 200 262 L 106 262 L 106 351" fill="none" stroke="#B97213" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="200" cy="262" r="3.4" fill="#B97213" stroke="#FFFFFF" stroke-width="1.2"/><text x="120" y="356" font-size="15.5" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">口沟</text><text x="120" y="376" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">食物由此进入</text><text x="262" y="424" font-size="17" fill="#0E6E7E" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">草履虫（单细胞动物）</text><text x="262" y="450" font-size="13" fill="#5C7280" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">一个细胞完成运动、摄食、呼吸、排泄、生殖</text><path d="M 734 124 C 698 82 658 74 624 92" fill="none" stroke="#2C8355" stroke-width="3.2" stroke-linecap="round"/><path d="M 750 124 C 786 82 826 74 860 92" fill="none" stroke="#2C8355" stroke-width="3.2" stroke-linecap="round"/><path d="M 742 120 C 804 128 830 180 826 246 C 822 314 786 348 742 348 C 698 348 662 314 658 246 C 654 180 680 128 742 120 Z" fill="url(#pr-chlamy)" stroke="#2C8355" stroke-width="2.6"/><path d="M 732 120 q 10 -10 20 0" fill="none" stroke="#2C8355" stroke-width="2.4"/><path d="M 676 186 C 672 266 702 328 742 332 C 782 328 812 266 808 186 C 788 230 778 258 742 266 C 706 258 696 230 676 186 Z" fill="url(#pr-chloro)" stroke="#4E7D3A" stroke-width="1.8" opacity=".92"/><path d="M 685 230 Q 742 280 799 230" fill="none" stroke="#3E6B2E" stroke-width="1.2" opacity=".45"/><path d="M 690 247 Q 742 295 794 247" fill="none" stroke="#3E6B2E" stroke-width="1.2" opacity=".45"/><path d="M 695 264 Q 742 310 789 264" fill="none" stroke="#3E6B2E" stroke-width="1.2" opacity=".45"/><circle cx="742" cy="310" r="15" fill="#EAF6E3" stroke="#4E7D3A" stroke-width="1.6"/><circle cx="742" cy="310" r="6" fill="#BFDCA0"/><circle cx="742" cy="210" r="21" fill="#EFEAF9" stroke="#5B4F9E" stroke-width="1.8"/><circle cx="742" cy="210" r="7" fill="#5B4F9E"/><circle cx="718" cy="144" r="7.5" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.6"/><circle cx="766" cy="144" r="7.5" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.6"/><ellipse cx="690" cy="174" rx="13" ry="8" fill="#E86A4E" stroke="#C23B22" stroke-width="1.6" transform="rotate(-32 690 174)"/><path d="M 834 84 L 862 84 L 862 61" fill="none" stroke="#2C8355" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="834" cy="84" r="3.4" fill="#2C8355" stroke="#FFFFFF" stroke-width="1.2"/><text x="876" y="66" font-size="15.5" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">鞭毛</text><text x="876" y="86" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">两根，划水游动</text><path d="M 690 174 L 654 174 L 654 113" fill="none" stroke="#C23B22" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="690" cy="174" r="3.4" fill="#C23B22" stroke="#FFFFFF" stroke-width="1.2"/><text x="640" y="118" font-size="15.5" fill="#C23B22" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">眼点</text><text x="640" y="138" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">感光</text><path d="M 742 210 L 862 210 L 862 171" fill="none" stroke="#5B4F9E" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="742" cy="210" r="3.4" fill="#5B4F9E" stroke="#FFFFFF" stroke-width="1.2"/><text x="876" y="176" font-size="15.5" fill="#5B4F9E" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">细胞核</text><path d="M 800 284 L 862 284 L 862 247" fill="none" stroke="#4E7D3A" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="800" cy="284" r="3.4" fill="#4E7D3A" stroke="#FFFFFF" stroke-width="1.2"/><text x="876" y="252" font-size="15.5" fill="#4E7D3A" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">叶绿体</text><text x="876" y="272" font-size="13" fill="#5C7280" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">杯状，光合作用</text><path d="M 662 294 L 654 294 L 654 325" fill="none" stroke="#5C7280" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="662" cy="294" r="3.4" fill="#5C7280" stroke="#FFFFFF" stroke-width="1.2"/><text x="640" y="330" font-size="15.5" fill="#5C7280" text-anchor="end" font-weight="700" letter-spacing="0" opacity="1">细胞壁</text><text x="640" y="350" font-size="13" fill="#5C7280" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">与草履虫的区别</text><text x="742" y="424" font-size="17" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">衣藻（单细胞植物）</text><text x="742" y="450" font-size="13" fill="#5C7280" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">有细胞壁和叶绿体，能光合作用，靠鞭毛游动</text><text x="500" y="486" font-size="13.5" fill="#7E939E" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">单细胞生物：一个细胞就能完成全部生命活动</text></svg><div class="cap">草履虫与衣藻的结构。一个细胞就具备完整的生活能力。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>单细胞生物靠一个细胞完成全部生命活动</li><li>草履虫靠纤毛运动、食物泡消化</li><li>衣藻有叶绿体，能光合作用</li></ul></div>
 </section><section class="page">
@@ -247,11 +259,257 @@ body.hide-kp .kps{display:none;}
     });
   });
   /* 3D */
+
+  /* ---------- 3D 互动面板（分子/天平/桃花/打印机） ---------- */
+  function findNode(root,name){ var hit=null;
+    root.traverse(function(o){ if(!hit && o.name===name) hit=o; }); return hit; }
+  function vpanel(box){
+    var d=document.createElement('div'); d.className='vpanel';
+    ['pointerdown','pointermove','wheel','touchstart'].forEach(function(ev){
+      d.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+    box.appendChild(d); return d;
+  }
+  function vbtn(parent,text,fn){
+    var b=document.createElement('button'); b.textContent=text;
+    b.onclick=function(){ fn(b); }; parent.appendChild(b); return b;
+  }
+  function vrow(parent){ var r=document.createElement('div');
+    r.className='row'; parent.appendChild(r); return r; }
+
+  function moleculeUI(box,root){
+    var bs=findNode(root,'mode_ballstick'), sf=findNode(root,'mode_spacefill');
+    if(!bs||!sf) return;
+    var panel=vpanel(box), row=vrow(panel);
+    var stat=document.createElement('div'); stat.className='stat';
+    function set(mode){
+      bs.visible = mode==='bs'; sf.visible = mode==='sf';
+      b1.classList.toggle('on',mode==='bs'); b2.classList.toggle('on',mode==='sf');
+      stat.innerHTML = mode==='bs'
+        ? '球棍模型看<b>连接关系</b>：水分子键角 104.5°；金色键是中心 Na⁺ 与 6 个 Cl⁻ 的配位。'
+        : '比例模型看<b>真实大小与堆积</b>：Cl⁻ 明显大于 Na⁺，离子相切、交替排列，个数比 1∶1。';
+    }
+    var b1=vbtn(row,'球棍模型',function(){ set('bs'); });
+    var b2=vbtn(row,'比例模型',function(){ set('sf'); });
+    panel.appendChild(stat); set('bs');
+  }
+
+  function balanceUI(box,root){
+    var beam=findNode(root,'横梁组'), lp=findNode(root,'左盘组'),
+        rp=findNode(root,'右盘组'), rider=findNode(root,'游码');
+    if(!beam||!lp||!rp||!rider) return;
+    var defs=[['砝码50g',50],['砝码20g甲',20],['砝码20g乙',20],['砝码10g',10],['砝码5g',5]];
+    var weights=defs.map(function(d){ return {node:findNode(root,d[0]),g:d[1],on:false}; })
+                    .filter(function(w){ return w.node; });
+    var target=52.4, riderG=2.4, angle=0, vel=0;
+    var lp0=lp.position.clone(), rp0=rp.position.clone();
+    var arm=Math.abs(rp0.x-beam.position.x);
+    var panel=vpanel(box);
+    var row=vrow(panel);
+    var label=document.createElement('span'); label.textContent='砝码(g)：'; row.appendChild(label);
+    var btns=weights.map(function(w){
+      return vbtn(row,String(w.g),function(b){
+        w.on=!w.on; w.node.visible=w.on; b.classList.toggle('on',w.on); update(); });
+    });
+    var row2=vrow(panel);
+    var rl=document.createElement('span'); rl.textContent='游码'; row2.appendChild(rl);
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='5'; slider.step='0.1'; slider.value='2.4';
+    row2.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat'; panel.appendChild(stat);
+    var row3=vrow(panel);
+    vbtn(row3,'换一个物体',function(){
+      target=Math.round((8+Math.random()*72)*10)/10;
+      weights.forEach(function(w,i){ w.on=false; w.node.visible=false;
+        btns[i].classList.remove('on'); });
+      riderG=0; slider.value='0'; update();
+    });
+    function rightMass(){
+      return weights.reduce(function(a,w){ return a+(w.on?w.g:0); },0)+riderG;
+    }
+    function update(){
+      riderG=parseFloat(slider.value);
+      rider.position.x=0.12*(riderG-2.4);
+      var m=rightMass(), diff=m-target;
+      var state=Math.abs(diff)<0.05 ? '<span class="ok">平衡 ✓ 读数就是物体质量</span>'
+        : (diff>0 ? '右盘偏重（指针偏左）' : '右盘偏轻（指针偏右）');
+      stat.innerHTML='读数 = 砝码 + 游码 = <b>'+m.toFixed(1)+' g</b>（游码 '+riderG.toFixed(1)+' g）<br>'+state;
+    }
+    slider.addEventListener('input',update);
+    weights.forEach(function(w,i){
+      w.on = w.g===50; w.node.visible=w.on; btns[i].classList.toggle('on',w.on); });
+    update();
+    (function anim(){
+      requestAnimationFrame(anim);
+      var diff=rightMass()-target;
+      var want=Math.max(-0.085,Math.min(0.085,diff*0.007));
+      vel += (want-angle)*0.045 - vel*0.10;   /* 阻尼摆动 */
+      angle += vel;
+      beam.rotation.z=-angle;
+      var dy=Math.sin(angle)*arm, dx=(1-Math.cos(angle))*arm;
+      rp.position.set(rp0.x-dx, rp0.y-dy, rp0.z);
+      lp.position.set(lp0.x+dx, lp0.y+dy, lp0.z);
+    })();
+  }
+
+  function flowerUI(box,root,api){
+    var info={'花瓣':'<b>花瓣</b>：5 枚，颜色鲜艳，吸引昆虫来传粉。',
+      '萼片':'<b>萼片</b>：5 枚绿色，保护未开放的花蕾。',
+      '雄蕊':'<b>雄蕊</b>：花药里有花粉，花丝支撑花药。',
+      '雌蕊':'<b>雌蕊</b>：柱头接受花粉，花柱连接子房；子房内有胚珠，受精后子房→果实、胚珠→种子。',
+      '花托':'<b>花托</b>：连接花柄，支撑整朵花。'};
+    var groups={}; Object.keys(info).forEach(function(k){ groups[k]=findNode(root,k); });
+    if(!groups['花瓣']) return;
+    var base={};
+    Object.keys(groups).forEach(function(k){ var g=groups[k]; if(!g) return;
+      base[k]={g:g.position.clone(),kids:g.children.map(function(c){ return c.position.clone(); })}; });
+    var panel=vpanel(box);
+    var row=vrow(panel);
+    var dl=document.createElement('span'); dl.textContent='分解视图'; row.appendChild(dl);
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='100'; slider.value='0';
+    row.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat';
+    stat.innerHTML='点选花的部位看说明，或拖动分解视图。';
+    var row2=vrow(panel);
+    var pollenBtn=vbtn(row2,'传粉演示',function(){ pollinate(); });
+    panel.appendChild(stat);
+    function explode(f){
+      ['花瓣','萼片'].forEach(function(k){ var g=groups[k]; if(!g) return;
+        g.children.forEach(function(c,i){ var b=base[k].kids[i];
+          var len=Math.hypot(b.x,b.z)||1;
+          c.position.set(b.x+b.x/len*0.34*f,
+                         b.y+(k==='花瓣'?0.30:-0.20)*f,
+                         b.z+b.z/len*0.34*f); }); });
+      if(groups['雄蕊']) groups['雄蕊'].position.y=base['雄蕊'].g.y+0.20*f;
+      if(groups['雌蕊']) groups['雌蕊'].position.y=base['雌蕊'].g.y+0.46*f;
+      if(groups['花托']) groups['花托'].position.y=base['花托'].g.y-0.30*f;
+    }
+    slider.addEventListener('input',function(){ explode(slider.value/100); });
+    /* 点选部位高亮 */
+    var selected=null;
+    function highlight(name){
+      Object.keys(groups).forEach(function(k){ var g=groups[k]; if(!g) return;
+        g.traverse(function(o){ if(o.isMesh){
+          if(!o.userData._mat){ o.material=o.material.clone(); o.userData._mat=1; }
+          if(o.material.emissive) o.material.emissive.setHex(k===name?0x7A3A10:0x000000);
+        }}); });
+      selected=name;
+      if(name) stat.innerHTML=info[name];
+    }
+    var downPos=null;
+    api.renderer.domElement.addEventListener('pointerdown',function(e){
+      downPos=[e.clientX,e.clientY]; });
+    api.renderer.domElement.addEventListener('pointerup',function(e){
+      if(!downPos) return;
+      var moved=Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1]); downPos=null;
+      if(moved>6) return;
+      var r=api.renderer.domElement.getBoundingClientRect();
+      var ray=new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(
+        ((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1), api.camera);
+      var hits=ray.intersectObject(root,true);
+      if(!hits.length){ highlight(null); return; }
+      var o=hits[0].object;
+      while(o && !info[o.name]) o=o.parent;
+      highlight(o?o.name:null);
+    });
+    /* 传粉：花粉粒从花药飞向柱头，随后花粉管沿花柱生长 */
+    var pollen=null, tube=null, animating=false;
+    function pollinate(){
+      if(animating) return; animating=true;
+      slider.value='0'; explode(0); highlight('雌蕊');
+      root.updateMatrixWorld(true);
+      var stigma=findNode(root,'雌蕊-柱头'), ovary=findNode(root,'雌蕊-胚珠1');
+      var sPos=new THREE.Vector3(), oPos=new THREE.Vector3();
+      if(stigma) stigma.getWorldPosition(sPos);
+      if(ovary) ovary.getWorldPosition(oPos);
+      var N=70, pos=new Float32Array(N*3), starts=[];
+      for(var i=0;i<N;i++){
+        var a=Math.random()*Math.PI*2, rr=0.20+Math.random()*0.16;
+        starts.push(new THREE.Vector3(Math.cos(a)*rr, sPos.y-0.34+Math.random()*0.10,
+                                      Math.sin(a)*rr));
+      }
+      if(pollen) api.scene.remove(pollen);
+      var geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      pollen=new THREE.Points(geo,new THREE.PointsMaterial(
+        {color:0xF2A93B,size:0.045,transparent:true,opacity:0.95}));
+      api.scene.add(pollen);
+      if(tube) api.scene.remove(tube);
+      var tGeo=new THREE.BufferGeometry().setFromPoints([sPos,oPos]);
+      tube=new THREE.Line(tGeo,new THREE.LineBasicMaterial({color:0x2C8355}));
+      tube.geometry.setDrawRange(0,0); api.scene.add(tube);
+      var t0=performance.now();
+      stat.innerHTML='<b>传粉</b>：昆虫把花粉带到柱头上…';
+      (function step(now){
+        var t=(now-t0)/4200;
+        if(t<0.55){
+          var f=t/0.55, e=f*f*(3-2*f);
+          for(var i=0;i<N;i++){
+            var p=starts[i].clone().lerp(sPos,e);
+            p.y+=Math.sin(e*Math.PI)*0.16;
+            pos.set([p.x,p.y,p.z],i*3);
+          }
+          geo.attributes.position.needsUpdate=true;
+          requestAnimationFrame(step);
+        } else if(t<1){
+          stat.innerHTML='<b>受精</b>：花粉萌发花粉管，精子沿花柱进入胚珠…';
+          tube.geometry.setDrawRange(0,2);
+          pollen.material.opacity=Math.max(0,0.95-(t-0.55)*2.2);
+          requestAnimationFrame(step);
+        } else {
+          stat.innerHTML='<b>传粉受精完成</b>：此后子房发育成果实，胚珠发育成种子。';
+          animating=false;
+        }
+      })(t0);
+    }
+  }
+
+  function printerUI(box,root,g){
+    if(!B3D.animation) return;
+    var anim=B3D.animation(g,root,'逐层打印');
+    if(!anim) return;
+    var panel=vpanel(box), row=vrow(panel);
+    var playing=false, t=anim.duration, last=0;
+    var playBtn=vbtn(row,'▶ 逐层打印',function(){
+      if(!playing && t>=anim.duration-0.001) t=0;
+      playing=!playing;
+      playBtn.textContent=playing?'⏸ 暂停':'▶ 逐层打印';
+      last=performance.now();
+      if(playing) requestAnimationFrame(step);
+    });
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='1000'; slider.value='1000';
+    row.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat'; panel.appendChild(stat);
+    function show(){
+      anim.setTime(t);
+      slider.value=String(Math.round(t/anim.duration*1000));
+      var layer=Math.min(26,Math.max(0,Math.ceil(t/anim.duration*26)));
+      stat.innerHTML='打印进度 <b>'+Math.round(t/anim.duration*100)+'%</b> · 第 '+layer+' / 26 层'
+        +(t>=anim.duration-0.001?' · <span class="ok">打印完成</span>':'');
+    }
+    function step(now){
+      if(!playing) return;
+      t+=(now-last)/1000*(anim.duration/14); last=now;   /* 全程约 14 秒 */
+      if(t>=anim.duration){ t=anim.duration; playing=false;
+        playBtn.textContent='▶ 逐层打印'; }
+      show();
+      if(playing) requestAnimationFrame(step);
+    }
+    slider.addEventListener('input',function(){
+      playing=false; playBtn.textContent='▶ 逐层打印';
+      t=slider.value/1000*anim.duration; show();
+    });
+    show();
+  }
+
   function initViewer(box){
     var key=box.dataset.model, data=window.B3D_ASSETS&&window.B3D_ASSETS[key];
     if(!data||!window.B3D){box.innerHTML='<div style="padding:30px;color:#8397A1">3D 资源未加载</div>';return;}
-    B3D.load(data,function(root){
-      var api=B3D.make(box,{autoRotate:true,exposure:1.0,fov:34});
+    B3D.load(data,function(root,g){
+      var api=B3D.make(box,{autoRotate:(key==='molecule'||key==='terrain'),
+                            exposure:1.0,fov:34});
       api.add(root);
       root.updateMatrixWorld(true);
       var box3=new THREE.Box3().setFromObject(root), size=new THREE.Vector3(), ctr=new THREE.Vector3();
@@ -261,6 +519,10 @@ body.hide-kp .kps{display:none;}
       api.view({dist:maxd*2.05,phi:1.25,theta:0.6});
       var hint=document.createElement('div'); hint.className='hint'; hint.textContent='拖动旋转 · 滚轮缩放';
       box.appendChild(hint);
+      if(key==='molecule') moleculeUI(box,root);
+      else if(key==='balance'){ api.view({dist:maxd*2.05,phi:1.22,theta:0.35}); balanceUI(box,root); }
+      else if(key==='flower') flowerUI(box,root,api);
+      else if(key==='printer') printerUI(box,root,g);
       window['_v_'+box.id]=api;
       setTimeout(function(){api.resize();},80);
     });
