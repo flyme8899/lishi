@@ -15,59 +15,68 @@ MUT = '#5A6E78'      # 次要文字（对比度足够）
 EARTHY = '#8C7A5B'
 
 _FEARTH_STYLE = """<style>
-.fearth-lf-fold{transform-box:fill-box;transform-origin:center;animation:fearth-lf-fold 3.6s ease-in-out infinite alternate}
-@keyframes fearth-lf-fold{from{transform:scaleX(1.015)}to{transform:scaleX(.955)}}
-.fearth-lf-push-l{animation:fearth-lf-push-l 3.6s ease-in-out infinite alternate}
-@keyframes fearth-lf-push-l{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
-.fearth-lf-push-r{animation:fearth-lf-push-r 3.6s ease-in-out infinite alternate}
-@keyframes fearth-lf-push-r{from{transform:translateX(5px)}to{transform:translateX(-5px)}}
-.fearth-lf-up{animation:fearth-lf-up 4.2s ease-in-out infinite alternate}
-@keyframes fearth-lf-up{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
-.fearth-lf-down{animation:fearth-lf-down 4.2s ease-in-out infinite alternate}
-@keyframes fearth-lf-down{from{transform:translateY(-3px)}to{transform:translateY(5px)}}
-.fearth-lf-rock{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-lf-rock 2.8s ease-in-out infinite alternate}
-@keyframes fearth-lf-rock{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
-.fearth-lf-debris{animation:fearth-lf-debris 1.8s ease-in-out infinite alternate}
-@keyframes fearth-lf-debris{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-.fearth-lf-river{stroke-dasharray:3 11;animation:fearth-dash 1s linear infinite}
+/* 动效语言同 figs_bio：easeOut 到达 / smooth 生长 / spring 弹跳 / gravity 下落；
+   循环含停顿，粒子带辉光拖尾，阶段标签与过程同步高亮。 */
+.fearth-lf-fold{transform-box:fill-box;transform-origin:center;animation:fearth-lf-fold 4.2s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-fold{0%,18%{transform:scaleX(1.015)}52%,72%{transform:scaleX(.952)}100%{transform:scaleX(1.015)}}
+.fearth-lf-push-l{animation:fearth-lf-push-l 4.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-lf-push-l{0%,18%{transform:translateX(-5px);opacity:.55}52%,72%{transform:translateX(6px);opacity:1}100%{transform:translateX(-5px);opacity:.55}}
+.fearth-lf-push-r{animation:fearth-lf-push-r 4.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-lf-push-r{0%,18%{transform:translateX(5px);opacity:.55}52%,72%{transform:translateX(-6px);opacity:1}100%{transform:translateX(5px);opacity:.55}}
+.fearth-lf-up{animation:fearth-lf-up 4.6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-up{0%,24%{transform:translateY(3px)}44%{transform:translateY(-6px)}52%,76%{transform:translateY(-5px)}100%{transform:translateY(3px)}}
+.fearth-lf-down{animation:fearth-lf-down 4.6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-down{0%,24%{transform:translateY(-3px)}44%{transform:translateY(6px)}52%,76%{transform:translateY(5px)}100%{transform:translateY(-3px)}}
+.fearth-lf-rock{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-lf-rock 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fearth-lf-rock{0%{transform:rotate(-.85deg)}40%{transform:rotate(.15deg)}72%{transform:rotate(.6deg)}100%{transform:rotate(.85deg)}}
+.fearth-lf-debris{animation:fearth-lf-debris 2.1s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes fearth-lf-debris{0%{transform:translateY(-13px);opacity:0}26%{opacity:1}68%{transform:translateY(1px);opacity:1}80%{transform:translateY(-2.4px)}90%,100%{transform:translateY(0);opacity:.85}}
+.fearth-lf-river{stroke-dasharray:3 11;filter:drop-shadow(0 0 2.5px rgba(42,107,168,.75));animation:fearth-dash .95s linear infinite}
 @keyframes fearth-dash{to{stroke-dashoffset:-56}}
-.fearth-lf-delta{transform-box:fill-box;transform-origin:0 50%;animation:fearth-lf-delta 3.4s ease-in-out infinite alternate}
-@keyframes fearth-lf-delta{from{transform:scaleX(.82);opacity:.75}to{transform:scaleX(1.06);opacity:1}}
-.fearth-lf-wind{stroke-dasharray:7 7;animation:fearth-dash 1.2s linear infinite}
-.fearth-lf-sand{animation:fearth-lf-sand 2.4s ease-in-out infinite}
-@keyframes fearth-lf-sand{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(30px,7px);opacity:0}}
-.fearth-wx-sun{transform-box:view-box;animation:fearth-spin 26s linear infinite}
+.fearth-lf-delta{transform-box:fill-box;transform-origin:0 50%;animation:fearth-lf-delta 4s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-delta{0%,16%{transform:scaleX(.8);opacity:.65}56%,80%{transform:scaleX(1.07);opacity:1}100%{transform:scaleX(.8);opacity:.65}}
+.fearth-lf-wind{stroke-dasharray:7 7;filter:drop-shadow(0 0 2px rgba(185,169,138,.8));animation:fearth-dash 1.15s linear infinite}
+.fearth-lf-sand{filter:drop-shadow(0 0 2.5px rgba(201,162,74,.85));animation:fearth-lf-sand 2.6s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-lf-sand{0%{transform:translate(0,0);opacity:0}18%{opacity:1}46%{transform:translate(15px,-5px)}76%{transform:translate(27px,2px);opacity:.95}100%{transform:translate(34px,8px);opacity:0}}
+.fearth-wx-sun{transform-box:view-box;animation:fearth-spin 30s linear infinite}
 @keyframes fearth-spin{to{transform:rotate(360deg)}}
-.fearth-wx-rain{animation:fearth-wx-rain 1.7s ease-in infinite}
-@keyframes fearth-wx-rain{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(74px);opacity:0}}
-.fearth-wx-card{opacity:0;animation:fearth-wx-card 8s ease-in-out infinite}
-@keyframes fearth-wx-card{0%{opacity:0}5%,20%{opacity:.9}28%,100%{opacity:0}}
-.fearth-wx-crack{stroke-dasharray:6 7;animation:fearth-dash 1.4s linear infinite}
-.fearth-wx-blocks{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-wx-blocks 3s ease-in-out infinite alternate}
-@keyframes fearth-wx-blocks{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(3px) rotate(.4deg)}}
-.fearth-wx-shoot{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-sway 3s ease-in-out infinite alternate}
-@keyframes fearth-sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
-.fearth-wx-layer{animation:fearth-wx-layer 3.6s ease-in-out infinite alternate}
-@keyframes fearth-wx-layer{from{opacity:.3}to{opacity:1}}
-.fearth-wx-arrow{animation:fearth-wx-arrow 1.6s ease-in-out infinite alternate}
-@keyframes fearth-wx-arrow{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
-.fearth-up-leaf-l{transform-box:fill-box;transform-origin:100% 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
-.fearth-up-leaf-r{transform-box:fill-box;transform-origin:0 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
-.fearth-up-vapor{animation:fearth-up-vapor 2.6s ease-in-out infinite}
-@keyframes fearth-up-vapor{0%{transform:translateY(7px);opacity:0}35%{opacity:.85}100%{transform:translateY(-15px);opacity:0}}
-.fearth-up-up{animation:fearth-up-up 2.8s linear infinite}
-@keyframes fearth-up-up{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(-132px);opacity:0}}
-.fearth-up-down{animation:fearth-up-down 2.8s linear infinite}
-@keyframes fearth-up-down{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(132px);opacity:0}}
-.fearth-up-stem{animation:fearth-up-stem 3.4s linear infinite}
-@keyframes fearth-up-stem{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-176px);opacity:0}}
-.fearth-up-soil{animation:fearth-up-soil 3s ease-in-out infinite}
-@keyframes fearth-up-soil{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx,0px),-36px);opacity:0}}
-.fearth-up-vessel{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
-.fearth-up-sieve{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
-@keyframes fearth-up-pulse{from{transform:scale(.78);opacity:.6}to{transform:scale(1.22);opacity:1}}
-.fearth-up-cambium{transform-box:fill-box;transform-origin:center;animation:fearth-up-cambium 3.6s ease-in-out infinite alternate}
-@keyframes fearth-up-cambium{from{transform:scale(.992);opacity:.75}to{transform:scale(1.008);opacity:1}}
+.fearth-wx-rain{filter:drop-shadow(0 0 2.5px rgba(42,107,168,.6));animation:fearth-wx-rain 1.8s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes fearth-wx-rain{0%{transform:translateY(-10px) scaleY(.9);opacity:0}24%{opacity:1}78%{transform:translateY(62px) scaleY(1.12);opacity:.95}92%{transform:translateY(74px) scaleY(.78);opacity:.45}100%{transform:translateY(76px) scaleY(.65);opacity:0}}
+.fearth-wx-card{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 7px rgba(185,114,19,.4));animation:fearth-wx-card 8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-card{0%{opacity:0;transform:scale(.992)}5%{opacity:.92;transform:scale(1.005)}9%,20%{opacity:.92;transform:scale(1)}27%,100%{opacity:0;transform:scale(.996)}}
+.fearth-wx-lab{transform-box:fill-box;transform-origin:center;animation:fearth-wx-lab 8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-lab{0%,100%{opacity:.55}5%,20%{opacity:1}29%{opacity:.55}}
+.fearth-wx-crack{stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(107,83,39,.7));animation:fearth-dash 1.3s linear infinite}
+.fearth-wx-blocks{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-wx-blocks 3.6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-wx-blocks{0%,22%{transform:translateY(0) rotate(-.4deg)}54%{transform:translateY(3.6px) rotate(.45deg)}64%{transform:translateY(2.6px) rotate(.3deg)}78%,100%{transform:translateY(3px) rotate(.4deg)}}
+.fearth-wx-shoot{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-sway 3.6s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fearth-sway{0%{transform:rotate(-2.7deg)}38%{transform:rotate(.5deg)}70%{transform:rotate(2deg)}100%{transform:rotate(2.7deg)}}
+.fearth-wx-layer{animation:fearth-wx-layer 4.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-layer{0%,14%{opacity:.22}44%,78%{opacity:1}100%{opacity:.22}}
+.fearth-wx-arrow{animation:fearth-wx-arrow 1.9s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-arrow{0%,46%{transform:translateX(-2px);opacity:.5}66%,84%{transform:translateX(4px);opacity:1}100%{transform:translateX(-2px);opacity:.5}}
+.fearth-up-leaf-l{transform-box:fill-box;transform-origin:100% 82%;animation:fearth-sway 4.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+.fearth-up-leaf-r{transform-box:fill-box;transform-origin:0 82%;animation:fearth-sway 4.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+.fearth-up-vapor{animation:fearth-up-vapor 2.9s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-up-vapor{0%{transform:translate(0,8px);opacity:0}32%{opacity:.85}62%{transform:translate(2.4px,-7px)}100%{transform:translate(-1.6px,-17px);opacity:0}}
+.fearth-up-up{filter:drop-shadow(0 0 3.5px rgba(42,107,168,.85));animation:fearth-up-up 3s cubic-bezier(.45,.05,.35,1) infinite}
+.fearth-up-down{filter:drop-shadow(0 0 3.5px rgba(185,114,19,.85));animation:fearth-up-down 3s cubic-bezier(.45,.05,.35,1) infinite}
+.fearth-up-trail-u{animation:fearth-up-up 3s cubic-bezier(.45,.05,.35,1) infinite}
+.fearth-up-trail-d{animation:fearth-up-down 3s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-up-up{0%{transform:translateY(0);opacity:0}13%{opacity:1}48%{transform:translateY(-70px)}86%{opacity:1}100%{transform:translateY(-132px);opacity:0}}
+@keyframes fearth-up-down{0%{transform:translateY(0);opacity:0}13%{opacity:1}48%{transform:translateY(70px)}86%{opacity:1}100%{transform:translateY(132px);opacity:0}}
+.fearth-up-stem{animation:fearth-up-stem 3.6s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-up-stem{0%{transform:translateY(0);opacity:0}11%{opacity:1}50%{transform:translateY(-92px)}87%{opacity:1}100%{transform:translateY(-176px);opacity:0}}
+.fearth-up-soil{filter:drop-shadow(0 0 3px rgba(42,107,168,.8));animation:fearth-up-soil 3.2s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-up-soil{0%{transform:translate(0,0);opacity:0}22%{opacity:1}58%{transform:translate(calc(var(--dx,0px)*.55),-20px)}100%{transform:translate(var(--dx,0px),-38px);opacity:0}}
+.fearth-up-vessel{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.5s cubic-bezier(.34,1.4,.5,1) infinite alternate}
+.fearth-up-sieve{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.5s cubic-bezier(.34,1.4,.5,1) infinite alternate}
+@keyframes fearth-up-pulse{0%,34%{transform:scale(.8);opacity:.6}82%,100%{transform:scale(1.2);opacity:1}}
+.fearth-up-cambium{transform-box:fill-box;transform-origin:center;animation:fearth-up-cambium 4.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fearth-up-cambium{0%,30%{transform:scale(.992);opacity:.72}78%,100%{transform:scale(1.009);opacity:1}}
+.fearth-up-lab-u{animation:fearth-up-lab 3s cubic-bezier(.22,1,.36,1) infinite}
+.fearth-up-lab-d{animation:fearth-up-lab 3s cubic-bezier(.22,1,.36,1) infinite;animation-delay:1.5s}
+@keyframes fearth-up-lab{0%,100%{opacity:.6}22%,58%{opacity:1}82%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){[class*="fearth-"]{animation:none!important}}
 </style>"""
 
@@ -89,12 +98,17 @@ def _leader(ax, ay, tx, ty, col):
     mx = ax + (tx - ax) * 0.55
     return (f'<path d="M {ax} {ay} L {mx} {ay} L {mx} {ty - 4} L {tx - 6} {ty - 4}" fill="none" '
             f'stroke="{col}" stroke-width="1.3"/>'
+            f'<circle cx="{ax}" cy="{ay}" r="6.2" fill="{col}" opacity=".16"/>'
             f'<circle cx="{ax}" cy="{ay}" r="3.2" fill="#fff" stroke="{col}" stroke-width="1.8"/>')
 
 
 def _card(x, y, w, h, col, fill='#FFFFFF'):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" '
-            f'stroke="{col}" stroke-width="1.3"/>')
+    return (f'<rect x="{x + 2}" y="{y + 5}" width="{w - 4}" height="{h - 2}" rx="12" '
+            f'fill="#22323B" opacity=".07"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" '
+            f'stroke="{col}" stroke-width="1.3"/>'
+            f'<path d="M {x + 12} {y + 1.6} h {w - 24}" stroke="#FFFFFF" stroke-width="1.6" '
+            f'opacity=".65" stroke-linecap="round"/>')
 
 
 # ---------- 4.1 地球的内部结构 ----------
@@ -107,7 +121,8 @@ def fig_earth(w=1000, h=520):
     cx, cy, R = 262, 258, 196          # R=196 ↔ 6371 km
     r_core = R * 3480 / 6371           # ≈107 外核外半径（古登堡面，深度 2890 km）
     r_inner = R * 1220 / 6371          # ≈38 内核
-    # 大气圈光晕
+    # 大气圈光晕与球体落影
+    b.append(f'<ellipse cx="{cx + 10}" cy="{cy + R + 22}" rx="{R * .82:.0f}" ry="15" fill="#22323B" opacity=".13"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 16}" fill="none" stroke="{BLUE}" stroke-width="10" opacity=".14"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="{R + 7}" fill="none" stroke="{BLUE}" stroke-width="2" opacity=".35" stroke-dasharray="3 6"/>')
     # 海洋球面（参照真实海陆分布：左侧大西洋—非洲轮廓的简化）
@@ -122,6 +137,8 @@ def fig_earth(w=1000, h=520):
     # 云带
     for d in ('M 96 210 q 60 -18 118 -4', 'M 120 330 q 70 16 128 2', 'M 300 150 q 52 -12 96 4'):
         b.append(f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/>')
+    b.append(f'<ellipse cx="{cx - 82}" cy="{cy - 104}" rx="76" ry="40" fill="#FFFFFF" opacity=".20" '
+             f'transform="rotate(-32 {cx - 82} {cy - 104})"/>')
     b.append('</g>')
     # 右下 1/4 剖切扇区（露出内部圈层，半径为真比例）
     def sector(r, fill, stroke, sw=1.6):
@@ -277,7 +294,7 @@ def fig_weather(w=1000, h=470):
         cx = 128 + i * 246
         b.append(f'<line x1="{cx - 100}" y1="{base + 4}" x2="{cx + 100}" y2="{base + 4}" stroke="#D9CBB4" stroke-width="3"/>')
         b.append(f'<rect class="fearth-wx-card" style="animation-delay:{i * 2}s" x="{cx - 104}" y="148" '
-                 f'width="208" height="150" rx="14" fill="none" stroke="{AMBER}" stroke-width="3"/>')
+                 f'width="208" height="150" rx="14" fill="none" stroke="{AMBER}" stroke-width="3" opacity="0"/>')
         if i == 0:  # 完整基岩：节理面
             b.append(f'<path d="M {cx - 88} {base} L {cx - 64} {base - 78} L {cx - 24} {base - 112} '
                      f'L {cx + 22} {base - 100} L {cx + 58} {base - 68} L {cx + 88} {base} Z" '
@@ -313,10 +330,11 @@ def fig_weather(w=1000, h=470):
                 for lk, (dy, lab) in enumerate(((-64, '表层'), (-38, '淋溶层'), (-12, '母质层'))):
                     b.append(f'<path class="fearth-wx-layer" style="animation-delay:{lk * .8}s" '
                              f'd="M {cx - 82} {base + dy + 14} q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="2.2"/>')
-                    b.append(txt(cx + 86, base + dy + 18, lab, fs=13, fill=col, anchor='start', weight=700, halo=True))
-        b.append(txt(cx, 340, t, fs=16, fill=col, weight=700))
-        for k, ln in enumerate(lines):
-            b.append(txt(cx, 366 + k * 20, ln, fs=13, fill=MUT))
+                    b.append(txt(cx + 86, base + dy + 18, lab, fs=13, fill=col, anchor='start', weight=700))
+        b.append(f'<g class="fearth-wx-lab" style="animation-delay:{i * 2}s">'
+                 + txt(cx, 340, t, fs=16, fill=col, weight=700)
+                 + ''.join(txt(cx, 366 + k * 20, ln, fs=13, fill=MUT)
+                           for k, ln in enumerate(lines)) + '</g>')
         if i < 3:
             b.append(f'<g class="fearth-wx-arrow" style="animation-delay:{i * .25}s">'
                      + arrow(cx + 102, base - 52, cx + 142, base - 52, color=GRAY, w=2.6) + '</g>')
@@ -366,6 +384,7 @@ def fig_rootstem(w=1010, h=520):
 
     # 木本茎横切：树皮 / 韧皮部 / 形成层(薄) / 木质部(年轮+导管) / 髓(小)
     cx, cy = 742, 158
+    b.append(f'<ellipse cx="{cx + 6}" cy="{cy + 118}" rx="104" ry="13" fill="#22323B" opacity=".12"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="112" fill="#8C6B45"/>')                    # 树皮
     for k in range(24):  # 树皮裂纹
         a = k * math.pi / 12
@@ -445,17 +464,24 @@ def fig_uptake(w=1000, h=470):
                  f'd="M {px + dx} 96 q -8 -12 0 -22 q 8 -10 0 -20" fill="none" stroke="{BLUE}" stroke-width="2.4"/>')
     # 双向运输箭头（贴茎两侧，标签外置不压图）
     b.append(arrow(px + 34, 308, px + 34, 176, color=BLUE, w=3.4))
-    b.append(txt(px + 48, 232, '导管 ↑ 水、无机盐', fs=14, fill=BLUE, anchor='start', weight=700))
-    b.append(txt(px + 48, 256, '在木质部中', fs=13, fill=MUT, anchor='start'))
+    b.append('<g class="fearth-up-lab-u">'
+             + txt(px + 48, 232, '导管 ↑ 水、无机盐', fs=14, fill=BLUE, anchor='start', weight=700)
+             + txt(px + 48, 256, '在木质部中', fs=13, fill=MUT, anchor='start') + '</g>')
     b.append(arrow(px - 34, 176, px - 34, 308, color=AMBER, w=3.4))
-    b.append(txt(px - 48, 232, '筛管 ↓ 有机物', fs=14, fill=AMBER, anchor='end', weight=700))
-    b.append(txt(px - 48, 256, '在韧皮部中', fs=13, fill=MUT, anchor='end'))
+    b.append('<g class="fearth-up-lab-d">'
+             + txt(px - 48, 232, '筛管 ↓ 有机物', fs=14, fill=AMBER, anchor='end', weight=700)
+             + txt(px - 48, 256, '在韧皮部中', fs=13, fill=MUT, anchor='end') + '</g>')
 
     # 物质流：土壤溶液 → 根毛 → 导管上行至叶；有机物经筛管下行
     for k in range(4):
-        b.append(f'<circle class="fearth-up-up" style="animation-delay:{k * .7}s" cx="{px + 34}" cy="308" '
+        for rr, dl in ((3, .13), (2, .26)):
+            b.append(f'<circle class="fearth-up-trail-u" style="animation-delay:{k * .75 + dl}s" '
+                     f'cx="{px + 34}" cy="308" r="{rr}" fill="{BLUE}" opacity="0"/>')
+            b.append(f'<circle class="fearth-up-trail-d" style="animation-delay:{k * .75 + .38 + dl}s" '
+                     f'cx="{px - 34}" cy="176" r="{rr}" fill="{AMBER}" opacity="0"/>')
+        b.append(f'<circle class="fearth-up-up" style="animation-delay:{k * .75}s" cx="{px + 34}" cy="308" '
                  f'r="4.4" fill="{BLUE}" stroke="#FFFFFF" stroke-width="1.2" opacity="0"/>')
-        b.append(f'<circle class="fearth-up-down" style="animation-delay:{k * .7 + .35}s" cx="{px - 34}" cy="176" '
+        b.append(f'<circle class="fearth-up-down" style="animation-delay:{k * .75 + .38}s" cx="{px - 34}" cy="176" '
                  f'r="4.4" fill="{AMBER}" stroke="#FFFFFF" stroke-width="1.2" opacity="0"/>')
         b.append(f'<circle class="fearth-up-stem" style="animation-delay:{k * .85}s" cx="{px - 3}" cy="326" '
                  f'r="3.4" fill="#7FB6D9" opacity="0"/>')
@@ -467,6 +493,7 @@ def fig_uptake(w=1000, h=470):
     # 茎横切放大（与 fig_rootstem 同一结构语言）
     b.append(txt(620, 70, '茎横切放大', fs=16, fill=INK, weight=700))
     cx, cy = 620, 218
+    b.append(f'<ellipse cx="{cx + 6}" cy="{cy + 114}" rx="100" ry="12" fill="#22323B" opacity=".12"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="108" fill="#8C6B45"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="97" fill="#B7D3A8"/>')
     b.append(f'<circle class="fearth-up-cambium" cx="{cx}" cy="{cy}" r="90" fill="#E88CA0"/>')

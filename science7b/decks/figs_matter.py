@@ -26,19 +26,28 @@ def _lin_grad(uid, c1, c2, vertical=True):
 
 
 def _card(x, y, w, h, col=LINE, fill='#FFFFFF', r=16):
-    return (f'<rect x="{x}" y="{y + 4}" width="{w}" height="{h}" rx="{r}" fill="#122A36" opacity=".06"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+    return (f'<rect x="{x + 3}" y="{y + 7}" width="{w - 6}" height="{h - 3}" rx="{r}" fill="#122A36" opacity=".05"/>'
+            f'<rect x="{x + 1.5}" y="{y + 4}" width="{w - 3}" height="{h - 2}" rx="{r}" fill="#122A36" opacity=".07"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{col}" stroke-width="1.4"/>'
+            f'<path d="M {x + r} {y + 1.6} h {w - 2 * r}" stroke="#FFFFFF" stroke-width="1.6" '
+            f'opacity=".65" stroke-linecap="round"/>')
 
 
 def _ball(cx, cy, r, grad, stroke):
-    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{grad})" stroke="{stroke}" stroke-width="1.4"/>'
+    return (f'<ellipse cx="{cx + r * .08:.1f}" cy="{cy + r * 1.02:.1f}" rx="{r * .78:.1f}" '
+            f'ry="{max(r * .16, 2.4):.1f}" fill="#22323B" opacity=".13"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{grad})" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<path d="M {cx - r * .72:.1f} {cy + r * .62:.1f} A {r * .94:.1f} {r * .94:.1f} 0 0 0 '
+            f'{cx + r * .72:.1f} {cy + r * .62:.1f}" fill="none" stroke="#FFFFFF" '
+            f'stroke-width="{max(r * .09, 1.4):.1f}" opacity=".34" stroke-linecap="round"/>'
             f'<ellipse cx="{cx - r * .36:.1f}" cy="{cy - r * .42:.1f}" rx="{r * .30:.1f}" ry="{r * .18:.1f}" '
             f'fill="#FFFFFF" opacity=".55" transform="rotate(-28 {cx - r * .36:.1f} {cy - r * .42:.1f})"/>')
 
 
 def _leader(x1, y1, x2, y2, col=GRAY):
     return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="1.3"/>'
-            f'<circle cx="{x1}" cy="{y1}" r="3" fill="{col}"/>')
+            f'<circle cx="{x1}" cy="{y1}" r="6" fill="{col}" opacity=".16"/>'
+            f'<circle cx="{x1}" cy="{y1}" r="3" fill="{col}" stroke="#FFFFFF" stroke-width="1.1"/>')
 
 
 def _rich(cx, y, parts, fs=14, fill=MUT, weight=400, anchor='middle'):
@@ -55,7 +64,10 @@ def _rich(cx, y, parts, fs=14, fill=MUT, weight=400, anchor='middle'):
 
 
 def _electron(cx, cy, r=8, col=BLUE):
-    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{col}" stroke="#FFFFFF" stroke-width="1.4"/>'
+    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * 1.85:.1f}" fill="{col}" opacity=".16"/>'
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{col}" stroke="#FFFFFF" stroke-width="1.4"/>'
+            f'<ellipse cx="{cx - r * .34:.1f}" cy="{cy - r * .4:.1f}" rx="{r * .34:.1f}" ry="{r * .2:.1f}" '
+            f'fill="#FFFFFF" opacity=".65" transform="rotate(-28 {cx - r * .34:.1f} {cy - r * .4:.1f})"/>'
             f'<text x="{cx:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">−</text>')
 
 
@@ -64,7 +76,8 @@ def _beaker(uid, x, y, w, h, water_y, water_grad, water_op=.82):
     bx, bw = x + 7, w - 14
     body = (f'M {x} {y} L {bx} {y + h - 12} Q {bx + 1} {y + h} {bx + 14} {y + h} '
             f'L {bx + bw - 14} {y + h} Q {bx + bw - 1} {y + h} {bx + bw} {y + h - 12} L {x + w} {y}')
-    o = [f'<clipPath id="{uid}"><path d="{body} Z"/></clipPath>',
+    o = [f'<ellipse cx="{x + w / 2 + 3}" cy="{y + h + 7}" rx="{w * .44}" ry="7" fill="#22323B" opacity=".12"/>',
+         f'<clipPath id="{uid}"><path d="{body} Z"/></clipPath>',
          f'<path d="{body}" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/>',
          f'<g clip-path="url(#{uid})">'
          f'<rect x="{x}" y="{water_y}" width="{w}" height="{y + h - water_y}" fill="url(#{water_grad})" opacity="{water_op}"/>'
@@ -97,22 +110,22 @@ def fig_molforce(w=980, h=430):
              + _lin_grad('mf-lead', '#D8DEE3', '#9AA5AD', vertical=False))
     b = [_defs([TEAL, RED, BLUE, GREEN, GRAY], extra),
          '<style>'
-         '.mf-in-l{animation:mf-in-l 2.8s ease-in-out infinite alternate}'
-         '.mf-in-r{animation:mf-in-r 2.8s ease-in-out infinite alternate}'
-         '.mf-out-l{animation:mf-out-l 2.8s ease-in-out infinite alternate}'
-         '.mf-out-r{animation:mf-out-r 2.8s ease-in-out infinite alternate}'
-         '.mf-eq-l{animation:mf-eq-l 1.6s ease-in-out infinite alternate}'
-         '.mf-eq-r{animation:mf-eq-r 1.6s ease-in-out infinite alternate}'
-         '.mf-force{animation:mf-force 1.4s ease-in-out infinite alternate}'
-         '.mf-sway{transform-box:view-box;transform-origin:692px 336px;animation:mf-sway 3.2s ease-in-out infinite alternate}'
-         '@keyframes mf-in-l{from{transform:translateX(-4px)}to{transform:translateX(7px)}}'
-         '@keyframes mf-in-r{from{transform:translateX(4px)}to{transform:translateX(-7px)}}'
-         '@keyframes mf-out-l{from{transform:translateX(4px)}to{transform:translateX(-7px)}}'
-         '@keyframes mf-out-r{from{transform:translateX(-4px)}to{transform:translateX(7px)}}'
-         '@keyframes mf-eq-l{from{transform:translateX(-1.6px)}to{transform:translateX(1.6px)}}'
-         '@keyframes mf-eq-r{from{transform:translateX(1.6px)}to{transform:translateX(-1.6px)}}'
-         '@keyframes mf-force{from{opacity:.45}to{opacity:1}}'
-         '@keyframes mf-sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}'
+         '.mf-in-l{animation:mf-in-l 3.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mf-in-r{animation:mf-in-r 3.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mf-out-l{animation:mf-out-l 3.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mf-out-r{animation:mf-out-r 3.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mf-eq-l{animation:mf-eq-l 2.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mf-eq-r{animation:mf-eq-r 2.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mf-force{animation:mf-force 1.9s cubic-bezier(.22,1,.36,1) infinite}'
+         '.mf-sway{transform-box:view-box;transform-origin:692px 336px;animation:mf-sway 4s cubic-bezier(.45,.05,.2,1) infinite alternate}'
+         '@keyframes mf-in-l{0%,16%{transform:translateX(-4px)}48%{transform:translateX(7.6px)}58%,76%{transform:translateX(7px)}100%{transform:translateX(-4px)}}'
+         '@keyframes mf-in-r{0%,16%{transform:translateX(4px)}48%{transform:translateX(-7.6px)}58%,76%{transform:translateX(-7px)}100%{transform:translateX(4px)}}'
+         '@keyframes mf-out-l{0%,16%{transform:translateX(4px)}48%{transform:translateX(-7.6px)}58%,76%{transform:translateX(-7px)}100%{transform:translateX(4px)}}'
+         '@keyframes mf-out-r{0%,16%{transform:translateX(-4px)}48%{transform:translateX(7.6px)}58%,76%{transform:translateX(7px)}100%{transform:translateX(-4px)}}'
+         '@keyframes mf-eq-l{0%,100%{transform:translate(-1.6px,.5px)}26%{transform:translate(.7px,-.8px)}52%{transform:translate(1.6px,.4px)}78%{transform:translate(-.6px,.9px)}}'
+         '@keyframes mf-eq-r{0%,100%{transform:translate(1.6px,-.5px)}26%{transform:translate(-.7px,.8px)}52%{transform:translate(-1.6px,-.4px)}78%{transform:translate(.6px,-.9px)}}'
+         '@keyframes mf-force{0%,100%{opacity:.42}30%,62%{opacity:1}82%{opacity:.6}}'
+         '@keyframes mf-sway{0%{transform:rotate(-1.15deg)}38%{transform:rotate(.2deg)}72%{transform:rotate(.85deg)}100%{transform:rotate(1.15deg)}}'
          '@media (prefers-reduced-motion:reduce){[class*="mf-"]{animation:none!important}}'
          '</style>']
     # (中心, 标题, 分子半距, 半径, 主导力色, 结论, 说明, 间距标注)
@@ -185,17 +198,24 @@ def fig_atomstory(w=1020, h=470):
              + _ball_grad('as-cloud', '#E7E1F7', '#B9AEE0', '#7E6FC0'))
     b = [_defs([TEAL, BLUE, AMBER, PURPLE, RED, GRAY], extra),
          '<style>'
-         '.as-hl{opacity:0;animation:as-hl 8s ease-in-out infinite}'
-         '.as-next{animation:as-next 8s ease-in-out infinite}'
+         '.as-hl{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 8px rgba(34,50,59,.35));animation:as-hl 8s cubic-bezier(.22,1,.36,1) infinite}'
+         '.as-lab{transform-box:fill-box;transform-origin:center;animation:as-lab 8s cubic-bezier(.22,1,.36,1) infinite}'
+         '.as-next{animation:as-next 8s cubic-bezier(.22,1,.36,1) infinite}'
          '.as-orb{animation:as-spin 7s linear infinite}'
-         '.as-orb2{animation:as-spin 10s linear infinite}'
-         '.as-jit{animation:as-jit 2.2s ease-in-out infinite alternate}'
-         '.as-flow{animation:as-flow 1.6s ease-in-out infinite alternate}'
-         '@keyframes as-hl{0%{opacity:0}4%{opacity:1}21%{opacity:1}25%{opacity:0}100%{opacity:0}}'
-         '@keyframes as-next{0%,100%{opacity:.3}50%{opacity:1}}'
+         '.as-orb2{animation:as-spin 11s linear infinite}'
+         '.as-jit{animation:as-jit 3.1s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.as-flow{animation:as-flow 1.9s cubic-bezier(.22,1,.36,1) infinite}'
+         '.as-breath{transform-box:fill-box;transform-origin:center;animation:as-breath 3.6s cubic-bezier(.45,.05,.2,1) infinite alternate}'
+         '.as-alpha{filter:drop-shadow(0 0 4px rgba(178,58,44,.9));animation:as-alpha 2.4s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.as-alpha-t{animation:as-alpha 2.4s cubic-bezier(.45,.05,.2,1) infinite}'
+         '@keyframes as-hl{0%{opacity:0;transform:scale(.992)}4%{opacity:1;transform:scale(1.005)}8%,21%{opacity:1;transform:scale(1)}27%,100%{opacity:0;transform:scale(.996)}}'
+         '@keyframes as-lab{0%,100%{opacity:.55}4%,21%{opacity:1}30%{opacity:.55}}'
+         '@keyframes as-next{0%,14%,100%{opacity:.28;transform:translateX(-1.5px)}22%,30%{opacity:1;transform:translateX(2.5px)}42%{opacity:.28;transform:translateX(-1.5px)}}'
          '@keyframes as-spin{to{transform:rotate(360deg)}}'
-         '@keyframes as-jit{from{transform:translate(-2.5px,1.5px)}to{transform:translate(2.5px,-2px)}}'
-         '@keyframes as-flow{from{opacity:.35}to{opacity:1}}'
+         '@keyframes as-jit{0%,100%{transform:translate(-2.4px,1.4px)}24%{transform:translate(1.2px,-2.2px)}48%{transform:translate(2.6px,.6px)}72%{transform:translate(-.8px,2.4px)}}'
+         '@keyframes as-flow{0%,100%{opacity:.32}34%,64%{opacity:1}84%{opacity:.55}}'
+         '@keyframes as-breath{0%,30%{transform:scale(.992)}78%,100%{transform:scale(1.018)}}'
+         '@keyframes as-alpha{0%{transform:translateX(0);opacity:0}12%{opacity:1}82%{opacity:1}100%{transform:translateX(332px);opacity:0}}'
          '@media (prefers-reduced-motion:reduce){[class*="as-"]{animation:none!important}}'
          '</style>']
     stages = [
@@ -210,10 +230,11 @@ def fig_atomstory(w=1020, h=470):
         b.append(txt(cx, 52, who, fs=14.5, fill=col, weight=700))
         cy, r = 142, 60
         if i == 0:
-            b.append(_ball(cx, cy, r, 'as-dalton', TEAL))
+            b.append('<g class="as-breath">' + _ball(cx, cy, r, 'as-dalton', TEAL) + '</g>')
             b.append(txt(cx, cy + 5, '实心', fs=15, fill='#0E6E7E', weight=700))
         elif i == 1:
-            b.append(_ball(cx, cy, r, 'as-thomson', BLUE))
+            b.append('<g class="as-breath" style="animation-delay:.7s">'
+                     + _ball(cx, cy, r, 'as-thomson', BLUE) + '</g>')
             for dx, dy in [(-34, -30), (4, -42), (38, -14), (-14, -6), (22, 22), (-38, 24), (0, 44), (44, 38)]:
                 b.append(txt(cx + dx, cy + dy + 5, '+', fs=15, fill=BLUE, weight=700, op=.65))
             for k, (dx, dy) in enumerate([(-24, -20), (18, -28), (30, 8), (-8, 18), (-34, 6), (8, -2)]):
@@ -244,13 +265,14 @@ def fig_atomstory(w=1020, h=470):
                             for k in range(8))
             b.append(f'<g class="as-orb" style="transform-box:view-box;transform-origin:{cx}px {cy}px">{inner}</g>')
             b.append(f'<g class="as-orb2" style="transform-box:view-box;transform-origin:{cx}px {cy}px">{outer}</g>')
-        b.append(txt(cx, 232, name, fs=16, fill=INK, weight=700))
-        b.append(txt(cx, 256, note[0], fs=13, fill=MUT))
-        b.append(txt(cx, 275, note[1], fs=13, fill=MUT))
+        b.append(f'<g class="as-lab" style="animation-delay:{i * 2}s">'
+                 + txt(cx, 232, name, fs=16, fill=INK, weight=700)
+                 + txt(cx, 256, note[0], fs=13, fill=MUT)
+                 + txt(cx, 275, note[1], fs=13, fill=MUT) + '</g>')
         b.append(f'<rect class="as-hl" style="animation-delay:{i * 2}s" x="{cx - 115}" y="20" width="230" '
                  f'height="262" rx="16" fill="none" stroke="{col}" stroke-width="3.4"/>')
         if i < 3:
-            b.append(f'<g class="as-next" style="animation-delay:{i * 2 + 1.4}s">'
+            b.append(f'<g class="as-next" style="animation-delay:{i * 2 + 1.55}s">'
                      + arrow(cx + 119, cy, cx + 131, cy, color=GRAY, w=2.6) + '</g>')
     # 底部：α 粒子散射实验装置（放射源 → 金箔 → 荧光屏）
     b.append(_card(20, 300, 980, 150, AMBER, '#FFFCF5'))
@@ -270,6 +292,12 @@ def fig_atomstory(w=1020, h=470):
     for k, dy in enumerate((-22, -8, 6, 20)):
         b.append(f'<g class="as-flow" style="animation-delay:{-k * .4:.2f}s">'
                  + arrow(112, 398 + dy * .35, 446, 398 + dy * 1.55, color=RED, w=1.8) + '</g>')
+    for k, dy in enumerate((-14, 0, 14)):
+        for rr, dl in ((3, .11), (2, .22)):
+            b.append(f'<circle class="as-alpha-t" style="animation-delay:{k * .8 + dl}s" '
+                     f'cx="114" cy="{398 + dy}" r="{rr}" fill="{RED}" opacity="0"/>')
+        b.append(f'<circle class="as-alpha" style="animation-delay:{k * .8}s" cx="114" '
+                 f'cy="{398 + dy}" r="4.2" fill="{RED}" stroke="#FFFFFF" stroke-width="1.1" opacity="0"/>')
     # 极少数大角度偏转 / 弹回
     b.append(arrow(112, 392, 290, 382, color=RED, w=1.8))
     b.append(f'<g class="as-flow">' + arrow(292, 380, 372, 330, color=RED, w=2.2) + '</g>')
@@ -293,17 +321,21 @@ def fig_ion(w=1000, h=420):
     b = [_defs([BLUE, GREEN, AMBER, RED, GRAY], extra),
          '<style>'
          '.ion-orb{animation:ion-spin 9s linear infinite}'
-         '.ion-orb2{animation:ion-spin 13s linear infinite}'
-         '.ion-orb3{animation:ion-spin 17s linear infinite}'
-         '.ion-leave{animation:ion-leave 3.2s ease-in-out infinite}'
-         '.ion-join{animation:ion-join 3.2s ease-in-out infinite}'
-         '.ion-arrow{animation:ion-arrow 1.6s ease-in-out infinite alternate}'
-         '.ion-lat{animation:ion-lat 2.6s ease-in-out infinite alternate}'
+         '.ion-orb2{animation:ion-spin 14s linear infinite}'
+         '.ion-orb3{animation:ion-spin 19s linear infinite}'
+         '.ion-leave{filter:drop-shadow(0 0 4px rgba(178,58,44,.85));animation:ion-leave 3.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ion-join{filter:drop-shadow(0 0 4px rgba(44,131,85,.85));animation:ion-join 3.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ion-trail-l{animation:ion-leave 3.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ion-trail-j{animation:ion-join 3.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ion-arrow{animation:ion-arrow 1.9s cubic-bezier(.22,1,.36,1) infinite}'
+         '.ion-lat{animation:ion-lat 3.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ion-badge{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 2px 4px rgba(34,50,59,.35));animation:ion-badge 2.8s cubic-bezier(.34,1.4,.5,1) infinite alternate}'
          '@keyframes ion-spin{to{transform:rotate(360deg)}}'
-         '@keyframes ion-leave{0%{transform:translate(-34px,10px);opacity:0}22%{opacity:1}72%{transform:translate(30px,-4px);opacity:1}100%{transform:translate(44px,-6px);opacity:0}}'
-         '@keyframes ion-join{0%{transform:translate(-44px,-6px);opacity:0}28%{opacity:1}78%{transform:translate(34px,10px);opacity:1}100%{transform:translate(46px,14px);opacity:0}}'
-         '@keyframes ion-arrow{from{opacity:.4}to{opacity:1}}'
-         '@keyframes ion-lat{from{transform:translate(-1.4px,1px)}to{transform:translate(1.4px,-1.2px)}}'
+         '@keyframes ion-leave{0%{transform:translate(-36px,12px) scale(.8);opacity:0}16%{opacity:1}42%{transform:translate(-2px,-16px) scale(1.08)}70%,84%{transform:translate(32px,-5px) scale(1);opacity:1}100%{transform:translate(46px,-3px) scale(.85);opacity:0}}'
+         '@keyframes ion-join{0%{transform:translate(-46px,-8px) scale(.8);opacity:0}16%{opacity:1}42%{transform:translate(-4px,-18px) scale(1.08)}70%,84%{transform:translate(34px,10px) scale(1);opacity:1}100%{transform:translate(48px,14px) scale(.85);opacity:0}}'
+         '@keyframes ion-arrow{0%,100%{opacity:.38;transform:translateX(-1.5px)}34%,64%{opacity:1;transform:translateX(2.5px)}84%{opacity:.55}}'
+         '@keyframes ion-lat{0%,100%{transform:translate(-1.4px,1px)}26%{transform:translate(.8px,-1.5px)}52%{transform:translate(1.5px,.7px)}78%{transform:translate(-.7px,1.6px)}}'
+         '@keyframes ion-badge{0%,38%{transform:scale(.94)}82%,100%{transform:scale(1.07)}}'
          '@media (prefers-reduced-motion:reduce){[class*="ion-"]{animation:none!important}}'
          '</style>']
     _ion_orb = ['ion-orb', 'ion-orb2', 'ion-orb3']
@@ -330,8 +362,9 @@ def fig_ion(w=1000, h=420):
                      f'transform-origin:{cx}px {cy}px">' + ''.join(shell) + '</g>')
         if badge:
             bx, by = cx + 66, cy - 66
-            o.append(f'<circle cx="{bx}" cy="{by}" r="15" fill="{col}" stroke="#FFFFFF" stroke-width="2"/>')
-            o.append(txt(bx, by + 6, badge, fs=17, fill='#FFFFFF', weight=800))
+            o.append(f'<g class="ion-badge"><circle cx="{bx}" cy="{by}" r="15" fill="{col}" '
+                     f'stroke="#FFFFFF" stroke-width="2"/>'
+                     + txt(bx, by + 6, badge, fs=17, fill='#FFFFFF', weight=800) + '</g>')
         return ''.join(o)
 
     cy = 128
@@ -340,6 +373,9 @@ def fig_ion(w=1000, h=420):
     b.append(txt(138, 238, '钠原子 Na', fs=15, fill=INK, weight=700))
     b.append(txt(138, 262, '质子 11 · 电子 11（2,8,1）', fs=13, fill=MUT))
     b.append(f'<g class="ion-arrow">' + arrow(238, cy, 300, cy, color=RED, w=2.8) + '</g>')
+    for rr, dl in ((5, .13), (3.4, .26)):
+        b.append(f'<g class="ion-trail-l" style="animation-delay:{dl}s">'
+                 + _electron(269, cy - 26, rr, RED) + '</g>')
     b.append(f'<g class="ion-leave">' + _electron(269, cy - 26, 7.5, RED) + '</g>')
     b.append(txt(269, cy - 48, '失去 1 个电子', fs=13.5, fill=RED, weight=700))
     b.append(atom(398, cy, [2, 8], BLUE, 'ion-na', 11, badge='+'))
@@ -350,6 +386,9 @@ def fig_ion(w=1000, h=420):
     b.append(txt(618, 238, '氯原子 Cl', fs=15, fill=INK, weight=700))
     b.append(txt(618, 262, '质子 17 · 电子 17（2,8,7）', fs=13, fill=MUT))
     b.append(f'<g class="ion-arrow">' + arrow(718, cy, 780, cy, color=GREEN, w=2.8) + '</g>')
+    for rr, dl in ((5, .13), (3.4, .26)):
+        b.append(f'<g class="ion-trail-j" style="animation-delay:{dl}s">'
+                 + _electron(749, cy - 26, rr, GREEN) + '</g>')
     b.append(f'<g class="ion-join">' + _electron(749, cy - 26, 7.5, GREEN) + '</g>')
     b.append(txt(749, cy - 48, '得到 1 个电子', fs=13.5, fill=GREEN, weight=700))
     b.append(atom(878, cy, [2, 8, 8], GREEN, 'ion-cl', 17, badge='−'))
@@ -384,7 +423,14 @@ def fig_isotope(w=960, h=390):
     extra = (_ball_grad('iso-p', '#F6C9BC', '#E08A72', '#B23A2C')
              + _ball_grad('iso-n', '#EDEFF1', '#B9C2C9', '#7E8A92')
              + _ball_grad('iso-cloud', '#EAF1FA', '#C4D9EE', '#8FB4D8'))
-    b = [_defs([BLUE, AMBER, RED, TEAL, GRAY], extra)]
+    b = [_defs([BLUE, AMBER, RED, TEAL, GRAY], extra),
+         '<style>'
+         '.iso-orb{animation:iso-spin 6.5s linear infinite}'
+         '.iso-nuc{transform-box:fill-box;transform-origin:center;animation:iso-nuc 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}'
+         '@keyframes iso-spin{to{transform:rotate(360deg)}}'
+         '@keyframes iso-nuc{0%,32%{transform:scale(.985)}80%,100%{transform:scale(1.025)}}'
+         '@media (prefers-reduced-motion:reduce){[class*="iso-"]{animation:none!important}}'
+         '</style>']
     data = [('氕', '¹H', 0, '相对原子质量 ≈ 1', ''),
             ('氘', '²H', 1, '相对原子质量 ≈ 2', '重氢'),
             ('氚', '³H', 2, '相对原子质量 ≈ 3', '有放射性')]
@@ -405,12 +451,15 @@ def fig_isotope(w=960, h=390):
             parts = [(-16, 0, True), (16, 0, False)]
         else:
             parts = [(0, -15, True), (-16, 13, False), (16, 13, False)]
+        nuc = []
         for dx, dy, is_p in parts:
-            b.append(_ball(cx + dx, cy + dy, 17, 'iso-p' if is_p else 'iso-n', RED if is_p else GRAY))
+            nuc.append(_ball(cx + dx, cy + dy, 17, 'iso-p' if is_p else 'iso-n', RED if is_p else GRAY))
             if is_p:
-                b.append(txt(cx + dx, cy + dy + 5, '+', fs=15, fill='#FFFFFF', weight=800))
+                nuc.append(txt(cx + dx, cy + dy + 5, '+', fs=15, fill='#FFFFFF', weight=800))
+        b.append(f'<g class="iso-nuc" style="animation-delay:{i * .55}s">' + ''.join(nuc) + '</g>')
         a = math.radians(-38)
-        b.append(_electron(cx + 64 * math.cos(a), cy + 64 * math.sin(a), 8, BLUE))
+        b.append(f'<g class="iso-orb" style="transform-box:view-box;transform-origin:{cx}px {cy}px">'
+                 + _electron(cx + 64 * math.cos(a), cy + 64 * math.sin(a), 8, BLUE) + '</g>')
         b.append(txt(cx, 240, f'质子 1 · 中子 {n} · 电子 1', fs=14, fill=INK, weight=600))
         b.append(txt(cx, 262, mass, fs=13.5, fill=MUT))
     b.append(_card(30, 288, 900, 84, TEAL, '#F4FAFC'))
@@ -430,7 +479,14 @@ def fig_isotope(w=960, h=390):
 # ---------- 2.4 元素分布与周期表 ----------
 def fig_elements(w=1020, h=486):
     b = [_defs([BLUE, GREEN, AMBER, PURPLE, GRAY],
-               _lin_grad('el-bar', '#5B93C4', '#2A6BA8', vertical=False))]
+               _lin_grad('el-bar', '#5B93C4', '#2A6BA8', vertical=False)),
+         '<style>'
+         '.el-bar{transform-box:fill-box;transform-origin:0 50%;animation:el-bar 5.2s cubic-bezier(.22,1,.36,1) infinite}'
+         '.el-cell{animation:el-cell 9.6s cubic-bezier(.22,1,.36,1) infinite}'
+         '@keyframes el-bar{0%,10%{transform:scaleX(.06);opacity:.55}46%,84%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.06);opacity:.55}}'
+         '@keyframes el-cell{0%,100%{opacity:0}3%,10%{opacity:.9}15%{opacity:0}}'
+         '@media (prefers-reduced-motion:reduce){[class*="el-"]{animation:none!important}}'
+         '</style>']
     # 左：地壳含量条形图（按含量降序，其余元素合计单列）
     b.append(_card(14, 14, 428, 458, LINE))
     b.append(txt(36, 48, '地壳中主要元素的含量（质量分数）', fs=15.5, fill=INK, weight=700, anchor='start'))
@@ -441,8 +497,10 @@ def fig_elements(w=1020, h=486):
         b.append(txt(36, y + 20, name, fs=14, fill='#4B6472', anchor='start', weight=600))
         b.append(f'<rect x="112" y="{y}" width="216" height="24" rx="7" fill="#EEF5F8"/>')
         bw = 216 * v / 50
-        b.append(f'<rect x="112" y="{y}" width="{bw:.1f}" height="24" rx="7" fill="{col}" opacity=".85"/>')
-        b.append(f'<rect x="116" y="{y + 3}" width="{max(bw - 8, 0):.1f}" height="7" rx="3.5" fill="#FFFFFF" opacity=".35"/>')
+        bi = bars.index((name, v, col))
+        b.append(f'<g class="el-bar" style="animation-delay:{bi * .38}s">'
+                 f'<rect x="112" y="{y}" width="{bw:.1f}" height="24" rx="7" fill="{col}" opacity=".85"/>'
+                 f'<rect x="116" y="{y + 3}" width="{max(bw - 8, 0):.1f}" height="7" rx="3.5" fill="#FFFFFF" opacity=".35"/></g>')
         b.append(txt(120 + bw, y + 18, f'{v:.2f}%', fs=13.5, fill=col, anchor='start', weight=700))
         y += 42
     b.append(txt(36, y + 20, '其他合计', fs=14, fill='#4B6472', anchor='start', weight=600))
@@ -484,6 +542,9 @@ def fig_elements(w=1020, h=486):
                 sym, num, kind = cell
                 col, fill = style[kind]
                 b.append(f'<rect x="{x}" y="{yy}" width="{cw - 6}" height="{ch - 6}" rx="8" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+                b.append(f'<rect class="el-cell" style="animation-delay:{(num - 1) * .48:.2f}s" x="{x}" y="{yy}" '
+                         f'width="{cw - 6}" height="{ch - 6}" rx="8" fill="none" stroke="{col}" '
+                         f'stroke-width="3" opacity="0"/>')
                 b.append(txt(x + 9, yy + 18, str(num), fs=13, fill=MUT, anchor='start', weight=600))
                 b.append(txt(x + (cw - 6) / 2, yy + 44, sym, fs=21, fill=col, weight=800))
             else:
@@ -507,18 +568,24 @@ def fig_heat(w=1000, h=460):
              + _lin_grad('ht-cold', '#CFE7F5', '#7FB7D8'))
     b = [_defs([RED, BLUE, AMBER, GREEN, GRAY], extra),
          '<style>'
-         '.ht-flow{animation:ht-flow 1.3s ease-in-out infinite alternate}'
-         '.ht-conv{stroke-dasharray:6 6;animation:ht-conv 1.1s linear infinite}'
-         '.ht-conv-r{stroke-dasharray:6 6;animation:ht-conv-r 1.4s linear infinite}'
-         '.ht-curve{stroke-dasharray:640;animation:ht-draw 7s ease-in-out infinite}'
-         '.ht-pt{animation:ht-pt 7s ease-in-out infinite}'
-         '.ht-eq{animation:ht-eq 7s ease-in-out infinite}'
-         '@keyframes ht-flow{from{opacity:.35}to{opacity:1}}'
+         '.ht-flow{animation:ht-flow 1.7s cubic-bezier(.22,1,.36,1) infinite}'
+         '.ht-conv{stroke-dasharray:6 6;filter:drop-shadow(0 0 2px rgba(178,58,44,.65));animation:ht-conv 1s linear infinite}'
+         '.ht-conv-r{stroke-dasharray:6 6;filter:drop-shadow(0 0 2px rgba(42,107,168,.6));animation:ht-conv-r 1.35s linear infinite}'
+         '.ht-curve{stroke-dasharray:640;filter:drop-shadow(0 1.5px 2px rgba(34,50,59,.3));animation:ht-draw 7.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ht-pt{transform-box:fill-box;transform-origin:center;animation:ht-pt 7.6s cubic-bezier(.34,1.4,.5,1) infinite}'
+         '.ht-eq{animation:ht-eq 7.6s cubic-bezier(.22,1,.36,1) infinite}'
+         '.ht-rise{filter:drop-shadow(0 0 3px rgba(232,131,59,.85));animation:ht-rise 2.6s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ht-sink{animation:ht-sink 3.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.ht-lab{animation:ht-lab 7.6s cubic-bezier(.22,1,.36,1) infinite}'
+         '@keyframes ht-flow{0%,100%{opacity:.32}34%,64%{opacity:1}84%{opacity:.55}}'
          '@keyframes ht-conv{to{stroke-dashoffset:-12}}'
          '@keyframes ht-conv-r{to{stroke-dashoffset:12}}'
-         '@keyframes ht-draw{0%{stroke-dashoffset:640}55%{stroke-dashoffset:0}88%{stroke-dashoffset:0}100%{stroke-dashoffset:640}}'
-         '@keyframes ht-pt{0%,12%{opacity:0}30%,88%{opacity:1}100%{opacity:0}}'
-         '@keyframes ht-eq{0%,42%{opacity:0}58%,88%{opacity:1}100%{opacity:0}}'
+         '@keyframes ht-draw{0%,6%{stroke-dashoffset:640}52%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:640}}'
+         '@keyframes ht-pt{0%,10%{opacity:0;transform:scale(.4)}24%{opacity:1;transform:scale(1.35)}32%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}'
+         '@keyframes ht-eq{0%,44%{opacity:0}60%,90%{opacity:1}100%{opacity:0}}'
+         '@keyframes ht-rise{0%{transform:translate(0,0) scale(.75);opacity:0}20%{opacity:.95}56%{transform:translate(2.6px,-34px) scale(1)}100%{transform:translate(-2px,-66px) scale(1.18);opacity:0}}'
+         '@keyframes ht-sink{0%{transform:translate(0,-8px);opacity:0}24%{opacity:.8}100%{transform:translate(2px,30px);opacity:0}}'
+         '@keyframes ht-lab{0%,100%{opacity:.6}18%,62%{opacity:1}86%{opacity:.6}}'
          '@media (prefers-reduced-motion:reduce){[class*="ht-"]{animation:none!important}}'
          '</style>']
     # 左：嵌套烧杯实验装置
@@ -539,12 +606,19 @@ def fig_heat(w=1000, h=460):
              f'stroke="{BLUE}" stroke-width="2.2" opacity=".6" marker-end="url(#ah-{BLUE.strip("#")})"/>')
     b.append(f'<path class="ht-conv-r" d="M 322 292 q 26 -34 12 -70" fill="none" '
              f'stroke="{BLUE}" stroke-width="2.2" opacity=".6" marker-end="url(#ah-{BLUE.strip("#")})"/>')
+    for k, dx in enumerate((-30, -6, 20, 42)):  # 热水内热微粒上浮（对流的微观示意）
+        b.append(f'<circle class="ht-rise" style="animation-delay:{k * .62}s" cx="{216 + dx}" '
+                 f'cy="246" r="{3.6 + k % 2}" fill="#E8833B" opacity="0"/>')
+    for k, dx in enumerate((-118, 112)):  # 冷水侧微粒下沉
+        b.append(f'<circle class="ht-sink" style="animation-delay:{k * 1.5}s" cx="{216 + dx}" '
+                 f'cy="222" r="3.4" fill="{BLUE}" opacity="0"/>')
     b.append(txt(232, 84, '温度计', fs=13, fill=MUT, anchor='start'))
     b.append(_leader(286, 150, 336, 128, RED))
-    b.append(txt(340, 124, '热水', fs=14, fill=RED, anchor='start', weight=700))
-    b.append(txt(340, 146, '放热', fs=13, fill=RED, anchor='start'))
+    b.append('<g class="ht-lab">' + txt(340, 124, '热水', fs=14, fill=RED, anchor='start', weight=700)
+             + txt(340, 146, '放热', fs=13, fill=RED, anchor='start') + '</g>')
     b.append(_leader(96, 250, 48, 282, BLUE))
-    b.append(txt(44, 306, '冷水吸热', fs=14, fill=BLUE, anchor='start', weight=700))
+    b.append('<g class="ht-lab" style="animation-delay:1.9s">'
+             + txt(44, 306, '冷水吸热', fs=14, fill=BLUE, anchor='start', weight=700) + '</g>')
     b.append(txt(216, 334, '小烧杯浸在大烧杯中，每 1 min 记录一次温度', fs=13, fill=FAINT))
     # 右：温度—时间曲线
     b.append(_card(434, 14, 552, 332, LINE))
@@ -569,7 +643,7 @@ def fig_heat(w=1000, h=460):
         d = 'M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in pts)
         b.append(f'<path class="ht-curve" d="{d}" fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round"/>')
         for k, (x, y) in enumerate(pts[::2]):
-            b.append(f'<circle class="ht-pt" style="animation-delay:{k * .55:.2f}s" cx="{x:.1f}" cy="{y:.1f}" '
+            b.append(f'<circle class="ht-pt" style="animation-delay:{k * .6:.2f}s" cx="{x:.1f}" cy="{y:.1f}" '
                      f'r="4" fill="#FFFFFF" stroke="{col}" stroke-width="2.2"/>')
     ey = pt(0, 45)[1]
     b.append(f'<line class="ht-eq" x1="{pt(6, 45)[0]:.1f}" y1="{ey:.1f}" x2="{x2}" y2="{ey:.1f}" stroke="{GRAY}" stroke-width="1.6" stroke-dasharray="6 5"/>')
@@ -592,21 +666,21 @@ def fig_temp(w=1000, h=436):
              + _lin_grad('tp-rail', '#C9D2D8', '#8C959C', vertical=False))
     b = [_defs([AMBER, RED, BLUE, GREEN, GRAY], extra),
          '<style>'
-         '.tp-cube{transform-box:fill-box;transform-origin:center;animation:tp-cube 4.5s ease-in-out infinite alternate}'
-         '.tp-fast{animation:tp-fast .85s ease-in-out infinite alternate}'
-         '.tp-slow{animation:tp-slow 3.4s ease-in-out infinite alternate}'
-         '.tp-bub{animation:tp-bub 2.6s ease-in infinite}'
-         '.tp-bub-fast{animation:tp-bub 1.25s ease-in infinite}'
-         '.tp-steam{animation:tp-steam 2.4s ease-in-out infinite}'
-         '.tp-flow{animation:tp-flow 1.2s ease-in-out infinite alternate}'
-         '.tp-rail{animation:tp-rail 3.6s ease-in-out infinite alternate}'
-         '@keyframes tp-cube{from{transform:scale(1)}to{transform:scale(.72) translateY(3px)}}'
-         '@keyframes tp-fast{from{transform:translate(-5px,4px)}to{transform:translate(6px,-5px)}}'
-         '@keyframes tp-slow{from{transform:translate(-2px,1.5px)}to{transform:translate(2px,-2px)}}'
-         '@keyframes tp-bub{0%{transform:translateY(8px);opacity:0}30%{opacity:.95}85%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}'
-         '@keyframes tp-steam{0%{transform:translateY(7px);opacity:.25}55%{opacity:.95}100%{transform:translateY(-11px);opacity:.2}}'
-         '@keyframes tp-flow{from{opacity:.35}to{opacity:1}}'
-         '@keyframes tp-rail{from{transform:translateX(5px)}to{transform:translateX(-5px)}}'
+         '.tp-cube{transform-box:fill-box;transform-origin:center;animation:tp-cube 5s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.tp-fast{filter:drop-shadow(0 0 2.5px rgba(255,255,255,.9));animation:tp-fast 1.7s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.tp-slow{animation:tp-slow 4.4s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.tp-bub{animation:tp-bub 2.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.tp-bub-fast{animation:tp-bub 1.35s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.tp-steam{animation:tp-steam 2.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.tp-flow{animation:tp-flow 1.7s cubic-bezier(.22,1,.36,1) infinite}'
+         '.tp-rail{animation:tp-rail 4.4s cubic-bezier(.45,.05,.2,1) infinite}'
+         '@keyframes tp-cube{0%,18%{transform:scale(1) rotate(0)}58%,82%{transform:scale(.7) translateY(3.4px) rotate(2.5deg)}100%{transform:scale(1)}}'
+         '@keyframes tp-fast{0%,100%{transform:translate(-5px,4px)}22%{transform:translate(3px,-5.5px)}46%{transform:translate(6px,2.5px)}70%{transform:translate(-3.5px,-4px)}}'
+         '@keyframes tp-slow{0%,100%{transform:translate(-2px,1.5px)}30%{transform:translate(1.2px,-2px)}58%{transform:translate(2.2px,.8px)}82%{transform:translate(-1px,2.2px)}}'
+         '@keyframes tp-bub{0%{transform:translate(0,8px) scale(.7);opacity:0}26%{opacity:.95}58%{transform:translate(2.4px,-24px) scale(1)}84%{opacity:.9}100%{transform:translate(-1.8px,-48px) scale(1.22);opacity:0}}'
+         '@keyframes tp-steam{0%{transform:translate(0,8px);opacity:.18}38%{opacity:.95}68%{transform:translate(2.6px,-6px)}100%{transform:translate(-2px,-14px);opacity:.15}}'
+         '@keyframes tp-flow{0%,100%{opacity:.32;transform:translateX(-1.5px)}34%,64%{opacity:1;transform:translateX(2.5px)}84%{opacity:.55}}'
+         '@keyframes tp-rail{0%,20%{transform:translateX(5px)}56%,82%{transform:translateX(-5px)}100%{transform:translateX(5px)}}'
          '@media (prefers-reduced-motion:reduce){[class*="tp-"]{animation:none!important}}'
          '</style>']
     b.append(txt(500, 34, '同一种物质，温度改变时性质也会改变', fs=16, fill=INK, weight=700))
@@ -687,25 +761,27 @@ def fig_density(w=1000, h=470):
              + _lin_grad('dn-brass', '#EFD28A', '#C79A3B'))
     b = [_defs([BLUE, AMBER, GREEN, TEAL, GRAY], extra),
          '<style>'
-         '.dn-hl{opacity:0;animation:dn-hl 10s ease-in-out infinite}'
-         '.dn-ptr{transform-box:view-box;transform-origin:172px 168px;animation:dn-ptr 3.4s ease-in-out infinite alternate}'
-         '.dn-pan{animation:dn-pan 3.4s ease-in-out infinite alternate}'
-         '.dn-pan-r{animation:dn-pan-r 3.4s ease-in-out infinite alternate}'
-         '.dn-dip{animation:dn-dip 4.6s ease-in-out infinite alternate}'
-         '.dn-men{animation:dn-men 2.2s ease-in-out infinite alternate}'
-         '.dn-formula{transform-box:fill-box;transform-origin:center;animation:dn-formula 10s ease-in-out infinite}'
-         '@keyframes dn-hl{0%{opacity:0}3%{opacity:1}17%{opacity:1}20%{opacity:0}100%{opacity:0}}'
-         '@keyframes dn-ptr{from{transform:rotate(-3.6deg)}to{transform:rotate(3.6deg)}}'
-         '@keyframes dn-pan{from{transform:translateY(-2.2px)}to{transform:translateY(2.2px)}}'
-         '@keyframes dn-pan-r{from{transform:translateY(2.2px)}to{transform:translateY(-2.2px)}}'
-         '@keyframes dn-dip{from{transform:translateY(-13px)}to{transform:translateY(0)}}'
-         '@keyframes dn-men{from{transform:translateY(-1.4px);opacity:.65}to{transform:translateY(1.4px);opacity:1}}'
-         '@keyframes dn-formula{0%,76%{transform:scale(1)}84%,94%{transform:scale(1.055)}100%{transform:scale(1)}}'
+         '.dn-hl{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 8px rgba(34,50,59,.32));animation:dn-hl 10s cubic-bezier(.22,1,.36,1) infinite}'
+         '.dn-ptr{transform-box:view-box;transform-origin:172px 168px;animation:dn-ptr 5.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.dn-pan{animation:dn-pan 5.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.dn-pan-r{animation:dn-pan-r 5.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.dn-dip{animation:dn-dip 5.4s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.dn-ripple{transform-box:fill-box;transform-origin:center;animation:dn-ripple 5.4s cubic-bezier(.22,1,.36,1) infinite}'
+         '.dn-men{animation:dn-men 2.8s cubic-bezier(.45,.05,.2,1) infinite alternate}'
+         '.dn-formula{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 2px 5px rgba(14,110,126,.35));animation:dn-formula 10s cubic-bezier(.34,1.4,.5,1) infinite}'
+         '@keyframes dn-hl{0%{opacity:0;transform:scale(.993)}3%{opacity:1;transform:scale(1.004)}7%,17%{opacity:1;transform:scale(1)}21%,100%{opacity:0;transform:scale(.997)}}'
+         '@keyframes dn-ptr{0%{transform:rotate(-3.8deg)}16%{transform:rotate(3.1deg)}32%{transform:rotate(-2.3deg)}48%{transform:rotate(1.5deg)}64%{transform:rotate(-.8deg)}80%,92%{transform:rotate(0)}100%{transform:rotate(-3.8deg)}}'
+         '@keyframes dn-pan{0%{transform:translateY(-2.4px)}16%{transform:translateY(1.9px)}32%{transform:translateY(-1.4px)}48%{transform:translateY(.9px)}64%{transform:translateY(-.5px)}80%,92%{transform:translateY(0)}100%{transform:translateY(-2.4px)}}'
+         '@keyframes dn-pan-r{0%{transform:translateY(2.4px)}16%{transform:translateY(-1.9px)}32%{transform:translateY(1.4px)}48%{transform:translateY(-.9px)}64%{transform:translateY(.5px)}80%,92%{transform:translateY(0)}100%{transform:translateY(2.4px)}}'
+         '@keyframes dn-dip{0%,14%{transform:translateY(-14px)}46%{transform:translateY(1.6px)}56%{transform:translateY(-.8px)}64%,86%{transform:translateY(0)}100%{transform:translateY(-14px)}}'
+         '@keyframes dn-ripple{0%,40%{transform:scale(.35);opacity:0}52%{opacity:.85}78%,100%{transform:scale(1.5);opacity:0}}'
+         '@keyframes dn-men{0%,30%{transform:translateY(-1.3px);opacity:.65}78%,100%{transform:translateY(1.3px);opacity:1}}'
+         '@keyframes dn-formula{0%,76%{transform:scale(1)}83%{transform:scale(1.065)}89%{transform:scale(.995)}93%,97%{transform:scale(1.03)}100%{transform:scale(1)}}'
          '@media (prefers-reduced-motion:reduce){[class*="dn-"]{animation:none!important}}'
          '</style>']
     _dn_hl = lambda x, y, w, h, col, d: (
         f'<rect class="dn-hl" style="animation-delay:{d}s" x="{x}" y="{y}" width="{w}" height="{h}" '
-        f'rx="16" fill="none" stroke="{col}" stroke-width="3.2"/>')
+        f'rx="16" fill="none" stroke="{col}" stroke-width="3.2" opacity="0"/>')
 
     def stone(cx, cy, s=1.0):
         pts = [(-30, 14), (-26, -6), (-12, -18), (6, -22), (24, -12), (30, 4), (22, 15), (-8, 17)]
@@ -778,6 +854,8 @@ def fig_density(w=1000, h=470):
         for j in range(1, 5):
             b.append(f'<line x1="{gx}" y1="{ty + j * 10.4:.1f}" x2="{gx + 11}" y2="{ty + j * 10.4:.1f}" stroke="#A9BEC8" stroke-width="1.2"/>')
     b.append(f'<line x1="{gx + 72}" y1="{gy - 6}" x2="{gx + 66}" y2="262" stroke="#8A6D3B" stroke-width="1.8" stroke-dasharray="5 3"/>')
+    b.append(f'<ellipse class="dn-ripple" cx="{gx + 62}" cy="182" rx="34" ry="6" fill="none" '
+             f'stroke="{BLUE}" stroke-width="2.2" opacity="0"/>')
     b.append(f'<g class="dn-dip">' + stone(gx + 62, 288, 0.95) + '</g>')
     b.append(_rich(496, 348, [('石块浸没，V = V', 0, 13.5), ('2', 4, 13), (' − V', 0, 13.5),
                               ('1', 4, 13), (' = 20 cm', 0, 13.5), ('3', -6, 13)], fill=MUT))

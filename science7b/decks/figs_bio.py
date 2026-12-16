@@ -14,48 +14,59 @@ MUT = '#5C7280'      # 次要文字（13px 仍可读）
 FAINT = '#7E939E'
 
 _FBIO_STYLE = """<style>
-.fbio-hr-fetus{transform-box:fill-box;transform-origin:50% 55%;animation:fbio-hr-grow 3.2s ease-in-out infinite alternate}
-@keyframes fbio-hr-grow{from{transform:scale(.985)}to{transform:scale(1.02)}}
-.fbio-hr-placenta{transform-box:fill-box;transform-origin:center;animation:fbio-hr-grow 2.4s ease-in-out infinite alternate}
-.fbio-hr-heart{transform-box:fill-box;transform-origin:center;animation:fbio-hr-beat 1.05s ease-in-out infinite}
-@keyframes fbio-hr-beat{0%,100%{transform:scale(1)}18%{transform:scale(1.5)}36%{transform:scale(1.05)}52%{transform:scale(1.32)}}
-.fbio-hr-ring{transform-box:fill-box;transform-origin:center;animation:fbio-hr-ring 1.05s ease-out infinite}
-@keyframes fbio-hr-ring{0%{transform:scale(.55);opacity:.8}80%,100%{transform:scale(1.9);opacity:0}}
-.fbio-hr-flow{stroke-dasharray:3 11;animation:fbio-dash 1.1s linear infinite}
-.fbio-hr-tube{stroke-dasharray:2.5 13.5;animation:fbio-dash 1.6s linear infinite}
+/* 动效语言：到达 easeOut(.22,1,.36,1) / 生长 smooth(.45,.05,.2,1) /
+   弹跳 spring(.34,1.4,.5,1) / 下落 gravity(.5,0,.8,.4)；循环含停顿保持，
+   粒子带辉光与拖尾影，标签与过程同步高亮。 */
+.fbio-hr-fetus{transform-box:fill-box;transform-origin:50% 55%;animation:fbio-hr-grow 3.6s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-hr-grow{0%,22%{transform:scale(.985) rotate(-.25deg)}72%,100%{transform:scale(1.02) rotate(.3deg)}}
+.fbio-hr-placenta{transform-box:fill-box;transform-origin:center;animation:fbio-hr-pulse 2.6s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-hr-pulse{0%,30%{transform:scale(.99)}78%,100%{transform:scale(1.025)}}
+.fbio-hr-heart{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px rgba(214,69,80,.85));animation:fbio-hr-beat 1.15s cubic-bezier(.34,1.4,.5,1) infinite}
+@keyframes fbio-hr-beat{0%,100%{transform:scale(1)}14%{transform:scale(1.52)}28%{transform:scale(1.04)}42%{transform:scale(1.34)}58%{transform:scale(.97)}72%{transform:scale(1)}}
+.fbio-hr-ring{transform-box:fill-box;transform-origin:center;animation:fbio-hr-ring 1.15s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fbio-hr-ring{0%{transform:scale(.5);opacity:.85}55%{opacity:.28}82%,100%{transform:scale(2);opacity:0}}
+.fbio-hr-flow{stroke-dasharray:3 11;filter:drop-shadow(0 0 2.5px rgba(214,69,80,.8));animation:fbio-dash 1.05s linear infinite}
+.fbio-hr-tube{stroke-dasharray:2.5 13.5;filter:drop-shadow(0 0 2.5px rgba(178,58,44,.65));animation:fbio-dash 1.5s linear infinite}
 @keyframes fbio-dash{to{stroke-dashoffset:-56}}
-.fbio-hr-node{transform-box:fill-box;transform-origin:center;animation:fbio-hr-node 6s ease-in-out infinite}
-@keyframes fbio-hr-node{0%,100%{transform:scale(1)}4%{transform:scale(1.6)}14%{transform:scale(1)}}
-.fbio-hr-travel{animation:fbio-hr-travel 6s ease-in-out infinite}
-@keyframes fbio-hr-travel{0%{transform:translateX(0);opacity:0}4%{transform:translateX(64px);opacity:1}29%{transform:translateX(304px)}54%{transform:translateX(544px)}79%,90%{transform:translateX(784px);opacity:1}100%{transform:translateX(784px);opacity:0}}
-.fbio-gm-card{opacity:0;animation:fbio-gm-card 8s ease-in-out infinite}
-@keyframes fbio-gm-card{0%{opacity:0}5%,20%{opacity:.95}28%,100%{opacity:0}}
-.fbio-gm-swell{transform-box:fill-box;transform-origin:center;animation:fbio-gm-swell 2.6s ease-in-out infinite alternate}
-@keyframes fbio-gm-swell{from{transform:scale(.93)}to{transform:scale(1.06)}}
-.fbio-gm-drop{animation:fbio-gm-drop 2.2s ease-in-out infinite alternate}
-@keyframes fbio-gm-drop{from{transform:translateY(-5px);opacity:.45}to{transform:translateY(6px);opacity:1}}
-.fbio-gm-root{transform-box:fill-box;transform-origin:50% 0;animation:fbio-gm-growy 4s ease-in-out infinite}
-@keyframes fbio-gm-growy{0%,12%{transform:scaleY(.55);opacity:.55}55%,86%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.55);opacity:.55}}
-.fbio-gm-shoot{transform-box:fill-box;transform-origin:5% 100%;animation:fbio-gm-grow 4s ease-in-out infinite}
-.fbio-gm-seedling{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-gm-grow 4s ease-in-out infinite}
-@keyframes fbio-gm-grow{0%,12%{transform:scale(.72);opacity:.6}55%,86%{transform:scale(1);opacity:1}100%{transform:scale(.72);opacity:.6}}
-.fbio-gm-arrow{animation:fbio-gm-arrow 1.6s ease-in-out infinite alternate}
-@keyframes fbio-gm-arrow{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
-.fbio-gm-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-sway 2.8s ease-in-out infinite alternate}
-@keyframes fbio-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.fbio-gm-snow{transform-box:fill-box;transform-origin:center;animation:fbio-spin 7s linear infinite}
+.fbio-hr-node{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 3px rgba(178,58,44,.7));animation:fbio-hr-node 6s cubic-bezier(.34,1.4,.5,1) infinite}
+@keyframes fbio-hr-node{0%,100%{transform:scale(1)}5%{transform:scale(1.75)}11%{transform:scale(.9)}17%{transform:scale(1.18)}24%{transform:scale(1)}}
+.fbio-hr-lab{transform-box:fill-box;transform-origin:center;animation:fbio-hr-lab 6s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fbio-hr-lab{0%,100%{opacity:.55}6%,20%{opacity:1}34%{opacity:.55}}
+.fbio-hr-travel{filter:drop-shadow(0 0 5px rgba(214,69,80,.9));animation:fbio-hr-travel 6s cubic-bezier(.45,.05,.2,1) infinite}
+.fbio-hr-trail{animation:fbio-hr-travel 6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fbio-hr-travel{0%{transform:translateX(0);opacity:0}3%{opacity:1}10%,19%{transform:translateX(64px)}35%,44%{transform:translateX(304px)}60%,69%{transform:translateX(544px)}85%,93%{transform:translateX(784px);opacity:1}100%{transform:translateX(784px);opacity:0}}
+.fbio-gm-card{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 7px rgba(44,131,85,.4));animation:fbio-gm-card 8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fbio-gm-card{0%{opacity:0;transform:scale(.992)}5%{opacity:.95;transform:scale(1.004)}9%,20%{opacity:.95;transform:scale(1)}27%,100%{opacity:0;transform:scale(.996)}}
+.fbio-gm-lab{transform-box:fill-box;transform-origin:center;animation:fbio-gm-lab 8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fbio-gm-lab{0%,100%{opacity:.55}5%,20%{opacity:1}29%{opacity:.55}}
+.fbio-gm-swell{transform-box:fill-box;transform-origin:center;animation:fbio-gm-swell 2.9s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-gm-swell{0%,26%{transform:scale(.94,.965)}76%,100%{transform:scale(1.055,1.03)}}
+.fbio-gm-drop{filter:drop-shadow(0 0 2.5px rgba(42,107,168,.65));animation:fbio-gm-drop 2.3s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes fbio-gm-drop{0%{transform:translateY(-9px) scaleY(.92);opacity:0}22%{opacity:.95}72%{transform:translateY(7px) scaleY(1.14);opacity:.95}86%{transform:translateY(10px) scaleY(.82);opacity:.5}100%{transform:translateY(11px) scaleY(.7);opacity:0}}
+.fbio-gm-root{transform-box:fill-box;transform-origin:50% 0;animation:fbio-gm-growy 4.4s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fbio-gm-growy{0%,14%{transform:scaleY(.52);opacity:.5}50%{transform:scaleY(1.035);opacity:1}60%{transform:scaleY(.99)}66%,87%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.52);opacity:.5}}
+.fbio-gm-shoot{transform-box:fill-box;transform-origin:5% 100%;animation:fbio-gm-grow 4.4s cubic-bezier(.45,.05,.2,1) infinite}
+.fbio-gm-seedling{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-gm-grow 4.4s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fbio-gm-grow{0%,14%{transform:scale(.7) rotate(-1.2deg);opacity:.55}50%{transform:scale(1.03) rotate(.5deg);opacity:1}60%{transform:scale(.995) rotate(0)}66%,87%{transform:scale(1);opacity:1}100%{transform:scale(.7) rotate(-1.2deg);opacity:.55}}
+.fbio-gm-arrow{animation:fbio-gm-arrow 1.9s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fbio-gm-arrow{0%,46%{transform:translateX(-2px);opacity:.5}66%,84%{transform:translateX(4px);opacity:1}100%{transform:translateX(-2px);opacity:.5}}
+.fbio-gm-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-sway 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-sway{0%{transform:rotate(-3deg)}38%{transform:rotate(.6deg)}68%{transform:rotate(2.2deg)}100%{transform:rotate(3.2deg)}}
+.fbio-gm-snow{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 3px rgba(42,107,168,.55));animation:fbio-spin 8s linear infinite}
 @keyframes fbio-spin{to{transform:rotate(360deg)}}
-.fbio-bd-bud{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-bd-bud 3s ease-in-out infinite alternate}
-@keyframes fbio-bd-bud{from{transform:scale(.94)}to{transform:scale(1.1)}}
-.fbio-bd-side{transform-box:fill-box;transform-origin:15% 88%;animation:fbio-bd-bud 3s ease-in-out infinite alternate}
-.fbio-bd-side-l{transform-box:fill-box;transform-origin:85% 90%;animation:fbio-bd-bud 3s ease-in-out infinite alternate}
-.fbio-bd-flower{transform-box:fill-box;transform-origin:100% 50%;animation:fbio-bd-bud 3.4s ease-in-out infinite alternate}
-.fbio-bd-auxin{animation:fbio-bd-auxin 3.6s linear infinite}
-@keyframes fbio-bd-auxin{0%{transform:translateY(0);opacity:0}12%{opacity:.95}82%{transform:translateY(238px);opacity:.95}100%{transform:translateY(262px);opacity:0}}
-.fbio-bd-tree{transform-box:fill-box;transform-origin:50% 96%;animation:fbio-bd-sway 4.5s ease-in-out infinite alternate}
-@keyframes fbio-bd-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
-.fbio-bd-tree2{transform-box:fill-box;transform-origin:50% 96%;animation:fbio-bd-grow 4.5s ease-in-out infinite alternate}
-@keyframes fbio-bd-grow{from{transform:scale(.985)}to{transform:scale(1.015)}}
+.fbio-bd-bud{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-bd-bud 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-bd-bud{0%,28%{transform:scale(.94)}74%,100%{transform:scale(1.1)}}
+.fbio-bd-side{transform-box:fill-box;transform-origin:15% 88%;animation:fbio-bd-bud 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}
+.fbio-bd-side-l{transform-box:fill-box;transform-origin:85% 90%;animation:fbio-bd-bud 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}
+.fbio-bd-flower{transform-box:fill-box;transform-origin:100% 50%;animation:fbio-bd-flower 3.8s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-bd-flower{0%,26%{transform:scale(.95) rotate(-1deg)}76%,100%{transform:scale(1.09) rotate(1.2deg)}}
+.fbio-bd-auxin{filter:drop-shadow(0 0 4px rgba(185,114,19,.85));animation:fbio-bd-auxin 3.8s cubic-bezier(.45,.05,.35,1) infinite}
+.fbio-bd-auxin-t{animation:fbio-bd-auxin 3.8s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fbio-bd-auxin{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}34%{transform:translate(1.6px,74px)}62%{transform:translate(-1.4px,152px);opacity:.95}86%{transform:translate(.8px,232px);opacity:.9}100%{transform:translate(0,262px);opacity:0}}
+.fbio-bd-tree{transform-box:fill-box;transform-origin:50% 96%;animation:fbio-bd-sway 5.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-bd-sway{0%{transform:rotate(-.75deg)}36%{transform:rotate(.18deg)}70%{transform:rotate(.55deg)}100%{transform:rotate(.8deg)}}
+.fbio-bd-tree2{transform-box:fill-box;transform-origin:50% 96%;animation:fbio-bd-grow 5.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fbio-bd-grow{0%,30%{transform:scale(.985)}76%,100%{transform:scale(1.018)}}
 @media (prefers-reduced-motion:reduce){[class*="fbio-"]{animation:none!important}}
 </style>"""
 
@@ -79,6 +90,7 @@ def _leader(x, y, tx, ty, col, anchor='start'):
     mx = tx - 14 if anchor == 'start' else tx + 14
     return (f'<path d="M {x} {y} L {mx} {y} L {mx} {ty - 5}" fill="none" stroke="{col}" '
             f'stroke-width="1.2" stroke-dasharray="4 3"/>'
+            f'<circle cx="{x}" cy="{y}" r="6" fill="{col}" opacity=".18"/>'
             f'<circle cx="{x}" cy="{y}" r="3.4" fill="{col}" stroke="#FFFFFF" stroke-width="1.2"/>')
 
 
@@ -102,7 +114,10 @@ def _leaf(cx, cy, ln, wd, ang, fill, stroke, vein=None):
         f'stroke="{v}" stroke-width="1" fill="none" opacity=".55"/>'
         for t in (.24, .46, .66))
     return (f'<g transform="translate({cx} {cy}) rotate({ang})">'
+            f'<path d="{d}" fill="#22323B" opacity=".10" transform="translate(1.6 2.6)"/>'
             f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            f'<path d="M {ln * .1} {-wd * .34} Q {ln * .5} {-wd * .62} {ln * .86} {-wd * .18}" '
+            f'fill="none" stroke="#FFFFFF" stroke-width="{max(wd * .16, 1.6):.1f}" opacity=".38" stroke-linecap="round"/>'
             f'<path d="M 0 0 L {ln * .96} 0" stroke="{v}" stroke-width="1.4" opacity=".7"/>'
             f'{side}</g>')
 
@@ -270,6 +285,7 @@ def fig_organs(w=1020, h=618):
     y = 78
     for sid, name, where, func, icon, col in plant:
         b.append(f'<g class="sp" id="{sid}">')
+        b.append(f'<rect x="26" y="{y + 5}" width="462" height="90" rx="12" fill="#22323B" opacity=".07"/>')
         b.append(f'<rect x="24" y="{y}" width="466" height="92" rx="12" fill="#FFFFFF" stroke="{col}" stroke-width="1.4"/>')
         b.append(f'<rect x="36" y="{y + 12}" width="100" height="68" rx="9" fill="#FBFEFB" stroke="{col}" stroke-width="1" opacity=".95"/>')
         b.append(f'<clipPath id="og-c-{sid}"><rect x="38" y="{y + 14}" width="96" height="64" rx="8"/></clipPath>')
@@ -289,6 +305,7 @@ def fig_organs(w=1020, h=618):
     y = 78
     for sid, name, where, func, icon in animal:
         b.append(f'<g class="sp" id="{sid}">')
+        b.append(f'<rect x="532" y="{y + 5}" width="464" height="116" rx="12" fill="#22323B" opacity=".07"/>')
         b.append(f'<rect x="530" y="{y}" width="468" height="118" rx="12" fill="#FFFFFF" stroke="{RED}" stroke-width="1.4"/>')
         b.append(f'<rect x="542" y="{y + 14}" width="100" height="90" rx="9" fill="#FFFCFB" stroke="{RED}" stroke-width="1"/>')
         b.append(f'<clipPath id="og-c-{sid}"><rect x="544" y="{y + 17}" width="96" height="84" rx="8"/></clipPath>')
@@ -358,6 +375,7 @@ def fig_human_repro(w=1020, h=586):
     uterus = (f'M {cx - 104} 118 C {cx - 104} 82 {cx - 58} 62 {cx} 62 C {cx + 58} 62 {cx + 104} 82 '
               f'{cx + 104} 118 C {cx + 104} 196 {cx + 82} 268 {cx + 40} 312 L {cx + 30} 352 '
               f'L {cx - 30} 352 L {cx - 40} 312 C {cx - 82} 268 {cx - 104} 196 {cx - 104} 118 Z')
+    b.append(f'<ellipse cx="{cx + 6}" cy="368" rx="118" ry="16" fill="#8C4A52" opacity=".14"/>')
     b.append(f'<path d="{uterus}" fill="url(#hr-wall)" stroke="{RED}" stroke-width="2.4"/>')
     # 宫腔（内膜面）：壁厚均匀可见肌层
     cavity = (f'M {cx - 78} 124 C {cx - 78} 96 {cx - 42} 86 {cx} 86 C {cx + 42} 86 {cx + 78} 96 '
@@ -392,6 +410,8 @@ def fig_human_repro(w=1020, h=586):
     # 胎心搏动：心点缩放 + 扩散环
     b.append(f'<circle class="fbio-hr-ring" cx="{cx - 18}" cy="222" r="10" fill="none" '
              f'stroke="{RED}" stroke-width="2" opacity="0"/>')
+    b.append(f'<circle class="fbio-hr-ring" style="animation-delay:.2s" cx="{cx - 18}" cy="222" r="10" '
+             f'fill="none" stroke="{RED}" stroke-width="1.4" opacity="0"/>')
     b.append(f'<circle class="fbio-hr-heart" cx="{cx - 18}" cy="222" r="5.5" fill="#D64550" '
              f'stroke="#FFFFFF" stroke-width="1.4"/>')
     b.append('</g>')
@@ -432,8 +452,12 @@ def fig_human_repro(w=1020, h=586):
         b.append(f'<circle cx="{x}" cy="{ty}" r="10" fill="#FFFFFF" stroke="{RED}" stroke-width="2.8"/>')
         b.append(f'<circle class="fbio-hr-node" style="animation-delay:{ni * 1.5}s" '
                  f'cx="{x}" cy="{ty}" r="3.8" fill="{RED}"/>')
-        b.append(txt(x, ty - 22, t, fs=15.5, fill=RED, weight=700))
-        b.append(txt(x, ty + 32, d, fs=13, fill=MUT))
+        b.append(f'<g class="fbio-hr-lab" style="animation-delay:{ni * 1.5}s">'
+                 + txt(x, ty - 22, t, fs=15.5, fill=RED, weight=700)
+                 + txt(x, ty + 32, d, fs=13, fill=MUT) + '</g>')
+    for tr, (rr, dl, op) in enumerate(((4.6, .16, .38), (3.2, .32, .2))):
+        b.append(f'<circle class="fbio-hr-trail" style="animation-delay:{dl}s" cx="86" cy="{ty}" '
+                 f'r="{rr}" fill="{RED}" opacity="0"/>')
     b.append(f'<circle class="fbio-hr-travel" cx="86" cy="{ty}" r="6.5" fill="{RED}" '
              f'stroke="#FFFFFF" stroke-width="1.6" opacity="0"/>')
     b.append(txt(510, 566, '受精在输卵管，发育在子宫；胎盘与脐带完成母胎物质交换', fs=13.5, fill=FAINT))
@@ -451,6 +475,7 @@ def fig_egg(w=980, h=506):
     # 真卵形：左端钝圆（气室所在），右端渐尖
     shell = ('M 212 258 C 212 150 322 90 464 92 C 618 94 738 156 768 232 '
              'C 780 262 766 298 730 330 C 662 390 548 424 440 422 C 314 420 212 360 212 258 Z')
+    b.append('<ellipse cx="498" cy="436" rx="262" ry="17" fill="#8C7A5B" opacity=".16"/>')
     b.append(f'<path d="{shell}" fill="url(#eg-shell)" stroke="#B98F3E" stroke-width="3"/>')
     # 卵壳气孔（壳面小点）
     for k in range(46):
@@ -517,6 +542,8 @@ def fig_seed(w=1020, h=486):
         _grad('sd-embryo', [(0, '#E4F2D2', 1), (1, '#BFDCA0', 1)]),
     ])]
     b.append(f'<line x1="510" y1="42" x2="510" y2="438" stroke="{LINE}" stroke-width="2" stroke-dasharray="6 6"/>')
+    b.append('<ellipse cx="232" cy="372" rx="140" ry="14" fill="#8C7A5B" opacity=".15"/>'
+             '<ellipse cx="732" cy="378" rx="126" ry="14" fill="#8C7A5B" opacity=".15"/>')
 
     # —— 菜豆：肾形种子，种脐在凹侧；剥开后两片肥厚子叶夹胚轴 ——
     # 后片子叶（错开露出）
@@ -595,6 +622,12 @@ def _soil(cx, surf, seed):
         px = cx - 96 + (k * 37 + seed * 53) % 192
         py = surf + 12 + (k * 29 + seed * 17) % 66
         o += f'<circle cx="{px}" cy="{py}" r="{2 + k % 3}" fill="#B98F5A" opacity=".55"/>'
+    for k in range(9):  # 小石砾与深色腐殖质斑，土层质感
+        px = cx - 88 + (k * 61 + seed * 31) % 176
+        py = surf + 18 + (k * 43 + seed * 13) % 56
+        o += (f'<ellipse cx="{px}" cy="{py}" rx="{4 + k % 3}" ry="{2.6 + k % 2}" '
+              f'fill="#8A6A42" opacity=".5"/>')
+    o += (f'<rect x="{cx - 104}" y="{surf}" width="208" height="10" fill="#6E5230" opacity=".28"/>')
     return o
 
 
@@ -638,11 +671,13 @@ def fig_germinate(w=1000, h=478):
     surf = 196
     for i in range(4):
         cx = 132 + i * 246
+        b.append(f'<rect x="{cx - 109}" y="19" width="218" height="278" rx="14" fill="#22323B" opacity=".07"/>')
         b.append(f'<rect x="{cx - 112}" y="14" width="224" height="282" rx="14" fill="#FCFEFB" stroke="{LINE}" stroke-width="1.4"/>')
         b.append(f'<rect class="fbio-gm-card" style="animation-delay:{i * 2}s" x="{cx - 112}" y="14" '
-                 f'width="224" height="282" rx="14" fill="none" stroke="{GREEN}" stroke-width="3"/>')
-        b.append(txt(cx, 44, stages[i][0], fs=16.5, fill=GREEN, weight=700))
-        b.append(txt(cx, 66, stages[i][1], fs=13, fill=MUT))
+                 f'width="224" height="282" rx="14" fill="none" stroke="{GREEN}" stroke-width="3" opacity="0"/>')
+        b.append(f'<g class="fbio-gm-lab" style="animation-delay:{i * 2}s">'
+                 + txt(cx, 44, stages[i][0], fs=16.5, fill=GREEN, weight=700)
+                 + txt(cx, 66, stages[i][1], fs=13, fill=MUT) + '</g>')
         b.append(f'<clipPath id="gm-c{i}"><rect x="{cx - 104}" y="76" width="208" height="212" rx="10"/></clipPath>')
         scene = [f'<rect x="{cx - 104}" y="76" width="208" height="120" fill="#F2F8FC"/>',
                  _soil(cx, surf, i + 1)]
@@ -797,7 +832,10 @@ def fig_bud(w=980, h=430):
     b.append('<g class="fbio-bd-flower">' + _bud_shape(152, 250, 46, 24, 168, 'url(#bd-flower)', '#C4667E') + '</g>')
     # 生长素自顶芽沿茎向下运输（抑制侧芽，形成顶端优势）
     for k in range(4):
-        b.append(f'<circle class="fbio-bd-auxin" style="animation-delay:{k * .9}s" cx="235" cy="114" '
+        for rr, dl, op in ((2.8, .14, .4), (1.9, .28, .22)):
+            b.append(f'<circle class="fbio-bd-auxin-t" style="animation-delay:{k * .95 + dl}s" '
+                     f'cx="235" cy="114" r="{rr}" fill="{AMBER}" opacity="0"/>')
+        b.append(f'<circle class="fbio-bd-auxin" style="animation-delay:{k * .95}s" cx="235" cy="114" '
                  f'r="4.2" fill="{AMBER}" stroke="#FFFFFF" stroke-width="1.2" opacity="0"/>')
     b.append(_lab(232, 62, 306, 52, '顶芽（枝芽）', GREEN, '发育使主茎长高'))
     b.append(_lab(356, 132, 404, 102, '侧芽', GREEN, '叶腋 → 侧枝'))
@@ -827,6 +865,7 @@ def fig_protist(w=1000, h=506):
             f'C {pcx + 96} {pcy - 86} {pcx + 158} {pcy - 44} {pcx + 150} {pcy + 2} '
             f'C {pcx + 140} {pcy + 52} {pcx + 62} {pcy + 88} {pcx - 18} {pcy + 86} '
             f'C {pcx - 96} {pcy + 84} {pcx - 146} {pcy + 44} {pcx - 148} {pcy - 18} Z')
+    b.append(f'<ellipse cx="{pcx + 4}" cy="{pcy + 112}" rx="146" ry="13" fill="{TEAL}" opacity=".12"/>')
     b.append(f'<path d="{body}" fill="url(#pr-para)" stroke="{TEAL}" stroke-width="2.6"/>')
     # 纤毛：沿体表均匀密布，朝后倾斜
     for k in range(64):

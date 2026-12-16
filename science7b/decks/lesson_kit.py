@@ -82,24 +82,56 @@ VX_CSS = """
 .vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
 .vx-ctl .grp{display:flex;align-items:center;gap:6px;}
 .vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
-.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
-.vx button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;}
-.vx button:hover{border-color:#16909F;color:#0E6E7E;}
-.vx button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.vx button.go{background:#B97213;border-color:#B97213;color:#fff;font-weight:700;}
-.vx button:disabled{opacity:.45;cursor:default;}
-.vx input[type=range]{accent-color:#0E6E7E;width:150px;}
-.vx input[type=text]{border:1px solid #C8DCE4;border-radius:8px;padding:5px 10px;
-  font-size:15px;width:110px;font-family:inherit;color:#22323B;}
+.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;background:#E7F3F5;
+  border-radius:8px;padding:1px 7px;transition:background .18s ease;}
+.vx-ctl [data-seg]{background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:3px;gap:2px;}
+.vx button{border:1px solid #C8DCE4;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
+  color:#33586B;border-radius:16px;min-height:38px;padding:6px 14px;font-size:14px;cursor:pointer;
+  font-family:inherit;box-shadow:0 1px 2px rgba(34,50,59,.07);
+  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+.vx button:hover{border-color:#16909F;color:#0E6E7E;box-shadow:0 3px 9px rgba(14,110,126,.16);transform:translateY(-1px);}
+.vx button:active{transform:translateY(0) scale(.965);box-shadow:0 1px 2px rgba(34,50,59,.12);}
+.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(22,144,159,.45);outline-offset:2px;}
+.vx button.on{background:linear-gradient(180deg,#128294,#0E6E7E);border-color:#0E6E7E;color:#fff;
+  font-weight:600;box-shadow:0 3px 10px rgba(14,110,126,.30),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go{background:linear-gradient(180deg,#D98A1F,#B97213);border-color:#A86610;color:#fff;font-weight:700;
+  box-shadow:0 3px 10px rgba(185,114,19,.32),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go:hover{color:#fff;}
+.vx button.vx-pause{min-width:74px;}
+.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#128294,#0E6E7E);color:#fff;border-color:#0E6E7E;}
+.vx button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
+.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:#0E6E7E;width:156px;height:32px;
+  background:transparent;cursor:pointer;touch-action:pan-y;}
+.vx input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+  background:linear-gradient(90deg,#16909F var(--vx-fill,50%),#DCE8EE var(--vx-fill,50%));
+  box-shadow:inset 0 1px 2px rgba(34,50,59,.18);}
+.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);
+  border:2px solid #0E6E7E;box-shadow:0 2px 6px rgba(14,110,126,.35);transition:transform .13s ease;}
+.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18);}
+.vx input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DCE8EE;}
+.vx input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:#16909F;}
+.vx input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);border:2px solid #0E6E7E;
+  box-shadow:0 2px 6px rgba(14,110,126,.35);}
+.vx input[type=text]{border:1px solid #C8DCE4;border-radius:10px;padding:7px 11px;min-height:38px;
+  font-size:15px;width:110px;font-family:inherit;color:#22323B;background:#fff;
+  box-shadow:inset 0 1px 3px rgba(34,50,59,.08);transition:border-color .16s ease,box-shadow .16s ease;}
+.vx input[type=text]:focus{border-color:#16909F;box-shadow:0 0 0 3px rgba(22,144,159,.18);}
 .vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#FCFEFE,#F2F8FA);border:1px solid #E1EDF1;border-radius:12px;overflow:hidden;}
+  background:linear-gradient(180deg,#FCFEFE,#EEF6F8);border:1px solid #DCE8EE;border-radius:14px;overflow:hidden;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -18px 34px rgba(14,110,126,.055),0 2px 10px rgba(34,50,59,.05);}
 .vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
-.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#F4FAFC;
-  border:1px solid #DCE8EE;border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.55;}
-.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx-stage svg text{text-rendering:optimizeLegibility;}
+.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  background:linear-gradient(180deg,#F8FCFD,#EFF6F8);
+  border:1px solid #DCE8EE;border-radius:12px;padding:9px 15px;font-size:14.5px;line-height:1.55;
+  box-shadow:inset 0 1px 0 #fff;}
+.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;display:inline-block;}
 .vx-read .concl{flex-basis:100%;color:#5A4630;}
 .vx-read .concl b{color:#B97213;}
+@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
+.vx-read b.vx-pop{animation:vx-pop .34s ease;}
 .vx-page .vx-cards{flex-direction:row;}
 .vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
 .vx-page .card{padding:12px 16px;}
@@ -108,11 +140,183 @@ VX_CSS = """
 .vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
 .vx-page .steps li{padding:13px 16px;}
 .vx-page .steps em{font-size:14px;line-height:1.6;}
+@media (pointer:coarse){
+  .vx button{min-height:44px;padding:8px 16px;}
+  .vx input[type=range]{height:44px;width:168px;}
+  .vx input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px;}
+  .vx input[type=text]{min-height:44px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .vx button,.vx input,.vx-ctl label b{transition:none !important;}
+  .vx button:hover,.vx button:active{transform:none;}
+  .vx-read b.vx-pop{animation:none;}
+}
 </style>
 """
 
 
+def _vx_defs(uid):
+    """每实验一份带 uid 前缀的渐变/纹理/柔影定义，注入其 SVG 根节点，
+    供底图场景（玻璃、水体、土壤、金属、叶片……）以 url(#<uid>-名) 引用，
+    同页多实验不串色。"""
+    u = uid
+    grads = [
+        ('sky', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#FDFEFE'), (0.55, '#F2F8FA'), (1, '#E6F1F4')]),
+        ('warmbg', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#FFFDF7'), (0.6, '#FDF6EC'), (1, '#F7EBD8')]),
+        ('glass', 'linearGradient', 'x1="0" y1="0" x2="1" y2="0"',
+         [(0, '#FFFFFF', 0.92), (0.18, '#EAF4FA', 0.55), (0.5, '#DCEEF7', 0.28),
+          (0.82, '#EFF8FC', 0.6), (1, '#FFFFFF', 0.9)]),
+        ('water', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#BFE3F2', 0.92), (0.35, '#7FB8D8', 0.88), (1, '#4E8FB5', 0.92)]),
+        ('waterdeep', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#9CCFE8'), (1, '#35779E')]),
+        ('leaf', 'linearGradient', 'x1="0" y1="0" x2="1" y2="1"',
+         [(0, '#A8C686'), (0.55, '#7FA45A'), (1, '#55763A')]),
+        ('leafdark', 'linearGradient', 'x1="0" y1="0" x2="1" y2="1"',
+         [(0, '#7FA45A'), (1, '#44632E')]),
+        ('petal', 'radialGradient', 'cx="0.5" cy="0.85" r="0.95"',
+         [(0, '#FDE9EF'), (0.55, '#F7C3D2'), (1, '#E98AA6')]),
+        ('petal2', 'radialGradient', 'cx="0.5" cy="0.9" r="0.95"',
+         [(0, '#FFF3F6'), (0.6, '#F9D3DE'), (1, '#F0A3B9')]),
+        ('fruit', 'radialGradient', 'cx="0.36" cy="0.3" r="0.9"',
+         [(0, '#FFD9CE'), (0.45, '#F6A48F'), (1, '#D96A5A')]),
+        ('bee', 'radialGradient', 'cx="0.38" cy="0.32" r="0.9"',
+         [(0, '#FFE58A'), (0.6, '#F5B921'), (1, '#D99A0E')]),
+        ('agar', 'radialGradient', 'cx="0.42" cy="0.38" r="0.85"',
+         [(0, '#FBF3DE'), (0.7, '#F4EAD2'), (1, '#E4D3AC')]),
+        ('soil', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#A98A68'), (0.5, '#8A6B52'), (1, '#6E5138')]),
+        ('sand', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#EAD9AE'), (1, '#C9AE72')]),
+        ('clay', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#9A7A5E'), (1, '#75573F')]),
+        ('metal', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#EDF1F4'), (0.45, '#C9D2D9'), (0.55, '#A9B6BF'), (1, '#7E8A92')]),
+        ('darkmetal', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#5A646E'), (0.5, '#3A4046'), (1, '#23272B')]),
+        ('brass', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#F0D58A'), (0.5, '#C9A24A'), (1, '#9A7A2E')]),
+        ('wood', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#B98A5E'), (0.5, '#9A6B42'), (1, '#7A5230')]),
+        ('terra', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#D98A68'), (0.55, '#C46A4A'), (1, '#9A4E33')]),
+        ('flame', 'radialGradient', 'cx="0.5" cy="0.82" r="0.85"',
+         [(0, '#FFF3C4'), (0.4, '#F5B921'), (0.75, '#E8762C'), (1, '#C24E1E')]),
+        ('ice', 'linearGradient', 'x1="0" y1="0" x2="1" y2="1"',
+         [(0, '#FFFFFF', 0.96), (0.55, '#EAF6FC', 0.9), (1, '#BFE0F0', 0.94)]),
+        ('plate', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#5FC3D8'), (0.5, '#2A9DB8'), (1, '#1E7A90')]),
+        ('hill', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#E8D9AE'), (0.55, '#D9BE8C'), (1, '#B08A62')]),
+        ('grasshill', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#A8C686'), (0.6, '#7A9A5E'), (1, '#55763A')]),
+        ('sphereH', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
+         [(0, '#FFFFFF'), (0.6, '#EDF3F6'), (1, '#B9CBD4')]),
+        ('sphereO', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
+         [(0, '#FFB4A2'), (0.55, '#E06A5A'), (1, '#B23A2C')]),
+        ('sphereC', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
+         [(0, '#9AA6B1'), (0.55, '#4A5560'), (1, '#232A31')]),
+        ('proton', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
+         [(0, '#FFC9B4'), (0.6, '#E08A72'), (1, '#B23A2C')]),
+        ('neutron', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
+         [(0, '#FFFFFF'), (0.6, '#C9D2D9'), (1, '#8A97A1')]),
+        ('electron', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
+         [(0, '#A9D2F2'), (0.6, '#2A6BA8'), (1, '#1C4A76')]),
+    ]
+    out = ['<defs>']
+    for name, tag, attrs, stops in grads:
+        out.append(f'<{tag} id="{u}-{name}" {attrs}>')
+        for st in stops:
+            op = f' stop-opacity="{st[2]}"' if len(st) > 2 else ''
+            out.append(f'<stop offset="{st[0]}" stop-color="{st[1]}"{op}/>')
+        out.append(f'</{tag}>')
+    out.append(
+        f'<filter id="{u}-soft" x="-30%" y="-30%" width="160%" height="160%">'
+        '<feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#22323B" flood-opacity="0.20"/></filter>'
+        f'<filter id="{u}-soft2" x="-30%" y="-30%" width="160%" height="160%">'
+        '<feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#22323B" flood-opacity="0.22"/></filter>'
+        f'<pattern id="{u}-speck" width="17" height="17" patternUnits="userSpaceOnUse">'
+        '<circle cx="3" cy="5" r="1.6" fill="#5A4630" opacity="0.20"/>'
+        '<circle cx="11" cy="12" r="1.2" fill="#FFFFFF" opacity="0.24"/>'
+        '<circle cx="14" cy="3" r="1" fill="#5A4630" opacity="0.14"/></pattern>'
+        f'<pattern id="{u}-grid" width="26" height="26" patternUnits="userSpaceOnUse">'
+        '<path d="M26 0H0V26" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/></pattern>'
+        '</defs>')
+    return ''.join(out)
+
+
+# 有连续播放过程的实验：自动补「暂停/继续」按钮（其余为拖动即时反馈，不需要）
+_VX_TIMED = {'pollen', 'diffusion', 'icemelt', 'contour', 'permeability',
+             'moisture', 'erosion', 'nameplate'}
+
+
 def _vx(uid, controls, svg, readout, script):
+    if svg.startswith('<svg'):
+        svg = svg.replace('>', '>' + _vx_defs(uid), 1)
+    if uid in _VX_TIMED:
+        controls += ('<button type="button" class="vx-pause" aria-pressed="false" '
+                     'title="暂停/继续动画">暂停</button>')
+    helpers = (
+        'var VXUID="' + uid + '";'
+        'var VXRM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);'
+        'function paint(n){return "url(#"+VXUID+"-"+n+")";}'
+        'function clamp(v,a,b){return Math.max(a,Math.min(b,v));}'
+        'function lerp(a,b,p){return a+(b-a)*p;}'
+        'function easeOut(p){return 1-Math.pow(1-p,3);}'
+        'function easeInOut(p){return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}'
+        'function easeBack(p){var c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}'
+        'function smooth(p){return p*p*(3-2*p);}'
+        # 暂停（按钮）或滚出视口时冻结时钟，恢复时不跳帧
+        'var vxPaused=false,vxVisible=true;'
+        'function vxHeld(){return vxPaused||!vxVisible;}'
+        'function vxRate(base){return VXRM?base*7:base;}'  # 减动效：大幅缩短过程、直达结论态
+        'if(window.IntersectionObserver){new IntersectionObserver(function(es){'
+        'vxVisible=es[0].isIntersecting;},{threshold:0.02}).observe(root);}'
+        'var vxPauseBtn=$(".vx-pause");'
+        'function vxSetPaused(v){vxPaused=v;if(vxPauseBtn){'
+        'vxPauseBtn.textContent=v?"继续":"暂停";'
+        'vxPauseBtn.setAttribute("aria-pressed",v?"true":"false");}}'
+        'if(vxPauseBtn)vxPauseBtn.onclick=function(){vxSetPaused(!vxPaused);};'
+        'root.addEventListener("click",function(e){'
+        'if(e.target.closest&&e.target.closest(".go,.slice,.reset"))vxSetPaused(false);},true);'
+        # anim：默认 easeInOut 缓动；暂停/离屏冻结；减动效直接落到终态；返回可取消句柄
+        'function anim(dur,fn,done,ease){var t0=null,last=null,elapsed=0,dead=false;'
+        'ease=ease||easeInOut;if(VXRM)dur=Math.min(dur,50);'
+        'function fr(ts){if(dead)return;'
+        'if(last===null)last=ts;var dt=Math.min(64,ts-last);last=ts;'
+        'if(!vxHeld())elapsed+=dt;'
+        'var p=dur<=0?1:Math.min(1,elapsed/dur);fn(ease(p),p);'
+        'if(p<1)requestAnimationFrame(fr);else if(done)done();}'
+        'requestAnimationFrame(fr);'
+        'return{cancel:function(){dead=true;}};}'
+        # 数值补间（滑杆目标值平滑追随，避免跳变）
+        'function tweenVal(from,to,dur,fn,done){return anim(dur,function(p){'
+        'fn(lerp(from,to,p));},done,easeOut);}'
+        # rAF 合并：拖动滑杆时每帧至多重绘一次，避免布局抖动
+        'function rafThrottle(fn){var queued=false,args=null;'
+        'return function(){args=arguments;if(queued)return;queued=true;'
+        'requestAnimationFrame(function(){queued=false;fn.apply(null,args);});};}'
+        # 滑杆填充比例 + 分段按钮 aria-pressed 同步（值/标签同步的视觉反馈）
+        'function vxPaintSlider(el){var mn=+el.min||0,mx=+el.max||100;'
+        'var pc=mx>mn?((+el.value-mn)/(mx-mn)*100):0;'
+        'el.style.setProperty("--vx-fill",pc.toFixed(1)+"%");}'
+        '$$("input[type=range]").forEach(function(el){vxPaintSlider(el);'
+        'el.addEventListener("input",function(){vxPaintSlider(el);});});'
+        'function vxSyncSeg(){$$("[data-seg] button").forEach(function(b){'
+        'b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");});}'
+        'vxSyncSeg();root.addEventListener("click",function(){setTimeout(vxSyncSeg,0);});'
+        # 读数变化时轻微弹跳提示（减动效时关闭）
+        'if(!VXRM&&window.MutationObserver){var vxPopT={};'
+        'new MutationObserver(function(ms){ms.forEach(function(m){'
+        'var el=m.target.nodeType===3?m.target.parentElement:m.target;'
+        'if(!el||el.tagName!=="B"||el.closest(".concl"))return;'
+        'var k=el.className;clearTimeout(vxPopT[k]);'
+        'el.classList.remove("vx-pop");void el.offsetWidth;el.classList.add("vx-pop");'
+        'vxPopT[k]=setTimeout(function(){el.classList.remove("vx-pop");},380);});'
+        '}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}'
+    )
     return (VX_CSS + f'<div class="vx" id="vx-{uid}">'
             f'<div class="vx-ctl">{controls}</div>'
             f'<div class="vx-stage">{svg}</div>'
@@ -122,11 +326,8 @@ def _vx(uid, controls, svg, readout, script):
             'var $$=function(s){return [].slice.call(root.querySelectorAll(s));};'
             'root.addEventListener("keydown",function(e){'
             'if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});'
-            'function anim(dur,fn,done){var t0=null;function fr(ts){'
-            'if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);fn(p);'
-            'if(p<1)requestAnimationFrame(fr);else if(done)done();}'
-            'requestAnimationFrame(fr);}'
-            + script + '})();</script></div>')
+            + helpers + script + '})();</script></div>')
+
 
 
 def _seg(name, options, cur=0):
@@ -147,49 +348,56 @@ def vx_pollen():
                   '<button type="button" class="go run">开始传粉</button>'
                   '<button type="button" class="reset">重置</button>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect x="0" y="0" width="960" height="400" fill="#FDF6F8"/>
-<path d="M480 392 C470 330 474 300 480 262" stroke="#5C7A3C" stroke-width="9" fill="none" stroke-linecap="round"/>
-<path d="M476 340 q-70-6-96-52 q62-8 96 30z" fill="#7FA45A"/>
-<path d="M484 356 q66-16 84-62 q-58 2-84 40z" fill="#67914A"/>
-<g class="petals" fill="#F2A7BC" stroke="#DE6E8E" stroke-width="2">
+<rect x="0" y="0" width="960" height="400" fill="url(#pollen-warmbg)"/>
+<circle cx="858" cy="58" r="30" fill="#FBE3A1" opacity=".85"/><circle cx="858" cy="58" r="44" fill="#FBE3A1" opacity=".28"/>
+<path d="M0 356 Q180 318 380 348 T960 340 V400 H0Z" fill="#DCE8C8" opacity=".8"/>
+<path d="M0 374 Q260 344 520 368 T960 364 V400 H0Z" fill="#B9D29A" opacity=".75"/>
+<ellipse cx="480" cy="388" rx="150" ry="10" fill="#55763A" opacity=".18"/>
+<path d="M480 392 C470 330 474 300 480 262" stroke="url(#pollen-leafdark)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M476 340 q-70-6-96-52 q62-8 96 30z" fill="url(#pollen-leaf)" filter="url(#pollen-soft2)"/><path d="M474 336 Q428 322 388 292" stroke="#55763A" stroke-width="2.4" fill="none" opacity=".65"/>
+<path d="M484 356 q66-16 84-62 q-58 2-84 40z" fill="url(#pollen-leafdark)" filter="url(#pollen-soft2)"/><path d="M486 352 Q526 336 560 300" stroke="#3E5C2A" stroke-width="2.4" fill="none" opacity=".6"/>
+<g class="petals" fill="url(#pollen-petal)" stroke="#DE6E8E" stroke-width="2" filter="url(#pollen-soft)">
 <path d="M480 268 C400 250 348 190 352 118 C420 128 468 182 480 240z"/>
 <path d="M480 268 C560 250 612 190 608 118 C540 128 492 182 480 240z"/>
-<path d="M480 262 C438 196 440 120 480 66 C520 120 522 196 480 262z" fill="#F7C3D2"/>
+<path d="M480 262 C438 196 440 120 480 66 C520 120 522 196 480 262z" fill="url(#pollen-petal2)"/>
+<path d="M480 250 C476 190 476 130 480 84 M452 238 C420 200 398 162 388 130 M508 238 C540 200 562 162 572 130" stroke="#DE6E8E" stroke-width="1.8" fill="none" opacity=".45"/>
 </g>
-<g class="stamens" stroke="#E06A26" stroke-width="3.4" fill="#F5B921">
+<g class="stamens" stroke="#E06A26" stroke-width="3.4" fill="url(#pollen-bee)">
 <path d="M480 262 C440 220 414 186 404 150" fill="none"/><ellipse cx="402" cy="142" rx="13" ry="19"/>
 <path d="M480 262 C520 220 546 186 556 150" fill="none"/><ellipse cx="558" cy="142" rx="13" ry="19"/>
 <path d="M480 262 C462 214 452 182 450 146" fill="none"/><ellipse cx="449" cy="138" rx="12" ry="18"/>
 <path d="M480 262 C498 214 508 182 510 146" fill="none"/><ellipse cx="511" cy="138" rx="12" ry="18"/>
 </g>
 <path class="style" d="M480 268 C480 220 480 176 480 132" stroke="#7FA45A" stroke-width="7" fill="none" stroke-linecap="round"/>
-<ellipse cx="480" cy="122" rx="17" ry="12" fill="#A8C686" stroke="#5C7A3C" stroke-width="2"/>
-<path class="tube" d="M480 124 C480 180 480 224 480 256" stroke="#B97213" stroke-width="3.4" fill="none"
-  stroke-dasharray="140" stroke-dashoffset="140"/>
+<ellipse cx="480" cy="122" rx="17" ry="12" fill="url(#pollen-leaf)" stroke="#5C7A3C" stroke-width="2"/><circle cx="472" cy="117" r="2.2" fill="#FFF6E0"/><circle cx="483" cy="114" r="2" fill="#FFF6E0"/><circle cx="489" cy="121" r="2.2" fill="#FFF6E0"/>
+<path class="tube" d="M480 124 C480 180 480 224 480 256" stroke="#B97213" stroke-width="3.6" fill="none"
+  stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+<circle class="tube-tip" cx="480" cy="124" r="6" fill="#F5B921" stroke="#B97213" stroke-width="2" opacity="0"/>
 <g class="ovary">
 <path d="M480 300 C446 300 436 272 444 252 C452 234 468 228 480 228 C492 228 508 234 516 252 C524 272 514 300 480 300z"
-  fill="#CFE3B8" stroke="#5C7A3C" stroke-width="2.4"/>
-<ellipse class="ovule" cx="480" cy="262" rx="11" ry="15" fill="#FFF6E0" stroke="#B97213" stroke-width="2"/>
+  fill="url(#pollen-leaf)" fill-opacity=".55" stroke="#5C7A3C" stroke-width="2.4"/>
+<ellipse class="ovule" cx="480" cy="262" rx="11" ry="15" fill="url(#pollen-agar)" stroke="#B97213" stroke-width="2"/><ellipse cx="476" cy="256" rx="4" ry="6" fill="#fff" opacity=".7"/>
 </g>
 <g class="fruit" opacity="0">
-<circle cx="480" cy="252" r="52" fill="#F2A0A0" stroke="#D96A6A" stroke-width="2.6"/>
-<path d="M480 202 q4-18 22-24 q2 18-14 26z" fill="#67914A"/>
+<circle cx="480" cy="252" r="52" fill="url(#pollen-fruit)" stroke="#D96A6A" stroke-width="2.6" filter="url(#pollen-soft)"/><circle cx="452" cy="272" r="2.4" fill="#B23A2C" opacity=".35"/><circle cx="500" cy="282" r="2.4" fill="#B23A2C" opacity=".35"/><circle cx="512" cy="244" r="2.4" fill="#B23A2C" opacity=".3"/>
+<path d="M480 202 q4-18 22-24 q2 18-14 26z" fill="url(#pollen-leafdark)"/>
 <ellipse cx="462" cy="232" rx="14" ry="9" fill="#fff" opacity=".5" transform="rotate(-28 462 232)"/>
 </g>
 <g class="bag" opacity="0">
 <path d="M480 40 C392 40 330 120 330 208 C330 292 396 340 480 340 C564 340 630 292 630 208 C630 120 568 40 480 40z"
-  fill="#E8E2D2" opacity=".82" stroke="#B9AC8C" stroke-width="2.4" stroke-dasharray="8 6"/>
+  fill="url(#pollen-glass)" stroke="#B9AC8C" stroke-width="2.4" stroke-dasharray="8 6"/><path d="M392 96 Q356 150 360 224" stroke="#fff" stroke-width="10" fill="none" opacity=".4" stroke-linecap="round"/>
 <text x="480" y="76" text-anchor="middle" font-size="17" font-weight="700" fill="#8A7B52">纸袋隔离：花粉进不来</text>
 </g>
 <g class="bee-g" opacity="0">
-<ellipse cx="0" cy="0" rx="26" ry="19" fill="#F5B921" stroke="#8A6D1B" stroke-width="2"/>
+<ellipse cx="0" cy="0" rx="26" ry="19" fill="url(#pollen-bee)" stroke="#8A6D1B" stroke-width="2" filter="url(#pollen-soft2)"/>
 <path d="M-8-17 v34 M6-18 v36" stroke="#3A3428" stroke-width="7"/>
-<ellipse cx="-4" cy="-24" rx="17" ry="9" fill="#DCEFF7" opacity=".85" transform="rotate(-24)"/>
-<circle cx="24" cy="-4" r="8" fill="#3A3428"/>
+<ellipse class="wing" cx="-4" cy="-24" rx="17" ry="9" fill="#DCEFF7" opacity=".85" transform="rotate(-24 -4 -24)"/><path d="M-14 16 l-6 10 M2 18 l-2 11 M16 12 l4 10" stroke="#3A3428" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="-16" cy="12" r="2.6" fill="#E8A812"/><circle cx="0" cy="16" r="2.6" fill="#E8A812"/>
+<circle cx="24" cy="-4" r="8" fill="#3A3428"/><circle cx="27" cy="-7" r="2.4" fill="#fff"/>
 </g>
 <g class="grains"></g>
 <g font-size="15.5" fill="#4B6472">
-<text x="330" y="118">花药（花粉）</text><text x="512" y="112">柱头</text>
+<path d="M398 122 L372 118 M500 118 L510 114 M488 196 L498 196 M518 262 L526 264" stroke="#93A5AE" stroke-width="1.6"/>
+<text x="286" y="118">花药（花粉）</text><text x="512" y="112">柱头</text>
 <text x="500" y="196">花柱</text><text x="528" y="266">子房（内有胚珠）</text>
 </g></svg>'''
     readout = ('<span>落到柱头的花粉：<b class="r-grain">—</b></span>'
@@ -209,6 +417,9 @@ function reset(){
   $('.fruit').setAttribute('opacity',0);$('.ovary').setAttribute('opacity',1);
   $('.bag').setAttribute('opacity',mode==='bag'?1:0);
   $('.bee-g').setAttribute('opacity',0);
+  $('.tube-tip').setAttribute('opacity',0);
+  $('.bee').disabled=(mode!=='bee');
+  $('.bee').style.opacity=(mode!=='bee'?0.4:1);
   $('.r-grain').textContent='—';$('.r-fert').textContent='—';$('.r-fruit').textContent='—';
   $('.concl').innerHTML=mode==='bag'
     ?'对照组：套袋后没有花粉落到柱头，预测一下——还能结出果实吗？'
@@ -224,25 +435,34 @@ $('.run').onclick=function(){
     var c=document.createElementNS(NS,'circle');
     var sx=mode==='self'?[402,449,511,558][i%4]:700+Math.random()*60;
     var sy=mode==='self'?140:60+Math.random()*40;
-    c.setAttribute('r',4.6);c.setAttribute('fill','#E8A812');
+    c.setAttribute('r',3.8+Math.random()*1.8);c.setAttribute('fill',paint('bee'));
     c.setAttribute('stroke','#B97E0A');c.setAttribute('cx',sx);c.setAttribute('cy',sy);
     $('.grains').appendChild(c);
     grains.push({el:c,x0:sx,y0:sy,x1:480+(Math.random()-0.5)*24,y1:116+Math.random()*10,
-                 d:Math.random()*0.35});
+                 d:Math.random()*0.35,arc:34+Math.random()*30,r0:3.8+Math.random()*1.8});
   }
   if(mode==='bee'&&nbee>0){
     var bee=$('.bee-g');bee.setAttribute('opacity',1);
-    anim(1500,function(p){
-      var x=760-260*Math.min(1,p*1.4),y=70+40*Math.sin(p*9)+30*p;
-      bee.setAttribute('transform','translate('+x+' '+y+')');
+    var wing=bee.querySelector('.wing'),bt0=performance.now();
+    anim(1700,function(p){
+      var q=Math.min(1,p*1.35);
+      var x=780-282*q,y=58+52*Math.sin(q*Math.PI*0.85)+16*Math.sin(p*22);
+      var tilt=-14+26*q+6*Math.sin(p*22);
+      bee.setAttribute('transform','translate('+x+' '+y+') rotate('+tilt+')');
+      if(wing&&!VXRM)wing.setAttribute('transform','rotate('+(-24-26*Math.abs(Math.sin((performance.now()-bt0)/46)))+' -4 -24)');
     },function(){bee.setAttribute('opacity',0);});
   }
   anim(1900,function(p){
+    var landed=0;
     grains.forEach(function(g){
-      var q=Math.max(0,Math.min(1,(p-g.d)/(1-g.d)));
-      var x=g.x0+(g.x1-g.x0)*q,y=g.y0+(g.y1-g.y0)*q-46*Math.sin(q*Math.PI);
+      var q=smooth(Math.max(0,Math.min(1,(p-g.d)/(1-g.d))));
+      if(q>0.96)landed++;
+      var x=g.x0+(g.x1-g.x0)*q,y=g.y0+(g.y1-g.y0)*q-g.arc*Math.sin(q*Math.PI);
       g.el.setAttribute('cx',x);g.el.setAttribute('cy',y);
+      g.el.setAttribute('r',g.r0*(1+0.3*Math.sin(q*Math.PI)));
+      g.el.setAttribute('opacity',0.35+0.65*q);
     });
+    if(n>0)$('.r-grain').textContent=landed+' / '+n+' 粒落到柱头…';
   },function(){
     $('.r-grain').textContent=n+' 粒';
     if(n===0){
@@ -251,20 +471,27 @@ $('.run').onclick=function(){
       busy=false;return;
     }
     $('.concl').innerHTML='花粉在柱头上萌发，长出<b>花粉管</b>，穿过花柱伸向胚珠……';
+    $('.tube-tip').setAttribute('opacity',1);
     anim(1600,function(p){
       $('.tube').setAttribute('stroke-dashoffset',140*(1-p));
+      $('.tube-tip').setAttribute('cy',124+132*p);
+      $('.tube-tip').setAttribute('r',5+2.2*Math.sin(p*Math.PI));
+      $('.ovule').setAttribute('transform','translate(480 262) scale('+(1+0.16*Math.sin(p*Math.PI*3))+') translate(-480 -262)');
     },function(){
+      $('.tube-tip').setAttribute('opacity',0);
+      $('.ovule').removeAttribute('transform');
       $('.r-fert').textContent='精子与卵细胞结合 ✓';
-      anim(1400,function(p){
-        $('.fruit').setAttribute('opacity',p);
-        $('.fruit').setAttribute('transform','translate(480 252) scale('+(0.35+0.65*p)+') translate(-480 -252)');
-        $('.ovary').setAttribute('opacity',1-p);
+      anim(1500,function(p){
+        var q=clamp(p,0,1);
+        $('.fruit').setAttribute('opacity',q);
+        $('.fruit').setAttribute('transform','translate(480 252) scale('+(0.3+0.7*p)+') translate(-480 -252)');
+        $('.ovary').setAttribute('opacity',1-q);
       },function(){
         $('.r-fruit').textContent='子房→果实，胚珠→种子';
         $('.concl').innerHTML='结论：'+(mode==='self'?'自花传粉':'异花传粉（蜜蜂访问 '+nbee+' 次）')
           +'使花粉落到柱头 → 花粉管 → 受精 → <b>子房发育成果实、胚珠发育成种子</b>。';
         busy=false;
-      });
+      },easeBack);
     });
   });
 };
@@ -282,7 +509,9 @@ def vx_microbe():
                   '<span class="grp"><label>培养天数 <b class="dval">3 天</b></label>'
                   '<input type="range" class="days" min="0" max="4" step="0.5" value="3"></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#microbe-sky)"/>
+<rect x="0" y="352" width="960" height="48" fill="url(#microbe-metal)" opacity=".45"/>
+<ellipse cx="250" cy="356" rx="150" ry="9" fill="#22323B" opacity=".13"/><ellipse cx="710" cy="356" rx="150" ry="9" fill="#22323B" opacity=".13"/>
 <g class="dish" data-x="250"></g><g class="dish" data-x="710"></g>
 <text x="250" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#4B6472">对照组 · 未接触（盖好盖子）</text>
 <text x="710" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#0E6E7E">实验组 · <tspan class="srcname">手指轻按</tspan></text>
@@ -295,53 +524,91 @@ def vx_microbe():
     script = r'''
 var NS='http://www.w3.org/2000/svg';
 function seeded(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
-function drawDish(g,cx,seed,nMax,growth,moldRatio){
+/* 菌落节点只建一次（换取样才重建），滑杆变化时以补间平滑长大/缩小，
+   不再整皿 innerHTML 重绘。 */
+function el(g,t,at){var e=document.createElementNS(NS,t);
+  for(var k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e;}
+function buildDish(g,cx,seed,nMax,moldRatio){
   g.innerHTML='';
-  function el(t,at){var e=document.createElementNS(NS,t);
-    for(var k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e;}
-  el('circle',{cx:cx,cy:212,r:138,fill:'#E9DFC8',stroke:'#B9AC8C','stroke-width':3});
-  el('circle',{cx:cx,cy:212,r:124,fill:'#F4EAD2'});
-  var rnd=seeded(seed),shown=0,maxD=0;
+  el(g,'circle',{cx:cx,cy:212,r:140,fill:paint('glass'),stroke:'#B9CBD4','stroke-width':3,
+    filter:'url(#'+VXUID+'-soft)'});
+  el(g,'circle',{cx:cx,cy:212,r:126,fill:paint('agar'),stroke:'#D9C9A3','stroke-width':1.6});
+  el(g,'circle',{cx:cx,cy:212,r:126,fill:'url(#'+VXUID+'-speck)',opacity:0.5});
+  var cols=document.createElementNS(NS,'g');g.appendChild(cols);
+  var rnd=seeded(seed),items=[];
   for(var i=0;i<nMax;i++){
     var a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*104;
     var x=cx+rr*Math.cos(a),y=212+rr*Math.sin(a)*0.94;
-    var born=rnd();                       /* 每个菌落出现的先后 */
-    if(born>growth)continue;
-    var age=(growth-born)/Math.max(0.05,1-born);
     var mold=rnd()<moldRatio;
-    var r=(mold?7:4)+age*(mold?17:9);
-    maxD=Math.max(maxD,r*2/9);
-    el('circle',{cx:x,cy:y,r:r,fill:mold?'#8FA97E':'#E8D9AE',
-      stroke:mold?'#5E7C36':'#C9AE72','stroke-width':1.4,opacity:0.92});
-    if(mold)el('circle',{cx:x,cy:y,r:r*0.45,fill:'#6E8A58',opacity:0.8});
-    shown++;
+    var halo=el(cols,'circle',{cx:x,cy:y,r:0,fill:mold?'#8FA97E':'#E8D9AE',opacity:0});
+    var core=el(cols,'circle',{cx:x,cy:y,r:0,opacity:0,
+      fill:mold?'#6E8A58':'#D9BE8C',stroke:mold?'#5E7C36':'#C9AE72','stroke-width':1.2});
+    var dot=el(cols,'circle',{cx:x-rnd()*4,cy:y-rnd()*4,r:0,fill:'#fff',opacity:0});
+    items.push({born:rnd(),mold:mold,halo:halo,core:core,dot:dot});
   }
-  el('ellipse',{cx:cx-52,cy:140,rx:56,ry:20,fill:'#fff',opacity:0.28,transform:'rotate(-24 '+(cx-52)+' 140)'});
+  /* 盖内侧冷凝水珠 + 玻璃高光，提示「盖着盖子观察」 */
+  var rnd2=seeded(seed+9);
+  for(var k=0;k<22;k++){
+    var a2=rnd2()*Math.PI*2,rr2=58+rnd2()*66;
+    el(g,'circle',{cx:cx+rr2*Math.cos(a2),cy:212+rr2*Math.sin(a2)*0.94,
+      r:1.4+rnd2()*2.2,fill:'#fff',opacity:0.5});
+  }
+  el(g,'ellipse',{cx:cx-54,cy:138,rx:58,ry:19,fill:'#fff',opacity:0.30,
+    transform:'rotate(-24 '+(cx-54)+' 138)'});
+  el(g,'path',{d:'M'+(cx-118)+' 150 A126 126 0 0 1 '+(cx-40)+' 96',fill:'none',
+    stroke:'#fff','stroke-width':5,opacity:0.55,'stroke-linecap':'round'});
+  return items;
+}
+var ctlItems=buildDish($$('.dish')[0],250,12345,3,0.3);
+var expItems=null,expSrc=null;
+function applyGrowth(items,growth){
+  var shown=0,maxD=0;
+  items.forEach(function(c){
+    if(c.born>growth){c.halo.setAttribute('opacity',0);
+      c.core.setAttribute('opacity',0);c.dot.setAttribute('opacity',0);return;}
+    var age=(growth-c.born)/Math.max(0.05,1-c.born);
+    var fade=clamp(age*6,0,1);
+    var r=(c.mold?7:4)+age*(c.mold?17:9);
+    maxD=Math.max(maxD,r*2/9);shown++;
+    c.halo.setAttribute('r',r*1.35);c.halo.setAttribute('opacity',0.30*fade);
+    c.core.setAttribute('r',r);c.core.setAttribute('opacity',0.94*fade);
+    c.dot.setAttribute('r',r*0.34);c.dot.setAttribute('opacity',(c.mold?0.28:0.5)*fade);
+  });
   return {n:shown,max:maxD};
 }
+var dispGrowth=0,growthTween=null,lastRead='';
 function update(){
   var src=$('[data-seg="src"] button.on').dataset.v;
   var T=+$('.temp').value,d=+$('.days').value;
   $('.tval').textContent=T+' ℃';$('.dval').textContent=d+' 天';
   $('.srcname').textContent=src==='finger'?'手指轻按':'硬币接触';
+  if(src!==expSrc){expSrc=src;
+    expItems=buildDish($$('.dish')[1],710,src==='finger'?6789:24680,
+                       src==='finger'?64:42,0.32);}
   /* 温度适宜度：约 30℃ 最快，低温抑制繁殖（冰箱保鲜的道理） */
   var suit=Math.exp(-Math.pow(T-30,2)/(2*13*13));
   var growth=1-Math.exp(-d*suit*1.15);
-  var dishes=$$('.dish');
-  var ctl=drawDish(dishes[0],250,12345,3,growth*0.5,0.3);
-  var exp=drawDish(dishes[1],710,src==='finger'?6789:24680,
-                   src==='finger'?64:42,growth,0.32);
-  $('.r-ctl').textContent=ctl.n+' 个';
-  $('.r-exp').textContent=exp.n+' 个（小而光滑多为细菌，大而绒毛状多为霉菌）';
-  $('.r-max').textContent=exp.n?('约 '+exp.max.toFixed(1)+' mm'):'—';
+  if(growthTween)growthTween.cancel();
+  growthTween=tweenVal(dispGrowth,growth,520,function(gv){
+    dispGrowth=gv;
+    var ctl=applyGrowth(ctlItems,gv*0.5);
+    var exp=applyGrowth(expItems,gv);
+    var key=ctl.n+'|'+exp.n+'|'+exp.max.toFixed(1);
+    if(key!==lastRead){lastRead=key;
+      $('.r-ctl').textContent=ctl.n+' 个';
+      $('.r-exp').textContent=exp.n+' 个（小而光滑多为细菌，大而绒毛状多为霉菌）';
+      $('.r-max').textContent=exp.n?('约 '+exp.max.toFixed(1)+' mm'):'—';}
+  });
   var why=T<=12?'低温抑制了微生物繁殖——这正是冰箱能延缓食物腐败的原因（不是杀死它们）。'
     :(T>=34?'温度偏高，繁殖反而变慢。':'温暖、营养充足，微生物繁殖很快，菌落一天天长大。');
   $('.concl').innerHTML='结论：对照组几乎无菌落，说明菌落来自<b>手指/硬币带来的微生物</b>，'
     +'不是培养基本身；'+why+' 两组除取样外，温度、天数都相同。';
 }
+var queueUpdate=rafThrottle(update);
 $$('[data-seg="src"] button').forEach(function(b){b.onclick=function(){
   $$('[data-seg="src"] button').forEach(function(x){x.classList.toggle('on',x===b);});update();};});
-$('.temp').oninput=update;$('.days').oninput=update;
+$('.temp').oninput=function(){$('.tval').textContent=this.value+' ℃';queueUpdate();};
+$('.days').oninput=function(){$('.dval').textContent=this.value+' 天';queueUpdate();};
 update();
 '''
     return _vx('microbe', controls, svg, readout, script)
@@ -352,9 +619,12 @@ def vx_diffusion():
     controls = ('<span class="grp"><label>热水温度 <b class="tval">40 ℃</b>（冷水固定 10 ℃）</label>'
                 '<input type="range" class="temp" min="15" max="50" step="5" value="40"></span>'
                 '<button type="button" class="go run">同时滴入 1 滴红墨水</button>'
-                '<button type="button" class="reset">重置</button>')
+                '<button type="button" class="reset">重置</button>'
+                '<span class="grp"><label>模拟进度</label>'
+                '<input type="range" class="scrub" min="0" max="90" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#diffusion-sky)"/>
+<rect x="0" y="350" width="960" height="50" fill="url(#diffusion-wood)" opacity=".5"/>
 <g class="beaker" data-x="260"></g><g class="beaker" data-x="700"></g>
 <text x="260" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#2A6BA8">冷水 10 ℃</text>
 <text x="700" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#B23A2C">热水 <tspan class="hotlab">40</tspan> ℃</text>
@@ -372,78 +642,125 @@ $$('.beaker').forEach(function(g,bi){
   var cx=centers[bi];
   function el(t,at){var e=document.createElementNS(NS,t);
     for(var k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e;}
+  el('ellipse',{cx:cx,cy:354,rx:124,ry:9,fill:'#22323B',opacity:0.14});
   el('path',{d:'M'+(cx-118)+' 84 L'+(cx-104)+' 330 Q'+(cx-102)+' 348 '+(cx-84)+' 348 L'+(cx+84)
-    +' 348 Q'+(cx+102)+' 348 '+(cx+104)+' 330 L'+(cx+118)+' 84',fill:'#EAF4FA',
+    +' 348 Q'+(cx+102)+' 348 '+(cx+104)+' 330 L'+(cx+118)+' 84',fill:paint('glass'),
     stroke:'#9FBCCB','stroke-width':3});
+  for(var tk=0;tk<5;tk++)el('line',{x1:cx+82,y1:160+tk*42,x2:cx+100,y2:160+tk*42,
+    stroke:'#9FBCCB','stroke-width':2,opacity:0.8});
   var water=el('path',{d:'M'+(cx-110)+' 128 L'+(cx-100)+' 328 Q'+(cx-98)+' 342 '+(cx-84)
     +' 342 L'+(cx+84)+' 342 Q'+(cx+98)+' 342 '+(cx+100)+' 328 L'+(cx+110)+' 128 Z',
-    fill:'#DCEEF7',opacity:0.85});
+    fill:'#DCEEF7',opacity:0.9});
   water.setAttribute('class','water');
+  el('ellipse',{cx:cx,cy:128,rx:110,ry:7,fill:'#fff',opacity:0.45});
   el('line',{x1:cx-110,y1:128,x2:cx+110,y2:128,stroke:'#9FC6DC','stroke-width':3});
+  el('path',{d:'M'+(cx-92)+' 104 L'+(cx-84)+' 322',stroke:'#fff','stroke-width':11,
+    opacity:0.38,'stroke-linecap':'round'});
+  if(bi===1){var steam=document.createElementNS(NS,'g');
+    steam.setAttribute('class','steam');steam.setAttribute('opacity',0);g.appendChild(steam);
+    [-52,0,52].forEach(function(off,i){
+      var sp=document.createElementNS(NS,'path');
+      sp.setAttribute('d','M'+(cx+off)+' 112 q-12-18 0-34 q12-16 0-32');
+      sp.setAttribute('fill','none');sp.setAttribute('stroke','#B9CBD4');
+      sp.setAttribute('stroke-width',5);sp.setAttribute('stroke-linecap','round');
+      sp.setAttribute('opacity',0.75-i*0.16);steam.appendChild(sp);});}
   var rnd=seeded(999+bi*77);
   for(var i=0;i<46;i++){
-    var c=el('circle',{r:5.2,fill:'#D93A2E',opacity:0});
+    var c=el('circle',{r:3.6+rnd()*2.8,fill:paint('sphereO'),opacity:0});
     parts[bi].push({el:c,ang:rnd()*Math.PI*2,rad:Math.sqrt(rnd()),
-                    ph:rnd()*6.28});
+                    ph:rnd()*6.28,sp:0.8+rnd()*0.7});
   }
   var drop=el('path',{d:'M'+cx+' 66 q11 16 11 24 a11 10 0 1 1 -22 0 q0-8 11-24z',
-                      fill:'#D93A2E',opacity:0});
+                      fill:paint('sphereO'),opacity:0});
   drop.setAttribute('class','drop');
 });
-var running=false;
+var running=false,simT=0;
+function times(){var Th=+$('.temp').value;
+  return {tCold:90,tHot:90*Math.exp(-(Th-10)*0.028)};}
+function applyAt(t){
+  var tm=times(),fc=Math.min(1,t/tm.tCold),fh=Math.min(1,t/tm.tHot);
+  spread(0,Math.sqrt(fc),t);spread(1,Math.sqrt(fh),t);
+  $('.r-t').textContent=t.toFixed(0)+' s';
+  $('.r-cold').textContent=Math.round(fc*100)+'%';
+  $('.r-hot').textContent=Math.round(fh*100)+'%';
+  $('.scrub').value=t;vxPaintSlider($('.scrub'));
+  return {fc:fc,fh:fh,tm:tm};
+}
 $('.temp').oninput=function(){$('.tval').textContent=this.value+' ℃';
-  $('.hotlab').textContent=this.value;};
+  $('.hotlab').textContent=this.value;if(!running&&simT>0)applyAt(simT);};
+function mixHex(a,b,p){
+  function ch(h,i){return parseInt(h.substr(i,2),16);}
+  var r=Math.round(lerp(ch(a,1),ch(b,1),p)),g=Math.round(lerp(ch(a,3),ch(b,3),p)),
+      bl=Math.round(lerp(ch(a,5),ch(b,5),p));
+  return 'rgb('+r+','+g+','+bl+')';
+}
 function spread(bi,frac,t){
-  /* frac: 扩散完成度 0..1；微粒从滴入点向外散开并持续抖动 */
+  /* frac: 扩散完成度 0..1；微粒从滴入点向外散开并持续做无规则运动，
+     抖动幅度/频率随水温升高而增大（温度越高微粒运动越剧烈）。 */
   var cx=centers[bi];
+  var tempC=bi===0?10:+$('.temp').value;
+  var jit=1.5+tempC*0.075,freq=1.7+tempC*0.045;
   parts[bi].forEach(function(p){
     var r=p.rad*frac;
-    var x=cx+Math.cos(p.ang)*r*92+3.2*Math.sin(t*2.4+p.ph);
-    var y=140+ (0.5+0.5*Math.sin(p.ang))*0 + p.rad*0; /* 占位，下行覆盖 */
-    y=150+Math.abs(Math.sin(p.ang))*r*178*(0.35+0.65*p.rad)
-      +3.2*Math.cos(t*2.1+p.ph);
+    var x=cx+Math.cos(p.ang)*r*92+jit*Math.sin(t*freq*p.sp+p.ph);
+    var y=150+Math.abs(Math.sin(p.ang))*r*178*(0.35+0.65*p.rad)
+      +jit*Math.cos(t*freq*0.9*p.sp+p.ph);
     if(y>334)y=334;
     p.el.setAttribute('cx',x);p.el.setAttribute('cy',y);
-    p.el.setAttribute('opacity',frac<=0?0:0.28+0.62*Math.min(1,frac*1.6));
+    p.el.setAttribute('opacity',frac<=0?0:0.26+0.64*Math.min(1,frac*1.6));
   });
   var w=$$('.beaker')[bi].querySelector('.water');
-  w.setAttribute('fill',frac>0.97?'#F6C9C4':'#DCEEF7');
-  w.setAttribute('opacity',0.55+0.4*frac);
+  w.setAttribute('fill',mixHex('#DCEEF7','#F0B4AA',Math.pow(frac,1.6)));
+  w.setAttribute('opacity',0.72+0.26*frac);
+  if(bi===1){var st=$('.steam');
+    if(st){st.setAttribute('opacity',clamp((tempC-18)/32,0,1)*0.85);
+      st.setAttribute('transform','translate(0 '+(-4+4*Math.sin(t*1.8))+')');}}
 }
 function reset(){
-  running=false;
-  $$('.drop').forEach(function(d){d.setAttribute('opacity',0);});
-  spread(0,0,0);spread(1,0,0);
-  $('.r-t').textContent='0 s';$('.r-cold').textContent='0%';$('.r-hot').textContent='0%';
-  $('.concl').innerHTML='先预测：哪一杯先整体变红？点「滴入」验证。';
+  running=false;simT=0;
+  $$('.drop').forEach(function(d){d.setAttribute('opacity',0);d.removeAttribute('transform');});
+  applyAt(0);
+  $('.concl').innerHTML='先预测：哪一杯先整体变红？点「滴入」验证，也可拖动「模拟进度」回看。';
 }
+$('.scrub').oninput=function(){
+  running=false;simT=+this.value;
+  var st=applyAt(simT);
+  $('.concl').innerHTML=simT<=0?'先预测：哪一杯先整体变红？点「滴入」验证。'
+    :(st.fc>=1?'结论：热水约 <b>'+st.tm.tHot.toFixed(0)+' s</b> 变红，冷水约 <b>'
+        +st.tm.tCold+' s</b>。温度越高，微粒运动越剧烈，<b>扩散越快</b>（时间为模型示意）。'
+      :(st.fh>=1?'热水已整体变红（约 <b>'+st.tm.tHot.toFixed(0)+' s</b>），冷水还在慢慢扩散……'
+        :'拖动进度对比两杯：同一时刻热水扩散得更远。'));
+};
 $('.reset').onclick=reset;
 $('.run').onclick=function(){
-  if(running)return;running=true;reset();running=true;
-  var Th=+$('.temp').value;
+  if(running)return;reset();running=true;
   /* 模型：整体变红所需时间随温度升高而缩短（10℃ 约 90s，50℃ 约 22s） */
-  var tCold=90,tHot=90*Math.exp(-(Th-10)*0.028);
+  var tm=times(),doneHot=false;
   $$('.drop').forEach(function(d){d.setAttribute('opacity',1);});
-  var simT=0,last=null;
-  function fr(ts){
-    if(!running)return;
-    if(last===null)last=ts;
-    simT+=(ts-last)/1000*14;last=ts;      /* 14 倍速播放 */
-    var fc=Math.min(1,simT/tCold),fh=Math.min(1,simT/tHot);
-    spread(0,Math.sqrt(fc),simT);spread(1,Math.sqrt(fh),simT);
-    $('.r-t').textContent=simT.toFixed(0)+' s';
-    $('.r-cold').textContent=Math.round(fc*100)+'%';
-    $('.r-hot').textContent=Math.round(fh*100)+'%';
-    if(fh>=1&&!fr.doneHot){fr.doneHot=simT;
-      $('.concl').innerHTML='热水已整体变红（约 <b>'+simT.toFixed(0)+' s</b>），冷水还在慢慢扩散……';}
-    if(fc<1){requestAnimationFrame(fr);}
-    else{
-      $('.concl').innerHTML='结论：热水约 <b>'+tHot.toFixed(0)+' s</b> 变红，冷水约 <b>'
-        +tCold+' s</b>。温度越高，微粒运动越剧烈，<b>扩散越快</b>（时间为模型示意）。';
-      running=false;
+  /* 墨滴先受重力加速下落、触水面溅开，再开始扩散计时 */
+  anim(430,function(p){
+    $$('.drop').forEach(function(d){
+      d.setAttribute('transform','translate(0 '+(46*p)+') scale(1 '+(1+0.25*p)+')');});
+  },function(){
+    $$('.drop').forEach(function(d){d.setAttribute('opacity',0);});
+    var last=null;
+    function fr(ts){
+      if(!running)return;
+      if(last===null)last=ts;
+      if(!vxHeld())simT+=Math.min(64,ts-last)/1000*vxRate(14);  /* 14 倍速播放 */
+      last=ts;
+      var st=applyAt(simT);
+      if(st.fh>=1&&!doneHot){doneHot=true;
+        $('.concl').innerHTML='热水已整体变红（约 <b>'+tm.tHot.toFixed(0)+' s</b>），冷水还在慢慢扩散……';}
+      if(st.fc<1){requestAnimationFrame(fr);}
+      else{
+        $('.concl').innerHTML='结论：热水约 <b>'+tm.tHot.toFixed(0)+' s</b> 变红，冷水约 <b>'
+          +tm.tCold+' s</b>。温度越高，微粒运动越剧烈，<b>扩散越快</b>（时间为模型示意）。';
+        running=false;
+      }
     }
-  }
-  requestAnimationFrame(fr);
+    requestAnimationFrame(fr);
+  },function(p){return p*p;});
 };
 reset();
 '''
@@ -461,8 +778,10 @@ def vx_molecule():
                   '<button type="button" class="go check">检查模型</button>'
                   '<button type="button" class="reset">清空</button>')
     svg = '''<svg viewBox="0 0 960 400" class="stage-svg" style="touch-action:none;">
-<rect width="960" height="400" fill="#F7FAFB"/>
-<g class="bonds"></g><g class="atoms"></g>
+<rect width="960" height="400" fill="url(#molecule-sky)"/>
+<rect x="70" y="52" width="820" height="292" rx="18" fill="#FFFFFF" opacity=".55" stroke="#DCE8EE"/>
+<rect x="70" y="52" width="820" height="292" rx="18" fill="url(#molecule-grid)"/>
+<g class="angle-g"></g><g class="bonds"></g><g class="atoms"></g>
 <text x="480" y="378" text-anchor="middle" font-size="14.5" fill="#93A5AE">点「添加原子」放入，拖动原子让它们靠拢相连；双击原子可移除。球的大小只区分种类，不代表真实比例。</text>
 </svg>'''
     readout = ('<span>已放入：<b class="r-comp">—</b></span>'
@@ -470,9 +789,9 @@ def vx_molecule():
                '<span class="concl">先想一想：1 个水分子由几个什么原子构成？把它们搭出来。</span>')
     script = r'''
 var NS='http://www.w3.org/2000/svg';
-var SPEC={H:{r:23,fill:'#F4F7F9',stroke:'#8FA9B5',txt:'#4B6472'},
-          O:{r:35,fill:'#E06A5A',stroke:'#B23A2C',txt:'#fff'},
-          C:{r:33,fill:'#4A5560',stroke:'#2B333B',txt:'#fff'}};
+var SPEC={H:{r:23,fill:'sphereH',stroke:'#8FA9B5',txt:'#4B6472'},
+          O:{r:35,fill:'sphereO',stroke:'#B23A2C',txt:'#fff'},
+          C:{r:33,fill:'sphereC',stroke:'#2B333B',txt:'#fff'}};
 var atoms=[],svg=$('.stage-svg');
 function target(){return $('[data-seg="target"] button.on').dataset.v;}
 function toSVG(e){var r=svg.getBoundingClientRect();
@@ -486,39 +805,115 @@ function bonds(){
   }
   return bs;
 }
+var atomNodes=new Map(),bondPool=[];
 function draw(){
-  var bg=$('.bonds'),ag=$('.atoms');bg.innerHTML='';ag.innerHTML='';
-  bonds().forEach(function(pr){
-    var a=atoms[pr[0]],b=atoms[pr[1]];
+  /* 节点持久化：拖动时只改 transform/线端点，不整层重建（无布局抖动） */
+  var bg=$('.bonds'),ag=$('.atoms');
+  var bs=bonds();
+  while(bondPool.length<bs.length){
     var l=document.createElementNS(NS,'line');
+    l.setAttribute('stroke','url(#'+VXUID+'-metal)');
+    l.setAttribute('stroke-width',11);l.setAttribute('stroke-linecap','round');
+    bg.appendChild(l);bondPool.push(l);
+  }
+  bondPool.forEach(function(l,idx){
+    if(idx>=bs.length){l.setAttribute('opacity',0);return;}
+    var a=atoms[bs[idx][0]],b=atoms[bs[idx][1]];
+    l.setAttribute('opacity',0.95);
     l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);
     l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);
-    l.setAttribute('stroke','#8FA9B5');l.setAttribute('stroke-width',11);
-    l.setAttribute('stroke-linecap','round');bg.appendChild(l);
   });
-  atoms.forEach(function(a,idx){
-    var g=document.createElementNS(NS,'g');
-    g.setAttribute('style','cursor:grab;');
-    var c=document.createElementNS(NS,'circle');
-    c.setAttribute('cx',a.x);c.setAttribute('cy',a.y);c.setAttribute('r',SPEC[a.k].r);
-    c.setAttribute('fill',SPEC[a.k].fill);c.setAttribute('stroke',SPEC[a.k].stroke);
-    c.setAttribute('stroke-width',2.4);g.appendChild(c);
-    var t=document.createElementNS(NS,'text');
-    t.setAttribute('x',a.x);t.setAttribute('y',a.y+8);t.setAttribute('text-anchor','middle');
-    t.setAttribute('font-size',24);t.setAttribute('font-weight',800);
-    t.setAttribute('fill',SPEC[a.k].txt);t.textContent=a.k;g.appendChild(t);
-    g.addEventListener('pointerdown',function(e){
-      e.preventDefault();var p=toSVG(e),dx=a.x-p.x,dy=a.y-p.y;
-      function mv(ev){var q=toSVG(ev);
-        a.x=Math.max(40,Math.min(920,q.x+dx));
-        a.y=Math.max(44,Math.min(336,q.y+dy));draw();}
-      function up(){removeEventListener('pointermove',mv);
-        removeEventListener('pointerup',up);}
-      addEventListener('pointermove',mv);addEventListener('pointerup',up);
-    });
-    g.addEventListener('dblclick',function(){atoms.splice(idx,1);draw();report();});
-    ag.appendChild(g);
+  var alive=new Set(atoms);
+  atomNodes.forEach(function(node,a){
+    if(!alive.has(a)){node.g.remove();atomNodes.delete(a);}});
+  atoms.forEach(function(a){
+    var node=atomNodes.get(a);
+    if(!node){
+      var g=document.createElementNS(NS,'g');
+      g.setAttribute('style','cursor:grab;touch-action:none;');
+      var hit=document.createElementNS(NS,'circle');   /* 放大触控热区 */
+      hit.setAttribute('r',SPEC[a.k].r+15);hit.setAttribute('fill','transparent');
+      g.appendChild(hit);
+      var sh=document.createElementNS(NS,'ellipse');
+      sh.setAttribute('cy',SPEC[a.k].r*0.86);sh.setAttribute('rx',SPEC[a.k].r*0.8);
+      sh.setAttribute('ry',7);sh.setAttribute('fill','#22323B');sh.setAttribute('opacity',0.16);
+      g.appendChild(sh);
+      var c=document.createElementNS(NS,'circle');
+      c.setAttribute('r',SPEC[a.k].r);c.setAttribute('fill',paint(SPEC[a.k].fill));
+      c.setAttribute('stroke',SPEC[a.k].stroke);c.setAttribute('stroke-width',2.4);
+      g.appendChild(c);
+      var hl=document.createElementNS(NS,'ellipse');
+      hl.setAttribute('cx',-SPEC[a.k].r*0.36);hl.setAttribute('cy',-SPEC[a.k].r*0.42);
+      hl.setAttribute('rx',SPEC[a.k].r*0.34);hl.setAttribute('ry',SPEC[a.k].r*0.2);
+      hl.setAttribute('fill','#fff');hl.setAttribute('opacity',0.75);
+      hl.setAttribute('transform','rotate(-28)');g.appendChild(hl);
+      var t=document.createElementNS(NS,'text');
+      t.setAttribute('y',8);t.setAttribute('text-anchor','middle');
+      t.setAttribute('font-size',24);t.setAttribute('font-weight',800);
+      t.setAttribute('fill',SPEC[a.k].txt);t.textContent=a.k;g.appendChild(t);
+      g.addEventListener('pointerdown',function(e){
+        e.preventDefault();
+        try{g.setPointerCapture(e.pointerId);}catch(err){}
+        var p=toSVG(e),dx=a.x-p.x,dy=a.y-p.y;
+        a.dragging=true;draw();
+        function mv(ev){var q=toSVG(ev);
+          a.x=clamp(q.x+dx,44,916);a.y=clamp(q.y+dy,48,332);draw();report();}
+        function up(){removeEventListener('pointermove',mv);
+          removeEventListener('pointerup',up);a.dragging=false;snap(a);draw();report();}
+        addEventListener('pointermove',mv);addEventListener('pointerup',up);
+      });
+      g.addEventListener('dblclick',function(){
+        var idx=atoms.indexOf(a);if(idx>=0)atoms.splice(idx,1);draw();report();});
+      ag.appendChild(g);
+      node={g:g};atomNodes.set(a,node);
+      if(!VXRM){var born=performance.now();
+        (function pop(){var p=clamp((performance.now()-born)/300,0,1);
+          a.pop=easeBack(p);draw();
+          if(p<1&&atoms.indexOf(a)>=0)requestAnimationFrame(pop);})();}
+    }
+    var sc=(a.pop===undefined?1:a.pop)*(a.dragging?1.09:1);
+    node.g.setAttribute('transform','translate('+a.x+' '+a.y+') scale('+sc+')');
   });
+  drawAngle(bs);
+}
+function snap(a){
+  /* 松手时若已进入成键范围，弹性吸附到理想键距（只改位置，不改判定规则） */
+  atoms.forEach(function(b){
+    if(b===a)return;
+    var d=Math.hypot(a.x-b.x,a.y-b.y),ideal=SPEC[a.k].r+SPEC[b.k].r+4;
+    if(d>ideal&&d<ideal+24){
+      var ux=(a.x-b.x)/d,uy=(a.y-b.y)/d;
+      var x0=a.x,y0=a.y,x1=b.x+ux*ideal,y1=b.y+uy*ideal;
+      anim(260,function(p){a.x=lerp(x0,x1,p);a.y=lerp(y0,y1,p);draw();},
+           function(){report();},easeBack);
+    }
+  });
+}
+function drawAngle(bs){
+  /* 三原子且中心原子连两键时，实时画夹角弧 + 度数（与检查结论同源） */
+  var g=$('.angle-g');g.innerHTML='';
+  if(atoms.length!==3||bs.length<2)return;
+  var deg=[0,0,0];bs.forEach(function(pr){deg[pr[0]]++;deg[pr[1]]++;});
+  var ci=deg.indexOf(2);if(ci<0)return;
+  var c=atoms[ci],o=atoms.filter(function(_,i){return i!==ci;});
+  var a1=Math.atan2(o[0].y-c.y,o[0].x-c.x),a2=Math.atan2(o[1].y-c.y,o[1].x-c.x);
+  var R=54,x1=c.x+R*Math.cos(a1),y1=c.y+R*Math.sin(a1),
+      x2=c.x+R*Math.cos(a2),y2=c.y+R*Math.sin(a2);
+  var diff=a2-a1;while(diff>Math.PI)diff-=2*Math.PI;while(diff<-Math.PI)diff+=2*Math.PI;
+  var arc=document.createElementNS(NS,'path');
+  arc.setAttribute('d','M'+x1+' '+y1+' A'+R+' '+R+' 0 0 '+(diff>0?1:0)+' '+x2+' '+y2);
+  arc.setAttribute('fill','none');arc.setAttribute('stroke','#B97213');
+  arc.setAttribute('stroke-width',3);arc.setAttribute('stroke-linecap','round');
+  g.appendChild(arc);
+  var mid=a1+diff/2,lab=document.createElementNS(NS,'text');
+  lab.setAttribute('x',c.x+(R+26)*Math.cos(mid));
+  lab.setAttribute('y',c.y+(R+26)*Math.sin(mid)+6);
+  lab.setAttribute('text-anchor','middle');lab.setAttribute('font-size',16);
+  lab.setAttribute('font-weight',800);lab.setAttribute('fill','#B97213');
+  lab.setAttribute('paint-order','stroke');lab.setAttribute('stroke','#F7FAFB');
+  lab.setAttribute('stroke-width',4);
+  lab.textContent=Math.round(Math.abs(diff)*180/Math.PI)+'°';
+  g.appendChild(lab);
 }
 function counts(){var c={H:0,O:0,C:0};atoms.forEach(function(a){c[a.k]++;});return c;}
 function report(){
@@ -592,12 +987,14 @@ def vx_atom():
                 '<button type="button" data-preset="8,8,8">氧</button>'
                 '<button type="button" data-preset="11,12,11">钠</button></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#atom-sky)"/>
+<circle cx="360" cy="196" r="196" fill="#FFFFFF" opacity=".5"/>
+<circle cx="360" cy="196" r="196" fill="none" stroke="#DCE8EE" stroke-width="1.6"/>
 <g class="model"></g>
 <g font-size="15.5" fill="#4B6472">
-<circle cx="700" cy="96" r="11" fill="#E08A72" stroke="#B23A2C"/><text x="720" y="102">质子（带正电）</text>
-<circle cx="700" cy="132" r="11" fill="#C9D2D9" stroke="#7E8A92"/><text x="720" y="138">中子（不带电）</text>
-<circle cx="700" cy="168" r="11" fill="#2A6BA8"/><text x="720" y="174" fill="#4B6472">核外电子（带负电）</text>
+<circle cx="700" cy="96" r="11" fill="url(#atom-proton)" stroke="#B23A2C"/><text x="720" y="102">质子（带正电）</text>
+<circle cx="700" cy="132" r="11" fill="url(#atom-neutron)" stroke="#7E8A92"/><text x="720" y="138">中子（不带电）</text>
+<circle cx="700" cy="168" r="11" fill="url(#atom-electron)"/><text x="720" y="174" fill="#4B6472">核外电子（带负电）</text>
 </g>
 <text x="480" y="382" text-anchor="middle" font-size="14.5" fill="#93A5AE">结构示意，未按真实比例（原子核实际极小）</text>
 </svg>'''
@@ -616,16 +1013,26 @@ function update(){
   function el(t,at){var x=document.createElementNS(NS,t);
     for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
   var shells=[2,8,8],left=e,radii=[86,138,182];
+  shellGroups=[];
   for(var s=0;s<3&&left>0;s++){
     el('circle',{cx:cx,cy:cy,r:radii[s],fill:'none',stroke:'#16909F',
       'stroke-width':1.6,'stroke-dasharray':'6 7',opacity:0.75});
+    var lt=el('text',{x:cx+radii[s]*0.72,y:cy-radii[s]*0.72-6,'font-size':12.5,
+      fill:'#93A5AE'});lt.textContent='第'+(s+1)+'层';
     var cnt=Math.min(shells[s],left);left-=cnt;
+    var sg=document.createElementNS(NS,'g');g.appendChild(sg);
+    shellGroups.push({g:sg,speed:(s%2?-1:1)*(14-s*3.5)});
     for(var i=0;i<cnt;i++){
       var a=-Math.PI/2+i*2*Math.PI/cnt+s*0.5;
       var x=cx+radii[s]*Math.cos(a),y=cy+radii[s]*Math.sin(a);
-      el('circle',{cx:x,cy:y,r:11,fill:'#2A6BA8',stroke:'#fff','stroke-width':1.6});
-      var t=el('text',{x:x,y:y+5,'text-anchor':'middle','font-size':13,
-        'font-weight':800,fill:'#fff'});t.textContent='−';
+      var ec=document.createElementNS(NS,'circle');
+      ec.setAttribute('cx',x);ec.setAttribute('cy',y);ec.setAttribute('r',11);
+      ec.setAttribute('fill',paint('electron'));ec.setAttribute('stroke','#fff');
+      ec.setAttribute('stroke-width',1.6);sg.appendChild(ec);
+      var t=document.createElementNS(NS,'text');
+      t.setAttribute('x',x);t.setAttribute('y',y+5);t.setAttribute('text-anchor','middle');
+      t.setAttribute('font-size',13);t.setAttribute('font-weight',800);
+      t.setAttribute('fill','#fff');t.textContent='−';sg.appendChild(t);
     }
   }
   /* 原子核：质子与中子交错堆积 */
@@ -638,7 +1045,7 @@ function update(){
     var row=Math.floor(idx/cols),col=idx%cols;
     var rows=Math.ceil(tot/cols);
     var x=cx+(col-(cols-1)/2)*25,y=cy+(row-(rows-1)/2)*23;
-    el('circle',{cx:x,cy:y,r:12.5,fill:isP?'#E08A72':'#C9D2D9',
+    el('circle',{cx:x,cy:y,r:12.5,fill:paint(isP?'proton':'neutron'),
       stroke:isP?'#B23A2C':'#7E8A92','stroke-width':1.3});
     if(isP){var t2=el('text',{x:x,y:y+5,'text-anchor':'middle','font-size':12,
       'font-weight':800,fill:'#fff'});t2.textContent='+';}
@@ -652,10 +1059,25 @@ function update(){
     +(p===1&&n===0?'（氢原子核内没有中子）':'')
     +'；电子数与质子数相等时原子不显电性，不等时形成离子。试试只改中子数——元素变了吗？';
 }
-['.p','.n','.e'].forEach(function(s){$(s).oninput=update;});
+var shellGroups=[],orbitAng=0,orbitLast=null;
+function orbit(ts){
+  if(orbitLast===null)orbitLast=ts;
+  var dt=Math.min(64,ts-orbitLast)/1000;orbitLast=ts;
+  if(!VXRM&&!vxHeld()){
+    orbitAng+=dt;
+    shellGroups.forEach(function(sg){
+      sg.g.setAttribute('transform','rotate('+(orbitAng*sg.speed)+' 360 196)');});
+  }
+  requestAnimationFrame(orbit);
+}
+requestAnimationFrame(orbit);
+var queueAtom=rafThrottle(update);
+['.p','.n','.e'].forEach(function(s){$(s).oninput=function(){
+  $(s+'v').textContent=this.value;queueAtom();};});
 $$('[data-preset]').forEach(function(b){b.onclick=function(){
   var v=b.dataset.preset.split(',');
-  $('.p').value=v[0];$('.n').value=v[1];$('.e').value=v[2];update();};});
+  $('.p').value=v[0];$('.n').value=v[1];$('.e').value=v[2];
+  $$('input[type=range]').forEach(vxPaintSlider);update();};});
 update();
 '''
     return _vx('atom', controls, svg, readout, script)
@@ -676,7 +1098,9 @@ def vx_density():
                   '<button type="button" class="go dip">把物体放入量筒</button>'
                   '<button type="button" class="reset">换一个重测</button>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#density-sky)"/>
+<rect x="0" y="348" width="960" height="52" fill="url(#density-wood)" opacity=".55"/>
+<ellipse cx="300" cy="352" rx="190" ry="9" fill="#22323B" opacity=".13"/><ellipse cx="760" cy="352" rx="90" ry="8" fill="#22323B" opacity=".13"/>
 <g class="balance"></g><g class="cyl"></g>
 <text x="300" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">① 托盘天平测质量 m（左物右码）</text>
 <text x="760" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">② 量筒排水测体积 V</text>
@@ -692,36 +1116,53 @@ var OBJ={eraser:{name:'橡皮',m:24.6,v:18,rho:'约 1.37 g/cm³'},
          stone:{name:'石块',m:54.0,v:20,rho:'2.70 g/cm³'},
          iron:{name:'铁块',m:79.0,v:10,rho:'7.90 g/cm³'}};
 var weights=[],wet=false,dipped=false,mDone=null;
+var tiltCur=0,tiltVel=0,targetTilt=0,beamEl=null,springOn=false,dipFrac=0;
+function spring(ts){
+  /* 横梁弹簧-阻尼：加砝码后摆动几下才停稳（只改 transform，不重绘） */
+  var k=VXRM?0.5:0.045,damp=VXRM?0.4:0.86;
+  tiltVel=(tiltVel+(targetTilt-tiltCur)*k)*damp;tiltCur+=tiltVel;
+  if(beamEl)beamEl.setAttribute('transform','rotate('+tiltCur.toFixed(3)+' 300 168)');
+  if(Math.abs(targetTilt-tiltCur)>0.015||Math.abs(tiltVel)>0.015){
+    requestAnimationFrame(spring);}
+  else{springOn=false;tiltCur=targetTilt;
+    if(beamEl)beamEl.setAttribute('transform','rotate('+tiltCur+' 300 168)');}
+}
+function kickSpring(){if(!springOn){springOn=true;requestAnimationFrame(spring);}}
 function obj(){return OBJ[$('[data-seg="obj"] button.on').dataset.v];}
 function el(g,t,at){var x=document.createElementNS(NS,t);
   for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
 function draw(){
   var o=obj(),sum=weights.reduce(function(a,b){return a+b;},0)+(+$('.rider').value);
   var mEff=o.m+(wet?0.8:0);
-  var tilt=Math.max(-9,Math.min(9,(sum-mEff)*1.1));   /* 右重则右沉 */
+  targetTilt=Math.max(-9,Math.min(9,(sum-mEff)*1.1));   /* 右重则右沉 */
+  var tilt=tiltCur;kickSpring();
   var g=$('.balance');g.innerHTML='';
-  el(g,'rect',{x:150,y:330,width:300,height:16,rx:6,fill:'#2E4A44'});
-  el(g,'rect',{x:292,y:170,width:16,height:162,fill:'#9AA0A6'});
-  var beam=el(g,'g',{transform:'rotate('+tilt+' 300 168)'});
-  el(beam,'rect',{x:130,y:160,width:340,height:11,rx:5,fill:'#6E7A82'});
+  el(g,'rect',{x:150,y:330,width:300,height:16,rx:6,fill:paint('wood'),stroke:'#7A5230'});
+  el(g,'rect',{x:292,y:170,width:16,height:162,fill:paint('metal'),stroke:'#7E8A92'});
+  el(g,'circle',{cx:300,cy:168,r:9,fill:paint('brass'),stroke:'#9A7A2E','stroke-width':1.6});
+  var beam=el(g,'g',{transform:'rotate('+tilt+' 300 168)'});beamEl=beam;
+  el(beam,'rect',{x:130,y:160,width:340,height:11,rx:5,fill:paint('metal'),stroke:'#7E8A92'});
+  el(beam,'path',{d:'M300 171 L300 206',stroke:'#B23A2C','stroke-width':3,'stroke-linecap':'round'});
   el(beam,'path',{d:'M300 138 L286 162 L314 162 Z',fill:'#B97213'});
   [[168,'obj'],[432,'wts']].forEach(function(pr){
     var x=pr[0];
     el(beam,'path',{d:'M'+x+' 168 L'+(x-44)+' 238 M'+x+' 168 L'+(x+44)+' 238',
       stroke:'#8FA3AD','stroke-width':2.4,fill:'none'});
     el(beam,'path',{d:'M'+(x-56)+' 238 Q'+x+' 262 '+(x+56)+' 238 L'+(x+48)+' 230 '
-      +'Q'+x+' 250 '+(x-48)+' 230 Z',fill:'#C9CBCE',stroke:'#9AA0A6','stroke-width':1.6});
+      +'Q'+x+' 250 '+(x-48)+' 230 Z',fill:paint('brass'),'fill-opacity':0.85,stroke:'#9A7A2E','stroke-width':1.6});
   });
   if(!dipped){
     el(beam,'rect',{x:138,y:196,width:60,height:36,rx:7,
-      fill:o.name==='铁块'?'#5A646E':(o.name==='石块'?'#9A8F7E':'#E8A0B4'),
+      fill:o.name==='铁块'?paint('darkmetal'):(o.name==='石块'?paint('soil'):paint('petal')),
       stroke:'#6E7A82','stroke-width':1.8});
     var t=el(beam,'text',{x:168,y:219,'text-anchor':'middle','font-size':15,
       'font-weight':700,fill:'#fff'});t.textContent=o.name+(wet?'（湿）':'');
   }
   weights.forEach(function(w,i){
     var x=404+(i%3)*28,y=214-Math.floor(i/3)*26;
-    el(beam,'rect',{x:x,y:y,width:24,height:20,rx:3,fill:'#C9A24A',stroke:'#9A7A2E'});
+    el(beam,'rect',{x:x,y:y,width:24,height:20,rx:3,fill:paint('brass'),stroke:'#9A7A2E',
+      filter:'url(#'+VXUID+'-soft2)'});
+    el(beam,'rect',{x:x+7,y:y-5,width:10,height:6,rx:3,fill:paint('brass'),stroke:'#9A7A2E'});
     var t2=el(beam,'text',{x:x+12,y:y+15,'text-anchor':'middle','font-size':11.5,
       'font-weight':700,fill:'#5A4630'});t2.textContent=w;
   });
@@ -731,18 +1172,24 @@ function draw(){
     el(g,'line',{x1:202+i2*19.6,y1:288,x2:202+i2*19.6,y2:i2%5===0?300:295,
       stroke:'#7A8C95','stroke-width':1.4});
   var rx=202+(+$('.rider').value)/5*196;
-  el(g,'rect',{x:rx-6,y:282,width:12,height:25,rx:3,fill:'#B23A2C'});
+  el(g,'rect',{x:rx-6,y:282,width:12,height:25,rx:3,fill:paint('sphereO'),stroke:'#B23A2C'});
   var st=el(g,'text',{x:300,y:322,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
   st.textContent='游码标尺 0–5 g';
   /* 量筒 */
   var c=$('.cyl');c.innerHTML='';
-  var v0=50,v1=dipped?v0+o.v:v0;
+  var v0=50,v1=v0+(dipped?o.v*dipFrac:0);
   function yOf(v){return 340-v*2.45;}
   el(c,'path',{d:'M706 84 L706 330 Q706 346 722 346 L798 346 Q814 346 814 330 L814 84',
-    fill:'#EFF6FA',stroke:'#9FBCCB','stroke-width':3});
-  el(c,'rect',{x:710,y:yOf(v1),width:100,height:340-yOf(v1),fill:'#7FB8D8',opacity:0.75});
-  if(dipped)el(c,'rect',{x:736,y:yOf(v1)+8,width:48,height:34,rx:7,
-    fill:o.name==='铁块'?'#5A646E':(o.name==='石块'?'#9A8F7E':'#E8A0B4'),
+    fill:paint('glass'),stroke:'#9FBCCB','stroke-width':3});
+  el(c,'rect',{x:710,y:yOf(v1),width:100,height:340-yOf(v1),fill:paint('water'),opacity:0.88});
+  el(c,'ellipse',{cx:760,cy:yOf(v1),rx:50,ry:5,fill:'#fff',opacity:0.5});
+  el(c,'path',{d:'M722 104 L722 322',stroke:'#fff','stroke-width':9,opacity:0.4,'stroke-linecap':'round'});
+  if(dipped&&dipFrac<1){for(var spI=0;spI<7;spI++){
+    var spA=spI/6*Math.PI,spR=18+26*dipFrac;
+    el(c,'circle',{cx:760+Math.cos(spA)*spR,cy:yOf(v1)-Math.sin(spA)*(16*(1-dipFrac)+4),
+      r:2.6,fill:'#4E8FB5',opacity:0.85*(1-dipFrac)});}}
+  if(dipped)el(c,'rect',{x:736,y:yOf(v1)+8+(1-dipFrac)*-46,width:48,height:34,rx:7,
+    fill:o.name==='铁块'?paint('darkmetal'):(o.name==='石块'?paint('soil'):paint('petal')),
     stroke:'#6E7A82','stroke-width':1.8});
   for(var v=0;v<=100;v+=10){
     el(c,'line',{x1:706,y1:yOf(v),x2:v%20===0?730:720,y2:yOf(v),
@@ -751,13 +1198,17 @@ function draw(){
       'font-size':13,fill:'#5A7A8C'});lt.textContent=v;}
   }
   var vt=el(c,'text',{x:760,y:372,'text-anchor':'middle','font-size':14.5,fill:'#4B6472'});
-  vt.textContent=dipped?('液面 '+v1+' mL（初读数 50 mL）'):'水面 50 mL';
+  vt.textContent=dipped?('液面 '+Math.round(v1)+' mL（初读数 50 mL）'):'水面 50 mL';
+  var ml=el(c,'text',{x:826,y:104,'font-size':13.5,fill:'#5A7A8C'});ml.textContent='mL';
   /* 读数与判定 */
   $('.rval').textContent=(+$('.rider').value).toFixed(1)+' g';
   $('.r-read').textContent=sum.toFixed(1)+' g'
     +(weights.length?'（砝码 '+weights.join('+')+' + 游码）':'');
   var balanced=Math.abs(sum-mEff)<0.11&&!dipped;
   if(mDone!==null&&!dipped&&!balanced){mDone=null;$('.r-m').textContent='未测';}
+  if(balanced){var bg2=el(g,'circle',{cx:300,cy:196,r:15,fill:'#2C8355',opacity:0.16});
+    var bt2=el(g,'text',{x:300,y:202,'text-anchor':'middle','font-size':15,
+      'font-weight':800,fill:'#2C8355'});bt2.textContent='平';}
   if(balanced&&mDone===null){
     mDone=sum;
     $('.r-m').textContent=mDone.toFixed(1)+' g ✓ 横梁平衡';
@@ -786,14 +1237,17 @@ $$('[data-w]').forEach(function(b){b.onclick=function(){
   if(weights.length>=6)return;weights.push(+b.dataset.w);
   weights.sort(function(a,b2){return b2-a;});draw();};});
 $('.clearw').onclick=function(){weights=[];draw();};
-$('.rider').oninput=draw;
+var queueDraw=rafThrottle(draw);
+$('.rider').oninput=function(){
+  $('.rval').textContent=(+this.value).toFixed(1)+' g';queueDraw();};
 $('.dip').onclick=function(){
   if(dipped)return;dipped=true;
   if(mDone===null)wet=true;
-  draw();
+  dipFrac=0;
+  anim(780,function(p){dipFrac=p;draw();},function(){dipFrac=1;draw();},easeOut);
 };
-function reset(){weights=[];wet=false;dipped=false;mDone=null;
-  $('.rider').value=0;$('.r-m').textContent='未测';$('.r-v').textContent='未测';
+function reset(){weights=[];wet=false;dipped=false;mDone=null;dipFrac=0;tiltVel=0;
+  $('.rider').value=0;vxPaintSlider($('.rider'));$('.r-m').textContent='未测';$('.r-v').textContent='未测';
   $('.r-rho').textContent='—';
   $('.concl').innerHTML='先测质量还是先测体积？想一想顺序为什么重要，再动手。';
   draw();}
@@ -815,7 +1269,8 @@ def vx_icemelt():
                   '<span class="grp"><label>进度</label>'
                   '<input type="range" class="scrub" min="0" max="100" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#icemelt-sky)"/>
+<rect x="0" y="346" width="960" height="54" fill="url(#icemelt-wood)" opacity=".45"/>
 <g class="beaker"></g><g class="chart"></g>
 <text x="180" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">碎冰 · 水浴加热</text>
 <text x="640" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">温度—时间图像</text>
@@ -846,27 +1301,53 @@ function yOf(T){return CH.y+CH.h-(T+8)/34*CH.h;}
 function draw(t){
   var P=power(),T=tempAt(t,P),melt=meltAt(t,P);
   var g=$('.beaker');g.innerHTML='';
-  el(g,'path',{d:'M96 300 L264 300 L252 344 L108 344 Z',fill:'#F6C9A0',
-    stroke:'#D99A5B','stroke-width':2.4});
-  var fl=el(g,'path',{d:'M180 300 q-16-26 0-44 q16 18 0 44z',fill:'#E8762C',opacity:0.9});
-  fl.setAttribute('transform','translate(180 300) scale('+(0.6+P*0.55)+') translate(-180 -300)');
+  el(g,'ellipse',{cx:180,cy:350,rx:104,ry:8,fill:'#22323B',opacity:0.13});
+  el(g,'path',{d:'M96 300 L264 300 L252 344 L108 344 Z',fill:paint('terra'),
+    stroke:'#9A4E33','stroke-width':2.4});
+  el(g,'ellipse',{cx:180,cy:302,rx:66,ry:10,fill:'#F5B921',
+    opacity:0.16+0.14*P+0.05*Math.sin(performance.now()/90)});
+  var flick=VXRM?0:0.07*Math.sin(performance.now()/83)+0.04*Math.sin(performance.now()/37);
+  var fl=el(g,'path',{d:'M180 300 q-17-28 0-48 q17 20 0 48z',fill:paint('flame'),opacity:0.95});
+  fl.setAttribute('transform','translate(180 300) scale('+((0.6+P*0.55)*(1+flick))
+    +' '+((0.6+P*0.55)*(1-flick*1.4))+') translate(-180 -300)');
+  var fl2=el(g,'path',{d:'M180 300 q-8-15 0-26 q8 11 0 26z',fill:'#FFF3C4',opacity:0.9});
+  fl2.setAttribute('transform','translate(180 300) scale('+(0.6+P*0.55)+') translate(-180 -300)');
   el(g,'path',{d:'M104 118 L112 292 Q114 306 128 306 L232 306 Q246 306 248 292 L256 118',
-    fill:'#EFF6FA',stroke:'#9FBCCB','stroke-width':3});
+    fill:paint('glass'),stroke:'#9FBCCB','stroke-width':3});
   var waterY=306-(306-168)*(0.25+0.75*melt);
-  el(g,'rect',{x:116,y:waterY,width:128,height:302-waterY,fill:'#7FB8D8',opacity:0.55});
+  el(g,'rect',{x:116,y:waterY,width:128,height:302-waterY,fill:paint('water'),opacity:0.62});
+  el(g,'ellipse',{cx:180,cy:waterY,rx:64,ry:5,fill:'#fff',opacity:0.45});
+  if(T>3){for(var bi2=0;bi2<9;bi2++){   /* 水温升高后杯底冒小气泡 */
+    var bx2=128+(bi2*37)%104,by2=298-((t*26+bi2*29)%Math.max(24,292-waterY));
+    el(g,'circle',{cx:bx2,cy:by2,r:2+(bi2%3),fill:'#fff',opacity:0.55});}}
   var iceH=(1-melt)*86;
-  if(iceH>3)el(g,'path',{d:'M122 '+(waterY-iceH)+' l26-12 l24 8 l26-10 l24 12 l16 6 l-4 '
-    +(iceH+8)+' l-108 0z',fill:'#EAF6FC',stroke:'#A9C6D8','stroke-width':2});
-  el(g,'rect',{x:172,y:96,width:9,height:150,rx:4,fill:'#DCE8EE',stroke:'#9FBCCB'});
+  if(iceH>3){
+    el(g,'path',{d:'M122 '+(waterY-iceH)+' l26-12 l24 8 l26-10 l24 12 l16 6 l-4 '
+      +(iceH+8)+' l-108 0z',fill:paint('ice'),stroke:'#A9C6D8','stroke-width':2});
+    [[142,-0.62,34,24,-12],[188,-0.8,38,27,9],[216,-0.45,28,20,-6]].forEach(function(cu){
+      var cw=cu[2]*(1-melt*0.55),chh=cu[3]*(1-melt*0.55);
+      var cube=el(g,'rect',{x:-cw/2,y:-chh/2,width:cw,height:chh,rx:6,
+        fill:paint('ice'),stroke:'#A9C6D8','stroke-width':1.8,opacity:0.95});
+      cube.setAttribute('transform','translate('+cu[0]+' '+(waterY+cu[1]*iceH)+') rotate('+cu[4]+')');
+    });
+    el(g,'path',{d:'M138 '+(waterY-iceH+16)+' l18 14 l-8 16 M204 '+(waterY-iceH+10)
+      +' l-12 18 l14 12',stroke:'#A9C6D8','stroke-width':1.6,fill:'none',opacity:0.8});
+  }
+  el(g,'path',{d:'M122 138 L128 288',stroke:'#fff','stroke-width':9,opacity:0.4,'stroke-linecap':'round'});
+  el(g,'rect',{x:172,y:96,width:9,height:150,rx:4,fill:paint('glass'),stroke:'#9FBCCB'});
+  for(var tk2=0;tk2<=6;tk2++)el(g,'line',{x1:181,y1:246-tk2*23,x2:tk2%3===0?192:188,
+    y2:246-tk2*23,stroke:'#7A8C95','stroke-width':1.4});
+  var zLab=el(g,'text',{x:196,y:250,'font-size':12,fill:'#7A8C95'});zLab.textContent='0℃';
   var colY=246-(T+8)/34*138;
   el(g,'rect',{x:174.5,y:colY,width:4,height:246-colY,fill:'#D93A2E'});
-  el(g,'circle',{cx:176.5,cy:252,r:10,fill:'#D93A2E'});
+  el(g,'circle',{cx:176.5,cy:252,r:10,fill:paint('sphereO'),stroke:'#B23A2C'});
   var tt=el(g,'text',{x:180,y:382,'text-anchor':'middle','font-size':15,fill:'#4B6472'});
   tt.textContent='温度计玻璃泡埋入冰中，不碰杯底';
   var c=$('.chart');c.innerHTML='';
   el(c,'line',{x1:CH.x,y1:CH.y+CH.h,x2:CH.x+CH.w+14,y2:CH.y+CH.h,stroke:'#7A8C95','stroke-width':2});
   el(c,'line',{x1:CH.x,y1:CH.y+CH.h,x2:CH.x,y2:CH.y-8,stroke:'#7A8C95','stroke-width':2});
   [-5,0,5,10,15,20].forEach(function(Tv){
+    el(c,'line',{x1:CH.x,y1:yOf(Tv),x2:CH.x+CH.w,y2:yOf(Tv),stroke:'#E1EDF1','stroke-width':1.2});
     el(c,'line',{x1:CH.x-6,y1:yOf(Tv),x2:CH.x,y2:yOf(Tv),stroke:'#7A8C95','stroke-width':1.6});
     var lt=el(c,'text',{x:CH.x-12,y:yOf(Tv)+5,'text-anchor':'end','font-size':13.5,fill:'#5A7A8C'});
     lt.textContent=Tv;
@@ -889,27 +1370,38 @@ function draw(t){
   pl.textContent='熔化中 · 0 ℃ 不变';
   var d='';
   for(var s=0;s<=t;s+=0.12)d+=(s===0?'M':'L')+xOf(s).toFixed(1)+' '+yOf(tempAt(s,P)).toFixed(1)+' ';
-  if(t>0)el(c,'path',{d:d,fill:'none',stroke:'#0E6E7E','stroke-width':3.4,
-    'stroke-linejoin':'round'});
+  if(t>0){
+    el(c,'path',{d:d+'L'+xOf(t)+' '+(CH.y+CH.h)+' L'+CH.x+' '+(CH.y+CH.h)+' Z',
+      fill:paint('water'),opacity:0.30});
+    el(c,'path',{d:d,fill:'none',stroke:'#0E6E7E','stroke-width':3.4,
+      'stroke-linejoin':'round','stroke-linecap':'round'});
+  }
   el(c,'circle',{cx:xOf(t),cy:yOf(T),r:6.5,fill:'#B23A2C',stroke:'#fff','stroke-width':2});
   $('.r-t').textContent=t.toFixed(1)+' min';
   $('.r-temp').textContent=T.toFixed(1).replace('-','−')+' ℃';
   $('.r-state').textContent=melt<=0?'固态（冰）':(melt>=1?'液态（水）':'固液共存（冰水混合物）');
   $('.r-melt').textContent=Math.round(melt*100)+'%';
-  $('.scrub').value=t/CH.tmax*100;
+  $('.scrub').value=t/CH.tmax*100;vxPaintSlider($('.scrub'));
   if(t>=ph.t2&&t<ph.t3)
     $('.concl').innerHTML='冰已全部熔化，继续吸热，水温开始上升。回看图像：<b>水平段</b>就是冰的熔化过程。';
   else if(melt>0&&melt<1)
     $('.concl').innerHTML='正在熔化：持续吸热，温度却保持 <b>0 ℃</b> 不变——热量用来破坏冰的内部结构。';
 }
 var playing=false,curT=0;
+function setRunLabel(){
+  $('.run').textContent=playing?'暂停加热':(curT>0&&curT<CH.tmax?'继续加热':'开始加热');
+}
 $('.run').onclick=function(){
-  if(playing)return;playing=true;curT=0;
+  if(playing){playing=false;setRunLabel();return;}
+  if(curT>=CH.tmax)curT=0;
+  playing=true;setRunLabel();
   var last=null;
   function fr(ts){
+    if(!playing)return;
     if(last===null)last=ts;
-    curT+=(ts-last)/1000*1.6;last=ts;
-    if(curT>=CH.tmax){curT=CH.tmax;draw(curT);playing=false;
+    if(!vxHeld())curT+=Math.min(64,ts-last)/1000*vxRate(1.6);
+    last=ts;
+    if(curT>=CH.tmax){curT=CH.tmax;draw(curT);playing=false;setRunLabel();
       var P=power(),ph=phases(P);
       $('.concl').innerHTML='结论：冰是晶体，有固定熔点 <b>0 ℃</b>；熔化时吸热但温度不变。'
         +'火力越大，平台越<b>短</b>（本次约 '+(ph.t2-ph.t1).toFixed(1)+' min），但平台温度始终是 0 ℃。';
@@ -918,8 +1410,12 @@ $('.run').onclick=function(){
   }
   requestAnimationFrame(fr);
 };
-$('.scrub').oninput=function(){curT=+this.value/100*CH.tmax;draw(curT);};
-$('.reset').onclick=function(){curT=0;draw(0);
+$('.scrub').oninput=function(){playing=false;curT=+this.value/100*CH.tmax;
+  draw(curT);setRunLabel();
+  var ph=phases(power());
+  if(curT>=ph.t3)$('.concl').innerHTML='结论：冰是晶体，有固定熔点 <b>0 ℃</b>；熔化时吸热但温度不变。'
+    +'火力越大，平台越<b>短</b>（本次约 '+(ph.t2-ph.t1).toFixed(1)+' min），但平台温度始终是 0 ℃。';};
+$('.reset').onclick=function(){playing=false;curT=0;draw(0);setRunLabel();
   $('.concl').innerHTML='预测：加热时温度会一直上升吗？换不同火力，熔化平台会怎样变？';};
 $$('[data-seg="fire"] button').forEach(function(b){b.onclick=function(){
   $$('[data-seg="fire"] button').forEach(function(x){x.classList.toggle('on',x===b);});
@@ -937,7 +1433,7 @@ def vx_contour():
                 '<input type="range" class="peak" min="420" max="780" step="20" value="620"></span>'
                 '<button type="button" class="go slice">逐层水平切开看</button>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#contour-warmbg)"/>
 <g class="topo"></g><g class="profile"></g>
 <text x="300" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">俯视：等高线地形图</text>
 <text x="760" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">侧面：山体剖面</text>
@@ -956,8 +1452,11 @@ function heightAt(x,y,eastH){
   var dx2=(x-420)/118,dy2=(y-205)/118;
   return 730*Math.exp(-(dx1*dx1+dy1*dy1))+eastH*Math.exp(-(dx2*dx2+dy2*dy2));
 }
-/* marching squares 提取一条等高线 */
+/* marching squares 提取一条等高线（结果缓存：拖动/逐层切时不重复计算） */
+var contourCache={};
 function contourPath(level,eastH){
+  var key=level+'|'+eastH;
+  if(contourCache[key])return contourCache[key];
   var x0=60,x1=560,y0=64,y1=356,step=7,d='';
   function H(x,y){return heightAt(x,y,eastH);}
   for(var y=y0;y<y1;y+=step)for(var x=x0;x<x1;x+=step){
@@ -974,6 +1473,7 @@ function contourPath(level,eastH){
     segs.forEach(function(s){d+='M'+s[0][0].toFixed(1)+' '+s[0][1].toFixed(1)
       +'L'+s[1][0].toFixed(1)+' '+s[1][1].toFixed(1);});
   }
+  contourCache[key]=d;
   return d;
 }
 var sliceLevel=null;
@@ -982,6 +1482,10 @@ function draw(){
   $('.ival').textContent=iv+' m';$('.hval').textContent=eastH+' m';
   var g=$('.topo');g.innerHTML='';
   el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:'#F3F7EC',stroke:'#D5E2C8'});
+  el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:paint('grasshill'),opacity:0.20});
+  el(g,'ellipse',{cx:196,cy:188,rx:96,ry:82,fill:'#fff',opacity:0.30});
+  el(g,'ellipse',{cx:438,cy:222,rx:104,ry:86,fill:'#55763A',opacity:0.13});
+  el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:'url(#'+VXUID+'-speck)',opacity:0.35});
   var count=0;
   for(var lv=iv;lv<760;lv+=iv){
     var hot=sliceLevel!==null&&Math.abs(lv-sliceLevel)<1;
@@ -1004,6 +1508,18 @@ function draw(){
   var sad=el(g,'text',{x:318,y:196,'text-anchor':'middle','font-size':14,fill:'#5A7A4E',
     'paint-order':'stroke',stroke:'#F3F7EC','stroke-width':3});
   sad.textContent='鞍部';
+  el(g,'path',{d:'M318 214 q-8 34 6 58 q12 24 2 52 q-6 18 4 30',fill:'none',
+    stroke:'#4E8FB5','stroke-width':3.4,'stroke-dasharray':'8 5','stroke-linecap':'round',opacity:0.9});
+  var rv=el(g,'text',{x:338,y:300,'font-size':13.5,fill:'#2A6BA8','font-weight':700,
+    'paint-order':'stroke',stroke:'#F3F7EC','stroke-width':3});
+  rv.textContent='河流（沿山谷）';
+  el(g,'path',{d:'M532 118 L540 88 L548 118 L540 110 Z',fill:'#4B6472'});
+  var na=el(g,'text',{x:540,y:82,'text-anchor':'middle','font-size':14,
+    'font-weight':800,fill:'#4B6472'});na.textContent='N';
+  el(g,'rect',{x:76,y:332,width:50,height:6,fill:'#4B6472'});
+  el(g,'rect',{x:126,y:332,width:50,height:6,fill:'#fff',stroke:'#4B6472'});
+  var sb=el(g,'text',{x:126,y:326,'text-anchor':'middle','font-size':12,fill:'#4B6472'});
+  sb.textContent='0 —— 1 km';
   var wl=el(g,'text',{x:104,y:346,'font-size':13.5,fill:'#B23A2C','font-weight':700});
   wl.textContent='西坡陡 · 线密';
   var el2=el(g,'text',{x:452,y:346,'font-size':13.5,fill:'#2C8355','font-weight':700});
@@ -1021,7 +1537,8 @@ function draw(){
   var d='';
   for(var x=60;x<=560;x+=5)d+=(x===60?'M':'L')+px(x).toFixed(1)+' '
     +py(heightAt(x,205,eastH)).toFixed(1)+' ';
-  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:'#D9BE8C',opacity:0.55});
+  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:paint('hill'),opacity:0.85});
+  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:'url(#'+VXUID+'-speck)'});
   el(p,'path',{d:d,fill:'none',stroke:'#8A6B42','stroke-width':2.8});
   var pt=el(p,'text',{x:761,y:382,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
   pt.textContent='虚线 = 每隔一个等高距的水平切面';
@@ -1029,20 +1546,29 @@ function draw(){
   $('.r-steep').textContent='密';
   $('.r-gentle').textContent='疏';
 }
-$('.interval').oninput=function(){sliceLevel=null;draw();};
-$('.peak').oninput=function(){sliceLevel=null;draw();};
+var queueContour=rafThrottle(draw);
+$('.interval').oninput=function(){sliceLevel=null;
+  $('.ival').textContent=this.value+' m';queueContour();};
+$('.peak').oninput=function(){sliceLevel=null;
+  $('.hval').textContent=this.value+' m';queueContour();};
+var sliceTimer=null;
 $('.slice').onclick=function(){
   var iv=+$('.interval').value,levels=[];
   for(var lv=iv;lv<760;lv+=iv)levels.push(lv);
   var i=0;
+  if(sliceTimer)clearInterval(sliceTimer);
   $('.concl').innerHTML='用细线<b>水平</b>切开橡皮泥山：每一层的轮廓，就是一条等高线……';
-  var timer=setInterval(function(){
-    if(i>=levels.length){clearInterval(timer);sliceLevel=null;draw();
+  sliceTimer=setInterval(function(){
+    if(vxHeld())return;               /* 暂停/离屏时冻结逐层切 */
+    if(i>=levels.length){clearInterval(sliceTimer);sliceTimer=null;sliceLevel=null;draw();
       $('.concl').innerHTML='结论：同一条等高线上各点<b>海拔相同</b>；等高距相同（'+iv
         +' m）时，线越密坡越陡。把所有轮廓描到同一张纸上，就是等高线地形图。';
       return;}
-    sliceLevel=levels[i++];draw();
-  },650);
+    sliceLevel=levels[i];draw();
+    $('.concl').innerHTML='第 '+(i+1)+' / '+levels.length+' 层：海拔 <b>'+levels[i]
+      +' m</b> 的水平切面轮廓（红色），俯视与剖面同步高亮。';
+    i++;
+  },VXRM?130:650);
 };
 draw();
 '''
@@ -1054,9 +1580,12 @@ def vx_permeability():
     controls = ('<span class="grp"><label>每组倒入水量 <b class="wval">50 mL</b>（三组相同）</label>'
                 '<input type="range" class="water" min="20" max="80" step="10" value="50"></span>'
                 '<button type="button" class="go run">同时倒水并计时</button>'
-                '<button type="button" class="reset">重置</button>')
+                '<button type="button" class="reset">重置</button>'
+                '<span class="grp"><label>计时进度</label>'
+                '<input type="range" class="scrub" min="0" max="60" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#permeability-sky)"/>
+<rect x="0" y="358" width="960" height="42" fill="url(#permeability-wood)" opacity=".5"/>
 <g class="setups"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">三组土壤质量、压实程度、漏斗规格、水量都相同——唯一不同的是土壤质地</text>
 </svg>'''
@@ -1070,77 +1599,128 @@ var NS='http://www.w3.org/2000/svg';
 function el(g,t,at){var x=document.createElementNS(NS,t);
   for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
 /* frac: 最终渗出比例（其余被土壤保住），tau: 快慢 */
-var SOILS=[{name:'砂土',col:'#D9BE8C',grain:5.5,frac:0.86,tau:7},
-           {name:'壤土',col:'#A98A68',grain:3.6,frac:0.62,tau:18},
-           {name:'黏土',col:'#8A6B52',grain:2.0,frac:0.34,tau:42}];
+var SOILS=[{name:'砂土',col:'sand',grain:5.5,frac:0.86,tau:7},
+           {name:'壤土',col:'soil',grain:3.6,frac:0.62,tau:18},
+           {name:'黏土',col:'clay',grain:2.0,frac:0.34,tau:42}];
 var XS=[200,480,760];
 function seeded(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
-function draw(t,poured){
-  var g=$('.setups');g.innerHTML='';
+/* 装置只建一次（铁架台、漏斗、土壤颗粒、量筒刻度），计时中只更新
+   积水/水滴/量筒水位等动态节点，不再每帧整图重绘。 */
+var dyn=[];
+(function build(){
+  var g=$('.setups');
   SOILS.forEach(function(s,i){
     var cx=XS[i];
-    var out=poured*s.frac*(1-Math.exp(-t/s.tau));
-    var remain=Math.max(0,poured-out);
+    el(g,'ellipse',{cx:cx,cy:362,rx:118,ry:8,fill:'#22323B',opacity:0.12});
     var title=el(g,'text',{x:cx,y:44,'text-anchor':'middle','font-size':18,
       'font-weight':700,fill:'#4B6472'});
     title.textContent=s.name+'（50 g）';
-    /* 漏斗 */
+    /* 铁架台：底座 + 立杆 + 夹持环 */
+    el(g,'rect',{x:cx-118,y:350,width:52,height:10,rx:4,fill:paint('darkmetal')});
+    el(g,'rect',{x:cx-96,y:64,width:7,height:290,fill:paint('metal'),stroke:'#7E8A92'});
+    el(g,'rect',{x:cx-96,y:96,width:44,height:8,rx:4,fill:paint('darkmetal')});
+    el(g,'ellipse',{cx:cx,cy:100,rx:72,ry:9,fill:'none',stroke:'#5A646E','stroke-width':4});
+    /* 漏斗（玻璃） */
     el(g,'path',{d:'M'+(cx-96)+' 66 L'+(cx+96)+' 66 L'+(cx+16)+' 168 L'+(cx+16)
-      +' 216 L'+(cx-16)+' 216 L'+(cx-16)+' 168 Z',fill:'#EFF6FA',
+      +' 216 L'+(cx-16)+' 216 L'+(cx-16)+' 168 Z',fill:paint('glass'),
       stroke:'#9FBCCB','stroke-width':2.6});
-    /* 土壤层（颗粒大小示意质地） */
+    /* 土壤层（颗粒大小示意质地）+ 纹理 */
     el(g,'path',{d:'M'+(cx-78)+' 88 L'+(cx+78)+' 88 L'+(cx+22)+' 160 L'+(cx-22)+' 160 Z',
-      fill:s.col,opacity:0.9});
+      fill:paint(s.col),opacity:0.95});
+    el(g,'path',{d:'M'+(cx-78)+' 88 L'+(cx+78)+' 88 L'+(cx+22)+' 160 L'+(cx-22)+' 160 Z',
+      fill:'url(#'+VXUID+'-speck)'});
     var rnd=seeded(400+i*31);
-    for(var k=0;k<26;k++){
+    for(var k=0;k<30;k++){
       var gy=94+rnd()*58,half=74-(gy-88)*0.72;
       el(g,'circle',{cx:cx+(rnd()*2-1)*half,cy:gy,r:s.grain*(0.6+rnd()*0.7),
-        fill:'#fff',opacity:0.28});
+        fill:'#fff',opacity:0.26});
     }
-    /* 土壤上方积水：渗得慢的积得久 */
-    var pondH=Math.min(20,remain/poured*20)*(t>0?1:0);
-    if(pondH>1)el(g,'rect',{x:cx-84,y:88-pondH,width:168,height:pondH,
-      fill:'#7FB8D8',opacity:0.8});
-    /* 滴水 */
-    if(t>0&&out<poured*s.frac*0.98){
-      var speed=1/s.tau;
-      for(var dI=0;dI<3;dI++){
-        var dy=224+((t*90*speed*8+dI*26)%52);
-        el(g,'path',{d:'M'+cx+' '+dy+' q6 9 6 13 a6 6 0 1 1 -12 0 q0-4 6-13z',
-          fill:'#4E8FB5',opacity:0.85});
-      }
+    /* 滤纸/纱布层 */
+    el(g,'path',{d:'M'+(cx-26)+' 152 L'+(cx+26)+' 152 L'+(cx+17)+' 170 L'+(cx-17)+' 170 Z',
+      fill:'#FFFDF4',stroke:'#D9C9A3','stroke-width':1.4,opacity:0.95});
+    el(g,'path',{d:'M'+(cx-84)+' 80 L'+(cx-30)+' 158',stroke:'#fff','stroke-width':9,
+      opacity:0.35,'stroke-linecap':'round'});
+    var pond=el(g,'rect',{x:cx-84,y:88,width:168,height:0,fill:paint('water'),opacity:0.85});
+    var ripple=el(g,'ellipse',{cx:cx,cy:88,rx:0,ry:3,fill:'none',
+      stroke:'#fff','stroke-width':2,opacity:0});
+    var drops=[];
+    for(var dI=0;dI<3;dI++){
+      var dr=el(g,'path',{d:'M0 0 q6 9 6 13 a6 6 0 1 1 -12 0 q0-4 6-13z',
+        fill:paint('waterdeep'),opacity:0});
+      drops.push(dr);
     }
-    /* 量筒接水 */
+    /* 量筒 + 刻度 */
     el(g,'path',{d:'M'+(cx-44)+' 262 L'+(cx-44)+' 344 Q'+(cx-44)+' 356 '+(cx-32)
       +' 356 L'+(cx+32)+' 356 Q'+(cx+44)+' 356 '+(cx+44)+' 344 L'+(cx+44)+' 262',
-      fill:'#EFF6FA',stroke:'#9FBCCB','stroke-width':2.6});
-    var h=out/80*82;
-    el(g,'rect',{x:cx-40,y:352-h,width:80,height:h,fill:'#7FB8D8',opacity:0.85});
-    var vt=el(g,'text',{x:cx,y:376,'text-anchor':'middle','font-size':14.5,
+      fill:paint('glass'),stroke:'#9FBCCB','stroke-width':2.6});
+    for(var tk=0;tk<5;tk++)el(g,'line',{x1:cx+26,y1:282+tk*16,x2:cx+42,y2:282+tk*16,
+      stroke:'#9FBCCB','stroke-width':1.8});
+    var water=el(g,'rect',{x:cx-40,y:352,width:80,height:0,fill:paint('water'),opacity:0.9});
+    var men=el(g,'ellipse',{cx:cx,cy:352,rx:40,ry:4,fill:'#fff',opacity:0});
+    el(g,'path',{d:'M'+(cx-34)+' 272 L'+(cx-34)+' 340',stroke:'#fff','stroke-width':7,
+      opacity:0.4,'stroke-linecap':'round'});
+    var vt=el(g,'text',{x:cx,y:378,'text-anchor':'middle','font-size':14.5,
       'font-weight':700,fill:'#0E6E7E'});
-    vt.textContent=out.toFixed(1)+' mL';
+    vt.textContent='0.0 mL';
+    dyn.push({pond:pond,ripple:ripple,drops:drops,water:water,men:men,vt:vt,cx:cx});
+  });
+})();
+function outAt(s,t,poured){return poured*s.frac*(1-Math.exp(-t/s.tau));}
+function draw(t,poured){
+  SOILS.forEach(function(s,i){
+    var d=dyn[i],out=outAt(s,t,poured);
+    var remain=Math.max(0,poured-out);
+    var pondH=poured>0?Math.min(20,remain/poured*20)*(t>0?1:0):0;
+    d.pond.setAttribute('y',88-pondH);d.pond.setAttribute('height',pondH);
+    d.ripple.setAttribute('cy',88-pondH);
+    d.ripple.setAttribute('rx',pondH>1?30+22*Math.abs(Math.sin(t*2.2+i)):0);
+    d.ripple.setAttribute('opacity',pondH>1?0.55:0);
+    d.drops.forEach(function(dr,dI){
+      var active=t>0&&out<poured*s.frac*0.985;
+      if(!active){dr.setAttribute('opacity',0);return;}
+      var ph=((t/(s.tau*0.32))+dI/3)%1;      /* 重力加速下落 + 拉长 */
+      var y=218+Math.pow(ph,1.55)*42;
+      dr.setAttribute('transform','translate('+d.cx+' '+y+') scale(1 '+(1+0.45*ph)+')');
+      dr.setAttribute('opacity',0.9*(1-ph*0.35));
+    });
+    var h=out/80*82;
+    d.water.setAttribute('y',352-h);d.water.setAttribute('height',h);
+    d.men.setAttribute('cy',352-h);d.men.setAttribute('opacity',h>2?0.5:0);
+    d.vt.textContent=out.toFixed(1)+' mL';
     $('.r-'+i).textContent=out.toFixed(1)+' mL';
   });
   $('.r-t').textContent=t.toFixed(0)+' s';
+  $('.scrub').value=t;vxPaintSlider($('.scrub'));
+}
+function conclude(poured){
+  var o=SOILS.map(function(s){return outAt(s,60,poured);});
+  $('.concl').innerHTML='结论：1 分钟渗出砂土 <b>'+o[0].toFixed(1)+' mL</b> ＞ 壤土 <b>'
+    +o[1].toFixed(1)+' mL</b> ＞ 黏土 <b>'+o[2].toFixed(1)+' mL</b>。'
+    +'砂粒大、空隙大，渗水快但保水差；黏粒细，保水强但通气透水差；壤土居中，最宜种植。';
 }
 var running=false;
-$('.water').oninput=function(){$('.wval').textContent=this.value+' mL';draw(0,0);};
+$('.water').oninput=function(){$('.wval').textContent=this.value+' mL';
+  if(!running){draw(0,0);
+    $('.concl').innerHTML='预测：同样倒 '+this.value+' mL 水，1 分钟后哪组渗出的水最多？';}};
 function reset(){running=false;draw(0,0);
   $('.concl').innerHTML='预测：同样倒水，1 分钟后哪组渗出的水最多？';}
 $('.reset').onclick=reset;
+$('.scrub').oninput=function(){
+  running=false;var t=+this.value,poured=+$('.water').value;
+  draw(t,poured);
+  if(t>=60)conclude(poured);
+  else $('.concl').innerHTML=t<=0?'预测：同样倒水，1 分钟后哪组渗出的水最多？'
+    :'第 '+t.toFixed(0)+' s：对比三组量筒水位与漏斗上方积水——谁渗得快、谁积得久？';
+};
 $('.run').onclick=function(){
   if(running)return;running=true;
   var poured=+$('.water').value,last=null,t=0;
   function fr(ts){
     if(!running)return;
     if(last===null)last=ts;
-    t+=(ts-last)/1000*6;last=ts;          /* 6 倍速，60 s 约 10 s 播完 */
-    if(t>=60){draw(60,poured);running=false;
-      var o=SOILS.map(function(s){return poured*s.frac*(1-Math.exp(-60/s.tau));});
-      $('.concl').innerHTML='结论：1 分钟渗出砂土 <b>'+o[0].toFixed(1)+' mL</b> ＞ 壤土 <b>'
-        +o[1].toFixed(1)+' mL</b> ＞ 黏土 <b>'+o[2].toFixed(1)+' mL</b>。'
-        +'砂粒大、空隙大，渗水快但保水差；黏粒细，保水强但通气透水差；壤土居中，最宜种植。';
-      return;}
+    if(!vxHeld())t+=Math.min(64,ts-last)/1000*vxRate(6);  /* 6 倍速，60 s 约 10 s 播完 */
+    last=ts;
+    if(t>=60){draw(60,poured);running=false;conclude(poured);return;}
     draw(t,poured);requestAnimationFrame(fr);
   }
   requestAnimationFrame(fr);
@@ -1160,7 +1740,10 @@ def vx_moisture():
                 '<button type="button" data-w="110">过量</button></span>'
                 '<button type="button" class="go run">观察一周</button>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#moisture-warmbg)"/>
+<circle cx="96" cy="66" r="26" fill="#FBE3A1"/><circle cx="96" cy="66" r="40" fill="#FBE3A1" opacity=".3"/>
+<path d="M130 92 L560 300 L430 344 L96 120Z" fill="#FBE3A1" opacity=".16"/>
+<rect x="0" y="356" width="960" height="44" fill="url(#moisture-wood)" opacity=".5"/>
 <g class="pots"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">同种同龄幼苗、土壤光照温度相同——唯一不同的是浇水量（图中为一周后）</text>
 </svg>'''
@@ -1172,13 +1755,17 @@ def vx_moisture():
 var NS='http://www.w3.org/2000/svg';
 function el(g,t,at){var x=document.createElementNS(NS,t);
   for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
-var day=7;
+var day=7,dispW=50,wTween=null,dayAnim=null;
+function setWater(target){
+  /* 浇水量目标值平滑追随：株高/叶色/仪表连续变化，不跳变 */
+  if(wTween)wTween.cancel();
+  wTween=tweenVal(dispW,target,480,function(v){dispW=v;draw();});
+}
 function growth(w){ /* 适量约 50 mL 最佳，过少缺水、过多缺氧 */
   return Math.exp(-Math.pow(w-52,2)/(2*34*34));
 }
 function draw(){
-  var w=+$('.water').value;
-  $('.wval').textContent=w+' mL';
+  var w=dispW;
   var g0=growth(w),g=g0*Math.min(1,day/7);
   var h=34+118*g;                       /* 株高像素 */
   var wilt=w<28?(28-w)/28:0;            /* 缺水萎蔫 */
@@ -1187,11 +1774,22 @@ function draw(){
   var soilCol=w<25?'#C9B18C':(w>85?'#5E4A36':'#8A6B52');
   var p=$('.pots');p.innerHTML='';
   var cx=400,soilY=252;
-  /* 盆与土 */
+  /* 盆与土：陶盆渐变 + 盆沿 + 托盘 + 土面纹理/干裂/水光 */
+  el(p,'ellipse',{cx:cx,cy:362,rx:132,ry:10,fill:'#22323B',opacity:0.14});
+  el(p,'ellipse',{cx:cx,cy:356,rx:118,ry:13,fill:paint('terra'),stroke:'#9A4E33','stroke-width':2});
   el(p,'path',{d:'M'+(cx-118)+' '+soilY+' L'+(cx+118)+' '+soilY+' L'+(cx+92)
-    +' 356 L'+(cx-92)+' 356 Z',fill:'#C46A4A',stroke:'#9A4E33','stroke-width':2.4});
-  el(p,'rect',{x:cx-126,y:soilY-16,width:252,height:22,rx:6,fill:'#A8563A'});
+    +' 356 L'+(cx-92)+' 356 Z',fill:paint('terra'),stroke:'#9A4E33','stroke-width':2.4});
+  el(p,'path',{d:'M'+(cx-118)+' '+soilY+' L'+(cx+118)+' '+soilY+' L'+(cx+92)
+    +' 356 L'+(cx-92)+' 356 Z',fill:'url(#'+VXUID+'-speck)'});
+  el(p,'path',{d:'M'+(cx-104)+' '+(soilY+34)+' L'+(cx+104)+' '+(soilY+34),
+    stroke:'#9A4E33','stroke-width':3,opacity:0.5});
+  el(p,'rect',{x:cx-126,y:soilY-16,width:252,height:22,rx:6,fill:paint('terra'),
+    stroke:'#9A4E33','stroke-width':1.8});
   el(p,'ellipse',{cx:cx,cy:soilY-14,rx:112,ry:13,fill:soilCol});
+  el(p,'ellipse',{cx:cx,cy:soilY-14,rx:112,ry:13,fill:'url(#'+VXUID+'-speck)'});
+  if(wilt>0.15)el(p,'path',{d:'M'+(cx-78)+' '+(soilY-16)+' l22 5 l18-6 M'+(cx+18)
+    +' '+(soilY-20)+' l24 6 l20-4 M'+(cx-30)+' '+(soilY-10)+' l26 4',
+    stroke:'#7A5A3E','stroke-width':2,fill:'none',opacity:wilt*0.9});
   if(soggy>0)el(p,'ellipse',{cx:cx,cy:soilY-17,rx:96,ry:10,fill:'#7FB8D8',
     opacity:0.35+0.55*soggy});
   /* 根系（剖面示意，画在盆前半透明区） */
@@ -1199,6 +1797,8 @@ function draw(){
   for(var i=-2;i<=2;i++){
     el(p,'path',{d:'M'+cx+' '+(soilY-8)+' q '+(i*22)+' 34 '+(i*34)+' '+(62-Math.abs(i)*8),
       fill:'none',stroke:rootCol,'stroke-width':3.4,'stroke-linecap':'round',opacity:0.9});
+    el(p,'path',{d:'M'+(cx+i*24)+' '+(soilY+30)+' q '+(i*10+8)+' 12 '+(i*14+14)+' 26',
+      fill:'none',stroke:rootCol,'stroke-width':2,'stroke-linecap':'round',opacity:0.75});
   }
   /* 茎与叶 */
   var topY=soilY-14-h;
@@ -1206,12 +1806,22 @@ function draw(){
   el(p,'path',{d:'M'+cx+' '+(soilY-14)+' Q '+(cx+lean*0.4)+' '+(soilY-14-h*0.55)
     +' '+(cx+lean)+' '+topY,fill:'none',stroke:leafCol,'stroke-width':7,
     'stroke-linecap':'round'});
+  el(p,'path',{d:'M'+(cx-2)+' '+(soilY-14)+' Q '+(cx+lean*0.4-2)+' '+(soilY-14-h*0.55)
+    +' '+(cx+lean-2)+' '+topY,fill:'none',stroke:'#fff','stroke-width':2,
+    opacity:0.35,'stroke-linecap':'round'});
   var droop=wilt*46+soggy*22;
   [[-1,0.92],[1,0.78],[-1,0.55],[1,0.38]].forEach(function(pr){
     var ly=soilY-14-h*pr[1],lx=cx+lean*pr[1];
     var ang=pr[0]*(38-droop);
-    var leaf=el(p,'path',{d:'M0 0 Q 34 -20 66 -6 Q 36 14 0 0 Z',fill:leafCol,opacity:0.92});
-    leaf.setAttribute('transform','translate('+lx+' '+ly+') rotate('
+    var lg=document.createElementNS(NS,'g');p.appendChild(lg);
+    var leaf=el(lg,'path',{d:'M0 0 Q 34 -20 66 -6 Q 36 14 0 0 Z',fill:leafCol,opacity:0.94});
+    el(lg,'path',{d:'M2 -1 Q 34 -8 62 -6',fill:'none',stroke:'#2C5A2E',
+      'stroke-width':1.8,opacity:0.55});
+    el(lg,'path',{d:'M18 -4 l8 -7 M34 -6 l8 -6 M18 -2 l9 6 M36 -4 l9 5',
+      stroke:'#2C5A2E','stroke-width':1.2,opacity:0.4,fill:'none'});
+    if(soggy>0.1||(w>=35&&w<=75))
+      el(lg,'circle',{cx:44,cy:-9,r:3.2,fill:'#BFE3F2',opacity:0.9});
+    lg.setAttribute('transform','translate('+lx+' '+ly+') rotate('
       +(pr[0]<0?180-ang:-ang)+') scale('+(0.75+0.45*g)+')');
   });
   el(p,'circle',{cx:cx+lean,cy:topY-4,r:9,fill:leafCol});
@@ -1225,8 +1835,12 @@ function draw(){
     var y=122+i*52;
     var lt=el(p,'text',{x:bx,y:y+6,'font-size':14.5,fill:'#4B6472'});
     lt.textContent=row[0];
-    el(p,'rect',{x:bx+104,y:y-12,width:170,height:18,rx:9,fill:'#EEF5F8'});
-    el(p,'rect',{x:bx+104,y:y-12,width:170*row[1],height:18,rx:9,fill:row[2]});
+    el(p,'rect',{x:bx+104,y:y-12,width:170,height:18,rx:9,fill:'#EEF5F8',
+      stroke:'#DCE8EE'});
+    el(p,'rect',{x:bx+104,y:y-12,width:170*clamp(row[1],0,1),height:18,rx:9,fill:row[2]});
+    var pct=el(p,'text',{x:bx+284,y:y+6,'font-size':13.5,fill:'#4B6472',
+      'font-variant-numeric':'tabular-nums'});
+    pct.textContent=Math.round(clamp(row[1],0,1)*100)+'%';
   });
   var nt=el(p,'text',{x:bx+110,y:300,'text-anchor':'middle','font-size':14.5,fill:'#93A5AE'});
   nt.textContent='根既要喝水，也要呼吸';
@@ -1240,16 +1854,19 @@ function draw(){
             :'结论：适量浇水时水、气平衡，根能吸水吸肥又能呼吸，长势最好。松土、排水都是为了保住这份平衡。');
   }
 }
-$('.water').oninput=function(){day=7;draw();};
+$('.water').oninput=function(){day=7;
+  $('.wval').textContent=this.value+' mL';setWater(+this.value);};
 $$('[data-w]').forEach(function(b){b.onclick=function(){
-  $('.water').value=b.dataset.w;day=7;draw();};});
+  $('.water').value=b.dataset.w;vxPaintSlider($('.water'));
+  $('.wval').textContent=b.dataset.w+' mL';day=7;setWater(+b.dataset.w);};});
 $('.run').onclick=function(){
-  day=0;
-  var timer=setInterval(function(){
-    day+=0.5;draw();
-    $('.concl').innerHTML='第 '+Math.ceil(day)+' 天……每天同一时间观察叶片与株高。';
-    if(day>=7){clearInterval(timer);draw();}
-  },320);
+  if(dayAnim)dayAnim.cancel();
+  dispW=+$('.water').value;day=0;draw();
+  dayAnim=anim(2400,function(p){
+    day=p*7;draw();
+    if(day<7)$('.concl').innerHTML='第 '+Math.max(1,Math.ceil(day))
+      +' 天……每天同一时间观察叶片与株高（株高约 '+(6+9.5*growth(dispW)*day/7).toFixed(1)+' cm）。';
+  },function(){day=7;draw();},function(p){return p;});
 };
 draw();
 '''
@@ -1263,9 +1880,13 @@ def vx_erosion():
                 '<span class="grp"><label>坡度 <b class="sval">15°</b></label>'
                 '<input type="range" class="slope" min="5" max="30" step="5" value="15"></span>'
                 '<button type="button" class="go run">下雨 30 秒</button>'
-                '<button type="button" class="reset">重置</button>')
+                '<button type="button" class="reset">重置</button>'
+                '<span class="grp"><label>降雨进度</label>'
+                '<input type="range" class="scrub" min="0" max="30" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#erosion-sky)"/>
+<ellipse cx="150" cy="52" rx="86" ry="24" fill="#DCE8EE"/><ellipse cx="480" cy="40" rx="110" ry="27" fill="#DCE8EE"/><ellipse cx="810" cy="52" rx="86" ry="24" fill="#DCE8EE"/>
+<rect x="0" y="358" width="960" height="42" fill="url(#erosion-wood)" opacity=".5"/>
 <g class="trays"></g><g class="rain-g"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">两盘坡度、土量、雨量、洒水高度都相同——唯一不同的是有没有植被覆盖</text>
 </svg>'''
@@ -1278,11 +1899,19 @@ function el(g,t,at){var x=document.createElementNS(NS,t);
   for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
 function seeded(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
 var sediment=[0,0];   /* [裸露, 草皮] 克 */
+var sedRects=[],cupWaters=[],runoffs=[];
+function totals(){
+  var inten=+$('.rain').value,slope=+$('.slope').value;
+  /* 模型：泥沙量 ∝ 雨强^1.6 × 坡度因子；草皮只剩约 18% */
+  var bare=4.2*Math.pow(inten,1.6)*(0.45+slope/22);
+  return [bare,bare*0.18];
+}
 function draw(){
+  /* 静态坡面只在坡度/重置时重建；降雨中只更新泥沙/浑水/径流节点 */
   var slope=+$('.slope').value;
   $('.sval').textContent=slope+'°';
   $('.ival').textContent=['','小雨','中雨','暴雨'][+$('.rain').value];
-  var g=$('.trays');g.innerHTML='';
+  var g=$('.trays');g.innerHTML='';sedRects=[];cupWaters=[];runoffs=[];
   var drop=slope*2.1;
   [[250,false,'裸露坡面'],[710,true,'草皮覆盖']].forEach(function(cfg,idx){
     var cx=cfg[0],grass=cfg[1];
@@ -1290,49 +1919,103 @@ function draw(){
       'font-weight':700,fill:grass?'#2C8355':'#B23A2C'});
     title.textContent=cfg[2];
     var x0=cx-150,x1=cx+150,y0=150,y1=150+drop;
+    el(g,'ellipse',{cx:cx,cy:362,rx:168,ry:8,fill:'#22323B',opacity:0.12});
+    /* 土层剖面：表土 + 心土 + 纹理，托盘金属边框 */
     el(g,'path',{d:'M'+x0+' '+y0+' L'+x1+' '+y1+' L'+x1+' '+(y1+44)+' L'+x0+' '+(y0+44)+' Z',
-      fill:grass?'#7A9A5E':'#B08A62',stroke:'#8A6B42','stroke-width':2.2});
+      fill:grass?paint('grasshill'):paint('soil'),stroke:'#8A6B42','stroke-width':2.2});
     el(g,'path',{d:'M'+x0+' '+(y0+16)+' L'+x1+' '+(y1+16)+' L'+x1+' '+(y1+44)
-      +' L'+x0+' '+(y0+44)+' Z',fill:'#8A6B52',opacity:0.75});
+      +' L'+x0+' '+(y0+44)+' Z',fill:paint('clay'),opacity:0.85});
+    el(g,'path',{d:'M'+x0+' '+y0+' L'+x1+' '+y1+' L'+x1+' '+(y1+44)+' L'+x0+' '+(y0+44)+' Z',
+      fill:'url(#'+VXUID+'-speck)'});
+    el(g,'path',{d:'M'+(x0-6)+' '+(y0-4)+' L'+x0+' '+(y0+48)+' L'+x1+' '+(y1+48)
+      +' L'+(x1+6)+' '+(y1-4),fill:'none',stroke:paint('metal'),'stroke-width':5,
+      'stroke-linejoin':'round'});
     if(grass){
       var rnd=seeded(777);
-      for(var i=0;i<34;i++){
+      for(var i=0;i<40;i++){
         var fx=x0+8+rnd()*284,fy=y0+(fx-x0)/300*drop;
-        el(g,'path',{d:'M'+fx+' '+fy+' q '+(rnd()*8-4)+' -16 '+(rnd()*12-6)+' -26',
-          fill:'none',stroke:'#4E8A3E','stroke-width':3,'stroke-linecap':'round'});
+        var hh=18+rnd()*14;
+        el(g,'path',{d:'M'+fx+' '+fy+' q '+(rnd()*8-4)+' '+(-hh*0.6)+' '+(rnd()*12-6)+' '+(-hh),
+          fill:'none',stroke:i%3?'#4E8A3E':'#7FA45A','stroke-width':3,'stroke-linecap':'round'});
+        el(g,'path',{d:'M'+fx+' '+(fy+3)+' q '+(rnd()*6-3)+' 10 '+(rnd()*10-5)+' 20',
+          fill:'none',stroke:'#E8DCC2','stroke-width':1.6,opacity:0.8});
       }
     }else{
       var rnd2=seeded(555);
-      for(var j=0;j<7;j++){   /* 冲沟 */
+      for(var j=0;j<8;j++){   /* 冲沟 */
         var gx=x0+24+rnd2()*250,gy=y0+(gx-x0)/300*drop;
         el(g,'path',{d:'M'+gx+' '+gy+' q 12 '+(drop*0.3)+' 26 '+(drop*0.62),
           fill:'none',stroke:'#7A5A3E','stroke-width':3.4,opacity:0.65,
           'stroke-linecap':'round'});
       }
+      for(var st2=0;st2<10;st2++){
+        var sx=x0+16+rnd2()*272,sy=y0+(sx-x0)/300*drop+4;
+        el(g,'ellipse',{cx:sx,cy:sy,rx:4+rnd2()*5,ry:3+rnd2()*3,
+          fill:paint('metal'),opacity:0.8});
+      }
     }
-    /* 收集杯与沉积泥沙 */
+    /* 坡脚径流（泥水）→ 收集杯 */
+    var runoff=el(g,'path',{d:'M'+x1+' '+(y1+6)+' Q '+(x1+26)+' '+(y1+16)+' '+(x1+42)
+      +' '+(y1+34),fill:'none',stroke:'#8A6B52','stroke-width':0,
+      'stroke-linecap':'round',opacity:0});
+    runoffs.push(runoff);
     el(g,'path',{d:'M'+(x1+8)+' '+(y1+18)+' L'+(x1+8)+' 344 Q'+(x1+8)+' 356 '
       +(x1+20)+' 356 L'+(x1+64)+' 356 Q'+(x1+76)+' 356 '+(x1+76)+' 344 L'+(x1+76)
-      +' '+(y1+18),fill:'#EFF6FA',stroke:'#9FBCCB','stroke-width':2.6});
-    var sedH=Math.min(58,sediment[idx]*1.15);
-    if(sedH>0.5)el(g,'rect',{x:x1+12,y:352-sedH,width:60,height:sedH,
-      fill:'#8A6B52',opacity:0.9});
+      +' '+(y1+18),fill:paint('glass'),stroke:'#9FBCCB','stroke-width':2.6});
+    var cupWater=el(g,'rect',{x:x1+12,y:352,width:60,height:0,fill:'#B9A888',opacity:0.55});
+    cupWaters.push(cupWater);
+    var sed=el(g,'rect',{x:x1+12,y:352,width:60,height:0,fill:paint('soil'),opacity:0.95});
+    sedRects.push(sed);
     var wt=el(g,'text',{x:x1+42,y:376,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
     wt.textContent='收集杯';
   });
+  updateSediment(0);
+}
+function updateSediment(p){
+  sediment.forEach(function(v,idx){
+    var sedH=Math.min(58,v*1.15);
+    if(sedRects[idx]){
+      sedRects[idx].setAttribute('y',352-sedH);
+      sedRects[idx].setAttribute('height',sedH);
+      var wh=sedH>0?Math.min(66,14+sedH*0.9):0;
+      cupWaters[idx].setAttribute('y',352-wh);
+      cupWaters[idx].setAttribute('height',wh);
+      cupWaters[idx].setAttribute('opacity',idx===0?0.62:0.30);
+      runoffs[idx].setAttribute('stroke-width',p>0?(idx===0?7:3.4)*Math.min(1,p*3):0);
+      runoffs[idx].setAttribute('opacity',p>0&&p<1?0.85:0);
+    }
+  });
+  $('.r-bare').textContent=sediment[0].toFixed(1)+' g';
+  $('.r-grass').textContent=sediment[1].toFixed(1)+' g';
+}
+function conclude(){
+  var tt=totals();
+  $('.concl').innerHTML='结论：裸露坡面冲走泥沙 <b>'+tt[0].toFixed(1)+' g</b>，草皮坡面只有 <b>'
+    +tt[1].toFixed(1)+' g</b>。植被截留雨水、减缓流速、根系固土，显著减少水土流失；'
+    +'雨越大、坡越陡，流失越严重（泥沙量为模型示意）。';
 }
 var raining=false;
 function reset(){sediment=[0,0];raining=false;$('.rain-g').innerHTML='';
-  $('.r-bare').textContent='—';$('.r-grass').textContent='—';
-  $('.concl').innerHTML='预测：同样的雨，哪一盘流出的水更浑、泥沙更多？';draw();}
+  $('.scrub').value=0;vxPaintSlider($('.scrub'));
+  $('.concl').innerHTML='预测：同样的雨，哪一盘流出的水更浑、泥沙更多？';draw();
+  $('.r-bare').textContent='—';$('.r-grass').textContent='—';}
 $('.reset').onclick=reset;
-$('.slope').oninput=draw;$('.rain').oninput=draw;
+var queueEro=rafThrottle(draw);
+$('.slope').oninput=function(){$('.sval').textContent=this.value+'°';
+  if(!raining)queueEro();};
+$('.rain').oninput=function(){
+  $('.ival').textContent=['','小雨','中雨','暴雨'][+this.value];};
+$('.scrub').oninput=function(){
+  raining=false;$('.rain-g').innerHTML='';
+  var t=+this.value,tt=totals(),p=t/30;
+  sediment=[tt[0]*p,tt[1]*p];updateSediment(p>=1?1:p);
+  if(t>=30)conclude();
+  else $('.concl').innerHTML=t<=0?'预测：同样的雨，哪一盘流出的水更浑、泥沙更多？'
+    :'降雨第 '+t.toFixed(0)+' s：裸露坡面径流更浑、泥沙沉积更快。';
+};
 $('.run').onclick=function(){
-  if(raining)return;raining=true;sediment=[0,0];
-  var inten=+$('.rain').value,slope=+$('.slope').value;
-  /* 模型：泥沙量 ∝ 雨强^1.6 × 坡度因子；草皮只剩约 18% */
-  var bare=4.2*Math.pow(inten,1.6)*(0.45+slope/22);
-  var grass=bare*0.18;
+  if(raining)return;raining=true;sediment=[0,0];draw();
+  var inten=+$('.rain').value,tt=totals();
   var rg=$('.rain-g');rg.innerHTML='';
   var drops=[],rnd=seeded(31);
   for(var i=0;i<inten*26;i++){
@@ -1340,29 +2023,28 @@ $('.run').onclick=function(){
       'stroke-linecap':'round'});
     drops.push({el:l,x:70+rnd()*820,y:rnd()*130,v:230+rnd()*140});
   }
-  var t0=null;
+  var p=0,last=null,dur=VXRM?420:2600;
   function fr(ts){
-    if(t0===null)t0=ts;
-    var p=Math.min(1,(ts-t0)/2600);
-    drops.forEach(function(d){
-      d.y+=d.v/60;if(d.y>196)d.y=18+rnd()*30;
-      d.el.setAttribute('x1',d.x);d.el.setAttribute('y1',d.y);
-      d.el.setAttribute('x2',d.x-4);d.el.setAttribute('y2',d.y+15);
-    });
-    sediment=[bare*p,grass*p];draw();
-    $('.r-bare').textContent=sediment[0].toFixed(1)+' g';
-    $('.r-grass').textContent=sediment[1].toFixed(1)+' g';
-    if(p<1)requestAnimationFrame(fr);
-    else{
-      rg.innerHTML='';raining=false;
-      $('.concl').innerHTML='结论：裸露坡面冲走泥沙 <b>'+bare.toFixed(1)+' g</b>，草皮坡面只有 <b>'
-        +grass.toFixed(1)+' g</b>。植被截留雨水、减缓流速、根系固土，显著减少水土流失；'
-        +'雨越大、坡越陡，流失越严重（泥沙量为模型示意）。';
+    if(!raining)return;
+    if(last===null)last=ts;
+    var dt=Math.min(64,ts-last);last=ts;
+    if(!vxHeld()){
+      p=Math.min(1,p+dt/dur);
+      drops.forEach(function(d){
+        d.y+=d.v*dt/1000;if(d.y>196){d.y=18+rnd()*30;d.x=70+rnd()*820;}
+        d.el.setAttribute('x1',d.x);d.el.setAttribute('y1',d.y);
+        d.el.setAttribute('x2',d.x-4-inten);d.el.setAttribute('y2',d.y+13+inten*3);
+      });
+      sediment=[tt[0]*p,tt[1]*p];updateSediment(p);
+      $('.scrub').value=p*30;vxPaintSlider($('.scrub'));
     }
+    if(p<1)requestAnimationFrame(fr);
+    else{rg.innerHTML='';raining=false;updateSediment(1);conclude();}
   }
   requestAnimationFrame(fr);
 };
 draw();
+$('.r-bare').textContent='—';$('.r-grass').textContent='—';
 '''
     return _vx('erosion', controls, svg, readout, script)
 
@@ -1376,9 +2058,12 @@ def vx_nameplate():
                                  ('0.3', '0.3 mm 快速')], 1)
                 + '<span class="grp"><label>填充率 <b class="fval">15%</b></label>'
                   '<input type="range" class="fill" min="0" max="50" step="5" value="15"></span>'
-                  '<button type="button" class="go run">切片并打印</button>')
+                  '<button type="button" class="go run">切片并打印</button>'
+                  '<span class="grp"><label>打印进度</label>'
+                  '<input type="range" class="scrub" min="0" max="100" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<rect width="960" height="400" fill="url(#nameplate-sky)"/>
+<rect x="0" y="348" width="960" height="52" fill="url(#nameplate-wood)" opacity=".45"/>
 <g class="printer"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">姓名牌 60 mm × 20 mm × 4 mm · PLA 耗材 · 浮雕文字壁厚不小于 1.2 mm</text>
 </svg>'''
@@ -1407,65 +2092,130 @@ function estimate(){
     :(lh<=0.2?'较平整，能看到细微层纹':'粗糙，层纹明显');
   return {lh:lh,fill:fill,layers:layers,minutes:minutes,grams:grams};
 }
+var builtKey='',dyn={};
+function buildScene(est,name){
+  /* 机架/料盘/姓名牌只在层高或文字变化时重建；打印中只更新
+     裁剪高度、龙门/喷头 transform、进度条（无逐帧整图重绘）。 */
+  var g=$('.printer');g.innerHTML='';
+  el(g,'ellipse',{cx:480,cy:354,rx:360,ry:9,fill:'#22323B',opacity:0.12});
+  /* 料盘 + PLA 耗材丝 */
+  el(g,'circle',{cx:84,cy:104,r:44,fill:paint('darkmetal'),filter:'url(#'+VXUID+'-soft2)'});
+  [36,29,22].forEach(function(r){
+    el(g,'circle',{cx:84,cy:104,r:r,fill:'none',stroke:'#2A9DB8','stroke-width':4,opacity:0.85});});
+  el(g,'circle',{cx:84,cy:104,r:9,fill:paint('metal'),stroke:'#7E8A92'});
+  var spoolLab=el(g,'text',{x:84,y:166,'text-anchor':'middle','font-size':13,fill:'#4B6472'});
+  spoolLab.textContent='PLA 料盘';
+  dyn.filament=el(g,'path',{d:'',fill:'none',stroke:'#2A9DB8','stroke-width':3,opacity:0.85});
+  /* 机架：立柱、横梁、丝杆、底座 */
+  el(g,'rect',{x:150,y:70,width:16,height:262,fill:paint('darkmetal')});
+  el(g,'rect',{x:794,y:70,width:16,height:262,fill:paint('darkmetal')});
+  el(g,'rect',{x:150,y:56,width:660,height:16,fill:paint('darkmetal')});
+  el(g,'line',{x1:186,y1:76,x2:186,y2:326,stroke:'#9AA0A6','stroke-width':4,
+    'stroke-dasharray':'5 4'});
+  el(g,'line',{x1:774,y1:76,x2:774,y2:326,stroke:'#9AA0A6','stroke-width':4,
+    'stroke-dasharray':'5 4'});
+  [[158,64],[802,64],[158,322],[802,322]].forEach(function(bp){
+    el(g,'circle',{cx:bp[0],cy:bp[1],r:4,fill:paint('metal'),stroke:'#7E8A92'});});
+  el(g,'rect',{x:120,y:330,width:720,height:16,rx:5,fill:paint('darkmetal')});
+  el(g,'rect',{x:120,y:330,width:720,height:16,fill:'url(#'+VXUID+'-grid)'});
+  /* 控制屏 */
+  el(g,'rect',{x:826,y:238,width:104,height:66,rx:9,fill:'#22323B'});
+  dyn.screen=el(g,'text',{x:878,y:268,'text-anchor':'middle','font-size':19,
+    'font-weight':800,fill:'#7FE3F2','font-variant-numeric':'tabular-nums'});
+  dyn.screen.textContent='0%';
+  var scrLab=el(g,'text',{x:878,y:292,'text-anchor':'middle','font-size':12,fill:'#B9CBD4'});
+  scrLab.textContent='打印进度';
+  /* 姓名牌：整块绘制 + clip 按进度逐层露出，侧面层纹间距随层高 */
+  var plateW=430,plateH=92,px=480-plateW/2,baseY=330;
+  dyn.plate={w:plateW,h:plateH,x:px,baseY:baseY};
+  var clip=document.createElementNS(NS,'clipPath');
+  clip.setAttribute('id',VXUID+'-plateclip');
+  dyn.clipRect=document.createElementNS(NS,'rect');
+  dyn.clipRect.setAttribute('x',px-4);dyn.clipRect.setAttribute('width',plateW+8);
+  dyn.clipRect.setAttribute('y',baseY);dyn.clipRect.setAttribute('height',0);
+  clip.appendChild(dyn.clipRect);g.appendChild(clip);
+  var plateG=document.createElementNS(NS,'g');
+  plateG.setAttribute('clip-path','url(#'+VXUID+'-plateclip)');g.appendChild(plateG);
+  el(plateG,'rect',{x:px,y:baseY-plateH,width:plateW,height:plateH,rx:10,
+    fill:paint('plate'),stroke:'#1E7A90','stroke-width':2.4});
+  var step=plateH/est.layers;
+  for(var y=baseY-step;y>baseY-plateH+2;y-=step)
+    el(plateG,'line',{x1:px+4,y1:y,x2:px+plateW-4,y2:y,stroke:'#1E7A90',
+      'stroke-width':1.1,opacity:0.55});
+  el(plateG,'rect',{x:px,y:baseY-plateH,width:plateW,height:16,rx:8,fill:'#fff',opacity:0.22});
+  dyn.plateText=el(plateG,'text',{x:482,y:baseY-plateH/2+19,'text-anchor':'middle',
+    'font-size':46,'font-weight':800,fill:'#155E70',opacity:0,'letter-spacing':8});
+  dyn.plateText.textContent=name;
+  var plateText2=el(plateG,'text',{x:480,y:baseY-plateH/2+17,'text-anchor':'middle',
+    'font-size':46,'font-weight':800,fill:'#fff',opacity:0,'letter-spacing':8});
+  plateText2.textContent=name;dyn.plateText2=plateText2;
+  /* 龙门 + 喷头（transform 驱动） */
+  dyn.gantry=document.createElementNS(NS,'g');g.appendChild(dyn.gantry);
+  el(dyn.gantry,'rect',{x:166,y:-8,width:628,height:14,fill:paint('darkmetal')});
+  dyn.head=document.createElementNS(NS,'g');dyn.gantry.appendChild(dyn.head);
+  el(dyn.head,'rect',{x:-24,y:-22,width:48,height:44,rx:8,fill:paint('sphereO'),
+    stroke:'#B5521A','stroke-width':2,filter:'url(#'+VXUID+'-soft2)'});
+  el(dyn.head,'circle',{cx:0,cy:-8,r:9,fill:'#22323B'});
+  el(dyn.head,'path',{d:'M-9 22 L9 22 L0 38 Z',fill:paint('brass'),stroke:'#9A7A2E'});
+  dyn.glow=el(dyn.head,'circle',{cx:0,cy:40,r:7,fill:'#F5B921',opacity:0});
+  dyn.strand=el(g,'line',{stroke:'#2A9DB8','stroke-width':3.4,'stroke-linecap':'round',opacity:0});
+  dyn.status=el(g,'text',{x:480,y:104,'text-anchor':'middle','font-size':15.5,fill:'#4B6472'});
+  /* 进度条 */
+  el(g,'rect',{x:330,y:362,width:300,height:10,rx:5,fill:'#DCE8EE'});
+  dyn.progBar=el(g,'rect',{x:330,y:362,width:0,height:10,rx:5,fill:paint('plate')});
+}
 function draw(progress){
   var est=estimate(),name=$('.name').value||'姓名';
-  var g=$('.printer');g.innerHTML='';
-  /* 机架与龙门 */
-  el(g,'rect',{x:150,y:70,width:16,height:262,fill:'#2B2F33'});
-  el(g,'rect',{x:794,y:70,width:16,height:262,fill:'#2B2F33'});
-  el(g,'rect',{x:150,y:56,width:660,height:16,fill:'#2B2F33'});
-  el(g,'rect',{x:120,y:330,width:720,height:16,rx:5,fill:'#454B47'});
-  for(var gx=140;gx<830;gx+=34)
-    el(g,'line',{x1:gx,y1:330,x2:gx,y2:346,stroke:'#5A6460','stroke-width':2});
-  /* 姓名牌：按进度逐层长高，侧面层纹间距随层高变化 */
-  var plateW=430,plateH=92,px=480-plateW/2,baseY=330;
-  var doneH=plateH*progress;
-  if(doneH>1){
-    el(g,'rect',{x:px,y:baseY-doneH,width:plateW,height:doneH,rx:10,
-      fill:'#2A9DB8',stroke:'#1E7A90','stroke-width':2.4});
-    var step=plateH/est.layers;
-    for(var y=baseY-step;y>baseY-doneH+2;y-=step)
-      el(g,'line',{x1:px+4,y1:y,x2:px+plateW-4,y2:y,stroke:'#1E7A90',
-        'stroke-width':1.1,opacity:0.55});
-    if(progress>0.55){
-      var t=el(g,'text',{x:480,y:baseY-doneH/2+17,'text-anchor':'middle',
-        'font-size':46,'font-weight':800,fill:'#fff',
-        opacity:Math.min(1,(progress-0.55)/0.4),
-        'letter-spacing':8});
-      t.textContent=name;
-    }
-  }
-  /* 喷头随当前层移动 */
-  var nozzleY=baseY-doneH-34;
+  var key=est.layers+'|'+name;
+  if(key!==builtKey){builtKey=key;buildScene(est,name);}
+  var pl=dyn.plate,doneH=pl.h*progress;
+  dyn.clipRect.setAttribute('y',pl.baseY-doneH);
+  dyn.clipRect.setAttribute('height',doneH);
+  var textOp=clamp((progress-0.55)/0.4,0,1);
+  dyn.plateText.setAttribute('opacity',textOp*0.85);
+  dyn.plateText2.setAttribute('opacity',textOp);
+  var nozzleY=pl.baseY-doneH-34;
   var sweep=progress>=1?0.5:(0.5+0.46*Math.sin(progress*est.layers*Math.PI*2));
-  var nx=px+plateW*sweep;
-  el(g,'rect',{x:166,y:nozzleY-16,width:628,height:14,fill:'#3A4046'});
-  el(g,'rect',{x:nx-24,y:nozzleY-30,width:48,height:44,rx:8,fill:'#E06A26',
-    stroke:'#B5521A','stroke-width':2});
-  el(g,'path',{d:'M'+(nx-9)+' '+(nozzleY+14)+' L'+(nx+9)+' '+(nozzleY+14)
-    +' L'+nx+' '+(nozzleY+30)+' Z',fill:'#8A8F94'});
-  if(progress>0&&progress<1)
-    el(g,'line',{x1:nx,y1:nozzleY+30,x2:nx,y2:baseY-doneH,stroke:'#2A9DB8',
-      'stroke-width':3.4,'stroke-linecap':'round'});
-  var pt=el(g,'text',{x:480,y:104,'text-anchor':'middle','font-size':15.5,fill:'#4B6472'});
-  pt.textContent=progress<=0?'切片预览：逐层堆积成型'
+  var nx=pl.x+pl.w*sweep;
+  dyn.gantry.setAttribute('transform','translate(0 '+(nozzleY-8)+')');
+  dyn.head.setAttribute('transform','translate('+nx+' 0)');
+  dyn.filament.setAttribute('d','M118 82 Q '+(240+nx*0.35)+' 40 '+nx+' '+(nozzleY-32));
+  var printingNow=progress>0&&progress<1;
+  dyn.glow.setAttribute('opacity',printingNow?0.55+0.3*Math.sin(performance.now()/120):0);
+  dyn.strand.setAttribute('opacity',printingNow?1:0);
+  dyn.strand.setAttribute('x1',nx);dyn.strand.setAttribute('x2',nx);
+  dyn.strand.setAttribute('y1',nozzleY+30);dyn.strand.setAttribute('y2',pl.baseY-doneH);
+  dyn.status.textContent=progress<=0?'切片预览：逐层堆积成型'
     :(progress>=1?'打印完成，取下后去除毛边、测量尺寸'
       :'正在打印第 '+Math.max(1,Math.ceil(progress*est.layers))+' / '+est.layers+' 层');
+  dyn.progBar.setAttribute('width',300*progress);
+  dyn.screen.textContent=Math.round(progress*100)+'%';
+  $('.scrub').value=progress*100;vxPaintSlider($('.scrub'));
 }
-var printing=false;
+var printing=false,printAnim=null;
 $('.run').onclick=function(){
   if(printing)return;printing=true;
   var est=estimate();
-  anim(3400,function(p){draw(p);},function(){
+  printAnim=anim(3400,function(p){draw(p);},function(){
     printing=false;draw(1);
     $('.concl').innerHTML='结论：层高 '+est.lh+' mm → '+est.layers+' 层，约 '
       +est.minutes.toFixed(0)+' 分钟、耗材 '+est.grams.toFixed(1)+' g。'
       +'层高越小表面越细腻但耗时越长；填充率越高越结实但更费料费时——工程要在'
       +'<b>质量、时间、成本</b>之间权衡（估算为模型示意）。';
-  });
+  },function(p){return p;});
 };
-$('.fill').oninput=function(){draw(0);};
-$('.name').oninput=function(){draw(0);};
+$('.scrub').oninput=function(){
+  if(printAnim)printAnim.cancel();printing=false;
+  draw(+this.value/100);
+  if(+this.value>=100){var est=estimate();
+    $('.concl').innerHTML='结论：层高 '+est.lh+' mm → '+est.layers+' 层，约 '
+      +est.minutes.toFixed(0)+' 分钟、耗材 '+est.grams.toFixed(1)+' g。'
+      +'层高越小表面越细腻但耗时越长；填充率越高越结实但更费料费时——工程要在'
+      +'<b>质量、时间、成本</b>之间权衡（估算为模型示意）。';}
+};
+var queuePlate=rafThrottle(function(){draw(0);});
+$('.fill').oninput=function(){$('.fval').textContent=this.value+'%';queuePlate();};
+$('.name').oninput=queuePlate;
 $$('[data-seg="layer"] button').forEach(function(b){b.onclick=function(){
   $$('[data-seg="layer"] button').forEach(function(x){x.classList.toggle('on',x===b);});
   draw(0);};});

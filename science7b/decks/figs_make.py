@@ -17,8 +17,12 @@ STEEL_D = '#6E7C87'
 
 
 def _card(x, y, w, h, col, fill='#FFFFFF'):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" '
-            f'stroke="{col}" stroke-width="1.3"/>')
+    return (f'<rect x="{x + 2}" y="{y + 5}" width="{w - 4}" height="{h - 2}" rx="12" '
+            f'fill="#22323B" opacity=".07"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" '
+            f'stroke="{col}" stroke-width="1.3"/>'
+            f'<path d="M {x + 12} {y + 1.6} h {w - 24}" stroke="#FFFFFF" stroke-width="1.6" '
+            f'opacity=".65" stroke-linecap="round"/>')
 
 
 def _grads(prefix, stops):
@@ -35,7 +39,7 @@ def _grads(prefix, stops):
 # ---------- 5.1 制造的门类与升级 ----------
 def _icon(kind, cx, cy, col):
     """以实物为参照的小图标，中心 (cx,cy)，约 64×44。"""
-    o = []
+    o = [f'<ellipse cx="{cx + 2}" cy="{cy + 27}" rx="34" ry="5.5" fill="#22323B" opacity=".11"/>']
     if kind == 'chip':  # 芯片：方形封装 + 四边引脚 + 中心标记
         o.append(f'<rect x="{cx - 20}" y="{cy - 20}" width="40" height="40" rx="4" fill="#2E3A42" stroke="{col}" stroke-width="1.6"/>')
         o.append(f'<rect x="{cx - 10}" y="{cy - 10}" width="20" height="20" rx="2" fill="none" stroke="#8FD0DC" stroke-width="1.6"/>')
@@ -84,7 +88,14 @@ def _icon(kind, cx, cy, col):
 
 
 def fig_makecat(w=1000, h=400):
-    b = [defs(TEAL, BLUE, AMBER, GREEN, PURPLE, RED, GRAY)]
+    b = [defs(TEAL, BLUE, AMBER, GREEN, PURPLE, RED, GRAY),
+         '<style>'
+         '.mk-card{animation:mk-card 4.8s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mk-flow{animation:mk-flow 2.1s cubic-bezier(.22,1,.36,1) infinite}'
+         '@keyframes mk-card{0%,14%,100%{transform:translateY(0)}30%,52%{transform:translateY(-3px)}68%{transform:translateY(0)}}'
+         '@keyframes mk-flow{0%,100%{opacity:.4;transform:translateX(-2px)}36%,64%{opacity:1;transform:translateX(3px)}86%{opacity:.6}}'
+         '@media (prefers-reduced-motion:reduce){[class*="mk-"]{animation:none!important}}'
+         '</style>']
     b.append(txt(500, 34, '制造：把原材料转化为所需产品的工程技术', fs=16, fill=INK, weight=700))
     cats = [('电子', '芯片、手机', 'chip'), ('汽车', '整车、零部件', 'car'),
             ('船舶', '船体、配套', 'ship'), ('机械', '机床、农机', 'gear'),
@@ -93,16 +104,18 @@ def fig_makecat(w=1000, h=400):
     for i, (name, ex, kind) in enumerate(cats):
         x = 40 + (i % 4) * 236
         y = 52 + (i // 4) * 86
-        b.append(_card(x, y, 212, 76, TEAL, '#FCFEFD'))
-        b.append(_icon(kind, x + 44, y + 38, TEAL))
-        b.append(txt(x + 88, y + 34, name + '制造', fs=15, fill=TEAL, weight=700, anchor='start'))
-        b.append(txt(x + 88, y + 58, '如 ' + ex, fs=13, fill=MUT, anchor='start'))
+        b.append(f'<g class="mk-card" style="animation-delay:{i * .42}s">'
+                 + _card(x, y, 212, 76, TEAL, '#FCFEFD')
+                 + _icon(kind, x + 44, y + 38, TEAL)
+                 + txt(x + 88, y + 34, name + '制造', fs=15, fill=TEAL, weight=700, anchor='start')
+                 + txt(x + 88, y + 58, '如 ' + ex, fs=13, fill=MUT, anchor='start') + '</g>')
     b.append(txt(500, 252, '共同流程：设计 → 选材 → 加工 → 检验', fs=14, fill=MUT, weight=600))
     b.append(box(40, 268, 920, 112, '', color=AMBER, fill='#FFFCF5'))
     b.append(txt(72, 298, '从制造大国到制造强国', fs=15.5, fill=AMBER, weight=700, anchor='start'))
     for x0, x1, lab, col in ((72, 300, '规模大 · 门类全', GRAY), (330, 580, '关键技术自主可控', AMBER),
                              (610, 880, '智能化 · 绿色化', GREEN)):
-        b.append(arrow(x0, 336, x1, 336, color=col, w=3))
+        b.append(f'<g class="mk-flow" style="animation-delay:{x0 / 420:.2f}s">'
+                 + arrow(x0, 336, x1, 336, color=col, w=3) + '</g>')
         b.append(txt((x0 + x1) / 2, 324, lab, fs=13.5, fill=col if col != GRAY else MUT, weight=600))
     b.append(txt(500, 366, '手撕钢 0.015 mm · 9000 t 一体化压铸 · 增材制造', fs=13.5, fill='#8A6A2E'))
     return svg(w, h, ''.join(b))
@@ -116,27 +129,31 @@ def fig_metal(w=1000, h=492):
          '<style>'
          '.mt-roll{transform-box:fill-box;transform-origin:center;animation:mt-spin 2.6s linear infinite}'
          '.mt-roll-r{transform-box:fill-box;transform-origin:center;animation:mt-spin-r 2.6s linear infinite}'
-         '.mt-feed{animation:mt-feed 2.4s ease-in-out infinite alternate}'
-         '.mt-hammer{animation:mt-hammer 1.5s ease-in-out infinite}'
-         '.mt-spark{animation:mt-spark 1.5s ease-in-out infinite}'
-         '.mt-punch{animation:mt-hammer 2s ease-in-out infinite}'
-         '.mt-hl{opacity:0;animation:mt-hl 8s ease-in-out infinite}'
-         '.mt-flame{transform-box:fill-box;transform-origin:50% 100%;animation:mt-flame .55s ease-in-out infinite alternate}'
-         '.mt-pour{stroke-dasharray:7 6;animation:mt-pour .8s linear infinite}'
-         '.mt-steam{animation:mt-steam 2.3s ease-in-out infinite}'
-         '.mt-pop{transform-box:fill-box;transform-origin:center;animation:mt-pop 8s ease-in-out infinite}'
-         '.mt-flow{animation:mt-flow 1.2s ease-in-out infinite alternate}'
+         '.mt-feed{animation:mt-feed 3s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mt-hammer{animation:mt-hammer 1.7s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mt-spark{filter:drop-shadow(0 0 3px rgba(242,169,59,.95));animation:mt-spark 1.7s cubic-bezier(.22,1,.36,1) infinite}'
+         '.mt-punch{animation:mt-hammer 2.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mt-hl{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 8px rgba(178,58,44,.35));animation:mt-hl 8s cubic-bezier(.22,1,.36,1) infinite}'
+         '.mt-lab{transform-box:fill-box;transform-origin:center;animation:mt-lab 8s cubic-bezier(.22,1,.36,1) infinite}'
+         '.mt-flame{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 0 4px rgba(242,169,59,.8));animation:mt-flame .8s cubic-bezier(.45,.05,.2,1) infinite alternate}'
+         '.mt-pour{stroke-dasharray:7 6;filter:drop-shadow(0 0 3px rgba(224,123,57,.9));animation:mt-pour .75s linear infinite}'
+         '.mt-drop{filter:drop-shadow(0 0 3px rgba(224,123,57,.9));animation:mt-drop 1s cubic-bezier(.5,0,.8,.4) infinite}'
+         '.mt-steam{animation:mt-steam 2.7s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.mt-pop{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 5px rgba(34,50,59,.3));animation:mt-pop 8s cubic-bezier(.34,1.4,.5,1) infinite}'
+         '.mt-flow{animation:mt-flow 1.7s cubic-bezier(.22,1,.36,1) infinite}'
          '@keyframes mt-spin{to{transform:rotate(360deg)}}'
          '@keyframes mt-spin-r{to{transform:rotate(-360deg)}}'
-         '@keyframes mt-feed{from{transform:translateX(-4px)}to{transform:translateX(6px)}}'
-         '@keyframes mt-hammer{0%,100%{transform:translateY(-7px)}42%{transform:translateY(5px)}58%{transform:translateY(5px)}}'
-         '@keyframes mt-spark{0%,34%{opacity:0}46%{opacity:1}70%,100%{opacity:0}}'
-         '@keyframes mt-hl{0%{opacity:0}4%{opacity:1}21%{opacity:1}25%{opacity:0}100%{opacity:0}}'
-         '@keyframes mt-flame{from{transform:scaleY(.8) skewX(-4deg)}to{transform:scaleY(1.2) skewX(5deg)}}'
+         '@keyframes mt-feed{0%,16%{transform:translateX(-4px)}52%,74%{transform:translateX(6px)}100%{transform:translateX(-4px)}}'
+         '@keyframes mt-hammer{0%,30%{transform:translateY(-8px)}44%{transform:translateY(5.6px)}52%,64%{transform:translateY(5px)}88%,100%{transform:translateY(-8px)}}'
+         '@keyframes mt-spark{0%,40%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}72%,100%{opacity:0;transform:scale(1.6)}}'
+         '@keyframes mt-hl{0%{opacity:0;transform:scale(.992)}4%{opacity:1;transform:scale(1.005)}8%,21%{opacity:1;transform:scale(1)}27%,100%{opacity:0;transform:scale(.996)}}'
+         '@keyframes mt-lab{0%,100%{opacity:.55}4%,21%{opacity:1}30%{opacity:.55}}'
+         '@keyframes mt-flame{0%{transform:scaleY(.8) skewX(-4.5deg)}36%{transform:scaleY(1.12) skewX(2deg)}68%{transform:scaleY(.94) skewX(5deg)}100%{transform:scaleY(1.22) skewX(-1.5deg)}}'
          '@keyframes mt-pour{to{stroke-dashoffset:-13}}'
-         '@keyframes mt-steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.85}100%{transform:translateY(-12px);opacity:0}}'
-         '@keyframes mt-pop{0%,74%{transform:scale(.94)}84%,94%{transform:scale(1.05)}100%{transform:scale(.94)}}'
-         '@keyframes mt-flow{from{opacity:.35}to{opacity:1}}'
+         '@keyframes mt-drop{0%{transform:translateY(0) scaleY(.9);opacity:0}22%{opacity:1}78%{transform:translateY(30px) scaleY(1.18);opacity:.95}100%{transform:translateY(36px) scaleY(.7);opacity:0}}'
+         '@keyframes mt-steam{0%{transform:translate(0,7px);opacity:0}36%{opacity:.85}66%{transform:translate(2.4px,-6px)}100%{transform:translate(-2px,-14px);opacity:0}}'
+         '@keyframes mt-pop{0%,74%{transform:scale(.94) rotate(-2deg)}83%{transform:scale(1.07) rotate(1.5deg)}89%{transform:scale(.99)}93%,97%{transform:scale(1.04)}100%{transform:scale(.94)}}'
+         '@keyframes mt-flow{0%,100%{opacity:.32}34%,64%{opacity:1}84%{opacity:.55}}'
          '@media (prefers-reduced-motion:reduce){[class*="mt-"]{animation:none!important}}'
          '</style>']
     b.append(txt(20, 34, '成型：固态金属受压永久变形', fs=16, fill=INK, weight=700, anchor='start'))
@@ -174,8 +191,10 @@ def fig_metal(w=1000, h=492):
             b.append(f'<g class="mt-flow">' + arrow(cx + 42, cy - 34, cx + 42, cy - 12, color=RED, w=2.6) + '</g>')
             b.append(f'<rect x="{cx - 30}" y="{cy - 2}" width="60" height="13" rx="5" fill="url(#m-hot)" stroke="#9E3B1E"/>')
             b.append(f'<path d="M {cx - 20} {cy + 11} h 40 l 8 12 h -56 Z" fill="{STEEL_D}"/>')
-            for dx in (-36, 36):
-                b.append(f'<path class="mt-spark" d="M {cx + dx} {cy + 2} l {dx // 3} -8" stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round"/>')
+            for dx, dy in ((-36, 2), (36, 2), (-28, -4), (28, -4), (-42, 8), (42, 8)):
+                b.append(f'<path class="mt-spark" style="transform-box:fill-box;transform-origin:center" '
+                         f'd="M {cx + dx} {cy + dy} l {dx // 3} {-8 if dy < 6 else -3}" '
+                         f'stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round" opacity="0"/>')
         else:  # 冲压：凸模压入凹模，板料成形
             b.append(f'<g class="mt-punch"><path d="M {cx - 18} {cy - 40} h 36 v 22 l -8 14 h -20 l -8 -14 Z" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/></g>')
             b.append(f'<g class="mt-flow">' + arrow(cx + 44, cy - 38, cx + 44, cy - 16, color=RED, w=2.6) + '</g>')
@@ -200,6 +219,9 @@ def fig_metal(w=1000, h=492):
         elif i == 1:  # 浇包倾倒金属液入砂型浇口
             b.append(f'<path d="M {cx - 42} {cy - 30} l 34 10 l -8 24 l -30 -8 Z" fill="{STEEL_D}"/>')
             b.append(f'<path class="mt-pour" d="M {cx - 8} {cy - 14} q 4 20 2 34" stroke="#E07B39" stroke-width="5" fill="none" stroke-linecap="round"/>')
+            for k in range(3):
+                b.append(f'<circle class="mt-drop" style="animation-delay:{k * .33}s" cx="{cx - 6}" '
+                         f'cy="{cy - 12}" r="3.2" fill="#E07B39" opacity="0"/>')
             b.append(f'<path d="M {cx - 26} {cy + 20} h 64 v 18 h -64 Z" fill="#D8CDB6" stroke="#8C7A5B"/>')
             b.append(f'<path d="M {cx - 4} {cy + 20} h 14 l -3 10 h -8 Z" fill="#E07B39"/>')
         elif i == 2:  # 砂型内铸件冷却
@@ -218,10 +240,11 @@ def fig_metal(w=1000, h=492):
                      f'<circle cx="{cx}" cy="{cy - 4}" r="8" fill="#FFF" stroke="{STEEL_D}" stroke-width="2"/></g>')
             for dx in (-34, -14, 16, 34):
                 b.append(f'<path d="M {cx + dx} {cy + 30} l 8 -8 l 8 8 Z" fill="#D8CDB6" stroke="#8C7A5B"/>')
-        b.append(txt(x + 140, y + 52, t, fs=16, fill=RED, weight=700))
-        b.append(txt(x + 140, y + 78, d, fs=13, fill=MUT))
+        b.append(f'<g class="mt-lab" style="animation-delay:{i * 2}s">'
+                 + txt(x + 140, y + 52, t, fs=16, fill=RED, weight=700)
+                 + txt(x + 140, y + 78, d, fs=13, fill=MUT) + '</g>')
         b.append(f'<rect class="mt-hl" style="animation-delay:{i * 2}s" x="{x}" y="{y}" width="210" '
-                 f'height="116" rx="12" fill="none" stroke="{RED}" stroke-width="3"/>')
+                 f'height="116" rx="12" fill="none" stroke="{RED}" stroke-width="3" opacity="0"/>')
         if i in (0, 2):
             b.append(arrow(x + 212, y + 58, x + 224, y + 58, color=GRAY, w=2.4))
     b.append(arrow(872, 166, 872, 174, color=GRAY, w=2.4))
@@ -240,26 +263,32 @@ def fig_plastic(w=1000, h=486):
                       ('steel', [('0%', '#D7DEE4'), ('55%', '#A9B7C2'), ('100%', '#7E8F9C')])]),
          '<defs><clipPath id="pl-barrel"><rect x="694" y="0" width="150" height="486"/></clipPath></defs>',
          '<style>'
-         '.pl-chain{animation:pl-chain 3.4s ease-in-out infinite alternate}'
-         '.pl-chain-r{animation:pl-chain-r 3.9s ease-in-out infinite alternate}'
-         '.pl-lock{animation:pl-lock 2.8s ease-in-out infinite alternate}'
-         '.pl-press{animation:pl-press 2.2s ease-in-out infinite}'
+         '.pl-chain{animation:pl-chain 4.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.pl-chain-r{animation:pl-chain-r 4.7s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.pl-lock{animation:pl-lock 3.4s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.pl-press{animation:pl-press 2.6s cubic-bezier(.45,.05,.2,1) infinite}'
          '.pl-screw{animation:pl-screw 1.15s linear infinite}'
-         '.pl-out{stroke-dasharray:9 7;animation:pl-out .9s linear infinite}'
-         '.pl-pellet{animation:pl-pellet 1.8s ease-in infinite}'
-         '.pl-fill{transform-box:fill-box;transform-origin:0 50%;animation:pl-fill 3.6s ease-in-out infinite}'
-         '.pl-pour{stroke-dasharray:7 6;animation:pl-pour .8s linear infinite}'
-         '.pl-flow{animation:pl-flow 1.2s ease-in-out infinite alternate}'
-         '@keyframes pl-chain{from{transform:translateX(-9px)}to{transform:translateX(10px)}}'
-         '@keyframes pl-chain-r{from{transform:translateX(9px)}to{transform:translateX(-10px)}}'
-         '@keyframes pl-lock{from{transform:translate(-1.2px,.8px)}to{transform:translate(1.2px,-.9px)}}'
-         '@keyframes pl-press{0%,100%{transform:translateY(-6px)}45%,60%{transform:translateY(4px)}}'
+         '.pl-out{stroke-dasharray:9 7;filter:drop-shadow(0 0 2.5px rgba(44,131,85,.7));animation:pl-out .85s linear infinite}'
+         '.pl-pellet{animation:pl-pellet 2s cubic-bezier(.5,0,.8,.4) infinite}'
+         '.pl-fill{transform-box:fill-box;transform-origin:0 50%;filter:drop-shadow(0 0 3px rgba(224,123,57,.65));animation:pl-fill 4.2s cubic-bezier(.45,.05,.2,1) infinite}'
+         '.pl-pour{stroke-dasharray:7 6;filter:drop-shadow(0 0 3px rgba(91,79,158,.75));animation:pl-pour .75s linear infinite}'
+         '.pl-drop{filter:drop-shadow(0 0 3px rgba(91,79,158,.8));animation:pl-drop 1.05s cubic-bezier(.5,0,.8,.4) infinite}'
+         '.pl-flow{animation:pl-flow 1.7s cubic-bezier(.22,1,.36,1) infinite}'
+         '.pl-hl{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 8px rgba(34,50,59,.3));animation:pl-hl 8s cubic-bezier(.22,1,.36,1) infinite}'
+         '.pl-lab{transform-box:fill-box;transform-origin:center;animation:pl-lab 8s cubic-bezier(.22,1,.36,1) infinite}'
+         '@keyframes pl-chain{0%,14%{transform:translate(-9px,0) rotate(-.5deg)}50%{transform:translate(4px,-2.4px) rotate(.4deg)}66%,84%{transform:translate(10px,0)}100%{transform:translate(-9px,0)}}'
+         '@keyframes pl-chain-r{0%,14%{transform:translate(9px,0) rotate(.5deg)}50%{transform:translate(-4px,2.4px) rotate(-.4deg)}66%,84%{transform:translate(-10px,0)}100%{transform:translate(9px,0)}}'
+         '@keyframes pl-lock{0%,100%{transform:translate(-1.2px,.8px)}28%{transform:translate(.7px,-1.3px)}54%{transform:translate(1.3px,.5px)}80%{transform:translate(-.6px,1.4px)}}'
+         '@keyframes pl-press{0%,28%{transform:translateY(-7px)}46%{transform:translateY(4.8px)}54%,68%{transform:translateY(4px)}90%,100%{transform:translateY(-7px)}}'
          '@keyframes pl-screw{from{transform:translateX(-22px)}to{transform:translateX(0)}}'
          '@keyframes pl-out{to{stroke-dashoffset:-16}}'
-         '@keyframes pl-pellet{0%{transform:translateY(-16px);opacity:0}30%{opacity:1}85%{opacity:1}100%{transform:translateY(22px);opacity:0}}'
-         '@keyframes pl-fill{0%{transform:scaleX(.18)}55%,88%{transform:scaleX(1)}100%{transform:scaleX(.18)}}'
+         '@keyframes pl-pellet{0%{transform:translateY(-17px) scale(.85);opacity:0}24%{opacity:1}72%{transform:translateY(17px) scale(1);opacity:1}84%{transform:translateY(14px)}94%,100%{transform:translateY(19px);opacity:0}}'
+         '@keyframes pl-fill{0%,10%{transform:scaleX(.16)}52%{transform:scaleX(1.02)}60%,86%{transform:scaleX(1)}100%{transform:scaleX(.16)}}'
          '@keyframes pl-pour{to{stroke-dashoffset:-13}}'
-         '@keyframes pl-flow{from{opacity:.35}to{opacity:1}}'
+         '@keyframes pl-drop{0%{transform:translateY(0) scaleY(.9);opacity:0}22%{opacity:1}78%{transform:translateY(32px) scaleY(1.18);opacity:.95}100%{transform:translateY(38px) scaleY(.7);opacity:0}}'
+         '@keyframes pl-flow{0%,100%{opacity:.32}34%,64%{opacity:1}84%{opacity:.55}}'
+         '@keyframes pl-hl{0%{opacity:0;transform:scale(.992)}4%{opacity:1;transform:scale(1.005)}8%,21%{opacity:1;transform:scale(1)}27%,100%{opacity:0;transform:scale(.996)}}'
+         '@keyframes pl-lab{0%,100%{opacity:.55}4%,21%{opacity:1}30%{opacity:.55}}'
          '@media (prefers-reduced-motion:reduce){[class*="pl-"]{animation:none!important}}'
          '</style>']
     b.append(txt(20, 34, '两类塑料：分子结构不同', fs=16, fill=INK, weight=700, anchor='start'))
@@ -298,7 +327,8 @@ def fig_plastic(w=1000, h=486):
         x = 348 + (i % 2) * 318
         y = 48 + (i // 2) * 196
         b.append(_card(x, y, 302, 180, col))
-        b.append(txt(x + 20, y + 30, name, fs=15.5, fill=col, weight=700, anchor='start'))
+        b.append(f'<g class="pl-lab" style="animation-delay:{i * 2}s">'
+                 + txt(x + 20, y + 30, name, fs=15.5, fill=col, weight=700, anchor='start') + '</g>')
         cx, cy = x + 151, y + 92
         if i == 0:  # 模压：上模下压粉料
             b.append(f'<rect class="pl-press" x="{cx - 62}" y="{cy - 44}" width="124" height="26" rx="4" fill="{STEEL_D}"/>')
@@ -330,9 +360,15 @@ def fig_plastic(w=1000, h=486):
         else:  # 浇铸：浇壶倒入敞口模具
             b.append(f'<path d="M {cx - 66} {cy - 46} l 44 8 l -10 28 l -38 -6 Z" fill="{PURPLE}" opacity=".85"/>')
             b.append(f'<path class="pl-pour" d="M {cx - 18} {cy - 22} q 6 24 2 40" stroke="{PURPLE}" stroke-width="5" fill="none" stroke-linecap="round"/>')
+            for k in range(3):
+                b.append(f'<circle class="pl-drop" style="animation-delay:{k * .35}s" cx="{cx - 15}" '
+                         f'cy="{cy - 18}" r="3.2" fill="{PURPLE}" opacity="0"/>')
             b.append(f'<path d="M {cx - 52} {cy + 18} h 118 l -12 30 h -94 Z" fill="#EDE7F8" stroke="{PURPLE}" stroke-width="1.8"/>')
             b.append(f'<path d="M {cx - 44} {cy + 26} h 102 l -6 14 h -90 Z" fill="#C9BEE6"/>')
-        b.append(txt(cx, y + 160, note, fs=13.5, fill=MUT))
+        b.append(f'<g class="pl-lab" style="animation-delay:{i * 2}s">'
+                 + txt(cx, y + 160, note, fs=13.5, fill=MUT) + '</g>')
+        b.append(f'<rect class="pl-hl" style="animation-delay:{i * 2}s" x="{x}" y="{y}" width="302" '
+                 f'height="180" rx="12" fill="none" stroke="{col}" stroke-width="3" opacity="0"/>')
     b.append(txt(500, 462, '热固性多用模压、浇铸；热塑性多用挤出、注射', fs=14, fill=MUT, weight=600))
     return svg(w, h, ''.join(b))
 
@@ -393,18 +429,21 @@ _CA_HTML = r'''
 .ca-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B97213,#B23A2C)}
 .ca-stage{width:100%;height:auto;display:block}
 .ca-paused .ca-anim{animation-play-state:paused!important}
-.ca-flame{transform-box:fill-box;transform-origin:50% 100%;animation:ca-flick .55s ease-in-out infinite alternate}
-@keyframes ca-flick{from{transform:scaleY(.82) skewX(-4deg)}to{transform:scaleY(1.18) skewX(5deg)}}
-.ca-vapor{animation:ca-rise 2.2s ease-in-out infinite}
-@keyframes ca-rise{0%{transform:translateY(8px);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px);opacity:0}}
-.ca-bubble{transform-box:fill-box;transform-origin:center;animation:ca-bub 1.7s ease-in infinite}
-@keyframes ca-bub{0%{transform:translateY(6px) scale(.6);opacity:0}30%{opacity:.95}85%{opacity:.9}100%{transform:translateY(-52px) scale(1.25);opacity:0}}
-.ca-drop{animation:ca-fall 1.05s ease-in infinite}
-@keyframes ca-fall{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(58px);opacity:0}}
-.ca-wheelspin{animation:ca-dash 1.1s linear infinite}
+.ca-flame{transform-box:fill-box;transform-origin:50% 100%;filter:drop-shadow(0 0 5px rgba(242,169,59,.85));animation:ca-flick .85s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes ca-flick{0%{transform:scaleY(.82) skewX(-4.5deg)}34%{transform:scaleY(1.14) skewX(2deg)}66%{transform:scaleY(.95) skewX(5deg)}100%{transform:scaleY(1.2) skewX(-1.5deg)}}
+.ca-vapor{animation:ca-rise 2.7s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes ca-rise{0%{transform:translate(0,9px);opacity:0}34%{opacity:.85}64%{transform:translate(3px,-12px)}100%{transform:translate(-2.4px,-28px);opacity:0}}
+.ca-bubble{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 3px rgba(42,107,168,.6));animation:ca-bub 2s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes ca-bub{0%{transform:translate(0,7px) scale(.55);opacity:0}28%{opacity:.95}58%{transform:translate(3px,-28px) scale(1)}84%{opacity:.9}100%{transform:translate(-2.4px,-54px) scale(1.28);opacity:0}}
+.ca-drop{filter:drop-shadow(0 0 3px rgba(127,176,138,.9));animation:ca-fall 1.15s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes ca-fall{0%{transform:translateY(0) scaleY(.9);opacity:0}22%{opacity:1}78%{transform:translateY(50px) scaleY(1.18);opacity:.95}92%{transform:translateY(58px) scaleY(.72);opacity:.5}100%{transform:translateY(60px) scaleY(.6);opacity:0}}
+.ca-wheelspin{animation:ca-dash 1.05s linear infinite}
 @keyframes ca-dash{to{stroke-dashoffset:-44}}
-.ca-spark{transform-box:fill-box;transform-origin:center;animation:ca-tw 1.3s ease-in-out infinite alternate}
-@keyframes ca-tw{from{opacity:.15;transform:scale(.6) rotate(0deg)}to{opacity:1;transform:scale(1.25) rotate(25deg)}}
+.ca-spark{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px rgba(246,196,83,.95));animation:ca-tw 1.5s cubic-bezier(.34,1.4,.5,1) infinite alternate}
+@keyframes ca-tw{0%,26%{opacity:.12;transform:scale(.55) rotate(0deg)}78%,100%{opacity:1;transform:scale(1.28) rotate(28deg)}}
+.ca-cmp svg{filter:drop-shadow(0 3px 4px rgba(34,50,59,.22))}
+.ca-btn{transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s cubic-bezier(.34,1.4,.5,1)}
+.ca-btn:active{transform:scale(.96)}
 .ca-strip{display:flex;gap:10px;align-items:stretch;margin-top:6px}
 .ca-cmp{flex:1;display:flex;gap:10px;align-items:center;background:#FFFCFB;border:1.3px solid #E8CFC4;
  border-radius:12px;padding:4px 14px 4px 8px}
@@ -448,9 +487,11 @@ _CA_HTML = r'''
 <text id="ca-note" x="166" y="186" font-size="16" font-weight="700" fill="#B97213" text-anchor="middle">常温 · 先把泥揉匀</text>
 <text x="40" y="318" font-size="13.5" fill="#8FA3AD">同一只梅瓶，走完六步</text>
 <!-- 地面与工作台 -->
+<ellipse cx="526" cy="318" rx="150" ry="12" fill="#8C6B45" opacity=".16"/>
 <path d="M330 314 H730" stroke="#D8C3A5" stroke-width="3" stroke-linecap="round"/>
 <g id="ca-bench">
 <rect x="372" y="300" width="296" height="13" rx="4" fill="#C8A87E" stroke="#8C6B45" stroke-width="1.4"/>
+<path d="M382 304.5 q70 3 140 0 t136 0 M390 309.5 q64-3 128 0 t130 0" fill="none" stroke="#A97E46" stroke-width="1.3" opacity=".65"/>
 <path d="M398 313 v20 M642 313 v20" stroke="#8C6B45" stroke-width="7" stroke-linecap="round"/>
 </g>
 <!-- 窑（素烧 / 烧制） -->
@@ -458,6 +499,8 @@ _CA_HTML = r'''
 <path d="M372 314 V150 Q372 62 520 62 Q668 62 668 150 V314 Z" fill="#F3E2D2" stroke="#B98A63" stroke-width="2.4"/>
 <path d="M402 314 V158 Q402 92 520 92 Q638 92 638 158 V314 Z" fill="#4A2E22"/>
 <path d="M372 150 Q520 96 668 150 M386 112 Q520 66 654 112" fill="none" stroke="#B98A63" stroke-width="1.6" opacity=".7"/>
+<path d="M372 196 H402 M638 196 H668 M372 244 H402 M638 244 H668 M372 288 H402 M638 288 H668" stroke="#B98A63" stroke-width="1.5" opacity=".55"/>
+<path d="M387 172 v24 M387 220 v24 M387 266 v22 M653 172 v24 M653 220 v24 M653 266 v22" stroke="#B98A63" stroke-width="1.5" opacity=".45"/>
 <rect x="496" y="34" width="48" height="36" rx="5" fill="#D9B98C" stroke="#B98A63" stroke-width="1.8"/>
 <g id="ca-flames">
 <path class="ca-anim ca-flame" d="M424 312 q-16-34 0-58 q16 24 0 58" fill="url(#ca-kilng)"/>
@@ -491,6 +534,9 @@ _CA_HTML = r'''
 <ellipse id="ca-clay" cx="520" cy="248" rx="98" ry="56" fill="#B99A7A" stroke="#8C6B45" stroke-width="2.2"/>
 <path d="M462 232 q16 14 32 0 M506 220 q16 14 32 0 M548 236 q14 12 28 0" fill="none" stroke="#8C6B45" stroke-width="2.6"/>
 <path d="M478 262 q20 10 42 0 M528 268 q18 8 36 0" fill="none" stroke="#8C6B45" stroke-width="2.2" opacity=".7"/>
+<ellipse cx="484" cy="216" rx="34" ry="13" fill="#FFFFFF" opacity=".22" transform="rotate(-14 484 216)"/>
+<circle cx="468" cy="252" r="2.6" fill="#8C6B45" opacity=".5"/><circle cx="534" cy="240" r="2.2" fill="#8C6B45" opacity=".5"/>
+<circle cx="566" cy="262" r="2.8" fill="#8C6B45" opacity=".45"/><circle cx="502" cy="278" r="2.2" fill="#8C6B45" opacity=".45"/>
 </g>
 <g id="ca-bubbles" fill="#EAF4FB" stroke="#2A6BA8" stroke-width="1.6">
 <circle class="ca-anim ca-bubble" cx="468" cy="212" r="8"/>
@@ -572,7 +618,8 @@ function lerp(a,b,t){return a+(b-a)*t;}
 function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
 function mix(c0,c1,t){var a=hex(c0),b=hex(c1);return 'rgb('+a.map(function(v,i){
  return Math.round(lerp(v,b[i],t));}).join(',')+')';}
-function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function ease(t){ // easeOutCubic 推进 + 末段停顿保持，步与步之间不赶场
+ var u=Math.min(1,t/.8);return 1-Math.pow(1-u,3);}
 function clamp(v){return Math.max(0,Math.min(1,v));}
 var btns=root.querySelectorAll('.ca-step'),playBtn=$('ca-play');
 function render(t){
@@ -584,14 +631,14 @@ function render(t){
  btns.forEach(function(b){b.classList.toggle('ca-on',+b.getAttribute('data-s')===step);});
  $('ca-prog').style.width=((step-1+t)/6*100)+'%';
  // 泥团与气泡（第1步，压扁回弹）
- var press=(Math.sin(now/300)+1)/2;
+ var press=(Math.sin(now/340)+Math.sin(now/127)*.22+1.22)/2.44;
  $('ca-lump').setAttribute('opacity',step===1?1:(step===2?clamp(1-t*3):0));
  $('ca-clay').setAttribute('transform','translate(520 304) scale('+(1+.07*press)+' '+(1-.13*press)+') translate(-520 -304)');
  $('ca-bubbles').setAttribute('opacity',step===1?1:0);
  // 梅瓶：拉坯时由矮胖长高，之后保持同一器型
  var vo=step===1?0:(step===2?clamp(t*3):1);
  var sy=step===2?.32+.68*e:1,sx=step===2?1.18-.18*e:1;
- var wob=step===2?Math.sin(now/240)*1.4*(1-t):0;
+ var wob=step===2?(Math.sin(now/260)+Math.sin(now/113)*.3)*1.15*(1-t):0;
  $('ca-vessel').setAttribute('opacity',vo);
  $('ca-vessel').setAttribute('transform','translate(520 300) rotate('+wob+') scale('+sx+' '+sy+') translate(-520 -300)');
  $('ca-body').setAttribute('fill',mix(s.c0,s.c1,e));
