@@ -1,9 +1,9 @@
 # geo7b subset A — 图片来源
 
-地图/示意图：Natural Earth 50m（公有领域）国界/河流/湖泊 + Terrarium 高程瓦片（AWS Open Data）真实地形晕渲；hero7/hero8/jp_fuji/sea_terrace 为真实 DEM 立体渲染（图内注明垂直夸大倍数）。
-气候/降水分区为教材示意分级（图内已标注“示意”），剖面为沿 30°N 真实高程采样。
+地图/示意图（2000×1333）：Natural Earth 50m（公有领域）国界/河流/湖泊 + Terrarium 高程瓦片（AWS Open Data）真实地形晕渲；hero7/hero8/jp_fuji/sea_terrace 为真实 DEM 立体渲染（图内注明垂直夸大倍数）。
+气候/降水/种植区为教材示意分级（图内已标注“示意”），剖面为沿 30°N 真实高程采样。
 
-## 实物照片（Wikimedia Commons，图内右下角亦有署名）
+## 实物照片（Wikimedia Commons）
 
 - `asia_city.jpg` — File:Pudong Shanghai November 2017 HDR panorama.jpg，作者：King of Hearts，许可：CC BY-SA 4.0，原始尺寸 10200×5100，来源：https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_HDR_panorama.jpg
 - `jp_port.jpg` — File:Tokyo Bay Gantry Crane.jpg，作者：Ryoma35988 (ja:利用者:Ryoma35988)，许可：CC BY-SA 3.0，原始尺寸 2048×1536，来源：https://commons.wikimedia.org/wiki/File:Tokyo_Bay_Gantry_Crane.jpg
@@ -14,7 +14,7 @@
 - 实拍小图（巴纳韦梯田）— File:Banaue Philippines Banaue-Rice-Terraces-01.jpg，作者：CEphoto, Uwe Aranas，许可：CC BY-SA 3.0，来源：https://commons.wikimedia.org/wiki/File:Banaue_Philippines_Banaue-Rice-Terraces-01.jpg
 # geo7b 子集 B 图片来源
 
-照片均为 Wikimedia Commons 公共领域 / CC 授权实物照片（1600×1067 裁切，图上标注作者与许可）；地形图基于 Natural Earth 50m 矢量与 Terrarium DEM 高程真实数据渲染，斜透视图注垂直夸张倍数；气候界线、裂谷线、管道、大自流盆地范围为教材示意，已在图上/下表注明。
+照片均为 Wikimedia Commons 公共领域 / CC 授权实物照片（2000×1333 裁切，图上标注作者与许可）；地形图基于 Natural Earth 50m 矢量与 Terrarium DEM 高程真实数据渲染，斜透视图注垂直夸张倍数；气候界线、裂谷线、管道、大自流盆地范围为教材示意，已在图上/下表注明。
 
 | 文件 | 类型 | 来源 | 作者 | 许可 |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@
 | au_mine.jpg | 实物照片 | [FMG-Solomon2016-157.jpg](https://commons.wikimedia.org/wiki/File%3AFMG-Solomon2016-157.jpg) | Fortescue Communications | CC BY-SA 4.0 |
 # Geo7b subset C — sources
 
-## Real photos (Wikimedia Commons / NASA), cropped to 1600x1067, caption bar added
+## Real photos (Wikimedia Commons / NASA), cropped to 2000x1333, caption bar added
 
 | Output | Commons filename | Author | License | Source page |
 |---|---|---|---|---|

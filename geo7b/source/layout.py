@@ -1,4 +1,13 @@
-"""地理七下统一版面（对齐 main 地理七上）+ 动画模块共享页（单课/章套用同一来源）。"""
+"""地理七下统一版面（对齐 main 地理七上）+ 动画模块共享页（单课/章套用同一来源）。
+
+动画互动外壳（14 模块共用，app.js 驱动）：
+- 每模块在 anims_*.py 中声明 dur（时间轴秒数）、steps（分步：part/label/desc/at/vals）
+  与 readouts（读数名/单位/小数位）；舞台 SVG 内以 data-part="…" 标记部件。
+- 外壳提供播放/暂停、进度拖拽、上一步/下一步、重播；进度经 Web Animations API
+  同步 scrub 模块内全部 CSS 动画，步进高亮舞台部件与右侧分步讲解双向联动，
+  读数在各步锚点间插值。prefers-reduced-motion 时停在终帧静态呈现。
+"""
+import json
 try:
     from anims_a import ANIMS_A
 except Exception:
@@ -42,23 +51,62 @@ NAV_SHORT = {
     "antarctic_ice": "南极冰盖科考", "polar_compare": "两极对比",
 }
 
+_ICO_PLAY = '<svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
+_ICO_PAUSE = '<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg>'
+_ICO_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg>'
+_ICO_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg>'
+_ICO_REPLAY = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05'
+               'L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg>')
+
+
 def anim_pages(keys):
-    """左大舞台动画 + 右讲解（想一想/记一记），单课与章课件引用同一页。"""
+    """左大舞台动画 + 右讲解（分步看/想一想/记一记），单课与章课件引用同一页。
+
+    共享控制外壳：播放/暂停、上一步/下一步、重播、进度条、实时读数；
+    步骤元数据以 JSON 嵌入本页，app.js 据此驱动时间轴与双向联动高亮。
+    """
     out, names = [], []
     for k in keys:
         a = ANIMS.get(k)
         if not a:
             continue
         names.append(a.get("nav") or NAV_SHORT.get(k) or a["title"])
+        steps = a.get("steps") or []
+        meta = {"dur": a.get("dur", 10), "loop": a.get("loop", "wrap"), "steps": steps,
+                "readouts": a.get("readouts") or []}
+        chips = "".join(
+            '<button type="button" class="ac-step" data-part="%s" data-i="%d">'
+            '<i>%d</i><span>%s</span></button>' % (s["part"], i, i + 1, s["label"])
+            for i, s in enumerate(steps))
+        readouts = "".join(
+            '<span class="ac-ro"><em>%s</em><b>—</b><small>%s</small></span>' % (r[0], r[1])
+            for r in meta["readouts"])
+        steps_card = (
+            '<div class="animsteps"><div class="as-head"><b>分步看</b>'
+            '<span>点步骤或图中部件定位</span></div>'
+            '<div class="as-chips">%s</div>'
+            '<p class="as-desc"></p></div>' % chips) if steps else ""
         out.append(
-            '<section class="page animpage"><div class="bar"><span class="mark"></span>'
-            '<h2>%s</h2><span class="tag">动画演示 · 左舞台右讲解</span></div>'
+            '<section class="page animpage" data-anim="%s"><div class="bar"><span class="mark"></span>'
+            '<h2>%s</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div>'
             '<div class="animgrid"><div class="animstage">%s'
-            '<div class="animctl"><button class="anim-pause" type="button">暂停动画</button>'
-            '<span>%s</span></div></div>'
-            '<aside class="animside"><div class="think"><b>想一想</b><p>%s</p></div>'
-            '<div class="remember"><b>记一记</b><p>%s</p></div></aside></div></section>'
-            % (a["title"], a["html"], a.get("caption", ""), a.get("think", ""), a.get("remember", "")))
+            '<div class="ac-readouts">%s</div>'
+            '<div class="animctl">'
+            '<button type="button" class="ac-btn ac-play" aria-label="暂停动画">%s%s</button>'
+            '<button type="button" class="ac-btn ac-prev" aria-label="上一步">%s</button>'
+            '<button type="button" class="ac-btn ac-next" aria-label="下一步">%s</button>'
+            '<button type="button" class="ac-btn ac-replay" aria-label="重播动画">%s</button>'
+            '<input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0"'
+            ' aria-label="动画进度（可拖动或用方向键）">'
+            '<span class="ac-pos" aria-hidden="true"></span></div>'
+            '<p class="animcap">%s</p></div>'
+            '<aside class="animside">%s<div class="think"><b>想一想</b><p>%s</p></div>'
+            '<div class="remember"><b>记一记</b><p>%s</p></div></aside></div>'
+            '<script type="application/json" class="anim-meta">%s</script></section>'
+            % (k, a["title"], a["html"], readouts, _ICO_PAUSE, _ICO_PLAY,
+               _ICO_PREV, _ICO_NEXT, _ICO_REPLAY, a.get("caption", ""),
+               steps_card, a.get("think", ""), a.get("remember", ""),
+               json.dumps(meta, ensure_ascii=False)))
     return out, names
 
 EXTRA_CSS = """
@@ -95,10 +143,69 @@ figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
 .animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
 padding:16px;display:flex;flex-direction:column;min-height:0}
 .animstage svg{width:100%;flex:1;min-height:0}
-.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
-.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
-.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
 .think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
@@ -118,8 +225,9 @@ figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
 figure .frame img{width:100%;height:100%;object-fit:contain}
 figure.band{justify-content:flex-start}
 figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
-body.anim-paused .animstage *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
 @media (max-width:768px){
  #app{position:static;display:block;overflow:visible}
@@ -131,5 +239,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
  .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
  .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
 }
 """

@@ -13,12 +13,12 @@ from matplotlib.patches import Polygon as MplPolygon, FancyBboxPatch, Patch, Cir
 from matplotlib.path import Path
 from matplotlib.patches import PathPatch
 import matplotlib.patheffects as pe
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 OUT = '/tmp/geo7b-real/b'
 CACHE = os.path.join(OUT, 'cache')
 os.makedirs(CACHE, exist_ok=True)
-W, H = 1600, 1067
+W, H = 2000, 1333
 UA = {'User-Agent': 'lishi-courseware/1.0 (educational use)'}
 
 for f in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
@@ -27,8 +27,8 @@ for f in ['/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
     except Exception as e: print('font', f, e)
 plt.rcParams['font.family'] = 'Noto Sans CJK JP'
 plt.rcParams['axes.unicode_minus'] = False
-HALO = [pe.withStroke(linewidth=3, foreground='white', alpha=0.85)]
-HALO_D = [pe.withStroke(linewidth=3, foreground='black', alpha=0.45)]
+HALO = [pe.withStroke(linewidth=3.90, foreground='white', alpha=0.85)]
+HALO_D = [pe.withStroke(linewidth=3.90, foreground='black', alpha=0.45)]
 
 # ---------------- Natural Earth ----------------
 def load_geo(name):
@@ -130,10 +130,10 @@ def ramp(stops, vals):
     out = np.stack([np.interp(vals, xs, cols[:, i]) for i in range(3)], axis=-1)
     return out
 
-GREEN = [(-10, (122, 168, 104)), (150, (143, 183, 116)), (400, (168, 192, 122)),
+GREEN = [(-10, (102, 156, 88)), (150, (126, 172, 100)), (400, (152, 182, 106)),
          (800, (191, 196, 130)), (1400, (203, 178, 122)), (2200, (176, 138, 94)),
          (3200, (138, 106, 82)), (4500, (226, 222, 212))]
-ARID = [(-10, (232, 208, 158)), (200, (226, 196, 141)), (600, (217, 180, 120)),
+ARID = [(-10, (226, 196, 138)), (200, (218, 182, 120)), (600, (208, 164, 102)),
         (1200, (201, 154, 99)), (2000, (176, 127, 82)), (3000, (140, 108, 84)),
         (4500, (226, 222, 212))]
 OCEAN = [(-7000, (52, 96, 140)), (-3500, (74, 122, 164)), (-1200, (110, 156, 194)),
@@ -171,7 +171,7 @@ def relief_rgb(elev, lons, lats, shade_exagg=6.0):
     norm = np.sqrt(nx_ ** 2 + ny_ ** 2 + nz_ ** 2)
     lx, ly, lz = -0.5, 0.5, math.sqrt(0.5)
     hs = np.clip((nx_ * lx + ny_ * ly + nz_ * lz) / norm, 0, 1)
-    shade = 0.62 + 0.55 * hs
+    shade = 0.54 + 0.70 * hs
     ar = aridity(lons, lats)
     land = ramp(GREEN, np.maximum(elev, 0)) * (1 - ar[..., None]) + ramp(ARID, np.maximum(elev, 0)) * ar[..., None]
     # cold north pale tint
@@ -180,38 +180,40 @@ def relief_rgb(elev, lons, lats, shade_exagg=6.0):
     land = land * (1 - 0.45 * cold) + np.array([0.82, 0.84, 0.78]) * 0.45 * cold
     ocean = ramp(OCEAN, np.minimum(elev, 0))
     rgb = np.where((elev >= 0)[..., None], land, ocean)
-    shade_all = np.where(elev >= 0, shade, 0.92 + 0.13 * hs)
+    shade_all = np.where(elev >= 0, shade, 0.88 + 0.20 * hs)
     rgb = np.clip(rgb * shade_all[..., None], 0, 1)
+    rgb = np.clip((rgb - 0.5) * 1.14 + 0.5, 0, 1)  # saturation/contrast lift
     return rgb
 
 # ---------------- shared map furniture ----------------
 def new_fig():
-    fig = plt.figure(figsize=(16, 10.67), dpi=100)
+    fig = plt.figure(figsize=(20, 13.333), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_axis_off()
     return fig, ax
 
 def title_box(ax, title, sub=None):
     txt = title + (('\n' + sub) if sub else '')
-    ax.text(0.04, 0.95, txt, transform=ax.transAxes, fontsize=25, fontweight='bold',
+    ax.text(0.04, 0.95, txt, transform=ax.transAxes, fontsize=33, fontweight='bold',
             color='#1d2b33', va='top', ha='left', linespacing=1.35, zorder=60,
             bbox=dict(boxstyle='round,pad=0.45', fc='white', ec='#9db3bd', alpha=0.88))
 
 def credit(ax, text='底图: Natural Earth / 高程: Terrarium'):
-    ax.text(0.965, 0.03, text, transform=ax.transAxes, fontsize=11.5, color='#33505e',
-            va='bottom', ha='right', zorder=60, path_effects=HALO)
+    ax.text(0.965, 0.03, text, transform=ax.transAxes, fontsize=19.6, color='#1d3542',
+            va='bottom', ha='right', zorder=60,
+            bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='none', alpha=0.78))
 
 def north_arrow(ax, x=0.962, y=0.90):
     ax.annotate('', xy=(x, y + 0.045), xytext=(x, y), xycoords='axes fraction',
-                arrowprops=dict(arrowstyle='-|>', color='#1d2b33', lw=2.2), zorder=60)
-    ax.text(x, y + 0.052, '北', transform=ax.transAxes, fontsize=16, fontweight='bold',
+                arrowprops=dict(arrowstyle='-|>', color='#1d2b33', lw=2.86), zorder=60)
+    ax.text(x, y + 0.052, '北', transform=ax.transAxes, fontsize=24, fontweight='bold',
             ha='center', va='bottom', color='#1d2b33', zorder=60, path_effects=HALO)
 
-def label(ax, x, y, s, size=17, color='#1d2b33', ha='center', va='center', bold=False, rot=0, z=55):
+def label(ax, x, y, s, size=24.1, color='#1d2b33', ha='center', va='center', bold=False, rot=0, z=55):
     ax.text(x, y, s, fontsize=size, color=color, ha=ha, va=va, rotation=rot, zorder=z,
             fontweight='bold' if bold else 'normal', path_effects=HALO)
 
-def legend_box(ax, items, loc=(0.018, 0.03), title=None, fontsize=15):
+def legend_box(ax, items, loc=(0.018, 0.03), title=None, fontsize=22.5):
     handles = [Patch(fc=c, ec='#5a6b72', label=t) for t, c in items]
     leg = ax.legend(handles=handles, loc='lower left', bbox_to_anchor=loc, fontsize=fontsize,
                     framealpha=0.92, title=title, title_fontsize=fontsize + 1, borderpad=0.7,
@@ -222,6 +224,8 @@ def legend_box(ax, items, loc=(0.018, 0.03), title=None, fontsize=15):
 def save(fig, name):
     path = os.path.join(OUT, name)
     fig.savefig(path, dpi=100)
+    if name.endswith('.png'):
+        Image.open(path).convert('RGB').quantize(colors=256, method=Image.MEDIANCUT).save(path, optimize=True)
     plt.close(fig)
     print('saved', name, os.path.getsize(path))
     return path
@@ -246,34 +250,34 @@ def flat_base(bbox, shade_exagg=6.0, lighten=0.0, borders=True, rivers=True, zoo
         for rings in geom_polys(f['geometry']):
             if overlaps(ring_bbox(rings[0]), bbox):
                 ax.add_patch(MplPolygon(rings[0], closed=True, fc='#8fbfdf', ec='#4a7fa5',
-                                        lw=0.7, alpha=0.95, zorder=3))
+                                        lw=0.91, alpha=0.95, zorder=3))
     if rivers:
         for f in RIVERS:
             for line in geom_lines(f['geometry']):
                 if overlaps(ring_bbox(line), bbox):
-                    ax.plot(line[:, 0], line[:, 1], color='#3a7ca5', lw=0.8, alpha=0.75, zorder=4)
+                    ax.plot(line[:, 0], line[:, 1], color='#3a7ca5', lw=1.04, alpha=0.75, zorder=4)
     if borders:
         for f in COUNTRIES:
             for rings in geom_polys(f['geometry']):
                 if overlaps(ring_bbox(rings[0]), bbox):
                     ax.add_patch(MplPolygon(rings[0], closed=True, fill=False,
-                                            ec='#4c4c44', lw=0.55, alpha=0.55, zorder=5))
+                                            ec='#4c4c44', lw=0.72, alpha=0.55, zorder=5))
     for f in COAST:
         for line in geom_lines(f['geometry']):
             if overlaps(ring_bbox(line), bbox):
-                ax.plot(line[:, 0], line[:, 1], color='#2f4f5f', lw=1.0, alpha=0.9, zorder=6)
+                ax.plot(line[:, 0], line[:, 1], color='#2f4f5f', lw=1.30, alpha=0.9, zorder=6)
     # graticule
     span = bbox[2] - bbox[0]
     step = 20 if span > 90 else 10 if span > 35 else 5
     for lon in np.arange(math.ceil(bbox[0] / step) * step, bbox[2], step):
-        ax.axvline(lon, color='white', lw=0.6, alpha=0.35, zorder=2)
+        ax.axvline(lon, color='white', lw=0.78, alpha=0.35, zorder=2)
         ax.text(lon, bbox[1] + (bbox[3] - bbox[1]) * 0.008,
-                f'{abs(lon):.0f}°{"E" if lon >= 0 else "W"}', fontsize=11, ha='center',
+                f'{abs(lon):.0f}°{"E" if lon >= 0 else "W"}', fontsize=18.7, ha='center',
                 va='bottom', color='#33505e', zorder=50, path_effects=HALO)
     for lat in np.arange(math.ceil(bbox[1] / step) * step, bbox[3], step):
-        ax.axhline(lat, color='white', lw=0.6, alpha=0.35, zorder=2)
+        ax.axhline(lat, color='white', lw=0.78, alpha=0.35, zorder=2)
         ax.text(bbox[0] + span * 0.006, lat, f'{abs(lat):.0f}°{"N" if lat >= 0 else "S"}',
-                fontsize=11, ha='left', va='center', color='#33505e', zorder=50, path_effects=HALO)
+                fontsize=18.7, ha='left', va='center', color='#33505e', zorder=50, path_effects=HALO)
     # scale bar
     latc = (bbox[1] + bbox[3]) / 2
     km_per_deg = 111.32 * math.cos(math.radians(latc))
@@ -281,9 +285,9 @@ def flat_base(bbox, shade_exagg=6.0, lighten=0.0, borders=True, rivers=True, zoo
     nice = min([100, 200, 250, 500, 1000, 2000], key=lambda v: abs(v - target_km))
     deg = nice / km_per_deg
     x0 = bbox[0] + span * 0.44; y0 = bbox[1] + (bbox[3] - bbox[1]) * 0.045
-    ax.plot([x0, x0 + deg], [y0, y0], color='#1d2b33', lw=3, solid_capstyle='butt', zorder=60)
-    ax.plot([x0, x0 + deg / 2], [y0, y0], color='white', lw=3, solid_capstyle='butt', zorder=61)
-    label(ax, x0 + deg / 2, y0 + (bbox[3] - bbox[1]) * 0.016, f'{nice} 千米', size=12.5)
+    ax.plot([x0, x0 + deg], [y0, y0], color='#1d2b33', lw=3.90, solid_capstyle='butt', zorder=60)
+    ax.plot([x0, x0 + deg / 2], [y0, y0], color='white', lw=3.90, solid_capstyle='butt', zorder=61)
+    label(ax, x0 + deg / 2, y0 + (bbox[3] - bbox[1]) * 0.016, f'{nice} 千米', size=18.8)
     north_arrow(ax)
     credit(ax)
     return fig, ax, elev, lons, lats
@@ -317,7 +321,7 @@ def zone_poly(ax, pts, color, alpha, clip):
     return p
 
 # ---------------- oblique DEM 3D ----------------
-def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=560, contours=None, smooth=1, zoom=None):
+def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=760, contours=None, smooth=1, zoom=None):
     lon0, lat0, lon1, lat1 = bbox
     latc = (lat0 + lat1) / 2; lonc = (lon0 + lon1) / 2
     w_km = (lon1 - lon0) * 111.32 * math.cos(math.radians(latc))
@@ -348,7 +352,7 @@ def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=560, contours=None, sm
         np.stack([SX[1:, 1:], SY[1:, 1:]], -1),
         np.stack([SX[1:, :-1], SY[1:, :-1]], -1)], axis=2).reshape(-1, 4, 2)
     face = rgb[:-1, :-1].reshape(-1, 3)
-    pc = PolyCollection(verts, facecolors=face, edgecolors='none', linewidths=0, zorder=2)
+    pc = PolyCollection(verts, facecolors=face, edgecolors='none', linewidths=0.00, zorder=2)
     ax.add_collection(pc)
     xmin, xmax = SX.min(), SX.max(); ymin, ymax = SY.min(), SY.max()
     pad_x = (xmax - xmin) * 0.01; pad_y = (ymax - ymin) * 0.02
@@ -380,26 +384,26 @@ def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=560, contours=None, sm
 
     # draped vectors
     coast_lines = [ln for f in COAST for ln in geom_lines(f['geometry']) if overlaps(ring_bbox(ln), bbox)]
-    drape(coast_lines, colors='#2f4f5f', linewidths=1.1, alpha=0.85, zorder=10)
+    drape(coast_lines, colors='#2f4f5f', linewidths=1.43, alpha=0.85, zorder=10)
     border_lines = [rings[0] for f in COUNTRIES for rings in geom_polys(f['geometry'])
                     if overlaps(ring_bbox(rings[0]), bbox)]
-    drape(border_lines, colors='#4c4c44', linewidths=0.5, alpha=0.4, zorder=9)
+    drape(border_lines, colors='#4c4c44', linewidths=0.65, alpha=0.4, zorder=9)
     river_lines = [ln for f in RIVERS for ln in geom_lines(f['geometry']) if overlaps(ring_bbox(ln), bbox)]
-    drape(river_lines, colors='#2e6f9e', linewidths=0.9, alpha=0.8, zorder=11)
+    drape(river_lines, colors='#2e6f9e', linewidths=1.17, alpha=0.8, zorder=11)
     for f in LAKES:
         for rings in geom_polys(f['geometry']):
             if overlaps(ring_bbox(rings[0]), bbox):
                 pts = np.array([project(float(p[0]), float(p[1])) for p in rings[0]])
                 ax.add_patch(MplPolygon(pts, closed=True, fc='#7fb2d9', ec='#4a7fa5',
-                                        lw=0.8, alpha=0.95, zorder=12))
+                                        lw=1.04, alpha=0.95, zorder=12))
     if contours:
-        ax.contour(SX, SY, e, levels=contours, colors='#8a6a45', linewidths=0.55,
-                   alpha=0.55, zorder=13)
+        ax.contour(SX, SY, e, levels=contours, colors='#7a5a35', linewidths=0.95,
+                   alpha=0.75, zorder=13)
     north_arrow(ax)
     credit(ax, f'高程: Terrarium DEM · 斜透视 · 垂直夸张 ×{exagg:g}')
     return fig, ax, project, (elev, lons, lats)
 
-def plabel(ax, project, lon, lat, s, dx=0, dy=0, size=18, bold=False, dot=False, color='#1d2b33', ha='center'):
+def plabel(ax, project, lon, lat, s, dx=0, dy=0, size=25.6, bold=False, dot=False, color='#1d2b33', ha='center'):
     x, y = project(lon, lat)
     if dot:
         ax.plot([x], [y], 'o', ms=5, color='#b03a2e', mec='white', mew=1.2, zorder=56)
@@ -429,7 +433,7 @@ sources = []
 
 def fetch_photo(out_name, title, caption, focal_y):
     p = dict(action='query', format='json', titles=title, prop='imageinfo',
-             iiprop='url|size|extmetadata', iiurlwidth=2400)
+             iiprop='url|size|extmetadata', iiurlwidth=3000)
     url = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(p)
     d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
     pg = list(d['query']['pages'].values())[0]
@@ -451,19 +455,21 @@ def fetch_photo(out_name, title, caption, focal_y):
     else:
         nh = int(w / target); y0 = int((h - nh) * focal_y); box = (0, y0, w, y0 + nh)
     im = im.crop(box).resize((W, H), Image.LANCZOS)
-    im = im.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    im = ImageEnhance.Contrast(im).enhance(1.05)
+    im = ImageEnhance.Color(im).enhance(1.07)
+    im = im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=85, threshold=2))
     # caption pill + credit
     dr = ImageDraw.Draw(im, 'RGBA')
-    f_cap = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', 34)
-    f_cred = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 19)
+    f_cap = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', 48)
+    f_cred = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 28)
     tw = dr.textlength(caption, font=f_cap)
-    dr.rounded_rectangle([48, H - 110, 48 + tw + 40, H - 48], radius=14, fill=(18, 32, 40, 178))
-    dr.text((68, H - 98), caption, font=f_cap, fill=(255, 255, 255, 255))
+    dr.rounded_rectangle([56, H - 142, 56 + tw + 52, H - 58], radius=18, fill=(18, 32, 40, 190))
+    dr.text((82, H - 128), caption, font=f_cap, fill=(255, 255, 255, 255))
     cred = f'照片: {artist} · {lic} · Wikimedia Commons'
     cw = dr.textlength(cred, font=f_cred)
-    dr.rounded_rectangle([W - cw - 70, H - 80, W - 44, H - 40], radius=9, fill=(18, 32, 40, 150))
-    dr.text((W - cw - 57, H - 72), cred, font=f_cred, fill=(235, 242, 246, 255))
-    im.save(os.path.join(OUT, out_name), quality=90)
+    dr.rounded_rectangle([W - cw - 88, H - 104, W - 52, H - 52], radius=12, fill=(18, 32, 40, 165))
+    dr.text((W - cw - 70, H - 94), cred, font=f_cred, fill=(235, 242, 246, 255))
+    im.save(os.path.join(OUT, out_name), quality=86)
     print('photo', out_name, im.size, lic, artist, os.path.getsize(os.path.join(OUT, out_name)))
     page = 'https://commons.wikimedia.org/wiki/' + urllib.parse.quote(title.replace(' ', '_'))
     sources.append(f'| {out_name} | 实物照片 | [{title[5:]}]({page}) | {artist} | {lic} |')
@@ -474,82 +480,82 @@ for name, (title, caption, fy) in PHOTOS.items():
 
 # ---------------- hero9: Africa DEM oblique ----------------
 print('hero9')
-fig, ax, proj, _ = oblique((-21, -36, 53, 37.5), exagg=90, tilt_deg=40, shade_exagg=10, nx=620, zoom=6)
+fig, ax, proj, _ = oblique((-21, -36, 53, 37.5), exagg=90, tilt_deg=40, shade_exagg=13, nx=840, zoom=6)
 title_box(ax, '非洲地形', '撒哈拉沙漠 · 刚果盆地 · 东非高原')
-plabel(ax, proj, 8, 24, '撒哈拉沙漠', size=24, bold=True)
-plabel(ax, proj, 23, 0.5, '刚果盆地', size=21, bold=True)
-plabel(ax, proj, 38, 3.5, '东非高原', dy=26, size=21, bold=True)
-plabel(ax, proj, 39, 9.5, '埃塞俄比亚高原', dy=30, size=17)
-plabel(ax, proj, 47, -19, '马达加斯加岛', dx=8, size=17)
-plabel(ax, proj, 37.35, -3.07, '乞力马扎罗山', dx=86, dy=-6, size=16, dot=True)
-plabel(ax, proj, 18, 35.2, '地中海', size=17, color='#24506e')
-plabel(ax, proj, -11, -8, '大西洋', size=18, color='#24506e')
-plabel(ax, proj, 50.3, -13, '印度洋', size=18, color='#24506e')
-plabel(ax, proj, 22, -24, '卡拉哈里沙漠', size=16)
+plabel(ax, proj, 8, 24, '撒哈拉沙漠', size=31.7, bold=True)
+plabel(ax, proj, 23, 0.5, '刚果盆地', size=29.8, bold=True)
+plabel(ax, proj, 38, 3.5, '东非高原', dy=26, size=29.8, bold=True)
+plabel(ax, proj, 39, 9.5, '埃塞俄比亚高原', dy=30, size=24.1)
+plabel(ax, proj, 47, -19, '马达加斯加岛', dx=8, size=24.1)
+plabel(ax, proj, 37.35, -3.07, '乞力马扎罗山', dx=86, dy=-6, size=24, dot=True)
+plabel(ax, proj, 18, 35.2, '地中海', size=24.1, color='#24506e')
+plabel(ax, proj, -11, -8, '大西洋', size=25.6, color='#24506e')
+plabel(ax, proj, 50.3, -13, '印度洋', size=25.6, color='#24506e')
+plabel(ax, proj, 22, -24, '卡拉哈里沙漠', size=24)
 save(fig, 'hero9.jpg')
 sources.append('| hero9.jpg | DEM 三维地形（斜透视，垂直夸张 ×90） | Terrarium 高程 + Natural Earth 海岸/国界/河流 | — | 公共数据 |')
 
 # ---------------- me_dune: Rub al Khali DEM oblique + contours ----------------
 print('me_dune')
-fig, ax, proj, _ = oblique((49.3, 18.3, 55.7, 24.3), exagg=14, tilt_deg=46, shade_exagg=8,
-                           nx=760, contours=list(range(50, 1000, 50)), smooth=0, zoom=10)
+fig, ax, proj, _ = oblique((49.3, 18.3, 55.7, 24.3), exagg=14, tilt_deg=46, shade_exagg=17,
+                           nx=1000, contours=list(range(50, 1000, 50)), smooth=0, zoom=10)
 title_box(ax, '鲁卜哈利沙漠（空 Quarter）'.replace('空 Quarter', '“空地”'), '阿拉伯半岛东南部 · 沙丘地貌（等高线间隔 50 米）')
-plabel(ax, proj, 52.3, 21.6, '鲁卜哈利沙漠', size=25, bold=True)
-plabel(ax, proj, 54.9, 23.9, '阿联酋', size=16)
-plabel(ax, proj, 50.7, 22.9, '沙特阿拉伯', size=17)
-plabel(ax, proj, 54.6, 19.3, '阿曼', size=16)
-plabel(ax, proj, 51.2, 19.0, '连绵沙丘 · 几乎无常住人口', size=16)
+plabel(ax, proj, 52.3, 21.6, '鲁卜哈利沙漠', size=33, bold=True)
+plabel(ax, proj, 54.9, 23.9, '阿联酋', size=24)
+plabel(ax, proj, 50.7, 22.9, '沙特阿拉伯', size=24.1)
+plabel(ax, proj, 54.6, 19.3, '阿曼', size=24)
+plabel(ax, proj, 51.2, 19.0, '连绵沙丘 · 几乎无常住人口', size=24)
 save(fig, 'me_dune.jpg')
 sources.append('| me_dune.jpg | DEM 三维地形（斜透视，垂直夸张 ×14）+ 等高线 | Terrarium 高程 + Natural Earth | — | 公共数据 |')
 
 # ---------------- scene_rift: East African Rift DEM oblique ----------------
 print('scene_rift')
-fig, ax, proj, _ = oblique((24, -17.5, 47.5, 6.5), exagg=26, tilt_deg=42, shade_exagg=5, nx=620, zoom=7)
+fig, ax, proj, _ = oblique((24, -17.5, 47.5, 6.5), exagg=26, tilt_deg=42, shade_exagg=8, nx=840, zoom=7)
 title_box(ax, '东非大裂谷', '板块张裂 · 断层湖与火山')
 # rift lines (schematic along real rift axes)
 west = [(30.2, 3.5), (29.8, 0.5), (29.2, -3), (29.5, -6.5), (30.5, -9.5), (34, -11), (34.8, -14.5), (35.2, -16.5)]
 east = [(40.5, 6), (38.5, 3), (36.8, 0), (36.2, -2.5), (35.8, -5)]
 for line, lab, lx, ly in [(west, '西支裂谷', 27.2, -8.5), (east, '东支裂谷', 39.8, 0.5)]:
     pts = np.array([proj(lon, lat) for lon, lat in line])
-    ax.plot(pts[:, 0], pts[:, 1], color='#c0392b', lw=2.6, ls=(0, (6, 3)), zorder=40)
-    plabel(ax, proj, lx, ly, lab, size=17, bold=True, color='#922b21')
-plabel(ax, proj, 33, -0.8, '维多利亚湖', dy=-30, size=18, bold=True, color='#1a5276')
-plabel(ax, proj, 29.5, -6.2, '坦噶尼喀湖', dx=-78, size=17, bold=True, color='#1a5276')
-plabel(ax, proj, 34.6, -12.3, '马拉维湖', dx=74, size=17, bold=True, color='#1a5276')
+    ax.plot(pts[:, 0], pts[:, 1], color='#c0392b', lw=3.38, ls=(0, (6, 3)), zorder=40)
+    plabel(ax, proj, lx, ly, lab, size=24.1, bold=True, color='#922b21')
+plabel(ax, proj, 33, -0.8, '维多利亚湖', dy=-30, size=25.6, bold=True, color='#1a5276')
+plabel(ax, proj, 29.5, -6.2, '坦噶尼喀湖', dx=-78, size=24.1, bold=True, color='#1a5276')
+plabel(ax, proj, 34.6, -12.3, '马拉维湖', dx=74, size=24.1, bold=True, color='#1a5276')
 for lon, lat, nm, dx in [(37.35, -3.07, '乞力马扎罗山', 92), (37.3, -0.15, '肯尼亚山', 76),
                           (29.55, -1.5, '维龙加火山群', -96)]:
     x, y = proj(lon, lat)
     ax.plot([x], [y], '^', ms=13, color='#7d3c0a', mec='white', mew=1.4, zorder=56)
-    plabel(ax, proj, lon, lat, nm, dx=dx, dy=4, size=16)
-plabel(ax, proj, 36, 4.8, '埃塞俄比亚高原', size=16)
-plabel(ax, proj, 45.5, -9, '印度洋', size=17, color='#24506e')
+    plabel(ax, proj, lon, lat, nm, dx=dx, dy=4, size=24)
+plabel(ax, proj, 36, 4.8, '埃塞俄比亚高原', size=24)
+plabel(ax, proj, 45.5, -9, '印度洋', size=24.1, color='#24506e')
 save(fig, 'scene_rift.png')
 sources.append('| scene_rift.png | DEM 三维地形（斜透视，垂直夸张 ×26） | Terrarium 高程 + Natural Earth；裂谷线为沿真实裂谷轴的示意 | — | 公共数据 |')
 
 # ---------------- au_map: Australia DEM oblique labeled ----------------
 print('au_map')
-fig, ax, proj, _ = oblique((111, -44.5, 154.5, -11), exagg=85, tilt_deg=47, shade_exagg=13, nx=640, zoom=6)
+fig, ax, proj, _ = oblique((111, -44.5, 154.5, -11), exagg=85, tilt_deg=47, shade_exagg=17, nx=860, zoom=6)
 title_box(ax, '澳大利亚地形', '东部山地 · 中部平原 · 西部高原')
-plabel(ax, proj, 149.5, -27, '大分水岭', dx=52, size=20, bold=True)
-plabel(ax, proj, 139, -25.5, '中部平原', size=20, bold=True)
-plabel(ax, proj, 123, -25, '西部高原', size=20, bold=True)
+plabel(ax, proj, 149.5, -27, '大分水岭', dx=52, size=28.4, bold=True)
+plabel(ax, proj, 139, -25.5, '中部平原', size=28.4, bold=True)
+plabel(ax, proj, 123, -25, '西部高原', size=28.4, bold=True)
 # Great Artesian Basin dashed ellipse (approx extent)
 th = np.linspace(0, 2 * np.pi, 90)
 pts = np.array([proj(141.5 + 6.2 * math.cos(t), -26 + 4.6 * math.sin(t)) for t in th])
-ax.plot(pts[:, 0], pts[:, 1], color='#1a6f8e', lw=2.2, ls=(0, (6, 3)), zorder=40)
-plabel(ax, proj, 141.5, -29.8, '大自流盆地', size=17, bold=True, color='#155a75')
-plabel(ax, proj, 133, -12.5, '北部热带草原', size=15)
-plabel(ax, proj, 129, -31.5, '大维多利亚沙漠', size=16)
-plabel(ax, proj, 151.2, -33.9, '悉尼', dx=34, dy=-4, size=15, dot=True)
-plabel(ax, proj, 115.9, -31.9, '珀斯', dx=-34, size=15, dot=True)
-plabel(ax, proj, 146.8, -42, '塔斯马尼亚岛', dx=64, dy=-6, size=14)
+ax.plot(pts[:, 0], pts[:, 1], color='#1a6f8e', lw=2.86, ls=(0, (6, 3)), zorder=40)
+plabel(ax, proj, 141.5, -29.8, '大自流盆地', size=24.1, bold=True, color='#155a75')
+plabel(ax, proj, 133, -12.5, '北部热带草原', size=22.5)
+plabel(ax, proj, 129, -31.5, '大维多利亚沙漠', size=24)
+plabel(ax, proj, 151.2, -33.9, '悉尼', dx=34, dy=-4, size=22.5, dot=True)
+plabel(ax, proj, 115.9, -31.9, '珀斯', dx=-34, size=22.5, dot=True)
+plabel(ax, proj, 146.8, -42, '塔斯马尼亚岛', dx=64, dy=-6, size=21)
 save(fig, 'au_map.jpg')
 sources.append('| au_map.jpg | DEM 三维地形（斜透视，垂直夸张 ×85） | Terrarium 高程 + Natural Earth；大自流盆地范围为近似示意 | — | 公共数据 |')
 
 # ---------------- ru_climate: Russia climate zones flat ----------------
 print('ru_climate')
 bbox = fit_bbox(100, 60, 44)  # lon ~34..166, Chukotka tip cropped
-fig, ax, *_ = flat_base(bbox, shade_exagg=7, lighten=0.42)
+fig, ax, *_ = flat_base(bbox, shade_exagg=10, lighten=0.34)
 clip = land_clip(ax, name='Russia')
 zone_rect(ax, bbox[0], 66.5, bbox[2], bbox[3], '#7fb3d5', 0.55, clip)          # 寒带
 zone_rect(ax, bbox[0], 57, bbox[2], 66.5, '#5b8c7b', 0.5, clip)                # 亚寒带
@@ -557,15 +563,15 @@ zone_poly(ax, [(bbox[0], 42), (128, 42), (128, 57), (bbox[0], 57)], '#e8c96a', 0
 zone_poly(ax, [(128, 42), (143, 42), (143, 57), (128, 57)], '#7fbf6a', 0.55, clip)          # 温带季风(远东)
 zone_poly(ax, [(85, 49), (116, 49), (116, 54), (96, 51.5), (85, 52.5)], '#a98a68', 0.55, clip)  # 高原山地(南西伯利亚)
 title_box(ax, '俄罗斯气候类型分布', '纬度高 · 大陆性强 · 远东受季风影响')
-label(ax, 100, 70.5, '寒带气候', size=20, bold=True, color='#1a5276')
-label(ax, 95, 61.5, '亚寒带针叶林气候', size=20, bold=True, color='#145a3c')
-label(ax, 62, 51.5, '温带大陆性气候', size=20, bold=True, color='#7a5c00')
-label(ax, 136, 48.5, '温带季风气候', size=18, bold=True, color='#1e6b1e')
-label(ax, 103, 50.2, '高原山地气候', size=15, color='#5d4037')
-label(ax, 37.6, 55.75, '莫斯科', size=15, ha='left')
+label(ax, 100, 70.5, '寒带气候', size=28.4, bold=True, color='#1a5276')
+label(ax, 95, 61.5, '亚寒带针叶林气候', size=28.4, bold=True, color='#145a3c')
+label(ax, 62, 51.5, '温带大陆性气候', size=28.4, bold=True, color='#7a5c00')
+label(ax, 136, 48.5, '温带季风气候', size=25.6, bold=True, color='#1e6b1e')
+label(ax, 103, 50.2, '高原山地气候', size=22.5, color='#5d4037')
+label(ax, 37.6, 55.75, '莫斯科', size=22.5, ha='left')
 ax.plot([37.6], [55.75], 'o', ms=6, color='#b03a2e', mec='white', mew=1.2, zorder=56)
-label(ax, 110, 75.5, '北冰洋', size=17, color='#24506e')
-label(ax, 157, 52, '太平洋', size=17, color='#24506e')
+label(ax, 110, 75.5, '北冰洋', size=24.1, color='#24506e')
+label(ax, 157, 52, '太平洋', size=24.1, color='#24506e')
 legend_box(ax, [('寒带', '#7fb3d5'), ('亚寒带针叶林', '#5b8c7b'), ('温带大陆性', '#e8c96a'),
                 ('温带季风（远东）', '#7fbf6a'), ('高原山地', '#a98a68')], loc=(0.018, 0.075),
            title='气候类型（示意界线）')
@@ -575,27 +581,27 @@ sources.append('| ru_climate.jpg | 真实地形底图 + 气候区示意 | Natura
 # ---------------- ru_rig: West Siberia oil/gas thematic (photo fallback) ----------------
 print('ru_rig')
 bbox = fit_bbox(75, 61.5, 16.5)
-fig, ax, *_ = flat_base(bbox, shade_exagg=8, lighten=0.18, zoom=7)
+fig, ax, *_ = flat_base(bbox, shade_exagg=15, lighten=0.08, zoom=7)
 title_box(ax, '西西伯利亚油气田', '俄罗斯最重要的石油、天然气产区')
-label(ax, 76, 64.8, '西西伯利亚平原', size=22, bold=True)
-label(ax, 58.3, 60, '乌拉尔山脉', size=16, rot=78)
-label(ax, 70.5, 66.8, '鄂毕河', size=16, color='#1a5276', rot=-38)
-label(ax, 88, 66, '叶尼塞河', size=16, color='#1a5276', rot=72)
-label(ax, 76, 71.2, '北冰洋', size=17, color='#24506e')
+label(ax, 76, 64.8, '西西伯利亚平原', size=31.2, bold=True)
+label(ax, 58.3, 60, '乌拉尔山脉', size=24, rot=78)
+label(ax, 70.5, 66.8, '鄂毕河', size=24, color='#1a5276', rot=-38)
+label(ax, 88, 66, '叶尼塞河', size=24, color='#1a5276', rot=72)
+label(ax, 76, 71.2, '北冰洋', size=24.1, color='#24506e')
 oil = [(65.53, 57.15, '秋明油田'), (73.42, 61.25, '苏尔古特油田'), (76.55, 60.93, '萨莫特洛尔油田')]
 gas = [(76.68, 66.08, '乌连戈伊气田'), (74.85, 67.9, '亚姆堡气田')]
 for lon, lat, nm in oil:
     ax.plot([lon], [lat], 's', ms=11, color='#1d2b33', mec='white', mew=1.4, zorder=56)
-    label(ax, lon, lat - 0.85, nm, size=16, bold=True)
+    label(ax, lon, lat - 0.85, nm, size=24, bold=True)
 for lon, lat, nm in gas:
     ax.plot([lon], [lat], 'o', ms=11, color='#c0392b', mec='white', mew=1.4, zorder=56)
-    label(ax, lon + 0.4, lat + 0.75, nm, size=16, bold=True, color='#922b21')
+    label(ax, lon + 0.4, lat + 0.75, nm, size=24, bold=True, color='#922b21')
 # pipelines westward (schematic routes)
 for pts in [[(76.5, 60.9), (65.5, 57.2), (55, 55.5), (46, 54.5)],
             [(76.7, 66.1), (66, 62), (56, 58.5), (47, 57.5)]]:
-    ax.plot([p[0] for p in pts], [p[1] for p in pts], color='#7d3c0a', lw=2.4,
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], color='#7d3c0a', lw=3.12,
             ls=(0, (7, 3)), zorder=40)
-label(ax, 59, 54.6, '油气管道 → 欧洲', size=15, bold=True, color='#7d3c0a')
+label(ax, 59, 54.6, '油气管道 → 欧洲', size=22.5, bold=True, color='#7d3c0a')
 legend_box(ax, [('油田', '#1d2b33'), ('天然气田', '#c0392b')], loc=(0.018, 0.075), title='图例')
 save(fig, 'ru_rig.jpg')
 sources.append('| ru_rig.jpg | 真实地形专题图（回退：未找到合格的俄罗斯油田实物照片，拒绝用他国油田照片冒充） | Natural Earth + Terrarium；油气田位置为真实坐标，管道为示意走向 | — | 公共数据 |')
@@ -603,7 +609,7 @@ sources.append('| ru_rig.jpg | 真实地形专题图（回退：未找到合格�
 # ---------------- map_africa_climate ----------------
 print('map_africa_climate')
 bbox = fit_bbox(17, 1, 71)
-fig, ax, *_ = flat_base(bbox, shade_exagg=6, lighten=0.45)
+fig, ax, *_ = flat_base(bbox, shade_exagg=9, lighten=0.36)
 clip = land_clip(ax, continent='Africa')
 zone_rect(ax, bbox[0], 30, bbox[2], bbox[3], '#e8a13a', 0.5, clip)      # 地中海 N
 zone_rect(ax, bbox[0], -37, bbox[2], -30, '#e8a13a', 0.5, clip)         # 地中海 S tip
@@ -616,24 +622,24 @@ zone_rect(ax, bbox[0], -5, bbox[2], 5, '#2e8b57', 0.6, clip)            # 热带
 th = np.linspace(0, 2 * np.pi, 60)
 zone_poly(ax, [(37.5 + 5.0 * math.cos(t), 5 + 7.0 * math.sin(t)) for t in th],
           '#a98a68', 0.6, clip)
-ax.axhline(0, color='#c0392b', lw=1.8, ls=(0, (8, 4)), zorder=30)
-label(ax, bbox[2] - 1.5, 1.6, '赤道', size=17, bold=True, color='#922b21', ha='right')
+ax.axhline(0, color='#c0392b', lw=2.34, ls=(0, (8, 4)), zorder=30)
+label(ax, bbox[2] - 1.5, 1.6, '赤道', size=24.1, bold=True, color='#922b21', ha='right')
 title_box(ax, '非洲气候类型分布', '以赤道为轴南北对称分布')
-label(ax, 8, 24, '热带沙漠气候', size=21, bold=True, color='#7a5c00')
-label(ax, 20, -25.5, '热带沙漠气候', size=18, bold=True, color='#7a5c00')
-label(ax, 2, 10.5, '热带草原气候', size=19, bold=True, color='#3d6b1e')
-label(ax, 24, -13.5, '热带草原气候', size=19, bold=True, color='#3d6b1e')
-label(ax, 16, 0, '热带雨林气候', size=19, bold=True, color='#0e4d2e')
-label(ax, 12, 33, '地中海气候', size=17, bold=True, color='#935116')
-label(ax, 37, 6.5, '高原山地气候', size=16, bold=True, color='#5d4037')
-label(ax, -12, -12, '大西洋', size=17, color='#24506e')
-label(ax, 52, -16, '印度洋', size=17, color='#24506e')
+label(ax, 8, 24, '热带沙漠气候', size=29.8, bold=True, color='#7a5c00')
+label(ax, 20, -25.5, '热带沙漠气候', size=25.6, bold=True, color='#7a5c00')
+label(ax, 2, 10.5, '热带草原气候', size=27, bold=True, color='#3d6b1e')
+label(ax, 24, -13.5, '热带草原气候', size=27, bold=True, color='#3d6b1e')
+label(ax, 16, 0, '热带雨林气候', size=27, bold=True, color='#0e4d2e')
+label(ax, 12, 33, '地中海气候', size=24.1, bold=True, color='#935116')
+label(ax, 37, 6.5, '高原山地气候', size=24, bold=True, color='#5d4037')
+label(ax, -12, -12, '大西洋', size=24.1, color='#24506e')
+label(ax, 52, -16, '印度洋', size=24.1, color='#24506e')
 legend_box(ax, [('热带雨林', '#2e8b57'), ('热带草原', '#a8d46a'), ('热带沙漠', '#e8d44d'),
                 ('地中海', '#e8a13a'), ('高原山地', '#a98a68')], loc=(0.018, 0.075),
            title='气候类型（示意界线）')
 save(fig, 'map_africa_climate.jpg')
 # same image as png
-Image.open(os.path.join(OUT, 'map_africa_climate.jpg')).save(os.path.join(OUT, 'map_africa_climate.png'))
+Image.open(os.path.join(OUT, 'map_africa_climate.jpg')).convert('RGB').quantize(colors=256, method=Image.MEDIANCUT).save(os.path.join(OUT, 'map_africa_climate.png'), optimize=True)
 print('saved map_africa_climate.png', os.path.getsize(os.path.join(OUT, 'map_africa_climate.png')))
 sources.append('| map_africa_climate.jpg / .png | 真实地形底图 + 气候区示意（两文件同图） | Natural Earth + Terrarium；气候界线为教材示意 | — | 公共数据 |')
 
@@ -648,7 +654,7 @@ def sortkey(s):
 sources.sort(key=sortkey)
 with open(os.path.join(OUT, 'SOURCES.md'), 'w', encoding='utf-8') as fh:
     fh.write('# geo7b 子集 B 图片来源\n\n')
-    fh.write('照片均为 Wikimedia Commons 公共领域 / CC 授权实物照片（1600×1067 裁切，图上标注作者与许可）；'
+    fh.write('照片均为 Wikimedia Commons 公共领域 / CC 授权实物照片（2000×1333 裁切，图上标注作者与许可）；'
              '地形图基于 Natural Earth 50m 矢量与 Terrarium DEM 高程真实数据渲染，斜透视图注垂直夸张倍数；'
              '气候界线、裂谷线、管道、大自流盆地范围为教材示意，已在图上/下表注明。\n\n')
     fh.write('| 文件 | 类型 | 来源 | 作者 | 许可 |\n|---|---|---|---|---|\n')

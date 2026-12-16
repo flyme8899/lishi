@@ -28,7 +28,7 @@ for f in (FONT, FONTB):
     font_manager.fontManager.addfont(f)
 plt.rcParams["font.family"] = "Noto Sans CJK SC"
 plt.rcParams["axes.unicode_minus"] = False
-W, H = 1600, 1067
+W, H = 2000, 1333
 CREDIT_MAP = "底图: Natural Earth / 高程: Terrarium"
 
 # ---------- GeoJSON ----------
@@ -143,7 +143,7 @@ def sample_dem(lons, lats, mos):
     return top * (1 - fy) + bot * fy
 
 # ---------- Relief rendering ----------
-LAND_STOPS = [(-50, (0.62, 0.74, 0.55)), (0, (0.66, 0.78, 0.56)), (200, (0.76, 0.82, 0.58)),
+LAND_STOPS = [(-50, (0.54, 0.68, 0.47)), (0, (0.58, 0.73, 0.48)), (200, (0.70, 0.78, 0.50)),
               (500, (0.85, 0.82, 0.60)), (1000, (0.82, 0.70, 0.48)), (1800, (0.72, 0.55, 0.38)),
               (2800, (0.62, 0.48, 0.40)), (3800, (0.78, 0.74, 0.72)), (5000, (0.97, 0.97, 0.98))]
 OCEAN_STOPS = [(-7000, (0.10, 0.26, 0.45)), (-3000, (0.16, 0.38, 0.58)),
@@ -179,8 +179,8 @@ def relief_rgb(elev, land, dx_m, dy_m, exag=1.0, ice_mask=None):
     if ice_mask is not None and ice_mask.any():
         ice_rgb = ramp(np.maximum(e, 0), ICE_STOPS)
         rgb = np.where(ice_mask[:, :, None], ice_rgb, rgb)
-    shade = 0.55 + 0.55 * hs
-    shade = np.where(land, shade, 0.92 + 0.10 * hs)
+    shade = 0.50 + 0.66 * hs
+    shade = np.where(land, shade, 0.88 + 0.16 * hs)
     return np.clip(rgb * shade[:, :, None], 0, 1)
 
 def land_mask(shape, transform, box):
@@ -212,9 +212,9 @@ class LLMap:
     def __init__(self, box, zoom, title, subtitle=None, exag=1.4):
         self.box = box; self.lon0, self.lat0, self.lon1, self.lat1 = box
         self.cos0 = math.cos(math.radians((self.lat0 + self.lat1) / 2))
-        self.fig = plt.figure(figsize=(16, 10.67), dpi=100)
+        self.fig = plt.figure(figsize=(20, 13.333), dpi=100)
         self.ax = self.fig.add_axes([0, 0, 1, 1])
-        nx = 1400
+        nx = 1900
         ny = int(nx * (self.lat1 - self.lat0) / ((self.lon1 - self.lon0) * self.cos0))
         ny = max(400, min(1200, ny))
         lons = np.linspace(self.lon0, self.lon1, nx)
@@ -244,28 +244,28 @@ class LLMap:
     def _graticule(self):
         step = 10 if (self.lon1 - self.lon0) > 45 else 5
         for lon in range(int(math.ceil(self.lon0 / step)) * step, int(self.lon1) + 1, step):
-            self.ax.plot([self.X(lon)] * 2, [self.lat0, self.lat1], color="white", lw=0.6, alpha=0.35, zorder=2)
+            self.ax.plot([self.X(lon)] * 2, [self.lat0, self.lat1], color="white", lw=0.78, alpha=0.35, zorder=2)
             lab = f"{abs(lon)}°{'W' if lon < 0 else 'E'}"
-            self.ax.text(self.X(lon), self.lat0 + 0.25, lab, fontsize=9, color="#23405c", ha="center", zorder=9,
-                         path_effects=[pe.withStroke(linewidth=2.5, foreground="white", alpha=0.8)])
+            self.ax.text(self.X(lon), self.lat0 + 0.25, lab, fontsize=15.3, color="#23405c", ha="center", zorder=9,
+                         path_effects=[pe.withStroke(linewidth=3.25, foreground="white", alpha=0.8)])
         for lat in range(int(math.ceil(self.lat0 / step)) * step, int(self.lat1) + 1, step):
-            self.ax.plot([self.X(self.lon0), self.X(self.lon1)], [lat] * 2, color="white", lw=0.6, alpha=0.35, zorder=2)
+            self.ax.plot([self.X(self.lon0), self.X(self.lon1)], [lat] * 2, color="white", lw=0.78, alpha=0.35, zorder=2)
             lab = f"{abs(lat)}°{'N' if lat > 0 else 'S'}"
-            self.ax.text(self.X(self.lon0) + 0.3, lat, lab, fontsize=9, color="#23405c", va="center", zorder=9,
-                         path_effects=[pe.withStroke(linewidth=2.5, foreground="white", alpha=0.8)])
+            self.ax.text(self.X(self.lon0) + 0.3, lat, lab, fontsize=15.3, color="#23405c", va="center", zorder=9,
+                         path_effects=[pe.withStroke(linewidth=3.25, foreground="white", alpha=0.8)])
 
     def _borders(self):
         for feat in COUNTRIES:
             if not overlaps(feat["_bb"], self.box): continue
             for outer, _ in rings(feat["geometry"]):
                 xs = [self.X(c[0]) for c in outer]; ys = [c[1] for c in outer]
-                self.ax.plot(xs, ys, color="#4a3f30", lw=0.9, alpha=0.75, zorder=4)
+                self.ax.plot(xs, ys, color="#4a3f30", lw=1.17, alpha=0.75, zorder=4)
         for feat in STATES:
             if feat["properties"].get("iso_a2") != "US": continue
             if not overlaps(feat["_bb"], self.box): continue
             for outer, _ in rings(feat["geometry"]):
                 xs = [self.X(c[0]) for c in outer]; ys = [c[1] for c in outer]
-                self.ax.plot(xs, ys, color="#6b5d4f", lw=0.45, alpha=0.55, zorder=4)
+                self.ax.plot(xs, ys, color="#6b5d4f", lw=0.59, alpha=0.55, zorder=4)
 
     def _rivers(self):
         for feat in RIVERS:
@@ -274,29 +274,29 @@ class LLMap:
             if not overlaps(feat["_bb"], self.box): continue
             for ln in lines(feat["geometry"]):
                 xs = [self.X(c[0]) for c in ln]; ys = [c[1] for c in ln]
-                self.ax.plot(xs, ys, color="#2e6da4", lw=1.0, alpha=0.8, zorder=3)
+                self.ax.plot(xs, ys, color="#2e6da4", lw=1.30, alpha=0.8, zorder=3)
 
-    def label(self, lon, lat, text, size=17, color="#1d2b1a", rot=0, ha="center", weight="bold", style="normal"):
+    def label(self, lon, lat, text, size=24.1, color="#1d2b1a", rot=0, ha="center", weight="bold", style="normal"):
         self.ax.text(self.X(lon), lat, text, fontsize=size, color=color, ha=ha, va="center",
                      rotation=rot, fontweight=weight, style=style, zorder=10,
-                     path_effects=[pe.withStroke(linewidth=3.5, foreground="white", alpha=0.85)])
+                     path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.85)])
 
     def title(self, title, subtitle=None):
         txt = title if not subtitle else f"{title}\n{subtitle}"
-        self.ax.text(0.018, 0.975, txt, transform=self.ax.transAxes, fontsize=25, fontweight="bold",
+        self.ax.text(0.018, 0.975, txt, transform=self.ax.transAxes, fontsize=33, fontweight="bold",
                      color="#17301f", va="top", ha="left", zorder=20, linespacing=1.35,
                      bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="none", alpha=0.88))
-        self.ax.text(0.988, 0.012, CREDIT_MAP, transform=self.ax.transAxes, fontsize=10.5,
+        self.ax.text(0.988, 0.012, CREDIT_MAP, transform=self.ax.transAxes, fontsize=17.8,
                      color="#33424f", ha="right", va="bottom", zorder=20,
                      bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.75))
         # north arrow
         self.ax.annotate("", xy=(0.965, 0.955), xytext=(0.965, 0.895), xycoords="axes fraction",
-                         arrowprops=dict(arrowstyle="-|>", color="#17301f", lw=2.2), zorder=20)
-        self.ax.text(0.965, 0.962, "北", transform=self.ax.transAxes, fontsize=15, fontweight="bold",
+                         arrowprops=dict(arrowstyle="-|>", color="#17301f", lw=2.86), zorder=20)
+        self.ax.text(0.965, 0.962, "北", transform=self.ax.transAxes, fontsize=22.5, fontweight="bold",
                      ha="center", va="bottom", color="#17301f", zorder=20,
-                     path_effects=[pe.withStroke(linewidth=3, foreground="white", alpha=0.9)])
+                     path_effects=[pe.withStroke(linewidth=3.90, foreground="white", alpha=0.9)])
 
-    def poly(self, pts, fc, alpha=0.45, ec=None, hatch=None, lw=1.2, zorder=5):
+    def poly(self, pts, fc, alpha=0.45, ec=None, hatch=None, lw=1.56, zorder=5):
         p = MplPolygon([(self.X(x), y) for x, y in pts], closed=True, facecolor=fc, alpha=alpha,
                        edgecolor=ec or fc, linewidth=lw, hatch=hatch, zorder=zorder)
         self.ax.add_patch(p); return p
@@ -307,7 +307,7 @@ class LLMap:
         plt.close(self.fig)
         im = Image.open(path)
         if im.size != (W, H):
-            im.resize((W, H), Image.LANCZOS).save(path, quality=92)
+            im.resize((W, H), Image.LANCZOS).save(path, quality=86)
         print(name, os.path.getsize(path))
 
 US_BOX = (-126, 21.7, -65, 53.9)
@@ -323,21 +323,21 @@ def _style_3d(fig, ax, title, subtitle, exag_note):
         ax.set_proj_type("persp", focal_length=0.55)
     except Exception:
         pass
-    fig.text(0.022, 0.968, title, fontsize=27, fontweight="bold", color="#17301f", va="top", zorder=30,
+    fig.text(0.022, 0.968, title, fontsize=35.6, fontweight="bold", color="#17301f", va="top", zorder=30,
              bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="none", alpha=0.9))
-    fig.text(0.022, 0.895, subtitle, fontsize=15.5, color="#2c4634", va="top", zorder=30,
+    fig.text(0.022, 0.895, subtitle, fontsize=23.2, color="#2c4634", va="top", zorder=30,
              bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="none", alpha=0.85))
-    fig.text(0.988, 0.014, f"{CREDIT_MAP} · {exag_note}", fontsize=11, ha="right",
+    fig.text(0.982, 0.014, f"{CREDIT_MAP} · {exag_note}", fontsize=18.7, ha="right",
              color="#33424f", zorder=30,
              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.8))
     # north arrow (approx for oblique view: up = north)
     _na = fig.add_axes([0.942, 0.878, 0.04, 0.07]); _na.axis("off"); _na.set_xlim(0, 1); _na.set_ylim(0, 1)
     _na.annotate("", xy=(0.5, 0.95), xytext=(0.5, 0.05),
-                 arrowprops=dict(arrowstyle="-|>", color="#17301f", lw=2.2))
-    fig.text(0.962, 0.952, "北", fontsize=15, fontweight="bold", ha="center", color="#17301f", zorder=30)
+                 arrowprops=dict(arrowstyle="-|>", color="#17301f", lw=2.86))
+    fig.text(0.962, 0.952, "北", fontsize=22.5, fontweight="bold", ha="center", color="#17301f", zorder=30)
 
 def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
-                 view=(34, -58), nx=460, states=False, borders=True, rivers=True):
+                 view=(34, -58), nx=620, states=False, borders=True, rivers=True):
     """labels: (lon, lat, text, size, color). coeff = z-degrees per km elevation."""
     lon0, lat0, lon1, lat1 = box
     cos0 = math.cos(math.radians((lat0 + lat1) / 2))
@@ -350,12 +350,12 @@ def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
         return ((lon - lon0) / (lon1 - lon0) * (nx - 1), (lat1 - lat) / (lat1 - lat0) * (ny - 1))
     land = land_mask((ny, nx), tf, box)
     dx = (lon1 - lon0) * 111320 * cos0 / nx; dy = (lat1 - lat0) * 110540 / ny
-    rgb = relief_rgb(elev, land, dx, dy, exag=1.5)
+    rgb = relief_rgb(elev, land, dx, dy, exag=2.3)
     z = np.where(land, np.maximum(smooth(elev, 1), 0), np.maximum(elev, -400) * 0.15) / 1000.0 * coeff
     X = LON * cos0; Y = LAT
-    fig = plt.figure(figsize=(16, 10.67), dpi=100)
-    ax = fig.add_axes([-0.15, -0.20, 1.30, 1.38], projection="3d")
-    ax.plot_surface(X, Y, z, facecolors=rgb, rstride=1, cstride=1, linewidth=0,
+    fig = plt.figure(figsize=(20, 13.333), dpi=100)
+    ax = fig.add_axes([-0.30, -0.36, 1.60, 1.70], projection="3d")
+    ax.plot_surface(X, Y, z, facecolors=rgb, rstride=1, cstride=1, linewidth=0.00,
                     antialiased=False, shade=False)
     zmax = float(z.max()) * 1.25 + 0.4
     ax.set_xlim(lon0 * cos0, lon1 * cos0); ax.set_ylim(lat0, lat1); ax.set_zlim(0, zmax)
@@ -389,11 +389,11 @@ def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
                 if len(pts) < 3: continue
                 xs = np.array([p[0] for p in pts]); ys = np.array([p[1] for p in pts])
                 zs = np.maximum(sample_dem(xs, ys, mos), 0) / 1000.0 * coeff + 0.05
-                ax.plot(xs * cos0, ys, zs, color="#2e6da4", lw=1.1, alpha=0.85)
+                ax.plot(xs * cos0, ys, zs, color="#2e6da4", lw=1.43, alpha=0.85)
     for lon, lat, text, size, color in labels:
         ax.text(lon * cos0, lat, z_at(lon, lat) + 0.9, text, fontsize=size, fontweight="bold",
                 color=color, ha="center", va="center", zorder=20,
-                path_effects=[pe.withStroke(linewidth=3.5, foreground="white", alpha=0.9)])
+                path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.9)])
     exag = int(round(coeff * 111 / 10.0)) * 10
     _style_3d(fig, ax, title, subtitle, f"立体地势图，垂直夸大约{exag}倍")
     fig.savefig(f"{OUT}/{out}", dpi=100)
@@ -403,37 +403,37 @@ def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
 def hero10():
     terrain3d_ll((-166, 17, -51, 71), 5, "hero10.jpg",
                  "北美洲地形", "西部高山 · 中部平原 · 东部低山（立体地势）",
-                 [(-151, 63.5, "阿拉斯加山脉", 15, "#1d2b1a"),
-                  (-114, 50, "落基山脉", 19, "#1d2b1a"),
-                  (-100, 42, "中央大平原", 19, "#1d2b1a"),
-                  (-79, 37.5, "阿巴拉契亚山脉", 15, "#1d2b1a"),
-                  (-102, 23.5, "墨西哥高原", 15, "#1d2b1a"),
-                  (-84, 46.8, "五大湖", 14, "#1c4e79"),
-                  (-140, 32, "太平洋", 17, "#1c4e79"),
-                  (-62, 30, "大西洋", 17, "#1c4e79"),
-                  (-138, 70, "北冰洋", 15, "#1c4e79"),
-                  (-88, 25, "墨西哥湾", 14, "#1c4e79")],
-                 coeff=1.0, view=(50, -90), nx=400)
+                 [(-151, 63.5, "阿拉斯加山脉", 22.5, "#1d2b1a"),
+                  (-114, 50, "落基山脉", 27, "#1d2b1a"),
+                  (-100, 42, "中央大平原", 27, "#1d2b1a"),
+                  (-79, 37.5, "阿巴拉契亚山脉", 22.5, "#1d2b1a"),
+                  (-102, 23.5, "墨西哥高原", 22.5, "#1d2b1a"),
+                  (-84, 46.8, "五大湖", 21, "#1c4e79"),
+                  (-140, 32, "太平洋", 24.1, "#1c4e79"),
+                  (-62, 30, "大西洋", 24.1, "#1c4e79"),
+                  (-138, 68.3, "北冰洋", 22.5, "#1c4e79"),
+                  (-88, 25, "墨西哥湾", 21, "#1c4e79")],
+                 coeff=1.0, view=(50, -90), nx=540)
 
 def us_terrain3d():
     terrain3d_ll((-126, 23, -65, 51.5), 6, "us_terrain.jpg",
                  "美国地形", "西部高山 · 中部平原 · 东部低山（立体地势）",
-                 [(-113.5, 43.5, "落基山脉", 20, "#1d2b1a"),
-                  (-121.5, 38.5, "海岸山脉", 13, "#1d2b1a"),
-                  (-99, 41.5, "中央大平原", 20, "#1d2b1a"),
-                  (-90.5, 34.5, "密西西比河", 15, "#1c4e79"),
-                  (-79.5, 36.8, "阿巴拉契亚山脉", 16, "#1d2b1a"),
-                  (-84, 46.8, "五大湖", 14, "#1c4e79"),
-                  (-104, 50.5, "加拿大", 14, "#44503e"),
-                  (-102, 25.8, "墨西哥", 14, "#44503e"),
-                  (-95, 26.8, "墨西哥湾", 14, "#1c4e79"),
-                  (-120.5, 29, "太平洋", 16, "#1c4e79"),
-                  (-69, 32, "大西洋", 16, "#1c4e79")],
-                 coeff=1.3, view=(50, -90), nx=400, states=True)
+                 [(-113.5, 43.5, "落基山脉", 28.4, "#1d2b1a"),
+                  (-121.5, 38.5, "海岸山脉", 19.5, "#1d2b1a"),
+                  (-99, 41.5, "中央大平原", 28.4, "#1d2b1a"),
+                  (-90.5, 34.5, "密西西比河", 22.5, "#1c4e79"),
+                  (-79.5, 36.8, "阿巴拉契亚山脉", 24, "#1d2b1a"),
+                  (-84, 46.8, "五大湖", 21, "#1c4e79"),
+                  (-104, 50.5, "加拿大", 21, "#44503e"),
+                  (-102, 25.8, "墨西哥", 21, "#44503e"),
+                  (-95, 26.8, "墨西哥湾", 21, "#1c4e79"),
+                  (-120.5, 29, "太平洋", 24, "#1c4e79"),
+                  (-69, 32, "大西洋", 24, "#1c4e79")],
+                 coeff=1.3, view=(50, -90), nx=540, states=True)
 
 def scene_ant3d():
     xlim, ylim = 47, 47
-    nx = ny = 340
+    nx = ny = 460
     xs = np.linspace(-xlim, xlim, nx); ys = np.linspace(ylim, -ylim, ny)
     X, Y = np.meshgrid(xs, ys)
     r = np.hypot(X, Y); lat = r - 90.0; lon = np.degrees(np.arctan2(X, Y))
@@ -450,9 +450,9 @@ def scene_ant3d():
     coeff = 2.2  # z-degrees per km; x/y units are latitude-degrees
     z = np.where(land, np.maximum(smooth(elev, 1), 0), 0) / 1000.0 * coeff
     z = np.where(r > 46, 0, z)
-    fig = plt.figure(figsize=(16, 10.67), dpi=100)
-    ax = fig.add_axes([-0.22, -0.30, 1.44, 1.58], projection="3d")
-    surf = ax.plot_surface(X, Y, z, facecolors=rgb, rstride=1, cstride=1, linewidth=0,
+    fig = plt.figure(figsize=(20, 13.333), dpi=100)
+    ax = fig.add_axes([-0.26, -0.38, 1.52, 1.66], projection="3d")
+    surf = ax.plot_surface(X, Y, z, facecolors=rgb, rstride=1, cstride=1, linewidth=0.00,
                     antialiased=False, shade=False)
     surf.set_zorder(1); ax.computed_zorder = False; ax.dist = 8
     for feat in COUNTRIES:
@@ -465,15 +465,15 @@ def scene_ant3d():
                 pts.append((rr * math.sin(math.radians(c[0])), rr * math.cos(math.radians(c[0]))))
             if len(pts) > 2:
                 ax.plot([q[0] for q in pts], [q[1] for q in pts],
-                        [0.35] * len(pts), color="#4a6a86", lw=1.0, alpha=0.85)
+                        [0.35] * len(pts), color="#4a6a86", lw=1.30, alpha=0.85)
     # graticule circles + sea-ice schematic ring on the surface plane
     th = np.linspace(0, 2 * np.pi, 200)
     for rr, col, lw, alpha in [(10, "white", 0.8, 0.6), (20, "white", 0.8, 0.6),
                                (30, "white", 0.8, 0.6), (41, "#9fc6e0", 5, 0.5)]:
         ax.plot(rr * np.sin(th), rr * np.cos(th), np.full_like(th, 0.06), color=col, lw=lw, alpha=alpha)
     for la in (-60, -70, -80):
-        ax.text(1.5, 90 + la, 0.3, f"{abs(la)}°S", fontsize=10, color="#23405c",
-                path_effects=[pe.withStroke(linewidth=2.5, foreground="white", alpha=0.85)])
+        ax.text(1.5, 90 + la, 0.3, f"{abs(la)}°S", fontsize=17, color="#23405c",
+                path_effects=[pe.withStroke(linewidth=3.25, foreground="white", alpha=0.85)])
     ax.set_xlim(-xlim, xlim); ax.set_ylim(-ylim, ylim); ax.set_zlim(0, 11)
     ax.set_box_aspect((94, 94, 11))
     ax.view_init(elev=55, azim=-90)
@@ -484,44 +484,45 @@ def scene_ant3d():
         return (rr * math.sin(math.radians(lo)), rr * math.cos(math.radians(lo)),
                 max(e, 0) / 1000.0 * coeff + dz)
     for lo, la, text, size, color in [
-            (-62, -66, "南极半岛", 19, "#17301f"), (160, -79, "横贯南极山脉", 20, "#17301f"),
-            (128, -73, "东南极冰盖", 21, "#2c5878"), (-105, -78, "西南极冰盖", 18, "#2c5878"),
-            (0, -53, "南大洋", 19, "#1c4e79"), (-58, -51, "南美洲", 13, "#44503e")]:
+            (-62, -66, "南极半岛", 27, "#17301f"), (160, -79, "横贯南极山脉", 28.4, "#17301f"),
+            (128, -73, "东南极冰盖", 29.8, "#2c5878"), (-105, -78, "西南极冰盖", 25.6, "#2c5878"),
+            (0, -53, "南大洋", 27, "#1c4e79"), (-58, -51, "南美洲", 19.5, "#44503e")]:
         x, y, zz = P(lo, la)
         ax.text(x, y, zz, text, fontsize=size, fontweight="bold", color=color, ha="center", zorder=20,
-                path_effects=[pe.withStroke(linewidth=3.5, foreground="white", alpha=0.9)])
+                path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.9)])
     ax.scatter([0], [0], [P(0, -90)[2]], marker="*", s=260, color="#c0392b",
-               edgecolors="white", linewidths=1.2, depthshade=False, zorder=20)
-    x, y, zz = P(35, -86)
-    ax.text(x, y, zz, "南极点", fontsize=16, fontweight="bold", color="#8e2418", ha="center", zorder=20,
-            path_effects=[pe.withStroke(linewidth=3.5, foreground="white", alpha=0.9)])
+               edgecolors="white", linewidths=1.56, depthshade=False, zorder=20)
+    x, y, zz = 0, 4.5, P(0, -90)[2]
+    ax.text(x, y, zz, "南极点", fontsize=24, fontweight="bold", color="#8e2418", ha="center", zorder=20,
+            path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.9)])
     for name, lo, la in [("长城站", -58.96, -62.22), ("中山站", 76.38, -69.37), ("昆仑站", 77.12, -80.42)]:
         x, y, zz = P(lo, la, dz=0.5)
         ax.scatter([x], [y], [zz], marker="s", s=70, color="#c0392b", edgecolors="white",
-                   linewidths=1.1, depthshade=False, zorder=20)
-        ax.text(x, y, zz + 1.5, name, fontsize=15, fontweight="bold", color="#8e2418", ha="center", zorder=20,
-                path_effects=[pe.withStroke(linewidth=3, foreground="white", alpha=0.9)])
+                   linewidths=1.43, depthshade=False, zorder=20)
+        ax.text(x, y, zz + 1.5, name, fontsize=22.5, fontweight="bold", color="#8e2418", ha="center", zorder=20,
+                path_effects=[pe.withStroke(linewidth=3.90, foreground="white", alpha=0.9)])
     _style_3d(fig, ax, "南极洲（南极点俯视 · 立体地势）",
               "冰盖覆盖大陆，海冰范围为示意；科考站位置近似",
               f"垂直夸大约{int(round(coeff * 111 / 10.0)) * 10}倍")
     fig.savefig(f"{OUT}/scene_ant.png", dpi=100)
     plt.close(fig)
+    Image.open(f"{OUT}/scene_ant.png").convert("RGB").quantize(colors=256, method=Image.MEDIANCUT).save(f"{OUT}/scene_ant.png", optimize=True)
     print("scene_ant.png", os.path.getsize(f"{OUT}/scene_ant.png"))
 
 
 def us_terrain():
     m = LLMap(US_BOX, 6, "美国地形", "西部高山 · 中部平原 · 东部低山", exag=1.6)
-    m.label(-113.5, 43.5, "落基山脉", 21, rot=62)
-    m.label(-121.5, 37.5, "海岸山脉", 13, rot=68)
-    m.label(-99, 41.5, "中央大平原", 21)
-    m.label(-90.2, 33.5, "密西西比河", 15, color="#1c4e79", rot=78)
-    m.label(-79.5, 36.8, "阿巴拉契亚山脉", 17, rot=-52)
-    m.label(-84, 46.8, "五大湖", 14, color="#1c4e79")
-    m.label(-104, 49.8, "加拿大", 15, color="#44503e")
-    m.label(-102, 24.8, "墨西哥", 15, color="#44503e")
-    m.label(-95, 27.2, "墨西哥湾", 14, color="#1c4e79", style="italic")
-    m.label(-122, 30.5, "太平洋", 16, color="#1c4e79", style="italic")
-    m.label(-70, 31.5, "大西洋", 16, color="#1c4e79", style="italic")
+    m.label(-113.5, 43.5, "落基山脉", 29.8, rot=62)
+    m.label(-121.5, 37.5, "海岸山脉", 19.5, rot=68)
+    m.label(-99, 41.5, "中央大平原", 29.8)
+    m.label(-90.2, 33.5, "密西西比河", 22.5, color="#1c4e79", rot=78)
+    m.label(-79.5, 36.8, "阿巴拉契亚山脉", 24.1, rot=-52)
+    m.label(-84, 46.8, "五大湖", 21, color="#1c4e79")
+    m.label(-104, 49.8, "加拿大", 22.5, color="#44503e")
+    m.label(-102, 24.8, "墨西哥", 22.5, color="#44503e")
+    m.label(-95, 27.2, "墨西哥湾", 21, color="#1c4e79", style="italic")
+    m.label(-122, 30.5, "太平洋", 24, color="#1c4e79", style="italic")
+    m.label(-70, 31.5, "大西洋", 24, color="#1c4e79", style="italic")
     m.save("us_terrain.jpg")
 
 def map_usa():
@@ -539,14 +540,14 @@ def map_usa():
     # cotton belt
     m.poly([(-102, 34), (-94, 35.5), (-86, 35.2), (-79, 35.5), (-76.5, 34), (-79, 32),
             (-85, 30.8), (-92, 30.5), (-98, 29.5), (-101.5, 31.5)], "#e8e3d8", 0.65, "#8a7f6a", hatch="..")
-    m.label(-79, 44.8, "乳畜带", 19)
-    m.label(-89.5, 40.8, "玉米带", 20)
-    m.label(-104, 47.2, "小麦区", 18)
-    m.label(-100, 36.8, "小麦区", 15)
-    m.label(-88, 32.6, "棉花带", 19)
-    m.label(-90.2, 30.0, "密西西比河", 12, color="#1c4e79", rot=70)
-    m.label(-84, 46.8, "五大湖", 13, color="#1c4e79")
-    m.label(-114, 40, "西部高原山地\n（畜牧和灌溉农业）", 13, color="#4a3a22")
+    m.label(-79, 44.8, "乳畜带", 35.6)
+    m.label(-89.5, 40.8, "玉米带", 28.4)
+    m.label(-104, 47.2, "小麦区", 25.6)
+    m.label(-100, 36.8, "小麦区", 22.5)
+    m.label(-88, 32.6, "棉花带", 35.6)
+    m.label(-90.2, 30.0, "密西西比河", 18, color="#1c4e79", rot=70)
+    m.label(-84, 46.8, "五大湖", 19.5, color="#1c4e79")
+    m.label(-114, 40, "西部高原山地\n（畜牧和灌溉农业）", 19.5, color="#4a3a22")
     m.save("map_usa.jpg")
 
 def scene_usa():
@@ -558,19 +559,19 @@ def scene_usa():
     k = 15
     elev_s = np.convolve(np.pad(elev, k // 2, mode="edge"), np.ones(k) / k, mode="valid")[:len(elev)]
     land_elev = np.maximum(elev_s, 0)
-    fig = plt.figure(figsize=(16, 10.67), dpi=100)
+    fig = plt.figure(figsize=(20, 13.333), dpi=100)
     ax = fig.add_axes([0.065, 0.125, 0.905, 0.555])
     # hypsometric fill by segments
     stops = LAND_STOPS
     for i in range(len(lons) - 1):
         e = land_elev[i]
         col = tuple(np.interp(e, [s[0] for s in stops], [s[1][c] for s in stops]) for c in range(3))
-        ax.fill_between(lons[i:i+2], 0, land_elev[i:i+2], color=col, lw=0)
-    ax.plot(lons, land_elev, color="#5a4230", lw=1.6)
+        ax.fill_between(lons[i:i+2], 0, land_elev[i:i+2], color=col, lw=0.00)
+    ax.plot(lons, land_elev, color="#5a4230", lw=3.0)
     ax.set_xlim(-124.5, -66); ax.set_ylim(0, 4300)
-    ax.set_xlabel("经度（沿北纬39°自西向东）", fontsize=15)
-    ax.set_ylabel("海拔（米）", fontsize=15)
-    ax.tick_params(labelsize=12)
+    ax.set_xlabel("经度（沿北纬39°自西向东）", fontsize=22.5)
+    ax.set_ylabel("海拔（米）", fontsize=22.5)
+    ax.tick_params(labelsize=18)
     ax.grid(axis="y", alpha=0.3); ax.set_axisbelow(True)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
     notes = [(-122.5, 900, "太平洋沿岸"), (-119.5, 3600, "内华达山脉"), (-112, 3300, "西部高原山地"),
@@ -578,17 +579,17 @@ def scene_usa():
              (-70, 900, "大西洋沿岸")]
     for lon, y, txt in notes:
         ax.annotate(txt, xy=(lon, np.interp(lon, lons, land_elev)), xytext=(lon, y),
-                    fontsize=15, fontweight="bold", ha="center", color="#17301f",
-                    arrowprops=dict(arrowstyle="-", color="#666", lw=1.0),
-                    path_effects=[pe.withStroke(linewidth=3, foreground="white", alpha=0.9)])
-    ax.text(-91, 4120, "山地 — 平原 — 低山：地势中部低、东西两侧高", fontsize=17, ha="center",
+                    fontsize=22.5, fontweight="bold", ha="center", color="#17301f",
+                    arrowprops=dict(arrowstyle="-", color="#666", lw=1.30),
+                    path_effects=[pe.withStroke(linewidth=3.90, foreground="white", alpha=0.9)])
+    ax.text(-97, 4080, "山地 — 平原 — 低山：地势中部低、东西两侧高", fontsize=24.1, ha="center",
             color="#7a4a21", fontweight="bold")
-    fig.text(0.03, 0.955, "美国地形剖面（沿北纬39°）", fontsize=26, fontweight="bold", color="#17301f", va="top")
-    fig.text(0.03, 0.905, "真实高程采样绘制，剖面经平滑；纵轴放大，坡度不按真实比例", fontsize=14, color="#44503e", va="top")
-    fig.text(0.985, 0.015, CREDIT_MAP, fontsize=10.5, ha="right", color="#33424f")
+    fig.text(0.03, 0.955, "美国地形剖面（沿北纬39°）", fontsize=34.3, fontweight="bold", color="#17301f", va="top")
+    fig.text(0.03, 0.905, "真实高程采样绘制，剖面经平滑；纵轴放大，坡度不按真实比例", fontsize=21, color="#44503e", va="top")
+    fig.text(0.985, 0.015, CREDIT_MAP, fontsize=17.8, ha="right", color="#33424f")
     # oblique 3D terrain band with transect line
     box = US_BOX; cos0 = math.cos(math.radians(37.75))
-    nx, ny = 300, 170
+    nx, ny = 420, 238
     LON, LAT = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
     e2 = sample_dem(LON, LAT, mos)
     def tf(lon, lat):
@@ -597,31 +598,32 @@ def scene_usa():
     rgb = relief_rgb(e2, land, 16000, 21000, 1.4)
     coeff = 1.3
     z2 = np.where(land, np.maximum(smooth(e2, 1), 0), 0) / 1000.0 * coeff
-    inset = fig.add_axes([0.20, 0.675, 0.60, 0.255], projection="3d")
+    inset = fig.add_axes([0.50, 0.665, 0.47, 0.28], projection="3d")
     _surf = inset.plot_surface(LON * cos0, LAT, z2, facecolors=rgb, rstride=1, cstride=1,
-                       linewidth=0, antialiased=False, shade=False)
+                       linewidth=0.00, antialiased=False, shade=False)
     _surf.set_zorder(1); inset.computed_zorder = False
     tlons = np.linspace(-124.5, -66, 200)
     tz = np.maximum(sample_dem(tlons, np.full_like(tlons, lat_t), mos), 0) / 1000.0 * coeff + 0.12
-    inset.plot(tlons * cos0, np.full_like(tlons, lat_t), tz, color="#c0392b", lw=2.6, zorder=10)
+    inset.plot(tlons * cos0, np.full_like(tlons, lat_t), tz, color="#c0392b", lw=3.38, zorder=10)
     inset.set_xlim(box[0] * cos0, box[2] * cos0); inset.set_ylim(box[1], box[3]); inset.set_zlim(0, 6.2)
     inset.set_box_aspect(((box[2] - box[0]) * cos0, box[3] - box[1], 4.6))
     inset.view_init(elev=50, azim=-90); inset.dist = 7.0
     inset.set_axis_off()
     for pane in (inset.xaxis.pane, inset.yaxis.pane, inset.zaxis.pane):
         pane.set_facecolor((0, 0, 0, 0)); pane.set_edgecolor((0, 0, 0, 0))
-    fig.text(0.045, 0.885, "剖面线位置（39°N，红线）· 立体地势垂直夸大约140倍", fontsize=12,
+    fig.text(0.965, 0.645, "剖面线位置（39°N，红线）· 立体地势垂直夸大约140倍", ha="right", fontsize=18,
              color="#8e2418", fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.85))
     fig.savefig(f"{OUT}/scene_usa.png", dpi=100)
     plt.close(fig)
+    Image.open(f"{OUT}/scene_usa.png").convert("RGB").quantize(colors=256, method=Image.MEDIANCUT).save(f"{OUT}/scene_usa.png", optimize=True)
     print("scene_usa.png", os.path.getsize(f"{OUT}/scene_usa.png"),
           "elev range", float(land_elev.min()), float(land_elev.max()))
 
 def scene_ant():
     # South polar azimuthal: x=r*sin(lon), y=r*cos(lon), r=90+lat (deg)
     xlim, ylim = 64, 42.67
-    nx, ny = 1400, 933
+    nx, ny = 1900, 1267
     xs = np.linspace(-xlim, xlim, nx); ys = np.linspace(ylim, -ylim, ny)
     X, Y = np.meshgrid(xs, ys)
     r = np.hypot(X, Y)
@@ -645,20 +647,20 @@ def scene_ant():
     # fade outside 45S circle to pale ocean
     outside = r > 45
     rgb[outside] = rgb[outside] * 0.35 + np.array([0.82, 0.88, 0.93]) * 0.65
-    fig = plt.figure(figsize=(16, 10.67), dpi=100)
+    fig = plt.figure(figsize=(20, 13.333), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.imshow(rgb, extent=[-xlim, xlim, -ylim, ylim], origin="upper", interpolation="bilinear", zorder=1)
     ax.set_xlim(-xlim, xlim); ax.set_ylim(-ylim, ylim); ax.set_aspect("equal"); ax.axis("off")
     # sea-ice schematic ring
-    ax.add_patch(Circle((0, 0), 41, fill=False, ec="#bcd6e8", lw=10, alpha=0.45, zorder=2))
+    ax.add_patch(Circle((0, 0), 41, fill=False, ec="#bcd6e8", lw=13.00, alpha=0.45, zorder=2))
     # graticule
     for la in (-60, -70, -80):
-        ax.add_patch(Circle((0, 0), 90 + la, fill=False, ec="white", lw=0.8, alpha=0.55, zorder=3))
-        ax.text(1.2, 90 + la, f"{abs(la)}°S", fontsize=10, color="#23405c", zorder=9,
-                path_effects=[pe.withStroke(linewidth=2.5, foreground="white", alpha=0.85)])
+        ax.add_patch(Circle((0, 0), 90 + la, fill=False, ec="white", lw=1.04, alpha=0.55, zorder=3))
+        ax.text(1.2, 90 + la, f"{abs(la)}°S", fontsize=17, color="#23405c", zorder=9,
+                path_effects=[pe.withStroke(linewidth=3.25, foreground="white", alpha=0.85)])
     for lo in range(0, 360, 30):
         a = math.radians(lo if lo <= 180 else lo - 360)
-        ax.plot([0, 45 * math.sin(a)], [0, 45 * math.cos(a)], color="white", lw=0.6, alpha=0.4, zorder=3)
+        ax.plot([0, 45 * math.sin(a)], [0, 45 * math.cos(a)], color="white", lw=0.78, alpha=0.4, zorder=3)
     # coastlines
     for feat in COUNTRIES:
         if feat["_bb"][1] > -40: continue
@@ -668,37 +670,37 @@ def scene_ant():
                 rr = 90 + c[1]
                 if rr > 46: continue
                 pts.append((rr * math.sin(math.radians(c[0])), rr * math.cos(math.radians(c[0]))))
-            ax.plot([p[0] for p in pts], [p[1] for p in pts], color="#4a6a86", lw=1.1, alpha=0.9, zorder=4)
-    def lab(lo, la, text, size=16, color="#17301f", rot=0, ha="center"):
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], color="#4a6a86", lw=1.43, alpha=0.9, zorder=4)
+    def lab(lo, la, text, size=24, color="#17301f", rot=0, ha="center"):
         rr = 90 + la
         ax.text(rr * math.sin(math.radians(lo)), rr * math.cos(math.radians(lo)), text, fontsize=size,
                 color=color, ha=ha, va="center", rotation=rot, fontweight="bold", zorder=10,
-                path_effects=[pe.withStroke(linewidth=3.5, foreground="white", alpha=0.9)])
-    lab(-62, -66, "南极半岛", 19, rot=55)
-    lab(160, -79, "横贯南极山脉", 20, rot=-38)
-    lab(128, -73, "东南极冰盖", 21, color="#2c5878")
-    lab(-105, -78, "西南极冰盖", 18, color="#2c5878")
-    lab(0, -52, "南大洋", 16, color="#1c4e79")
-    lab(-58, -50.5, "南美洲", 13, color="#44503e")
-    lab(140, -49, "澳大利亚", 12, color="#44503e")
+                path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.9)])
+    lab(-62, -66, "南极半岛", 27, rot=55)
+    lab(160, -79, "横贯南极山脉", 28.4, rot=-38)
+    lab(128, -73, "东南极冰盖", 29.8, color="#2c5878")
+    lab(-105, -78, "西南极冰盖", 25.6, color="#2c5878")
+    lab(0, -52, "南大洋", 24, color="#1c4e79")
+    lab(-58, -50.5, "南美洲", 19.5, color="#44503e")
+    lab(140, -49, "澳大利亚", 18, color="#44503e")
     # pole + stations
     ax.plot([0], [0], marker="*", ms=17, color="#c0392b", mec="white", mew=1.2, zorder=11)
-    ax.text(1.6, -1.8, "南极点", fontsize=16, fontweight="bold", color="#8e2418", zorder=11,
-            path_effects=[pe.withStroke(linewidth=3.5, foreground="white", alpha=0.9)])
+    ax.text(1.6, -1.8, "南极点", fontsize=24, fontweight="bold", color="#8e2418", zorder=11,
+            path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.9)])
     stations = [("长城站", -58.96, -62.22, -8, 3), ("中山站", 76.38, -69.37, 7, 2.5),
                 ("昆仑站", 77.12, -80.42, 8, -1)]
     for name, lo, la, dx, dy in stations:
         rr = 90 + la
         x, y = rr * math.sin(math.radians(lo)), rr * math.cos(math.radians(lo))
         ax.plot([x], [y], marker="s", ms=8, color="#c0392b", mec="white", mew=1.2, zorder=11)
-        ax.annotate(name, xy=(x, y), xytext=(x + dx, y + dy), fontsize=15, fontweight="bold",
+        ax.annotate(name, xy=(x, y), xytext=(x + dx, y + dy), fontsize=22.5, fontweight="bold",
                     color="#8e2418", ha="center", zorder=11,
-                    arrowprops=dict(arrowstyle="-", color="#8e2418", lw=1.0),
-                    path_effects=[pe.withStroke(linewidth=3, foreground="white", alpha=0.9)])
+                    arrowprops=dict(arrowstyle="-", color="#8e2418", lw=1.30),
+                    path_effects=[pe.withStroke(linewidth=3.90, foreground="white", alpha=0.9)])
     ax.text(0.018, 0.975, "南极洲（南极点俯视）\n冰盖覆盖大陆，海冰范围为示意", transform=ax.transAxes,
-            fontsize=25, fontweight="bold", color="#17301f", va="top", ha="left", zorder=20, linespacing=1.35,
+            fontsize=33, fontweight="bold", color="#17301f", va="top", ha="left", zorder=20, linespacing=1.35,
             bbox=dict(boxstyle="round,pad=0.45", fc="white", ec="none", alpha=0.88))
-    ax.text(0.988, 0.012, CREDIT_MAP + " · 科考站位置近似", transform=ax.transAxes, fontsize=10.5,
+    ax.text(0.988, 0.012, CREDIT_MAP + " · 科考站位置近似", transform=ax.transAxes, fontsize=17.8,
             color="#33424f", ha="right", va="bottom", zorder=20,
             bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.75))
     fig.savefig(f"{OUT}/scene_ant.png", dpi=100)
@@ -739,7 +741,7 @@ def commons_info(title):
     if title in cached:
         return cached[title]
     p = {"action": "query", "format": "json", "titles": title, "prop": "imageinfo",
-         "iiprop": "url|size|extmetadata", "iiurlwidth": 2200}
+         "iiprop": "url|size|extmetadata", "iiurlwidth": 3000}
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(p)
     req = urllib.request.Request(url, headers={"User-Agent": "MuseCourseware/1.0"})
     d = json.load(urllib.request.urlopen(req, timeout=60))
@@ -776,19 +778,20 @@ def make_photo(out, title, cap_t, cap_s, focal):
     x0 = int(min(max(focal[0] * nw - tw / 2, 0), nw - tw))
     y0 = int(min(max(focal[1] * nh - th / 2, 0), nh - th))
     im = im.crop((x0, y0, x0 + tw, y0 + th))
-    im = ImageEnhance.Color(im).enhance(1.03)
-    im = ImageEnhance.Sharpness(im).enhance(1.08)
+    im = ImageEnhance.Contrast(im).enhance(1.05)
+    im = ImageEnhance.Color(im).enhance(1.07)
+    im = ImageEnhance.Sharpness(im).enhance(1.15)
     # caption bar
-    bar = Image.new("RGBA", (W, 104), (12, 26, 20, 168))
-    im.paste(Image.alpha_composite(im.crop((0, H - 104, W, H)).convert("RGBA"), bar).convert("RGB"), (0, H - 104))
+    bar = Image.new("RGBA", (W, 142), (12, 26, 20, 182))
+    im.paste(Image.alpha_composite(im.crop((0, H - 142, W, H)).convert("RGBA"), bar).convert("RGB"), (0, H - 142))
     dr = ImageDraw.Draw(im)
-    dr.text((28, H - 92), cap_t, font=ImageFont.truetype(FONTB, 36), fill=(255, 255, 255))
-    dr.text((28, H - 44), cap_s, font=ImageFont.truetype(FONT, 25), fill=(225, 238, 228))
-    credit = f"照片: {info['artist'][:38]} / Wikimedia Commons · {info['license']}"
-    fnt = ImageFont.truetype(FONT, 19)
+    dr.text((36, H - 126), cap_t, font=ImageFont.truetype(FONTB, 50), fill=(255, 255, 255))
+    dr.text((36, H - 60), cap_s, font=ImageFont.truetype(FONT, 34), fill=(225, 238, 228))
+    credit = f"照片: {info['artist'][:30]} / Wikimedia Commons · {info['license']}"
+    fnt = ImageFont.truetype(FONT, 27)
     twd = dr.textlength(credit, font=fnt)
-    dr.text((W - 48 - twd, H - 48), credit, font=fnt, fill=(205, 220, 210))
-    im.save(f"{OUT}/{out}", quality=90)
+    dr.text((W - 48 - twd, H - 52), credit, font=fnt, fill=(205, 220, 210))
+    im.save(f"{OUT}/{out}", quality=86)
     print(out, im.size, os.path.getsize(f"{OUT}/{out}"), "|", info["license"], "|", info["artist"][:50])
     return info
 
@@ -800,7 +803,7 @@ def main():
     hero10(); us_terrain3d(); map_usa(); scene_usa(); scene_ant3d()
     with open(f"{OUT}/SOURCES.md", "w") as fh:
         fh.write("# Geo7b subset C — sources\n\n")
-        fh.write("## Real photos (Wikimedia Commons / NASA), cropped to 1600x1067, caption bar added\n\n")
+        fh.write("## Real photos (Wikimedia Commons / NASA), cropped to 2000x1333, caption bar added\n\n")
         fh.write("| Output | Commons filename | Author | License | Source page |\n|---|---|---|---|---|\n")
         for out, i in sources:
             fh.write(f"| {out} | {i['title']} | {i['artist']} | {i['license']} | {i['descurl']} |\n")

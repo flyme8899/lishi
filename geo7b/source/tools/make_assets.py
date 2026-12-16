@@ -4,7 +4,8 @@
 原 PR 二进制素材未入库、章图走外部热链。本脚本以原创插画/示意
 重绘全部被引用文件（地图/剖面为原创示意底图+标注，照片类为插画示意，
 图面右下角标注「示意」）。真实照片质感如需替换，放同名授权原图覆盖即可。
-用法：python3 tools/make_assets.py（在 source/ 下运行，输出到 assets/）
+用法：python3 tools/make_assets.py --force-placeholder（默认拒绝运行，避免覆盖真实素材）
+注：2026-12-16 起正式素材由 make_real_a/b/c.py 生成（2000×1333 真实地图/授权照片），本脚本仅作占位版存档。
 """
 import math, random
 from pathlib import Path
@@ -474,6 +475,9 @@ MAPS = {
 }
 
 def main():
+    import sys
+    if "--force-placeholder" not in sys.argv:
+        raise SystemExit("make_assets.py 为占位版存档；正式素材用 make_real_a/b/c.py。如确需占位图，加 --force-placeholder。")
     OUT.mkdir(exist_ok=True)
     n = 0
     for name, (t, sub, top, bot, g, motif, seed) in SCENES.items():
