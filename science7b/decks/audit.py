@@ -2,7 +2,7 @@
 """生成《七下章级课件 知识点覆盖核查表》。"""
 import os
 
-OUT = '/home/user/Doubao/chats/38460160101615874/七年级下册 章课件知识点核查.html'
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '七年级下册 章课件知识点核查.html')
 
 # 节, 教材页, [(小节, 状态, 说明)], 缺口汇总, 处置
 DATA = [

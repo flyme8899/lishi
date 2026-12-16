@@ -2,7 +2,7 @@
 """生成《单课时课件 七年级下册》课程总目录。"""
 import os
 
-OUT = '/home/user/Doubao/chats/38460160101615874/单课时课件 七年级下册/课程总目录.html'
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '单课时课件 七年级下册/课程总目录.html')
 
 CH = [
     ('第一章', '生物的结构与生殖', '#2C8355', '#EAF5EE', [

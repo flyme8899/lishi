@@ -32,12 +32,10 @@
 - 三维：Blender 4.x 按实物照片比例建模 → 导出 GLB → Three.js（`_tpl/b3d.js`）加载，支持旋转、缩放、结构标注
 - 页面不引用任何外部 CDN，断网可用
 
-## 在线验收
+## 验收
 
-- 验收入口：https://aka.doubaocdn.com/s/HdkupfUVES
-- 单课时知识点核查：https://aka.doubaocdn.com/s/sUGBaMERcn
-- 章级知识点核查：https://aka.doubaocdn.com/s/ukjDWrIjds
+本地构建后打开 `science7b/验收入口.html`（`decks/accept.py` 生成，链接为本地相对路径）。
 
 ## 源码
 
-生成器、Blender 脚本、GLB 与重建说明见 [SOURCE.md](SOURCE.md)，附 SHA-256 校验与一键获取脚本。
+生成器、Blender 脚本、GLB、封面与重建说明见 [SOURCE.md](SOURCE.md)，源码已全部入库。

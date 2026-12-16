@@ -8,7 +8,7 @@
 import os
 import re
 
-ROOT = '/home/user/Doubao/chats/38460160101615874'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE7A = os.path.join(ROOT, '单课时课件 七年级上册', '课程总目录.html')
 
 CH = [

@@ -122,47 +122,6 @@ def _rod(cx, cy, col, h=22, w=4.2, op=1):
             f'stroke-linecap="round" opacity="{op}"/>')
 
 
-def fig_mitosis(w=1000, h=426):
-    b = [defs(TEAL, BLUE, AMBER, GREEN)]
-    stages = [
-        ('母细胞', '4 条染色体', '核内遗传物质先复制，数量加倍', '#EAF6F5', TEAL),
-        ('复制后', '8 条染色单体', '每条染色体变成两条姐妹染色单体', '#EAF1FA', BLUE),
-        ('分裂中', '分向两极', '核一分为二，染色单体平均分开', '#FCF3E4', AMBER),
-        ('两个子细胞', '各 4 条', '子细胞与母细胞遗传物质相同', '#EAF6EF', GREEN),
-    ]
-    x0, gap, r = 128, 246, 62
-    for i, (name, num, note, bg, col) in enumerate(stages):
-        cx, cy = x0 + i * gap, 168
-        b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{bg}" stroke="{col}" stroke-width="2"/>')
-        if i == 0:
-            for dx, dy in [(-26, -18), (24, -22), (-22, 22), (26, 18)]:
-                b.append(_x_chrom(cx + dx, cy + dy, col, s=9, w=3.6))
-        elif i == 1:
-            for dx, dy in [(-26, -18), (24, -22), (-22, 22), (26, 18)]:
-                b.append(_x_chrom(cx + dx, cy + dy, col, s=10, w=4.6))
-        elif i == 2:
-            b.append(f'<line x1="{cx}" y1="{cy - r + 10}" x2="{cx}" y2="{cy + r - 10}" stroke="{col}" '
-                     f'stroke-width="1.6" stroke-dasharray="6 5" opacity=".8"/>')
-            for k in range(4):
-                b.append(_rod(cx - 36 + k * 24, cy - 26, col))
-                b.append(_rod(cx - 36 + k * 24, cy + 26, col))
-        else:
-            b.append(f'<circle cx="{cx - 28}" cy="{cy}" r="36" fill="#FFFFFF" stroke="{col}" stroke-width="1.6"/>')
-            b.append(f'<circle cx="{cx + 28}" cy="{cy}" r="36" fill="#FFFFFF" stroke="{col}" stroke-width="1.6"/>')
-            for k in range(2):
-                b.append(_rod(cx - 38 + k * 22, cy, col, h=20, w=3.8))
-                b.append(_rod(cx + 18 + k * 22, cy, col, h=20, w=3.8))
-        b.append(txt(cx, 258, name, fs=17, fill=col, weight=700))
-        b.append(txt(cx, 282, num, fs=13.5, fill='#4B6472'))
-        b.append(txt(cx, 306, note, fs=11.8, fill='#8A9BA4'))
-        if i < 3:
-            b.append(arrow(cx + r + 12, cy, cx + gap - r - 18, cy, color=GRAY, w=2.2))
-    b.append(box(60, 336, 880, 66, '', color=AMBER, fill='#FFFCF4'))
-    b.append(txt(500, 362, '关键：分裂前遗传物质复制加倍，分裂时平均分配——新细胞和原细胞的遗传物质一样', fs=14, fill='#6B5327'))
-    b.append(txt(500, 386, '细胞生长＝吸收营养、合成自身物质而长大；细胞分化＝形态、结构、功能发生差异', fs=12.5, fill='#8A7A5E'))
-    return svg(w, h, ''.join(b))
-
-
 # ---------- 1.2 人的生殖系统与胚胎发育 ----------
 def fig_human_repro(w=1020, h=586):
     b = [defs(RED, AMBER, BLUE)]

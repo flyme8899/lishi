@@ -2,7 +2,7 @@
 """重跑知识点核查：按关键词定位到具体屏，生成核查表 HTML。"""
 import re, os
 
-ROOT = '/home/user/Doubao/chats/38460160101615874'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, '七年级下册 章课件知识点核查.html')
 CH = [
  ('1', '第一章 生物的结构与生殖', '第一章 生物的结构与生殖课件/第一章 生物的结构与生殖.html', '#0C6A7A'),

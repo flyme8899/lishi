@@ -72,6 +72,3 @@ def chip_row(items):
     """items: [(data_sp, label)]"""
     return ''.join(f'<button class="chip" data-sp="{k}">{v}</button>' for k, v in items)
 
-
-def caption_note(t):
-    return f'<div class="capnote">{t}</div>'
