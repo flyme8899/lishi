@@ -3,7 +3,7 @@
 
 from figs import D07, D08, D09A, D09B, D10, D11
 
-# 章图全部本地 assets/（程序化原创补图，见 tools/make_assets.py）
+# 章图全部本地 assets/（真实地图/DEM/授权实物照片，见 assets/SOURCES.md）
 IMG = {
     "hero7": "assets/hero7.jpg", "hero8": "assets/hero8.jpg",
     "hero9": "assets/hero9.jpg", "hero10": "assets/hero10.jpg",
