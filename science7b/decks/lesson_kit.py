@@ -78,59 +78,102 @@ def build_lesson(code, chapter, title, sub, objectives, photo_name, tag, pages, 
 # 避免与全局翻页快捷键（方向键/空格）冲突。数值均为教学模型示意，读数区注明。
 VX_CSS = """
 <style>
-.vx{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;font-size:15px;color:#22323B;}
-.vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
-.vx-ctl .grp{display:flex;align-items:center;gap:6px;}
+/* ===== 虚拟实验台：统一器材台面 / 变量控制台 / 读数仪表盘 =====
+   所有可点控件在 1920 画布尺度下 >=44px（按钮、滑杆轨道高、输入框）。 */
+.vx{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;font-size:15px;color:#1E2E38;
+  --vx-teal:#0B6472;--vx-teal2:#128294;--vx-amber:#B97213;--vx-line:#C9DCE4;
+  --vx-panel:linear-gradient(180deg,#FFFFFF,#F2F8FA);}
+.vx-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.vx-title{font-size:17px;font-weight:800;letter-spacing:.02em;color:#17333F;
+  display:flex;align-items:center;gap:8px;}
+.vx-title::before{content:"";width:11px;height:11px;border-radius:3px;
+  background:linear-gradient(135deg,var(--vx-teal2),var(--vx-teal));
+  box-shadow:0 2px 5px rgba(11,100,114,.35);}
+.vx-var{font-size:13px;font-weight:700;color:#7A4A0E;background:#FDF3E0;
+  border:1px solid #EAD3A3;border-radius:999px;padding:5px 12px;}
+.vx-var::before{content:"变量 · ";color:var(--vx-amber);}
+.vx-steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;}
+.vx-step{display:flex;align-items:center;gap:6px;font-size:13px;color:#7A939F;
+  background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:5px 12px 5px 6px;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;}
+.vx-step i{width:20px;height:20px;border-radius:50%;background:#C9DCE4;color:#fff;
+  font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.vx-step.on{background:#E3F2F5;border-color:var(--vx-teal2);color:var(--vx-teal);font-weight:700;}
+.vx-step.on i{background:var(--vx-teal2);box-shadow:0 2px 6px rgba(18,130,148,.4);}
+.vx-step.done{color:#2C8355;border-color:#BFE0CC;background:#EDF7F0;}
+.vx-step.done i{background:#2C8355;}
+.vx-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;position:relative;
+  background:var(--vx-panel);border:1px solid var(--vx-line);border-radius:14px;
+  padding:10px 12px;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(30,46,56,.05);}
+.vx-ctl .grp{display:flex;align-items:center;gap:8px;background:#F7FBFC;
+  border:1px solid #E1EDF1;border-radius:12px;padding:4px 10px 4px 12px;min-height:52px;}
+.vx-ctl>label{display:flex;align-items:center;font-size:14px;font-weight:700;color:#33586B;padding:0 2px;}
 .vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
-.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;background:#E7F3F5;
-  border-radius:8px;padding:1px 7px;transition:background .18s ease;}
-.vx-ctl [data-seg]{background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:3px;gap:2px;}
-.vx button{border:1px solid #C8DCE4;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
-  color:#33586B;border-radius:16px;min-height:38px;padding:6px 14px;font-size:14px;cursor:pointer;
-  font-family:inherit;box-shadow:0 1px 2px rgba(34,50,59,.07);
-  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
-.vx button:hover{border-color:#16909F;color:#0E6E7E;box-shadow:0 3px 9px rgba(14,110,126,.16);transform:translateY(-1px);}
-.vx button:active{transform:translateY(0) scale(.965);box-shadow:0 1px 2px rgba(34,50,59,.12);}
-.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(22,144,159,.45);outline-offset:2px;}
-.vx button.on{background:linear-gradient(180deg,#128294,#0E6E7E);border-color:#0E6E7E;color:#fff;
-  font-weight:600;box-shadow:0 3px 10px rgba(14,110,126,.30),inset 0 1px 0 rgba(255,255,255,.35);}
-.vx button.go{background:linear-gradient(180deg,#D98A1F,#B97213);border-color:#A86610;color:#fff;font-weight:700;
-  box-shadow:0 3px 10px rgba(185,114,19,.32),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx-ctl label b{color:var(--vx-teal);font-variant-numeric:tabular-nums;background:#E3F2F5;
+  border:1px solid #CBE6EC;border-radius:8px;padding:2px 8px;font-size:15px;}
+.vx-ctl [data-seg]{background:#E4EFF3;border:1px solid #CFE2EA;border-radius:14px;padding:4px;gap:4px;}
+.vx button{border:1px solid #B9D2DC;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
+  color:#2C4E5E;border-radius:12px;min-height:44px;min-width:44px;padding:8px 16px;
+  font-size:14.5px;cursor:pointer;font-family:inherit;
+  box-shadow:0 1px 3px rgba(30,46,56,.10),inset 0 1px 0 #fff;
+  transition:transform .13s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+.vx-ctl>[type=button]{align-self:center;}
+.vx button:hover{border-color:var(--vx-teal2);color:var(--vx-teal);
+  box-shadow:0 4px 12px rgba(11,100,114,.18);transform:translateY(-1px);}
+.vx button:active{transform:translateY(0) scale(.965);}
+.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(18,130,148,.5);outline-offset:2px;}
+.vx button.on{background:linear-gradient(180deg,#1490A4,var(--vx-teal));border-color:var(--vx-teal);
+  color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(11,100,114,.35),inset 0 1px 0 rgba(255,255,255,.4);}
+.vx button.go{background:linear-gradient(180deg,#E0962A,#B97213);border-color:#9A5F0E;color:#fff;
+  font-weight:800;font-size:15px;padding:8px 20px;
+  box-shadow:0 4px 14px rgba(185,114,19,.38),inset 0 1px 0 rgba(255,255,255,.4);}
+.vx button.go::before{content:"▶ ";}
 .vx button.go:hover{color:#fff;}
-.vx button.vx-pause{min-width:74px;}
-.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#128294,#0E6E7E);color:#fff;border-color:#0E6E7E;}
-.vx button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
-.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:#0E6E7E;width:156px;height:32px;
-  background:transparent;cursor:pointer;touch-action:pan-y;}
-.vx input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
-  background:linear-gradient(90deg,#16909F var(--vx-fill,50%),#DCE8EE var(--vx-fill,50%));
-  box-shadow:inset 0 1px 2px rgba(34,50,59,.18);}
-.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;
-  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);
-  border:2px solid #0E6E7E;box-shadow:0 2px 6px rgba(14,110,126,.35);transition:transform .13s ease;}
-.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18);}
-.vx input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DCE8EE;}
-.vx input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:#16909F;}
-.vx input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);border:2px solid #0E6E7E;
-  box-shadow:0 2px 6px rgba(14,110,126,.35);}
-.vx input[type=text]{border:1px solid #C8DCE4;border-radius:10px;padding:7px 11px;min-height:38px;
-  font-size:15px;width:110px;font-family:inherit;color:#22323B;background:#fff;
-  box-shadow:inset 0 1px 3px rgba(34,50,59,.08);transition:border-color .16s ease,box-shadow .16s ease;}
-.vx input[type=text]:focus{border-color:#16909F;box-shadow:0 0 0 3px rgba(22,144,159,.18);}
-.vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#FCFEFE,#EEF6F8);border:1px solid #DCE8EE;border-radius:14px;overflow:hidden;
-  box-shadow:inset 0 1px 0 #fff,inset 0 -18px 34px rgba(14,110,126,.055),0 2px 10px rgba(34,50,59,.05);}
+.vx button.reset{background:#fff;border-style:dashed;color:#5A7482;font-weight:600;}
+.vx button.reset::before{content:"↺ ";}
+.vx button.vx-pause{min-width:78px;}
+.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#1490A4,var(--vx-teal));
+  color:#fff;border-color:var(--vx-teal);}
+.vx button:disabled{opacity:.42;cursor:default;transform:none;box-shadow:none;}
+.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:var(--vx-teal);
+  width:172px;height:44px;background:transparent;cursor:pointer;touch-action:pan-y;}
+.vx input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;
+  background:linear-gradient(90deg,var(--vx-teal2) var(--vx-fill,50%),#D5E5EC var(--vx-fill,50%));
+  box-shadow:inset 0 1px 3px rgba(30,46,56,.22);}
+.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#8FC3D0);
+  border:2.5px solid var(--vx-teal);box-shadow:0 3px 8px rgba(11,100,114,.4);transition:transform .13s ease;}
+.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16);}
+.vx input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#D5E5EC;}
+.vx input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--vx-teal2);}
+.vx input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#8FC3D0);
+  border:2.5px solid var(--vx-teal);box-shadow:0 3px 8px rgba(11,100,114,.4);}
+.vx input[type=text]{border:1.5px solid #B9D2DC;border-radius:11px;padding:8px 12px;min-height:44px;
+  font-size:16px;width:118px;font-family:inherit;color:#1E2E38;background:#fff;
+  box-shadow:inset 0 1px 3px rgba(30,46,56,.10);}
+.vx input[type=text]:focus{border-color:var(--vx-teal2);box-shadow:0 0 0 3px rgba(18,130,148,.2);}
+.vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F4FAFB 55%,#E7F1F4 100%);
+  border:1.5px solid var(--vx-line);border-radius:16px;overflow:hidden;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -26px 44px rgba(11,100,114,.07),
+    inset 0 0 0 6px rgba(255,255,255,.35),0 4px 16px rgba(30,46,56,.08);}
+.vx-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 22%);}
 .vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
 .vx-stage svg text{text-rendering:optimizeLegibility;}
-.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
-  background:linear-gradient(180deg,#F8FCFD,#EFF6F8);
-  border:1px solid #DCE8EE;border-radius:12px;padding:9px 15px;font-size:14.5px;line-height:1.55;
-  box-shadow:inset 0 1px 0 #fff;}
-.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;display:inline-block;}
-.vx-read .concl{flex-basis:100%;color:#5A4630;}
-.vx-read .concl b{color:#B97213;}
-@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
+.vx-read{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;}
+.vx-read>span:not(.concl){flex:1 1 150px;display:flex;flex-direction:column;justify-content:center;gap:1px;
+  background:var(--vx-panel);border:1px solid var(--vx-line);border-radius:12px;
+  padding:7px 14px;font-size:13.5px;color:#5A7482;line-height:1.45;
+  box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(30,46,56,.05);}
+.vx-read b{color:var(--vx-teal);font-size:16.5px;font-variant-numeric:tabular-nums;display:inline-block;}
+.vx-read .concl{flex-basis:100%;display:block;background:linear-gradient(180deg,#FFFDF6,#FDF6E7);
+  border:1px solid #EAD3A3;border-left:5px solid var(--vx-amber);border-radius:12px;
+  padding:10px 16px;font-size:15px;line-height:1.6;color:#5A4630;}
+.vx-read .concl b{color:var(--vx-amber);font-size:15px;}
+@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.13);}100%{transform:scale(1);}}
 .vx-read b.vx-pop{animation:vx-pop .34s ease;}
 .vx-page .vx-cards{flex-direction:row;}
 .vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
@@ -140,14 +183,8 @@ VX_CSS = """
 .vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
 .vx-page .steps li{padding:13px 16px;}
 .vx-page .steps em{font-size:14px;line-height:1.6;}
-@media (pointer:coarse){
-  .vx button{min-height:44px;padding:8px 16px;}
-  .vx input[type=range]{height:44px;width:168px;}
-  .vx input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px;}
-  .vx input[type=text]{min-height:44px;}
-}
 @media (prefers-reduced-motion:reduce){
-  .vx button,.vx input,.vx-ctl label b{transition:none !important;}
+  .vx button,.vx input,.vx-step{transition:none !important;}
   .vx button:hover,.vx button:active{transform:none;}
   .vx-read b.vx-pop{animation:none;}
 }
@@ -224,6 +261,18 @@ def _vx_defs(uid):
          [(0, '#FFFFFF'), (0.6, '#C9D2D9'), (1, '#8A97A1')]),
         ('electron', 'radialGradient', 'cx="0.35" cy="0.3" r="0.9"',
          [(0, '#A9D2F2'), (0.6, '#2A6BA8'), (1, '#1C4A76')]),
+        ('bench', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#C8A87E'), (0.12, '#B98A5E'), (1, '#8A6238')]),
+        ('steel', 'linearGradient', 'x1="0" y1="0" x2="1" y2="0"',
+         [(0, '#F2F5F7'), (0.35, '#C9D2D9'), (0.55, '#8A97A1'), (0.8, '#D5DDE2'), (1, '#7E8A92')]),
+        ('plastic', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#FFFFFF'), (0.5, '#EAF1F4'), (1, '#C9D8DF')]),
+        ('screen', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#2E4250'), (1, '#16242E')]),
+        ('copper', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#F0B48A'), (0.5, '#C97A4A'), (1, '#96502A')]),
+        ('rubber', 'linearGradient', 'x1="0" y1="0" x2="0" y2="1"',
+         [(0, '#4A525A'), (1, '#22272C')]),
     ]
     out = ['<defs>']
     for name, tag, attrs, stops in grads:
@@ -243,9 +292,33 @@ def _vx_defs(uid):
         '<circle cx="14" cy="3" r="1" fill="#5A4630" opacity="0.14"/></pattern>'
         f'<pattern id="{u}-grid" width="26" height="26" patternUnits="userSpaceOnUse">'
         '<path d="M26 0H0V26" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/></pattern>'
+        f'<pattern id="{u}-dots" width="22" height="22" patternUnits="userSpaceOnUse">'
+        '<circle cx="4" cy="4" r="1.7" fill="#0E6E7E" opacity="0.16"/></pattern>'
+        f'<pattern id="{u}-hatch" width="9" height="9" patternUnits="userSpaceOnUse" '
+        'patternTransform="rotate(45)">'
+        '<rect width="9" height="9" fill="none"/>'
+        '<line x1="0" y1="0" x2="0" y2="9" stroke="#5A4630" stroke-width="2.2" opacity="0.20"/></pattern>'
         '</defs>')
     return ''.join(out)
 
+
+
+# 每实验的台面题签：标题 / 唯一变量（或自变量）/ 三步引导。只做展示，
+# 不参与任何科学判定；步骤高亮由 _vx 的通用脚本按操作进程推进。
+_VX_META = {
+    'pollen': ('传粉与结果', '传粉方式', ('选传粉方式', '开始传粉，追踪花粉', '读结果下结论')),
+    'microbe': ('微生物培养观察', '接种来源', ('选接种来源', '调温度与天数培养', '对比两皿菌落')),
+    'diffusion': ('扩散与温度', '水温', ('设热水温度', '同时滴入墨水', '比较变红快慢')),
+    'molecule': ('搭分子模型', '原子种类与个数', ('选目标分子', '放入原子并拖动相连', '检查构成与键角')),
+    'atom': ('原子结构推断', '质子 / 中子 / 电子数', ('调三种微粒数', '观察核与电子层', '推断元素与电性')),
+    'density': ('测固体密度', '待测物体', ('加砝码调天平平衡', '排水测体积', '用 ρ=m/V 计算')),
+    'icemelt': ('冰的熔化', '加热火力', ('选火力', '加热并记录温度', '看熔化平台')),
+    'contour': ('等高线地形图', '等高距 / 东峰高度', ('调等高距与峰高', '逐层水平切开', '读线密与坡度')),
+    'permeability': ('土壤渗水性', '土壤质地', ('定相同水量', '同时倒水计时', '比较渗出量')),
+    'moisture': ('浇水量与植物生长', '每次浇水量', ('定浇水量', '观察一周', '看水—气平衡')),
+    'erosion': ('雨水冲刷与植被', '雨强 / 坡度（对照：有无草皮）', ('定雨强与坡度', '下雨 30 秒', '比较泥沙量')),
+    'nameplate': ('3D 打印姓名牌', '层高 / 填充率', ('设层高与填充率', '切片并打印', '权衡质量·时间·用料')),
+}
 
 # 有连续播放过程的实验：自动补「暂停/继续」按钮（其余为拖动即时反馈，不需要）
 _VX_TIMED = {'pollen', 'diffusion', 'icemelt', 'contour', 'permeability',
@@ -316,9 +389,28 @@ def _vx(uid, controls, svg, readout, script):
         'el.classList.remove("vx-pop");void el.offsetWidth;el.classList.add("vx-pop");'
         'vxPopT[k]=setTimeout(function(){el.classList.remove("vx-pop");},380);});'
         '}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}'
+        # 步骤引导：调变量(1) -> 运行/操作(2) -> 出现结论(3)；重置回到 1
+        'function vxStep(n){$$(".vx-step").forEach(function(s,i){'
+        's.classList.toggle("on",i===n-1);s.classList.toggle("done",i<n-1);});}'
+        'root.addEventListener("click",function(e){'
+        'var b=e.target.closest?e.target.closest("button"):null;if(!b)return;'
+        'if(b.classList.contains("reset"))vxStep(1);'
+        'else if(b.classList.contains("go")||b.classList.contains("slice"))vxStep(2);});'
+        'root.addEventListener("input",function(e){'
+        'if(e.target.type==="range"&&!e.target.classList.contains("scrub"))vxStep(1);});'
+        'if(window.MutationObserver){new MutationObserver(function(){'
+        'var c=$(".concl");if(c&&/结论|搭对了/.test(c.textContent))vxStep(3);'
+        '}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}'
     )
-    return (VX_CSS + f'<div class="vx" id="vx-{uid}">'
-            f'<div class="vx-ctl">{controls}</div>'
+    title, var, steps = _VX_META.get(uid, (uid, '', ('调变量', '运行观察', '读数结论')))
+    step_html = ''.join(
+        f'<span class="vx-step{" on" if i == 0 else ""}" data-step="{i + 1}">'
+        f'<i>{i + 1}</i>{s}</span>' for i, s in enumerate(steps))
+    head = (f'<div class="vx-head"><span class="vx-title">{title}</span>'
+            f'<span class="vx-var">{var}</span>'
+            f'<span class="vx-steps" aria-label="实验步骤">{step_html}</span></div>')
+    return (VX_CSS + f'<div class="vx" id="vx-{uid}">' + head
+            + f'<div class="vx-ctl" role="group" aria-label="变量控制">{controls}</div>'
             f'<div class="vx-stage">{svg}</div>'
             f'<div class="vx-read">{readout}</div>'
             f'<script>(function(){{var root=document.getElementById("vx-{uid}");'
@@ -350,6 +442,11 @@ def vx_pollen():
     svg = '''<svg viewBox="0 0 960 400">
 <rect x="0" y="0" width="960" height="400" fill="url(#pollen-warmbg)"/>
 <circle cx="858" cy="58" r="30" fill="#FBE3A1" opacity=".85"/><circle cx="858" cy="58" r="44" fill="#FBE3A1" opacity=".28"/>
+<path d="M0 300 Q150 240 320 286 T700 272 T960 292 V400 H0Z" fill="#C9DDB2" opacity=".45"/>
+<path d="M0 330 Q220 288 460 320 T960 316 V400 H0Z" fill="#B9D29A" opacity=".4"/>
+<g stroke="#7FA45A" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8">
+<path d="M120 392 q-4-26-14-38 M138 392 q2-28 12-42 M820 392 q-4-24-13-36 M840 392 q3-26 13-40 M238 394 q-3-20-11-30 M716 394 q3-20 11-31"/></g>
+<g fill="#F7C3D2" opacity=".85"><circle cx="180" cy="366" r="5"/><circle cx="196" cy="374" r="4"/><circle cx="770" cy="368" r="5"/><circle cx="752" cy="376" r="4"/></g>
 <path d="M0 356 Q180 318 380 348 T960 340 V400 H0Z" fill="#DCE8C8" opacity=".8"/>
 <path d="M0 374 Q260 344 520 368 T960 364 V400 H0Z" fill="#B9D29A" opacity=".75"/>
 <ellipse cx="480" cy="388" rx="150" ry="10" fill="#55763A" opacity=".18"/>
@@ -369,13 +466,18 @@ def vx_pollen():
 <path d="M480 262 C498 214 508 182 510 146" fill="none"/><ellipse cx="511" cy="138" rx="12" ry="18"/>
 </g>
 <path class="style" d="M480 268 C480 220 480 176 480 132" stroke="#7FA45A" stroke-width="7" fill="none" stroke-linecap="round"/>
-<ellipse cx="480" cy="122" rx="17" ry="12" fill="url(#pollen-leaf)" stroke="#5C7A3C" stroke-width="2"/><circle cx="472" cy="117" r="2.2" fill="#FFF6E0"/><circle cx="483" cy="114" r="2" fill="#FFF6E0"/><circle cx="489" cy="121" r="2.2" fill="#FFF6E0"/>
+<ellipse cx="480" cy="122" rx="17" ry="12" fill="url(#pollen-leaf)" stroke="#5C7A3C" stroke-width="2"/>
+<g fill="#EAF3D8" stroke="#7FA45A" stroke-width="1"><circle cx="468" cy="118" r="3"/><circle cx="476" cy="113" r="3"/><circle cx="485" cy="112" r="3"/><circle cx="492" cy="118" r="3"/><circle cx="472" cy="124" r="2.6"/><circle cx="488" cy="125" r="2.6"/></g>
+<g fill="#E8A812"><circle cx="398" cy="134" r="2.6"/><circle cx="406" cy="148" r="2.4"/><circle cx="445" cy="130" r="2.6"/><circle cx="507" cy="130" r="2.6"/><circle cx="554" cy="134" r="2.6"/><circle cx="562" cy="148" r="2.4"/><circle cx="449" cy="146" r="2.2"/><circle cx="511" cy="146" r="2.2"/></g>
 <path class="tube" d="M480 124 C480 180 480 224 480 256" stroke="#B97213" stroke-width="3.6" fill="none"
   stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
 <circle class="tube-tip" cx="480" cy="124" r="6" fill="#F5B921" stroke="#B97213" stroke-width="2" opacity="0"/>
 <g class="ovary">
 <path d="M480 300 C446 300 436 272 444 252 C452 234 468 228 480 228 C492 228 508 234 516 252 C524 272 514 300 480 300z"
   fill="url(#pollen-leaf)" fill-opacity=".55" stroke="#5C7A3C" stroke-width="2.4"/>
+<path d="M480 292 C456 292 448 270 454 254 C459 240 469 236 480 236 C491 236 501 240 506 254 C512 270 504 292 480 292z"
+  fill="none" stroke="#5C7A3C" stroke-width="1.4" stroke-dasharray="4 3" opacity=".65"/>
+<path d="M480 236 L480 292" stroke="#5C7A3C" stroke-width="1.2" opacity=".4"/>
 <ellipse class="ovule" cx="480" cy="262" rx="11" ry="15" fill="url(#pollen-agar)" stroke="#B97213" stroke-width="2"/><ellipse cx="476" cy="256" rx="4" ry="6" fill="#fff" opacity=".7"/>
 </g>
 <g class="fruit" opacity="0">
@@ -395,10 +497,12 @@ def vx_pollen():
 <circle cx="24" cy="-4" r="8" fill="#3A3428"/><circle cx="27" cy="-7" r="2.4" fill="#fff"/>
 </g>
 <g class="grains"></g>
-<g font-size="15.5" fill="#4B6472">
-<path d="M398 122 L372 118 M500 118 L510 114 M488 196 L498 196 M518 262 L526 264" stroke="#93A5AE" stroke-width="1.6"/>
-<text x="286" y="118">花药（花粉）</text><text x="512" y="112">柱头</text>
-<text x="500" y="196">花柱</text><text x="528" y="266">子房（内有胚珠）</text>
+<g font-size="15" font-weight="600" fill="#33586B">
+<g fill="#FFFFFF" opacity=".88" stroke="#DCE8EE"><rect x="272" y="96" width="104" height="28" rx="9"/><rect x="506" y="90" width="58" height="28" rx="9"/><rect x="494" y="182" width="58" height="28" rx="9"/><rect x="524" y="248" width="148" height="28" rx="9"/></g>
+<path d="M392 128 L376 116 M498 118 L510 108 M488 196 L496 196 M518 262 L526 262" stroke="#93A5AE" stroke-width="1.8" fill="none"/>
+<circle cx="392" cy="128" r="3" fill="#B97213"/><circle cx="498" cy="118" r="3" fill="#B97213"/><circle cx="488" cy="196" r="3" fill="#B97213"/><circle cx="518" cy="262" r="3" fill="#B97213"/>
+<text x="324" y="115" text-anchor="middle">花药（花粉）</text><text x="535" y="109" text-anchor="middle">柱头</text>
+<text x="523" y="201" text-anchor="middle">花柱</text><text x="598" y="267" text-anchor="middle">子房（内有胚珠）</text>
 </g></svg>'''
     readout = ('<span>落到柱头的花粉：<b class="r-grain">—</b></span>'
                '<span>受精：<b class="r-fert">—</b></span>'
@@ -507,10 +611,15 @@ def vx_microbe():
                 + '<span class="grp"><label>培养温度 <b class="tval">28 ℃</b></label>'
                   '<input type="range" class="temp" min="5" max="35" step="1" value="28"></span>'
                   '<span class="grp"><label>培养天数 <b class="dval">3 天</b></label>'
-                  '<input type="range" class="days" min="0" max="4" step="0.5" value="3"></span>')
+                  '<input type="range" class="days" min="0" max="4" step="0.5" value="3"></span>'
+                  '<button type="button" class="reset">重置</button>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#microbe-sky)"/>
-<rect x="0" y="352" width="960" height="48" fill="url(#microbe-metal)" opacity=".45"/>
+<rect x="52" y="30" width="856" height="330" rx="22" fill="url(#microbe-plastic)" stroke="#B9CBD4" stroke-width="2.4"/>
+<rect x="70" y="48" width="820" height="294" rx="16" fill="#FDFBF2" stroke="#DCE8EE"/>
+<g stroke="#E4DCC4" stroke-width="2"><path d="M70 120 H890 M70 196 H890 M70 272 H890"/></g>
+<circle cx="884" cy="44" r="5" fill="#2C8355"/><circle cx="864" cy="44" r="5" fill="#C9DCE4"/>
+<rect x="0" y="352" width="960" height="48" fill="url(#microbe-bench)"/>
 <ellipse cx="250" cy="356" rx="150" ry="9" fill="#22323B" opacity=".13"/><ellipse cx="710" cy="356" rx="150" ry="9" fill="#22323B" opacity=".13"/>
 <g class="dish" data-x="250"></g><g class="dish" data-x="710"></g>
 <text x="250" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#4B6472">对照组 · 未接触（盖好盖子）</text>
@@ -530,8 +639,12 @@ function el(g,t,at){var e=document.createElementNS(NS,t);
   for(var k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e;}
 function buildDish(g,cx,seed,nMax,moldRatio){
   g.innerHTML='';
+  el(g,'circle',{cx:cx,cy:216,r:142,fill:'none',stroke:'#9FBCCB','stroke-width':5,opacity:0.55});
   el(g,'circle',{cx:cx,cy:212,r:140,fill:paint('glass'),stroke:'#B9CBD4','stroke-width':3,
     filter:'url(#'+VXUID+'-soft)'});
+  el(g,'circle',{cx:cx,cy:212,r:133,fill:'none',stroke:'#FFFFFF','stroke-width':2.4,opacity:0.8});
+  el(g,'rect',{x:cx-52,y:330,width:104,height:20,rx:5,fill:'#FFF6D8',stroke:'#D9C9A3',
+    transform:'rotate(-3 '+cx+' 340)'});
   el(g,'circle',{cx:cx,cy:212,r:126,fill:paint('agar'),stroke:'#D9C9A3','stroke-width':1.6});
   el(g,'circle',{cx:cx,cy:212,r:126,fill:'url(#'+VXUID+'-speck)',opacity:0.5});
   var cols=document.createElementNS(NS,'g');g.appendChild(cols);
@@ -607,6 +720,10 @@ function update(){
 var queueUpdate=rafThrottle(update);
 $$('[data-seg="src"] button').forEach(function(b){b.onclick=function(){
   $$('[data-seg="src"] button').forEach(function(x){x.classList.toggle('on',x===b);});update();};});
+$('.reset').onclick=function(){
+  $$('[data-seg="src"] button').forEach(function(x,i){x.classList.toggle('on',i===0);});
+  $('.temp').value=28;$('.days').value=3;
+  $$('input[type=range]').forEach(vxPaintSlider);update();};
 $('.temp').oninput=function(){$('.tval').textContent=this.value+' ℃';queueUpdate();};
 $('.days').oninput=function(){$('.dval').textContent=this.value+' 天';queueUpdate();};
 update();
@@ -643,11 +760,21 @@ $$('.beaker').forEach(function(g,bi){
   function el(t,at){var e=document.createElementNS(NS,t);
     for(var k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e;}
   el('ellipse',{cx:cx,cy:354,rx:124,ry:9,fill:'#22323B',opacity:0.14});
+  /* 胶头滴管悬在杯口上方（两杯同一支、同一滴） */
+  el('rect',{x:cx-7,y:14,width:14,height:38,rx:4,fill:paint('glass'),stroke:'#9FBCCB','stroke-width':2});
+  el('ellipse',{cx:cx,cy:12,rx:13,ry:10,fill:paint('rubber')});
+  el('path',{d:'M'+(cx-7)+' 52 L'+cx+' 70 L'+(cx+7)+' 52 Z',fill:paint('glass'),stroke:'#9FBCCB','stroke-width':2});
+  el('rect',{x:cx-4.5,y:34,width:9,height:20,fill:paint('sphereO'),opacity:0.85});
   el('path',{d:'M'+(cx-118)+' 84 L'+(cx-104)+' 330 Q'+(cx-102)+' 348 '+(cx-84)+' 348 L'+(cx+84)
     +' 348 Q'+(cx+102)+' 348 '+(cx+104)+' 330 L'+(cx+118)+' 84',fill:paint('glass'),
     stroke:'#9FBCCB','stroke-width':3});
-  for(var tk=0;tk<5;tk++)el('line',{x1:cx+82,y1:160+tk*42,x2:cx+100,y2:160+tk*42,
+  for(var tk=0;tk<5;tk++){el('line',{x1:cx+82,y1:160+tk*42,x2:cx+100,y2:160+tk*42,
     stroke:'#9FBCCB','stroke-width':2,opacity:0.8});
+    var gt=el('text',{x:cx+76,y:165+tk*42,'text-anchor':'end','font-size':12,fill:'#7A9BA8'});
+    gt.textContent=(200-tk*50);}
+  var ml2=el('text',{x:cx+88,y:146,'font-size':12,fill:'#7A9BA8'});ml2.textContent='mL';
+  el('path',{d:'M'+(cx-118)+' 84 q-12-4-14-14 q16-2 26 6',fill:paint('glass'),
+    stroke:'#9FBCCB','stroke-width':2.6});
   var water=el('path',{d:'M'+(cx-110)+' 128 L'+(cx-100)+' 328 Q'+(cx-98)+' 342 '+(cx-84)
     +' 342 L'+(cx+84)+' 342 Q'+(cx+98)+' 342 '+(cx+100)+' 328 L'+(cx+110)+' 128 Z',
     fill:'#DCEEF7',opacity:0.9});
@@ -779,8 +906,16 @@ def vx_molecule():
                   '<button type="button" class="reset">清空</button>')
     svg = '''<svg viewBox="0 0 960 400" class="stage-svg" style="touch-action:none;">
 <rect width="960" height="400" fill="url(#molecule-sky)"/>
-<rect x="70" y="52" width="820" height="292" rx="18" fill="#FFFFFF" opacity=".55" stroke="#DCE8EE"/>
+<rect x="58" y="42" width="844" height="312" rx="22" fill="url(#molecule-plastic)" stroke="#B9CBD4" stroke-width="2.4"/>
+<rect x="70" y="52" width="820" height="292" rx="18" fill="#FFFFFF" opacity=".72" stroke="#DCE8EE"/>
 <rect x="70" y="52" width="820" height="292" rx="18" fill="url(#molecule-grid)"/>
+<rect x="70" y="52" width="820" height="292" rx="18" fill="url(#molecule-dots)"/>
+<g><circle cx="92" cy="74" r="6" fill="url(#molecule-steel)" stroke="#7E8A92"/><circle cx="868" cy="74" r="6" fill="url(#molecule-steel)" stroke="#7E8A92"/><circle cx="92" cy="322" r="6" fill="url(#molecule-steel)" stroke="#7E8A92"/><circle cx="868" cy="322" r="6" fill="url(#molecule-steel)" stroke="#7E8A92"/></g>
+<g font-size="13.5" fill="#4B6472" font-weight="600">
+<rect x="96" y="296" width="252" height="36" rx="10" fill="#FFFFFF" opacity=".9" stroke="#DCE8EE"/>
+<circle cx="118" cy="314" r="10" fill="url(#molecule-sphereH)" stroke="#8FA9B5"/><text x="134" y="319">氢 H</text>
+<circle cx="188" cy="314" r="12" fill="url(#molecule-sphereO)"/><text x="206" y="319">氧 O</text>
+<circle cx="260" cy="314" r="12" fill="url(#molecule-sphereC)"/><text x="278" y="319">碳 C</text></g>
 <g class="angle-g"></g><g class="bonds"></g><g class="atoms"></g>
 <text x="480" y="378" text-anchor="middle" font-size="14.5" fill="#93A5AE">点「添加原子」放入，拖动原子让它们靠拢相连；双击原子可移除。球的大小只区分种类，不代表真实比例。</text>
 </svg>'''
@@ -985,16 +1120,22 @@ def vx_atom():
                 '<button type="button" data-preset="1,0,1">氢</button>'
                 '<button type="button" data-preset="6,6,6">碳</button>'
                 '<button type="button" data-preset="8,8,8">氧</button>'
-                '<button type="button" data-preset="11,12,11">钠</button></span>')
+                '<button type="button" data-preset="11,12,11">钠</button></span>'
+                '<button type="button" class="reset">重置</button>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#atom-sky)"/>
 <circle cx="360" cy="196" r="196" fill="#FFFFFF" opacity=".5"/>
+<circle cx="360" cy="196" r="196" fill="url(#atom-dots)"/>
 <circle cx="360" cy="196" r="196" fill="none" stroke="#DCE8EE" stroke-width="1.6"/>
+<circle cx="360" cy="196" r="58" fill="#FDE9E2" opacity=".65"/>
+<circle cx="360" cy="196" r="58" fill="none" stroke="#F0C4B4" stroke-width="1.6" stroke-dasharray="5 5"/>
+<rect x="668" y="62" width="248" height="142" rx="16" fill="#FFFFFF" opacity=".92" stroke="#DCE8EE" stroke-width="1.8"/>
+<text x="692" y="90" font-size="14" font-weight="800" fill="#33586B">微粒图例</text>
 <g class="model"></g>
 <g font-size="15.5" fill="#4B6472">
-<circle cx="700" cy="96" r="11" fill="url(#atom-proton)" stroke="#B23A2C"/><text x="720" y="102">质子（带正电）</text>
-<circle cx="700" cy="132" r="11" fill="url(#atom-neutron)" stroke="#7E8A92"/><text x="720" y="138">中子（不带电）</text>
-<circle cx="700" cy="168" r="11" fill="url(#atom-electron)"/><text x="720" y="174" fill="#4B6472">核外电子（带负电）</text>
+<circle cx="700" cy="118" r="11" fill="url(#atom-proton)" stroke="#B23A2C"/><text x="720" y="124">质子（带正电）</text>
+<circle cx="700" cy="150" r="11" fill="url(#atom-neutron)" stroke="#7E8A92"/><text x="720" y="156">中子（不带电）</text>
+<circle cx="700" cy="182" r="11" fill="url(#atom-electron)"/><text x="720" y="188" fill="#4B6472">核外电子（带负电）</text>
 </g>
 <text x="480" y="382" text-anchor="middle" font-size="14.5" fill="#93A5AE">结构示意，未按真实比例（原子核实际极小）</text>
 </svg>'''
@@ -1074,6 +1215,9 @@ requestAnimationFrame(orbit);
 var queueAtom=rafThrottle(update);
 ['.p','.n','.e'].forEach(function(s){$(s).oninput=function(){
   $(s+'v').textContent=this.value;queueAtom();};});
+$('.reset').onclick=function(){
+  $('.p').value=8;$('.n').value=8;$('.e').value=8;
+  $$('input[type=range]').forEach(vxPaintSlider);update();};
 $$('[data-preset]').forEach(function(b){b.onclick=function(){
   var v=b.dataset.preset.split(',');
   $('.p').value=v[0];$('.n').value=v[1];$('.e').value=v[2];
@@ -1099,7 +1243,11 @@ def vx_density():
                   '<button type="button" class="reset">换一个重测</button>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#density-sky)"/>
-<rect x="0" y="348" width="960" height="52" fill="url(#density-wood)" opacity=".55"/>
+<rect x="0" y="348" width="960" height="52" fill="url(#density-bench)"/>
+<g><rect x="18" y="286" width="104" height="58" rx="8" fill="url(#density-wood)" stroke="#7A5230" stroke-width="2"/>
+<rect x="18" y="286" width="104" height="14" rx="7" fill="#8A6238"/>
+<g fill="url(#density-brass)" stroke="#9A7A2E"><circle cx="42" cy="322" r="11"/><circle cx="70" cy="322" r="9"/><circle cx="94" cy="322" r="7"/></g>
+<text x="70" y="362" text-anchor="middle" font-size="12.5" fill="#5A4630">砝码盒 · 用镊子夹取</text></g>
 <ellipse cx="300" cy="352" rx="190" ry="9" fill="#22323B" opacity=".13"/><ellipse cx="760" cy="352" rx="90" ry="8" fill="#22323B" opacity=".13"/>
 <g class="balance"></g><g class="cyl"></g>
 <text x="300" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">① 托盘天平测质量 m（左物右码）</text>
@@ -1138,6 +1286,12 @@ function draw(){
   var tilt=tiltCur;kickSpring();
   var g=$('.balance');g.innerHTML='';
   el(g,'rect',{x:150,y:330,width:300,height:16,rx:6,fill:paint('wood'),stroke:'#7A5230'});
+  [168,432].forEach(function(sx){
+    el(g,'rect',{x:sx-5,y:344,width:10,height:10,fill:paint('steel'),stroke:'#7E8A92'});
+    el(g,'ellipse',{cx:sx,cy:356,rx:14,ry:4,fill:paint('rubber')});});
+  el(g,'rect',{x:272,y:196,width:56,height:34,rx:6,fill:'#FFFDF4',stroke:'#D9C9A3'});
+  for(var pt=-2;pt<=2;pt++)el(g,'line',{x1:300+pt*11,y1:200,x2:300+pt*11,
+    y2:pt===0?214:208,stroke:'#8A7B52','stroke-width':1.6});
   el(g,'rect',{x:292,y:170,width:16,height:162,fill:paint('metal'),stroke:'#7E8A92'});
   el(g,'circle',{cx:300,cy:168,r:9,fill:paint('brass'),stroke:'#9A7A2E','stroke-width':1.6});
   var beam=el(g,'g',{transform:'rotate('+tilt+' 300 168)'});beamEl=beam;
@@ -1179,8 +1333,10 @@ function draw(){
   var c=$('.cyl');c.innerHTML='';
   var v0=50,v1=v0+(dipped?o.v*dipFrac:0);
   function yOf(v){return 340-v*2.45;}
+  el(c,'ellipse',{cx:760,cy:350,rx:66,ry:8,fill:paint('plastic'),stroke:'#B9CBD4','stroke-width':1.8});
   el(c,'path',{d:'M706 84 L706 330 Q706 346 722 346 L798 346 Q814 346 814 330 L814 84',
     fill:paint('glass'),stroke:'#9FBCCB','stroke-width':3});
+  el(c,'path',{d:'M700 84 q-10-3-12-12 q14-2 24 5',fill:paint('glass'),stroke:'#9FBCCB','stroke-width':2.4});
   el(c,'rect',{x:710,y:yOf(v1),width:100,height:340-yOf(v1),fill:paint('water'),opacity:0.88});
   el(c,'ellipse',{cx:760,cy:yOf(v1),rx:50,ry:5,fill:'#fff',opacity:0.5});
   el(c,'path',{d:'M722 104 L722 322',stroke:'#fff','stroke-width':9,opacity:0.4,'stroke-linecap':'round'});
@@ -1270,7 +1426,10 @@ def vx_icemelt():
                   '<input type="range" class="scrub" min="0" max="100" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#icemelt-sky)"/>
-<rect x="0" y="346" width="960" height="54" fill="url(#icemelt-wood)" opacity=".45"/>
+<rect x="0" y="346" width="960" height="54" fill="url(#icemelt-bench)"/>
+<rect x="402" y="56" width="508" height="302" rx="14" fill="#FFFDF6" stroke="#E8DCC2" stroke-width="2"/>
+<rect x="402" y="56" width="508" height="302" rx="14" fill="url(#icemelt-dots)"/>
+<g fill="url(#icemelt-steel)" stroke="#7E8A92"><circle cx="422" cy="76" r="5"/><circle cx="890" cy="76" r="5"/><circle cx="422" cy="338" r="5"/><circle cx="890" cy="338" r="5"/></g>
 <g class="beaker"></g><g class="chart"></g>
 <text x="180" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">碎冰 · 水浴加热</text>
 <text x="640" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">温度—时间图像</text>
@@ -1302,8 +1461,17 @@ function draw(t){
   var P=power(),T=tempAt(t,P),melt=meltAt(t,P);
   var g=$('.beaker');g.innerHTML='';
   el(g,'ellipse',{cx:180,cy:350,rx:104,ry:8,fill:'#22323B',opacity:0.13});
+  /* 铁架台立杆 + 铁圈 + 石棉网（酒精灯在网下） */
+  el(g,'rect',{x:64,y:340,width:56,height:10,rx:4,fill:paint('darkmetal')});
+  el(g,'rect',{x:88,y:104,width:7,height:240,fill:paint('steel'),stroke:'#7E8A92'});
+  el(g,'rect',{x:88,y:128,width:86,height:8,rx:4,fill:paint('darkmetal')});
+  el(g,'rect',{x:166,y:118,width:20,height:26,rx:5,fill:paint('darkmetal')});
+  el(g,'ellipse',{cx:180,cy:296,rx:86,ry:10,fill:'none',stroke:'#5A646E','stroke-width':5});
+  el(g,'rect',{x:104,y:288,width:152,height:9,rx:4,fill:'url(#'+VXUID+'-hatch)',
+    stroke:'#B9A888','stroke-width':1.4});
   el(g,'path',{d:'M96 300 L264 300 L252 344 L108 344 Z',fill:paint('terra'),
     stroke:'#9A4E33','stroke-width':2.4});
+  el(g,'rect',{x:166,y:322,width:28,height:14,rx:4,fill:paint('brass'),stroke:'#9A7A2E'});
   el(g,'ellipse',{cx:180,cy:302,rx:66,ry:10,fill:'#F5B921',
     opacity:0.16+0.14*P+0.05*Math.sin(performance.now()/90)});
   var flick=VXRM?0:0.07*Math.sin(performance.now()/83)+0.04*Math.sin(performance.now()/37);
@@ -1431,7 +1599,8 @@ def vx_contour():
                 '<input type="range" class="interval" min="50" max="200" step="50" value="100"></span>'
                 '<span class="grp"><label>东峰高度 <b class="hval">620 m</b></label>'
                 '<input type="range" class="peak" min="420" max="780" step="20" value="620"></span>'
-                '<button type="button" class="go slice">逐层水平切开看</button>')
+                '<button type="button" class="go slice">逐层水平切开看</button>'
+                '<button type="button" class="reset">重置</button>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#contour-warmbg)"/>
 <g class="topo"></g><g class="profile"></g>
@@ -1481,6 +1650,10 @@ function draw(){
   var iv=+$('.interval').value,eastH=+$('.peak').value;
   $('.ival').textContent=iv+' m';$('.hval').textContent=eastH+' m';
   var g=$('.topo');g.innerHTML='';
+  el(g,'rect',{x:50,y:54,width:520,height:312,rx:14,fill:'#FFFFFF',stroke:'#C9D8BE','stroke-width':2});
+  for(var tk3=0;tk3<=10;tk3++){
+    el(g,'line',{x1:56+tk3*50.8,y1:54,x2:56+tk3*50.8,y2:62,stroke:'#8FA97E','stroke-width':2});
+    el(g,'line',{x1:50,y1:60+tk3*30,x2:58,y2:60+tk3*30,stroke:'#8FA97E','stroke-width':2});}
   el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:'#F3F7EC',stroke:'#D5E2C8'});
   el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:paint('grasshill'),opacity:0.20});
   el(g,'ellipse',{cx:196,cy:188,rx:96,ry:82,fill:'#fff',opacity:0.30});
@@ -1539,6 +1712,12 @@ function draw(){
     +py(heightAt(x,205,eastH)).toFixed(1)+' ';
   el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:paint('hill'),opacity:0.85});
   el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:'url(#'+VXUID+'-speck)'});
+  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:'url(#'+VXUID+'-hatch)',opacity:0.5});
+  [0.42,0.68].forEach(function(fr){
+    var dd='';
+    for(var x2=60;x2<=560;x2+=10)dd+=(x2===60?'M':'L')+px(x2).toFixed(1)+' '
+      +py(heightAt(x2,205,eastH)*fr).toFixed(1)+' ';
+    el(p,'path',{d:dd,fill:'none',stroke:'#B08A62','stroke-width':1.6,opacity:0.65});});
   el(p,'path',{d:d,fill:'none',stroke:'#8A6B42','stroke-width':2.8});
   var pt=el(p,'text',{x:761,y:382,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
   pt.textContent='虚线 = 每隔一个等高距的水平切面';
@@ -1552,6 +1731,11 @@ $('.interval').oninput=function(){sliceLevel=null;
 $('.peak').oninput=function(){sliceLevel=null;
   $('.hval').textContent=this.value+' m';queueContour();};
 var sliceTimer=null;
+$('.reset').onclick=function(){
+  if(sliceTimer)clearInterval(sliceTimer);sliceTimer=null;sliceLevel=null;
+  $('.interval').value=100;$('.peak').value=620;
+  $$('input[type=range]').forEach(vxPaintSlider);draw();
+  $('.concl').innerHTML='西峰 760 m、东峰可调，两峰之间是鞍部。等高距越小，线越密、细节越多。';};
 $('.slice').onclick=function(){
   var iv=+$('.interval').value,levels=[];
   for(var lv=iv;lv<760;lv+=iv)levels.push(lv);
@@ -1585,7 +1769,12 @@ def vx_permeability():
                 '<input type="range" class="scrub" min="0" max="60" step="0.5" value="0"></span>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#permeability-sky)"/>
-<rect x="0" y="358" width="960" height="42" fill="url(#permeability-wood)" opacity=".5"/>
+<rect x="0" y="358" width="960" height="42" fill="url(#permeability-bench)"/>
+<g><circle cx="906" cy="86" r="30" fill="#FFFFFF" stroke="#9FBCCB" stroke-width="3"/>
+<rect x="896" y="44" width="20" height="12" rx="4" fill="url(#permeability-steel)" stroke="#7E8A92"/>
+<path d="M906 86 L906 66 M906 86 L920 94" stroke="#B23A2C" stroke-width="3.4" stroke-linecap="round"/>
+<g stroke="#93A5AE" stroke-width="2"><path d="M906 60 v6 M906 106 v6 M880 86 h6 M926 86 h6"/></g>
+<text x="906" y="134" text-anchor="middle" font-size="12.5" fill="#5A7482">计时 60 s</text></g>
 <g class="setups"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">三组土壤质量、压实程度、漏斗规格、水量都相同——唯一不同的是土壤质地</text>
 </svg>'''
@@ -1624,6 +1813,8 @@ var dyn=[];
     el(g,'path',{d:'M'+(cx-96)+' 66 L'+(cx+96)+' 66 L'+(cx+16)+' 168 L'+(cx+16)
       +' 216 L'+(cx-16)+' 216 L'+(cx-16)+' 168 Z',fill:paint('glass'),
       stroke:'#9FBCCB','stroke-width':2.6});
+    el(g,'ellipse',{cx:cx,cy:66,rx:96,ry:7,fill:'none',stroke:'#B9D2DC','stroke-width':3});
+    el(g,'rect',{x:cx-19,y:196,width:38,height:9,rx:4,fill:paint('plastic'),stroke:'#B9CBD4'});
     /* 土壤层（颗粒大小示意质地）+ 纹理 */
     el(g,'path',{d:'M'+(cx-78)+' 88 L'+(cx+78)+' 88 L'+(cx+22)+' 160 L'+(cx-22)+' 160 Z',
       fill:paint(s.col),opacity:0.95});
@@ -1653,8 +1844,11 @@ var dyn=[];
     el(g,'path',{d:'M'+(cx-44)+' 262 L'+(cx-44)+' 344 Q'+(cx-44)+' 356 '+(cx-32)
       +' 356 L'+(cx+32)+' 356 Q'+(cx+44)+' 356 '+(cx+44)+' 344 L'+(cx+44)+' 262',
       fill:paint('glass'),stroke:'#9FBCCB','stroke-width':2.6});
-    for(var tk=0;tk<5;tk++)el(g,'line',{x1:cx+26,y1:282+tk*16,x2:cx+42,y2:282+tk*16,
+    for(var tk=0;tk<5;tk++){el(g,'line',{x1:cx+26,y1:282+tk*16,x2:cx+42,y2:282+tk*16,
       stroke:'#9FBCCB','stroke-width':1.8});
+      if(tk%2===0){var ct=el(g,'text',{x:cx+22,y:286+tk*16,'text-anchor':'end',
+        'font-size':11,fill:'#7A9BA8'});ct.textContent=(60-tk*20);}}
+    var cml=el(g,'text',{x:cx+50,y:276,'font-size':11.5,fill:'#7A9BA8'});cml.textContent='mL';
     var water=el(g,'rect',{x:cx-40,y:352,width:80,height:0,fill:paint('water'),opacity:0.9});
     var men=el(g,'ellipse',{cx:cx,cy:352,rx:40,ry:4,fill:'#fff',opacity:0});
     el(g,'path',{d:'M'+(cx-34)+' 272 L'+(cx-34)+' 340',stroke:'#fff','stroke-width':7,
@@ -1738,12 +1932,18 @@ def vx_moisture():
                 '<button type="button" data-w="10">少量</button>'
                 '<button type="button" data-w="50">适量</button>'
                 '<button type="button" data-w="110">过量</button></span>'
-                '<button type="button" class="go run">观察一周</button>')
+                '<button type="button" class="go run">观察一周</button>'
+                '<button type="button" class="reset">重置</button>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#moisture-warmbg)"/>
 <circle cx="96" cy="66" r="26" fill="#FBE3A1"/><circle cx="96" cy="66" r="40" fill="#FBE3A1" opacity=".3"/>
 <path d="M130 92 L560 300 L430 344 L96 120Z" fill="#FBE3A1" opacity=".16"/>
-<rect x="0" y="356" width="960" height="44" fill="url(#moisture-wood)" opacity=".5"/>
+<rect x="0" y="356" width="960" height="44" fill="url(#moisture-bench)"/>
+<g><path d="M118 356 L126 306 L178 306 L186 356 Z" fill="url(#moisture-steel)" stroke="#7E8A92" stroke-width="2"/>
+<path d="M178 318 L226 292 L234 302 L188 332 Z" fill="url(#moisture-steel)" stroke="#7E8A92" stroke-width="2"/>
+<ellipse cx="232" cy="297" rx="10" ry="6" fill="#5A646E" transform="rotate(28 232 297)"/>
+<path d="M126 314 q-26 6-24 26" fill="none" stroke="#7E8A92" stroke-width="5"/>
+<text x="152" y="378" text-anchor="middle" font-size="12.5" fill="#5A4630">量杯定量浇水</text></g>
 <g class="pots"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">同种同龄幼苗、土壤光照温度相同——唯一不同的是浇水量（图中为一周后）</text>
 </svg>'''
@@ -1825,8 +2025,17 @@ function draw(){
       +(pr[0]<0?180-ang:-ang)+') scale('+(0.75+0.45*g)+')');
   });
   el(p,'circle',{cx:cx+lean,cy:topY-4,r:9,fill:leafCol});
+  /* 株高标尺（盆边直尺） */
+  el(p,'rect',{x:cx+148,y:soilY-176,width:16,height:190,rx:3,fill:'#FFF6D8',stroke:'#D9C9A3'});
+  for(var rk=0;rk<=9;rk++){
+    el(p,'line',{x1:cx+148,y1:soilY-14-rk*18,x2:cx+(rk%5===0?162:157),
+      y2:soilY-14-rk*18,stroke:'#8A7B52','stroke-width':1.5});
+    if(rk%5===0){var rt=el(p,'text',{x:cx+170,y:soilY-10-rk*18,'font-size':11.5,fill:'#8A7B52'});
+      rt.textContent=(rk*2)+' cm';}}
   /* 右侧仪表：水—气平衡 */
   var bx=640;
+  el(p,'rect',{x:bx-22,y:66,width:356,height:258,rx:16,fill:'#FFFFFF',opacity:0.92,
+    stroke:'#DCE8EE','stroke-width':1.8});
   var bt=el(p,'text',{x:bx+110,y:96,'text-anchor':'middle','font-size':16,
     'font-weight':700,fill:'#4B6472'});
   bt.textContent='土壤空隙里：水与空气';
@@ -1859,6 +2068,11 @@ $('.water').oninput=function(){day=7;
 $$('[data-w]').forEach(function(b){b.onclick=function(){
   $('.water').value=b.dataset.w;vxPaintSlider($('.water'));
   $('.wval').textContent=b.dataset.w+' mL';day=7;setWater(+b.dataset.w);};});
+$('.reset').onclick=function(){
+  if(dayAnim)dayAnim.cancel();
+  $('.water').value=50;vxPaintSlider($('.water'));
+  $('.wval').textContent='50 mL';day=7;setWater(50);
+  $('.concl').innerHTML='水越多长得越好吗？拖动浇水量，再点「观察一周」。';};
 $('.run').onclick=function(){
   if(dayAnim)dayAnim.cancel();
   dispW=+$('.water').value;day=0;draw();
@@ -1886,7 +2100,10 @@ def vx_erosion():
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#erosion-sky)"/>
 <ellipse cx="150" cy="52" rx="86" ry="24" fill="#DCE8EE"/><ellipse cx="480" cy="40" rx="110" ry="27" fill="#DCE8EE"/><ellipse cx="810" cy="52" rx="86" ry="24" fill="#DCE8EE"/>
-<rect x="0" y="358" width="960" height="42" fill="url(#erosion-wood)" opacity=".5"/>
+<rect x="0" y="358" width="960" height="42" fill="url(#erosion-bench)"/>
+<g><rect x="86" y="86" width="788" height="12" rx="6" fill="url(#erosion-steel)" stroke="#7E8A92"/>
+<g fill="#5A646E"><circle cx="150" cy="104" r="4"/><circle cx="250" cy="104" r="4"/><circle cx="350" cy="104" r="4"/><circle cx="480" cy="104" r="4"/><circle cx="610" cy="104" r="4"/><circle cx="710" cy="104" r="4"/><circle cx="810" cy="104" r="4"/></g>
+<text x="480" y="80" text-anchor="middle" font-size="13" fill="#5A7482">洒水横杆（两盘同高、同量）</text></g>
 <g class="trays"></g><g class="rain-g"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">两盘坡度、土量、雨量、洒水高度都相同——唯一不同的是有没有植被覆盖</text>
 </svg>'''
@@ -1966,6 +2183,13 @@ function draw(){
     cupWaters.push(cupWater);
     var sed=el(g,'rect',{x:x1+12,y:352,width:60,height:0,fill:paint('soil'),opacity:0.95});
     sedRects.push(sed);
+    for(var ck=0;ck<4;ck++)el(g,'line',{x1:x1+58,y1:300+ck*16,x2:x1+74,y2:300+ck*16,
+      stroke:'#9FBCCB','stroke-width':1.7});
+    /* 坡度量角器 */
+    el(g,'path',{d:'M'+(x0-2)+' '+(y0+44)+' A44 44 0 0 1 '+(x0+30)+' '+(y0+12),
+      fill:'none',stroke:'#B97213','stroke-width':2.2,'stroke-dasharray':'4 3'});
+    var angT=el(g,'text',{x:x0+16,y:y0+40,'font-size':13,'font-weight':700,fill:'#B97213'});
+    angT.textContent=slope+'°';
     var wt=el(g,'text',{x:x1+42,y:376,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
     wt.textContent='收集杯';
   });
@@ -2060,10 +2284,11 @@ def vx_nameplate():
                   '<input type="range" class="fill" min="0" max="50" step="5" value="15"></span>'
                   '<button type="button" class="go run">切片并打印</button>'
                   '<span class="grp"><label>打印进度</label>'
-                  '<input type="range" class="scrub" min="0" max="100" step="0.5" value="0"></span>')
+                  '<input type="range" class="scrub" min="0" max="100" step="0.5" value="0"></span>'
+                  '<button type="button" class="reset">重置</button>')
     svg = '''<svg viewBox="0 0 960 400">
 <rect width="960" height="400" fill="url(#nameplate-sky)"/>
-<rect x="0" y="348" width="960" height="52" fill="url(#nameplate-wood)" opacity=".45"/>
+<rect x="0" y="348" width="960" height="52" fill="url(#nameplate-bench)"/>
 <g class="printer"></g>
 <text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">姓名牌 60 mm × 20 mm × 4 mm · PLA 耗材 · 浮雕文字壁厚不小于 1.2 mm</text>
 </svg>'''
@@ -2106,6 +2331,12 @@ function buildScene(est,name){
   var spoolLab=el(g,'text',{x:84,y:166,'text-anchor':'middle','font-size':13,fill:'#4B6472'});
   spoolLab.textContent='PLA 料盘';
   dyn.filament=el(g,'path',{d:'',fill:'none',stroke:'#2A9DB8','stroke-width':3,opacity:0.85});
+  /* 机身围框 + 热床网格 */
+  el(g,'rect',{x:138,y:44,width:684,height:302,rx:16,fill:'none',
+    stroke:paint('darkmetal'),'stroke-width':7,opacity:0.9});
+  el(g,'rect',{x:190,y:318,width:580,height:14,rx:4,fill:paint('screen')});
+  for(var bg3=0;bg3<12;bg3++)el(g,'line',{x1:214+bg3*48,y1:318,x2:214+bg3*48,y2:332,
+    stroke:'#3E5A6B','stroke-width':2});
   /* 机架：立柱、横梁、丝杆、底座 */
   el(g,'rect',{x:150,y:70,width:16,height:262,fill:paint('darkmetal')});
   el(g,'rect',{x:794,y:70,width:16,height:262,fill:paint('darkmetal')});
@@ -2119,7 +2350,9 @@ function buildScene(est,name){
   el(g,'rect',{x:120,y:330,width:720,height:16,rx:5,fill:paint('darkmetal')});
   el(g,'rect',{x:120,y:330,width:720,height:16,fill:'url(#'+VXUID+'-grid)'});
   /* 控制屏 */
-  el(g,'rect',{x:826,y:238,width:104,height:66,rx:9,fill:'#22323B'});
+  el(g,'rect',{x:822,y:234,width:112,height:74,rx:11,fill:paint('rubber')});
+  el(g,'rect',{x:826,y:238,width:104,height:66,rx:9,fill:paint('screen')});
+  el(g,'circle',{cx:878,cy:318,r:9,fill:paint('steel'),stroke:'#7E8A92'});
   dyn.screen=el(g,'text',{x:878,y:268,'text-anchor':'middle','font-size':19,
     'font-weight':800,fill:'#7FE3F2','font-variant-numeric':'tabular-nums'});
   dyn.screen.textContent='0%';
@@ -2213,6 +2446,12 @@ $('.scrub').oninput=function(){
       +'层高越小表面越细腻但耗时越长；填充率越高越结实但更费料费时——工程要在'
       +'<b>质量、时间、成本</b>之间权衡（估算为模型示意）。';}
 };
+$('.reset').onclick=function(){
+  if(printAnim)printAnim.cancel();printing=false;
+  $('.name').value='小明';$('.fill').value=15;
+  $$('[data-seg="layer"] button').forEach(function(x,i){x.classList.toggle('on',i===1);});
+  $$('input[type=range]').forEach(vxPaintSlider);draw(0);
+  $('.concl').innerHTML='改一改层高和填充率，看看「质量—时间—用料」怎样互相牵制。';};
 var queuePlate=rafThrottle(function(){draw(0);});
 $('.fill').oninput=function(){$('.fval').textContent=this.value+'%';queuePlate();};
 $('.name').oninput=queuePlate;

@@ -3,7 +3,7 @@
 
 每张封面 = 一张实拍照片，经裁切（3:2 焦点构图）、调色（饱和/对比/锐化）、
 科学蓝-纸面风格叠层（底部青蓝渐变、暗角；不画内框/章色标，避免 object-fit:cover 裁切残影）后，
-以 2400x1600 超采样渲染再降采样到 1200x800，JPEG quality=92 输出。
+以 2400x1600 超采样渲染再降采样到 1200x800，JPEG quality=94 输出。
 封面本身无文字；出处与授权见下表（CC BY / CC BY-SA 要求署名并注明改动，
 改动即上述裁切/调色/叠层；BY-SA 封面再分发须沿用相同或兼容许可）。
 
@@ -35,7 +35,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), 'assets', 'covers')
 CACHE = os.path.join(HERE, 'cover_src')
-W, H = 1200, 800          # 输出尺寸
+W, H = 1600, 1067          # 输出尺寸
 SS = 2                    # 超采样倍率（2400x1600 渲染后降采样，边缘更干净）
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = {'User-Agent': 'lishi-science7b-cover-tool/1.0 (educational courseware)'}
@@ -151,7 +151,7 @@ def make(ch, force=False):
     img = style(img, accent).resize((W, H), Image.LANCZOS)
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, key + '.jpg')
-    img.save(path, quality=92, subsampling=1, optimize=True, progressive=True)
+    img.save(path, quality=94, subsampling=1, optimize=True, progressive=True)
     print(f'OK {path} {img.width}x{img.height} {os.path.getsize(path)} bytes'
           f'  <- {title} / {author} / {lic}（裁切+调色+叠层）')
     return path

@@ -227,3 +227,144 @@ def caption(x, y, t, fs=12, anchor='middle'):
     """图注小字（灰、居中默认）。"""
     return txt(x, y, t, fs=fs, fill=GRAY, anchor=anchor)
 
+
+
+# ---------------------------------------------------------------------------
+# 写实基座增量（2026-12-16 追加，与 common.py fig_* 同风格）：
+# 颜色混合 / 文字度量 / 球体 / 地面影 / 折线引线 / 分阶段动画 / data-part 组。
+# 既有 API 不变；动画类名带调用方传入的 uid 前缀，避免同页多图冲突。
+# ---------------------------------------------------------------------------
+
+def esc_text(t):
+    return (str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+            .replace('"', '&quot;'))
+
+
+def mix_color(c1, c2, t):
+    """两色混合，t=0 取 c1，t=1 取 c2。"""
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return '#%02X%02X%02X' % tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def light_color(c, t=0.55):
+    return mix_color(c, '#FFFFFF', t)
+
+
+def dark_color(c, t=0.35):
+    return mix_color(c, '#122A36', t)
+
+
+def text_width(t, fs):
+    """估算字宽：CJK 约 1em/字，其余约 0.58em。"""
+    return sum(fs if ord(c) > 0x2E7F else fs * 0.58 for c in str(t))
+
+
+def fit_font(t, max_w, fs, floor=12):
+    est = text_width(t, fs)
+    return fs if est <= max_w else max(floor, round(fs * max_w / est, 1))
+
+
+def wrap_text(t, max_w, fs):
+    """按估算字宽折行，避免标注溢出/重叠。"""
+    lines, cur, cur_w = [], '', 0.0
+    for c in str(t):
+        cw = fs if ord(c) > 0x2E7F else fs * 0.58
+        if cur and cur_w + cw > max_w:
+            lines.append(cur)
+            cur, cur_w = c, cw
+        else:
+            cur += c
+            cur_w += cw
+    if cur:
+        lines.append(cur)
+    return lines or ['']
+
+
+def ball_gradient(gid, color):
+    """球体径向渐变（高光在左上），配合 sphere() 用。"""
+    return radial_gradient(gid, [(0, light_color(color, .72)), (.55, light_color(color, .18)),
+                                 (1, dark_color(color, .22))], cx=.35, cy=.3, r=.82)
+
+
+def sphere(cx, cy, r, grad_id, stroke, label='', fs=13):
+    """带高光的立体球，grad_id 为 ball_gradient 的 id。"""
+    o = [f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#{grad_id})" '
+         f'stroke="{stroke}" stroke-width="1.3"/>',
+         f'<ellipse cx="{cx - r * .36:.1f}" cy="{cy - r * .42:.1f}" rx="{r * .34:.1f}" '
+         f'ry="{r * .19:.1f}" fill="#FFFFFF" opacity=".6" '
+         f'transform="rotate(-28 {cx - r * .36:.1f} {cy - r * .42:.1f})"/>']
+    if label:
+        o.append(txt(cx, cy + fs * 0.36, label, fs=fs, fill='#FFFFFF', weight=800))
+    return ''.join(o)
+
+
+def ground_shadow(cx, cy, rx, op=0.13):
+    return (f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{rx * .16:.1f}" '
+            f'fill="#122A36" opacity="{op}"/>')
+
+
+def elbow_leader(x1, y1, x2, y2, color=GRAY):
+    """折线引线（水平-竖直-水平），端点圆点；比斜线更不易压字。"""
+    mx = (x1 + x2) / 2
+    return (f'<path d="M{x1:.1f} {y1:.1f} H{mx:.1f} V{y2:.1f} H{x2:.1f}" fill="none" '
+            f'stroke="{color}" stroke-width="1.4"/>'
+            f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="3.4" fill="{color}" '
+            f'stroke="#FFFFFF" stroke-width="1.4"/>')
+
+
+def label_pill(cx, cy, t, color=TEAL, fs=13.5, fill='#FFFFFF'):
+    """白底胶囊标签，压在图形上也不与底纹打架。"""
+    w = text_width(t, fs) + 24
+    return (f'<rect x="{cx - w / 2:.1f}" y="{cy - 14:.1f}" width="{w:.1f}" height="28" '
+            f'rx="14" fill="{fill}" stroke="{color}" stroke-width="1.3"/>'
+            + txt(cx, cy + fs * 0.36, esc_text(t), fs=fs, fill=color, weight=700))
+
+
+def glass_panel(x, y, w, h, color=TEAL, r=16):
+    """玻璃容器/面板：浅色内腔 + 左侧高光条 + 顶部边框（需 fx_defs 阴影在场更佳）。"""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="#FDFEFE" '
+            f'stroke="{light_color(color, .4)}" stroke-width="2.2" filter="url(#fb-shadow)"/>'
+            f'<rect x="{x + 10}" y="{y + 10}" width="{w - 20}" height="{h - 20}" rx="{max(r - 5, 4)}" '
+            f'fill="{light_color(color, .94)}" opacity=".65"/>'
+            f'<path d="M{x + 22} {y + 16} q 10 {h * .42:.0f} 2 {h - 32}" fill="none" '
+            f'stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".55"/>')
+
+
+def stage_style(uid):
+    """分阶段动画样式：.{uid}-in 入场 / -pop 弹出 / -flow 虚线流 / -draw 描绘 /
+    -grow 横向生长 / -bob 浮动 / -pulse 脉冲；元素上加 style="animation-delay:..s" 排阶段。
+    只动 transform/opacity/dashoffset，并尊重 prefers-reduced-motion。"""
+    css = (
+        '.U-in{animation:U-in .65s var(--ease-out,ease-out) both}'
+        '.U-pop{transform-box:fill-box;transform-origin:center;animation:U-pop .55s var(--ease-spring,ease-out) both}'
+        '.U-flow{stroke-dasharray:7 6;animation:U-flow var(--dur-flow,1s) linear infinite}'
+        '.U-draw{stroke-dasharray:100;animation:U-draw .9s var(--ease-out,ease-out) both}'
+        '.U-grow{transform-box:fill-box;transform-origin:left center;animation:U-grow .9s var(--ease-out,ease-out) both}'
+        '.U-bob{animation:U-bob 3.2s var(--ease-in-out,ease-in-out) infinite alternate}'
+        '.U-pulse{transform-box:fill-box;transform-origin:center;animation:U-pulse 2.4s var(--ease-in-out,ease-in-out) infinite}'
+        '@keyframes U-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'
+        '@keyframes U-pop{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}'
+        '@keyframes U-flow{to{stroke-dashoffset:-13}}'
+        '@keyframes U-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}'
+        '@keyframes U-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}'
+        '@keyframes U-bob{from{transform:translateY(-2.5px)}to{transform:translateY(2.5px)}}'
+        '@keyframes U-pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.14);opacity:1}}'
+        '@media (prefers-reduced-motion:reduce){[class*="U-"]{animation:none!important}}'
+    ).replace('U-', uid + '-')
+    return f'<style>{css}</style>'
+
+
+def part_group(name, inner, cls='', delay=None):
+    """data-part 中文组：与右侧 step-card 的 key 子串匹配高亮；组间勿嵌套。"""
+    st = f' style="animation-delay:{delay:.2f}s"' if delay is not None else ''
+    cl = f' class="{cls}"' if cls else ''
+    return f'<g data-part="{esc_text(name)}"{cl}{st}>{inner}</g>'
+
+
+def flow_arrow(x1, y1, x2, y2, uid, color=TEAL, w=3):
+    """虚线流动箭头 + 沿线旅行点（需 defs(color) 提供 marker、stage_style(uid) 提供动画）。"""
+    return (f'<path class="{uid}-flow" d="M{x1} {y1} L{x2} {y2}" fill="none" stroke="{color}" '
+            f'stroke-width="{w}" marker-end="url(#ah-{color.strip("#")})"/>'
+            f'<circle r="4" fill="{color}"><animateMotion dur="1.6s" repeatCount="indefinite" '
+            f'path="M{x1} {y1} L{x2} {y2}"/></circle>')
