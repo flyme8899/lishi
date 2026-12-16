@@ -65,6 +65,11 @@ h1 em{font-style:normal;color:#FFE1A8;}
 .chapter.wide{grid-column:1/-1;}
 .thumb{position:relative;flex:none;display:block;}
 .thumb img{width:100%;height:196px;object-fit:cover;object-position:center 42%;display:block;}
+/* 安全取景：宽幅主体（天平双盘/打印机）完整入画，模糊同图垫底，主体靠右避开左上徽章 */
+.thumb.safe{height:196px;overflow:hidden;background:#E9E2D2;}
+.thumb.safe img{position:absolute;inset:0;height:100%;}
+.thumb.safe img.thumb-bg{object-fit:cover;filter:blur(22px) brightness(.94);transform:scale(1.15);}
+.thumb.safe img.thumb-fg{object-fit:contain;object-position:right center;}
 .thumb::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,transparent 55%,rgba(18,38,58,.38));}
 .badge{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
@@ -133,6 +138,7 @@ h1 em{font-style:normal;color:#FFE1A8;}
   .hero-acts .btn{flex:1 1 100%;min-height:50px;}
   .chapters{grid-template-columns:1fr;gap:16px;margin-top:18px;}
   .thumb img{height:176px;}
+  .thumb.safe{height:176px;}
   .body{padding:18px 20px 20px;}
   .btn-unit{width:100%;justify-content:center;min-height:48px;}
   .lessons a{min-height:54px;padding:9px 8px;}
