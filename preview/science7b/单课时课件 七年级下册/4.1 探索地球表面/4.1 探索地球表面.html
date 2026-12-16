@@ -5,7 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4.1 探索地球表面</title>
 <style>
+/* ===== 共享动画设计系统（令牌）=====
+   缓动/时长/阴影/渐变/标签色只在此定义，各页与内嵌 SVG 图形共用；
+   动画只动 transform/opacity（虚线流为 stroke-dashoffset），不触发布局。 */
+:root{
+  --teal:#0E6E7E; --teal2:#16909F; --ink:#122A36; --mut:#4B6472;
+  --faint:#8397A1; --line:#DCE8EE; --line-soft:#E1EDF1;
+  --label-ink:#6E8794; --caption-ink:#7C929E;
+  --label-bg:#F1F8FA; --label-border:#DCE8EE;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.35,.64,1);
+  --dur-fast:140ms; --dur:220ms; --dur-slow:440ms; --dur-flow:1s;
+  --shadow-card:0 1px 2px rgba(18,42,54,.04),0 8px 24px rgba(18,42,54,.06);
+  --shadow-fig:0 1px 2px rgba(18,42,54,.05),0 14px 36px rgba(14,110,126,.10),
+               inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-hover:0 2px 4px rgba(18,42,54,.05),0 16px 40px rgba(14,110,126,.13),
+                 inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-pop:0 8px 24px rgba(18,42,54,.14);
+  --grad-card:linear-gradient(180deg,#FFFFFF 0%,#FBFDFE 100%);
+  --grad-fig:radial-gradient(circle at 88% 0%,rgba(22,144,159,.07),transparent 46%),
+             linear-gradient(180deg,#FFFFFF 0%,#F8FCFD 100%);
+  --grad-teal:linear-gradient(140deg,var(--teal),var(--teal2));
+  --grad-label:linear-gradient(180deg,#FFFFFF,var(--label-bg));
+  --ring:0 0 0 3px rgba(22,144,159,.30);
+}
 *{box-sizing:border-box;}
+/* 焦点：键盘可见、鼠标不打扰；outline 不占布局 */
+button,input,[tabindex]{-webkit-tap-highlight-color:transparent;}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--teal2);outline-offset:2px;box-shadow:var(--ring);}
+button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none;}
+/* 离屏/切后台暂停（JS 给 .anim-off；未激活页本身 display:none） */
+.anim-off *,body.anim-off *,.page:not(.on) *{animation-play-state:paused!important;}
+/* 悬停/聚焦图内暂停，便于读标注（触屏无 hover，不受影响） */
+@media (hover:hover) and (pointer:fine){
+  .figbox:hover svg *,.figbox:focus-within svg *{animation-play-state:paused!important;}
+}
 html,body{margin:0;height:100%;overflow:hidden;background:#0A1A21;}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#122A36;-webkit-font-smoothing:antialiased;}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
@@ -18,22 +54,36 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;c
 .nav{position:absolute;left:0;right:0;top:0;height:76px;padding:0 44px;display:flex;align-items:center;gap:26px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-bottom:1px solid #DCE8EE;z-index:20;}
 .brand{display:flex;align-items:center;gap:12px;min-width:330px;}
-.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#0E6E7E,#16909F);
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--grad-teal);
+  box-shadow:0 6px 16px rgba(14,110,126,.28),inset 0 1px 0 rgba(255,255,255,.35);
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;}
 .brand b{display:block;font-size:16.5px;letter-spacing:.4px;}
-.brand small{display:block;font-size:11.5px;color:#8397A1;letter-spacing:1.4px;margin-top:2px;}
+.brand small{display:block;font-size:11.5px;color:var(--faint);letter-spacing:1.4px;margin-top:2px;}
 .tabs{display:flex;gap:5px;flex:1;overflow-x:auto;scrollbar-width:none;}
 .tabs::-webkit-scrollbar{display:none;}
-.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:#4B6472;cursor:pointer;white-space:nowrap;flex:none;}
+.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;flex:none;
+  transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
 .tabs button:hover{background:#EAF4F7;}
-.tabs button.on{background:#0E6E7E;color:#fff;font-weight:600;}
+.tabs button:active{transform:scale(.96);}
+.tabs button.on{background:var(--grad-teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .pager{display:flex;align-items:center;gap:8px;}
-.pager button{border:1px solid #DCE8EE;background:#fff;border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:#4B6472;font-size:15px;}
-.pager button:hover{border-color:#16909F;color:#0E6E7E;}
-.pager #pager{font-size:13px;color:#8397A1;letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.pager button{border:1px solid var(--line);background:var(--grad-card);border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:var(--mut);font-size:15px;
+  transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
+.pager button:hover{border-color:var(--teal2);color:var(--teal);}
+.pager button:active{transform:scale(.94);}
+.pager #pager{font-size:13px;color:var(--faint);letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
 main{position:absolute;inset:76px 0 0 0;}
 .page{position:absolute;inset:0;padding:34px 54px 26px;display:none;flex-direction:column;}
 .page.on{display:flex;}
+/* 入场：仅 transform/opacity，backwards 填充以免压住后续 hover 位移 */
+@keyframes rise-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.page.on .phead,.page.on .cover>div{animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .cards>.card,.page.on .cards>.tip,.page.on .steps li,.page.on .quiz>.q{
+  animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .figbox{animation:rise-in var(--dur-slow) var(--ease-out) 70ms backwards;}
+.page.on .cards>:nth-child(2),.page.on .steps li:nth-child(2),.page.on .quiz>.q:nth-child(2){animation-delay:45ms;}
+.page.on .cards>:nth-child(3),.page.on .steps li:nth-child(3),.page.on .quiz>.q:nth-child(3){animation-delay:90ms;}
+.page.on .cards>:nth-child(n+4),.page.on .steps li:nth-child(n+4),.page.on .quiz>.q:nth-child(n+4){animation-delay:135ms;}
 .phead{flex:none;margin-bottom:18px;}
 .kick{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;color:#16909F;font-weight:600;}
 .kick i{display:block;width:30px;height:2px;background:#16909F;}
@@ -43,33 +93,42 @@ main{position:absolute;inset:76px 0 0 0;}
 .pbody.wide{grid-template-columns:1fr;}
 .cards{display:flex;flex-direction:column;gap:14px;min-height:0;}
 .cards .tip{margin-top:auto;}
-.card.task{background:#F4FAFC;border-style:dashed;border-color:#BFDCE6;}
-.card.task h3 em{color:#0E6E7E;background:#DDF0F4;}
-.card{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
+.card.task{background:linear-gradient(180deg,#F7FCFD,#F0F8FA);border-style:dashed;border-color:#BFDCE6;}
+.card.task h3 em{color:var(--teal);background:#DDF0F4;}
+.card{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-card);}
 .card:only-of-type{flex:0 0 auto;}
 .card h3{margin:0 0 7px;font-size:20.5px;display:flex;align-items:center;gap:9px;}
-.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:#16909F;background:#E4F3F6;border-radius:6px;padding:3px 7px;font-weight:600;}
+.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--teal2);background:var(--grad-label);border:1px solid var(--label-border);border-radius:6px;padding:2px 7px;font-weight:600;}
 .card p{margin:0;font-size:16px;line-height:1.78;color:#3A5563;}
 .card p b{color:#0E6E7E;}
 .card.amber h3 em{color:#B97213;background:#FCF1DC;}
 .card.blue h3 em{color:#2A6BA8;background:#E7F0F9;}
 .card.green h3 em{color:#2C8355;background:#E3F2EA;}
-.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;}
+.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;box-shadow:var(--shadow-card);}
 .tip b{color:#B97213;letter-spacing:1px;margin-right:6px;}
-.figbox{background:#fff;border:1px solid #E1EDF1;border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.figbox .fig-title{font-size:14px;color:#8397A1;letter-spacing:1.6px;margin-bottom:6px;}
+.figbox{background:var(--grad-fig);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:var(--shadow-fig);
+  transition:box-shadow var(--dur) var(--ease-out);}
+@media (hover:hover) and (pointer:fine){.figbox:hover{box-shadow:var(--shadow-hover);}}
+.figbox .fig-title{font-size:14px;font-weight:600;color:var(--label-ink);letter-spacing:1.6px;margin-bottom:6px;}
+.figbox .fig-title:before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;
+  background:var(--grad-teal);vertical-align:middle;margin-right:9px;}
 .figbox svg{width:100%;flex:1;min-height:0;}
-.cap{margin-top:8px;font-size:13.5px;color:#8397A1;line-height:1.6;border-top:1px dashed #E1EDF1;padding-top:8px;}
+/* 图注/注记/图例共用同一标签色阶，避免各页深浅不一 */
+.cap{margin-top:8px;font-size:13.5px;color:var(--caption-ink);line-height:1.6;border-top:1px dashed var(--line-soft);padding-top:8px;}
+.cap b,.capnote b{color:var(--teal);font-weight:600;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-.chips .chip{border:1px solid #DCE8EE;background:#FBFDFE;color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:.18s;}
-.chips .chip:hover{border-color:#16909F;color:#0E6E7E;}
-.chips .chip.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.sp{transition:.22s;}
+.chips .chip{border:1px solid var(--line);background:var(--grad-label);color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.chips .chip:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.chips .chip:active{transform:scale(.96);}
+.chips .chip.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
+.sp{transition:filter var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out);}
 .sp.hl{filter:drop-shadow(0 0 7px rgba(224,106,38,.85));}
-.capnote{font-size:12.5px;color:#93A5AE;margin-top:6px;}
+.capnote{font-size:12.5px;color:var(--caption-ink);line-height:1.6;margin-top:6px;}
 .kps{flex:none;margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(90deg,#FDF6E6,#FBFDFE 60%);
-  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;}
-.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:#FCF1DC;border-radius:6px;padding:4px 8px;}
+  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-card);}
+.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:linear-gradient(180deg,#FFF8E8,#FCF1DC);border:1px solid #F0E2C2;border-radius:6px;padding:3px 8px;}
 .kps ul{margin:0;padding:0;list-style:none;display:flex;gap:30px;flex-wrap:wrap;}
 .kps li{font-size:15.5px;color:#5A4630;line-height:1.7;position:relative;padding-left:14px;}
 .kps li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#D9A24A;}
@@ -81,56 +140,81 @@ body.hide-kp .kps{display:none;}
 .cover h1 span{color:#0E6E7E;}
 .cover .sub{margin:18px 0 0;font-size:18px;line-height:1.9;color:#4B6472;max-width:880px;}
 .stats{display:flex;gap:16px;margin-top:34px;}
-.stat{background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:14px 20px;min-width:150px;}
-.stat b{display:block;font-size:30px;color:#0E6E7E;font-weight:800;line-height:1.1;}
-.stat span{font-size:13px;color:#8397A1;letter-spacing:.6px;}
-.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid #DCE8EE;background:#fff;
-  box-shadow:0 24px 60px rgba(14,110,126,.14);}
+.stat{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:14px 20px;min-width:150px;box-shadow:var(--shadow-card);}
+.stat b{display:block;font-size:30px;color:var(--teal);font-weight:800;line-height:1.1;}
+.stat span{font-size:13px;color:var(--faint);letter-spacing:.6px;}
+.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff;
+  box-shadow:0 24px 60px rgba(14,110,126,.16),inset 0 1px 0 rgba(255,255,255,.9);}
 .cover .art img{width:100%;height:100%;object-fit:cover;display:block;}
-.cover .art .tag{position:absolute;left:18px;bottom:18px;background:rgba(8,28,36,.72);color:#fff;font-size:13px;letter-spacing:2px;padding:7px 12px;border-radius:8px;}
+.cover .art .tag{position:absolute;left:18px;bottom:18px;background:linear-gradient(180deg,rgba(10,36,46,.78),rgba(8,28,36,.72));
+  border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-pop);color:#fff;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:8px;}
 /* 3D */
 .viewer{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;
-  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
+  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(220,232,238,.7);}
 .viewer canvas{display:block;width:100%;height:100%;}
-.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--label-ink);
+  background:rgba(255,255,255,.86);border:1px solid var(--label-border);padding:3px 8px;border-radius:6px;}
 
-.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
-  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
-  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,252,253,.92));
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:var(--shadow-pop);font-size:13px;color:#3A5563;}
 .viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
-.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 12px;font-size:13px;cursor:pointer;}
-.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:var(--grad-label);color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.viewer .vpanel button:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.viewer .vpanel button:active{transform:scale(.96);}
+.viewer .vpanel button.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
 .viewer .vpanel .stat{font-size:13px;line-height:1.55;}
 .viewer .vpanel .stat b{color:#0E6E7E;}
 .viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+.legend span{font-size:12.5px;color:var(--mut);background:var(--grad-label);border:1px solid var(--label-border);border-radius:20px;padding:3px 10px;}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55);}
 /* 评价页 */
 .steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s;}
-.steps li{display:flex;gap:14px;background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:#0E6E7E;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.steps li{display:flex;gap:14px;background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-card);}
+.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad-teal);box-shadow:0 4px 10px rgba(14,110,126,.25);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
 .steps li b{display:block;font-size:17px;margin-bottom:4px;}
 .steps li em{font-style:normal;font-size:14.5px;line-height:1.7;color:#4B6472;}
 .objs{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .objs li{font-size:16px;color:#3A5563;display:flex;gap:10px;align-items:flex-start;line-height:1.6;}
 .objs li i{flex:none;width:18px;height:18px;border-radius:50%;background:#E4F3F6;border:1px solid #16909F;margin-top:3px;position:relative;}
-.objs li i:after{content:;position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid #16909F;border-top:0;border-left:0;transform:rotate(42deg);}
+.objs li i:after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid var(--teal2);border-top:0;border-left:0;transform:rotate(42deg);}
 .quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;}
-.q{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.q{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-card);}
 .q h4{margin:0;font-size:17px;line-height:1.7;}
 .q .opts{display:flex;flex-direction:column;gap:8px;}
-.q .opts button{text-align:left;border:1px solid #DCE8EE;background:#FBFDFE;border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;}
-.q .opts button:hover{border-color:#16909F;}
+.q .opts button{text-align:left;border:1px solid var(--line);background:var(--grad-label);border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;
+  transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);}
+.q .opts button:hover{border-color:var(--teal2);transform:translateX(2px);}
+.q .opts button:active{transform:scale(.99);}
 .q .opts button.ok{border-color:#2C8355;background:#E3F2EA;color:#1E6B43;font-weight:600;}
 .q .opts button.no{border-color:#B23A2C;background:#FBE7E3;color:#8E2E22;}
-.q .ans{margin-top:6px;font-size:13.5px;color:#8397A1;line-height:1.65;min-height:20px;}
-.q .ans b{color:#0E6E7E;}
-#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(10,32,40,.9);color:#fff;
-  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;}
+.q .ans{margin-top:6px;font-size:13.5px;color:var(--caption-ink);line-height:1.65;min-height:20px;}
+.q .ans b{color:var(--teal);}
+#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:linear-gradient(180deg,rgba(13,42,52,.94),rgba(10,32,40,.92));
+  border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow-pop);color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;z-index:50;
+  transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-spring);}
 #toast.on{opacity:1;transform:translate(-50%,0);}
+/* 减少动态：全局兜底（覆盖各章内嵌 SVG 动画与入场/过渡），内容仍完整静态呈现 */
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  /* SVG 动画不设 none：缩短时长可保留 forwards 填充的最终可见状态 */
+  .page.on .phead,.page.on .cover>div,.page.on .cards>.card,.page.on .cards>.tip,
+  .page.on .figbox,.page.on .steps li,.page.on .quiz>.q{animation:none!important;}
+  .tabs button:active,.pager button:active,.chips .chip:hover,.chips .chip:active,
+  .viewer .vpanel button:hover,.viewer .vpanel button:active,
+  .q .opts button:hover,.q .opts button:active{transform:none;}
+  #toast{transform:translate(-50%,0);}
+}
 </style>
 </head>
 <body>
@@ -183,24 +267,56 @@ body.hide-kp .kps{display:none;}
 .vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
 .vx-ctl .grp{display:flex;align-items:center;gap:6px;}
 .vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
-.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
-.vx button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;}
-.vx button:hover{border-color:#16909F;color:#0E6E7E;}
-.vx button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.vx button.go{background:#B97213;border-color:#B97213;color:#fff;font-weight:700;}
-.vx button:disabled{opacity:.45;cursor:default;}
-.vx input[type=range]{accent-color:#0E6E7E;width:150px;}
-.vx input[type=text]{border:1px solid #C8DCE4;border-radius:8px;padding:5px 10px;
-  font-size:15px;width:110px;font-family:inherit;color:#22323B;}
+.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;background:#E7F3F5;
+  border-radius:8px;padding:1px 7px;transition:background .18s ease;}
+.vx-ctl [data-seg]{background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:3px;gap:2px;}
+.vx button{border:1px solid #C8DCE4;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
+  color:#33586B;border-radius:16px;min-height:38px;padding:6px 14px;font-size:14px;cursor:pointer;
+  font-family:inherit;box-shadow:0 1px 2px rgba(34,50,59,.07);
+  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+.vx button:hover{border-color:#16909F;color:#0E6E7E;box-shadow:0 3px 9px rgba(14,110,126,.16);transform:translateY(-1px);}
+.vx button:active{transform:translateY(0) scale(.965);box-shadow:0 1px 2px rgba(34,50,59,.12);}
+.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(22,144,159,.45);outline-offset:2px;}
+.vx button.on{background:linear-gradient(180deg,#128294,#0E6E7E);border-color:#0E6E7E;color:#fff;
+  font-weight:600;box-shadow:0 3px 10px rgba(14,110,126,.30),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go{background:linear-gradient(180deg,#D98A1F,#B97213);border-color:#A86610;color:#fff;font-weight:700;
+  box-shadow:0 3px 10px rgba(185,114,19,.32),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go:hover{color:#fff;}
+.vx button.vx-pause{min-width:74px;}
+.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#128294,#0E6E7E);color:#fff;border-color:#0E6E7E;}
+.vx button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
+.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:#0E6E7E;width:156px;height:32px;
+  background:transparent;cursor:pointer;touch-action:pan-y;}
+.vx input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+  background:linear-gradient(90deg,#16909F var(--vx-fill,50%),#DCE8EE var(--vx-fill,50%));
+  box-shadow:inset 0 1px 2px rgba(34,50,59,.18);}
+.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);
+  border:2px solid #0E6E7E;box-shadow:0 2px 6px rgba(14,110,126,.35);transition:transform .13s ease;}
+.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18);}
+.vx input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DCE8EE;}
+.vx input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:#16909F;}
+.vx input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);border:2px solid #0E6E7E;
+  box-shadow:0 2px 6px rgba(14,110,126,.35);}
+.vx input[type=text]{border:1px solid #C8DCE4;border-radius:10px;padding:7px 11px;min-height:38px;
+  font-size:15px;width:110px;font-family:inherit;color:#22323B;background:#fff;
+  box-shadow:inset 0 1px 3px rgba(34,50,59,.08);transition:border-color .16s ease,box-shadow .16s ease;}
+.vx input[type=text]:focus{border-color:#16909F;box-shadow:0 0 0 3px rgba(22,144,159,.18);}
 .vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#FCFEFE,#F2F8FA);border:1px solid #E1EDF1;border-radius:12px;overflow:hidden;}
+  background:linear-gradient(180deg,#FCFEFE,#EEF6F8);border:1px solid #DCE8EE;border-radius:14px;overflow:hidden;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -18px 34px rgba(14,110,126,.055),0 2px 10px rgba(34,50,59,.05);}
 .vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
-.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#F4FAFC;
-  border:1px solid #DCE8EE;border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.55;}
-.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx-stage svg text{text-rendering:optimizeLegibility;}
+.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  background:linear-gradient(180deg,#F8FCFD,#EFF6F8);
+  border:1px solid #DCE8EE;border-radius:12px;padding:9px 15px;font-size:14.5px;line-height:1.55;
+  box-shadow:inset 0 1px 0 #fff;}
+.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;display:inline-block;}
 .vx-read .concl{flex-basis:100%;color:#5A4630;}
 .vx-read .concl b{color:#B97213;}
+@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
+.vx-read b.vx-pop{animation:vx-pop .34s ease;}
 .vx-page .vx-cards{flex-direction:row;}
 .vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
 .vx-page .card{padding:12px 16px;}
@@ -209,13 +325,24 @@ body.hide-kp .kps{display:none;}
 .vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
 .vx-page .steps li{padding:13px 16px;}
 .vx-page .steps em{font-size:14px;line-height:1.6;}
+@media (pointer:coarse){
+  .vx button{min-height:44px;padding:8px 16px;}
+  .vx input[type=range]{height:44px;width:168px;}
+  .vx input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px;}
+  .vx input[type=text]{min-height:44px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .vx button,.vx input,.vx-ctl label b{transition:none !important;}
+  .vx button:hover,.vx button:active{transform:none;}
+  .vx-read b.vx-pop{animation:none;}
+}
 </style>
-<div class="vx" id="vx-contour"><div class="vx-ctl"><span class="grp"><label>等高距 <b class="ival">100 m</b></label><input type="range" class="interval" min="50" max="200" step="50" value="100"></span><span class="grp"><label>东峰高度 <b class="hval">620 m</b></label><input type="range" class="peak" min="420" max="780" step="20" value="620"></span><button type="button" class="go slice">逐层水平切开看</button></div><div class="vx-stage"><svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<div class="vx" id="vx-contour"><div class="vx-ctl"><span class="grp"><label>等高距 <b class="ival">100 m</b></label><input type="range" class="interval" min="50" max="200" step="50" value="100"></span><span class="grp"><label>东峰高度 <b class="hval">620 m</b></label><input type="range" class="peak" min="420" max="780" step="20" value="620"></span><button type="button" class="go slice">逐层水平切开看</button><button type="button" class="vx-pause" aria-pressed="false" title="暂停/继续动画">暂停</button></div><div class="vx-stage"><svg viewBox="0 0 960 400"><defs><linearGradient id="contour-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFEFE"/><stop offset="0.55" stop-color="#F2F8FA"/><stop offset="1" stop-color="#E6F1F4"/></linearGradient><linearGradient id="contour-warmbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="0.6" stop-color="#FDF6EC"/><stop offset="1" stop-color="#F7EBD8"/></linearGradient><linearGradient id="contour-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="0.18" stop-color="#EAF4FA" stop-opacity="0.55"/><stop offset="0.5" stop-color="#DCEEF7" stop-opacity="0.28"/><stop offset="0.82" stop-color="#EFF8FC" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.9"/></linearGradient><linearGradient id="contour-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F2" stop-opacity="0.92"/><stop offset="0.35" stop-color="#7FB8D8" stop-opacity="0.88"/><stop offset="1" stop-color="#4E8FB5" stop-opacity="0.92"/></linearGradient><linearGradient id="contour-waterdeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCFE8"/><stop offset="1" stop-color="#35779E"/></linearGradient><linearGradient id="contour-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.55" stop-color="#7FA45A"/><stop offset="1" stop-color="#55763A"/></linearGradient><linearGradient id="contour-leafdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA45A"/><stop offset="1" stop-color="#44632E"/></linearGradient><radialGradient id="contour-petal" cx="0.5" cy="0.85" r="0.95"><stop offset="0" stop-color="#FDE9EF"/><stop offset="0.55" stop-color="#F7C3D2"/><stop offset="1" stop-color="#E98AA6"/></radialGradient><radialGradient id="contour-petal2" cx="0.5" cy="0.9" r="0.95"><stop offset="0" stop-color="#FFF3F6"/><stop offset="0.6" stop-color="#F9D3DE"/><stop offset="1" stop-color="#F0A3B9"/></radialGradient><radialGradient id="contour-fruit" cx="0.36" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFD9CE"/><stop offset="0.45" stop-color="#F6A48F"/><stop offset="1" stop-color="#D96A5A"/></radialGradient><radialGradient id="contour-bee" cx="0.38" cy="0.32" r="0.9"><stop offset="0" stop-color="#FFE58A"/><stop offset="0.6" stop-color="#F5B921"/><stop offset="1" stop-color="#D99A0E"/></radialGradient><radialGradient id="contour-agar" cx="0.42" cy="0.38" r="0.85"><stop offset="0" stop-color="#FBF3DE"/><stop offset="0.7" stop-color="#F4EAD2"/><stop offset="1" stop-color="#E4D3AC"/></radialGradient><linearGradient id="contour-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A98A68"/><stop offset="0.5" stop-color="#8A6B52"/><stop offset="1" stop-color="#6E5138"/></linearGradient><linearGradient id="contour-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAD9AE"/><stop offset="1" stop-color="#C9AE72"/></linearGradient><linearGradient id="contour-clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A7A5E"/><stop offset="1" stop-color="#75573F"/></linearGradient><linearGradient id="contour-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF1F4"/><stop offset="0.45" stop-color="#C9D2D9"/><stop offset="0.55" stop-color="#A9B6BF"/><stop offset="1" stop-color="#7E8A92"/></linearGradient><linearGradient id="contour-darkmetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A646E"/><stop offset="0.5" stop-color="#3A4046"/><stop offset="1" stop-color="#23272B"/></linearGradient><linearGradient id="contour-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset="0.5" stop-color="#C9A24A"/><stop offset="1" stop-color="#9A7A2E"/></linearGradient><linearGradient id="contour-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98A5E"/><stop offset="0.5" stop-color="#9A6B42"/><stop offset="1" stop-color="#7A5230"/></linearGradient><linearGradient id="contour-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98A68"/><stop offset="0.55" stop-color="#C46A4A"/><stop offset="1" stop-color="#9A4E33"/></linearGradient><radialGradient id="contour-flame" cx="0.5" cy="0.82" r="0.85"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.4" stop-color="#F5B921"/><stop offset="0.75" stop-color="#E8762C"/><stop offset="1" stop-color="#C24E1E"/></radialGradient><linearGradient id="contour-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="0.55" stop-color="#EAF6FC" stop-opacity="0.9"/><stop offset="1" stop-color="#BFE0F0" stop-opacity="0.94"/></linearGradient><linearGradient id="contour-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FC3D8"/><stop offset="0.5" stop-color="#2A9DB8"/><stop offset="1" stop-color="#1E7A90"/></linearGradient><linearGradient id="contour-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D9AE"/><stop offset="0.55" stop-color="#D9BE8C"/><stop offset="1" stop-color="#B08A62"/></linearGradient><linearGradient id="contour-grasshill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.6" stop-color="#7A9A5E"/><stop offset="1" stop-color="#55763A"/></linearGradient><radialGradient id="contour-sphereH" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#EDF3F6"/><stop offset="1" stop-color="#B9CBD4"/></radialGradient><radialGradient id="contour-sphereO" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFB4A2"/><stop offset="0.55" stop-color="#E06A5A"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="contour-sphereC" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#9AA6B1"/><stop offset="0.55" stop-color="#4A5560"/><stop offset="1" stop-color="#232A31"/></radialGradient><radialGradient id="contour-proton" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFC9B4"/><stop offset="0.6" stop-color="#E08A72"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="contour-neutron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#C9D2D9"/><stop offset="1" stop-color="#8A97A1"/></radialGradient><radialGradient id="contour-electron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#A9D2F2"/><stop offset="0.6" stop-color="#2A6BA8"/><stop offset="1" stop-color="#1C4A76"/></radialGradient><filter id="contour-soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#22323B" flood-opacity="0.20"/></filter><filter id="contour-soft2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#22323B" flood-opacity="0.22"/></filter><pattern id="contour-speck" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1.6" fill="#5A4630" opacity="0.20"/><circle cx="11" cy="12" r="1.2" fill="#FFFFFF" opacity="0.24"/><circle cx="14" cy="3" r="1" fill="#5A4630" opacity="0.14"/></pattern><pattern id="contour-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/></pattern></defs>
+<rect width="960" height="400" fill="url(#contour-warmbg)"/>
 <g class="topo"></g><g class="profile"></g>
 <text x="300" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">俯视：等高线地形图</text>
 <text x="760" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">侧面：山体剖面</text>
-</svg></div><div class="vx-read"><span>等高线：<b class="r-lines">—</b></span><span>西坡（陡）线距：<b class="r-steep">—</b></span><span>东坡（缓）线距：<b class="r-gentle">—</b></span><span class="concl">西峰 760 m、东峰可调，两峰之间是鞍部。等高距越小，线越密、细节越多。</span></div><script>(function(){var root=document.getElementById("vx-contour");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});function anim(dur,fn,done){var t0=null;function fr(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);fn(p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);}
+</svg></div><div class="vx-read"><span>等高线：<b class="r-lines">—</b></span><span>西坡（陡）线距：<b class="r-steep">—</b></span><span>东坡（缓）线距：<b class="r-gentle">—</b></span><span class="concl">西峰 760 m、东峰可调，两峰之间是鞍部。等高距越小，线越密、细节越多。</span></div><script>(function(){var root=document.getElementById("vx-contour");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});var VXUID="contour";var VXRM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);function paint(n){return "url(#"+VXUID+"-"+n+")";}function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function lerp(a,b,p){return a+(b-a)*p;}function easeOut(p){return 1-Math.pow(1-p,3);}function easeInOut(p){return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}function easeBack(p){var c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}function smooth(p){return p*p*(3-2*p);}var vxPaused=false,vxVisible=true;function vxHeld(){return vxPaused||!vxVisible;}function vxRate(base){return VXRM?base*7:base;}if(window.IntersectionObserver){new IntersectionObserver(function(es){vxVisible=es[0].isIntersecting;},{threshold:0.02}).observe(root);}var vxPauseBtn=$(".vx-pause");function vxSetPaused(v){vxPaused=v;if(vxPauseBtn){vxPauseBtn.textContent=v?"继续":"暂停";vxPauseBtn.setAttribute("aria-pressed",v?"true":"false");}}if(vxPauseBtn)vxPauseBtn.onclick=function(){vxSetPaused(!vxPaused);};root.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".go,.slice,.reset"))vxSetPaused(false);},true);function anim(dur,fn,done,ease){var t0=null,last=null,elapsed=0,dead=false;ease=ease||easeInOut;if(VXRM)dur=Math.min(dur,50);function fr(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(64,ts-last);last=ts;if(!vxHeld())elapsed+=dt;var p=dur<=0?1:Math.min(1,elapsed/dur);fn(ease(p),p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);return{cancel:function(){dead=true;}};}function tweenVal(from,to,dur,fn,done){return anim(dur,function(p){fn(lerp(from,to,p));},done,easeOut);}function rafThrottle(fn){var queued=false,args=null;return function(){args=arguments;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fn.apply(null,args);});};}function vxPaintSlider(el){var mn=+el.min||0,mx=+el.max||100;var pc=mx>mn?((+el.value-mn)/(mx-mn)*100):0;el.style.setProperty("--vx-fill",pc.toFixed(1)+"%");}$$("input[type=range]").forEach(function(el){vxPaintSlider(el);el.addEventListener("input",function(){vxPaintSlider(el);});});function vxSyncSeg(){$$("[data-seg] button").forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");});}vxSyncSeg();root.addEventListener("click",function(){setTimeout(vxSyncSeg,0);});if(!VXRM&&window.MutationObserver){var vxPopT={};new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||el.tagName!=="B"||el.closest(".concl"))return;var k=el.className;clearTimeout(vxPopT[k]);el.classList.remove("vx-pop");void el.offsetWidth;el.classList.add("vx-pop");vxPopT[k]=setTimeout(function(){el.classList.remove("vx-pop");},380);});}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}
 var NS='http://www.w3.org/2000/svg';
 function el(g,t,at){var x=document.createElementNS(NS,t);
   for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
@@ -225,8 +352,11 @@ function heightAt(x,y,eastH){
   var dx2=(x-420)/118,dy2=(y-205)/118;
   return 730*Math.exp(-(dx1*dx1+dy1*dy1))+eastH*Math.exp(-(dx2*dx2+dy2*dy2));
 }
-/* marching squares 提取一条等高线 */
+/* marching squares 提取一条等高线（结果缓存：拖动/逐层切时不重复计算） */
+var contourCache={};
 function contourPath(level,eastH){
+  var key=level+'|'+eastH;
+  if(contourCache[key])return contourCache[key];
   var x0=60,x1=560,y0=64,y1=356,step=7,d='';
   function H(x,y){return heightAt(x,y,eastH);}
   for(var y=y0;y<y1;y+=step)for(var x=x0;x<x1;x+=step){
@@ -243,6 +373,7 @@ function contourPath(level,eastH){
     segs.forEach(function(s){d+='M'+s[0][0].toFixed(1)+' '+s[0][1].toFixed(1)
       +'L'+s[1][0].toFixed(1)+' '+s[1][1].toFixed(1);});
   }
+  contourCache[key]=d;
   return d;
 }
 var sliceLevel=null;
@@ -251,6 +382,10 @@ function draw(){
   $('.ival').textContent=iv+' m';$('.hval').textContent=eastH+' m';
   var g=$('.topo');g.innerHTML='';
   el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:'#F3F7EC',stroke:'#D5E2C8'});
+  el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:paint('grasshill'),opacity:0.20});
+  el(g,'ellipse',{cx:196,cy:188,rx:96,ry:82,fill:'#fff',opacity:0.30});
+  el(g,'ellipse',{cx:438,cy:222,rx:104,ry:86,fill:'#55763A',opacity:0.13});
+  el(g,'rect',{x:56,y:60,width:508,height:300,rx:12,fill:'url(#'+VXUID+'-speck)',opacity:0.35});
   var count=0;
   for(var lv=iv;lv<760;lv+=iv){
     var hot=sliceLevel!==null&&Math.abs(lv-sliceLevel)<1;
@@ -273,6 +408,18 @@ function draw(){
   var sad=el(g,'text',{x:318,y:196,'text-anchor':'middle','font-size':14,fill:'#5A7A4E',
     'paint-order':'stroke',stroke:'#F3F7EC','stroke-width':3});
   sad.textContent='鞍部';
+  el(g,'path',{d:'M318 214 q-8 34 6 58 q12 24 2 52 q-6 18 4 30',fill:'none',
+    stroke:'#4E8FB5','stroke-width':3.4,'stroke-dasharray':'8 5','stroke-linecap':'round',opacity:0.9});
+  var rv=el(g,'text',{x:338,y:300,'font-size':13.5,fill:'#2A6BA8','font-weight':700,
+    'paint-order':'stroke',stroke:'#F3F7EC','stroke-width':3});
+  rv.textContent='河流（沿山谷）';
+  el(g,'path',{d:'M532 118 L540 88 L548 118 L540 110 Z',fill:'#4B6472'});
+  var na=el(g,'text',{x:540,y:82,'text-anchor':'middle','font-size':14,
+    'font-weight':800,fill:'#4B6472'});na.textContent='N';
+  el(g,'rect',{x:76,y:332,width:50,height:6,fill:'#4B6472'});
+  el(g,'rect',{x:126,y:332,width:50,height:6,fill:'#fff',stroke:'#4B6472'});
+  var sb=el(g,'text',{x:126,y:326,'text-anchor':'middle','font-size':12,fill:'#4B6472'});
+  sb.textContent='0 —— 1 km';
   var wl=el(g,'text',{x:104,y:346,'font-size':13.5,fill:'#B23A2C','font-weight':700});
   wl.textContent='西坡陡 · 线密';
   var el2=el(g,'text',{x:452,y:346,'font-size':13.5,fill:'#2C8355','font-weight':700});
@@ -290,7 +437,8 @@ function draw(){
   var d='';
   for(var x=60;x<=560;x+=5)d+=(x===60?'M':'L')+px(x).toFixed(1)+' '
     +py(heightAt(x,205,eastH)).toFixed(1)+' ';
-  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:'#D9BE8C',opacity:0.55});
+  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:paint('hill'),opacity:0.85});
+  el(p,'path',{d:d+'L'+px(560)+' 348 L'+px(60)+' 348 Z',fill:'url(#'+VXUID+'-speck)'});
   el(p,'path',{d:d,fill:'none',stroke:'#8A6B42','stroke-width':2.8});
   var pt=el(p,'text',{x:761,y:382,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
   pt.textContent='虚线 = 每隔一个等高距的水平切面';
@@ -298,20 +446,29 @@ function draw(){
   $('.r-steep').textContent='密';
   $('.r-gentle').textContent='疏';
 }
-$('.interval').oninput=function(){sliceLevel=null;draw();};
-$('.peak').oninput=function(){sliceLevel=null;draw();};
+var queueContour=rafThrottle(draw);
+$('.interval').oninput=function(){sliceLevel=null;
+  $('.ival').textContent=this.value+' m';queueContour();};
+$('.peak').oninput=function(){sliceLevel=null;
+  $('.hval').textContent=this.value+' m';queueContour();};
+var sliceTimer=null;
 $('.slice').onclick=function(){
   var iv=+$('.interval').value,levels=[];
   for(var lv=iv;lv<760;lv+=iv)levels.push(lv);
   var i=0;
+  if(sliceTimer)clearInterval(sliceTimer);
   $('.concl').innerHTML='用细线<b>水平</b>切开橡皮泥山：每一层的轮廓，就是一条等高线……';
-  var timer=setInterval(function(){
-    if(i>=levels.length){clearInterval(timer);sliceLevel=null;draw();
+  sliceTimer=setInterval(function(){
+    if(vxHeld())return;               /* 暂停/离屏时冻结逐层切 */
+    if(i>=levels.length){clearInterval(sliceTimer);sliceTimer=null;sliceLevel=null;draw();
       $('.concl').innerHTML='结论：同一条等高线上各点<b>海拔相同</b>；等高距相同（'+iv
         +' m）时，线越密坡越陡。把所有轮廓描到同一张纸上，就是等高线地形图。';
       return;}
-    sliceLevel=levels[i++];draw();
-  },650);
+    sliceLevel=levels[i];draw();
+    $('.concl').innerHTML='第 '+(i+1)+' / '+levels.length+' 层：海拔 <b>'+levels[i]
+      +' m</b> 的水平切面轮廓（红色），俯视与剖面同步高亮。';
+    i++;
+  },VXRM?130:650);
 };
 draw();
 })();</script></div></div><div class="cards vx-cards"><div class="card "><h3><em>原理</em>关键</h3><p>必须“水平”切，等高线才表示同一高度。</p></div><div class="card blue"><h3><em>检验</em>对应</h3><p>用自绘图与实物对照，检查陡坡处线条是否更密。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>在自绘等高线图上标出：一处山峰、一处鞍部、一处可能发育河流的山谷。</p></div></div></div>
@@ -321,69 +478,78 @@ draw();
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>地球里面是什么样</h2><p class="lead">地球内部从外到内分为地壳、地幔、地核三层，密度依次增大。地壳与地幔顶部岩石合称岩石圈；此外还有大气圈、水圈和生物圈，四个圈层共同作用，才有了土壤和生命。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>地壳·地幔·地核</em>三个内部圈层</h3><p><b>地壳</b>是很薄的一层岩石，大陆厚、海洋薄；<b>地幔</b>密度较小，上部有软流层；<b>地核</b>密度最大、温度压力极高。三层靠<b>地震波</b>探测得知。</p></div><div class="card blue"><h3><em>岩石圈</em>岩石圈与软流层</h3><p><b>岩石圈</b>包括地壳和地幔顶部岩石，是板块运动的“硬壳”；其下的软流层物质可以缓慢流动，是岩浆的主要发源地。</p></div><div class="card green"><h3><em>圈层</em>四个外部圈层</h3><p><b>大气圈</b>保护并保温，<b>水圈</b>覆盖约 71% 地表，<b>岩石圈</b>提供骨架，<b>生物圈</b>是生物及其环境的总和。土壤正是四个圈层共同作用的产物。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>用一句话说明“土壤为什么是四个圈层共同的产物”，并举出一种成分对应的圈层。</p></div><div class="tip"><b>易错</b>岩石圈不等于地壳：岩石圈还包括地幔顶部；软流层属于地幔，不属于岩石圈。</div></div>
-      <div class="figbox"><div class="fig-title">地球的圈层结构</div><svg class="" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker></defs><defs><radialGradient id="e-mantle" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F3C98B"/><stop offset="70%" stop-color="#E0A35C"/><stop offset="100%" stop-color="#C47F3A"/></radialGradient><radialGradient id="e-core" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F6B26B"/><stop offset="65%" stop-color="#E07B39"/><stop offset="100%" stop-color="#B84A24"/></radialGradient><radialGradient id="e-inner" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#FFE3A3"/><stop offset="100%" stop-color="#F2A93B"/></radialGradient><radialGradient id="e-ocean" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#7FB6D9"/><stop offset="70%" stop-color="#3E7FA8"/><stop offset="100%" stop-color="#2A5F86"/></radialGradient></defs><circle cx="262" cy="258" r="212" fill="none" stroke="#2A6BA8" stroke-width="10" opacity=".14"/><circle cx="262" cy="258" r="203" fill="none" stroke="#2A6BA8" stroke-width="2" opacity=".35" stroke-dasharray="3 6"/><circle cx="262" cy="258" r="196" fill="url(#e-ocean)"/><defs><clipPath id="e-globe"><circle cx="262" cy="258" r="196"/></clipPath></defs><g clip-path="url(#e-globe)"><path d="M 150 128 q 34 -26 72 -14 q 30 10 26 34 q -4 22 -30 30 q 14 26 -2 52 q -14 24 -34 44 q -16 18 -30 8 q -12 -10 -4 -34 q 6 -20 -8 -34 q -16 -16 -10 -44 q 4 -24 20 -42 Z" fill="#7FA85C" stroke="#5F8C34" stroke-width="1.6"/><path d="M 330 96 q 44 -14 70 12 q 20 20 6 40 q -16 22 -46 16 q -34 -6 -40 -34 q -4 -24 10 -34 Z" fill="#8FB56B" stroke="#5F8C34" stroke-width="1.6"/><path d="M 96 210 q 60 -18 118 -4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 120 330 q 70 16 128 2" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 300 150 q 52 -12 96 4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/></g><path d="M 262 258 L 458 258 A 196 196 0 0 1 262 454 Z" fill="url(#e-mantle)" stroke="#A9793F" stroke-width="2"/><path d="M 444 258 A 182 182 0 0 1 262 440 L 262 428 A 170 170 0 0 0 432 258 Z" fill="#C94F2E" opacity=".45"/><path d="M 262 258 L 369 258 A 107 107 0 0 1 262 365 Z" fill="url(#e-core)" stroke="#9E3B1E" stroke-width="2"/><path d="M 262 258 L 300 258 A 38 38 0 0 1 262 296 Z" fill="url(#e-inner)" stroke="#B97213" stroke-width="2"/><path d="M 458 258 A 196 196 0 0 1 262 454 L 262 449 A 191 191 0 0 0 453 258 Z" fill="#6B5327"/><path d="M 262 258 L 458 258 M 262 258 L 262 454" stroke="#FFF3D6" stroke-width="1.6" opacity=".8"/><text x="166" y="36" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><path d="M 412 380 L 456.0 380 L 456.0 114 L 486 114" fill="none" stroke="#8C7A5B" stroke-width="1.3"/><circle cx="412" cy="380" r="3.2" fill="#fff" stroke="#8C7A5B" stroke-width="1.8"/><text x="492" y="118" font-size="16" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地壳</text><text x="492" y="140" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">大陆 30~40 km · 海洋数 km（放大绘制）</text><path d="M 380 354 L 441.6 354 L 441.6 178 L 486 178" fill="none" stroke="#A9793F" stroke-width="1.3"/><circle cx="380" cy="354" r="3.2" fill="#fff" stroke="#A9793F" stroke-width="1.8"/><text x="492" y="182" font-size="16" fill="#A9793F" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地幔</text><text x="492" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">深度至 2890 km · 上部有软流层</text><path d="M 324 316 L 416.4 316 L 416.4 242 L 486 242" fill="none" stroke="#B23A2C" stroke-width="1.3"/><circle cx="324" cy="316" r="3.2" fill="#fff" stroke="#B23A2C" stroke-width="1.8"/><text x="492" y="246" font-size="16" fill="#B23A2C" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">外核</text><text x="492" y="268" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">液态铁镍 · 深度 2890~5150 km</text><path d="M 282 278 L 397.5 278 L 397.5 306 L 486 306" fill="none" stroke="#B97213" stroke-width="1.3"/><circle cx="282" cy="278" r="3.2" fill="#fff" stroke="#B97213" stroke-width="1.8"/><text x="492" y="310" font-size="16" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">内核</text><text x="492" y="332" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">固态铁镍 · 半径约 1220 km</text><path d="M 400 396 L 450.6 396 L 450.6 370 L 486 370" fill="none" stroke="#2C8355" stroke-width="1.3"/><circle cx="400" cy="396" r="3.2" fill="#fff" stroke="#2C8355" stroke-width="1.8"/><text x="492" y="374" font-size="16" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="492" y="396" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">地壳 + 地幔顶部 · 厚约 100 km</text><text x="262" y="500" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">圈层半径按真实比例；地震波波速突变处即分界面</text><rect x="752" y="84" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.3"/><rect x="752" y="84" width="7" height="62" rx="3" fill="#2A6BA8"/><text x="772" y="110" font-size="15" fill="#2A6BA8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><text x="772" y="132" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">气体包层 · 保温防辐射</text><rect x="752" y="156" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A8FB8" stroke-width="1.3"/><rect x="752" y="156" width="7" height="62" rx="3" fill="#2A8FB8"/><text x="772" y="182" font-size="15" fill="#2A8FB8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">水圈</text><text x="772" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">海洋约占地表 71%</text><rect x="752" y="228" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#8C7A5B" stroke-width="1.3"/><rect x="752" y="228" width="7" height="62" rx="3" fill="#8C7A5B"/><text x="772" y="254" font-size="15" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="772" y="276" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">坚硬岩石外壳</text><rect x="752" y="300" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><rect x="752" y="300" width="7" height="62" rx="3" fill="#2C8355"/><text x="772" y="326" font-size="15" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">生物圈</text><text x="772" y="348" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">生物及其生存环境</text><rect x="752" y="374" width="228" height="78" rx="12" fill="#FFFCF5" stroke="#B97213" stroke-width="1.3"/><text x="866" y="402" font-size="15" fill="#B97213" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">土壤</text><text x="866" y="426" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">四圈层共同作用的产物</text></svg><div class="cap">地球内部三层结构与四个外部圈层。注意岩石圈≠地壳。</div></div>
+      <div class="figbox"><div class="fig-title">地球的圈层结构</div><svg class="" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker></defs><defs><radialGradient id="e-mantle" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F3C98B"/><stop offset="70%" stop-color="#E0A35C"/><stop offset="100%" stop-color="#C47F3A"/></radialGradient><radialGradient id="e-core" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#F6B26B"/><stop offset="65%" stop-color="#E07B39"/><stop offset="100%" stop-color="#B84A24"/></radialGradient><radialGradient id="e-inner" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#FFE3A3"/><stop offset="100%" stop-color="#F2A93B"/></radialGradient><radialGradient id="e-ocean" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#7FB6D9"/><stop offset="70%" stop-color="#3E7FA8"/><stop offset="100%" stop-color="#2A5F86"/></radialGradient></defs><ellipse cx="272" cy="476" rx="161" ry="15" fill="#22323B" opacity=".13"/><circle cx="262" cy="258" r="212" fill="none" stroke="#2A6BA8" stroke-width="10" opacity=".14"/><circle cx="262" cy="258" r="203" fill="none" stroke="#2A6BA8" stroke-width="2" opacity=".35" stroke-dasharray="3 6"/><circle cx="262" cy="258" r="196" fill="url(#e-ocean)"/><defs><clipPath id="e-globe"><circle cx="262" cy="258" r="196"/></clipPath></defs><g clip-path="url(#e-globe)"><path d="M 150 128 q 34 -26 72 -14 q 30 10 26 34 q -4 22 -30 30 q 14 26 -2 52 q -14 24 -34 44 q -16 18 -30 8 q -12 -10 -4 -34 q 6 -20 -8 -34 q -16 -16 -10 -44 q 4 -24 20 -42 Z" fill="#7FA85C" stroke="#5F8C34" stroke-width="1.6"/><path d="M 330 96 q 44 -14 70 12 q 20 20 6 40 q -16 22 -46 16 q -34 -6 -40 -34 q -4 -24 10 -34 Z" fill="#8FB56B" stroke="#5F8C34" stroke-width="1.6"/><path d="M 96 210 q 60 -18 118 -4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 120 330 q 70 16 128 2" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M 300 150 q 52 -12 96 4" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity=".55"/><ellipse cx="180" cy="154" rx="76" ry="40" fill="#FFFFFF" opacity=".20" transform="rotate(-32 180 154)"/></g><path d="M 262 258 L 458 258 A 196 196 0 0 1 262 454 Z" fill="url(#e-mantle)" stroke="#A9793F" stroke-width="2"/><path d="M 444 258 A 182 182 0 0 1 262 440 L 262 428 A 170 170 0 0 0 432 258 Z" fill="#C94F2E" opacity=".45"/><path d="M 262 258 L 369 258 A 107 107 0 0 1 262 365 Z" fill="url(#e-core)" stroke="#9E3B1E" stroke-width="2"/><path d="M 262 258 L 300 258 A 38 38 0 0 1 262 296 Z" fill="url(#e-inner)" stroke="#B97213" stroke-width="2"/><path d="M 458 258 A 196 196 0 0 1 262 454 L 262 449 A 191 191 0 0 0 453 258 Z" fill="#6B5327"/><path d="M 262 258 L 458 258 M 262 258 L 262 454" stroke="#FFF3D6" stroke-width="1.6" opacity=".8"/><text x="166" y="36" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><path d="M 412 380 L 456.0 380 L 456.0 114 L 486 114" fill="none" stroke="#8C7A5B" stroke-width="1.3"/><circle cx="412" cy="380" r="6.2" fill="#8C7A5B" opacity=".16"/><circle cx="412" cy="380" r="3.2" fill="#fff" stroke="#8C7A5B" stroke-width="1.8"/><text x="492" y="118" font-size="16" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地壳</text><text x="492" y="140" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">大陆 30~40 km · 海洋数 km（放大绘制）</text><path d="M 380 354 L 441.6 354 L 441.6 178 L 486 178" fill="none" stroke="#A9793F" stroke-width="1.3"/><circle cx="380" cy="354" r="6.2" fill="#A9793F" opacity=".16"/><circle cx="380" cy="354" r="3.2" fill="#fff" stroke="#A9793F" stroke-width="1.8"/><text x="492" y="182" font-size="16" fill="#A9793F" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">地幔</text><text x="492" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">深度至 2890 km · 上部有软流层</text><path d="M 324 316 L 416.4 316 L 416.4 242 L 486 242" fill="none" stroke="#B23A2C" stroke-width="1.3"/><circle cx="324" cy="316" r="6.2" fill="#B23A2C" opacity=".16"/><circle cx="324" cy="316" r="3.2" fill="#fff" stroke="#B23A2C" stroke-width="1.8"/><text x="492" y="246" font-size="16" fill="#B23A2C" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">外核</text><text x="492" y="268" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">液态铁镍 · 深度 2890~5150 km</text><path d="M 282 278 L 397.5 278 L 397.5 306 L 486 306" fill="none" stroke="#B97213" stroke-width="1.3"/><circle cx="282" cy="278" r="6.2" fill="#B97213" opacity=".16"/><circle cx="282" cy="278" r="3.2" fill="#fff" stroke="#B97213" stroke-width="1.8"/><text x="492" y="310" font-size="16" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">内核</text><text x="492" y="332" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">固态铁镍 · 半径约 1220 km</text><path d="M 400 396 L 450.6 396 L 450.6 370 L 486 370" fill="none" stroke="#2C8355" stroke-width="1.3"/><circle cx="400" cy="396" r="6.2" fill="#2C8355" opacity=".16"/><circle cx="400" cy="396" r="3.2" fill="#fff" stroke="#2C8355" stroke-width="1.8"/><text x="492" y="374" font-size="16" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="492" y="396" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">地壳 + 地幔顶部 · 厚约 100 km</text><text x="262" y="500" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">圈层半径按真实比例；地震波波速突变处即分界面</text><rect x="754" y="89" width="224" height="60" rx="12" fill="#22323B" opacity=".07"/><rect x="752" y="84" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.3"/><path d="M 764 85.6 h 204" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><rect x="752" y="84" width="7" height="62" rx="3" fill="#2A6BA8"/><text x="772" y="110" font-size="15" fill="#2A6BA8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">大气圈</text><text x="772" y="132" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">气体包层 · 保温防辐射</text><rect x="754" y="161" width="224" height="60" rx="12" fill="#22323B" opacity=".07"/><rect x="752" y="156" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2A8FB8" stroke-width="1.3"/><path d="M 764 157.6 h 204" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><rect x="752" y="156" width="7" height="62" rx="3" fill="#2A8FB8"/><text x="772" y="182" font-size="15" fill="#2A8FB8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">水圈</text><text x="772" y="204" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">海洋约占地表 71%</text><rect x="754" y="233" width="224" height="60" rx="12" fill="#22323B" opacity=".07"/><rect x="752" y="228" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#8C7A5B" stroke-width="1.3"/><path d="M 764 229.6 h 204" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><rect x="752" y="228" width="7" height="62" rx="3" fill="#8C7A5B"/><text x="772" y="254" font-size="15" fill="#8C7A5B" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">岩石圈</text><text x="772" y="276" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">坚硬岩石外壳</text><rect x="754" y="305" width="224" height="60" rx="12" fill="#22323B" opacity=".07"/><rect x="752" y="300" width="228" height="62" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 764 301.6 h 204" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><rect x="752" y="300" width="7" height="62" rx="3" fill="#2C8355"/><text x="772" y="326" font-size="15" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">生物圈</text><text x="772" y="348" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">生物及其生存环境</text><rect x="754" y="379" width="224" height="76" rx="12" fill="#22323B" opacity=".07"/><rect x="752" y="374" width="228" height="78" rx="12" fill="#FFFCF5" stroke="#B97213" stroke-width="1.3"/><path d="M 764 375.6 h 204" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="866" y="402" font-size="15" fill="#B97213" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">土壤</text><text x="866" y="426" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">四圈层共同作用的产物</text></svg><div class="cap">地球内部三层结构与四个外部圈层。注意岩石圈≠地壳。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>地球内部分地壳、地幔、地核</li><li>岩石圈＝地壳＋地幔顶部</li><li>土壤是四个圈层共同作用的产物</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>谁在塑造地表：内力与外力</h2><p class="lead">喜马拉雅山上发现海洋生物化石，说明地壳在抬升。地表形态是内力与外力共同作用的结果：内力使地表起伏，外力削高填低。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>地球内部</em>内力作用</h3><p>来自地球内部，表现为地壳运动、火山和地震。岩层受挤压<b>弯曲</b>形成褶皱，断裂<b>错动</b>形成断层，这是山脉和谷地形成的重要原因。</p></div><div class="card blue"><h3><em>太阳能与重力</em>外力作用</h3><p>风化使岩石崩解，流水侵蚀、搬运、堆积，风力搬运沙粒，冰川刨蚀——外力总体使地表趋于<b>平缓</b>，形成三角洲、冲积平原、沙丘等。</p></div><div class="card green"><h3><em>综合</em>两者同时进行</h3><p>内力抬升造山，外力削低填平，二者同时进行、相互对抗。今天的地貌，是它们长期“拉锯”的结果。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>判断下列地貌主要由哪种作用形成：长江三角洲、黄土高原沟壑、喜马拉雅山、风蚀蘑菇。</p></div><div class="tip"><b>证据</b>高山上的海洋化石说明地壳抬升；采石场弯曲的岩层说明岩层曾受挤压；悬崖上的断裂面说明岩层曾错动。</div></div>
-      <div class="figbox"><div class="fig-title">内力与外力</div><svg class="" viewBox="0 0 1010 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker></defs><defs><radialGradient id="l-rock" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#E9D2B0"/><stop offset="100%" stop-color="#C9A24A"/></radialGradient></defs><rect x="10" y="10" width="486" height="450" rx="12" fill="#FFFCFB" stroke="#B23A2C" stroke-width="1.2" opacity="1"/><rect x="514" y="10" width="486" height="450" rx="12" fill="#FBFEFB" stroke="#2C8355" stroke-width="1.2" opacity="1"/><text x="253" y="44" font-size="18" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内力作用 · 来自地球内部</text><text x="757" y="44" font-size="18" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">外力作用 · 太阳能与重力</text><style>
-.fearth-lf-fold{transform-box:fill-box;transform-origin:center;animation:fearth-lf-fold 3.6s ease-in-out infinite alternate}
-@keyframes fearth-lf-fold{from{transform:scaleX(1.015)}to{transform:scaleX(.955)}}
-.fearth-lf-push-l{animation:fearth-lf-push-l 3.6s ease-in-out infinite alternate}
-@keyframes fearth-lf-push-l{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
-.fearth-lf-push-r{animation:fearth-lf-push-r 3.6s ease-in-out infinite alternate}
-@keyframes fearth-lf-push-r{from{transform:translateX(5px)}to{transform:translateX(-5px)}}
-.fearth-lf-up{animation:fearth-lf-up 4.2s ease-in-out infinite alternate}
-@keyframes fearth-lf-up{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
-.fearth-lf-down{animation:fearth-lf-down 4.2s ease-in-out infinite alternate}
-@keyframes fearth-lf-down{from{transform:translateY(-3px)}to{transform:translateY(5px)}}
-.fearth-lf-rock{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-lf-rock 2.8s ease-in-out infinite alternate}
-@keyframes fearth-lf-rock{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
-.fearth-lf-debris{animation:fearth-lf-debris 1.8s ease-in-out infinite alternate}
-@keyframes fearth-lf-debris{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-.fearth-lf-river{stroke-dasharray:3 11;animation:fearth-dash 1s linear infinite}
+      <div class="figbox"><div class="fig-title">内力与外力</div><svg class="" viewBox="0 0 1010 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker></defs><defs><radialGradient id="l-rock" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#E9D2B0"/><stop offset="100%" stop-color="#C9A24A"/></radialGradient></defs><rect x="10" y="10" width="486" height="450" rx="12" fill="#FFFCFB" stroke="#B23A2C" stroke-width="1.2" opacity="1"/><rect x="514" y="10" width="486" height="450" rx="12" fill="#FBFEFB" stroke="#2C8355" stroke-width="1.2" opacity="1"/><text x="253" y="44" font-size="18" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内力作用 · 来自地球内部</text><text x="757" y="44" font-size="18" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">外力作用 · 太阳能与重力</text><style>
+/* 动效语言同 figs_bio：easeOut 到达 / smooth 生长 / spring 弹跳 / gravity 下落；
+   循环含停顿，粒子带辉光拖尾，阶段标签与过程同步高亮。 */
+.fearth-lf-fold{transform-box:fill-box;transform-origin:center;animation:fearth-lf-fold 4.2s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-fold{0%,18%{transform:scaleX(1.015)}52%,72%{transform:scaleX(.952)}100%{transform:scaleX(1.015)}}
+.fearth-lf-push-l{animation:fearth-lf-push-l 4.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-lf-push-l{0%,18%{transform:translateX(-5px);opacity:.55}52%,72%{transform:translateX(6px);opacity:1}100%{transform:translateX(-5px);opacity:.55}}
+.fearth-lf-push-r{animation:fearth-lf-push-r 4.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-lf-push-r{0%,18%{transform:translateX(5px);opacity:.55}52%,72%{transform:translateX(-6px);opacity:1}100%{transform:translateX(5px);opacity:.55}}
+.fearth-lf-up{animation:fearth-lf-up 4.6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-up{0%,24%{transform:translateY(3px)}44%{transform:translateY(-6px)}52%,76%{transform:translateY(-5px)}100%{transform:translateY(3px)}}
+.fearth-lf-down{animation:fearth-lf-down 4.6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-down{0%,24%{transform:translateY(-3px)}44%{transform:translateY(6px)}52%,76%{transform:translateY(5px)}100%{transform:translateY(-3px)}}
+.fearth-lf-rock{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-lf-rock 3.4s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fearth-lf-rock{0%{transform:rotate(-.85deg)}40%{transform:rotate(.15deg)}72%{transform:rotate(.6deg)}100%{transform:rotate(.85deg)}}
+.fearth-lf-debris{animation:fearth-lf-debris 2.1s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes fearth-lf-debris{0%{transform:translateY(-13px);opacity:0}26%{opacity:1}68%{transform:translateY(1px);opacity:1}80%{transform:translateY(-2.4px)}90%,100%{transform:translateY(0);opacity:.85}}
+.fearth-lf-river{stroke-dasharray:3 11;filter:drop-shadow(0 0 2.5px rgba(42,107,168,.75));animation:fearth-dash .95s linear infinite}
 @keyframes fearth-dash{to{stroke-dashoffset:-56}}
-.fearth-lf-delta{transform-box:fill-box;transform-origin:0 50%;animation:fearth-lf-delta 3.4s ease-in-out infinite alternate}
-@keyframes fearth-lf-delta{from{transform:scaleX(.82);opacity:.75}to{transform:scaleX(1.06);opacity:1}}
-.fearth-lf-wind{stroke-dasharray:7 7;animation:fearth-dash 1.2s linear infinite}
-.fearth-lf-sand{animation:fearth-lf-sand 2.4s ease-in-out infinite}
-@keyframes fearth-lf-sand{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(30px,7px);opacity:0}}
-.fearth-wx-sun{transform-box:view-box;animation:fearth-spin 26s linear infinite}
+.fearth-lf-delta{transform-box:fill-box;transform-origin:0 50%;animation:fearth-lf-delta 4s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-lf-delta{0%,16%{transform:scaleX(.8);opacity:.65}56%,80%{transform:scaleX(1.07);opacity:1}100%{transform:scaleX(.8);opacity:.65}}
+.fearth-lf-wind{stroke-dasharray:7 7;filter:drop-shadow(0 0 2px rgba(185,169,138,.8));animation:fearth-dash 1.15s linear infinite}
+.fearth-lf-sand{filter:drop-shadow(0 0 2.5px rgba(201,162,74,.85));animation:fearth-lf-sand 2.6s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-lf-sand{0%{transform:translate(0,0);opacity:0}18%{opacity:1}46%{transform:translate(15px,-5px)}76%{transform:translate(27px,2px);opacity:.95}100%{transform:translate(34px,8px);opacity:0}}
+.fearth-wx-sun{transform-box:view-box;animation:fearth-spin 30s linear infinite}
 @keyframes fearth-spin{to{transform:rotate(360deg)}}
-.fearth-wx-rain{animation:fearth-wx-rain 1.7s ease-in infinite}
-@keyframes fearth-wx-rain{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(74px);opacity:0}}
-.fearth-wx-card{opacity:0;animation:fearth-wx-card 8s ease-in-out infinite}
-@keyframes fearth-wx-card{0%{opacity:0}5%,20%{opacity:.9}28%,100%{opacity:0}}
-.fearth-wx-crack{stroke-dasharray:6 7;animation:fearth-dash 1.4s linear infinite}
-.fearth-wx-blocks{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-wx-blocks 3s ease-in-out infinite alternate}
-@keyframes fearth-wx-blocks{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(3px) rotate(.4deg)}}
-.fearth-wx-shoot{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-sway 3s ease-in-out infinite alternate}
-@keyframes fearth-sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
-.fearth-wx-layer{animation:fearth-wx-layer 3.6s ease-in-out infinite alternate}
-@keyframes fearth-wx-layer{from{opacity:.3}to{opacity:1}}
-.fearth-wx-arrow{animation:fearth-wx-arrow 1.6s ease-in-out infinite alternate}
-@keyframes fearth-wx-arrow{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
-.fearth-up-leaf-l{transform-box:fill-box;transform-origin:100% 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
-.fearth-up-leaf-r{transform-box:fill-box;transform-origin:0 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
-.fearth-up-vapor{animation:fearth-up-vapor 2.6s ease-in-out infinite}
-@keyframes fearth-up-vapor{0%{transform:translateY(7px);opacity:0}35%{opacity:.85}100%{transform:translateY(-15px);opacity:0}}
-.fearth-up-up{animation:fearth-up-up 2.8s linear infinite}
-@keyframes fearth-up-up{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(-132px);opacity:0}}
-.fearth-up-down{animation:fearth-up-down 2.8s linear infinite}
-@keyframes fearth-up-down{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(132px);opacity:0}}
-.fearth-up-stem{animation:fearth-up-stem 3.4s linear infinite}
-@keyframes fearth-up-stem{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-176px);opacity:0}}
-.fearth-up-soil{animation:fearth-up-soil 3s ease-in-out infinite}
-@keyframes fearth-up-soil{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx,0px),-36px);opacity:0}}
-.fearth-up-vessel{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
-.fearth-up-sieve{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
-@keyframes fearth-up-pulse{from{transform:scale(.78);opacity:.6}to{transform:scale(1.22);opacity:1}}
-.fearth-up-cambium{transform-box:fill-box;transform-origin:center;animation:fearth-up-cambium 3.6s ease-in-out infinite alternate}
-@keyframes fearth-up-cambium{from{transform:scale(.992);opacity:.75}to{transform:scale(1.008);opacity:1}}
+.fearth-wx-rain{filter:drop-shadow(0 0 2.5px rgba(42,107,168,.6));animation:fearth-wx-rain 1.8s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes fearth-wx-rain{0%{transform:translateY(-10px) scaleY(.9);opacity:0}24%{opacity:1}78%{transform:translateY(62px) scaleY(1.12);opacity:.95}92%{transform:translateY(74px) scaleY(.78);opacity:.45}100%{transform:translateY(76px) scaleY(.65);opacity:0}}
+.fearth-wx-card{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 7px rgba(185,114,19,.4));animation:fearth-wx-card 8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-card{0%{opacity:0;transform:scale(.992)}5%{opacity:.92;transform:scale(1.005)}9%,20%{opacity:.92;transform:scale(1)}27%,100%{opacity:0;transform:scale(.996)}}
+.fearth-wx-lab{transform-box:fill-box;transform-origin:center;animation:fearth-wx-lab 8s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-lab{0%,100%{opacity:.55}5%,20%{opacity:1}29%{opacity:.55}}
+.fearth-wx-crack{stroke-dasharray:6 7;filter:drop-shadow(0 0 2px rgba(107,83,39,.7));animation:fearth-dash 1.3s linear infinite}
+.fearth-wx-blocks{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-wx-blocks 3.6s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-wx-blocks{0%,22%{transform:translateY(0) rotate(-.4deg)}54%{transform:translateY(3.6px) rotate(.45deg)}64%{transform:translateY(2.6px) rotate(.3deg)}78%,100%{transform:translateY(3px) rotate(.4deg)}}
+.fearth-wx-shoot{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-sway 3.6s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fearth-sway{0%{transform:rotate(-2.7deg)}38%{transform:rotate(.5deg)}70%{transform:rotate(2deg)}100%{transform:rotate(2.7deg)}}
+.fearth-wx-layer{animation:fearth-wx-layer 4.2s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-layer{0%,14%{opacity:.22}44%,78%{opacity:1}100%{opacity:.22}}
+.fearth-wx-arrow{animation:fearth-wx-arrow 1.9s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes fearth-wx-arrow{0%,46%{transform:translateX(-2px);opacity:.5}66%,84%{transform:translateX(4px);opacity:1}100%{transform:translateX(-2px);opacity:.5}}
+.fearth-up-leaf-l{transform-box:fill-box;transform-origin:100% 82%;animation:fearth-sway 4.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+.fearth-up-leaf-r{transform-box:fill-box;transform-origin:0 82%;animation:fearth-sway 4.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+.fearth-up-vapor{animation:fearth-up-vapor 2.9s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes fearth-up-vapor{0%{transform:translate(0,8px);opacity:0}32%{opacity:.85}62%{transform:translate(2.4px,-7px)}100%{transform:translate(-1.6px,-17px);opacity:0}}
+.fearth-up-up{filter:drop-shadow(0 0 3.5px rgba(42,107,168,.85));animation:fearth-up-up 3s cubic-bezier(.45,.05,.35,1) infinite}
+.fearth-up-down{filter:drop-shadow(0 0 3.5px rgba(185,114,19,.85));animation:fearth-up-down 3s cubic-bezier(.45,.05,.35,1) infinite}
+.fearth-up-trail-u{animation:fearth-up-up 3s cubic-bezier(.45,.05,.35,1) infinite}
+.fearth-up-trail-d{animation:fearth-up-down 3s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-up-up{0%{transform:translateY(0);opacity:0}13%{opacity:1}48%{transform:translateY(-70px)}86%{opacity:1}100%{transform:translateY(-132px);opacity:0}}
+@keyframes fearth-up-down{0%{transform:translateY(0);opacity:0}13%{opacity:1}48%{transform:translateY(70px)}86%{opacity:1}100%{transform:translateY(132px);opacity:0}}
+.fearth-up-stem{animation:fearth-up-stem 3.6s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-up-stem{0%{transform:translateY(0);opacity:0}11%{opacity:1}50%{transform:translateY(-92px)}87%{opacity:1}100%{transform:translateY(-176px);opacity:0}}
+.fearth-up-soil{filter:drop-shadow(0 0 3px rgba(42,107,168,.8));animation:fearth-up-soil 3.2s cubic-bezier(.45,.05,.35,1) infinite}
+@keyframes fearth-up-soil{0%{transform:translate(0,0);opacity:0}22%{opacity:1}58%{transform:translate(calc(var(--dx,0px)*.55),-20px)}100%{transform:translate(var(--dx,0px),-38px);opacity:0}}
+.fearth-up-vessel{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.5s cubic-bezier(.34,1.4,.5,1) infinite alternate}
+.fearth-up-sieve{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.5s cubic-bezier(.34,1.4,.5,1) infinite alternate}
+@keyframes fearth-up-pulse{0%,34%{transform:scale(.8);opacity:.6}82%,100%{transform:scale(1.2);opacity:1}}
+.fearth-up-cambium{transform-box:fill-box;transform-origin:center;animation:fearth-up-cambium 4.2s cubic-bezier(.45,.05,.2,1) infinite alternate}
+@keyframes fearth-up-cambium{0%,30%{transform:scale(.992);opacity:.72}78%,100%{transform:scale(1.009);opacity:1}}
+.fearth-up-lab-u{animation:fearth-up-lab 3s cubic-bezier(.22,1,.36,1) infinite}
+.fearth-up-lab-d{animation:fearth-up-lab 3s cubic-bezier(.22,1,.36,1) infinite;animation-delay:1.5s}
+@keyframes fearth-up-lab{0%,100%{opacity:.6}22%,58%{opacity:1}82%{opacity:.6}}
 @media (prefers-reduced-motion:reduce){[class*="fearth-"]{animation:none!important}}
-</style><text x="253" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表高低起伏</text><text x="757" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表趋于平缓</text><g class="fearth-lf-fold"><path d="M 70 118 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#E8C98F" stroke-width="13" stroke-linecap="round"/><path d="M 70 135 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#D9A86C" stroke-width="13" stroke-linecap="round"/><path d="M 70 152 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#B97F45" stroke-width="13" stroke-linecap="round"/></g><g class="fearth-lf-push-l"><path d="M 34 128 L 62 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/></g><g class="fearth-lf-push-r"><path d="M 472 128 L 444 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/></g><text x="253" y="196" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">水平挤压 → 岩层弯曲成褶皱（背斜成山）</text><g class="fearth-lf-up"><path d="M 56 232 L 232 232 L 218 254 L 56 254 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 256 L 232 256 L 218 278 L 56 278 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 280 L 232 280 L 218 302 L 56 302 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/></g><g class="fearth-lf-down"><path d="M 258 262 L 450 262 L 450 284 L 244 284 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 286 L 450 286 L 450 308 L 244 308 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 310 L 450 310 L 450 332 L 244 332 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/></g><path d="M 244 222 L 216 332" stroke="#B23A2C" stroke-width="3"/><path d="M 150 224 L 150 204" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><path d="M 360 352 L 360 372" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><text x="253" y="404" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">岩层断裂错动 → 断层（裂谷、陡崖）</text><text x="253" y="432" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">火山、地震是地壳运动的激烈表现</text><rect x="556" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><g class="fearth-lf-rock"><path d="M 582 186 L 592 128 L 614 108 L 642 120 L 656 186 Z" fill="url(#l-rock)" stroke="#8C7A5B" stroke-width="1.6"/><path d="M 614 108 L 608 140 L 622 158 L 616 186 M 608 140 L 588 152 M 622 158 L 648 146" fill="none" stroke="#6B5327" stroke-width="1.8"/></g><circle class="fearth-lf-debris" style="animation-delay:0.0s" cx="588" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle class="fearth-lf-debris" style="animation-delay:0.3s" cx="610" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle class="fearth-lf-debris" style="animation-delay:0.6s" cx="634" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle class="fearth-lf-debris" style="animation-delay:0.8999999999999999s" cx="652" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><text x="618" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风化</text><text x="618" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冷热、冰劈使岩石崩解</text><rect x="695" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 713 104 L 745 104 L 757 158 L 769 104 L 801 104 L 801 196 L 713 196 Z" fill="#DCE8C8" stroke="#8CA86B" stroke-width="1.4"/><path d="M 757 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="#2A6BA8" stroke-width="5" stroke-linecap="round"/><path class="fearth-lf-river" d="M 757 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="#DCEBF7" stroke-width="2.4" stroke-linecap="round"/><path class="fearth-lf-delta" d="M 765 190 q 24 -12 38 -2 q -18 10 -38 2 Z" fill="#EAD9A8" stroke="#C9A24A"/><text x="757" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">流水</text><text x="757" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">上游侵蚀 · 下游堆积</text><rect x="834" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 848 196 q 26 -52 58 -44 q 30 8 40 44 Z" fill="#F0DFB4" stroke="#C9A24A" stroke-width="1.6"/><path d="M 906 152 q 22 10 34 40" fill="none" stroke="#C9A24A" stroke-width="2"/><path class="fearth-lf-wind" style="animation-delay:0.0s" d="M 850 116 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path class="fearth-lf-wind" style="animation-delay:0.3s" d="M 850 130 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path class="fearth-lf-wind" style="animation-delay:0.6s" d="M 850 144 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><circle class="fearth-lf-sand" style="animation-delay:0.0s" cx="876" cy="108" r="2.4" fill="#C9A24A" opacity="0"/><circle class="fearth-lf-sand" style="animation-delay:0.7s" cx="902" cy="100" r="2.4" fill="#C9A24A" opacity="0"/><circle class="fearth-lf-sand" style="animation-delay:1.4s" cx="924" cy="112" r="2.4" fill="#C9A24A" opacity="0"/><text x="896" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风力</text><text x="896" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">搬运沙粒 · 堆积成丘</text><text x="757" y="312" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">长江三角洲是流水堆积，黄土沟壑是流水侵蚀</text><text x="757" y="340" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冰川刨蚀、海浪拍击同样雕塑地表</text><rect x="566" y="368" width="382" height="62" rx="12" fill="#F4FAF2" stroke="#2C8355" stroke-width="1.3"/><text x="757" y="394" font-size="14.5" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内外力同时作用</text><text x="757" y="418" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内力造山，外力削平</text></svg><div class="cap">内力使地表起伏，外力使地表平缓。地震波、化石、岩层弯曲都是地壳变动的证据。</div></div>
+</style><text x="253" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表高低起伏</text><text x="757" y="68" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">使地表趋于平缓</text><g class="fearth-lf-fold"><path d="M 70 118 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#E8C98F" stroke-width="13" stroke-linecap="round"/><path d="M 70 135 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#D9A86C" stroke-width="13" stroke-linecap="round"/><path d="M 70 152 q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0" fill="none" stroke="#B97F45" stroke-width="13" stroke-linecap="round"/></g><g class="fearth-lf-push-l"><path d="M 34 128 L 62 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/></g><g class="fearth-lf-push-r"><path d="M 472 128 L 444 128" fill="none" stroke="#B23A2C" stroke-width="3" marker-end="url(#ah-B23A2C)"/></g><text x="253" y="196" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">水平挤压 → 岩层弯曲成褶皱（背斜成山）</text><g class="fearth-lf-up"><path d="M 56 232 L 232 232 L 218 254 L 56 254 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 256 L 232 256 L 218 278 L 56 278 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 56 280 L 232 280 L 218 302 L 56 302 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/></g><g class="fearth-lf-down"><path d="M 258 262 L 450 262 L 450 284 L 244 284 Z" fill="#E8C98F" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 286 L 450 286 L 450 308 L 244 308 Z" fill="#D9A86C" stroke="#8C7A5B" stroke-width="1"/><path d="M 258 310 L 450 310 L 450 332 L 244 332 Z" fill="#B97F45" stroke="#8C7A5B" stroke-width="1"/></g><path d="M 244 222 L 216 332" stroke="#B23A2C" stroke-width="3"/><path d="M 150 224 L 150 204" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><path d="M 360 352 L 360 372" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/><text x="253" y="404" font-size="13.5" fill="#6B5327" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">岩层断裂错动 → 断层（裂谷、陡崖）</text><text x="253" y="432" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">火山、地震是地壳运动的激烈表现</text><rect x="558" y="93" width="120" height="126" rx="12" fill="#22323B" opacity=".07"/><rect x="556" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 568 89.6 h 100" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><g class="fearth-lf-rock"><path d="M 582 186 L 592 128 L 614 108 L 642 120 L 656 186 Z" fill="url(#l-rock)" stroke="#8C7A5B" stroke-width="1.6"/><path d="M 614 108 L 608 140 L 622 158 L 616 186 M 608 140 L 588 152 M 622 158 L 648 146" fill="none" stroke="#6B5327" stroke-width="1.8"/></g><circle class="fearth-lf-debris" style="animation-delay:0.0s" cx="588" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle class="fearth-lf-debris" style="animation-delay:0.3s" cx="610" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle class="fearth-lf-debris" style="animation-delay:0.6s" cx="634" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><circle class="fearth-lf-debris" style="animation-delay:0.8999999999999999s" cx="652" cy="196" r="4" fill="#D8CDB6" stroke="#8C7A5B"/><text x="618" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风化</text><text x="618" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冷热、冰劈使岩石崩解</text><rect x="697" y="93" width="120" height="126" rx="12" fill="#22323B" opacity=".07"/><rect x="695" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 707 89.6 h 100" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><path d="M 713 104 L 745 104 L 757 158 L 769 104 L 801 104 L 801 196 L 713 196 Z" fill="#DCE8C8" stroke="#8CA86B" stroke-width="1.4"/><path d="M 757 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="#2A6BA8" stroke-width="5" stroke-linecap="round"/><path class="fearth-lf-river" d="M 757 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="#DCEBF7" stroke-width="2.4" stroke-linecap="round"/><path class="fearth-lf-delta" d="M 765 190 q 24 -12 38 -2 q -18 10 -38 2 Z" fill="#EAD9A8" stroke="#C9A24A"/><text x="757" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">流水</text><text x="757" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">上游侵蚀 · 下游堆积</text><rect x="836" y="93" width="120" height="126" rx="12" fill="#22323B" opacity=".07"/><rect x="834" y="88" width="124" height="128" rx="12" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.3"/><path d="M 846 89.6 h 100" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><path d="M 848 196 q 26 -52 58 -44 q 30 8 40 44 Z" fill="#F0DFB4" stroke="#C9A24A" stroke-width="1.6"/><path d="M 906 152 q 22 10 34 40" fill="none" stroke="#C9A24A" stroke-width="2"/><path class="fearth-lf-wind" style="animation-delay:0.0s" d="M 850 116 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path class="fearth-lf-wind" style="animation-delay:0.3s" d="M 850 130 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><path class="fearth-lf-wind" style="animation-delay:0.6s" d="M 850 144 q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/><circle class="fearth-lf-sand" style="animation-delay:0.0s" cx="876" cy="108" r="2.4" fill="#C9A24A" opacity="0"/><circle class="fearth-lf-sand" style="animation-delay:0.7s" cx="902" cy="100" r="2.4" fill="#C9A24A" opacity="0"/><circle class="fearth-lf-sand" style="animation-delay:1.4s" cx="924" cy="112" r="2.4" fill="#C9A24A" opacity="0"/><text x="896" y="242" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风力</text><text x="896" y="266" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">搬运沙粒 · 堆积成丘</text><text x="757" y="312" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">长江三角洲是流水堆积，黄土沟壑是流水侵蚀</text><text x="757" y="340" font-size="13.5" fill="#4B6472" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冰川刨蚀、海浪拍击同样雕塑地表</text><rect x="568" y="373" width="378" height="60" rx="12" fill="#22323B" opacity=".07"/><rect x="566" y="368" width="382" height="62" rx="12" fill="#F4FAF2" stroke="#2C8355" stroke-width="1.3"/><path d="M 578 369.6 h 358" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="757" y="394" font-size="14.5" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">内外力同时作用</text><text x="757" y="418" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内力造山，外力削平</text></svg><div class="cap">内力使地表起伏，外力使地表平缓。地震波、化石、岩层弯曲都是地壳变动的证据。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>内力：地壳运动、火山、地震</li><li>外力：风化、流水、风力、冰川</li><li>褶皱、断层是内力作用留下的证据</li></ul></div>
 </section><section class="page">
@@ -1130,6 +1296,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       setTimeout(function(){api.resize();},80);
     });
   }
+  /* 离屏暂停 CSS/SVG 动画：图框滚出视口或切到后台时挂 .anim-off，
+     回到视口自动续播；不支持 IntersectionObserver 时保持原行为。 */
+  if('IntersectionObserver' in window){
+    var animIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('anim-off',!e.isIntersecting);
+      });
+    },{threshold:0.02});
+    document.querySelectorAll('.figbox,.cover .art').forEach(function(el){
+      animIO.observe(el);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('anim-off',document.hidden);
+  });
   go(0);
 })();
 </script>

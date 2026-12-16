@@ -5,7 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3.1 质量和密度</title>
 <style>
+/* ===== 共享动画设计系统（令牌）=====
+   缓动/时长/阴影/渐变/标签色只在此定义，各页与内嵌 SVG 图形共用；
+   动画只动 transform/opacity（虚线流为 stroke-dashoffset），不触发布局。 */
+:root{
+  --teal:#0E6E7E; --teal2:#16909F; --ink:#122A36; --mut:#4B6472;
+  --faint:#8397A1; --line:#DCE8EE; --line-soft:#E1EDF1;
+  --label-ink:#6E8794; --caption-ink:#7C929E;
+  --label-bg:#F1F8FA; --label-border:#DCE8EE;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.35,.64,1);
+  --dur-fast:140ms; --dur:220ms; --dur-slow:440ms; --dur-flow:1s;
+  --shadow-card:0 1px 2px rgba(18,42,54,.04),0 8px 24px rgba(18,42,54,.06);
+  --shadow-fig:0 1px 2px rgba(18,42,54,.05),0 14px 36px rgba(14,110,126,.10),
+               inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-hover:0 2px 4px rgba(18,42,54,.05),0 16px 40px rgba(14,110,126,.13),
+                 inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-pop:0 8px 24px rgba(18,42,54,.14);
+  --grad-card:linear-gradient(180deg,#FFFFFF 0%,#FBFDFE 100%);
+  --grad-fig:radial-gradient(circle at 88% 0%,rgba(22,144,159,.07),transparent 46%),
+             linear-gradient(180deg,#FFFFFF 0%,#F8FCFD 100%);
+  --grad-teal:linear-gradient(140deg,var(--teal),var(--teal2));
+  --grad-label:linear-gradient(180deg,#FFFFFF,var(--label-bg));
+  --ring:0 0 0 3px rgba(22,144,159,.30);
+}
 *{box-sizing:border-box;}
+/* 焦点：键盘可见、鼠标不打扰；outline 不占布局 */
+button,input,[tabindex]{-webkit-tap-highlight-color:transparent;}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--teal2);outline-offset:2px;box-shadow:var(--ring);}
+button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none;}
+/* 离屏/切后台暂停（JS 给 .anim-off；未激活页本身 display:none） */
+.anim-off *,body.anim-off *,.page:not(.on) *{animation-play-state:paused!important;}
+/* 悬停/聚焦图内暂停，便于读标注（触屏无 hover，不受影响） */
+@media (hover:hover) and (pointer:fine){
+  .figbox:hover svg *,.figbox:focus-within svg *{animation-play-state:paused!important;}
+}
 html,body{margin:0;height:100%;overflow:hidden;background:#0A1A21;}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#122A36;-webkit-font-smoothing:antialiased;}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
@@ -18,22 +54,36 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;c
 .nav{position:absolute;left:0;right:0;top:0;height:76px;padding:0 44px;display:flex;align-items:center;gap:26px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-bottom:1px solid #DCE8EE;z-index:20;}
 .brand{display:flex;align-items:center;gap:12px;min-width:330px;}
-.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#0E6E7E,#16909F);
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--grad-teal);
+  box-shadow:0 6px 16px rgba(14,110,126,.28),inset 0 1px 0 rgba(255,255,255,.35);
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;}
 .brand b{display:block;font-size:16.5px;letter-spacing:.4px;}
-.brand small{display:block;font-size:11.5px;color:#8397A1;letter-spacing:1.4px;margin-top:2px;}
+.brand small{display:block;font-size:11.5px;color:var(--faint);letter-spacing:1.4px;margin-top:2px;}
 .tabs{display:flex;gap:5px;flex:1;overflow-x:auto;scrollbar-width:none;}
 .tabs::-webkit-scrollbar{display:none;}
-.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:#4B6472;cursor:pointer;white-space:nowrap;flex:none;}
+.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;flex:none;
+  transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
 .tabs button:hover{background:#EAF4F7;}
-.tabs button.on{background:#0E6E7E;color:#fff;font-weight:600;}
+.tabs button:active{transform:scale(.96);}
+.tabs button.on{background:var(--grad-teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .pager{display:flex;align-items:center;gap:8px;}
-.pager button{border:1px solid #DCE8EE;background:#fff;border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:#4B6472;font-size:15px;}
-.pager button:hover{border-color:#16909F;color:#0E6E7E;}
-.pager #pager{font-size:13px;color:#8397A1;letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.pager button{border:1px solid var(--line);background:var(--grad-card);border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:var(--mut);font-size:15px;
+  transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
+.pager button:hover{border-color:var(--teal2);color:var(--teal);}
+.pager button:active{transform:scale(.94);}
+.pager #pager{font-size:13px;color:var(--faint);letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
 main{position:absolute;inset:76px 0 0 0;}
 .page{position:absolute;inset:0;padding:34px 54px 26px;display:none;flex-direction:column;}
 .page.on{display:flex;}
+/* 入场：仅 transform/opacity，backwards 填充以免压住后续 hover 位移 */
+@keyframes rise-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.page.on .phead,.page.on .cover>div{animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .cards>.card,.page.on .cards>.tip,.page.on .steps li,.page.on .quiz>.q{
+  animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .figbox{animation:rise-in var(--dur-slow) var(--ease-out) 70ms backwards;}
+.page.on .cards>:nth-child(2),.page.on .steps li:nth-child(2),.page.on .quiz>.q:nth-child(2){animation-delay:45ms;}
+.page.on .cards>:nth-child(3),.page.on .steps li:nth-child(3),.page.on .quiz>.q:nth-child(3){animation-delay:90ms;}
+.page.on .cards>:nth-child(n+4),.page.on .steps li:nth-child(n+4),.page.on .quiz>.q:nth-child(n+4){animation-delay:135ms;}
 .phead{flex:none;margin-bottom:18px;}
 .kick{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;color:#16909F;font-weight:600;}
 .kick i{display:block;width:30px;height:2px;background:#16909F;}
@@ -43,33 +93,42 @@ main{position:absolute;inset:76px 0 0 0;}
 .pbody.wide{grid-template-columns:1fr;}
 .cards{display:flex;flex-direction:column;gap:14px;min-height:0;}
 .cards .tip{margin-top:auto;}
-.card.task{background:#F4FAFC;border-style:dashed;border-color:#BFDCE6;}
-.card.task h3 em{color:#0E6E7E;background:#DDF0F4;}
-.card{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
+.card.task{background:linear-gradient(180deg,#F7FCFD,#F0F8FA);border-style:dashed;border-color:#BFDCE6;}
+.card.task h3 em{color:var(--teal);background:#DDF0F4;}
+.card{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-card);}
 .card:only-of-type{flex:0 0 auto;}
 .card h3{margin:0 0 7px;font-size:20.5px;display:flex;align-items:center;gap:9px;}
-.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:#16909F;background:#E4F3F6;border-radius:6px;padding:3px 7px;font-weight:600;}
+.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--teal2);background:var(--grad-label);border:1px solid var(--label-border);border-radius:6px;padding:2px 7px;font-weight:600;}
 .card p{margin:0;font-size:16px;line-height:1.78;color:#3A5563;}
 .card p b{color:#0E6E7E;}
 .card.amber h3 em{color:#B97213;background:#FCF1DC;}
 .card.blue h3 em{color:#2A6BA8;background:#E7F0F9;}
 .card.green h3 em{color:#2C8355;background:#E3F2EA;}
-.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;}
+.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;box-shadow:var(--shadow-card);}
 .tip b{color:#B97213;letter-spacing:1px;margin-right:6px;}
-.figbox{background:#fff;border:1px solid #E1EDF1;border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.figbox .fig-title{font-size:14px;color:#8397A1;letter-spacing:1.6px;margin-bottom:6px;}
+.figbox{background:var(--grad-fig);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:var(--shadow-fig);
+  transition:box-shadow var(--dur) var(--ease-out);}
+@media (hover:hover) and (pointer:fine){.figbox:hover{box-shadow:var(--shadow-hover);}}
+.figbox .fig-title{font-size:14px;font-weight:600;color:var(--label-ink);letter-spacing:1.6px;margin-bottom:6px;}
+.figbox .fig-title:before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;
+  background:var(--grad-teal);vertical-align:middle;margin-right:9px;}
 .figbox svg{width:100%;flex:1;min-height:0;}
-.cap{margin-top:8px;font-size:13.5px;color:#8397A1;line-height:1.6;border-top:1px dashed #E1EDF1;padding-top:8px;}
+/* 图注/注记/图例共用同一标签色阶，避免各页深浅不一 */
+.cap{margin-top:8px;font-size:13.5px;color:var(--caption-ink);line-height:1.6;border-top:1px dashed var(--line-soft);padding-top:8px;}
+.cap b,.capnote b{color:var(--teal);font-weight:600;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-.chips .chip{border:1px solid #DCE8EE;background:#FBFDFE;color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:.18s;}
-.chips .chip:hover{border-color:#16909F;color:#0E6E7E;}
-.chips .chip.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.sp{transition:.22s;}
+.chips .chip{border:1px solid var(--line);background:var(--grad-label);color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.chips .chip:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.chips .chip:active{transform:scale(.96);}
+.chips .chip.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
+.sp{transition:filter var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out);}
 .sp.hl{filter:drop-shadow(0 0 7px rgba(224,106,38,.85));}
-.capnote{font-size:12.5px;color:#93A5AE;margin-top:6px;}
+.capnote{font-size:12.5px;color:var(--caption-ink);line-height:1.6;margin-top:6px;}
 .kps{flex:none;margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(90deg,#FDF6E6,#FBFDFE 60%);
-  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;}
-.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:#FCF1DC;border-radius:6px;padding:4px 8px;}
+  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-card);}
+.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:linear-gradient(180deg,#FFF8E8,#FCF1DC);border:1px solid #F0E2C2;border-radius:6px;padding:3px 8px;}
 .kps ul{margin:0;padding:0;list-style:none;display:flex;gap:30px;flex-wrap:wrap;}
 .kps li{font-size:15.5px;color:#5A4630;line-height:1.7;position:relative;padding-left:14px;}
 .kps li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#D9A24A;}
@@ -81,56 +140,81 @@ body.hide-kp .kps{display:none;}
 .cover h1 span{color:#0E6E7E;}
 .cover .sub{margin:18px 0 0;font-size:18px;line-height:1.9;color:#4B6472;max-width:880px;}
 .stats{display:flex;gap:16px;margin-top:34px;}
-.stat{background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:14px 20px;min-width:150px;}
-.stat b{display:block;font-size:30px;color:#0E6E7E;font-weight:800;line-height:1.1;}
-.stat span{font-size:13px;color:#8397A1;letter-spacing:.6px;}
-.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid #DCE8EE;background:#fff;
-  box-shadow:0 24px 60px rgba(14,110,126,.14);}
+.stat{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:14px 20px;min-width:150px;box-shadow:var(--shadow-card);}
+.stat b{display:block;font-size:30px;color:var(--teal);font-weight:800;line-height:1.1;}
+.stat span{font-size:13px;color:var(--faint);letter-spacing:.6px;}
+.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff;
+  box-shadow:0 24px 60px rgba(14,110,126,.16),inset 0 1px 0 rgba(255,255,255,.9);}
 .cover .art img{width:100%;height:100%;object-fit:cover;display:block;}
-.cover .art .tag{position:absolute;left:18px;bottom:18px;background:rgba(8,28,36,.72);color:#fff;font-size:13px;letter-spacing:2px;padding:7px 12px;border-radius:8px;}
+.cover .art .tag{position:absolute;left:18px;bottom:18px;background:linear-gradient(180deg,rgba(10,36,46,.78),rgba(8,28,36,.72));
+  border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-pop);color:#fff;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:8px;}
 /* 3D */
 .viewer{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;
-  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
+  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(220,232,238,.7);}
 .viewer canvas{display:block;width:100%;height:100%;}
-.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--label-ink);
+  background:rgba(255,255,255,.86);border:1px solid var(--label-border);padding:3px 8px;border-radius:6px;}
 
-.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
-  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
-  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,252,253,.92));
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:var(--shadow-pop);font-size:13px;color:#3A5563;}
 .viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
-.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 12px;font-size:13px;cursor:pointer;}
-.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:var(--grad-label);color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.viewer .vpanel button:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.viewer .vpanel button:active{transform:scale(.96);}
+.viewer .vpanel button.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
 .viewer .vpanel .stat{font-size:13px;line-height:1.55;}
 .viewer .vpanel .stat b{color:#0E6E7E;}
 .viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+.legend span{font-size:12.5px;color:var(--mut);background:var(--grad-label);border:1px solid var(--label-border);border-radius:20px;padding:3px 10px;}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55);}
 /* 评价页 */
 .steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s;}
-.steps li{display:flex;gap:14px;background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:#0E6E7E;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.steps li{display:flex;gap:14px;background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-card);}
+.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad-teal);box-shadow:0 4px 10px rgba(14,110,126,.25);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
 .steps li b{display:block;font-size:17px;margin-bottom:4px;}
 .steps li em{font-style:normal;font-size:14.5px;line-height:1.7;color:#4B6472;}
 .objs{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .objs li{font-size:16px;color:#3A5563;display:flex;gap:10px;align-items:flex-start;line-height:1.6;}
 .objs li i{flex:none;width:18px;height:18px;border-radius:50%;background:#E4F3F6;border:1px solid #16909F;margin-top:3px;position:relative;}
-.objs li i:after{content:;position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid #16909F;border-top:0;border-left:0;transform:rotate(42deg);}
+.objs li i:after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid var(--teal2);border-top:0;border-left:0;transform:rotate(42deg);}
 .quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;}
-.q{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.q{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-card);}
 .q h4{margin:0;font-size:17px;line-height:1.7;}
 .q .opts{display:flex;flex-direction:column;gap:8px;}
-.q .opts button{text-align:left;border:1px solid #DCE8EE;background:#FBFDFE;border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;}
-.q .opts button:hover{border-color:#16909F;}
+.q .opts button{text-align:left;border:1px solid var(--line);background:var(--grad-label);border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;
+  transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);}
+.q .opts button:hover{border-color:var(--teal2);transform:translateX(2px);}
+.q .opts button:active{transform:scale(.99);}
 .q .opts button.ok{border-color:#2C8355;background:#E3F2EA;color:#1E6B43;font-weight:600;}
 .q .opts button.no{border-color:#B23A2C;background:#FBE7E3;color:#8E2E22;}
-.q .ans{margin-top:6px;font-size:13.5px;color:#8397A1;line-height:1.65;min-height:20px;}
-.q .ans b{color:#0E6E7E;}
-#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(10,32,40,.9);color:#fff;
-  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;}
+.q .ans{margin-top:6px;font-size:13.5px;color:var(--caption-ink);line-height:1.65;min-height:20px;}
+.q .ans b{color:var(--teal);}
+#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:linear-gradient(180deg,rgba(13,42,52,.94),rgba(10,32,40,.92));
+  border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow-pop);color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;z-index:50;
+  transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-spring);}
 #toast.on{opacity:1;transform:translate(-50%,0);}
+/* 减少动态：全局兜底（覆盖各章内嵌 SVG 动画与入场/过渡），内容仍完整静态呈现 */
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  /* SVG 动画不设 none：缩短时长可保留 forwards 填充的最终可见状态 */
+  .page.on .phead,.page.on .cover>div,.page.on .cards>.card,.page.on .cards>.tip,
+  .page.on .figbox,.page.on .steps li,.page.on .quiz>.q{animation:none!important;}
+  .tabs button:active,.pager button:active,.chips .chip:hover,.chips .chip:active,
+  .viewer .vpanel button:hover,.viewer .vpanel button:active,
+  .q .opts button:hover,.q .opts button:active{transform:none;}
+  #toast{transform:translate(-50%,0);}
+}
 </style>
 </head>
 <body>
@@ -183,24 +267,56 @@ body.hide-kp .kps{display:none;}
 .vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
 .vx-ctl .grp{display:flex;align-items:center;gap:6px;}
 .vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
-.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
-.vx button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;}
-.vx button:hover{border-color:#16909F;color:#0E6E7E;}
-.vx button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.vx button.go{background:#B97213;border-color:#B97213;color:#fff;font-weight:700;}
-.vx button:disabled{opacity:.45;cursor:default;}
-.vx input[type=range]{accent-color:#0E6E7E;width:150px;}
-.vx input[type=text]{border:1px solid #C8DCE4;border-radius:8px;padding:5px 10px;
-  font-size:15px;width:110px;font-family:inherit;color:#22323B;}
+.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;background:#E7F3F5;
+  border-radius:8px;padding:1px 7px;transition:background .18s ease;}
+.vx-ctl [data-seg]{background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:3px;gap:2px;}
+.vx button{border:1px solid #C8DCE4;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
+  color:#33586B;border-radius:16px;min-height:38px;padding:6px 14px;font-size:14px;cursor:pointer;
+  font-family:inherit;box-shadow:0 1px 2px rgba(34,50,59,.07);
+  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+.vx button:hover{border-color:#16909F;color:#0E6E7E;box-shadow:0 3px 9px rgba(14,110,126,.16);transform:translateY(-1px);}
+.vx button:active{transform:translateY(0) scale(.965);box-shadow:0 1px 2px rgba(34,50,59,.12);}
+.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(22,144,159,.45);outline-offset:2px;}
+.vx button.on{background:linear-gradient(180deg,#128294,#0E6E7E);border-color:#0E6E7E;color:#fff;
+  font-weight:600;box-shadow:0 3px 10px rgba(14,110,126,.30),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go{background:linear-gradient(180deg,#D98A1F,#B97213);border-color:#A86610;color:#fff;font-weight:700;
+  box-shadow:0 3px 10px rgba(185,114,19,.32),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go:hover{color:#fff;}
+.vx button.vx-pause{min-width:74px;}
+.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#128294,#0E6E7E);color:#fff;border-color:#0E6E7E;}
+.vx button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
+.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:#0E6E7E;width:156px;height:32px;
+  background:transparent;cursor:pointer;touch-action:pan-y;}
+.vx input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+  background:linear-gradient(90deg,#16909F var(--vx-fill,50%),#DCE8EE var(--vx-fill,50%));
+  box-shadow:inset 0 1px 2px rgba(34,50,59,.18);}
+.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);
+  border:2px solid #0E6E7E;box-shadow:0 2px 6px rgba(14,110,126,.35);transition:transform .13s ease;}
+.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18);}
+.vx input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DCE8EE;}
+.vx input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:#16909F;}
+.vx input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);border:2px solid #0E6E7E;
+  box-shadow:0 2px 6px rgba(14,110,126,.35);}
+.vx input[type=text]{border:1px solid #C8DCE4;border-radius:10px;padding:7px 11px;min-height:38px;
+  font-size:15px;width:110px;font-family:inherit;color:#22323B;background:#fff;
+  box-shadow:inset 0 1px 3px rgba(34,50,59,.08);transition:border-color .16s ease,box-shadow .16s ease;}
+.vx input[type=text]:focus{border-color:#16909F;box-shadow:0 0 0 3px rgba(22,144,159,.18);}
 .vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#FCFEFE,#F2F8FA);border:1px solid #E1EDF1;border-radius:12px;overflow:hidden;}
+  background:linear-gradient(180deg,#FCFEFE,#EEF6F8);border:1px solid #DCE8EE;border-radius:14px;overflow:hidden;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -18px 34px rgba(14,110,126,.055),0 2px 10px rgba(34,50,59,.05);}
 .vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
-.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#F4FAFC;
-  border:1px solid #DCE8EE;border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.55;}
-.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx-stage svg text{text-rendering:optimizeLegibility;}
+.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  background:linear-gradient(180deg,#F8FCFD,#EFF6F8);
+  border:1px solid #DCE8EE;border-radius:12px;padding:9px 15px;font-size:14.5px;line-height:1.55;
+  box-shadow:inset 0 1px 0 #fff;}
+.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;display:inline-block;}
 .vx-read .concl{flex-basis:100%;color:#5A4630;}
 .vx-read .concl b{color:#B97213;}
+@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
+.vx-read b.vx-pop{animation:vx-pop .34s ease;}
 .vx-page .vx-cards{flex-direction:row;}
 .vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
 .vx-page .card{padding:12px 16px;}
@@ -209,48 +325,78 @@ body.hide-kp .kps{display:none;}
 .vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
 .vx-page .steps li{padding:13px 16px;}
 .vx-page .steps em{font-size:14px;line-height:1.6;}
+@media (pointer:coarse){
+  .vx button{min-height:44px;padding:8px 16px;}
+  .vx input[type=range]{height:44px;width:168px;}
+  .vx input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px;}
+  .vx input[type=text]{min-height:44px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .vx button,.vx input,.vx-ctl label b{transition:none !important;}
+  .vx button:hover,.vx button:active{transform:none;}
+  .vx-read b.vx-pop{animation:none;}
+}
 </style>
-<div class="vx" id="vx-density"><div class="vx-ctl"><label>待测物体</label><span class="grp" data-seg="obj"><button type="button" data-v="eraser">橡皮</button><button type="button" data-v="stone" class=on>石块</button><button type="button" data-v="iron">铁块</button></span><span class="grp"><label>砝码</label><button type="button" data-w="50">50 g</button><button type="button" data-w="20">20 g</button><button type="button" data-w="10">10 g</button><button type="button" data-w="5">5 g</button><button type="button" class="clearw">取下砝码</button></span><span class="grp"><label>游码 <b class="rval">0.0 g</b></label><input type="range" class="rider" min="0" max="5" step="0.2" value="0"></span><button type="button" class="go dip">把物体放入量筒</button><button type="button" class="reset">换一个重测</button></div><div class="vx-stage"><svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<div class="vx" id="vx-density"><div class="vx-ctl"><label>待测物体</label><span class="grp" data-seg="obj"><button type="button" data-v="eraser">橡皮</button><button type="button" data-v="stone" class=on>石块</button><button type="button" data-v="iron">铁块</button></span><span class="grp"><label>砝码</label><button type="button" data-w="50">50 g</button><button type="button" data-w="20">20 g</button><button type="button" data-w="10">10 g</button><button type="button" data-w="5">5 g</button><button type="button" class="clearw">取下砝码</button></span><span class="grp"><label>游码 <b class="rval">0.0 g</b></label><input type="range" class="rider" min="0" max="5" step="0.2" value="0"></span><button type="button" class="go dip">把物体放入量筒</button><button type="button" class="reset">换一个重测</button></div><div class="vx-stage"><svg viewBox="0 0 960 400"><defs><linearGradient id="density-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFEFE"/><stop offset="0.55" stop-color="#F2F8FA"/><stop offset="1" stop-color="#E6F1F4"/></linearGradient><linearGradient id="density-warmbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="0.6" stop-color="#FDF6EC"/><stop offset="1" stop-color="#F7EBD8"/></linearGradient><linearGradient id="density-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="0.18" stop-color="#EAF4FA" stop-opacity="0.55"/><stop offset="0.5" stop-color="#DCEEF7" stop-opacity="0.28"/><stop offset="0.82" stop-color="#EFF8FC" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.9"/></linearGradient><linearGradient id="density-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F2" stop-opacity="0.92"/><stop offset="0.35" stop-color="#7FB8D8" stop-opacity="0.88"/><stop offset="1" stop-color="#4E8FB5" stop-opacity="0.92"/></linearGradient><linearGradient id="density-waterdeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCFE8"/><stop offset="1" stop-color="#35779E"/></linearGradient><linearGradient id="density-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.55" stop-color="#7FA45A"/><stop offset="1" stop-color="#55763A"/></linearGradient><linearGradient id="density-leafdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA45A"/><stop offset="1" stop-color="#44632E"/></linearGradient><radialGradient id="density-petal" cx="0.5" cy="0.85" r="0.95"><stop offset="0" stop-color="#FDE9EF"/><stop offset="0.55" stop-color="#F7C3D2"/><stop offset="1" stop-color="#E98AA6"/></radialGradient><radialGradient id="density-petal2" cx="0.5" cy="0.9" r="0.95"><stop offset="0" stop-color="#FFF3F6"/><stop offset="0.6" stop-color="#F9D3DE"/><stop offset="1" stop-color="#F0A3B9"/></radialGradient><radialGradient id="density-fruit" cx="0.36" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFD9CE"/><stop offset="0.45" stop-color="#F6A48F"/><stop offset="1" stop-color="#D96A5A"/></radialGradient><radialGradient id="density-bee" cx="0.38" cy="0.32" r="0.9"><stop offset="0" stop-color="#FFE58A"/><stop offset="0.6" stop-color="#F5B921"/><stop offset="1" stop-color="#D99A0E"/></radialGradient><radialGradient id="density-agar" cx="0.42" cy="0.38" r="0.85"><stop offset="0" stop-color="#FBF3DE"/><stop offset="0.7" stop-color="#F4EAD2"/><stop offset="1" stop-color="#E4D3AC"/></radialGradient><linearGradient id="density-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A98A68"/><stop offset="0.5" stop-color="#8A6B52"/><stop offset="1" stop-color="#6E5138"/></linearGradient><linearGradient id="density-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAD9AE"/><stop offset="1" stop-color="#C9AE72"/></linearGradient><linearGradient id="density-clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A7A5E"/><stop offset="1" stop-color="#75573F"/></linearGradient><linearGradient id="density-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF1F4"/><stop offset="0.45" stop-color="#C9D2D9"/><stop offset="0.55" stop-color="#A9B6BF"/><stop offset="1" stop-color="#7E8A92"/></linearGradient><linearGradient id="density-darkmetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A646E"/><stop offset="0.5" stop-color="#3A4046"/><stop offset="1" stop-color="#23272B"/></linearGradient><linearGradient id="density-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset="0.5" stop-color="#C9A24A"/><stop offset="1" stop-color="#9A7A2E"/></linearGradient><linearGradient id="density-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98A5E"/><stop offset="0.5" stop-color="#9A6B42"/><stop offset="1" stop-color="#7A5230"/></linearGradient><linearGradient id="density-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98A68"/><stop offset="0.55" stop-color="#C46A4A"/><stop offset="1" stop-color="#9A4E33"/></linearGradient><radialGradient id="density-flame" cx="0.5" cy="0.82" r="0.85"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.4" stop-color="#F5B921"/><stop offset="0.75" stop-color="#E8762C"/><stop offset="1" stop-color="#C24E1E"/></radialGradient><linearGradient id="density-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="0.55" stop-color="#EAF6FC" stop-opacity="0.9"/><stop offset="1" stop-color="#BFE0F0" stop-opacity="0.94"/></linearGradient><linearGradient id="density-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FC3D8"/><stop offset="0.5" stop-color="#2A9DB8"/><stop offset="1" stop-color="#1E7A90"/></linearGradient><linearGradient id="density-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D9AE"/><stop offset="0.55" stop-color="#D9BE8C"/><stop offset="1" stop-color="#B08A62"/></linearGradient><linearGradient id="density-grasshill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.6" stop-color="#7A9A5E"/><stop offset="1" stop-color="#55763A"/></linearGradient><radialGradient id="density-sphereH" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#EDF3F6"/><stop offset="1" stop-color="#B9CBD4"/></radialGradient><radialGradient id="density-sphereO" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFB4A2"/><stop offset="0.55" stop-color="#E06A5A"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="density-sphereC" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#9AA6B1"/><stop offset="0.55" stop-color="#4A5560"/><stop offset="1" stop-color="#232A31"/></radialGradient><radialGradient id="density-proton" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFC9B4"/><stop offset="0.6" stop-color="#E08A72"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="density-neutron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#C9D2D9"/><stop offset="1" stop-color="#8A97A1"/></radialGradient><radialGradient id="density-electron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#A9D2F2"/><stop offset="0.6" stop-color="#2A6BA8"/><stop offset="1" stop-color="#1C4A76"/></radialGradient><filter id="density-soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#22323B" flood-opacity="0.20"/></filter><filter id="density-soft2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#22323B" flood-opacity="0.22"/></filter><pattern id="density-speck" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1.6" fill="#5A4630" opacity="0.20"/><circle cx="11" cy="12" r="1.2" fill="#FFFFFF" opacity="0.24"/><circle cx="14" cy="3" r="1" fill="#5A4630" opacity="0.14"/></pattern><pattern id="density-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/></pattern></defs>
+<rect width="960" height="400" fill="url(#density-sky)"/>
+<rect x="0" y="348" width="960" height="52" fill="url(#density-wood)" opacity=".55"/>
+<ellipse cx="300" cy="352" rx="190" ry="9" fill="#22323B" opacity=".13"/><ellipse cx="760" cy="352" rx="90" ry="8" fill="#22323B" opacity=".13"/>
 <g class="balance"></g><g class="cyl"></g>
 <text x="300" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">① 托盘天平测质量 m（左物右码）</text>
 <text x="760" y="46" text-anchor="middle" font-size="17" font-weight="700" fill="#4B6472">② 量筒排水测体积 V</text>
-</svg></div><div class="vx-read"><span>砝码+游码：<b class="r-read">0.0 g</b></span><span>质量 m：<b class="r-m">未测</b></span><span>体积 V：<b class="r-v">未测</b></span><span>密度 ρ=m/V：<b class="r-rho">—</b></span><span class="concl">先测质量还是先测体积？想一想顺序为什么重要，再动手。</span></div><script>(function(){var root=document.getElementById("vx-density");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});function anim(dur,fn,done){var t0=null;function fr(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);fn(p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);}
+</svg></div><div class="vx-read"><span>砝码+游码：<b class="r-read">0.0 g</b></span><span>质量 m：<b class="r-m">未测</b></span><span>体积 V：<b class="r-v">未测</b></span><span>密度 ρ=m/V：<b class="r-rho">—</b></span><span class="concl">先测质量还是先测体积？想一想顺序为什么重要，再动手。</span></div><script>(function(){var root=document.getElementById("vx-density");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});var VXUID="density";var VXRM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);function paint(n){return "url(#"+VXUID+"-"+n+")";}function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function lerp(a,b,p){return a+(b-a)*p;}function easeOut(p){return 1-Math.pow(1-p,3);}function easeInOut(p){return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}function easeBack(p){var c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}function smooth(p){return p*p*(3-2*p);}var vxPaused=false,vxVisible=true;function vxHeld(){return vxPaused||!vxVisible;}function vxRate(base){return VXRM?base*7:base;}if(window.IntersectionObserver){new IntersectionObserver(function(es){vxVisible=es[0].isIntersecting;},{threshold:0.02}).observe(root);}var vxPauseBtn=$(".vx-pause");function vxSetPaused(v){vxPaused=v;if(vxPauseBtn){vxPauseBtn.textContent=v?"继续":"暂停";vxPauseBtn.setAttribute("aria-pressed",v?"true":"false");}}if(vxPauseBtn)vxPauseBtn.onclick=function(){vxSetPaused(!vxPaused);};root.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".go,.slice,.reset"))vxSetPaused(false);},true);function anim(dur,fn,done,ease){var t0=null,last=null,elapsed=0,dead=false;ease=ease||easeInOut;if(VXRM)dur=Math.min(dur,50);function fr(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(64,ts-last);last=ts;if(!vxHeld())elapsed+=dt;var p=dur<=0?1:Math.min(1,elapsed/dur);fn(ease(p),p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);return{cancel:function(){dead=true;}};}function tweenVal(from,to,dur,fn,done){return anim(dur,function(p){fn(lerp(from,to,p));},done,easeOut);}function rafThrottle(fn){var queued=false,args=null;return function(){args=arguments;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fn.apply(null,args);});};}function vxPaintSlider(el){var mn=+el.min||0,mx=+el.max||100;var pc=mx>mn?((+el.value-mn)/(mx-mn)*100):0;el.style.setProperty("--vx-fill",pc.toFixed(1)+"%");}$$("input[type=range]").forEach(function(el){vxPaintSlider(el);el.addEventListener("input",function(){vxPaintSlider(el);});});function vxSyncSeg(){$$("[data-seg] button").forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");});}vxSyncSeg();root.addEventListener("click",function(){setTimeout(vxSyncSeg,0);});if(!VXRM&&window.MutationObserver){var vxPopT={};new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||el.tagName!=="B"||el.closest(".concl"))return;var k=el.className;clearTimeout(vxPopT[k]);el.classList.remove("vx-pop");void el.offsetWidth;el.classList.add("vx-pop");vxPopT[k]=setTimeout(function(){el.classList.remove("vx-pop");},380);});}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}
 var NS='http://www.w3.org/2000/svg';
 var OBJ={eraser:{name:'橡皮',m:24.6,v:18,rho:'约 1.37 g/cm³'},
          stone:{name:'石块',m:54.0,v:20,rho:'2.70 g/cm³'},
          iron:{name:'铁块',m:79.0,v:10,rho:'7.90 g/cm³'}};
 var weights=[],wet=false,dipped=false,mDone=null;
+var tiltCur=0,tiltVel=0,targetTilt=0,beamEl=null,springOn=false,dipFrac=0;
+function spring(ts){
+  /* 横梁弹簧-阻尼：加砝码后摆动几下才停稳（只改 transform，不重绘） */
+  var k=VXRM?0.5:0.045,damp=VXRM?0.4:0.86;
+  tiltVel=(tiltVel+(targetTilt-tiltCur)*k)*damp;tiltCur+=tiltVel;
+  if(beamEl)beamEl.setAttribute('transform','rotate('+tiltCur.toFixed(3)+' 300 168)');
+  if(Math.abs(targetTilt-tiltCur)>0.015||Math.abs(tiltVel)>0.015){
+    requestAnimationFrame(spring);}
+  else{springOn=false;tiltCur=targetTilt;
+    if(beamEl)beamEl.setAttribute('transform','rotate('+tiltCur+' 300 168)');}
+}
+function kickSpring(){if(!springOn){springOn=true;requestAnimationFrame(spring);}}
 function obj(){return OBJ[$('[data-seg="obj"] button.on').dataset.v];}
 function el(g,t,at){var x=document.createElementNS(NS,t);
   for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
 function draw(){
   var o=obj(),sum=weights.reduce(function(a,b){return a+b;},0)+(+$('.rider').value);
   var mEff=o.m+(wet?0.8:0);
-  var tilt=Math.max(-9,Math.min(9,(sum-mEff)*1.1));   /* 右重则右沉 */
+  targetTilt=Math.max(-9,Math.min(9,(sum-mEff)*1.1));   /* 右重则右沉 */
+  var tilt=tiltCur;kickSpring();
   var g=$('.balance');g.innerHTML='';
-  el(g,'rect',{x:150,y:330,width:300,height:16,rx:6,fill:'#2E4A44'});
-  el(g,'rect',{x:292,y:170,width:16,height:162,fill:'#9AA0A6'});
-  var beam=el(g,'g',{transform:'rotate('+tilt+' 300 168)'});
-  el(beam,'rect',{x:130,y:160,width:340,height:11,rx:5,fill:'#6E7A82'});
+  el(g,'rect',{x:150,y:330,width:300,height:16,rx:6,fill:paint('wood'),stroke:'#7A5230'});
+  el(g,'rect',{x:292,y:170,width:16,height:162,fill:paint('metal'),stroke:'#7E8A92'});
+  el(g,'circle',{cx:300,cy:168,r:9,fill:paint('brass'),stroke:'#9A7A2E','stroke-width':1.6});
+  var beam=el(g,'g',{transform:'rotate('+tilt+' 300 168)'});beamEl=beam;
+  el(beam,'rect',{x:130,y:160,width:340,height:11,rx:5,fill:paint('metal'),stroke:'#7E8A92'});
+  el(beam,'path',{d:'M300 171 L300 206',stroke:'#B23A2C','stroke-width':3,'stroke-linecap':'round'});
   el(beam,'path',{d:'M300 138 L286 162 L314 162 Z',fill:'#B97213'});
   [[168,'obj'],[432,'wts']].forEach(function(pr){
     var x=pr[0];
     el(beam,'path',{d:'M'+x+' 168 L'+(x-44)+' 238 M'+x+' 168 L'+(x+44)+' 238',
       stroke:'#8FA3AD','stroke-width':2.4,fill:'none'});
     el(beam,'path',{d:'M'+(x-56)+' 238 Q'+x+' 262 '+(x+56)+' 238 L'+(x+48)+' 230 '
-      +'Q'+x+' 250 '+(x-48)+' 230 Z',fill:'#C9CBCE',stroke:'#9AA0A6','stroke-width':1.6});
+      +'Q'+x+' 250 '+(x-48)+' 230 Z',fill:paint('brass'),'fill-opacity':0.85,stroke:'#9A7A2E','stroke-width':1.6});
   });
   if(!dipped){
     el(beam,'rect',{x:138,y:196,width:60,height:36,rx:7,
-      fill:o.name==='铁块'?'#5A646E':(o.name==='石块'?'#9A8F7E':'#E8A0B4'),
+      fill:o.name==='铁块'?paint('darkmetal'):(o.name==='石块'?paint('soil'):paint('petal')),
       stroke:'#6E7A82','stroke-width':1.8});
     var t=el(beam,'text',{x:168,y:219,'text-anchor':'middle','font-size':15,
       'font-weight':700,fill:'#fff'});t.textContent=o.name+(wet?'（湿）':'');
   }
   weights.forEach(function(w,i){
     var x=404+(i%3)*28,y=214-Math.floor(i/3)*26;
-    el(beam,'rect',{x:x,y:y,width:24,height:20,rx:3,fill:'#C9A24A',stroke:'#9A7A2E'});
+    el(beam,'rect',{x:x,y:y,width:24,height:20,rx:3,fill:paint('brass'),stroke:'#9A7A2E',
+      filter:'url(#'+VXUID+'-soft2)'});
+    el(beam,'rect',{x:x+7,y:y-5,width:10,height:6,rx:3,fill:paint('brass'),stroke:'#9A7A2E'});
     var t2=el(beam,'text',{x:x+12,y:y+15,'text-anchor':'middle','font-size':11.5,
       'font-weight':700,fill:'#5A4630'});t2.textContent=w;
   });
@@ -260,18 +406,24 @@ function draw(){
     el(g,'line',{x1:202+i2*19.6,y1:288,x2:202+i2*19.6,y2:i2%5===0?300:295,
       stroke:'#7A8C95','stroke-width':1.4});
   var rx=202+(+$('.rider').value)/5*196;
-  el(g,'rect',{x:rx-6,y:282,width:12,height:25,rx:3,fill:'#B23A2C'});
+  el(g,'rect',{x:rx-6,y:282,width:12,height:25,rx:3,fill:paint('sphereO'),stroke:'#B23A2C'});
   var st=el(g,'text',{x:300,y:322,'text-anchor':'middle','font-size':13.5,fill:'#93A5AE'});
   st.textContent='游码标尺 0–5 g';
   /* 量筒 */
   var c=$('.cyl');c.innerHTML='';
-  var v0=50,v1=dipped?v0+o.v:v0;
+  var v0=50,v1=v0+(dipped?o.v*dipFrac:0);
   function yOf(v){return 340-v*2.45;}
   el(c,'path',{d:'M706 84 L706 330 Q706 346 722 346 L798 346 Q814 346 814 330 L814 84',
-    fill:'#EFF6FA',stroke:'#9FBCCB','stroke-width':3});
-  el(c,'rect',{x:710,y:yOf(v1),width:100,height:340-yOf(v1),fill:'#7FB8D8',opacity:0.75});
-  if(dipped)el(c,'rect',{x:736,y:yOf(v1)+8,width:48,height:34,rx:7,
-    fill:o.name==='铁块'?'#5A646E':(o.name==='石块'?'#9A8F7E':'#E8A0B4'),
+    fill:paint('glass'),stroke:'#9FBCCB','stroke-width':3});
+  el(c,'rect',{x:710,y:yOf(v1),width:100,height:340-yOf(v1),fill:paint('water'),opacity:0.88});
+  el(c,'ellipse',{cx:760,cy:yOf(v1),rx:50,ry:5,fill:'#fff',opacity:0.5});
+  el(c,'path',{d:'M722 104 L722 322',stroke:'#fff','stroke-width':9,opacity:0.4,'stroke-linecap':'round'});
+  if(dipped&&dipFrac<1){for(var spI=0;spI<7;spI++){
+    var spA=spI/6*Math.PI,spR=18+26*dipFrac;
+    el(c,'circle',{cx:760+Math.cos(spA)*spR,cy:yOf(v1)-Math.sin(spA)*(16*(1-dipFrac)+4),
+      r:2.6,fill:'#4E8FB5',opacity:0.85*(1-dipFrac)});}}
+  if(dipped)el(c,'rect',{x:736,y:yOf(v1)+8+(1-dipFrac)*-46,width:48,height:34,rx:7,
+    fill:o.name==='铁块'?paint('darkmetal'):(o.name==='石块'?paint('soil'):paint('petal')),
     stroke:'#6E7A82','stroke-width':1.8});
   for(var v=0;v<=100;v+=10){
     el(c,'line',{x1:706,y1:yOf(v),x2:v%20===0?730:720,y2:yOf(v),
@@ -280,13 +432,17 @@ function draw(){
       'font-size':13,fill:'#5A7A8C'});lt.textContent=v;}
   }
   var vt=el(c,'text',{x:760,y:372,'text-anchor':'middle','font-size':14.5,fill:'#4B6472'});
-  vt.textContent=dipped?('液面 '+v1+' mL（初读数 50 mL）'):'水面 50 mL';
+  vt.textContent=dipped?('液面 '+Math.round(v1)+' mL（初读数 50 mL）'):'水面 50 mL';
+  var ml=el(c,'text',{x:826,y:104,'font-size':13.5,fill:'#5A7A8C'});ml.textContent='mL';
   /* 读数与判定 */
   $('.rval').textContent=(+$('.rider').value).toFixed(1)+' g';
   $('.r-read').textContent=sum.toFixed(1)+' g'
     +(weights.length?'（砝码 '+weights.join('+')+' + 游码）':'');
   var balanced=Math.abs(sum-mEff)<0.11&&!dipped;
   if(mDone!==null&&!dipped&&!balanced){mDone=null;$('.r-m').textContent='未测';}
+  if(balanced){var bg2=el(g,'circle',{cx:300,cy:196,r:15,fill:'#2C8355',opacity:0.16});
+    var bt2=el(g,'text',{x:300,y:202,'text-anchor':'middle','font-size':15,
+      'font-weight':800,fill:'#2C8355'});bt2.textContent='平';}
   if(balanced&&mDone===null){
     mDone=sum;
     $('.r-m').textContent=mDone.toFixed(1)+' g ✓ 横梁平衡';
@@ -315,14 +471,17 @@ $$('[data-w]').forEach(function(b){b.onclick=function(){
   if(weights.length>=6)return;weights.push(+b.dataset.w);
   weights.sort(function(a,b2){return b2-a;});draw();};});
 $('.clearw').onclick=function(){weights=[];draw();};
-$('.rider').oninput=draw;
+var queueDraw=rafThrottle(draw);
+$('.rider').oninput=function(){
+  $('.rval').textContent=(+this.value).toFixed(1)+' g';queueDraw();};
 $('.dip').onclick=function(){
   if(dipped)return;dipped=true;
   if(mDone===null)wet=true;
-  draw();
+  dipFrac=0;
+  anim(780,function(p){dipFrac=p;draw();},function(){dipFrac=1;draw();},easeOut);
 };
-function reset(){weights=[];wet=false;dipped=false;mDone=null;
-  $('.rider').value=0;$('.r-m').textContent='未测';$('.r-v').textContent='未测';
+function reset(){weights=[];wet=false;dipped=false;mDone=null;dipFrac=0;tiltVel=0;
+  $('.rider').value=0;vxPaintSlider($('.rider'));$('.r-m').textContent='未测';$('.r-v').textContent='未测';
   $('.r-rho').textContent='—';
   $('.concl').innerHTML='先测质量还是先测体积？想一想顺序为什么重要，再动手。';
   draw();}
@@ -338,7 +497,7 @@ draw();
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>怎样测出一块石头的密度</h2><p class="lead">密度是物质的特性，测出质量和体积就能算出密度。用天平测质量，用量筒测体积，再代入 ρ=m/V。顺序不能颠倒，否则石头沾水会让质量偏大。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>m</em>天平测质量</h3><p>放水平台→游码归零→调平衡螺母→<b>左物右码</b>→用镊子加减砝码、移动游码。读数＝砝码总质量＋游码所对刻度值。</p></div><div class="card blue"><h3><em>V</em>量筒测体积</h3><p>量筒中放适量水，读出 V₁；用细线系住石块浸没水中，读出 V₂；石块体积 <b>V＝V₂－V₁</b>。水要能浸没石块，又不能溢出。</p></div><div class="card green"><h3><em>ρ</em>算出密度</h3><p>ρ＝m/V。例如质量 54 g、体积 20 cm³，则 ρ＝2.7 g/cm³，可判断这块石头可能是铝。密度是鉴别物质的重要依据。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>一块金属质量 79 g，放入盛水 50 mL 的量筒后液面升到 60 mL，求它的密度并推测可能是什么金属。</p></div><div class="tip"><b>顺序</b>先测体积再测质量，石块沾水后质量变大，算出的密度会偏大；测液体密度则要先测总质量。</div></div>
-      <div class="figbox"><div class="fig-title">测量固体密度</div><svg class="" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-0E6E7E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E6E7E"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><linearGradient id="dn-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CFE7F5"/><stop offset="100%" stop-color="#8FC3E2"/></linearGradient><radialGradient id="dn-stone" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#D5DBE0"/><stop offset="55%" stop-color="#A7B0B8"/><stop offset="100%" stop-color="#75818A"/></radialGradient><linearGradient id="dn-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EFD28A"/><stop offset="100%" stop-color="#C79A3B"/></linearGradient></defs><style>.dn-hl{opacity:0;animation:dn-hl 10s ease-in-out infinite}.dn-ptr{transform-box:view-box;transform-origin:172px 168px;animation:dn-ptr 3.4s ease-in-out infinite alternate}.dn-pan{animation:dn-pan 3.4s ease-in-out infinite alternate}.dn-pan-r{animation:dn-pan-r 3.4s ease-in-out infinite alternate}.dn-dip{animation:dn-dip 4.6s ease-in-out infinite alternate}.dn-men{animation:dn-men 2.2s ease-in-out infinite alternate}.dn-formula{transform-box:fill-box;transform-origin:center;animation:dn-formula 10s ease-in-out infinite}@keyframes dn-hl{0%{opacity:0}3%{opacity:1}17%{opacity:1}20%{opacity:0}100%{opacity:0}}@keyframes dn-ptr{from{transform:rotate(-3.6deg)}to{transform:rotate(3.6deg)}}@keyframes dn-pan{from{transform:translateY(-2.2px)}to{transform:translateY(2.2px)}}@keyframes dn-pan-r{from{transform:translateY(2.2px)}to{transform:translateY(-2.2px)}}@keyframes dn-dip{from{transform:translateY(-13px)}to{transform:translateY(0)}}@keyframes dn-men{from{transform:translateY(-1.4px);opacity:.65}to{transform:translateY(1.4px);opacity:1}}@keyframes dn-formula{0%,76%{transform:scale(1)}84%,94%{transform:scale(1.055)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){[class*="dn-"]{animation:none!important}}</style><rect x="14" y="56" width="316" height="306" rx="16" fill="#122A36" opacity=".06"/><rect x="14" y="52" width="316" height="306" rx="16" fill="#FFFFFF" stroke="#DCE8EE" stroke-width="1.4"/><text x="36" y="86" font-size="15" fill="#2A6BA8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">① 用天平测质量 m</text><rect x="52" y="318" width="240" height="14" rx="5" fill="#C9CBCE" stroke="#9AA0A6"/><rect x="66" y="332" width="26" height="8" rx="3" fill="#9AA0A6"/><rect x="252" y="332" width="26" height="8" rx="3" fill="#9AA0A6"/><path d="M 160 318 L 172 168 L 184 318 Z" fill="#D7DCE1" stroke="#9AA0A6"/><line x1="56" y1="164" x2="288" y2="164" stroke="#8C959C" stroke-width="7" stroke-linecap="round"/><line x1="196" y1="158" x2="196" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="205" y1="158" x2="205" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="214" y1="158" x2="214" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="223" y1="158" x2="223" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="232" y1="158" x2="232" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="241" y1="158" x2="241" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="250" y1="158" x2="250" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="259" y1="158" x2="259" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="268" y1="158" x2="268" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><rect x="222" y="152" width="16" height="24" rx="4" fill="#2A6BA8"/><text x="230" y="142" font-size="13" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">游码</text><circle cx="52" cy="164" r="9" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.4"/><circle cx="292" cy="164" r="9" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.4"/><rect x="140" y="258" width="64" height="30" rx="6" fill="#FFFFFF" stroke="#B8C4CC" stroke-width="1.4"/><line x1="148" y1="264" x2="148" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><line x1="160" y1="264" x2="160" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><line x1="172" y1="264" x2="172" y2="276" stroke="#B23A2C" stroke-width="1.8"/><line x1="184" y1="264" x2="184" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><line x1="196" y1="264" x2="196" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><g class="dn-ptr"><line x1="172" y1="168" x2="172" y2="262" stroke="#2A6BA8" stroke-width="3"/><path d="M 172 270 l -6 -11 l 12 0 Z" fill="#2A6BA8"/></g><text x="172" y="306" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">指针指中央刻度线</text><g class="dn-pan"><line x1="84" y1="164" x2="48" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><line x1="84" y1="164" x2="120" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><path d="M 44 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/></g><g class="dn-pan-r"><line x1="260" y1="164" x2="224" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><line x1="260" y1="164" x2="296" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><path d="M 220 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/></g><g class="dn-pan"><path d="M 56 215 L 60 196 L 73 185 L 90 182 L 106 191 L 112 206 L 104 216 L 77 218 Z" fill="url(#dn-stone)" stroke="#6E787F" stroke-width="1.6" stroke-linejoin="round"/><path d="M 67 196 L 82 189 L 95 198" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".45"/><circle cx="93" cy="208" r="3" fill="#6E787F" opacity=".5"/><circle cx="73" cy="209" r="2" fill="#6E787F" opacity=".5"/></g><text x="84" y="262" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">左物：石块</text><g class="dn-pan-r"><rect x="232" y="186" width="26" height="30" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/><circle cx="245" cy="182" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/><text x="245.0" y="206.0" font-size="13" fill="#6B5327" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">50</text></g><g class="dn-pan-r"><rect x="259" y="192" width="20" height="24" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/><circle cx="269" cy="188" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/><text x="269.0" y="209.0" font-size="13" fill="#6B5327" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">20</text></g><g class="dn-pan-r"><rect x="286" y="198" width="14" height="18" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/><circle cx="293" cy="194" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/><text x="293.0" y="212.0" font-size="13" fill="#6B5327" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">10</text></g><text x="260" y="262" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">右码：砝码（g）</text><rect class="dn-hl" style="animation-delay:0s" x="14" y="52" width="316" height="306" rx="16" fill="none" stroke="#2A6BA8" stroke-width="3.2"/><rect x="346" y="56" width="300" height="306" rx="16" fill="#122A36" opacity=".06"/><rect x="346" y="52" width="300" height="306" rx="16" fill="#FFFFFF" stroke="#DCE8EE" stroke-width="1.4"/><text x="368" y="86" font-size="15" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">② 用量筒测体积 V</text><path d="M 442 122 L 442 308 Q 442 322 458 322 L 530 322 Q 546 322 546 308 L 546 122" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/><path d="M 445 176 L 445 308 Q 445 319 458 319 L 530 319 Q 543 319 543 308 L 543 176 Z" fill="url(#dn-water)" opacity=".85"/><path class="dn-men" d="M 445 176 Q 494.0 186 543 176" fill="none" stroke="#2A6BA8" stroke-width="2.4"/><line x1="408" y1="228" x2="552" y2="228" stroke="#2A6BA8" stroke-width="1.6" stroke-dasharray="6 4"/><text x="402" y="233" text-anchor="end" font-size="15" font-weight="700" fill="#2A6BA8">V<tspan dy="4" font-size="13">1</tspan></text><line x1="542" y1="180" x2="580" y2="158" stroke="#2A6BA8" stroke-width="1.3"/><circle cx="542" cy="180" r="3" fill="#2A6BA8"/><text x="584" y="154" font-size="15" font-weight="800" fill="#2A6BA8">V<tspan dy="4" font-size="13">2</tspan><tspan dy="-4"> = 70</tspan></text><text x="584" y="178" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">放入石块后</text><text x="402" y="208" font-size="13" fill="#5A6E78" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">原水面</text><text x="402" y="252" font-size="13" fill="#2A6BA8" text-anchor="end" font-weight="600" letter-spacing="0" opacity="1">50 mL</text><line x1="442" y1="150" x2="462" y2="150" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="155" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">80</text><line x1="442" y1="160.4" x2="453" y2="160.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="170.8" x2="453" y2="170.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="181.2" x2="453" y2="181.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="191.6" x2="453" y2="191.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="202" x2="462" y2="202" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="207" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">60</text><line x1="442" y1="212.4" x2="453" y2="212.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="222.8" x2="453" y2="222.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="233.2" x2="453" y2="233.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="243.6" x2="453" y2="243.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="254" x2="462" y2="254" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="259" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">40</text><line x1="442" y1="264.4" x2="453" y2="264.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="274.8" x2="453" y2="274.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="285.2" x2="453" y2="285.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="295.6" x2="453" y2="295.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="306" x2="462" y2="306" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="311" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">20</text><line x1="442" y1="316.4" x2="453" y2="316.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="326.8" x2="453" y2="326.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="337.2" x2="453" y2="337.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="347.6" x2="453" y2="347.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="514" y1="116" x2="508" y2="262" stroke="#8A6D3B" stroke-width="1.8" stroke-dasharray="5 3"/><g class="dn-dip"><path d="M 476 301 L 479 282 L 493 271 L 510 267 L 527 277 L 532 292 L 525 302 L 496 304 Z" fill="url(#dn-stone)" stroke="#6E787F" stroke-width="1.6" stroke-linejoin="round"/><path d="M 487 282 L 502 275 L 515 284" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".45"/><circle cx="514" cy="294" r="3" fill="#6E787F" opacity=".5"/><circle cx="493" cy="296" r="2" fill="#6E787F" opacity=".5"/></g><text x="395.7" y="348" font-size="13.5" font-weight="400" fill="#5A6E78">石块浸没，V = V</text><text x="495.9" y="352" font-size="13" font-weight="400" fill="#5A6E78">2</text><text x="503.4" y="348" font-size="13.5" font-weight="400" fill="#5A6E78"> − V</text><text x="528.3" y="352" font-size="13" font-weight="400" fill="#5A6E78">1</text><text x="535.8" y="348" font-size="13.5" font-weight="400" fill="#5A6E78"> = 20 cm</text><text x="588.7" y="342" font-size="13" font-weight="400" fill="#5A6E78">3</text><text x="496" y="112" font-size="13" fill="#7A8C95" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">读数时视线与凹液面最低处相平</text><rect class="dn-hl" style="animation-delay:2s" x="346" y="52" width="300" height="306" rx="16" fill="none" stroke="#B97213" stroke-width="3.2"/><rect x="662" y="56" width="324" height="306" rx="16" fill="#122A36" opacity=".06"/><rect x="662" y="52" width="324" height="306" rx="16" fill="#F7FBFC" stroke="#0E6E7E" stroke-width="1.4"/><text x="824" y="92" font-size="15" fill="#0E6E7E" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">③ 代入公式算密度</text><text class="dn-formula" x="824" y="162" text-anchor="middle" font-size="42" font-weight="800" fill="#0E6E7E">ρ = m / V</text><text x="824" y="196" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">单位：kg/m³ 或 g/cm³</text><text x="824" y="220" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">1 g/cm³ = 1×10³ kg/m³</text><line x1="696" y1="238" x2="952" y2="238" stroke="#CFE0E4" stroke-width="1.4"/><text x="824" y="268" font-size="14.5" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">例：m = 54 g，V = 20 cm³</text><text x="824" y="298" font-size="16" fill="#0E6E7E" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">ρ = 54 ÷ 20 = 2.7 g/cm³</text><rect x="712" y="312" width="224" height="32" rx="9" fill="#E9F4F6"/><text x="824" y="333" font-size="13.5" fill="#0E6E7E" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">对照密度表：可能是铝</text><rect class="dn-hl" style="animation-delay:8s" x="662" y="52" width="324" height="306" rx="16" fill="none" stroke="#0E6E7E" stroke-width="3.2"/><rect x="14" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:0s" x="14" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="38" cy="398" r="12" fill="#0E6E7E"/><text x="38" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">1</text><text x="58" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">天平测质量 m</text><path d="M 199 398 L 211 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="214" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:2s" x="214" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="238" cy="398" r="12" fill="#0E6E7E"/><text x="238" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">2</text><text x="258" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">量筒读 V1</text><path d="M 399 398 L 411 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="414" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:4s" x="414" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="438" cy="398" r="12" fill="#0E6E7E"/><text x="438" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">3</text><text x="458" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">浸没石块读 V2</text><path d="M 599 398 L 611 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="614" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:6s" x="614" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="638" cy="398" r="12" fill="#0E6E7E"/><text x="638" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">4</text><text x="658" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">V = V2 − V1</text><path d="M 799 398 L 811 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="814" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:8s" x="814" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="838" cy="398" r="12" fill="#0E6E7E"/><text x="838" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">5</text><text x="858" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">算 ρ = m/V</text><text x="500" y="450" font-size="13.5" fill="#7A8C95" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">先测质量再测体积：石块沾水后质量偏大，算出的密度会偏大</text></svg><div class="cap">测密度的三步：天平测质量、量筒测体积、代入公式计算。</div></div>
+      <div class="figbox"><div class="fig-title">测量固体密度</div><svg class="" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-0E6E7E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E6E7E"/></marker><linearGradient id="dn-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CFE7F5"/><stop offset="100%" stop-color="#8FC3E2"/></linearGradient><radialGradient id="dn-stone" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#D5DBE0"/><stop offset="55%" stop-color="#A7B0B8"/><stop offset="100%" stop-color="#75818A"/></radialGradient><linearGradient id="dn-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EFD28A"/><stop offset="100%" stop-color="#C79A3B"/></linearGradient></defs><style>.dn-hl{opacity:0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 3px 8px rgba(34,50,59,.32));animation:dn-hl 10s cubic-bezier(.22,1,.36,1) infinite}.dn-ptr{transform-box:view-box;transform-origin:172px 168px;animation:dn-ptr 5.2s cubic-bezier(.45,.05,.2,1) infinite}.dn-pan{animation:dn-pan 5.2s cubic-bezier(.45,.05,.2,1) infinite}.dn-pan-r{animation:dn-pan-r 5.2s cubic-bezier(.45,.05,.2,1) infinite}.dn-dip{animation:dn-dip 5.4s cubic-bezier(.45,.05,.2,1) infinite}.dn-ripple{transform-box:fill-box;transform-origin:center;animation:dn-ripple 5.4s cubic-bezier(.22,1,.36,1) infinite}.dn-men{animation:dn-men 2.8s cubic-bezier(.45,.05,.2,1) infinite alternate}.dn-formula{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 2px 5px rgba(14,110,126,.35));animation:dn-formula 10s cubic-bezier(.34,1.4,.5,1) infinite}@keyframes dn-hl{0%{opacity:0;transform:scale(.993)}3%{opacity:1;transform:scale(1.004)}7%,17%{opacity:1;transform:scale(1)}21%,100%{opacity:0;transform:scale(.997)}}@keyframes dn-ptr{0%{transform:rotate(-3.8deg)}16%{transform:rotate(3.1deg)}32%{transform:rotate(-2.3deg)}48%{transform:rotate(1.5deg)}64%{transform:rotate(-.8deg)}80%,92%{transform:rotate(0)}100%{transform:rotate(-3.8deg)}}@keyframes dn-pan{0%{transform:translateY(-2.4px)}16%{transform:translateY(1.9px)}32%{transform:translateY(-1.4px)}48%{transform:translateY(.9px)}64%{transform:translateY(-.5px)}80%,92%{transform:translateY(0)}100%{transform:translateY(-2.4px)}}@keyframes dn-pan-r{0%{transform:translateY(2.4px)}16%{transform:translateY(-1.9px)}32%{transform:translateY(1.4px)}48%{transform:translateY(-.9px)}64%{transform:translateY(.5px)}80%,92%{transform:translateY(0)}100%{transform:translateY(2.4px)}}@keyframes dn-dip{0%,14%{transform:translateY(-14px)}46%{transform:translateY(1.6px)}56%{transform:translateY(-.8px)}64%,86%{transform:translateY(0)}100%{transform:translateY(-14px)}}@keyframes dn-ripple{0%,40%{transform:scale(.35);opacity:0}52%{opacity:.85}78%,100%{transform:scale(1.5);opacity:0}}@keyframes dn-men{0%,30%{transform:translateY(-1.3px);opacity:.65}78%,100%{transform:translateY(1.3px);opacity:1}}@keyframes dn-formula{0%,76%{transform:scale(1)}83%{transform:scale(1.065)}89%{transform:scale(.995)}93%,97%{transform:scale(1.03)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){[class*="dn-"]{animation:none!important}}</style><rect x="17" y="59" width="310" height="303" rx="16" fill="#122A36" opacity=".05"/><rect x="15.5" y="56" width="313" height="304" rx="16" fill="#122A36" opacity=".07"/><rect x="14" y="52" width="316" height="306" rx="16" fill="#FFFFFF" stroke="#DCE8EE" stroke-width="1.4"/><path d="M 30 53.6 h 284" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="36" y="86" font-size="15" fill="#2A6BA8" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">① 用天平测质量 m</text><rect x="52" y="318" width="240" height="14" rx="5" fill="#C9CBCE" stroke="#9AA0A6"/><rect x="66" y="332" width="26" height="8" rx="3" fill="#9AA0A6"/><rect x="252" y="332" width="26" height="8" rx="3" fill="#9AA0A6"/><path d="M 160 318 L 172 168 L 184 318 Z" fill="#D7DCE1" stroke="#9AA0A6"/><line x1="56" y1="164" x2="288" y2="164" stroke="#8C959C" stroke-width="7" stroke-linecap="round"/><line x1="196" y1="158" x2="196" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="205" y1="158" x2="205" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="214" y1="158" x2="214" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="223" y1="158" x2="223" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="232" y1="158" x2="232" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="241" y1="158" x2="241" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="250" y1="158" x2="250" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="259" y1="158" x2="259" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><line x1="268" y1="158" x2="268" y2="170" stroke="#FFFFFF" stroke-width="1.4"/><rect x="222" y="152" width="16" height="24" rx="4" fill="#2A6BA8"/><text x="230" y="142" font-size="13" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">游码</text><circle cx="52" cy="164" r="9" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.4"/><circle cx="292" cy="164" r="9" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.4"/><rect x="140" y="258" width="64" height="30" rx="6" fill="#FFFFFF" stroke="#B8C4CC" stroke-width="1.4"/><line x1="148" y1="264" x2="148" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><line x1="160" y1="264" x2="160" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><line x1="172" y1="264" x2="172" y2="276" stroke="#B23A2C" stroke-width="1.8"/><line x1="184" y1="264" x2="184" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><line x1="196" y1="264" x2="196" y2="272" stroke="#8FA3AD" stroke-width="1.8"/><g class="dn-ptr"><line x1="172" y1="168" x2="172" y2="262" stroke="#2A6BA8" stroke-width="3"/><path d="M 172 270 l -6 -11 l 12 0 Z" fill="#2A6BA8"/></g><text x="172" y="306" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">指针指中央刻度线</text><g class="dn-pan"><line x1="84" y1="164" x2="48" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><line x1="84" y1="164" x2="120" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><path d="M 44 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/></g><g class="dn-pan-r"><line x1="260" y1="164" x2="224" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><line x1="260" y1="164" x2="296" y2="216" stroke="#9AA0A6" stroke-width="1.6"/><path d="M 220 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/></g><g class="dn-pan"><path d="M 56 215 L 60 196 L 73 185 L 90 182 L 106 191 L 112 206 L 104 216 L 77 218 Z" fill="url(#dn-stone)" stroke="#6E787F" stroke-width="1.6" stroke-linejoin="round"/><path d="M 67 196 L 82 189 L 95 198" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".45"/><circle cx="93" cy="208" r="3" fill="#6E787F" opacity=".5"/><circle cx="73" cy="209" r="2" fill="#6E787F" opacity=".5"/></g><text x="84" y="262" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">左物：石块</text><g class="dn-pan-r"><rect x="232" y="186" width="26" height="30" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/><circle cx="245" cy="182" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/><text x="245.0" y="206.0" font-size="13" fill="#6B5327" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">50</text></g><g class="dn-pan-r"><rect x="259" y="192" width="20" height="24" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/><circle cx="269" cy="188" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/><text x="269.0" y="209.0" font-size="13" fill="#6B5327" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">20</text></g><g class="dn-pan-r"><rect x="286" y="198" width="14" height="18" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/><circle cx="293" cy="194" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/><text x="293.0" y="212.0" font-size="13" fill="#6B5327" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">10</text></g><text x="260" y="262" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">右码：砝码（g）</text><rect class="dn-hl" style="animation-delay:0s" x="14" y="52" width="316" height="306" rx="16" fill="none" stroke="#2A6BA8" stroke-width="3.2" opacity="0"/><rect x="349" y="59" width="294" height="303" rx="16" fill="#122A36" opacity=".05"/><rect x="347.5" y="56" width="297" height="304" rx="16" fill="#122A36" opacity=".07"/><rect x="346" y="52" width="300" height="306" rx="16" fill="#FFFFFF" stroke="#DCE8EE" stroke-width="1.4"/><path d="M 362 53.6 h 268" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="368" y="86" font-size="15" fill="#B97213" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">② 用量筒测体积 V</text><path d="M 442 122 L 442 308 Q 442 322 458 322 L 530 322 Q 546 322 546 308 L 546 122" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/><path d="M 445 176 L 445 308 Q 445 319 458 319 L 530 319 Q 543 319 543 308 L 543 176 Z" fill="url(#dn-water)" opacity=".85"/><path class="dn-men" d="M 445 176 Q 494.0 186 543 176" fill="none" stroke="#2A6BA8" stroke-width="2.4"/><line x1="408" y1="228" x2="552" y2="228" stroke="#2A6BA8" stroke-width="1.6" stroke-dasharray="6 4"/><text x="402" y="233" text-anchor="end" font-size="15" font-weight="700" fill="#2A6BA8">V<tspan dy="4" font-size="13">1</tspan></text><line x1="542" y1="180" x2="580" y2="158" stroke="#2A6BA8" stroke-width="1.3"/><circle cx="542" cy="180" r="6" fill="#2A6BA8" opacity=".16"/><circle cx="542" cy="180" r="3" fill="#2A6BA8" stroke="#FFFFFF" stroke-width="1.1"/><text x="584" y="154" font-size="15" font-weight="800" fill="#2A6BA8">V<tspan dy="4" font-size="13">2</tspan><tspan dy="-4"> = 70</tspan></text><text x="584" y="178" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">放入石块后</text><text x="402" y="208" font-size="13" fill="#5A6E78" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">原水面</text><text x="402" y="252" font-size="13" fill="#2A6BA8" text-anchor="end" font-weight="600" letter-spacing="0" opacity="1">50 mL</text><line x1="442" y1="150" x2="462" y2="150" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="155" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">80</text><line x1="442" y1="160.4" x2="453" y2="160.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="170.8" x2="453" y2="170.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="181.2" x2="453" y2="181.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="191.6" x2="453" y2="191.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="202" x2="462" y2="202" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="207" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">60</text><line x1="442" y1="212.4" x2="453" y2="212.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="222.8" x2="453" y2="222.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="233.2" x2="453" y2="233.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="243.6" x2="453" y2="243.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="254" x2="462" y2="254" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="259" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">40</text><line x1="442" y1="264.4" x2="453" y2="264.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="274.8" x2="453" y2="274.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="285.2" x2="453" y2="285.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="295.6" x2="453" y2="295.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="306" x2="462" y2="306" stroke="#7E97A3" stroke-width="1.8"/><text x="468" y="311" font-size="13" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">20</text><line x1="442" y1="316.4" x2="453" y2="316.4" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="326.8" x2="453" y2="326.8" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="337.2" x2="453" y2="337.2" stroke="#A9BEC8" stroke-width="1.2"/><line x1="442" y1="347.6" x2="453" y2="347.6" stroke="#A9BEC8" stroke-width="1.2"/><line x1="514" y1="116" x2="508" y2="262" stroke="#8A6D3B" stroke-width="1.8" stroke-dasharray="5 3"/><ellipse class="dn-ripple" cx="504" cy="182" rx="34" ry="6" fill="none" stroke="#2A6BA8" stroke-width="2.2" opacity="0"/><g class="dn-dip"><path d="M 476 301 L 479 282 L 493 271 L 510 267 L 527 277 L 532 292 L 525 302 L 496 304 Z" fill="url(#dn-stone)" stroke="#6E787F" stroke-width="1.6" stroke-linejoin="round"/><path d="M 487 282 L 502 275 L 515 284" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".45"/><circle cx="514" cy="294" r="3" fill="#6E787F" opacity=".5"/><circle cx="493" cy="296" r="2" fill="#6E787F" opacity=".5"/></g><text x="395.7" y="348" font-size="13.5" font-weight="400" fill="#5A6E78">石块浸没，V = V</text><text x="495.9" y="352" font-size="13" font-weight="400" fill="#5A6E78">2</text><text x="503.4" y="348" font-size="13.5" font-weight="400" fill="#5A6E78"> − V</text><text x="528.3" y="352" font-size="13" font-weight="400" fill="#5A6E78">1</text><text x="535.8" y="348" font-size="13.5" font-weight="400" fill="#5A6E78"> = 20 cm</text><text x="588.7" y="342" font-size="13" font-weight="400" fill="#5A6E78">3</text><text x="496" y="112" font-size="13" fill="#7A8C95" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">读数时视线与凹液面最低处相平</text><rect class="dn-hl" style="animation-delay:2s" x="346" y="52" width="300" height="306" rx="16" fill="none" stroke="#B97213" stroke-width="3.2" opacity="0"/><rect x="665" y="59" width="318" height="303" rx="16" fill="#122A36" opacity=".05"/><rect x="663.5" y="56" width="321" height="304" rx="16" fill="#122A36" opacity=".07"/><rect x="662" y="52" width="324" height="306" rx="16" fill="#F7FBFC" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 678 53.6 h 292" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="824" y="92" font-size="15" fill="#0E6E7E" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">③ 代入公式算密度</text><text class="dn-formula" x="824" y="162" text-anchor="middle" font-size="42" font-weight="800" fill="#0E6E7E">ρ = m / V</text><text x="824" y="196" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">单位：kg/m³ 或 g/cm³</text><text x="824" y="220" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">1 g/cm³ = 1×10³ kg/m³</text><line x1="696" y1="238" x2="952" y2="238" stroke="#CFE0E4" stroke-width="1.4"/><text x="824" y="268" font-size="14.5" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">例：m = 54 g，V = 20 cm³</text><text x="824" y="298" font-size="16" fill="#0E6E7E" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">ρ = 54 ÷ 20 = 2.7 g/cm³</text><rect x="712" y="312" width="224" height="32" rx="9" fill="#E9F4F6"/><text x="824" y="333" font-size="13.5" fill="#0E6E7E" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">对照密度表：可能是铝</text><rect class="dn-hl" style="animation-delay:8s" x="662" y="52" width="324" height="306" rx="16" fill="none" stroke="#0E6E7E" stroke-width="3.2" opacity="0"/><rect x="14" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:0s" x="14" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="38" cy="398" r="12" fill="#0E6E7E"/><text x="38" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">1</text><text x="58" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">天平测质量 m</text><path d="M 199 398 L 211 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="214" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:2s" x="214" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="238" cy="398" r="12" fill="#0E6E7E"/><text x="238" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">2</text><text x="258" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">量筒读 V1</text><path d="M 399 398 L 411 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="414" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:4s" x="414" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="438" cy="398" r="12" fill="#0E6E7E"/><text x="438" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">3</text><text x="458" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">浸没石块读 V2</text><path d="M 599 398 L 611 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="614" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:6s" x="614" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="638" cy="398" r="12" fill="#0E6E7E"/><text x="638" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">4</text><text x="658" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">V = V2 − V1</text><path d="M 799 398 L 811 398" fill="none" stroke="#0E6E7E" stroke-width="2.4" marker-end="url(#ah-0E6E7E)"/><rect x="814" y="378" width="182" height="40" rx="12" fill="#F4FAFC" stroke="#DCE8EE"/><rect class="dn-hl" style="animation-delay:8s" x="814" y="378" width="182" height="40" rx="12" fill="none" stroke="#0E6E7E" stroke-width="2.8"/><circle cx="838" cy="398" r="12" fill="#0E6E7E"/><text x="838" y="403" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="0" opacity="1">5</text><text x="858" y="403" font-size="13.5" fill="#3A5563" text-anchor="start" font-weight="600" letter-spacing="0" opacity="1">算 ρ = m/V</text><text x="500" y="450" font-size="13.5" fill="#7A8C95" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">先测质量再测体积：石块沾水后质量偏大，算出的密度会偏大</text></svg><div class="cap">测密度的三步：天平测质量、量筒测体积、代入公式计算。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>ρ＝m/V，1 g/cm³＝1×10³ kg/m³</li><li>先测质量再测体积</li><li>密度可用来鉴别物质</li></ul></div>
 </section><section class="page">
@@ -1085,6 +1244,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       setTimeout(function(){api.resize();},80);
     });
   }
+  /* 离屏暂停 CSS/SVG 动画：图框滚出视口或切到后台时挂 .anim-off，
+     回到视口自动续播；不支持 IntersectionObserver 时保持原行为。 */
+  if('IntersectionObserver' in window){
+    var animIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('anim-off',!e.isIntersecting);
+      });
+    },{threshold:0.02});
+    document.querySelectorAll('.figbox,.cover .art').forEach(function(el){
+      animIO.observe(el);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('anim-off',document.hidden);
+  });
   go(0);
 })();
 </script>

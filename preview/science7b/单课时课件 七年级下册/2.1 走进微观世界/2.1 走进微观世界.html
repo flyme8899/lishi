@@ -5,7 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2.1 走进微观世界</title>
 <style>
+/* ===== 共享动画设计系统（令牌）=====
+   缓动/时长/阴影/渐变/标签色只在此定义，各页与内嵌 SVG 图形共用；
+   动画只动 transform/opacity（虚线流为 stroke-dashoffset），不触发布局。 */
+:root{
+  --teal:#0E6E7E; --teal2:#16909F; --ink:#122A36; --mut:#4B6472;
+  --faint:#8397A1; --line:#DCE8EE; --line-soft:#E1EDF1;
+  --label-ink:#6E8794; --caption-ink:#7C929E;
+  --label-bg:#F1F8FA; --label-border:#DCE8EE;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.35,.64,1);
+  --dur-fast:140ms; --dur:220ms; --dur-slow:440ms; --dur-flow:1s;
+  --shadow-card:0 1px 2px rgba(18,42,54,.04),0 8px 24px rgba(18,42,54,.06);
+  --shadow-fig:0 1px 2px rgba(18,42,54,.05),0 14px 36px rgba(14,110,126,.10),
+               inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-hover:0 2px 4px rgba(18,42,54,.05),0 16px 40px rgba(14,110,126,.13),
+                 inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-pop:0 8px 24px rgba(18,42,54,.14);
+  --grad-card:linear-gradient(180deg,#FFFFFF 0%,#FBFDFE 100%);
+  --grad-fig:radial-gradient(circle at 88% 0%,rgba(22,144,159,.07),transparent 46%),
+             linear-gradient(180deg,#FFFFFF 0%,#F8FCFD 100%);
+  --grad-teal:linear-gradient(140deg,var(--teal),var(--teal2));
+  --grad-label:linear-gradient(180deg,#FFFFFF,var(--label-bg));
+  --ring:0 0 0 3px rgba(22,144,159,.30);
+}
 *{box-sizing:border-box;}
+/* 焦点：键盘可见、鼠标不打扰；outline 不占布局 */
+button,input,[tabindex]{-webkit-tap-highlight-color:transparent;}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--teal2);outline-offset:2px;box-shadow:var(--ring);}
+button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none;}
+/* 离屏/切后台暂停（JS 给 .anim-off；未激活页本身 display:none） */
+.anim-off *,body.anim-off *,.page:not(.on) *{animation-play-state:paused!important;}
+/* 悬停/聚焦图内暂停，便于读标注（触屏无 hover，不受影响） */
+@media (hover:hover) and (pointer:fine){
+  .figbox:hover svg *,.figbox:focus-within svg *{animation-play-state:paused!important;}
+}
 html,body{margin:0;height:100%;overflow:hidden;background:#0A1A21;}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#122A36;-webkit-font-smoothing:antialiased;}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
@@ -18,22 +54,36 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;c
 .nav{position:absolute;left:0;right:0;top:0;height:76px;padding:0 44px;display:flex;align-items:center;gap:26px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-bottom:1px solid #DCE8EE;z-index:20;}
 .brand{display:flex;align-items:center;gap:12px;min-width:330px;}
-.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#0E6E7E,#16909F);
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--grad-teal);
+  box-shadow:0 6px 16px rgba(14,110,126,.28),inset 0 1px 0 rgba(255,255,255,.35);
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;}
 .brand b{display:block;font-size:16.5px;letter-spacing:.4px;}
-.brand small{display:block;font-size:11.5px;color:#8397A1;letter-spacing:1.4px;margin-top:2px;}
+.brand small{display:block;font-size:11.5px;color:var(--faint);letter-spacing:1.4px;margin-top:2px;}
 .tabs{display:flex;gap:5px;flex:1;overflow-x:auto;scrollbar-width:none;}
 .tabs::-webkit-scrollbar{display:none;}
-.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:#4B6472;cursor:pointer;white-space:nowrap;flex:none;}
+.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;flex:none;
+  transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
 .tabs button:hover{background:#EAF4F7;}
-.tabs button.on{background:#0E6E7E;color:#fff;font-weight:600;}
+.tabs button:active{transform:scale(.96);}
+.tabs button.on{background:var(--grad-teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .pager{display:flex;align-items:center;gap:8px;}
-.pager button{border:1px solid #DCE8EE;background:#fff;border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:#4B6472;font-size:15px;}
-.pager button:hover{border-color:#16909F;color:#0E6E7E;}
-.pager #pager{font-size:13px;color:#8397A1;letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.pager button{border:1px solid var(--line);background:var(--grad-card);border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:var(--mut);font-size:15px;
+  transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
+.pager button:hover{border-color:var(--teal2);color:var(--teal);}
+.pager button:active{transform:scale(.94);}
+.pager #pager{font-size:13px;color:var(--faint);letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
 main{position:absolute;inset:76px 0 0 0;}
 .page{position:absolute;inset:0;padding:34px 54px 26px;display:none;flex-direction:column;}
 .page.on{display:flex;}
+/* 入场：仅 transform/opacity，backwards 填充以免压住后续 hover 位移 */
+@keyframes rise-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.page.on .phead,.page.on .cover>div{animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .cards>.card,.page.on .cards>.tip,.page.on .steps li,.page.on .quiz>.q{
+  animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .figbox{animation:rise-in var(--dur-slow) var(--ease-out) 70ms backwards;}
+.page.on .cards>:nth-child(2),.page.on .steps li:nth-child(2),.page.on .quiz>.q:nth-child(2){animation-delay:45ms;}
+.page.on .cards>:nth-child(3),.page.on .steps li:nth-child(3),.page.on .quiz>.q:nth-child(3){animation-delay:90ms;}
+.page.on .cards>:nth-child(n+4),.page.on .steps li:nth-child(n+4),.page.on .quiz>.q:nth-child(n+4){animation-delay:135ms;}
 .phead{flex:none;margin-bottom:18px;}
 .kick{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;color:#16909F;font-weight:600;}
 .kick i{display:block;width:30px;height:2px;background:#16909F;}
@@ -43,33 +93,42 @@ main{position:absolute;inset:76px 0 0 0;}
 .pbody.wide{grid-template-columns:1fr;}
 .cards{display:flex;flex-direction:column;gap:14px;min-height:0;}
 .cards .tip{margin-top:auto;}
-.card.task{background:#F4FAFC;border-style:dashed;border-color:#BFDCE6;}
-.card.task h3 em{color:#0E6E7E;background:#DDF0F4;}
-.card{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
+.card.task{background:linear-gradient(180deg,#F7FCFD,#F0F8FA);border-style:dashed;border-color:#BFDCE6;}
+.card.task h3 em{color:var(--teal);background:#DDF0F4;}
+.card{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-card);}
 .card:only-of-type{flex:0 0 auto;}
 .card h3{margin:0 0 7px;font-size:20.5px;display:flex;align-items:center;gap:9px;}
-.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:#16909F;background:#E4F3F6;border-radius:6px;padding:3px 7px;font-weight:600;}
+.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--teal2);background:var(--grad-label);border:1px solid var(--label-border);border-radius:6px;padding:2px 7px;font-weight:600;}
 .card p{margin:0;font-size:16px;line-height:1.78;color:#3A5563;}
 .card p b{color:#0E6E7E;}
 .card.amber h3 em{color:#B97213;background:#FCF1DC;}
 .card.blue h3 em{color:#2A6BA8;background:#E7F0F9;}
 .card.green h3 em{color:#2C8355;background:#E3F2EA;}
-.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;}
+.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;box-shadow:var(--shadow-card);}
 .tip b{color:#B97213;letter-spacing:1px;margin-right:6px;}
-.figbox{background:#fff;border:1px solid #E1EDF1;border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.figbox .fig-title{font-size:14px;color:#8397A1;letter-spacing:1.6px;margin-bottom:6px;}
+.figbox{background:var(--grad-fig);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:var(--shadow-fig);
+  transition:box-shadow var(--dur) var(--ease-out);}
+@media (hover:hover) and (pointer:fine){.figbox:hover{box-shadow:var(--shadow-hover);}}
+.figbox .fig-title{font-size:14px;font-weight:600;color:var(--label-ink);letter-spacing:1.6px;margin-bottom:6px;}
+.figbox .fig-title:before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;
+  background:var(--grad-teal);vertical-align:middle;margin-right:9px;}
 .figbox svg{width:100%;flex:1;min-height:0;}
-.cap{margin-top:8px;font-size:13.5px;color:#8397A1;line-height:1.6;border-top:1px dashed #E1EDF1;padding-top:8px;}
+/* 图注/注记/图例共用同一标签色阶，避免各页深浅不一 */
+.cap{margin-top:8px;font-size:13.5px;color:var(--caption-ink);line-height:1.6;border-top:1px dashed var(--line-soft);padding-top:8px;}
+.cap b,.capnote b{color:var(--teal);font-weight:600;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-.chips .chip{border:1px solid #DCE8EE;background:#FBFDFE;color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:.18s;}
-.chips .chip:hover{border-color:#16909F;color:#0E6E7E;}
-.chips .chip.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.sp{transition:.22s;}
+.chips .chip{border:1px solid var(--line);background:var(--grad-label);color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.chips .chip:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.chips .chip:active{transform:scale(.96);}
+.chips .chip.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
+.sp{transition:filter var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out);}
 .sp.hl{filter:drop-shadow(0 0 7px rgba(224,106,38,.85));}
-.capnote{font-size:12.5px;color:#93A5AE;margin-top:6px;}
+.capnote{font-size:12.5px;color:var(--caption-ink);line-height:1.6;margin-top:6px;}
 .kps{flex:none;margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(90deg,#FDF6E6,#FBFDFE 60%);
-  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;}
-.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:#FCF1DC;border-radius:6px;padding:4px 8px;}
+  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-card);}
+.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:linear-gradient(180deg,#FFF8E8,#FCF1DC);border:1px solid #F0E2C2;border-radius:6px;padding:3px 8px;}
 .kps ul{margin:0;padding:0;list-style:none;display:flex;gap:30px;flex-wrap:wrap;}
 .kps li{font-size:15.5px;color:#5A4630;line-height:1.7;position:relative;padding-left:14px;}
 .kps li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#D9A24A;}
@@ -81,56 +140,81 @@ body.hide-kp .kps{display:none;}
 .cover h1 span{color:#0E6E7E;}
 .cover .sub{margin:18px 0 0;font-size:18px;line-height:1.9;color:#4B6472;max-width:880px;}
 .stats{display:flex;gap:16px;margin-top:34px;}
-.stat{background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:14px 20px;min-width:150px;}
-.stat b{display:block;font-size:30px;color:#0E6E7E;font-weight:800;line-height:1.1;}
-.stat span{font-size:13px;color:#8397A1;letter-spacing:.6px;}
-.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid #DCE8EE;background:#fff;
-  box-shadow:0 24px 60px rgba(14,110,126,.14);}
+.stat{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:14px 20px;min-width:150px;box-shadow:var(--shadow-card);}
+.stat b{display:block;font-size:30px;color:var(--teal);font-weight:800;line-height:1.1;}
+.stat span{font-size:13px;color:var(--faint);letter-spacing:.6px;}
+.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff;
+  box-shadow:0 24px 60px rgba(14,110,126,.16),inset 0 1px 0 rgba(255,255,255,.9);}
 .cover .art img{width:100%;height:100%;object-fit:cover;display:block;}
-.cover .art .tag{position:absolute;left:18px;bottom:18px;background:rgba(8,28,36,.72);color:#fff;font-size:13px;letter-spacing:2px;padding:7px 12px;border-radius:8px;}
+.cover .art .tag{position:absolute;left:18px;bottom:18px;background:linear-gradient(180deg,rgba(10,36,46,.78),rgba(8,28,36,.72));
+  border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-pop);color:#fff;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:8px;}
 /* 3D */
 .viewer{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;
-  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
+  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(220,232,238,.7);}
 .viewer canvas{display:block;width:100%;height:100%;}
-.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--label-ink);
+  background:rgba(255,255,255,.86);border:1px solid var(--label-border);padding:3px 8px;border-radius:6px;}
 
-.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
-  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
-  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,252,253,.92));
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:var(--shadow-pop);font-size:13px;color:#3A5563;}
 .viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
-.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 12px;font-size:13px;cursor:pointer;}
-.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:var(--grad-label);color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.viewer .vpanel button:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.viewer .vpanel button:active{transform:scale(.96);}
+.viewer .vpanel button.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
 .viewer .vpanel .stat{font-size:13px;line-height:1.55;}
 .viewer .vpanel .stat b{color:#0E6E7E;}
 .viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+.legend span{font-size:12.5px;color:var(--mut);background:var(--grad-label);border:1px solid var(--label-border);border-radius:20px;padding:3px 10px;}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55);}
 /* 评价页 */
 .steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s;}
-.steps li{display:flex;gap:14px;background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:#0E6E7E;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.steps li{display:flex;gap:14px;background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-card);}
+.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad-teal);box-shadow:0 4px 10px rgba(14,110,126,.25);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
 .steps li b{display:block;font-size:17px;margin-bottom:4px;}
 .steps li em{font-style:normal;font-size:14.5px;line-height:1.7;color:#4B6472;}
 .objs{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .objs li{font-size:16px;color:#3A5563;display:flex;gap:10px;align-items:flex-start;line-height:1.6;}
 .objs li i{flex:none;width:18px;height:18px;border-radius:50%;background:#E4F3F6;border:1px solid #16909F;margin-top:3px;position:relative;}
-.objs li i:after{content:;position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid #16909F;border-top:0;border-left:0;transform:rotate(42deg);}
+.objs li i:after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid var(--teal2);border-top:0;border-left:0;transform:rotate(42deg);}
 .quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;}
-.q{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.q{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-card);}
 .q h4{margin:0;font-size:17px;line-height:1.7;}
 .q .opts{display:flex;flex-direction:column;gap:8px;}
-.q .opts button{text-align:left;border:1px solid #DCE8EE;background:#FBFDFE;border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;}
-.q .opts button:hover{border-color:#16909F;}
+.q .opts button{text-align:left;border:1px solid var(--line);background:var(--grad-label);border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;
+  transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);}
+.q .opts button:hover{border-color:var(--teal2);transform:translateX(2px);}
+.q .opts button:active{transform:scale(.99);}
 .q .opts button.ok{border-color:#2C8355;background:#E3F2EA;color:#1E6B43;font-weight:600;}
 .q .opts button.no{border-color:#B23A2C;background:#FBE7E3;color:#8E2E22;}
-.q .ans{margin-top:6px;font-size:13.5px;color:#8397A1;line-height:1.65;min-height:20px;}
-.q .ans b{color:#0E6E7E;}
-#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(10,32,40,.9);color:#fff;
-  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;}
+.q .ans{margin-top:6px;font-size:13.5px;color:var(--caption-ink);line-height:1.65;min-height:20px;}
+.q .ans b{color:var(--teal);}
+#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:linear-gradient(180deg,rgba(13,42,52,.94),rgba(10,32,40,.92));
+  border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow-pop);color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;z-index:50;
+  transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-spring);}
 #toast.on{opacity:1;transform:translate(-50%,0);}
+/* 减少动态：全局兜底（覆盖各章内嵌 SVG 动画与入场/过渡），内容仍完整静态呈现 */
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  /* SVG 动画不设 none：缩短时长可保留 forwards 填充的最终可见状态 */
+  .page.on .phead,.page.on .cover>div,.page.on .cards>.card,.page.on .cards>.tip,
+  .page.on .figbox,.page.on .steps li,.page.on .quiz>.q{animation:none!important;}
+  .tabs button:active,.pager button:active,.chips .chip:hover,.chips .chip:active,
+  .viewer .vpanel button:hover,.viewer .vpanel button:active,
+  .q .opts button:hover,.q .opts button:active{transform:none;}
+  #toast{transform:translate(-50%,0);}
+}
 </style>
 </head>
 <body>
@@ -166,7 +250,7 @@ body.hide-kp .kps{display:none;}
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>物质由微粒构成，微粒在不停运动</h2><p class="lead">分子、原子等微粒非常小，肉眼看不见。它们总在不停地做无规则运动，温度越高运动越剧烈；微粒之间还存在着空隙。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>构成</em>物质由微粒构成</h3><p>一滴水里含有的水分子数，比全世界人口总数还多得多。微粒极小，用普通显微镜也看不到，只能借助模型想象。</p></div><div class="card blue"><h3><em>运动</em>扩散现象</h3><p>不同物质相互接触时，彼此进入对方的现象叫<b>扩散</b>。扩散说明构成物质的微粒在<b>不停地做无规则运动</b>，温度越高扩散越快。</p></div><div class="card green"><h3><em>空隙</em>微粒间有空隙</h3><p>100 mL 水与 100 mL 酒精混合，总体积小于 200 mL；气体容易被压缩。这些都说明微粒之间存在<b>空隙</b>。</p></div><div class="tip"><b>辨析</b>扩散不是化学反应，也不是外力推动，而是微粒自身运动的结果。</div></div>
-      <div class="figbox"><div class="fig-title">结构与图解</div><svg viewBox="0 0 900 470" class="fig-svg"><style>.diff-jit{animation:diff-jit 2.6s ease-in-out infinite alternate}.diff-mix-a{animation:diff-mix-a 5s ease-in-out infinite alternate}.diff-mix-b{animation:diff-mix-b 6s ease-in-out infinite alternate}.diff-mix-c{animation:diff-mix-c 5.5s ease-in-out infinite alternate}.diff-mix-d{animation:diff-mix-d 6.5s ease-in-out infinite alternate}.diff-flow{stroke-dasharray:7 6;animation:diff-flow 1s linear infinite}.diff-trail{animation:diff-trail 2.4s ease-in-out infinite alternate}@keyframes diff-jit{from{transform:translate(-3px,2px)}to{transform:translate(3px,-3px)}}@keyframes diff-mix-a{from{transform:translate(-13px,7px)}to{transform:translate(6px,-9px)}}@keyframes diff-mix-b{from{transform:translate(6px,-11px)}to{transform:translate(-14px,10px)}}@keyframes diff-mix-c{from{transform:translate(-10px,-13px)}to{transform:translate(6px,12px)}}@keyframes diff-mix-d{from{transform:translate(6px,9px)}to{transform:translate(-14px,-11px)}}@keyframes diff-flow{to{stroke-dashoffset:-13}}@keyframes diff-trail{from{opacity:.2}to{opacity:.75}}@media (prefers-reduced-motion:reduce){[class*="diff-"]{animation:none!important}}</style><defs><marker id="diff-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16909F"/></marker></defs><defs><radialGradient id="diff-a" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#F8D9AE"/><stop offset="55%" stop-color="#EEA15C"/><stop offset="100%" stop-color="#B97213"/></radialGradient><radialGradient id="diff-b" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#BFE6EC"/><stop offset="55%" stop-color="#5FB3C2"/><stop offset="100%" stop-color="#0E6E7E"/></radialGradient></defs><rect x="36.0" y="68.0" width="372.0" height="308.0" rx="14" fill="#122A36" opacity=".06"/><rect x="36.0" y="64.0" width="372.0" height="308.0" rx="14" fill="#FFFFFF" stroke="#CFE2E8" stroke-width="1.4"/><text x="40" y="46" font-size="16" font-weight="700" fill="#4B6472">混合前：隔板分隔</text><rect x="492.0" y="68.0" width="372.0" height="308.0" rx="14" fill="#122A36" opacity=".06"/><rect x="492.0" y="64.0" width="372.0" height="308.0" rx="14" fill="#FFFFFF" stroke="#CFE2E8" stroke-width="1.4"/><text x="496" y="46" font-size="16" font-weight="700" fill="#4B6472">混合后：均匀混合</text><g class="diff-jit" style="animation-delay:0.00s"><circle cx="84.5" cy="122.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.37s"><circle cx="107.3" cy="121.0" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.74s"><circle cx="149.4" cy="129.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.11s"><circle cx="177.2" cy="115.9" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.48s"><circle cx="79.0" cy="194.4" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.85s"><circle cx="113.8" cy="180.1" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.22s"><circle cx="142.5" cy="189.9" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.59s"><circle cx="183.9" cy="186.8" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.96s"><circle cx="73.2" cy="245.6" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.33s"><circle cx="118.2" cy="256.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.70s"><circle cx="139.9" cy="241.5" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.07s"><circle cx="184.4" cy="257.0" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.44s"><circle cx="74.7" cy="307.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.81s"><circle cx="114.7" cy="314.5" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.18s"><circle cx="145.1" cy="314.3" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.55s"><circle cx="178.1" cy="307.3" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:0.00s"><circle cx="265.8" cy="120.6" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.43s"><circle cx="295.5" cy="122.6" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.86s"><circle cx="336.0" cy="127.9" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.29s"><circle cx="359.9" cy="116.5" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.72s"><circle cx="270.7" cy="194.5" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.15s"><circle cx="292.3" cy="179.3" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.58s"><circle cx="337.2" cy="191.4" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.01s"><circle cx="360.9" cy="185.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.44s"><circle cx="267.7" cy="247.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.87s"><circle cx="297.0" cy="255.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.30s"><circle cx="331.1" cy="241.9" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.73s"><circle cx="367.6" cy="257.4" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.16s"><circle cx="260.8" cy="306.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.59s"><circle cx="303.4" cy="316.0" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-6.02s"><circle cx="325.9" cy="312.6" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-6.45s"><circle cx="371.2" cy="308.7" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><rect x="218" y="64" width="8" height="308" fill="#8FA9B5"/><rect x="212" y="52" width="20" height="16" rx="4" fill="#6E8A96"/><text x="238" y="46" font-size="14" font-weight="700" fill="#7A8C95">↑ 抽去隔板</text><line class="diff-flow" x1="424" y1="218" x2="474" y2="218" stroke="#16909F" stroke-width="3" marker-end="url(#diff-ar)"/><path class="diff-trail" style="animation-delay:0.00s" d="M530.0 138.0 q 0.0 -9.0 19.0 0.0" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:0.00s"><circle cx="549.0" cy="138.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-0.61s"><circle cx="597.4" cy="122.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-0.58s" d="M626.0 143.2 q -9.0 -0.8 1.7 -18.9" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-1.06s"><circle cx="627.7" cy="124.3" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-1.83s"><circle cx="673.1" cy="137.8" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-1.16s" d="M742.6 124.0 q -1.6 8.9 -18.7 -3.3" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:-2.12s"><circle cx="723.9" cy="120.7" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-3.05s"><circle cx="755.2" cy="126.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-1.74s" d="M802.2 118.7 q 8.7 2.3 -4.9 18.3" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-3.18s"><circle cx="797.3" cy="137.1" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-4.27s"><circle cx="849.9" cy="119.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-4.88s"><circle cx="546.9" cy="192.6" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-2.61s" d="M603.3 192.7 q 3.4 8.3 -17.6 7.2" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-4.77s"><circle cx="585.8" cy="199.9" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-6.10s"><circle cx="639.4" cy="182.5" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-3.19s" d="M669.2 176.6 q 8.6 -2.7 5.7 18.1" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-5.83s"><circle cx="674.9" cy="194.7" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-7.32s"><circle cx="710.7" cy="198.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-3.77s" d="M745.8 186.1 q -1.9 -8.8 18.6 -4.1" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-6.89s"><circle cx="764.4" cy="182.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-8.54s"><circle cx="802.8" cy="196.8" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-4.35s" d="M838.5 215.4 q -8.9 1.2 -2.4 -18.8" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-7.95s"><circle cx="836.1" cy="196.6" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-4.64s" d="M538.4 233.8 q 5.8 -6.9 14.5 12.3" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:-8.48s"><circle cx="552.9" cy="246.1" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-10.37s"><circle cx="594.6" cy="262.6" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-5.22s" d="M612.6 272.0 q -6.3 -6.4 13.5 -13.4" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-9.54s"><circle cx="626.0" cy="258.6" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-11.59s"><circle cx="677.2" cy="246.6" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-5.80s" d="M734.3 278.6 q -6.9 5.8 -12.2 -14.6" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:-10.60s"><circle cx="722.1" cy="264.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-12.81s"><circle cx="752.5" cy="256.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-6.38s" d="M816.9 236.7 q 5.1 7.4 -15.6 10.8" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-11.66s"><circle cx="801.3" cy="247.5" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-14.03s"><circle cx="849.2" cy="265.1" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-14.64s"><circle cx="543.5" cy="318.2" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-7.25s" d="M607.4 318.6 q -2.7 8.6 -18.1 -5.8" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-13.25s"><circle cx="589.3" cy="312.9" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-15.86s"><circle cx="639.9" cy="329.8" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-7.83s" d="M678.3 298.6 q 8.3 3.5 -7.4 17.5" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-14.31s"><circle cx="671.0" cy="316.1" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-17.08s"><circle cx="713.5" cy="314.5" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-8.41s" d="M749.2 321.1 q 4.2 -8.0 16.8 8.9" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-15.37s"><circle cx="766.0" cy="330.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-18.30s"><circle cx="798.7" cy="314.2" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-8.99s" d="M827.7 332.5 q -7.6 -4.9 10.3 -16.0" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-16.43s"><circle cx="838.0" cy="316.5" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><circle cx="60" cy="410" r="9" fill="url(#diff-a)" stroke="#B97213"/><text x="78" y="415" font-size="14" fill="#4B6472">气体甲微粒</text><circle cx="196" cy="410" r="9" fill="url(#diff-b)" stroke="#0E6E7E"/><text x="214" y="415" font-size="14" fill="#4B6472">气体乙微粒</text><text x="678" y="415" text-anchor="middle" font-size="14" fill="#7A8C95">微粒不停做无规则运动，彼此进入对方</text><text x="450" y="452" text-anchor="middle" font-size="14.5" fill="#0E6E7E">扩散：不同物质的微粒自发地彼此进入对方的现象</text></svg><div class="cap">抽出隔板后，两种气体的微粒彼此进入对方，最后均匀混合。</div></div>
+      <div class="figbox"><div class="fig-title">结构与图解</div><svg viewBox="0 0 900 470" class="fig-svg"><style>.diff-jit{animation:diff-jit 2.6s var(--ease-in-out,ease-in-out) infinite alternate}.diff-mix-a{animation:diff-mix-a 5s var(--ease-in-out,ease-in-out) infinite alternate}.diff-mix-b{animation:diff-mix-b 6s var(--ease-in-out,ease-in-out) infinite alternate}.diff-mix-c{animation:diff-mix-c 5.5s var(--ease-in-out,ease-in-out) infinite alternate}.diff-mix-d{animation:diff-mix-d 6.5s var(--ease-in-out,ease-in-out) infinite alternate}.diff-flow{stroke-dasharray:7 6;animation:diff-flow var(--dur-flow,1s) linear infinite}.diff-trail{animation:diff-trail 2.4s var(--ease-in-out,ease-in-out) infinite alternate}@keyframes diff-jit{from{transform:translate(-3px,2px)}to{transform:translate(3px,-3px)}}@keyframes diff-mix-a{from{transform:translate(-13px,7px)}to{transform:translate(6px,-9px)}}@keyframes diff-mix-b{from{transform:translate(6px,-11px)}to{transform:translate(-14px,10px)}}@keyframes diff-mix-c{from{transform:translate(-10px,-13px)}to{transform:translate(6px,12px)}}@keyframes diff-mix-d{from{transform:translate(6px,9px)}to{transform:translate(-14px,-11px)}}@keyframes diff-flow{to{stroke-dashoffset:-13}}@keyframes diff-trail{from{opacity:.2}to{opacity:.75}}@media (prefers-reduced-motion:reduce){[class*="diff-"]{animation:none!important}}</style><defs><marker id="diff-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16909F"/></marker></defs><defs><radialGradient id="diff-a" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#F8D9AE"/><stop offset="55%" stop-color="#EEA15C"/><stop offset="100%" stop-color="#B97213"/></radialGradient><radialGradient id="diff-b" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#BFE6EC"/><stop offset="55%" stop-color="#5FB3C2"/><stop offset="100%" stop-color="#0E6E7E"/></radialGradient></defs><rect x="36.0" y="68.0" width="372.0" height="308.0" rx="14" fill="#122A36" opacity=".06"/><rect x="36.0" y="64.0" width="372.0" height="308.0" rx="14" fill="#FFFFFF" stroke="#CFE2E8" stroke-width="1.4"/><text x="40" y="46" font-size="16" font-weight="700" fill="#4B6472">混合前：隔板分隔</text><rect x="492.0" y="68.0" width="372.0" height="308.0" rx="14" fill="#122A36" opacity=".06"/><rect x="492.0" y="64.0" width="372.0" height="308.0" rx="14" fill="#FFFFFF" stroke="#CFE2E8" stroke-width="1.4"/><text x="496" y="46" font-size="16" font-weight="700" fill="#4B6472">混合后：均匀混合</text><g class="diff-jit" style="animation-delay:0.00s"><circle cx="84.5" cy="122.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.37s"><circle cx="107.3" cy="121.0" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.74s"><circle cx="149.4" cy="129.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.11s"><circle cx="177.2" cy="115.9" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.48s"><circle cx="79.0" cy="194.4" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.85s"><circle cx="113.8" cy="180.1" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.22s"><circle cx="142.5" cy="189.9" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.59s"><circle cx="183.9" cy="186.8" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.96s"><circle cx="73.2" cy="245.6" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.33s"><circle cx="118.2" cy="256.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.70s"><circle cx="139.9" cy="241.5" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.07s"><circle cx="184.4" cy="257.0" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.44s"><circle cx="74.7" cy="307.2" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.81s"><circle cx="114.7" cy="314.5" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.18s"><circle cx="145.1" cy="314.3" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.55s"><circle cx="178.1" cy="307.3" r="13" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:0.00s"><circle cx="265.8" cy="120.6" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.43s"><circle cx="295.5" cy="122.6" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-0.86s"><circle cx="336.0" cy="127.9" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.29s"><circle cx="359.9" cy="116.5" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-1.72s"><circle cx="270.7" cy="194.5" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.15s"><circle cx="292.3" cy="179.3" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-2.58s"><circle cx="337.2" cy="191.4" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.01s"><circle cx="360.9" cy="185.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.44s"><circle cx="267.7" cy="247.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-3.87s"><circle cx="297.0" cy="255.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.30s"><circle cx="331.1" cy="241.9" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-4.73s"><circle cx="367.6" cy="257.4" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.16s"><circle cx="260.8" cy="306.1" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-5.59s"><circle cx="303.4" cy="316.0" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-6.02s"><circle cx="325.9" cy="312.6" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-jit" style="animation-delay:-6.45s"><circle cx="371.2" cy="308.7" r="13" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><rect x="218" y="64" width="8" height="308" fill="#8FA9B5"/><rect x="212" y="52" width="20" height="16" rx="4" fill="#6E8A96"/><text x="238" y="46" font-size="14" font-weight="700" fill="#7A8C95">↑ 抽去隔板</text><line class="diff-flow" x1="424" y1="218" x2="474" y2="218" stroke="#16909F" stroke-width="3" marker-end="url(#diff-ar)"/><path class="diff-trail" style="animation-delay:0.00s" d="M530.0 138.0 q 0.0 -9.0 19.0 0.0" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:0.00s"><circle cx="549.0" cy="138.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-0.61s"><circle cx="597.4" cy="122.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-0.58s" d="M626.0 143.2 q -9.0 -0.8 1.7 -18.9" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-1.06s"><circle cx="627.7" cy="124.3" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-1.83s"><circle cx="673.1" cy="137.8" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-1.16s" d="M742.6 124.0 q -1.6 8.9 -18.7 -3.3" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:-2.12s"><circle cx="723.9" cy="120.7" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-3.05s"><circle cx="755.2" cy="126.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-1.74s" d="M802.2 118.7 q 8.7 2.3 -4.9 18.3" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-3.18s"><circle cx="797.3" cy="137.1" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-4.27s"><circle cx="849.9" cy="119.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-4.88s"><circle cx="546.9" cy="192.6" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-2.61s" d="M603.3 192.7 q 3.4 8.3 -17.6 7.2" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-4.77s"><circle cx="585.8" cy="199.9" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-6.10s"><circle cx="639.4" cy="182.5" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-3.19s" d="M669.2 176.6 q 8.6 -2.7 5.7 18.1" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-5.83s"><circle cx="674.9" cy="194.7" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-7.32s"><circle cx="710.7" cy="198.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-3.77s" d="M745.8 186.1 q -1.9 -8.8 18.6 -4.1" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-6.89s"><circle cx="764.4" cy="182.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-8.54s"><circle cx="802.8" cy="196.8" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-4.35s" d="M838.5 215.4 q -8.9 1.2 -2.4 -18.8" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-7.95s"><circle cx="836.1" cy="196.6" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-4.64s" d="M538.4 233.8 q 5.8 -6.9 14.5 12.3" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:-8.48s"><circle cx="552.9" cy="246.1" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-10.37s"><circle cx="594.6" cy="262.6" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-5.22s" d="M612.6 272.0 q -6.3 -6.4 13.5 -13.4" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-9.54s"><circle cx="626.0" cy="258.6" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-11.59s"><circle cx="677.2" cy="246.6" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-5.80s" d="M734.3 278.6 q -6.9 5.8 -12.2 -14.6" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-a" style="animation-delay:-10.60s"><circle cx="722.1" cy="264.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-b" style="animation-delay:-12.81s"><circle cx="752.5" cy="256.4" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-6.38s" d="M816.9 236.7 q 5.1 7.4 -15.6 10.8" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-c" style="animation-delay:-11.66s"><circle cx="801.3" cy="247.5" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-d" style="animation-delay:-14.03s"><circle cx="849.2" cy="265.1" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-14.64s"><circle cx="543.5" cy="318.2" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-7.25s" d="M607.4 318.6 q -2.7 8.6 -18.1 -5.8" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-13.25s"><circle cx="589.3" cy="312.9" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-15.86s"><circle cx="639.9" cy="329.8" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-7.83s" d="M678.3 298.6 q 8.3 3.5 -7.4 17.5" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-14.31s"><circle cx="671.0" cy="316.1" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-a" style="animation-delay:-17.08s"><circle cx="713.5" cy="314.5" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-8.41s" d="M749.2 321.1 q 4.2 -8.0 16.8 8.9" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-b" style="animation-delay:-15.37s"><circle cx="766.0" cy="330.0" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><g class="diff-mix-c" style="animation-delay:-18.30s"><circle cx="798.7" cy="314.2" r="12" fill="url(#diff-b)" stroke="#0E6E7E" stroke-width="1.3"/></g><path class="diff-trail" style="animation-delay:-8.99s" d="M827.7 332.5 q -7.6 -4.9 10.3 -16.0" fill="none" stroke="#B97213" stroke-width="1.6" opacity=".55"/><g class="diff-mix-d" style="animation-delay:-16.43s"><circle cx="838.0" cy="316.5" r="12" fill="url(#diff-a)" stroke="#B97213" stroke-width="1.3"/></g><circle cx="60" cy="410" r="9" fill="url(#diff-a)" stroke="#B97213"/><text x="78" y="415" font-size="14" fill="#4B6472">气体甲微粒</text><circle cx="196" cy="410" r="9" fill="url(#diff-b)" stroke="#0E6E7E"/><text x="214" y="415" font-size="14" fill="#4B6472">气体乙微粒</text><text x="678" y="415" text-anchor="middle" font-size="14" fill="#7A8C95">微粒不停做无规则运动，彼此进入对方</text><text x="450" y="452" text-anchor="middle" font-size="14.5" fill="#0E6E7E">扩散：不同物质的微粒自发地彼此进入对方的现象</text></svg><div class="cap">抽出隔板后，两种气体的微粒彼此进入对方，最后均匀混合。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>扩散说明微粒不停运动</li><li>温度越高扩散越快</li><li>微粒之间存在空隙</li></ul></div>
 </section><section class="page">
@@ -179,24 +263,56 @@ body.hide-kp .kps{display:none;}
 .vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
 .vx-ctl .grp{display:flex;align-items:center;gap:6px;}
 .vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
-.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
-.vx button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;}
-.vx button:hover{border-color:#16909F;color:#0E6E7E;}
-.vx button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.vx button.go{background:#B97213;border-color:#B97213;color:#fff;font-weight:700;}
-.vx button:disabled{opacity:.45;cursor:default;}
-.vx input[type=range]{accent-color:#0E6E7E;width:150px;}
-.vx input[type=text]{border:1px solid #C8DCE4;border-radius:8px;padding:5px 10px;
-  font-size:15px;width:110px;font-family:inherit;color:#22323B;}
+.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;background:#E7F3F5;
+  border-radius:8px;padding:1px 7px;transition:background .18s ease;}
+.vx-ctl [data-seg]{background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:3px;gap:2px;}
+.vx button{border:1px solid #C8DCE4;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
+  color:#33586B;border-radius:16px;min-height:38px;padding:6px 14px;font-size:14px;cursor:pointer;
+  font-family:inherit;box-shadow:0 1px 2px rgba(34,50,59,.07);
+  transition:transform .14s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+.vx button:hover{border-color:#16909F;color:#0E6E7E;box-shadow:0 3px 9px rgba(14,110,126,.16);transform:translateY(-1px);}
+.vx button:active{transform:translateY(0) scale(.965);box-shadow:0 1px 2px rgba(34,50,59,.12);}
+.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(22,144,159,.45);outline-offset:2px;}
+.vx button.on{background:linear-gradient(180deg,#128294,#0E6E7E);border-color:#0E6E7E;color:#fff;
+  font-weight:600;box-shadow:0 3px 10px rgba(14,110,126,.30),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go{background:linear-gradient(180deg,#D98A1F,#B97213);border-color:#A86610;color:#fff;font-weight:700;
+  box-shadow:0 3px 10px rgba(185,114,19,.32),inset 0 1px 0 rgba(255,255,255,.35);}
+.vx button.go:hover{color:#fff;}
+.vx button.vx-pause{min-width:74px;}
+.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#128294,#0E6E7E);color:#fff;border-color:#0E6E7E;}
+.vx button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
+.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:#0E6E7E;width:156px;height:32px;
+  background:transparent;cursor:pointer;touch-action:pan-y;}
+.vx input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+  background:linear-gradient(90deg,#16909F var(--vx-fill,50%),#DCE8EE var(--vx-fill,50%));
+  box-shadow:inset 0 1px 2px rgba(34,50,59,.18);}
+.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);
+  border:2px solid #0E6E7E;box-shadow:0 2px 6px rgba(14,110,126,.35);transition:transform .13s ease;}
+.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18);}
+.vx input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#DCE8EE;}
+.vx input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:#16909F;}
+.vx input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#9CC9D4);border:2px solid #0E6E7E;
+  box-shadow:0 2px 6px rgba(14,110,126,.35);}
+.vx input[type=text]{border:1px solid #C8DCE4;border-radius:10px;padding:7px 11px;min-height:38px;
+  font-size:15px;width:110px;font-family:inherit;color:#22323B;background:#fff;
+  box-shadow:inset 0 1px 3px rgba(34,50,59,.08);transition:border-color .16s ease,box-shadow .16s ease;}
+.vx input[type=text]:focus{border-color:#16909F;box-shadow:0 0 0 3px rgba(22,144,159,.18);}
 .vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#FCFEFE,#F2F8FA);border:1px solid #E1EDF1;border-radius:12px;overflow:hidden;}
+  background:linear-gradient(180deg,#FCFEFE,#EEF6F8);border:1px solid #DCE8EE;border-radius:14px;overflow:hidden;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -18px 34px rgba(14,110,126,.055),0 2px 10px rgba(34,50,59,.05);}
 .vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
-.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#F4FAFC;
-  border:1px solid #DCE8EE;border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.55;}
-.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx-stage svg text{text-rendering:optimizeLegibility;}
+.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  background:linear-gradient(180deg,#F8FCFD,#EFF6F8);
+  border:1px solid #DCE8EE;border-radius:12px;padding:9px 15px;font-size:14.5px;line-height:1.55;
+  box-shadow:inset 0 1px 0 #fff;}
+.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;display:inline-block;}
 .vx-read .concl{flex-basis:100%;color:#5A4630;}
 .vx-read .concl b{color:#B97213;}
+@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.14);}100%{transform:scale(1);}}
+.vx-read b.vx-pop{animation:vx-pop .34s ease;}
 .vx-page .vx-cards{flex-direction:row;}
 .vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
 .vx-page .card{padding:12px 16px;}
@@ -205,14 +321,26 @@ body.hide-kp .kps{display:none;}
 .vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
 .vx-page .steps li{padding:13px 16px;}
 .vx-page .steps em{font-size:14px;line-height:1.6;}
+@media (pointer:coarse){
+  .vx button{min-height:44px;padding:8px 16px;}
+  .vx input[type=range]{height:44px;width:168px;}
+  .vx input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px;}
+  .vx input[type=text]{min-height:44px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .vx button,.vx input,.vx-ctl label b{transition:none !important;}
+  .vx button:hover,.vx button:active{transform:none;}
+  .vx-read b.vx-pop{animation:none;}
+}
 </style>
-<div class="vx" id="vx-diffusion"><div class="vx-ctl"><span class="grp"><label>热水温度 <b class="tval">40 ℃</b>（冷水固定 10 ℃）</label><input type="range" class="temp" min="15" max="50" step="5" value="40"></span><button type="button" class="go run">同时滴入 1 滴红墨水</button><button type="button" class="reset">重置</button></div><div class="vx-stage"><svg viewBox="0 0 960 400">
-<rect width="960" height="400" fill="#F7FAFB"/>
+<div class="vx" id="vx-diffusion"><div class="vx-ctl"><span class="grp"><label>热水温度 <b class="tval">40 ℃</b>（冷水固定 10 ℃）</label><input type="range" class="temp" min="15" max="50" step="5" value="40"></span><button type="button" class="go run">同时滴入 1 滴红墨水</button><button type="button" class="reset">重置</button><span class="grp"><label>模拟进度</label><input type="range" class="scrub" min="0" max="90" step="0.5" value="0"></span><button type="button" class="vx-pause" aria-pressed="false" title="暂停/继续动画">暂停</button></div><div class="vx-stage"><svg viewBox="0 0 960 400"><defs><linearGradient id="diffusion-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFEFE"/><stop offset="0.55" stop-color="#F2F8FA"/><stop offset="1" stop-color="#E6F1F4"/></linearGradient><linearGradient id="diffusion-warmbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="0.6" stop-color="#FDF6EC"/><stop offset="1" stop-color="#F7EBD8"/></linearGradient><linearGradient id="diffusion-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="0.18" stop-color="#EAF4FA" stop-opacity="0.55"/><stop offset="0.5" stop-color="#DCEEF7" stop-opacity="0.28"/><stop offset="0.82" stop-color="#EFF8FC" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.9"/></linearGradient><linearGradient id="diffusion-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F2" stop-opacity="0.92"/><stop offset="0.35" stop-color="#7FB8D8" stop-opacity="0.88"/><stop offset="1" stop-color="#4E8FB5" stop-opacity="0.92"/></linearGradient><linearGradient id="diffusion-waterdeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCFE8"/><stop offset="1" stop-color="#35779E"/></linearGradient><linearGradient id="diffusion-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.55" stop-color="#7FA45A"/><stop offset="1" stop-color="#55763A"/></linearGradient><linearGradient id="diffusion-leafdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA45A"/><stop offset="1" stop-color="#44632E"/></linearGradient><radialGradient id="diffusion-petal" cx="0.5" cy="0.85" r="0.95"><stop offset="0" stop-color="#FDE9EF"/><stop offset="0.55" stop-color="#F7C3D2"/><stop offset="1" stop-color="#E98AA6"/></radialGradient><radialGradient id="diffusion-petal2" cx="0.5" cy="0.9" r="0.95"><stop offset="0" stop-color="#FFF3F6"/><stop offset="0.6" stop-color="#F9D3DE"/><stop offset="1" stop-color="#F0A3B9"/></radialGradient><radialGradient id="diffusion-fruit" cx="0.36" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFD9CE"/><stop offset="0.45" stop-color="#F6A48F"/><stop offset="1" stop-color="#D96A5A"/></radialGradient><radialGradient id="diffusion-bee" cx="0.38" cy="0.32" r="0.9"><stop offset="0" stop-color="#FFE58A"/><stop offset="0.6" stop-color="#F5B921"/><stop offset="1" stop-color="#D99A0E"/></radialGradient><radialGradient id="diffusion-agar" cx="0.42" cy="0.38" r="0.85"><stop offset="0" stop-color="#FBF3DE"/><stop offset="0.7" stop-color="#F4EAD2"/><stop offset="1" stop-color="#E4D3AC"/></radialGradient><linearGradient id="diffusion-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A98A68"/><stop offset="0.5" stop-color="#8A6B52"/><stop offset="1" stop-color="#6E5138"/></linearGradient><linearGradient id="diffusion-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAD9AE"/><stop offset="1" stop-color="#C9AE72"/></linearGradient><linearGradient id="diffusion-clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A7A5E"/><stop offset="1" stop-color="#75573F"/></linearGradient><linearGradient id="diffusion-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF1F4"/><stop offset="0.45" stop-color="#C9D2D9"/><stop offset="0.55" stop-color="#A9B6BF"/><stop offset="1" stop-color="#7E8A92"/></linearGradient><linearGradient id="diffusion-darkmetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A646E"/><stop offset="0.5" stop-color="#3A4046"/><stop offset="1" stop-color="#23272B"/></linearGradient><linearGradient id="diffusion-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset="0.5" stop-color="#C9A24A"/><stop offset="1" stop-color="#9A7A2E"/></linearGradient><linearGradient id="diffusion-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98A5E"/><stop offset="0.5" stop-color="#9A6B42"/><stop offset="1" stop-color="#7A5230"/></linearGradient><linearGradient id="diffusion-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98A68"/><stop offset="0.55" stop-color="#C46A4A"/><stop offset="1" stop-color="#9A4E33"/></linearGradient><radialGradient id="diffusion-flame" cx="0.5" cy="0.82" r="0.85"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.4" stop-color="#F5B921"/><stop offset="0.75" stop-color="#E8762C"/><stop offset="1" stop-color="#C24E1E"/></radialGradient><linearGradient id="diffusion-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="0.55" stop-color="#EAF6FC" stop-opacity="0.9"/><stop offset="1" stop-color="#BFE0F0" stop-opacity="0.94"/></linearGradient><linearGradient id="diffusion-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FC3D8"/><stop offset="0.5" stop-color="#2A9DB8"/><stop offset="1" stop-color="#1E7A90"/></linearGradient><linearGradient id="diffusion-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D9AE"/><stop offset="0.55" stop-color="#D9BE8C"/><stop offset="1" stop-color="#B08A62"/></linearGradient><linearGradient id="diffusion-grasshill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.6" stop-color="#7A9A5E"/><stop offset="1" stop-color="#55763A"/></linearGradient><radialGradient id="diffusion-sphereH" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#EDF3F6"/><stop offset="1" stop-color="#B9CBD4"/></radialGradient><radialGradient id="diffusion-sphereO" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFB4A2"/><stop offset="0.55" stop-color="#E06A5A"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="diffusion-sphereC" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#9AA6B1"/><stop offset="0.55" stop-color="#4A5560"/><stop offset="1" stop-color="#232A31"/></radialGradient><radialGradient id="diffusion-proton" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFC9B4"/><stop offset="0.6" stop-color="#E08A72"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="diffusion-neutron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#C9D2D9"/><stop offset="1" stop-color="#8A97A1"/></radialGradient><radialGradient id="diffusion-electron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#A9D2F2"/><stop offset="0.6" stop-color="#2A6BA8"/><stop offset="1" stop-color="#1C4A76"/></radialGradient><filter id="diffusion-soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#22323B" flood-opacity="0.20"/></filter><filter id="diffusion-soft2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#22323B" flood-opacity="0.22"/></filter><pattern id="diffusion-speck" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1.6" fill="#5A4630" opacity="0.20"/><circle cx="11" cy="12" r="1.2" fill="#FFFFFF" opacity="0.24"/><circle cx="14" cy="3" r="1" fill="#5A4630" opacity="0.14"/></pattern><pattern id="diffusion-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/></pattern></defs>
+<rect width="960" height="400" fill="url(#diffusion-sky)"/>
+<rect x="0" y="350" width="960" height="50" fill="url(#diffusion-wood)" opacity=".5"/>
 <g class="beaker" data-x="260"></g><g class="beaker" data-x="700"></g>
 <text x="260" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#2A6BA8">冷水 10 ℃</text>
 <text x="700" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#B23A2C">热水 <tspan class="hotlab">40</tspan> ℃</text>
 <text x="480" y="382" text-anchor="middle" font-size="14.5" fill="#93A5AE">两杯水量相同、墨水同为 1 滴、都不搅拌——唯一不同的是温度</text>
-</svg></div><div class="vx-read"><span>模拟时间：<b class="r-t">0 s</b></span><span>冷水变红程度：<b class="r-cold">0%</b></span><span>热水变红程度：<b class="r-hot">0%</b></span><span class="concl">先预测：哪一杯先整体变红？点「滴入」验证。</span></div><script>(function(){var root=document.getElementById("vx-diffusion");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});function anim(dur,fn,done){var t0=null;function fr(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);fn(p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);}
+</svg></div><div class="vx-read"><span>模拟时间：<b class="r-t">0 s</b></span><span>冷水变红程度：<b class="r-cold">0%</b></span><span>热水变红程度：<b class="r-hot">0%</b></span><span class="concl">先预测：哪一杯先整体变红？点「滴入」验证。</span></div><script>(function(){var root=document.getElementById("vx-diffusion");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});var VXUID="diffusion";var VXRM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);function paint(n){return "url(#"+VXUID+"-"+n+")";}function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function lerp(a,b,p){return a+(b-a)*p;}function easeOut(p){return 1-Math.pow(1-p,3);}function easeInOut(p){return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}function easeBack(p){var c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}function smooth(p){return p*p*(3-2*p);}var vxPaused=false,vxVisible=true;function vxHeld(){return vxPaused||!vxVisible;}function vxRate(base){return VXRM?base*7:base;}if(window.IntersectionObserver){new IntersectionObserver(function(es){vxVisible=es[0].isIntersecting;},{threshold:0.02}).observe(root);}var vxPauseBtn=$(".vx-pause");function vxSetPaused(v){vxPaused=v;if(vxPauseBtn){vxPauseBtn.textContent=v?"继续":"暂停";vxPauseBtn.setAttribute("aria-pressed",v?"true":"false");}}if(vxPauseBtn)vxPauseBtn.onclick=function(){vxSetPaused(!vxPaused);};root.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".go,.slice,.reset"))vxSetPaused(false);},true);function anim(dur,fn,done,ease){var t0=null,last=null,elapsed=0,dead=false;ease=ease||easeInOut;if(VXRM)dur=Math.min(dur,50);function fr(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(64,ts-last);last=ts;if(!vxHeld())elapsed+=dt;var p=dur<=0?1:Math.min(1,elapsed/dur);fn(ease(p),p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);return{cancel:function(){dead=true;}};}function tweenVal(from,to,dur,fn,done){return anim(dur,function(p){fn(lerp(from,to,p));},done,easeOut);}function rafThrottle(fn){var queued=false,args=null;return function(){args=arguments;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fn.apply(null,args);});};}function vxPaintSlider(el){var mn=+el.min||0,mx=+el.max||100;var pc=mx>mn?((+el.value-mn)/(mx-mn)*100):0;el.style.setProperty("--vx-fill",pc.toFixed(1)+"%");}$$("input[type=range]").forEach(function(el){vxPaintSlider(el);el.addEventListener("input",function(){vxPaintSlider(el);});});function vxSyncSeg(){$$("[data-seg] button").forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");});}vxSyncSeg();root.addEventListener("click",function(){setTimeout(vxSyncSeg,0);});if(!VXRM&&window.MutationObserver){var vxPopT={};new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||el.tagName!=="B"||el.closest(".concl"))return;var k=el.className;clearTimeout(vxPopT[k]);el.classList.remove("vx-pop");void el.offsetWidth;el.classList.add("vx-pop");vxPopT[k]=setTimeout(function(){el.classList.remove("vx-pop");},380);});}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}
 var NS='http://www.w3.org/2000/svg';
 function seeded(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
 var parts=[[],[]],centers=[260,700];
@@ -220,78 +348,125 @@ $$('.beaker').forEach(function(g,bi){
   var cx=centers[bi];
   function el(t,at){var e=document.createElementNS(NS,t);
     for(var k in at)e.setAttribute(k,at[k]);g.appendChild(e);return e;}
+  el('ellipse',{cx:cx,cy:354,rx:124,ry:9,fill:'#22323B',opacity:0.14});
   el('path',{d:'M'+(cx-118)+' 84 L'+(cx-104)+' 330 Q'+(cx-102)+' 348 '+(cx-84)+' 348 L'+(cx+84)
-    +' 348 Q'+(cx+102)+' 348 '+(cx+104)+' 330 L'+(cx+118)+' 84',fill:'#EAF4FA',
+    +' 348 Q'+(cx+102)+' 348 '+(cx+104)+' 330 L'+(cx+118)+' 84',fill:paint('glass'),
     stroke:'#9FBCCB','stroke-width':3});
+  for(var tk=0;tk<5;tk++)el('line',{x1:cx+82,y1:160+tk*42,x2:cx+100,y2:160+tk*42,
+    stroke:'#9FBCCB','stroke-width':2,opacity:0.8});
   var water=el('path',{d:'M'+(cx-110)+' 128 L'+(cx-100)+' 328 Q'+(cx-98)+' 342 '+(cx-84)
     +' 342 L'+(cx+84)+' 342 Q'+(cx+98)+' 342 '+(cx+100)+' 328 L'+(cx+110)+' 128 Z',
-    fill:'#DCEEF7',opacity:0.85});
+    fill:'#DCEEF7',opacity:0.9});
   water.setAttribute('class','water');
+  el('ellipse',{cx:cx,cy:128,rx:110,ry:7,fill:'#fff',opacity:0.45});
   el('line',{x1:cx-110,y1:128,x2:cx+110,y2:128,stroke:'#9FC6DC','stroke-width':3});
+  el('path',{d:'M'+(cx-92)+' 104 L'+(cx-84)+' 322',stroke:'#fff','stroke-width':11,
+    opacity:0.38,'stroke-linecap':'round'});
+  if(bi===1){var steam=document.createElementNS(NS,'g');
+    steam.setAttribute('class','steam');steam.setAttribute('opacity',0);g.appendChild(steam);
+    [-52,0,52].forEach(function(off,i){
+      var sp=document.createElementNS(NS,'path');
+      sp.setAttribute('d','M'+(cx+off)+' 112 q-12-18 0-34 q12-16 0-32');
+      sp.setAttribute('fill','none');sp.setAttribute('stroke','#B9CBD4');
+      sp.setAttribute('stroke-width',5);sp.setAttribute('stroke-linecap','round');
+      sp.setAttribute('opacity',0.75-i*0.16);steam.appendChild(sp);});}
   var rnd=seeded(999+bi*77);
   for(var i=0;i<46;i++){
-    var c=el('circle',{r:5.2,fill:'#D93A2E',opacity:0});
+    var c=el('circle',{r:3.6+rnd()*2.8,fill:paint('sphereO'),opacity:0});
     parts[bi].push({el:c,ang:rnd()*Math.PI*2,rad:Math.sqrt(rnd()),
-                    ph:rnd()*6.28});
+                    ph:rnd()*6.28,sp:0.8+rnd()*0.7});
   }
   var drop=el('path',{d:'M'+cx+' 66 q11 16 11 24 a11 10 0 1 1 -22 0 q0-8 11-24z',
-                      fill:'#D93A2E',opacity:0});
+                      fill:paint('sphereO'),opacity:0});
   drop.setAttribute('class','drop');
 });
-var running=false;
+var running=false,simT=0;
+function times(){var Th=+$('.temp').value;
+  return {tCold:90,tHot:90*Math.exp(-(Th-10)*0.028)};}
+function applyAt(t){
+  var tm=times(),fc=Math.min(1,t/tm.tCold),fh=Math.min(1,t/tm.tHot);
+  spread(0,Math.sqrt(fc),t);spread(1,Math.sqrt(fh),t);
+  $('.r-t').textContent=t.toFixed(0)+' s';
+  $('.r-cold').textContent=Math.round(fc*100)+'%';
+  $('.r-hot').textContent=Math.round(fh*100)+'%';
+  $('.scrub').value=t;vxPaintSlider($('.scrub'));
+  return {fc:fc,fh:fh,tm:tm};
+}
 $('.temp').oninput=function(){$('.tval').textContent=this.value+' ℃';
-  $('.hotlab').textContent=this.value;};
+  $('.hotlab').textContent=this.value;if(!running&&simT>0)applyAt(simT);};
+function mixHex(a,b,p){
+  function ch(h,i){return parseInt(h.substr(i,2),16);}
+  var r=Math.round(lerp(ch(a,1),ch(b,1),p)),g=Math.round(lerp(ch(a,3),ch(b,3),p)),
+      bl=Math.round(lerp(ch(a,5),ch(b,5),p));
+  return 'rgb('+r+','+g+','+bl+')';
+}
 function spread(bi,frac,t){
-  /* frac: 扩散完成度 0..1；微粒从滴入点向外散开并持续抖动 */
+  /* frac: 扩散完成度 0..1；微粒从滴入点向外散开并持续做无规则运动，
+     抖动幅度/频率随水温升高而增大（温度越高微粒运动越剧烈）。 */
   var cx=centers[bi];
+  var tempC=bi===0?10:+$('.temp').value;
+  var jit=1.5+tempC*0.075,freq=1.7+tempC*0.045;
   parts[bi].forEach(function(p){
     var r=p.rad*frac;
-    var x=cx+Math.cos(p.ang)*r*92+3.2*Math.sin(t*2.4+p.ph);
-    var y=140+ (0.5+0.5*Math.sin(p.ang))*0 + p.rad*0; /* 占位，下行覆盖 */
-    y=150+Math.abs(Math.sin(p.ang))*r*178*(0.35+0.65*p.rad)
-      +3.2*Math.cos(t*2.1+p.ph);
+    var x=cx+Math.cos(p.ang)*r*92+jit*Math.sin(t*freq*p.sp+p.ph);
+    var y=150+Math.abs(Math.sin(p.ang))*r*178*(0.35+0.65*p.rad)
+      +jit*Math.cos(t*freq*0.9*p.sp+p.ph);
     if(y>334)y=334;
     p.el.setAttribute('cx',x);p.el.setAttribute('cy',y);
-    p.el.setAttribute('opacity',frac<=0?0:0.28+0.62*Math.min(1,frac*1.6));
+    p.el.setAttribute('opacity',frac<=0?0:0.26+0.64*Math.min(1,frac*1.6));
   });
   var w=$$('.beaker')[bi].querySelector('.water');
-  w.setAttribute('fill',frac>0.97?'#F6C9C4':'#DCEEF7');
-  w.setAttribute('opacity',0.55+0.4*frac);
+  w.setAttribute('fill',mixHex('#DCEEF7','#F0B4AA',Math.pow(frac,1.6)));
+  w.setAttribute('opacity',0.72+0.26*frac);
+  if(bi===1){var st=$('.steam');
+    if(st){st.setAttribute('opacity',clamp((tempC-18)/32,0,1)*0.85);
+      st.setAttribute('transform','translate(0 '+(-4+4*Math.sin(t*1.8))+')');}}
 }
 function reset(){
-  running=false;
-  $$('.drop').forEach(function(d){d.setAttribute('opacity',0);});
-  spread(0,0,0);spread(1,0,0);
-  $('.r-t').textContent='0 s';$('.r-cold').textContent='0%';$('.r-hot').textContent='0%';
-  $('.concl').innerHTML='先预测：哪一杯先整体变红？点「滴入」验证。';
+  running=false;simT=0;
+  $$('.drop').forEach(function(d){d.setAttribute('opacity',0);d.removeAttribute('transform');});
+  applyAt(0);
+  $('.concl').innerHTML='先预测：哪一杯先整体变红？点「滴入」验证，也可拖动「模拟进度」回看。';
 }
+$('.scrub').oninput=function(){
+  running=false;simT=+this.value;
+  var st=applyAt(simT);
+  $('.concl').innerHTML=simT<=0?'先预测：哪一杯先整体变红？点「滴入」验证。'
+    :(st.fc>=1?'结论：热水约 <b>'+st.tm.tHot.toFixed(0)+' s</b> 变红，冷水约 <b>'
+        +st.tm.tCold+' s</b>。温度越高，微粒运动越剧烈，<b>扩散越快</b>（时间为模型示意）。'
+      :(st.fh>=1?'热水已整体变红（约 <b>'+st.tm.tHot.toFixed(0)+' s</b>），冷水还在慢慢扩散……'
+        :'拖动进度对比两杯：同一时刻热水扩散得更远。'));
+};
 $('.reset').onclick=reset;
 $('.run').onclick=function(){
-  if(running)return;running=true;reset();running=true;
-  var Th=+$('.temp').value;
+  if(running)return;reset();running=true;
   /* 模型：整体变红所需时间随温度升高而缩短（10℃ 约 90s，50℃ 约 22s） */
-  var tCold=90,tHot=90*Math.exp(-(Th-10)*0.028);
+  var tm=times(),doneHot=false;
   $$('.drop').forEach(function(d){d.setAttribute('opacity',1);});
-  var simT=0,last=null;
-  function fr(ts){
-    if(!running)return;
-    if(last===null)last=ts;
-    simT+=(ts-last)/1000*14;last=ts;      /* 14 倍速播放 */
-    var fc=Math.min(1,simT/tCold),fh=Math.min(1,simT/tHot);
-    spread(0,Math.sqrt(fc),simT);spread(1,Math.sqrt(fh),simT);
-    $('.r-t').textContent=simT.toFixed(0)+' s';
-    $('.r-cold').textContent=Math.round(fc*100)+'%';
-    $('.r-hot').textContent=Math.round(fh*100)+'%';
-    if(fh>=1&&!fr.doneHot){fr.doneHot=simT;
-      $('.concl').innerHTML='热水已整体变红（约 <b>'+simT.toFixed(0)+' s</b>），冷水还在慢慢扩散……';}
-    if(fc<1){requestAnimationFrame(fr);}
-    else{
-      $('.concl').innerHTML='结论：热水约 <b>'+tHot.toFixed(0)+' s</b> 变红，冷水约 <b>'
-        +tCold+' s</b>。温度越高，微粒运动越剧烈，<b>扩散越快</b>（时间为模型示意）。';
-      running=false;
+  /* 墨滴先受重力加速下落、触水面溅开，再开始扩散计时 */
+  anim(430,function(p){
+    $$('.drop').forEach(function(d){
+      d.setAttribute('transform','translate(0 '+(46*p)+') scale(1 '+(1+0.25*p)+')');});
+  },function(){
+    $$('.drop').forEach(function(d){d.setAttribute('opacity',0);});
+    var last=null;
+    function fr(ts){
+      if(!running)return;
+      if(last===null)last=ts;
+      if(!vxHeld())simT+=Math.min(64,ts-last)/1000*vxRate(14);  /* 14 倍速播放 */
+      last=ts;
+      var st=applyAt(simT);
+      if(st.fh>=1&&!doneHot){doneHot=true;
+        $('.concl').innerHTML='热水已整体变红（约 <b>'+tm.tHot.toFixed(0)+' s</b>），冷水还在慢慢扩散……';}
+      if(st.fc<1){requestAnimationFrame(fr);}
+      else{
+        $('.concl').innerHTML='结论：热水约 <b>'+tm.tHot.toFixed(0)+' s</b> 变红，冷水约 <b>'
+          +tm.tCold+' s</b>。温度越高，微粒运动越剧烈，<b>扩散越快</b>（时间为模型示意）。';
+        running=false;
+      }
     }
-  }
-  requestAnimationFrame(fr);
+    requestAnimationFrame(fr);
+  },function(p){return p*p;});
 };
 reset();
 })();</script></div></div><div class="cards vx-cards"><div class="card "><h3><em>方法</em>变量控制</h3><p>水量、墨水用量、烧杯规格都要相同，只改变水温。</p></div><div class="card blue"><h3><em>规范</em>安全</h3><p>热水温度不超过 50 ℃，避免烫伤；墨水不要沾到皮肤和衣物。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>用微粒运动的观点解释：为什么夏天湿衣服干得比冬天快？</p></div></div></div>
@@ -301,7 +476,7 @@ reset();
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>分子之间为什么不会散开</h2><p class="lead">分子在不停运动，却又能聚成固体和液体，是因为分子之间同时存在引力和斥力。距离稍大时引力占优势，距离很小时斥力占优势。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>引力</em>引力：把分子拉在一起</h3><p>两块铅柱端面锉平、用力压紧后能“粘”在一起，下方挂重物也拉不开，说明接触面上的分子之间有<b>引力</b>。固体、液体能保持一定形状，也靠引力。</p></div><div class="card blue"><h3><em>斥力</em>斥力：让分子保持距离</h3><p>固体和液体很难被压缩，说明分子之间还存在<b>斥力</b>。正是斥力使分子不会无限靠近，物质才有相对稳定的体积。</p></div><div class="card green"><h3><em>平衡</em>距离决定表现</h3><p>分子间引力和斥力<b>同时存在</b>。距离稍大，引力>斥力，分子相互吸引；距离很小，斥力>引力；在平衡距离时二者相等，分子处于相对稳定的位置。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>用分子间作用力解释：为什么液体很难被压缩，却容易被拉伸？</p></div><div class="tip"><b>解释</b>“破镜难圆”不是没有引力，而是两块玻璃的接触面太粗糙，只有极少数分子能靠近到引力起作用的地步。</div></div>
-      <div class="figbox"><div class="fig-title">引力、斥力与距离</div><svg class="" viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-0E6E7E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E6E7E"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><radialGradient id="mf-ball" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#EAF8F5"/><stop offset="55%" stop-color="#BFE3DA"/><stop offset="100%" stop-color="#7FBFB2"/></radialGradient><linearGradient id="mf-lead" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D8DEE3"/><stop offset="100%" stop-color="#9AA5AD"/></linearGradient></defs><style>.mf-in-l{animation:mf-in-l 2.8s ease-in-out infinite alternate}.mf-in-r{animation:mf-in-r 2.8s ease-in-out infinite alternate}.mf-out-l{animation:mf-out-l 2.8s ease-in-out infinite alternate}.mf-out-r{animation:mf-out-r 2.8s ease-in-out infinite alternate}.mf-eq-l{animation:mf-eq-l 1.6s ease-in-out infinite alternate}.mf-eq-r{animation:mf-eq-r 1.6s ease-in-out infinite alternate}.mf-force{animation:mf-force 1.4s ease-in-out infinite alternate}.mf-sway{transform-box:view-box;transform-origin:692px 336px;animation:mf-sway 3.2s ease-in-out infinite alternate}@keyframes mf-in-l{from{transform:translateX(-4px)}to{transform:translateX(7px)}}@keyframes mf-in-r{from{transform:translateX(4px)}to{transform:translateX(-7px)}}@keyframes mf-out-l{from{transform:translateX(4px)}to{transform:translateX(-7px)}}@keyframes mf-out-r{from{transform:translateX(-4px)}to{transform:translateX(7px)}}@keyframes mf-eq-l{from{transform:translateX(-1.6px)}to{transform:translateX(1.6px)}}@keyframes mf-eq-r{from{transform:translateX(1.6px)}to{transform:translateX(-1.6px)}}@keyframes mf-force{from{opacity:.45}to{opacity:1}}@keyframes mf-sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}@media (prefers-reduced-motion:reduce){[class*="mf-"]{animation:none!important}}</style><rect x="15" y="20" width="300" height="254" rx="16" fill="#122A36" opacity=".06"/><rect x="15" y="16" width="300" height="254" rx="16" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.4"/><text x="165" y="48" font-size="17" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">距离较大</text><g class="mf-in-l"><circle cx="107" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><ellipse cx="95.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 95.1 108.1)"/><circle cx="107" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-in-r"><circle cx="223" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><ellipse cx="211.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 211.1 108.1)"/><circle cx="223" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-force"><path d="M 136 106 L 159 106" fill="none" stroke="#2C8355" stroke-width="3.4" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 194 106 L 171 106" fill="none" stroke="#2C8355" stroke-width="3.4" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 157 142 L 113 142" fill="none" stroke="#B23A2C" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 173 142 L 217 142" fill="none" stroke="#B23A2C" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-B23A2C)"/></g><text x="69" y="84" font-size="13" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力</text><text x="261" y="84" font-size="13" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力</text><line x1="107" y1="159" x2="107" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><line x1="223" y1="159" x2="223" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><path d="M 165 182 L 107 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><path d="M 165 182 L 223 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><text x="165" y="206" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">间距 &gt; 平衡距离</text><text x="165" y="232" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力 &gt; 斥力</text><text x="165" y="256" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分子相互吸引，靠得更近</text><rect x="340" y="20" width="300" height="254" rx="16" fill="#122A36" opacity=".06"/><rect x="340" y="16" width="300" height="254" rx="16" fill="#FFFFFF" stroke="#B23A2C" stroke-width="1.4"/><text x="490" y="48" font-size="17" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">距离很小</text><g class="mf-out-l"><circle cx="456" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><ellipse cx="444.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 444.1 108.1)"/><circle cx="456" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-out-r"><circle cx="524" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><ellipse cx="512.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 512.1 108.1)"/><circle cx="524" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-force"><path d="M 484 106 L 437 106" fill="none" stroke="#B23A2C" stroke-width="3.4" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 496 106 L 543 106" fill="none" stroke="#B23A2C" stroke-width="3.4" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 454 142 L 480 142" fill="none" stroke="#2C8355" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 526 142 L 500 142" fill="none" stroke="#2C8355" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-2C8355)"/></g><text x="394" y="84" font-size="13" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力</text><text x="586" y="84" font-size="13" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力</text><line x1="456" y1="159" x2="456" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><line x1="524" y1="159" x2="524" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><path d="M 490 182 L 456 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><path d="M 490 182 L 524 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><text x="490" y="206" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">间距 &lt; 平衡距离</text><text x="490" y="232" font-size="16" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力 &gt; 引力</text><text x="490" y="256" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分子相互排斥，难以再压缩</text><rect x="665" y="20" width="300" height="254" rx="16" fill="#122A36" opacity=".06"/><rect x="665" y="16" width="300" height="254" rx="16" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><text x="815" y="48" font-size="17" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">平衡距离</text><g class="mf-eq-l"><circle cx="771" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><ellipse cx="759.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 759.1 108.1)"/><circle cx="771" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-eq-r"><circle cx="859" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><ellipse cx="847.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 847.1 108.1)"/><circle cx="859" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-force"><path d="M 798 106 L 809 106" fill="none" stroke="#2C8355" stroke-width="2.6" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 832 106 L 821 106" fill="none" stroke="#2C8355" stroke-width="2.6" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 809 142 L 760 142" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 821 142 L 870 142" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/></g><text x="719" y="84" font-size="13" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力</text><text x="911" y="84" font-size="13" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力</text><line x1="771" y1="159" x2="771" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><line x1="859" y1="159" x2="859" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><path d="M 815 182 L 771 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><path d="M 815 182 L 859 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><text x="815" y="206" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">间距 = 平衡距离</text><text x="815" y="232" font-size="16" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力 = 斥力</text><text x="815" y="256" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分子保持相对稳定的位置</text><rect x="15" y="290" width="600" height="128" rx="16" fill="#122A36" opacity=".06"/><rect x="15" y="286" width="600" height="128" rx="16" fill="#F4FAFC" stroke="#0E6E7E" stroke-width="1.4"/><text x="315" y="322" font-size="16" fill="#0E6E7E" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">分子之间同时存在引力和斥力</text><text x="315" y="350" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">只是不同距离下谁占优势不同</text><text x="315" y="382" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">固、液体很难压缩 → 斥力起作用</text><text x="315" y="404" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">铅柱压紧能吊重物 → 引力起作用</text><rect x="631" y="290" width="334" height="128" rx="16" fill="#122A36" opacity=".06"/><rect x="631" y="286" width="334" height="128" rx="16" fill="#FBFDFE" stroke="#2C8355" stroke-width="1.4"/><rect x="662" y="300" width="60" height="34" rx="5" fill="url(#mf-lead)" stroke="#7E8A92" stroke-width="1.4"/><ellipse cx="692" cy="303" rx="28" ry="4.5" fill="#EDF1F4" opacity=".8"/><rect x="670" y="305" width="7" height="24" rx="3.5" fill="#FFFFFF" opacity=".45"/><rect x="662" y="336" width="60" height="34" rx="5" fill="url(#mf-lead)" stroke="#7E8A92" stroke-width="1.4"/><ellipse cx="692" cy="339" rx="28" ry="4.5" fill="#EDF1F4" opacity=".8"/><rect x="670" y="341" width="7" height="24" rx="3.5" fill="#FFFFFF" opacity=".45"/><line x1="660" y1="336" x2="724" y2="336" stroke="#2C8355" stroke-width="2.6" stroke-dasharray="6 4"/><g class="mf-sway"><path d="M 692 370 v 8 q 0 7 -7 7" fill="none" stroke="#7E8A92" stroke-width="2.4"/><path d="M 676 390 h 32 l -5 18 h -22 Z" fill="#8C959C" stroke="#6E787F" stroke-width="1.2"/></g><line x1="722" y1="336" x2="748" y2="322" stroke="#2C8355" stroke-width="1.3"/><circle cx="722" cy="336" r="3" fill="#2C8355"/><text x="754" y="318" font-size="13.5" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">端面锉平、压紧后</text><text x="754" y="340" font-size="13.5" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">两铅柱“粘”在一起</text><text x="754" y="372" font-size="13.5" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">下挂重物也拉不开</text><text x="754" y="394" font-size="13.5" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">→ 分子间有引力</text></svg><div class="cap">同一对分子在不同距离下的受力情况。铅柱实验是引力最直观的证据。</div></div>
+      <div class="figbox"><div class="fig-title">引力、斥力与距离</div><svg class="" viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-0E6E7E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0E6E7E"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><radialGradient id="mf-ball" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#EAF8F5"/><stop offset="55%" stop-color="#BFE3DA"/><stop offset="100%" stop-color="#7FBFB2"/></radialGradient><linearGradient id="mf-lead" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D8DEE3"/><stop offset="100%" stop-color="#9AA5AD"/></linearGradient></defs><style>.mf-in-l{animation:mf-in-l 3.8s cubic-bezier(.45,.05,.2,1) infinite}.mf-in-r{animation:mf-in-r 3.8s cubic-bezier(.45,.05,.2,1) infinite}.mf-out-l{animation:mf-out-l 3.8s cubic-bezier(.45,.05,.2,1) infinite}.mf-out-r{animation:mf-out-r 3.8s cubic-bezier(.45,.05,.2,1) infinite}.mf-eq-l{animation:mf-eq-l 2.6s cubic-bezier(.45,.05,.2,1) infinite}.mf-eq-r{animation:mf-eq-r 2.6s cubic-bezier(.45,.05,.2,1) infinite}.mf-force{animation:mf-force 1.9s cubic-bezier(.22,1,.36,1) infinite}.mf-sway{transform-box:view-box;transform-origin:692px 336px;animation:mf-sway 4s cubic-bezier(.45,.05,.2,1) infinite alternate}@keyframes mf-in-l{0%,16%{transform:translateX(-4px)}48%{transform:translateX(7.6px)}58%,76%{transform:translateX(7px)}100%{transform:translateX(-4px)}}@keyframes mf-in-r{0%,16%{transform:translateX(4px)}48%{transform:translateX(-7.6px)}58%,76%{transform:translateX(-7px)}100%{transform:translateX(4px)}}@keyframes mf-out-l{0%,16%{transform:translateX(4px)}48%{transform:translateX(-7.6px)}58%,76%{transform:translateX(-7px)}100%{transform:translateX(4px)}}@keyframes mf-out-r{0%,16%{transform:translateX(-4px)}48%{transform:translateX(7.6px)}58%,76%{transform:translateX(7px)}100%{transform:translateX(-4px)}}@keyframes mf-eq-l{0%,100%{transform:translate(-1.6px,.5px)}26%{transform:translate(.7px,-.8px)}52%{transform:translate(1.6px,.4px)}78%{transform:translate(-.6px,.9px)}}@keyframes mf-eq-r{0%,100%{transform:translate(1.6px,-.5px)}26%{transform:translate(-.7px,.8px)}52%{transform:translate(-1.6px,-.4px)}78%{transform:translate(.6px,-.9px)}}@keyframes mf-force{0%,100%{opacity:.42}30%,62%{opacity:1}82%{opacity:.6}}@keyframes mf-sway{0%{transform:rotate(-1.15deg)}38%{transform:rotate(.2deg)}72%{transform:rotate(.85deg)}100%{transform:rotate(1.15deg)}}@media (prefers-reduced-motion:reduce){[class*="mf-"]{animation:none!important}}</style><rect x="18" y="23" width="294" height="251" rx="16" fill="#122A36" opacity=".05"/><rect x="16.5" y="20" width="297" height="252" rx="16" fill="#122A36" opacity=".07"/><rect x="15" y="16" width="300" height="254" rx="16" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.4"/><path d="M 31 17.6 h 268" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="165" y="48" font-size="17" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">距离较大</text><g class="mf-in-l"><ellipse cx="109.6" cy="155.7" rx="25.7" ry="5.3" fill="#22323B" opacity=".13"/><circle cx="107" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 83.2 142.5 A 31.0 31.0 0 0 0 130.8 142.5" fill="none" stroke="#FFFFFF" stroke-width="3.0" opacity=".34" stroke-linecap="round"/><ellipse cx="95.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 95.1 108.1)"/><circle cx="107" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-in-r"><ellipse cx="225.6" cy="155.7" rx="25.7" ry="5.3" fill="#22323B" opacity=".13"/><circle cx="223" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 199.2 142.5 A 31.0 31.0 0 0 0 246.8 142.5" fill="none" stroke="#FFFFFF" stroke-width="3.0" opacity=".34" stroke-linecap="round"/><ellipse cx="211.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 211.1 108.1)"/><circle cx="223" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-force"><path d="M 136 106 L 159 106" fill="none" stroke="#2C8355" stroke-width="3.4" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 194 106 L 171 106" fill="none" stroke="#2C8355" stroke-width="3.4" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 157 142 L 113 142" fill="none" stroke="#B23A2C" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 173 142 L 217 142" fill="none" stroke="#B23A2C" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-B23A2C)"/></g><text x="69" y="84" font-size="13" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力</text><text x="261" y="84" font-size="13" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力</text><line x1="107" y1="159" x2="107" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><line x1="223" y1="159" x2="223" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><path d="M 165 182 L 107 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><path d="M 165 182 L 223 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><text x="165" y="206" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">间距 &gt; 平衡距离</text><text x="165" y="232" font-size="16" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力 &gt; 斥力</text><text x="165" y="256" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分子相互吸引，靠得更近</text><rect x="343" y="23" width="294" height="251" rx="16" fill="#122A36" opacity=".05"/><rect x="341.5" y="20" width="297" height="252" rx="16" fill="#122A36" opacity=".07"/><rect x="340" y="16" width="300" height="254" rx="16" fill="#FFFFFF" stroke="#B23A2C" stroke-width="1.4"/><path d="M 356 17.6 h 268" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="490" y="48" font-size="17" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">距离很小</text><g class="mf-out-l"><ellipse cx="458.6" cy="155.7" rx="25.7" ry="5.3" fill="#22323B" opacity=".13"/><circle cx="456" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 432.2 142.5 A 31.0 31.0 0 0 0 479.8 142.5" fill="none" stroke="#FFFFFF" stroke-width="3.0" opacity=".34" stroke-linecap="round"/><ellipse cx="444.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 444.1 108.1)"/><circle cx="456" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-out-r"><ellipse cx="526.6" cy="155.7" rx="25.7" ry="5.3" fill="#22323B" opacity=".13"/><circle cx="524" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 500.2 142.5 A 31.0 31.0 0 0 0 547.8 142.5" fill="none" stroke="#FFFFFF" stroke-width="3.0" opacity=".34" stroke-linecap="round"/><ellipse cx="512.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 512.1 108.1)"/><circle cx="524" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-force"><path d="M 484 106 L 437 106" fill="none" stroke="#B23A2C" stroke-width="3.4" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 496 106 L 543 106" fill="none" stroke="#B23A2C" stroke-width="3.4" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 454 142 L 480 142" fill="none" stroke="#2C8355" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 526 142 L 500 142" fill="none" stroke="#2C8355" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ah-2C8355)"/></g><text x="394" y="84" font-size="13" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力</text><text x="586" y="84" font-size="13" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力</text><line x1="456" y1="159" x2="456" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><line x1="524" y1="159" x2="524" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><path d="M 490 182 L 456 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><path d="M 490 182 L 524 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><text x="490" y="206" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">间距 &lt; 平衡距离</text><text x="490" y="232" font-size="16" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力 &gt; 引力</text><text x="490" y="256" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分子相互排斥，难以再压缩</text><rect x="668" y="23" width="294" height="251" rx="16" fill="#122A36" opacity=".05"/><rect x="666.5" y="20" width="297" height="252" rx="16" fill="#122A36" opacity=".07"/><rect x="665" y="16" width="300" height="254" rx="16" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><path d="M 681 17.6 h 268" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="815" y="48" font-size="17" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">平衡距离</text><g class="mf-eq-l"><ellipse cx="773.6" cy="155.7" rx="25.7" ry="5.3" fill="#22323B" opacity=".13"/><circle cx="771" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 747.2 142.5 A 31.0 31.0 0 0 0 794.8 142.5" fill="none" stroke="#FFFFFF" stroke-width="3.0" opacity=".34" stroke-linecap="round"/><ellipse cx="759.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 759.1 108.1)"/><circle cx="771" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-eq-r"><ellipse cx="861.6" cy="155.7" rx="25.7" ry="5.3" fill="#22323B" opacity=".13"/><circle cx="859" cy="122" r="33" fill="url(#mf-ball)" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 835.2 142.5 A 31.0 31.0 0 0 0 882.8 142.5" fill="none" stroke="#FFFFFF" stroke-width="3.0" opacity=".34" stroke-linecap="round"/><ellipse cx="847.1" cy="108.1" rx="9.9" ry="5.9" fill="#FFFFFF" opacity=".55" transform="rotate(-28 847.1 108.1)"/><circle cx="859" cy="122" r="9" fill="#0E6E7E" opacity=".35"/></g><g class="mf-force"><path d="M 798 106 L 809 106" fill="none" stroke="#2C8355" stroke-width="2.6" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 832 106 L 821 106" fill="none" stroke="#2C8355" stroke-width="2.6" marker-end="url(#ah-2C8355)"/></g><g class="mf-force"><path d="M 809 142 L 760 142" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/></g><g class="mf-force"><path d="M 821 142 L 870 142" fill="none" stroke="#B23A2C" stroke-width="2.6" marker-end="url(#ah-B23A2C)"/></g><text x="719" y="84" font-size="13" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力</text><text x="911" y="84" font-size="13" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">斥力</text><line x1="771" y1="159" x2="771" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><line x1="859" y1="159" x2="859" y2="187" stroke="#8FA3AD" stroke-width="1" stroke-dasharray="3 3"/><path d="M 815 182 L 771 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><path d="M 815 182 L 859 182" fill="none" stroke="#8FA3AD" stroke-width="1.6" marker-end="url(#ah-8FA3AD)"/><text x="815" y="206" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">间距 = 平衡距离</text><text x="815" y="232" font-size="16" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">引力 = 斥力</text><text x="815" y="256" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分子保持相对稳定的位置</text><rect x="18" y="293" width="594" height="125" rx="16" fill="#122A36" opacity=".05"/><rect x="16.5" y="290" width="597" height="126" rx="16" fill="#122A36" opacity=".07"/><rect x="15" y="286" width="600" height="128" rx="16" fill="#F4FAFC" stroke="#0E6E7E" stroke-width="1.4"/><path d="M 31 287.6 h 568" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="315" y="322" font-size="16" fill="#0E6E7E" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">分子之间同时存在引力和斥力</text><text x="315" y="350" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">只是不同距离下谁占优势不同</text><text x="315" y="382" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">固、液体很难压缩 → 斥力起作用</text><text x="315" y="404" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">铅柱压紧能吊重物 → 引力起作用</text><rect x="634" y="293" width="328" height="125" rx="16" fill="#122A36" opacity=".05"/><rect x="632.5" y="290" width="331" height="126" rx="16" fill="#122A36" opacity=".07"/><rect x="631" y="286" width="334" height="128" rx="16" fill="#FBFDFE" stroke="#2C8355" stroke-width="1.4"/><path d="M 647 287.6 h 302" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><rect x="662" y="300" width="60" height="34" rx="5" fill="url(#mf-lead)" stroke="#7E8A92" stroke-width="1.4"/><ellipse cx="692" cy="303" rx="28" ry="4.5" fill="#EDF1F4" opacity=".8"/><rect x="670" y="305" width="7" height="24" rx="3.5" fill="#FFFFFF" opacity=".45"/><rect x="662" y="336" width="60" height="34" rx="5" fill="url(#mf-lead)" stroke="#7E8A92" stroke-width="1.4"/><ellipse cx="692" cy="339" rx="28" ry="4.5" fill="#EDF1F4" opacity=".8"/><rect x="670" y="341" width="7" height="24" rx="3.5" fill="#FFFFFF" opacity=".45"/><line x1="660" y1="336" x2="724" y2="336" stroke="#2C8355" stroke-width="2.6" stroke-dasharray="6 4"/><g class="mf-sway"><path d="M 692 370 v 8 q 0 7 -7 7" fill="none" stroke="#7E8A92" stroke-width="2.4"/><path d="M 676 390 h 32 l -5 18 h -22 Z" fill="#8C959C" stroke="#6E787F" stroke-width="1.2"/></g><line x1="722" y1="336" x2="748" y2="322" stroke="#2C8355" stroke-width="1.3"/><circle cx="722" cy="336" r="6" fill="#2C8355" opacity=".16"/><circle cx="722" cy="336" r="3" fill="#2C8355" stroke="#FFFFFF" stroke-width="1.1"/><text x="754" y="318" font-size="13.5" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">端面锉平、压紧后</text><text x="754" y="340" font-size="13.5" fill="#5A6E78" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">两铅柱“粘”在一起</text><text x="754" y="372" font-size="13.5" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">下挂重物也拉不开</text><text x="754" y="394" font-size="13.5" fill="#2C8355" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1">→ 分子间有引力</text></svg><div class="cap">同一对分子在不同距离下的受力情况。铅柱实验是引力最直观的证据。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>分子间同时存在引力和斥力</li><li>能“粘”在一起说明引力</li><li>很难压缩说明斥力</li></ul></div>
 </section><section class="page">
@@ -648,6 +823,21 @@ reset();
       setTimeout(function(){api.resize();},80);
     });
   }
+  /* 离屏暂停 CSS/SVG 动画：图框滚出视口或切到后台时挂 .anim-off，
+     回到视口自动续播；不支持 IntersectionObserver 时保持原行为。 */
+  if('IntersectionObserver' in window){
+    var animIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('anim-off',!e.isIntersecting);
+      });
+    },{threshold:0.02});
+    document.querySelectorAll('.figbox,.cover .art').forEach(function(el){
+      animIO.observe(el);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('anim-off',document.hidden);
+  });
   go(0);
 })();
 </script>

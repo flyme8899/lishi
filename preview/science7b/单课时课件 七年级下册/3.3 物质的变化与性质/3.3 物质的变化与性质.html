@@ -5,7 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>3.3 物质的变化与性质</title>
 <style>
+/* ===== 共享动画设计系统（令牌）=====
+   缓动/时长/阴影/渐变/标签色只在此定义，各页与内嵌 SVG 图形共用；
+   动画只动 transform/opacity（虚线流为 stroke-dashoffset），不触发布局。 */
+:root{
+  --teal:#0E6E7E; --teal2:#16909F; --ink:#122A36; --mut:#4B6472;
+  --faint:#8397A1; --line:#DCE8EE; --line-soft:#E1EDF1;
+  --label-ink:#6E8794; --caption-ink:#7C929E;
+  --label-bg:#F1F8FA; --label-border:#DCE8EE;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.35,.64,1);
+  --dur-fast:140ms; --dur:220ms; --dur-slow:440ms; --dur-flow:1s;
+  --shadow-card:0 1px 2px rgba(18,42,54,.04),0 8px 24px rgba(18,42,54,.06);
+  --shadow-fig:0 1px 2px rgba(18,42,54,.05),0 14px 36px rgba(14,110,126,.10),
+               inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-hover:0 2px 4px rgba(18,42,54,.05),0 16px 40px rgba(14,110,126,.13),
+                 inset 0 1px 0 rgba(255,255,255,.9);
+  --shadow-pop:0 8px 24px rgba(18,42,54,.14);
+  --grad-card:linear-gradient(180deg,#FFFFFF 0%,#FBFDFE 100%);
+  --grad-fig:radial-gradient(circle at 88% 0%,rgba(22,144,159,.07),transparent 46%),
+             linear-gradient(180deg,#FFFFFF 0%,#F8FCFD 100%);
+  --grad-teal:linear-gradient(140deg,var(--teal),var(--teal2));
+  --grad-label:linear-gradient(180deg,#FFFFFF,var(--label-bg));
+  --ring:0 0 0 3px rgba(22,144,159,.30);
+}
 *{box-sizing:border-box;}
+/* 焦点：键盘可见、鼠标不打扰；outline 不占布局 */
+button,input,[tabindex]{-webkit-tap-highlight-color:transparent;}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--teal2);outline-offset:2px;box-shadow:var(--ring);}
+button:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none;}
+/* 离屏/切后台暂停（JS 给 .anim-off；未激活页本身 display:none） */
+.anim-off *,body.anim-off *,.page:not(.on) *{animation-play-state:paused!important;}
+/* 悬停/聚焦图内暂停，便于读标注（触屏无 hover，不受影响） */
+@media (hover:hover) and (pointer:fine){
+  .figbox:hover svg *,.figbox:focus-within svg *{animation-play-state:paused!important;}
+}
 html,body{margin:0;height:100%;overflow:hidden;background:#0A1A21;}
 body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#122A36;-webkit-font-smoothing:antialiased;}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
@@ -18,22 +54,36 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;c
 .nav{position:absolute;left:0;right:0;top:0;height:76px;padding:0 44px;display:flex;align-items:center;gap:26px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-bottom:1px solid #DCE8EE;z-index:20;}
 .brand{display:flex;align-items:center;gap:12px;min-width:330px;}
-.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#0E6E7E,#16909F);
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--grad-teal);
+  box-shadow:0 6px 16px rgba(14,110,126,.28),inset 0 1px 0 rgba(255,255,255,.35);
   color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;}
 .brand b{display:block;font-size:16.5px;letter-spacing:.4px;}
-.brand small{display:block;font-size:11.5px;color:#8397A1;letter-spacing:1.4px;margin-top:2px;}
+.brand small{display:block;font-size:11.5px;color:var(--faint);letter-spacing:1.4px;margin-top:2px;}
 .tabs{display:flex;gap:5px;flex:1;overflow-x:auto;scrollbar-width:none;}
 .tabs::-webkit-scrollbar{display:none;}
-.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:#4B6472;cursor:pointer;white-space:nowrap;flex:none;}
+.tabs button{border:0;background:transparent;padding:7px 10px;border-radius:9px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;flex:none;
+  transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
 .tabs button:hover{background:#EAF4F7;}
-.tabs button.on{background:#0E6E7E;color:#fff;font-weight:600;}
+.tabs button:active{transform:scale(.96);}
+.tabs button.on{background:var(--grad-teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .pager{display:flex;align-items:center;gap:8px;}
-.pager button{border:1px solid #DCE8EE;background:#fff;border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:#4B6472;font-size:15px;}
-.pager button:hover{border-color:#16909F;color:#0E6E7E;}
-.pager #pager{font-size:13px;color:#8397A1;letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
+.pager button{border:1px solid var(--line);background:var(--grad-card);border-radius:9px;height:34px;min-width:34px;cursor:pointer;color:var(--mut);font-size:15px;
+  transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out);}
+.pager button:hover{border-color:var(--teal2);color:var(--teal);}
+.pager button:active{transform:scale(.94);}
+.pager #pager{font-size:13px;color:var(--faint);letter-spacing:1px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;}
 main{position:absolute;inset:76px 0 0 0;}
 .page{position:absolute;inset:0;padding:34px 54px 26px;display:none;flex-direction:column;}
 .page.on{display:flex;}
+/* 入场：仅 transform/opacity，backwards 填充以免压住后续 hover 位移 */
+@keyframes rise-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.page.on .phead,.page.on .cover>div{animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .cards>.card,.page.on .cards>.tip,.page.on .steps li,.page.on .quiz>.q{
+  animation:rise-in var(--dur-slow) var(--ease-out) backwards;}
+.page.on .figbox{animation:rise-in var(--dur-slow) var(--ease-out) 70ms backwards;}
+.page.on .cards>:nth-child(2),.page.on .steps li:nth-child(2),.page.on .quiz>.q:nth-child(2){animation-delay:45ms;}
+.page.on .cards>:nth-child(3),.page.on .steps li:nth-child(3),.page.on .quiz>.q:nth-child(3){animation-delay:90ms;}
+.page.on .cards>:nth-child(n+4),.page.on .steps li:nth-child(n+4),.page.on .quiz>.q:nth-child(n+4){animation-delay:135ms;}
 .phead{flex:none;margin-bottom:18px;}
 .kick{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:3px;color:#16909F;font-weight:600;}
 .kick i{display:block;width:30px;height:2px;background:#16909F;}
@@ -43,33 +93,42 @@ main{position:absolute;inset:76px 0 0 0;}
 .pbody.wide{grid-template-columns:1fr;}
 .cards{display:flex;flex-direction:column;gap:14px;min-height:0;}
 .cards .tip{margin-top:auto;}
-.card.task{background:#F4FAFC;border-style:dashed;border-color:#BFDCE6;}
-.card.task h3 em{color:#0E6E7E;background:#DDF0F4;}
-.card{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
+.card.task{background:linear-gradient(180deg,#F7FCFD,#F0F8FA);border-style:dashed;border-color:#BFDCE6;}
+.card.task h3 em{color:var(--teal);background:#DDF0F4;}
+.card{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-card);}
 .card:only-of-type{flex:0 0 auto;}
 .card h3{margin:0 0 7px;font-size:20.5px;display:flex;align-items:center;gap:9px;}
-.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:#16909F;background:#E4F3F6;border-radius:6px;padding:3px 7px;font-weight:600;}
+.card h3 em{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--teal2);background:var(--grad-label);border:1px solid var(--label-border);border-radius:6px;padding:2px 7px;font-weight:600;}
 .card p{margin:0;font-size:16px;line-height:1.78;color:#3A5563;}
 .card p b{color:#0E6E7E;}
 .card.amber h3 em{color:#B97213;background:#FCF1DC;}
 .card.blue h3 em{color:#2A6BA8;background:#E7F0F9;}
 .card.green h3 em{color:#2C8355;background:#E3F2EA;}
-.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;}
+.tip{background:linear-gradient(180deg,#FFFDF6,#FFF8E8);border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.72;color:#6B5327;box-shadow:var(--shadow-card);}
 .tip b{color:#B97213;letter-spacing:1px;margin-right:6px;}
-.figbox{background:#fff;border:1px solid #E1EDF1;border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.figbox .fig-title{font-size:14px;color:#8397A1;letter-spacing:1.6px;margin-bottom:6px;}
+.figbox{background:var(--grad-fig);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px 12px;display:flex;flex-direction:column;min-height:0;box-shadow:var(--shadow-fig);
+  transition:box-shadow var(--dur) var(--ease-out);}
+@media (hover:hover) and (pointer:fine){.figbox:hover{box-shadow:var(--shadow-hover);}}
+.figbox .fig-title{font-size:14px;font-weight:600;color:var(--label-ink);letter-spacing:1.6px;margin-bottom:6px;}
+.figbox .fig-title:before{content:"";display:inline-block;width:18px;height:2px;border-radius:2px;
+  background:var(--grad-teal);vertical-align:middle;margin-right:9px;}
 .figbox svg{width:100%;flex:1;min-height:0;}
-.cap{margin-top:8px;font-size:13.5px;color:#8397A1;line-height:1.6;border-top:1px dashed #E1EDF1;padding-top:8px;}
+/* 图注/注记/图例共用同一标签色阶，避免各页深浅不一 */
+.cap{margin-top:8px;font-size:13.5px;color:var(--caption-ink);line-height:1.6;border-top:1px dashed var(--line-soft);padding-top:8px;}
+.cap b,.capnote b{color:var(--teal);font-weight:600;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-.chips .chip{border:1px solid #DCE8EE;background:#FBFDFE;color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;transition:.18s;}
-.chips .chip:hover{border-color:#16909F;color:#0E6E7E;}
-.chips .chip.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
-.sp{transition:.22s;}
+.chips .chip{border:1px solid var(--line);background:var(--grad-label);color:#3A5563;font-size:13px;padding:6px 12px;border-radius:20px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.chips .chip:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.chips .chip:active{transform:scale(.96);}
+.chips .chip.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
+.sp{transition:filter var(--dur) var(--ease-out),opacity var(--dur) var(--ease-out);}
 .sp.hl{filter:drop-shadow(0 0 7px rgba(224,106,38,.85));}
-.capnote{font-size:12.5px;color:#93A5AE;margin-top:6px;}
+.capnote{font-size:12.5px;color:var(--caption-ink);line-height:1.6;margin-top:6px;}
 .kps{flex:none;margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(90deg,#FDF6E6,#FBFDFE 60%);
-  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;}
-.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:#FCF1DC;border-radius:6px;padding:4px 8px;}
+  border:1px solid #F0E2C2;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-card);}
+.kps b{flex:none;font-size:13px;letter-spacing:2px;color:#B97213;background:linear-gradient(180deg,#FFF8E8,#FCF1DC);border:1px solid #F0E2C2;border-radius:6px;padding:3px 8px;}
 .kps ul{margin:0;padding:0;list-style:none;display:flex;gap:30px;flex-wrap:wrap;}
 .kps li{font-size:15.5px;color:#5A4630;line-height:1.7;position:relative;padding-left:14px;}
 .kps li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:#D9A24A;}
@@ -81,56 +140,81 @@ body.hide-kp .kps{display:none;}
 .cover h1 span{color:#0E6E7E;}
 .cover .sub{margin:18px 0 0;font-size:18px;line-height:1.9;color:#4B6472;max-width:880px;}
 .stats{display:flex;gap:16px;margin-top:34px;}
-.stat{background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:14px 20px;min-width:150px;}
-.stat b{display:block;font-size:30px;color:#0E6E7E;font-weight:800;line-height:1.1;}
-.stat span{font-size:13px;color:#8397A1;letter-spacing:.6px;}
-.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid #DCE8EE;background:#fff;
-  box-shadow:0 24px 60px rgba(14,110,126,.14);}
+.stat{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:14px 20px;min-width:150px;box-shadow:var(--shadow-card);}
+.stat b{display:block;font-size:30px;color:var(--teal);font-weight:800;line-height:1.1;}
+.stat span{font-size:13px;color:var(--faint);letter-spacing:.6px;}
+.cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff;
+  box-shadow:0 24px 60px rgba(14,110,126,.16),inset 0 1px 0 rgba(255,255,255,.9);}
 .cover .art img{width:100%;height:100%;object-fit:cover;display:block;}
-.cover .art .tag{position:absolute;left:18px;bottom:18px;background:rgba(8,28,36,.72);color:#fff;font-size:13px;letter-spacing:2px;padding:7px 12px;border-radius:8px;}
+.cover .art .tag{position:absolute;left:18px;bottom:18px;background:linear-gradient(180deg,rgba(10,36,46,.78),rgba(8,28,36,.72));
+  border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-pop);color:#fff;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:8px;}
 /* 3D */
 .viewer{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;
-  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
+  background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(220,232,238,.7);}
 .viewer canvas{display:block;width:100%;height:100%;}
-.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+.viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:var(--label-ink);
+  background:rgba(255,255,255,.86);border:1px solid var(--label-border);padding:3px 8px;border-radius:6px;}
 
-.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
-  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
-  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(248,252,253,.92));
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:var(--shadow-pop);font-size:13px;color:#3A5563;}
 .viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
-.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
-  padding:5px 12px;font-size:13px;cursor:pointer;}
-.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:var(--grad-label);color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-spring),background-color var(--dur-fast) var(--ease-out),
+             border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);}
+.viewer .vpanel button:hover{border-color:var(--teal2);color:var(--teal);transform:translateY(-1px);}
+.viewer .vpanel button:active{transform:scale(.96);}
+.viewer .vpanel button.on{background:var(--grad-teal);border-color:var(--teal);color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(14,110,126,.25);}
 .viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
 .viewer .vpanel .stat{font-size:13px;line-height:1.55;}
 .viewer .vpanel .stat b{color:#0E6E7E;}
 .viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
-.legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+.legend span{font-size:12.5px;color:var(--mut);background:var(--grad-label);border:1px solid var(--label-border);border-radius:20px;padding:3px 10px;}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;box-shadow:inset 0 1px 1px rgba(255,255,255,.55);}
 /* 评价页 */
 .steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s;}
-.steps li{display:flex;gap:14px;background:#fff;border:1px solid #E1EDF1;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(18,42,54,.05);}
-.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:#0E6E7E;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.steps li{display:flex;gap:14px;background:var(--grad-card);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-card);}
+.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad-teal);box-shadow:0 4px 10px rgba(14,110,126,.25);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;font-weight:700;}
 .steps li b{display:block;font-size:17px;margin-bottom:4px;}
 .steps li em{font-style:normal;font-size:14.5px;line-height:1.7;color:#4B6472;}
 .objs{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .objs li{font-size:16px;color:#3A5563;display:flex;gap:10px;align-items:flex-start;line-height:1.6;}
 .objs li i{flex:none;width:18px;height:18px;border-radius:50%;background:#E4F3F6;border:1px solid #16909F;margin-top:3px;position:relative;}
-.objs li i:after{content:;position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid #16909F;border-top:0;border-left:0;transform:rotate(42deg);}
+.objs li i:after{content:"";position:absolute;left:5px;top:3px;width:5px;height:9px;border:2px solid var(--teal2);border-top:0;border-left:0;transform:rotate(42deg);}
 .quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;}
-.q{background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.q{background:var(--grad-card);border:1px solid var(--line-soft);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-card);}
 .q h4{margin:0;font-size:17px;line-height:1.7;}
 .q .opts{display:flex;flex-direction:column;gap:8px;}
-.q .opts button{text-align:left;border:1px solid #DCE8EE;background:#FBFDFE;border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;}
-.q .opts button:hover{border-color:#16909F;}
+.q .opts button{text-align:left;border:1px solid var(--line);background:var(--grad-label);border-radius:9px;padding:9px 12px;font-size:14.5px;cursor:pointer;color:#3A5563;
+  transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out);}
+.q .opts button:hover{border-color:var(--teal2);transform:translateX(2px);}
+.q .opts button:active{transform:scale(.99);}
 .q .opts button.ok{border-color:#2C8355;background:#E3F2EA;color:#1E6B43;font-weight:600;}
 .q .opts button.no{border-color:#B23A2C;background:#FBE7E3;color:#8E2E22;}
-.q .ans{margin-top:6px;font-size:13.5px;color:#8397A1;line-height:1.65;min-height:20px;}
-.q .ans b{color:#0E6E7E;}
-#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);background:rgba(10,32,40,.9);color:#fff;
-  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;}
+.q .ans{margin-top:6px;font-size:13.5px;color:var(--caption-ink);line-height:1.65;min-height:20px;}
+.q .ans b{color:var(--teal);}
+#toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:linear-gradient(180deg,rgba(13,42,52,.94),rgba(10,32,40,.92));
+  border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow-pop);color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;z-index:50;
+  transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-spring);}
 #toast.on{opacity:1;transform:translate(-50%,0);}
+/* 减少动态：全局兜底（覆盖各章内嵌 SVG 动画与入场/过渡），内容仍完整静态呈现 */
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  /* SVG 动画不设 none：缩短时长可保留 forwards 填充的最终可见状态 */
+  .page.on .phead,.page.on .cover>div,.page.on .cards>.card,.page.on .cards>.tip,
+  .page.on .figbox,.page.on .steps li,.page.on .quiz>.q{animation:none!important;}
+  .tabs button:active,.pager button:active,.chips .chip:hover,.chips .chip:active,
+  .viewer .vpanel button:hover,.viewer .vpanel button:active,
+  .q .opts button:hover,.q .opts button:active{transform:none;}
+  #toast{transform:translate(-50%,0);}
+}
 </style>
 </head>
 <body>
@@ -180,7 +264,7 @@ body.hide-kp .kps{display:none;}
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>温度变了，性质也会变</h2><p class="lead">物质的性质不是一成不变的：温度升高，溶解加快、反应变快，状态和体积也可能改变。所以描述性质要说明条件，探究时也要控制温度相同。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>溶解</em>温度影响溶解</h3><p>温度升高，分子运动加快，蔗糖在水中溶解得更快，多数固体的溶解能力也增强。冲糖水用温水比冷水快，就是这个原因。</p></div><div class="card blue"><h3><em>反应</em>温度影响反应快慢</h3><p>温度升高，化学反应通常<b>加快</b>；温度降低则变慢。夏天食物容易腐败、冰箱能保鲜，都与温度对反应速率的影响有关。</p></div><div class="card green"><h3><em>状态</em>温度影响状态与体积</h3><p>温度改变可引起<b>物态变化</b>（冰→水→水蒸气），也会让物体<b>热胀冷缩</b>。铁轨之间留缝隙、电线夏天变松，都是为热胀冷缩留余地。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>举出两个生活中“温度改变性质”的例子，并说明分别改变了哪种性质。</p></div><div class="tip"><b>方法</b>探究“温度对溶解的影响”时，水量、糖的质量、颗粒大小都要相同，只让温度不同——控制变量法。</div></div>
-      <div class="figbox"><div class="fig-title">温度对性质的影响</div><svg class="" viewBox="0 0 1000 436" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><linearGradient id="tp-cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CFE7F5"/><stop offset="100%" stop-color="#8FC3E2"/></linearGradient><linearGradient id="tp-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8D9AE"/><stop offset="100%" stop-color="#EEA15C"/></linearGradient><linearGradient id="tp-rail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C9D2D8"/><stop offset="100%" stop-color="#8C959C"/></linearGradient></defs><style>.tp-cube{transform-box:fill-box;transform-origin:center;animation:tp-cube 4.5s ease-in-out infinite alternate}.tp-fast{animation:tp-fast .85s ease-in-out infinite alternate}.tp-slow{animation:tp-slow 3.4s ease-in-out infinite alternate}.tp-bub{animation:tp-bub 2.6s ease-in infinite}.tp-bub-fast{animation:tp-bub 1.25s ease-in infinite}.tp-steam{animation:tp-steam 2.4s ease-in-out infinite}.tp-flow{animation:tp-flow 1.2s ease-in-out infinite alternate}.tp-rail{animation:tp-rail 3.6s ease-in-out infinite alternate}@keyframes tp-cube{from{transform:scale(1)}to{transform:scale(.72) translateY(3px)}}@keyframes tp-fast{from{transform:translate(-5px,4px)}to{transform:translate(6px,-5px)}}@keyframes tp-slow{from{transform:translate(-2px,1.5px)}to{transform:translate(2px,-2px)}}@keyframes tp-bub{0%{transform:translateY(8px);opacity:0}30%{opacity:.95}85%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}@keyframes tp-steam{0%{transform:translateY(7px);opacity:.25}55%{opacity:.95}100%{transform:translateY(-11px);opacity:.2}}@keyframes tp-flow{from{opacity:.35}to{opacity:1}}@keyframes tp-rail{from{transform:translateX(5px)}to{transform:translateX(-5px)}}@media (prefers-reduced-motion:reduce){[class*="tp-"]{animation:none!important}}</style><text x="500" y="34" font-size="16" fill="#22323B" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">同一种物质，温度改变时性质也会改变</text><rect x="20" y="56" width="310" height="298" rx="16" fill="#122A36" opacity=".06"/><rect x="20" y="52" width="310" height="298" rx="16" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.4"/><text x="175" y="86" font-size="17" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">溶解性</text><clipPath id="tp-b1"><path d="M 46 116 L 53 212 Q 54 224 67 224 L 137 224 Q 150 224 151 212 L 158 116 Z"/></clipPath><path d="M 46 116 L 53 212 Q 54 224 67 224 L 137 224 Q 150 224 151 212 L 158 116" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/><g clip-path="url(#tp-b1)"><rect x="46" y="152" width="112" height="72" fill="url(#tp-cold)" opacity="0.82"/><rect x="58" y="122" width="10" height="86" rx="5" fill="#FFFFFF" opacity=".5"/></g><ellipse cx="102.0" cy="152" rx="47.0" ry="5" fill="#FFFFFF" opacity=".45"/><ellipse cx="102.0" cy="116" rx="56.0" ry="6" fill="none" stroke="#8FA9B5" stroke-width="2"/><line x1="132" y1="198" x2="145" y2="198" stroke="#9FB6C0" stroke-width="1.4"/><line x1="132" y1="172" x2="145" y2="172" stroke="#9FB6C0" stroke-width="1.4"/><line x1="132" y1="146" x2="145" y2="146" stroke="#9FB6C0" stroke-width="1.4"/><clipPath id="tp-b2"><path d="M 192 116 L 199 212 Q 200 224 213 224 L 283 224 Q 296 224 297 212 L 304 116 Z"/></clipPath><path d="M 192 116 L 199 212 Q 200 224 213 224 L 283 224 Q 296 224 297 212 L 304 116" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/><g clip-path="url(#tp-b2)"><rect x="192" y="152" width="112" height="72" fill="url(#tp-hot)" opacity="0.82"/><rect x="204" y="122" width="10" height="86" rx="5" fill="#FFFFFF" opacity=".5"/></g><ellipse cx="248.0" cy="152" rx="47.0" ry="5" fill="#FFFFFF" opacity=".45"/><ellipse cx="248.0" cy="116" rx="56.0" ry="6" fill="none" stroke="#8FA9B5" stroke-width="2"/><line x1="278" y1="198" x2="291" y2="198" stroke="#9FB6C0" stroke-width="1.4"/><line x1="278" y1="172" x2="291" y2="172" stroke="#9FB6C0" stroke-width="1.4"/><line x1="278" y1="146" x2="291" y2="146" stroke="#9FB6C0" stroke-width="1.4"/><rect class="tp-cube" style="animation-delay:0.00s" x="72" y="204" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><rect class="tp-cube" style="animation-delay:-1.10s" x="98" y="210" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><rect class="tp-cube" style="animation-delay:-2.20s" x="124" y="204" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><circle class="tp-slow" style="animation-delay:0.00s" cx="72" cy="172" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-0.70s" cx="90" cy="188" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-1.40s" cx="108" cy="172" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-2.10s" cx="126" cy="188" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-2.80s" cx="144" cy="172" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-fast" style="animation-delay:0.00s" cx="212" cy="168" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.17s" cx="242" cy="168" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.34s" cx="272" cy="168" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.51s" cx="212" cy="188" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.68s" cx="242" cy="188" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.85s" cx="272" cy="188" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-1.02s" cx="212" cy="208" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-1.19s" cx="242" cy="208" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-1.36s" cx="272" cy="208" r="3.6" fill="#FFFFFF" opacity=".85"/><rect x="266" y="96" width="12" height="72" rx="6" fill="#FFFFFF" fill-opacity=".75" stroke="#8FA9B5" stroke-width="1.6"/><rect x="269.4" y="110.4" width="5.2" height="57.6" fill="#B23A2C"/><circle cx="272" cy="175" r="10" fill="#B23A2C" stroke="#8FA9B5" stroke-width="1.6"/><ellipse cx="268.6" cy="171.4" rx="3" ry="2" fill="#FFFFFF" opacity=".6"/><line x1="278" y1="108.0" x2="285" y2="108.0" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="118.5" x2="285" y2="118.5" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="129.0" x2="285" y2="129.0" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="139.5" x2="285" y2="139.5" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="150.0" x2="285" y2="150.0" stroke="#9FB6C0" stroke-width="1.3"/><text x="102" y="248" font-size="13.5" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">冷水：溶解慢</text><text x="248" y="248" font-size="13.5" fill="#B97213" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">热水：溶解快</text><text x="175" y="282" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度升高，蔗糖溶解得</text><text x="175" y="304" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">更快，溶解得也更多</text><text x="175" y="332" font-size="13.5" fill="#2C8355" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">例：热水冲糖水更快</text><rect x="350" y="56" width="310" height="298" rx="16" fill="#122A36" opacity=".06"/><rect x="350" y="52" width="310" height="298" rx="16" fill="#FFFFFF" stroke="#B23A2C" stroke-width="1.4"/><text x="505" y="86" font-size="17" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">反应快慢</text><path d="M 412 108 L 412 206 Q 412 226 436 226 Q 460 226 460 206 L 460 108" fill="#F2F9FC" fill-opacity=".6" stroke="#8FA9B5" stroke-width="2"/><path d="M 415 150 L 415 206 Q 415 223 436 223 Q 457 223 457 206 L 457 150 Z" fill="#2A6BA8" opacity=".28"/><ellipse cx="436" cy="108" rx="24" ry="5" fill="none" stroke="#8FA9B5" stroke-width="2"/><circle class="tp-bub" style="animation-delay:0.00s" cx="424" cy="212" r="3" fill="#FFFFFF" opacity=".9" stroke="#2A6BA8"/><circle class="tp-bub" style="animation-delay:-0.33s" cx="441" cy="199" r="4" fill="#FFFFFF" opacity=".9" stroke="#2A6BA8"/><circle class="tp-bub" style="animation-delay:-0.66s" cx="432" cy="186" r="5" fill="#FFFFFF" opacity=".9" stroke="#2A6BA8"/><path d="M 546 108 L 546 206 Q 546 226 570 226 Q 594 226 594 206 L 594 108" fill="#F2F9FC" fill-opacity=".6" stroke="#8FA9B5" stroke-width="2"/><path d="M 549 150 L 549 206 Q 549 223 570 223 Q 591 223 591 206 L 591 150 Z" fill="#B23A2C" opacity=".28"/><ellipse cx="570" cy="108" rx="24" ry="5" fill="none" stroke="#8FA9B5" stroke-width="2"/><circle class="tp-bub-fast" style="animation-delay:0.00s" cx="558" cy="212" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-0.33s" cx="575" cy="199" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-0.66s" cx="566" cy="186" r="5" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-0.99s" cx="583" cy="173" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-1.32s" cx="574" cy="160" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-1.65s" cx="565" cy="203" r="5" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-1.98s" cx="582" cy="190" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-2.31s" cx="573" cy="177" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-2.64s" cx="564" cy="164" r="5" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-2.97s" cx="581" cy="207" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-3.30s" cx="572" cy="194" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><text x="436" y="248" font-size="13.5" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">低温：反应慢</text><text x="570" y="248" font-size="13.5" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">高温：反应快</text><text x="505" y="282" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度升高，化学反应</text><text x="505" y="304" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">通常加快；降温则变慢</text><text x="505" y="332" font-size="13.5" fill="#B23A2C" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">例：冰箱保鲜、夏食易腐</text><rect x="680" y="56" width="310" height="298" rx="16" fill="#122A36" opacity=".06"/><rect x="680" y="52" width="310" height="298" rx="16" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><text x="835" y="86" font-size="17" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">状态与体积</text><path d="M 710 132 l 14 -14 h 34 l -14 14 Z" fill="#EAF4FA" stroke="#2A6BA8" stroke-width="1.6"/><rect x="710" y="132" width="34" height="34" fill="#CFE7F5" stroke="#2A6BA8" stroke-width="1.6"/><path d="M 744 132 l 14 -14 v 34 l -14 14 Z" fill="#A9CFE8" stroke="#2A6BA8" stroke-width="1.6"/><text x="738" y="186" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">冰</text><g class="tp-flow"><path d="M 776 146 L 802 146" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/></g><path d="M 830 118 q 20 26 20 40 a 20 18 0 1 1 -40 0 q 0 -14 20 -40 Z" fill="url(#tp-cold)" stroke="#2A6BA8" stroke-width="1.6"/><text x="830" y="186" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">水</text><g class="tp-flow"><path d="M 862 146 L 888 146" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/></g><path class="tp-steam" style="animation-delay:0.00s" d="M 908 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="#8FA3AD" stroke-width="2.4" stroke-linecap="round"/><path class="tp-steam" style="animation-delay:-0.80s" d="M 930 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="#8FA3AD" stroke-width="2.4" stroke-linecap="round"/><path class="tp-steam" style="animation-delay:-1.60s" d="M 952 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="#8FA3AD" stroke-width="2.4" stroke-linecap="round"/><text x="930" y="186" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">水蒸气</text><rect x="710" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="766" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="822" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="878" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="934" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="704" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/><rect class="tp-rail" x="830" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/><path d="M 808 196 L 822 196" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/><path d="M 844 196 L 830 196" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/><text x="826" y="248" font-size="13.5" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">受热伸长，轨缝变小</text><text x="835" y="282" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度改变可引起物态</text><text x="835" y="304" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">变化，也会热胀冷缩</text><text x="835" y="332" font-size="13.5" fill="#2A6BA8" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">例：铁轨之间留缝隙</text><rect x="90" y="368" width="820" height="58" rx="16" fill="#122A36" opacity=".06"/><rect x="90" y="364" width="820" height="58" rx="16" fill="#F7FCF8" stroke="#2C8355" stroke-width="1.4"/><text x="500" y="390" font-size="14" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">描述性质要说明温度条件；探究时也要控制温度相同（控制变量）</text><text x="500" y="412" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度变了，溶解性、反应快慢、状态与体积都可能改变</text></svg><div class="cap">温度对溶解、反应快慢、状态与体积三方面的影响。</div></div>
+      <div class="figbox"><div class="fig-title">温度对性质的影响</div><svg class="" viewBox="0 0 1000 436" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><linearGradient id="tp-cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CFE7F5"/><stop offset="100%" stop-color="#8FC3E2"/></linearGradient><linearGradient id="tp-hot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8D9AE"/><stop offset="100%" stop-color="#EEA15C"/></linearGradient><linearGradient id="tp-rail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C9D2D8"/><stop offset="100%" stop-color="#8C959C"/></linearGradient></defs><style>.tp-cube{transform-box:fill-box;transform-origin:center;animation:tp-cube 5s cubic-bezier(.45,.05,.2,1) infinite}.tp-fast{filter:drop-shadow(0 0 2.5px rgba(255,255,255,.9));animation:tp-fast 1.7s cubic-bezier(.45,.05,.2,1) infinite}.tp-slow{animation:tp-slow 4.4s cubic-bezier(.45,.05,.2,1) infinite}.tp-bub{animation:tp-bub 2.8s cubic-bezier(.45,.05,.2,1) infinite}.tp-bub-fast{animation:tp-bub 1.35s cubic-bezier(.45,.05,.2,1) infinite}.tp-steam{animation:tp-steam 2.8s cubic-bezier(.45,.05,.2,1) infinite}.tp-flow{animation:tp-flow 1.7s cubic-bezier(.22,1,.36,1) infinite}.tp-rail{animation:tp-rail 4.4s cubic-bezier(.45,.05,.2,1) infinite}@keyframes tp-cube{0%,18%{transform:scale(1) rotate(0)}58%,82%{transform:scale(.7) translateY(3.4px) rotate(2.5deg)}100%{transform:scale(1)}}@keyframes tp-fast{0%,100%{transform:translate(-5px,4px)}22%{transform:translate(3px,-5.5px)}46%{transform:translate(6px,2.5px)}70%{transform:translate(-3.5px,-4px)}}@keyframes tp-slow{0%,100%{transform:translate(-2px,1.5px)}30%{transform:translate(1.2px,-2px)}58%{transform:translate(2.2px,.8px)}82%{transform:translate(-1px,2.2px)}}@keyframes tp-bub{0%{transform:translate(0,8px) scale(.7);opacity:0}26%{opacity:.95}58%{transform:translate(2.4px,-24px) scale(1)}84%{opacity:.9}100%{transform:translate(-1.8px,-48px) scale(1.22);opacity:0}}@keyframes tp-steam{0%{transform:translate(0,8px);opacity:.18}38%{opacity:.95}68%{transform:translate(2.6px,-6px)}100%{transform:translate(-2px,-14px);opacity:.15}}@keyframes tp-flow{0%,100%{opacity:.32;transform:translateX(-1.5px)}34%,64%{opacity:1;transform:translateX(2.5px)}84%{opacity:.55}}@keyframes tp-rail{0%,20%{transform:translateX(5px)}56%,82%{transform:translateX(-5px)}100%{transform:translateX(5px)}}@media (prefers-reduced-motion:reduce){[class*="tp-"]{animation:none!important}}</style><text x="500" y="34" font-size="16" fill="#22323B" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">同一种物质，温度改变时性质也会改变</text><rect x="23" y="59" width="304" height="295" rx="16" fill="#122A36" opacity=".05"/><rect x="21.5" y="56" width="307" height="296" rx="16" fill="#122A36" opacity=".07"/><rect x="20" y="52" width="310" height="298" rx="16" fill="#FFFFFF" stroke="#2C8355" stroke-width="1.4"/><path d="M 36 53.6 h 278" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="175" y="86" font-size="17" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">溶解性</text><ellipse cx="105.0" cy="231" rx="49.28" ry="7" fill="#22323B" opacity=".12"/><clipPath id="tp-b1"><path d="M 46 116 L 53 212 Q 54 224 67 224 L 137 224 Q 150 224 151 212 L 158 116 Z"/></clipPath><path d="M 46 116 L 53 212 Q 54 224 67 224 L 137 224 Q 150 224 151 212 L 158 116" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/><g clip-path="url(#tp-b1)"><rect x="46" y="152" width="112" height="72" fill="url(#tp-cold)" opacity="0.82"/><rect x="58" y="122" width="10" height="86" rx="5" fill="#FFFFFF" opacity=".5"/></g><ellipse cx="102.0" cy="152" rx="47.0" ry="5" fill="#FFFFFF" opacity=".45"/><ellipse cx="102.0" cy="116" rx="56.0" ry="6" fill="none" stroke="#8FA9B5" stroke-width="2"/><line x1="132" y1="198" x2="145" y2="198" stroke="#9FB6C0" stroke-width="1.4"/><line x1="132" y1="172" x2="145" y2="172" stroke="#9FB6C0" stroke-width="1.4"/><line x1="132" y1="146" x2="145" y2="146" stroke="#9FB6C0" stroke-width="1.4"/><ellipse cx="251.0" cy="231" rx="49.28" ry="7" fill="#22323B" opacity=".12"/><clipPath id="tp-b2"><path d="M 192 116 L 199 212 Q 200 224 213 224 L 283 224 Q 296 224 297 212 L 304 116 Z"/></clipPath><path d="M 192 116 L 199 212 Q 200 224 213 224 L 283 224 Q 296 224 297 212 L 304 116" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/><g clip-path="url(#tp-b2)"><rect x="192" y="152" width="112" height="72" fill="url(#tp-hot)" opacity="0.82"/><rect x="204" y="122" width="10" height="86" rx="5" fill="#FFFFFF" opacity=".5"/></g><ellipse cx="248.0" cy="152" rx="47.0" ry="5" fill="#FFFFFF" opacity=".45"/><ellipse cx="248.0" cy="116" rx="56.0" ry="6" fill="none" stroke="#8FA9B5" stroke-width="2"/><line x1="278" y1="198" x2="291" y2="198" stroke="#9FB6C0" stroke-width="1.4"/><line x1="278" y1="172" x2="291" y2="172" stroke="#9FB6C0" stroke-width="1.4"/><line x1="278" y1="146" x2="291" y2="146" stroke="#9FB6C0" stroke-width="1.4"/><rect class="tp-cube" style="animation-delay:0.00s" x="72" y="204" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><rect class="tp-cube" style="animation-delay:-1.10s" x="98" y="210" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><rect class="tp-cube" style="animation-delay:-2.20s" x="124" y="204" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><circle class="tp-slow" style="animation-delay:0.00s" cx="72" cy="172" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-0.70s" cx="90" cy="188" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-1.40s" cx="108" cy="172" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-2.10s" cx="126" cy="188" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-slow" style="animation-delay:-2.80s" cx="144" cy="172" r="3.2" fill="#FFFFFF" opacity=".8"/><circle class="tp-fast" style="animation-delay:0.00s" cx="212" cy="168" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.17s" cx="242" cy="168" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.34s" cx="272" cy="168" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.51s" cx="212" cy="188" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.68s" cx="242" cy="188" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-0.85s" cx="272" cy="188" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-1.02s" cx="212" cy="208" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-1.19s" cx="242" cy="208" r="3.6" fill="#FFFFFF" opacity=".85"/><circle class="tp-fast" style="animation-delay:-1.36s" cx="272" cy="208" r="3.6" fill="#FFFFFF" opacity=".85"/><rect x="266" y="96" width="12" height="72" rx="6" fill="#FFFFFF" fill-opacity=".75" stroke="#8FA9B5" stroke-width="1.6"/><rect x="269.4" y="110.4" width="5.2" height="57.6" fill="#B23A2C"/><circle cx="272" cy="175" r="10" fill="#B23A2C" stroke="#8FA9B5" stroke-width="1.6"/><ellipse cx="268.6" cy="171.4" rx="3" ry="2" fill="#FFFFFF" opacity=".6"/><line x1="278" y1="108.0" x2="285" y2="108.0" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="118.5" x2="285" y2="118.5" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="129.0" x2="285" y2="129.0" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="139.5" x2="285" y2="139.5" stroke="#9FB6C0" stroke-width="1.3"/><line x1="278" y1="150.0" x2="285" y2="150.0" stroke="#9FB6C0" stroke-width="1.3"/><text x="102" y="248" font-size="13.5" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">冷水：溶解慢</text><text x="248" y="248" font-size="13.5" fill="#B97213" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">热水：溶解快</text><text x="175" y="282" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度升高，蔗糖溶解得</text><text x="175" y="304" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">更快，溶解得也更多</text><text x="175" y="332" font-size="13.5" fill="#2C8355" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">例：热水冲糖水更快</text><rect x="353" y="59" width="304" height="295" rx="16" fill="#122A36" opacity=".05"/><rect x="351.5" y="56" width="307" height="296" rx="16" fill="#122A36" opacity=".07"/><rect x="350" y="52" width="310" height="298" rx="16" fill="#FFFFFF" stroke="#B23A2C" stroke-width="1.4"/><path d="M 366 53.6 h 278" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="505" y="86" font-size="17" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">反应快慢</text><path d="M 412 108 L 412 206 Q 412 226 436 226 Q 460 226 460 206 L 460 108" fill="#F2F9FC" fill-opacity=".6" stroke="#8FA9B5" stroke-width="2"/><path d="M 415 150 L 415 206 Q 415 223 436 223 Q 457 223 457 206 L 457 150 Z" fill="#2A6BA8" opacity=".28"/><ellipse cx="436" cy="108" rx="24" ry="5" fill="none" stroke="#8FA9B5" stroke-width="2"/><circle class="tp-bub" style="animation-delay:0.00s" cx="424" cy="212" r="3" fill="#FFFFFF" opacity=".9" stroke="#2A6BA8"/><circle class="tp-bub" style="animation-delay:-0.33s" cx="441" cy="199" r="4" fill="#FFFFFF" opacity=".9" stroke="#2A6BA8"/><circle class="tp-bub" style="animation-delay:-0.66s" cx="432" cy="186" r="5" fill="#FFFFFF" opacity=".9" stroke="#2A6BA8"/><path d="M 546 108 L 546 206 Q 546 226 570 226 Q 594 226 594 206 L 594 108" fill="#F2F9FC" fill-opacity=".6" stroke="#8FA9B5" stroke-width="2"/><path d="M 549 150 L 549 206 Q 549 223 570 223 Q 591 223 591 206 L 591 150 Z" fill="#B23A2C" opacity=".28"/><ellipse cx="570" cy="108" rx="24" ry="5" fill="none" stroke="#8FA9B5" stroke-width="2"/><circle class="tp-bub-fast" style="animation-delay:0.00s" cx="558" cy="212" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-0.33s" cx="575" cy="199" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-0.66s" cx="566" cy="186" r="5" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-0.99s" cx="583" cy="173" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-1.32s" cx="574" cy="160" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-1.65s" cx="565" cy="203" r="5" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-1.98s" cx="582" cy="190" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-2.31s" cx="573" cy="177" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-2.64s" cx="564" cy="164" r="5" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-2.97s" cx="581" cy="207" r="3" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><circle class="tp-bub-fast" style="animation-delay:-3.30s" cx="572" cy="194" r="4" fill="#FFFFFF" opacity=".9" stroke="#B23A2C"/><text x="436" y="248" font-size="13.5" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">低温：反应慢</text><text x="570" y="248" font-size="13.5" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">高温：反应快</text><text x="505" y="282" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度升高，化学反应</text><text x="505" y="304" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">通常加快；降温则变慢</text><text x="505" y="332" font-size="13.5" fill="#B23A2C" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">例：冰箱保鲜、夏食易腐</text><rect x="683" y="59" width="304" height="295" rx="16" fill="#122A36" opacity=".05"/><rect x="681.5" y="56" width="307" height="296" rx="16" fill="#122A36" opacity=".07"/><rect x="680" y="52" width="310" height="298" rx="16" fill="#FFFFFF" stroke="#2A6BA8" stroke-width="1.4"/><path d="M 696 53.6 h 278" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="835" y="86" font-size="17" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">状态与体积</text><path d="M 710 132 l 14 -14 h 34 l -14 14 Z" fill="#EAF4FA" stroke="#2A6BA8" stroke-width="1.6"/><rect x="710" y="132" width="34" height="34" fill="#CFE7F5" stroke="#2A6BA8" stroke-width="1.6"/><path d="M 744 132 l 14 -14 v 34 l -14 14 Z" fill="#A9CFE8" stroke="#2A6BA8" stroke-width="1.6"/><text x="738" y="186" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">冰</text><g class="tp-flow"><path d="M 776 146 L 802 146" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/></g><path d="M 830 118 q 20 26 20 40 a 20 18 0 1 1 -40 0 q 0 -14 20 -40 Z" fill="url(#tp-cold)" stroke="#2A6BA8" stroke-width="1.6"/><text x="830" y="186" font-size="14" fill="#2A6BA8" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">水</text><g class="tp-flow"><path d="M 862 146 L 888 146" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/></g><path class="tp-steam" style="animation-delay:0.00s" d="M 908 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="#8FA3AD" stroke-width="2.4" stroke-linecap="round"/><path class="tp-steam" style="animation-delay:-0.80s" d="M 930 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="#8FA3AD" stroke-width="2.4" stroke-linecap="round"/><path class="tp-steam" style="animation-delay:-1.60s" d="M 952 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="#8FA3AD" stroke-width="2.4" stroke-linecap="round"/><text x="930" y="186" font-size="14" fill="#5A6E78" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">水蒸气</text><rect x="710" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="766" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="822" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="878" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="934" y="222" width="34" height="10" rx="3" fill="#A98A68"/><rect x="704" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/><rect class="tp-rail" x="830" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/><path d="M 808 196 L 822 196" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/><path d="M 844 196 L 830 196" fill="none" stroke="#B23A2C" stroke-width="2.4" marker-end="url(#ah-B23A2C)"/><text x="826" y="248" font-size="13.5" fill="#B23A2C" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">受热伸长，轨缝变小</text><text x="835" y="282" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度改变可引起物态</text><text x="835" y="304" font-size="14" fill="#3A5563" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">变化，也会热胀冷缩</text><text x="835" y="332" font-size="13.5" fill="#2A6BA8" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">例：铁轨之间留缝隙</text><rect x="93" y="371" width="814" height="55" rx="16" fill="#122A36" opacity=".05"/><rect x="91.5" y="368" width="817" height="56" rx="16" fill="#122A36" opacity=".07"/><rect x="90" y="364" width="820" height="58" rx="16" fill="#F7FCF8" stroke="#2C8355" stroke-width="1.4"/><path d="M 106 365.6 h 788" stroke="#FFFFFF" stroke-width="1.6" opacity=".65" stroke-linecap="round"/><text x="500" y="390" font-size="14" fill="#2C8355" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">描述性质要说明温度条件；探究时也要控制温度相同（控制变量）</text><text x="500" y="412" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">温度变了，溶解性、反应快慢、状态与体积都可能改变</text></svg><div class="cap">温度对溶解、反应快慢、状态与体积三方面的影响。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>温度升高，溶解加快、反应加快</li><li>温度可引起物态变化</li><li>热胀冷缩：铁轨留缝、电线夏松冬紧</li></ul></div>
 </section><section class="page">
@@ -527,6 +611,21 @@ body.hide-kp .kps{display:none;}
       setTimeout(function(){api.resize();},80);
     });
   }
+  /* 离屏暂停 CSS/SVG 动画：图框滚出视口或切到后台时挂 .anim-off，
+     回到视口自动续播；不支持 IntersectionObserver 时保持原行为。 */
+  if('IntersectionObserver' in window){
+    var animIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        e.target.classList.toggle('anim-off',!e.isIntersecting);
+      });
+    },{threshold:0.02});
+    document.querySelectorAll('.figbox,.cover .art').forEach(function(el){
+      animIO.observe(el);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('anim-off',document.hidden);
+  });
   go(0);
 })();
 </script>
