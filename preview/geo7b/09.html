@@ -225,6 +225,21 @@ background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
 .think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+/* 页签溢出：左右箭头按钮（app.js 注入），渐隐只作辅助 */
+.tabwrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.tabwrap nav.tabs{flex:1 1 auto;min-width:0}
+.tabarrow{flex:none;width:36px;height:44px;border:1px solid var(--line);background:#FFFDF8;border-radius:999px;
+cursor:pointer;font-size:18px;line-height:1;color:var(--accent);display:none;place-items:center;z-index:2}
+.tabwrap.can-left .tabarrow.left,.tabwrap.can-right .tabarrow.right{display:grid}
+.tabarrow:hover{border-color:var(--accent)}
+/* 配图等比框：素材均为 3:2，框随图走，消除上下空白带、标签放大可读 */
+.hero{align-items:center}
+.hero .right{aspect-ratio:3/2;height:auto;max-height:100%}
+figure{justify-content:center}
+figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
+figure .frame img{width:100%;height:100%;object-fit:contain}
+figure.band{justify-content:flex-start}
+figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
 body.anim-paused .animstage *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
@@ -248,7 +263,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
     <div class="brand"><span class="seal">东</span>
       <div><h1>第九章 东半球其他的地区和国家</h1><span class="sub">人教版 · 七年级下册 · 章课件</span></div>
     </div>
-    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">章首页</button><button>西亚·位置石油</button><button>西亚·水与农业</button><button>欧洲西部·自然</button><button>欧洲西部·经济</button><button>非洲·自然</button><button>非洲·气候带</button><button>非洲·经济</button><button>澳大利亚·自然</button><button>澳大利亚·气候带</button><button>澳大利亚·经济</button><button>非洲气候带：</button><button>东非大裂谷：</button><button>西亚石油三条</button><button>区域配对</button><button>检测</button></nav>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">章首页</button><button>西亚·位置石油</button><button>西亚·水与农业</button><button>欧洲西部·自然</button><button>欧洲西部·经济</button><button>非洲·自然</button><button>非洲·气候带</button><button>非洲·经济</button><button>澳大利亚·自然</button><button>澳大利亚·气候带</button><button>澳大利亚·经济</button><button>非洲气候带</button><button>东非大裂谷</button><button>西亚石油路线</button><button>区域配对</button><button>检测</button></nav>
     <div class="pager"><span class="pn" id="pn">1 / 16</span>
       <button id="prev">‹</button><button id="next">›</button></div>
   </header>
@@ -713,6 +728,23 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
       }
     }));
   });
+
+  // 页签溢出箭头：可横滚时显示，点击滚动一屏
+  const tabsEl = document.getElementById('tabs');
+  if(tabsEl){
+    const wrap = document.createElement('div'); wrap.className = 'tabwrap';
+    tabsEl.parentNode.insertBefore(wrap, tabsEl); wrap.appendChild(tabsEl);
+    const mk = (cls, txt, label) => { const b=document.createElement('button');
+      b.type='button'; b.className='tabarrow '+cls; b.textContent=txt; b.setAttribute('aria-label',label);
+      b.addEventListener('click',()=>tabsEl.scrollBy({left:(cls==='left'?-1:1)*tabsEl.clientWidth*.7,behavior:'smooth'}));
+      return b; };
+    wrap.insertBefore(mk('left','\u2039','页签向左滚动'), tabsEl);
+    wrap.appendChild(mk('right','\u203a','页签向右滚动'));
+    const upd = () => { wrap.classList.toggle('can-left', tabsEl.scrollLeft > 4);
+      wrap.classList.toggle('can-right', tabsEl.scrollLeft + tabsEl.clientWidth < tabsEl.scrollWidth - 4); };
+    tabsEl.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd); setTimeout(upd, 60); upd();
+  }
 
   const q = new URLSearchParams(location.search);
   go(q.has('p') ? +q.get('p') : 0);
