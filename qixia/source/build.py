@@ -5,7 +5,20 @@ import html, os, shutil
 from lessons_data import L, L2, L3
 from layout import page
 from covers import COVERS
+try:
+    from photos import PHOTOS  # {key: (caption, credit)} key=lessonNN/unitN
+except ImportError:
+    PHOTOS = {}
 import modules_a, modules_b, modules_c
+
+def photo_fig(key, cls="lesson-photo"):
+    cap, credit = PHOTOS.get(key, ("", ""))
+    return (f'<figure class="{cls}"><img src="assets/img/{key}.jpg" alt="{esc(cap)}" loading="lazy">'
+            f'<figcaption><b>{esc(cap)}</b><span>{esc(credit)}</span></figcaption></figure>')
+
+def cover_img(num):
+    cap, credit = PHOTOS.get(f"unit{num}", ("", ""))
+    return (f'<img src="assets/img/unit{num}.jpg" alt="{esc(cap)}" loading="lazy">')
 
 MODS = {}
 for m in (modules_a, modules_b, modules_c):
@@ -51,7 +64,7 @@ def intro_screen(d):
     kw = "".join(f'<span class="chip">{esc(k)}</span>' for k in d['k'])
     return f'''<div class="panel"><div class="eyebrow2">{esc(d['u'])} · 第 {d['n']} 课</div>
 <h2>{esc(d['t'])}</h2><div class="kw">{kw}</div>
-<div class="qbox">{esc(d['q'])}</div><div class="axis">{axis}</div>
+<div class="qbox">{esc(d['q'])}</div>{photo_fig(f"lesson{d['n']:02d}")}<div class="axis">{axis}</div>
 <div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
 <span class="rstep">{esc(TAB_SHORT[d['n']])}互动</span><span class="rarr">→</span>
 <span class="rstep">核心考点</span><span class="rarr">→</span>
@@ -118,7 +131,8 @@ def unit_page(u):
     num, name, title, desc, lessons, chips = u
     cover = f'''<div class="panel"><div class="eyebrow2">{name} · 七年级下册</div>
 <h2>{esc(title)}</h2><p class="sub">{esc(desc)}</p>
-<div class="thumb coverbox">{COVERS[num]()}</div>
+<div class="thumb coverbox">{cover_img(num)}</div>
+<div class="cover-credit">{esc(PHOTOS.get(f'unit{num}',('',''))[0])} · {esc(PHOTOS.get(f'unit{num}',('',''))[1])}</div>
 <div class="kw">{''.join(f'<span class="chip">{esc(c)}</span>' for c in chips)}
 <span class="chip">{len(lessons)} 课</span></div></div>'''
     screens = [("单元首页", cover)]
@@ -139,7 +153,7 @@ def index_page():
             f'<a href="lesson{d["n"]:02d}.html"><span class="code">{d["n"]:02d}</span>'
             f'<span>{esc(d["t"])}</span><span class="arr">→</span></a>' for d in lessons)
         wide = " wide" if num == 3 else ""
-        cards += f'''<article class="card{wide}"><div class="thumb">{COVERS[num]()}</div>
+        cards += f'''<article class="card{wide}"><div class="thumb">{cover_img(num)}</div>
 <div class="body"><span class="badge"><b>0{num}</b>{name}</span>
 <h2>{esc(title)}</h2><p class="desc">{esc(desc)}</p>
 <div class="chips">{''.join(f'<span class="chip">{esc(c)}</span>' for c in chips)}</div>
@@ -170,7 +184,7 @@ def index_page():
 <p class="desc">新中国成立至新时代</p>
 <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
 </div></main>
-<footer><span>初中三年 · 历史七下（验收版）</span><span>配图与地图为程序化原创示意，非文物/原画复刻</span></footer>'''
+<footer><span>初中三年 · 历史七下（验收版）</span><span>封面与单课配图为授权实拍/公版古画（图下署名，来源见源码 assets/SOURCES.md）；互动地图为原创示意，非测绘复原</span></footer>'''
     return page("历史七下", body)
 
 def main():
@@ -188,6 +202,14 @@ def main():
         assert "doubao" not in content, name
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(content)
+    src_img = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "img")
+    dst_img = os.path.join(out, "assets", "img")
+    os.makedirs(dst_img)
+    imgs = sorted(os.listdir(src_img))
+    assert len(imgs) == 26, imgs
+    for im in imgs:
+        shutil.copy2(os.path.join(src_img, im), os.path.join(dst_img, im))
+    print(f"copied {len(imgs)} photos")
     print(f"built {len(files)} pages -> {out}")
     for n in sorted(files):
         print(n, len(files[n]))

@@ -1,0 +1,33 @@
+# 历史七下配图来源（23 课 + 3 单元封面）
+
+全部为 Wikimedia Commons 授权实拍/公版古画，许可经 Commons API `extmetadata.LicenseShortName`
+逐张核验，仅 PD/CC0/CC BY/CC BY-SA；统一裁切 1600×1067、JPEG <450KB。
+页面图下已署作者与许可；CC BY-SA 衍生须同许可分享。无生成图。
+
+| 文件 | 内容 | 作者 | 许可 | Commons 来源 |
+|---|---|---|---|---|
+| unit1.jpg / lesson07.jpg | 赵州桥（安济桥） | Siyuwj | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Anji_Bridge,_Zhao_County,_2020-09-06_05.jpg |
+| lesson01.jpg | 大运河苏州段（1984） | BabelStone | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Suzhou_Grand_Canal_1984_A.jpg |
+| lesson02.jpg | 大明宫含元殿遗址 | xiquinhosilva | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Daming_Palace_National_Heritage_Park_-_Hanyuan_Hall_02.jpg |
+| lesson03.jpg | 唐三彩骆驼 | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Tang_Sancai_Camel.jpg |
+| lesson04.jpg | 洛阳龙门石窟 | xiquinhosilva | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:27381-Luoyang,_Longmen_Grottoes.jpg |
+| lesson05.jpg | 布达拉宫 | Ondřej Žváček | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Potala.jpg |
+| lesson06.jpg | 西安大雁塔 | Alexey Komarov | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Giant_Wild_Goose_Pagoda,_Xi%27an,_May,_2018-1.jpg |
+| unit2.jpg | 《清明上河图》虹桥局部 | 张择端 | Public domain | https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg |
+| lesson08.jpg | 开封铁塔 | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:1049_AD_Iron_Pagoda,_Northern_Song_Dynasty,_Kaifeng_01.jpg |
+| lesson09.jpg | 应县木塔 | Charlie fong | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pagoda_of_Fogong_Temple_at_Dust.jpg |
+| lesson10.jpg | 杭州岳王庙 | Yinweichen | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Yue_Fei_Temple_Courtyard.jpg |
+| lesson11.jpg | 妙应寺白塔 | EditQ | CC0 | https://commons.wikimedia.org/wiki/File:Miaoying_Temple_8.jpg |
+| lesson12.jpg | 苏州同里水乡 | Jakub Hałun | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20090930_Tongli_5669.jpg |
+| lesson13.jpg | 泉州开元寺石塔 | H2v5o68z | CC0 | https://commons.wikimedia.org/wiki/File:Kaiyuan_Temple,_Quanzhou_6.jpg |
+| lesson14.jpg | 泥活字版与印页 | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Movable_Clay_Type_(9834293736).jpg |
+| unit3.jpg | 故宫全景 | Petr Kraumann | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Forbidden_City_Panorama,_Beijing_-_panoramio.jpg |
+| lesson15.jpg | 明孝陵 | xiquinhosilva | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ming_Xiaoling_Mausoleum_(54438270585).jpg |
+| lesson16.jpg | 南京宝船（仿制） | Vmenkov | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Nanjing_Treasure_Boat_-_P1070978.JPG |
+| lesson17.jpg | 山海关 | 颐园新居 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Great_Wall_of_Shanhaiguan_20090809.jpg |
+| lesson18.jpg | 台南安平古堡 | CEphoto, Uwe Aranas | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tainan_Taiwan_Fort-Zeelandia-01.jpg |
+| lesson19.jpg | 故宫太和殿 | Marcin Białek | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_2010.jpg |
+| lesson20.jpg | 宏村月沼 | Tom Thai | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Hongcun_village_in_China.jpg |
+| lesson21.jpg | 故宫鸟瞰 | Güldem Üstün | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:China_(Beijing)_Aerial_view_of_Forbidden_City_(38884882275).jpg |
+| lesson22.jpg | 端午龙舟 | Peter Olshevsky | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dragon_Boat_race,_China.jpg |
+| lesson23.jpg | 西安碑林石碑 | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Beilin_Stone_Museum_(9913820966).jpg |

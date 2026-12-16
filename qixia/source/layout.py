@@ -55,6 +55,15 @@ border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.wide .thumb img{height:100%;aspect-ratio:auto}
+.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
 padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}

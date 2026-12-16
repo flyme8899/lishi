@@ -14,7 +14,7 @@ cd qixia/source
 python3 build.py   # 输出 site/：index + unit1-3 + lesson01-23，共 27 页
 ```
 
-仅 Python 标准库。无外部图片/字体/脚本，无热链；配图、地图、封面均为
+仅 Python 标准库。无外部字体/脚本，无热链；封面与单课配图为 Wikimedia 授权实拍/公版古画（assets/img，署名见 assets/SOURCES.md，图注在 photos.py）；互动地图为
 程序化原创示意（非文物、原画或测绘复原），页面内已注明还原边界。
 
 ## 文件
@@ -26,7 +26,7 @@ python3 build.py   # 输出 site/：index + unit1-3 + lesson01-23，共 27 页
 | `modules_b.py` | 第 8–14 课互动模块 |
 | `modules_c.py` | 第 15–23 课互动模块 |
 | `layout.py` | 统一版面 CSS/JS（对齐七上） |
-| `covers.py` | 三单元封面（原创示意画，安全取景） |
+| `photos.py` + `assets/` | 23 课配图 + 三单元封面实拍与署名来源 |
 | `build.py` | 构建器 |
 
 ## 验收
