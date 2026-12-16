@@ -217,10 +217,69 @@ figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
 .animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
 padding:16px;display:flex;flex-direction:column;min-height:0}
 .animstage svg{width:100%;flex:1;min-height:0}
-.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
-.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
-.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
 .think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
@@ -240,8 +299,9 @@ figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
 figure .frame img{width:100%;height:100%;object-fit:contain}
 figure.band{justify-content:flex-start}
 figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
-body.anim-paused .animstage *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
 @media (max-width:768px){
  #app{position:static;display:block;overflow:visible}
@@ -253,6 +313,9 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
  .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
  .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
 }
 </style>
 </head>
@@ -278,7 +341,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
         </div>
         <div class="right"><img src="assets/au_desert.jpg" alt="澳大利亚内陆荒漠：面积广大、人口稀少，与东南沿海形成鲜明对比"><div class="cap">澳大利亚内陆荒漠：面积广大、人口稀少，与东南沿海形成鲜明对比</div></div>
       </div>
-    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>地形：东部山地、中部平原、西部高原</h2><span class="tag">独占一块大陆</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>东部</h3><p>大分水岭，南北纵贯，阻挡太平洋水汽，东侧多雨、西侧干旱。</p></div><div class="card"><h3>中部</h3><p>平原，大自流盆地地下水丰富，适宜牲畜饮水与灌溉。</p></div><div class="card"><h3>西部</h3><p>高原与沙漠，面积广大，人口稀少，矿产集中。</p></div><div class="card"><h3>地势</h3><p>东西高、中部低，河流多自东向西流，内流区面积大。</p></div></div><div class="note"><b>因果链：</b>三面环海 + 大分水岭阻挡水汽 → 降水自北、东、南向内陆递减，呈<b>半环状</b> → 人口与农业集中在东南沿海。</div><div class="qlist"><div class="q"><button>为什么澳大利亚河流多为内流河？</button><div class="a">中部平原干旱、蒸发强，河流多消失在沙漠或注入内陆湖。</div></div></div></div><figure><div class="frame"><img src="assets/au_map.jpg" alt="澳大利亚地形：东部大分水岭、中部平原、西部高原。"></div><figcaption>澳大利亚地形：东部大分水岭、中部平原、西部高原。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>生物与牧羊：孤独大陆的两份礼物</h2><span class="tag">世界活化石博物馆</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>特有生物</h3><p>袋鼠、鸸鹋、鸭嘴兽、考拉，长期孤立演化，古老物种得以保存。</p></div><div class="card"><h3>养羊条件</h3><p>草原广阔、地下水丰富、无大型食肉动物；以产毛量高的美利奴羊为主。</p></div><div class="card"><h3>羊毛与羊肉</h3><p>羊毛产量与出口量居世界前列，被称为“骑在羊背上的国家”。</p></div><div class="card"><h3>外来物种问题</h3><p>兔子、狐狸等外来物种入侵，破坏生态平衡。</p></div></div><div class="note"><b>因果链：</b>大陆孤立 → 物种独立演化 → 特有物种多；天敌少 + 草原广 → 养羊业发达。</div><div class="qlist"><div class="q"><button>为什么澳大利亚没有大型野生食肉动物？</button><div class="a">长期与大陆隔离，大型食肉动物未能迁入，生态链相对简单。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>产业</th><th>条件</th><th>地位</th></tr><tr><td>养羊业</td><td>草原广、地下水多、天敌少</td><td>羊毛出口世界前列</td></tr><tr><td>小麦种植</td><td>东南部与西南部地中海气候</td><td>重要出口农产品</td></tr><tr><td>采矿业</td><td>铁矿、煤、铝土丰富</td><td>矿产品出口大国</td></tr></table><div class="mnemonic" style="margin-top:0">两大标签：<b>骑在羊背上、坐在矿车上</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>矿产与人口：矿车上的国家，人口偏爱东南角</h2><span class="tag">人口分布</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>矿产资源</h3><p>铁、煤、铝土、金、锰等储量丰富，品位高、开采条件好。</p></div><div class="card"><h3>出口导向</h3><p>矿产品大量出口到中国、日本、韩国等亚洲国家。</p></div><div class="card"><h3>人口分布</h3><p>集中在东南沿海，气候温和湿润、港口便利、开发历史早。</p></div><div class="card"><h3>内陆</h3><p>沙漠与半沙漠广布，人口稀少，以矿业城镇为主。</p></div></div><div class="note"><b>人地关系：</b>“地广人稀”不等于“处处宜居”——气候与水源决定了人口只能集中在沿海。</div><div class="qlist"><div class="q"><button>澳大利亚为什么被称为“坐在矿车上的国家”？</button><div class="a">矿产资源丰富、产量大、出口比例高，采矿业是经济支柱之一。</div></div></div></div><figure><div class="frame"><img src="assets/au_mine.jpg" alt="露天矿场：澳大利亚铁矿、煤矿大量出口，是典型的资源型出口国。"></div><figcaption>露天矿场：澳大利亚铁矿、煤矿大量出口，是典型的资源型出口国。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：地形、气候与人口的对应</h2><span class="tag">综合分析</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>在图上找出大分水岭与大自流盆地。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">大分水岭在东部，大自流盆地在中部，地下水丰富。</div></div><div class="q"><button>为什么人口集中在东南沿海？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">气候温和湿润、港口众多、开发历史早、城市与产业集中。</div></div><div class="q"><button>澳大利亚的经验对我国西部开发有何借鉴？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">资源开发要与交通、水源、生态保护同步，避免只开采不修复。</div></div></div><div class="note"><b>方法：</b>用“地形—气候—水源—人口—产业”的顺序逐层推理。</div></div><div class="stack"><table class="cmp"><tr><th>区域</th><th>地形</th><th>气候</th><th>人口/产业</th></tr><tr><td>东南沿海</td><td>平原与低山</td><td>温和湿润</td><td>人口城市集中，制造业</td></tr><tr><td>中部</td><td>平原（自流盆地）</td><td>干旱</td><td>牧羊、矿业城镇</td></tr><tr><td>西部</td><td>高原沙漠</td><td>极干旱</td><td>矿产开采，人口稀少</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>水在哪里，人就在哪里</b>。</div></div></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>澳大利亚：降水半环状分布</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-aus"><style>
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>地形：东部山地、中部平原、西部高原</h2><span class="tag">独占一块大陆</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>东部</h3><p>大分水岭，南北纵贯，阻挡太平洋水汽，东侧多雨、西侧干旱。</p></div><div class="card"><h3>中部</h3><p>平原，大自流盆地地下水丰富，适宜牲畜饮水与灌溉。</p></div><div class="card"><h3>西部</h3><p>高原与沙漠，面积广大，人口稀少，矿产集中。</p></div><div class="card"><h3>地势</h3><p>东西高、中部低，河流多自东向西流，内流区面积大。</p></div></div><div class="note"><b>因果链：</b>三面环海 + 大分水岭阻挡水汽 → 降水自北、东、南向内陆递减，呈<b>半环状</b> → 人口与农业集中在东南沿海。</div><div class="qlist"><div class="q"><button>为什么澳大利亚河流多为内流河？</button><div class="a">中部平原干旱、蒸发强，河流多消失在沙漠或注入内陆湖。</div></div></div></div><figure><div class="frame"><img src="assets/au_map.jpg" alt="澳大利亚地形：东部大分水岭、中部平原、西部高原。"></div><figcaption>澳大利亚地形：东部大分水岭、中部平原、西部高原。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>生物与牧羊：孤独大陆的两份礼物</h2><span class="tag">世界活化石博物馆</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>特有生物</h3><p>袋鼠、鸸鹋、鸭嘴兽、考拉，长期孤立演化，古老物种得以保存。</p></div><div class="card"><h3>养羊条件</h3><p>草原广阔、地下水丰富、无大型食肉动物；以产毛量高的美利奴羊为主。</p></div><div class="card"><h3>羊毛与羊肉</h3><p>羊毛产量与出口量居世界前列，被称为“骑在羊背上的国家”。</p></div><div class="card"><h3>外来物种问题</h3><p>兔子、狐狸等外来物种入侵，破坏生态平衡。</p></div></div><div class="note"><b>因果链：</b>大陆孤立 → 物种独立演化 → 特有物种多；天敌少 + 草原广 → 养羊业发达。</div><div class="qlist"><div class="q"><button>为什么澳大利亚没有大型野生食肉动物？</button><div class="a">长期与大陆隔离，大型食肉动物未能迁入，生态链相对简单。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>产业</th><th>条件</th><th>地位</th></tr><tr><td>养羊业</td><td>草原广、地下水多、天敌少</td><td>羊毛出口世界前列</td></tr><tr><td>小麦种植</td><td>东南部与西南部地中海气候</td><td>重要出口农产品</td></tr><tr><td>采矿业</td><td>铁矿、煤、铝土丰富</td><td>矿产品出口大国</td></tr></table><div class="mnemonic" style="margin-top:0">两大标签：<b>骑在羊背上、坐在矿车上</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>矿产与人口：矿车上的国家，人口偏爱东南角</h2><span class="tag">人口分布</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>矿产资源</h3><p>铁、煤、铝土、金、锰等储量丰富，品位高、开采条件好。</p></div><div class="card"><h3>出口导向</h3><p>矿产品大量出口到中国、日本、韩国等亚洲国家。</p></div><div class="card"><h3>人口分布</h3><p>集中在东南沿海，气候温和湿润、港口便利、开发历史早。</p></div><div class="card"><h3>内陆</h3><p>沙漠与半沙漠广布，人口稀少，以矿业城镇为主。</p></div></div><div class="note"><b>人地关系：</b>“地广人稀”不等于“处处宜居”——气候与水源决定了人口只能集中在沿海。</div><div class="qlist"><div class="q"><button>澳大利亚为什么被称为“坐在矿车上的国家”？</button><div class="a">矿产资源丰富、产量大、出口比例高，采矿业是经济支柱之一。</div></div></div></div><figure><div class="frame"><img src="assets/au_mine.jpg" alt="露天矿场：澳大利亚铁矿、煤矿大量出口，是典型的资源型出口国。"></div><figcaption>露天矿场：澳大利亚铁矿、煤矿大量出口，是典型的资源型出口国。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：地形、气候与人口的对应</h2><span class="tag">综合分析</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>在图上找出大分水岭与大自流盆地。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">大分水岭在东部，大自流盆地在中部，地下水丰富。</div></div><div class="q"><button>为什么人口集中在东南沿海？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">气候温和湿润、港口众多、开发历史早、城市与产业集中。</div></div><div class="q"><button>澳大利亚的经验对我国西部开发有何借鉴？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">资源开发要与交通、水源、生态保护同步，避免只开采不修复。</div></div></div><div class="note"><b>方法：</b>用“地形—气候—水源—人口—产业”的顺序逐层推理。</div></div><div class="stack"><table class="cmp"><tr><th>区域</th><th>地形</th><th>气候</th><th>人口/产业</th></tr><tr><td>东南沿海</td><td>平原与低山</td><td>温和湿润</td><td>人口城市集中，制造业</td></tr><tr><td>中部</td><td>平原（自流盆地）</td><td>干旱</td><td>牧羊、矿业城镇</td></tr><tr><td>西部</td><td>高原沙漠</td><td>极干旱</td><td>矿产开采，人口稀少</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>水在哪里，人就在哪里</b>。</div></div></div></section><section class="page animpage" data-anim="australia_rain"><div class="bar"><span class="mark"></span><h2>澳大利亚：降水半环状分布</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-aus"><style>
 .gc-wrap{width:100%;max-width:800px;margin:0 auto}
 .gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
 .gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -300,9 +363,15 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 @keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
 .gc-wave{animation:gc-wave 3.4s ease-in-out infinite alternate}
 @keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.gc-mote{animation:gc-mote 3.4s ease-out infinite}
+@keyframes gc-mote{0%{transform:translateY(8px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
+.gc-twinkle{transform-box:fill-box;transform-origin:center;animation:gc-twinkle 2.4s ease-in-out infinite}
+@keyframes gc-twinkle{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+.gc-leaf{transform-box:fill-box;transform-origin:center;animation:gc-leaf 4.2s ease-in-out infinite}
+@keyframes gc-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(34px,42px) rotate(160deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
-    animation:none!important;transition:none!important}
+    animation-play-state:paused!important}
 }
 </style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="澳大利亚年降水量半环状分布示意">
 <defs>
@@ -325,28 +394,28 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <g clip-path="url(#gc-aus-clip)">
   <rect x="160" y="50" width="450" height="400" fill="#D97B4F"/>
   <!-- 半环：以中部干旱区为圆心，向北、东、南展开，开口朝西 -->
-  <path d="M258,96 A205,205 0 1 1 258,434" fill="none" stroke="#2E8B6E" stroke-width="46"/>
-  <path d="M292,128 A162,162 0 1 1 292,402" fill="none" stroke="#7FB069" stroke-width="44"/>
-  <path d="M326,162 A118,118 0 1 1 326,368" fill="none" stroke="#E3C878" stroke-width="42"/>
-  <path d="M356,196 A76,76 0 1 1 356,334" fill="none" stroke="#E8A868" stroke-width="40"/>
+  <path data-part="east" d="M258,96 A205,205 0 1 1 258,434" fill="none" stroke="#2E8B6E" stroke-width="46"/>
+  <path data-part="inland" d="M292,128 A162,162 0 1 1 292,402" fill="none" stroke="#7FB069" stroke-width="44"/>
+  <path data-part="inland" d="M326,162 A118,118 0 1 1 326,368" fill="none" stroke="#E3C878" stroke-width="42"/>
+  <path data-part="center" d="M356,196 A76,76 0 1 1 356,334" fill="none" stroke="#E8A868" stroke-width="40"/>
   <!-- 北部季风多雨、西南角较湿润的局部修正 -->
-  <ellipse cx="360" cy="112" rx="86" ry="34" fill="#2E8B6E" opacity=".85"/>
-  <ellipse cx="222" cy="402" rx="52" ry="30" fill="#7FB069" opacity=".9"/>
-  <ellipse cx="392" cy="265" rx="66" ry="52" fill="#C95F38"/>
+  <ellipse data-part="north" cx="360" cy="112" rx="86" ry="34" fill="#2E8B6E" opacity=".85"/>
+  <ellipse data-part="southwest" cx="222" cy="402" rx="52" ry="30" fill="#7FB069" opacity=".9"/>
+  <ellipse data-part="center" cx="392" cy="265" rx="66" ry="52" fill="#C95F38"/>
 </g>
 <path d="M212,152 L258,122 L322,104 L352,132 L398,124 L438,152 L472,112
          L504,66 L526,104 L546,162 L576,232 L592,302 L576,362 L542,406
          L472,428 L392,412 L302,428 L216,406 L186,342 L176,262 L192,192 Z"
       fill="none" stroke="#7A6A45" stroke-width="2.5"/>
 <!-- 大分水岭 -->
-<path d="M528,150 C548,210 562,272 556,336 C552,372 540,396 522,410" fill="none"
+<path data-part="range" d="M528,150 C548,210 562,272 556,336 C552,372 540,396 522,410" fill="none"
       stroke="#6B4A2A" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
-<text x="500" y="300" font-size="14" font-weight="700" fill="#5A3A1E"
+<text data-part="range" x="500" y="300" font-size="14" font-weight="700" fill="#5A3A1E"
       transform="rotate(78 500 300)">大分水岭</text>
 <!-- 太平洋湿润气流被阻挡 -->
-<path d="M664,252 C626,246 596,248 570,258" fill="none" stroke="#2F7C8C" stroke-width="4"
+<path data-part="range" d="M664,252 C626,246 596,248 570,258" fill="none" stroke="#2F7C8C" stroke-width="4"
       class="gc-flow" marker-end="url(#gc-aus-ar)"/>
-<text x="618" y="232" font-size="13" fill="#2F5D7C">湿润气流</text>
+<text data-part="range" x="618" y="232" font-size="13" fill="#2F5D7C">湿润气流</text>
 <g stroke="#4A90C4" stroke-width="3" stroke-linecap="round">
   <line x1="566" y1="282" x2="560" y2="298" class="gc-fall"/>
   <line x1="584" y1="300" x2="578" y2="316" class="gc-fall" style="animation-delay:-.7s"/>
@@ -355,31 +424,32 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 </g>
 <!-- 城市 -->
 <g font-size="13.5" fill="#26333D">
-  <circle cx="338" cy="116" r="4.5" fill="#26333D"/><text x="300" y="104">达尔文</text>
-  <circle cx="578" cy="316" r="4.5" fill="#26333D"/><text x="540" y="306">布里斯班</text>
-  <circle cx="566" cy="368" r="4.5" fill="#26333D"/><text x="574" y="388">悉尼</text>
-  <circle cx="528" cy="408" r="4.5" fill="#26333D"/><text x="492" y="446">墨尔本</text>
-  <circle cx="208" cy="398" r="4.5" fill="#26333D"/><text x="168" y="428">珀斯</text>
-  <circle cx="392" cy="265" r="4.5" fill="#FFFFFF"/><text x="404" y="260" fill="#FFFFFF" font-weight="700">艾丽斯斯普林斯</text>
-  <text x="392" y="292" text-anchor="middle" fill="#FFFFFF" font-weight="700">中西部干旱</text>
+  <circle cx="338" cy="116" r="4.5" fill="#26333D"/><text data-part="north" x="300" y="104">达尔文</text>
+  <circle cx="578" cy="316" r="4.5" fill="#26333D"/><text data-part="east" x="540" y="306">布里斯班</text>
+  <circle cx="566" cy="368" r="4.5" fill="#26333D"/><text data-part="east" x="574" y="388">悉尼</text>
+  <circle cx="528" cy="408" r="4.5" fill="#26333D"/><text data-part="east" x="492" y="446">墨尔本</text>
+  <circle cx="208" cy="398" r="4.5" fill="#26333D"/><text data-part="southwest" x="168" y="428">珀斯</text>
+  <circle cx="392" cy="265" r="4.5" fill="#FFFFFF"/><text data-part="center" x="404" y="260" fill="#FFFFFF" font-weight="700">艾丽斯斯普林斯</text>
+  <text data-part="center" x="392" y="292" text-anchor="middle" fill="#FFFFFF" font-weight="700">中西部干旱</text>
 </g>
 <!-- 图例与成因 -->
 <g transform="translate(642,286)">
   <rect x="-14" y="-16" width="158" height="196" rx="10" fill="#FFFFFF" opacity=".92" stroke="#C9D4DA"/>
   <text x="0" y="6" font-size="14" font-weight="700" fill="#33424E">年降水量</text>
-  <rect x="0" y="16" width="20" height="13" fill="#2E8B6E"/><text x="28" y="27" font-size="13" fill="#33424E">&gt;1000 mm</text>
-  <rect x="0" y="38" width="20" height="13" fill="#7FB069"/><text x="28" y="49" font-size="13" fill="#33424E">500–1000 mm</text>
-  <rect x="0" y="60" width="20" height="13" fill="#E3C878"/><text x="28" y="71" font-size="13" fill="#33424E">200–500 mm</text>
-  <rect x="0" y="82" width="20" height="13" fill="#C95F38"/><text x="28" y="93" font-size="13" fill="#33424E">&lt;200 mm</text>
+  <rect data-part="east" x="0" y="16" width="20" height="13" fill="#2E8B6E"/><text x="28" y="27" font-size="13" fill="#33424E">&gt;1000 mm</text>
+  <rect data-part="inland" x="0" y="38" width="20" height="13" fill="#7FB069"/><text x="28" y="49" font-size="13" fill="#33424E">500–1000 mm</text>
+  <rect data-part="inland" x="0" y="60" width="20" height="13" fill="#E3C878"/><text x="28" y="71" font-size="13" fill="#33424E">200–500 mm</text>
+  <rect data-part="center" x="0" y="82" width="20" height="13" fill="#C95F38"/><text x="28" y="93" font-size="13" fill="#33424E">&lt;200 mm</text>
   <text x="0" y="122" font-size="12.5" fill="#6C6558">沿海多 → 内陆少</text>
   <text x="0" y="144" font-size="12.5" fill="#6C6558">呈半环状递减</text>
   <text x="0" y="166" font-size="12.5" fill="#6C6558">开口朝向西部</text>
 </g>
+<g fill="#E8762D"><circle class="gc-mote" cx="372" cy="286" r="4"/><circle class="gc-mote" cx="414" cy="278" r="3.4" style="animation-delay:1.2s"/></g>
 <g font-size="13.5" fill="#33424E">
   <text x="28" y="470">成因：东部大分水岭阻挡太平洋湿润气流，东侧多雨、西侧少雨；</text>
   <text x="28" y="492">中西部受副热带高压与西澳大利亚寒流影响干旱；北部受季风影响多雨。</text>
 </g>
-</svg></div><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>澳大利亚年降水量从北、东、南沿海向内陆递减，呈半环状，开口朝向西部：东部沿海超过1000毫米，中西部不足200毫米。东部大分水岭阻挡太平洋湿润气流，迎风坡多雨、背风坡少雨；中西部受副热带高压和西澳大利亚寒流影响而干旱；北部受季风影响降水较多。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>同样在沿海，为什么悉尼多雨而中西部沿海干旱？大分水岭、副热带高压和寒流分别怎样影响降水？</p></div><div class="remember"><b>记一记</b><p>半环开口朝西：沿海多、内陆少；东岭挡湿气，中西高压加寒流。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：地形—生物—牧羊—矿产</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>地形</b>东山、中平、西高</div><div class="node"><span class="n">02</span><b>生物</b>孤立演化，活化石多</div><div class="node"><span class="n">03</span><b>牧羊</b>草原广、地下水丰、天敌少</div><div class="node"><span class="n">04</span><b>矿产</b>铁煤铝土，出口导向</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>东山西原中间平，羊群矿区两繁荣；人口偏爱东南角，内陆沙漠少人行</b>。</div><div class="note">易错点：澳大利亚首都是堪培拉，不是悉尼或墨尔本。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 澳大利亚地形自东向西依次是（ ）</p><div class="opts"><button data-k="1">山地—平原—高原</button><button data-k="0">高原—平原—山地</button><button data-k="0">平原—山地—高原</button></div><div class="exp">大分水岭、中部平原、西部高原。</div></div><div class="qz"><p>2. 澳大利亚特有生物多的原因是（ ）</p><div class="opts"><button data-k="1">长期与其他大陆分离</button><button data-k="0">气候类型多样</button><button data-k="0">河流众多</button></div><div class="exp">孤立演化，古老物种得以保存。</div></div><div class="qz"><p>3. 澳大利亚养羊业发达的条件不包括（ ）</p><div class="opts"><button data-k="0">草原广阔</button><button data-k="0">地下水丰富</button><button data-k="1">大型食肉动物多</button></div><div class="exp">缺少大型食肉动物反而有利。</div></div><div class="qz"><p>4. 澳大利亚人口主要集中在（ ）</p><div class="opts"><button data-k="0">中部平原</button><button data-k="0">西部高原</button><button data-k="1">东南沿海</button></div><div class="exp">气候温和、港口便利、开发早。</div></div><div class="qz"><p>5. 澳大利亚大量出口的矿产是（ ）</p><div class="opts"><button data-k="1">铁矿、煤矿</button><button data-k="0">石油、天然气</button><button data-k="0">金刚石、黄金以外的稀有金属</button></div><div class="exp">铁、煤、铝土是主要出口矿产。</div></div></div><div class="mnemonic" style="margin-top:16px">把“孤立—活化石”“草原—牧羊”“矿产—出口”三条线记住，本节就完成了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</svg></div><div class="ac-readouts"><span class="ac-ro"><em>年降水量约</em><b>—</b><small>毫米</small></span><span class="ac-ro"><em>距海岸（示意）</em><b>—</b><small>千米</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">澳大利亚年降水量从北、东、南沿海向内陆递减，呈半环状，开口朝向西部：东部沿海超过1000毫米，中西部不足200毫米。东部大分水岭阻挡太平洋湿润气流，迎风坡多雨、背风坡少雨；中西部受副热带高压和西澳大利亚寒流影响而干旱；北部受季风影响降水较多。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="east" data-i="0"><i>1</i><span>东部沿海多雨</span></button><button type="button" class="ac-step" data-part="range" data-i="1"><i>2</i><span>大分水岭阻挡湿气</span></button><button type="button" class="ac-step" data-part="inland" data-i="2"><i>3</i><span>向内陆递减</span></button><button type="button" class="ac-step" data-part="center" data-i="3"><i>4</i><span>中西部干旱</span></button><button type="button" class="ac-step" data-part="southwest" data-i="4"><i>5</i><span>西南角冬雨</span></button><button type="button" class="ac-step" data-part="north" data-i="5"><i>6</i><span>北部季风多雨</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>同样在沿海，为什么悉尼多雨而中西部沿海干旱？大分水岭、副热带高压和寒流分别怎样影响降水？</p></div><div class="remember"><b>记一记</b><p>半环开口朝西：沿海多、内陆少；东岭挡湿气，中西高压加寒流。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 8, "loop": "wrap", "steps": [{"part": "east", "at": 0.0, "label": "东部沿海多雨", "vals": [1200, 0], "desc": "东部沿海年降水量超过 1 000 毫米，悉尼、布里斯班一带湿润，是人口城市集中区。"}, {"part": "range", "at": 0.24, "label": "大分水岭阻挡湿气", "vals": [800, 150], "desc": "大分水岭纵贯东部，阻挡太平洋湿润气流深入内陆：东侧迎风坡多雨，西侧背风坡少雨。"}, {"part": "inland", "at": 0.44, "label": "向内陆递减", "vals": [350, 600], "desc": "越过山岭向西，降水由 500～1 000 毫米递减到 200～500 毫米，草原渐变为荒漠。"}, {"part": "center", "at": 0.64, "label": "中西部干旱", "vals": [150, 1200], "desc": "中西部受副热带高压与西澳大利亚寒流影响，年降水不足 200 毫米，是干旱的中心。"}, {"part": "southwest", "at": 0.8, "label": "西南角冬雨", "vals": [700, 0], "desc": "西南角珀斯一带为地中海气候，冬季多雨，成为半环开口处的一块湿润飞地。"}, {"part": "north", "at": 0.93, "label": "北部季风多雨", "vals": [1500, 0], "desc": "北部达尔文受季风影响，雨季降水丰沛——降水自北、东、南沿海向内陆递减，呈半环状。"}], "readouts": [["年降水量约", "毫米", 0], ["距海岸（示意）", "千米", 0]]}</script></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：地形—生物—牧羊—矿产</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>地形</b>东山、中平、西高</div><div class="node"><span class="n">02</span><b>生物</b>孤立演化，活化石多</div><div class="node"><span class="n">03</span><b>牧羊</b>草原广、地下水丰、天敌少</div><div class="node"><span class="n">04</span><b>矿产</b>铁煤铝土，出口导向</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>东山西原中间平，羊群矿区两繁荣；人口偏爱东南角，内陆沙漠少人行</b>。</div><div class="note">易错点：澳大利亚首都是堪培拉，不是悉尼或墨尔本。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 澳大利亚地形自东向西依次是（ ）</p><div class="opts"><button data-k="1">山地—平原—高原</button><button data-k="0">高原—平原—山地</button><button data-k="0">平原—山地—高原</button></div><div class="exp">大分水岭、中部平原、西部高原。</div></div><div class="qz"><p>2. 澳大利亚特有生物多的原因是（ ）</p><div class="opts"><button data-k="1">长期与其他大陆分离</button><button data-k="0">气候类型多样</button><button data-k="0">河流众多</button></div><div class="exp">孤立演化，古老物种得以保存。</div></div><div class="qz"><p>3. 澳大利亚养羊业发达的条件不包括（ ）</p><div class="opts"><button data-k="0">草原广阔</button><button data-k="0">地下水丰富</button><button data-k="1">大型食肉动物多</button></div><div class="exp">缺少大型食肉动物反而有利。</div></div><div class="qz"><p>4. 澳大利亚人口主要集中在（ ）</p><div class="opts"><button data-k="0">中部平原</button><button data-k="0">西部高原</button><button data-k="1">东南沿海</button></div><div class="exp">气候温和、港口便利、开发早。</div></div><div class="qz"><p>5. 澳大利亚大量出口的矿产是（ ）</p><div class="opts"><button data-k="1">铁矿、煤矿</button><button data-k="0">石油、天然气</button><button data-k="0">金刚石、黄金以外的稀有金属</button></div><div class="exp">铁、煤、铝土是主要出口矿产。</div></div></div><div class="mnemonic" style="margin-top:16px">把“孤立—活化石”“草原—牧羊”“矿产—出口”三条线记住，本节就完成了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -410,6 +480,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   document.getElementById('prev').addEventListener('click',()=>go(cur-1));
   document.getElementById('next').addEventListener('click',()=>go(cur+1));
   document.addEventListener('keydown',e=>{
+    // 焦点在动画控件/进度条内时，方向键归动画外壳（分步/拖动），不翻页
+    if(e.target && e.target.closest && e.target.closest('.animctl,.animsteps,.animstage')) return;
     if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
   });
@@ -510,7 +582,217 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   go(q.has('p') ? +q.get('p') : 0);
 })();
 
-document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
+/* ===== 动画互动外壳（14 模块共用）=====
+   每页 .animpage 内嵌 JSON 元数据（dur/steps/readouts，layout.py 生成）。
+   进度 p∈[0,1] 经 Web Animations API 同步 scrub 舞台内全部 CSS 动画的
+   currentTime，播放/暂停/拖拽/分步/重播共用同一时间轴；当前步高亮舞台
+   [data-part] 部件与右侧分步讲解（悬停/点选/键盘双向联动），读数在各步
+   锚点间线性插值。仅当前可见页推进；减少动态时停在终帧静态呈现。 */
+(function(){
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  document.querySelectorAll('.animpage').forEach(page=>{
+    const metaEl = page.querySelector('.anim-meta');
+    const stage  = page.querySelector('.animstage');
+    if(!metaEl || !stage) return;
+    let meta; try{ meta = JSON.parse(metaEl.textContent); }catch(e){ return; }
+    const dur = (meta.dur || 10) * 1000;
+    const steps = meta.steps || [];
+    const readouts = meta.readouts || [];
+    const playBtn = page.querySelector('.ac-play');
+    const scrub   = page.querySelector('.ac-scrub');
+    const posEl   = page.querySelector('.ac-pos');
+    const descEl  = page.querySelector('.as-desc');
+    const chips   = [...page.querySelectorAll('.ac-step')];
+    const roVals  = [...page.querySelectorAll('.ac-ro b')];
+    const parts   = [...stage.querySelectorAll('[data-part]')];
+
+    let p = 0, playing = !reduceMQ.matches, tween = null, lastTs = null, curStep = -1;
+    let hoverIdx = null, scrubbing = false, dir = 1;
+    const pingpong = meta.loop === 'pingpong';
+    if(reduceMQ.matches) p = 1;               // 减少动态：终帧静态呈现
+
+    // 舞台部件可键盘聚焦（Enter/空格定位到该步）
+    parts.forEach(el=>{
+      el.setAttribute('tabindex','0');
+      const st = steps.find(s=>s.part===el.dataset.part);
+      if(st) el.setAttribute('aria-label', st.label);
+    });
+
+    function collectAnims(){
+      const svg = stage.querySelector('svg');
+      if(!svg) return [];
+      if(svg.getAnimations) return svg.getAnimations({subtree:true})
+        .filter(a=>!window.CSSAnimation || a instanceof CSSAnimation);
+      const out = [];
+      svg.querySelectorAll('*').forEach(el=>{ if(el.getAnimations) out.push(...el.getAnimations()); });
+      return out;
+    }
+    let anims = collectAnims();
+
+    function fmt(v, dec){
+      const s = Math.abs(v).toFixed(dec);
+      const parts2 = s.split('.');
+      parts2[0] = parts2[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v<0?'−':'') + parts2.join('.');
+    }
+    function readoutAt(idx, prog){
+      // 在步锚点（at, vals[idx]）之间插值；锚点外取端值
+      if(!steps.length) return null;
+      const pts = steps.map(s=>[s.at||0, (s.vals||[])[idx]]);
+      if(pts.some(pt=>pt[1]==null)) return null;
+      if(prog<=pts[0][0]) return pts[0][1];
+      for(let i=1;i<pts.length;i++){
+        if(prog<=pts[i][0]){
+          const [a,va]=pts[i-1], [b,vb]=pts[i];
+          return va + (vb-va) * (b>a ? (prog-a)/(b-a) : 1);
+        }
+      }
+      return pts[pts.length-1][1];
+    }
+    function stepAt(prog){
+      let idx = 0;
+      steps.forEach((s,i)=>{ if(prog >= (s.at||0)) idx = i; });
+      return steps.length ? idx : -1;
+    }
+    function highlight(idx){
+      if(idx===curStep) return;
+      curStep = idx;
+      const part = idx>=0 && steps[idx] ? steps[idx].part : null;
+      stage.classList.toggle('has-active', !!part);
+      parts.forEach(el=>el.classList.toggle('part-on', el.dataset.part===part));
+      chips.forEach((c,i)=>{
+        c.classList.toggle('on', i===idx);
+        if(i===idx) c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');
+      });
+      if(descEl && idx>=0 && steps[idx])
+        descEl.innerHTML = '<b>'+steps[idx].label+'：</b>'+steps[idx].desc;
+      if(posEl) posEl.textContent = steps.length
+        ? '第 '+(idx+1)+' / '+steps.length+' 步' : Math.round(p*100)+'%';
+    }
+    function apply(){
+      // p=1 取终帧前 1ms，避免无限循环动画跳回首帧
+      const t = p>=1 ? dur-1 : p*dur;
+      anims.forEach(a=>{ try{ a.pause(); a.currentTime = t; }catch(e){} });
+      if(scrub){
+        scrub.value = Math.round(p*1000);
+        scrub.style.setProperty('--fill', (p*100)+'%');
+        scrub.setAttribute('aria-valuetext',
+          steps.length ? '第 '+(stepAt(p)+1)+' 步，共 '+steps.length+' 步'
+                       : Math.round(p*100)+'%');
+      }
+      readouts.forEach((r,i)=>{
+        const v = readoutAt(i,p);
+        if(roVals[i] && v!=null) roVals[i].textContent = fmt(v, r[2]||0);
+      });
+      highlight(hoverIdx!=null ? hoverIdx : stepAt(p));
+    }
+    function setPlaying(on){
+      playing = on;
+      page.classList.toggle('is-paused', !on);
+      if(playBtn) playBtn.setAttribute('aria-label', on ? '暂停动画' : '播放动画');
+    }
+    function seekTo(target, animate){
+      dir = 1;
+      target = clamp01(target);
+      if(!animate || reduceMQ.matches){ tween=null; p=target; apply(); return; }
+      tween = {from:p, to:target, t0:performance.now(), ms:650};
+    }
+    function goStep(i){
+      if(!steps.length) return;
+      i = Math.max(0, Math.min(steps.length-1, i));
+      seekTo(steps[i].at||0, true);
+    }
+
+    if(playBtn) playBtn.addEventListener('click',()=>{
+      if(!playing && p>=1){ if(pingpong) dir = -1; else p = 0; }  // 终帧处播放：往返型倒播，其余从头
+      setPlaying(!playing); apply();
+    });
+    const prevBtn = page.querySelector('.ac-prev');
+    const nextBtn = page.querySelector('.ac-next');
+    const replayBtn = page.querySelector('.ac-replay');
+    if(prevBtn) prevBtn.addEventListener('click',()=>goStep(stepAt(p)-1));
+    if(nextBtn) nextBtn.addEventListener('click',()=>goStep(stepAt(p)+1));
+    if(replayBtn) replayBtn.addEventListener('click',()=>{ seekTo(0,false); setPlaying(true); });
+
+    if(scrub){
+      scrub.addEventListener('input',()=>{ tween=null; dir=1; p = scrub.value/1000; apply(); });
+      scrub.addEventListener('pointerdown',()=>{ scrubbing = true; });
+      window.addEventListener('pointerup',()=>{ scrubbing = false; });
+    }
+    // 双向联动：点/悬停步骤芯片 ↔ 舞台部件；点选即定位到该步
+    chips.forEach((c,i)=>{
+      c.addEventListener('click',()=>goStep(i));
+      c.addEventListener('mouseenter',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      c.addEventListener('focus',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+    });
+    parts.forEach(el=>{
+      const idx = steps.findIndex(s=>s.part===el.dataset.part);
+      if(idx<0) return;
+      el.addEventListener('click',()=>goStep(idx));
+      el.addEventListener('mouseenter',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('focus',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goStep(idx); }
+      });
+    });
+    // 控件区键盘：←/→ 分步（进度条自身方向键保留原生拖动），空格播放/暂停
+    page.addEventListener('keydown',e=>{
+      const inCtl = e.target.closest && e.target.closest('.animctl,.animsteps,.animstage');
+      if(!inCtl) return;
+      if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+        e.stopPropagation();
+        if(e.target!==scrub){
+          e.preventDefault();
+          goStep(stepAt(p) + (e.key==='ArrowRight' ? 1 : -1));
+        }
+      }
+    });
+
+    reduceMQ.addEventListener && reduceMQ.addEventListener('change',e=>{
+      if(e.matches){ setPlaying(false); p=1; apply(); }
+    });
+
+    setPlaying(playing);
+    apply();
+    // display:none 时 CSS 动画被销毁、再显示时重建，须在变为可见时重新收集，
+    // 并周期性刷新，避免对已失效的动画对象设置 currentTime。
+    let wasVisible = false, lastCollect = 0;
+    function frame(ts){
+      requestAnimationFrame(frame);
+      const visible = page.classList.contains('on');
+      if(!visible){ lastTs = null; wasVisible = false; return; }
+      if(!wasVisible || ts-lastCollect > 500){
+        wasVisible = true; lastCollect = ts;
+        const fresh = collectAnims();
+        if(fresh.length) anims = fresh;
+        apply();
+      }
+      if(lastTs==null){ lastTs = ts; return; }
+      const dt = Math.min(ts-lastTs, 100); lastTs = ts;
+      if(tween){
+        const k = Math.min(1, (ts-tween.t0)/tween.ms);
+        p = tween.from + (tween.to-tween.from)*easeInOut(k);
+        if(k>=1) tween = null;
+        apply();
+      }else if(playing && !scrubbing){
+        p += dir*dt/dur;
+        if(pingpong){                          // 往返型（裂谷张裂/列车运行）到端点反向，不跳变
+          if(p>=1){ p = 1; dir = -1; }
+          if(p<=0){ p = 0; dir = 1; }
+        }else if(p>=1) p -= 1;                 // 其余循环播放（与原 CSS infinite 一致）
+        apply();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
 </script>
 </body>
 </html>

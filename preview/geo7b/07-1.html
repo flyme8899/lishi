@@ -217,10 +217,69 @@ figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
 .animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
 padding:16px;display:flex;flex-direction:column;min-height:0}
 .animstage svg{width:100%;flex:1;min-height:0}
-.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
-.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
-.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
 .think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
@@ -240,8 +299,9 @@ figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
 figure .frame img{width:100%;height:100%;object-fit:contain}
 figure.band{justify-content:flex-start}
 figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
-body.anim-paused .animstage *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
 @media (max-width:768px){
  #app{position:static;display:block;overflow:visible}
@@ -253,6 +313,9 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
  .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
  .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
 }
 </style>
 </head>
@@ -278,7 +341,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
         </div>
         <div class="right"><img src="assets/map_asia_terrain.png" alt="亚洲地形图：中部青藏高原、帕米尔高原最高峻，四周平原与高原环绕"><div class="cap">亚洲地形图：中部青藏高原、帕米尔高原最高峻，四周平原与高原环绕</div></div>
       </div>
-    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与范围：怎样“说清”一个大洲在哪里</h2><span class="tag">世界第一大洲</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>半球位置</h3><p>绝大部分位于北半球、东半球，仅东南部少数岛屿跨入南半球。</p></div><div class="card"><h3>纬度位置</h3><p>约 81°N—11°S，跨纬度 92°，是跨纬度最广的大洲。</p></div><div class="card"><h3>海陆位置</h3><p>占据亚欧大陆大部，北临北冰洋、东临太平洋、南临印度洋，西接欧洲。</p></div><div class="card"><h3>面积与分区</h3><p>约 4 400 万 km²，世界第一；按方位分东亚、东南亚、南亚、西亚、中亚、北亚。</p></div></div><div class="note"><b>方法迁移：</b>描述任何大洲的位置，都按“半球位置 → 纬度位置 → 海陆位置”三句话展开，再补面积与四至。</div><div class="qlist"><div class="q"><button>亚洲的“四至”在哪里？</button><div class="a">北至切列斯金角（约 81°N），南至努沙登加拉群岛（约 11°S），东至杰日尼奥夫角（约 170°W），西至巴巴角（约 26°E）。</div></div></div></div><figure><div class="frame"><img src="assets/map_asia_terrain.png" alt="在图上依次找出赤道、北回归线、北极圈，再找出亚洲与欧洲、非洲的分界。"></div><figcaption>在图上依次找出赤道、北回归线、北极圈，再找出亚洲与欧洲、非洲的分界。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与河流：中部高、四周低，大河放射状入海</h2><span class="tag">地势起伏大，长河众多</span></div><figure class="band" style="min-height:330px"><div class="frame"><img src="assets/asia_profile.png" alt="地形与河流：中部高、四周低，大河放射状入海"></div><figcaption>亚洲沿 30°N 地形剖面（Blender 立体块，垂向夸张 4.2 倍）：①地中海沿岸 ②伊朗高原 ③帕米尔高原 ④青藏高原 ⑤四川盆地 ⑥长江中下游平原 ⑦东海。<span class="legend" style="margin-top:5px"><span><i style="background:#3D6647"></i>平原</span><span><i style="background:#9E9E54"></i>丘陵</span><span><i style="background:#C7A059"></i>高原</span><span><i style="background:#8C614A"></i>高山</span><span><i style="background:#F0EEE8"></i>雪线以上</span><span><i style="background:#2C6E9B"></i>海洋</span></span></figcaption></figure><div style="margin-top:12px;flex:0 0 auto"><div class="cards f4"><div class="card"><h3>地势</h3><p>中部青藏高原、帕米尔高原最高峻，四周为西西伯利亚平原、东北平原、恒河平原等。</p></div><div class="card"><h3>“山结”帕米尔</h3><p>多条高大山脉在此汇聚并向四周延伸，构成亚洲地形骨架。</p></div><div class="card"><h3>放射状水系</h3><p>大河多发源于中部山地高原，向北入北冰洋、向东入太平洋、向南入印度洋。</p></div><div class="card"><h3>内流河</h3><p>塔里木河、阿姆河、锡尔河不注入海洋，消失于沙漠或注入内陆湖。</p></div></div></div><div class="note" style="margin-top:12px"><b>因与果：</b>地势中部高 → 河流由中部向四周流 → 形成放射状水系；中部高原高山 → 成为多条大河的发源地。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>气候：季风显著、大陆性广、类型多样</h2><span class="tag">多样的气候</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>季风气候显著</h3><p>东亚、南亚是世界季风气候面积最大、最典型的地区：冬偏北风少雨，夏偏南风多雨，雨热同期。</p></div><div class="card"><h3>大陆性气候广</h3><p>内陆深居亚欧大陆腹地，冬冷夏暖，气温日较差、年较差大，降水集中夏季。</p></div><div class="card"><h3>类型多样</h3><p>寒带、热带雨林、热带沙漠、地中海、高原山地气候兼备。</p></div><div class="card"><h3>成因三要素</h3><p>纬度决定热量带，海陆决定降水，地形加剧复杂，三者叠加。</p></div></div><div class="note"><b>雨热同期的利与弊：</b>利于农作物生长，但季风进退早晚不定，旱涝灾害频繁，需要修水利、育良种。</div><div class="qlist"><div class="q"><button>为什么亚洲东部季风最典型？</button><div class="a">位于世界最大大陆与最大大洋之间，海陆热力差异最显著，冬夏风向随季节明显反转。</div></div></div></div><figure><div class="frame"><img src="assets/map_asia_climate.png" alt="亚洲气候类型分布：从赤道到北极，几乎囊括世界主要气候类型。"></div><figcaption>亚洲气候类型分布：从赤道到北极，几乎囊括世界主要气候类型。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：用 30°N 剖面解释“低—高—低”</h2><span class="tag">方法迁移</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>沿 30°N 剖面，西段、中段、东段的海拔各有什么特点？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">西段为伊朗高原等中等高度，中段青藏高原、帕米尔高原最高，东段长江中下游平原最低，整体呈“低—高—低”。</div></div><div class="q"><button>这样的地势怎样影响河流流向？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">水往低处流，河流自中部高原向四周分流，形成放射状水系，分别注入北冰洋、太平洋、印度洋。</div></div><div class="q"><button>如果把同样的方法用于北美洲，应该看哪条纬线？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">可沿 40°N 或 35°N 作剖面，观察西部落基山、中部平原、东部低山的“高—低—高”格局。</div></div></div><div class="note"><b>读剖面三步：</b>定方向（自西向东）→ 读起伏（高低变化）→ 找因果（地形对河流、气候的影响）。</div></div><div class="stack"><table class="cmp"><tr><th>河系</th><th>代表河流</th><th>注入海洋</th></tr><tr><td>北冰洋水系</td><td>鄂毕河、叶尼塞河、勒拿河</td><td>北冰洋</td></tr><tr><td>太平洋水系</td><td>黄河、长江、湄公河</td><td>太平洋</td></tr><tr><td>印度洋水系</td><td>恒河、印度河</td><td>印度洋</td></tr><tr><td>内流区</td><td>塔里木河、阿姆河、锡尔河</td><td>内陆湖或消失</td></tr></table><div class="mnemonic" style="margin-top:0">口诀：<b>中部高、四周低；放射状、三洋去</b>。</div></div></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>亚洲地势与放射状水系</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage">
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与范围：怎样“说清”一个大洲在哪里</h2><span class="tag">世界第一大洲</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>半球位置</h3><p>绝大部分位于北半球、东半球，仅东南部少数岛屿跨入南半球。</p></div><div class="card"><h3>纬度位置</h3><p>约 81°N—11°S，跨纬度 92°，是跨纬度最广的大洲。</p></div><div class="card"><h3>海陆位置</h3><p>占据亚欧大陆大部，北临北冰洋、东临太平洋、南临印度洋，西接欧洲。</p></div><div class="card"><h3>面积与分区</h3><p>约 4 400 万 km²，世界第一；按方位分东亚、东南亚、南亚、西亚、中亚、北亚。</p></div></div><div class="note"><b>方法迁移：</b>描述任何大洲的位置，都按“半球位置 → 纬度位置 → 海陆位置”三句话展开，再补面积与四至。</div><div class="qlist"><div class="q"><button>亚洲的“四至”在哪里？</button><div class="a">北至切列斯金角（约 81°N），南至努沙登加拉群岛（约 11°S），东至杰日尼奥夫角（约 170°W），西至巴巴角（约 26°E）。</div></div></div></div><figure><div class="frame"><img src="assets/map_asia_terrain.png" alt="在图上依次找出赤道、北回归线、北极圈，再找出亚洲与欧洲、非洲的分界。"></div><figcaption>在图上依次找出赤道、北回归线、北极圈，再找出亚洲与欧洲、非洲的分界。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与河流：中部高、四周低，大河放射状入海</h2><span class="tag">地势起伏大，长河众多</span></div><figure class="band" style="min-height:330px"><div class="frame"><img src="assets/asia_profile.png" alt="地形与河流：中部高、四周低，大河放射状入海"></div><figcaption>亚洲沿 30°N 地形剖面（Blender 立体块，垂向夸张 4.2 倍）：①地中海沿岸 ②伊朗高原 ③帕米尔高原 ④青藏高原 ⑤四川盆地 ⑥长江中下游平原 ⑦东海。<span class="legend" style="margin-top:5px"><span><i style="background:#3D6647"></i>平原</span><span><i style="background:#9E9E54"></i>丘陵</span><span><i style="background:#C7A059"></i>高原</span><span><i style="background:#8C614A"></i>高山</span><span><i style="background:#F0EEE8"></i>雪线以上</span><span><i style="background:#2C6E9B"></i>海洋</span></span></figcaption></figure><div style="margin-top:12px;flex:0 0 auto"><div class="cards f4"><div class="card"><h3>地势</h3><p>中部青藏高原、帕米尔高原最高峻，四周为西西伯利亚平原、东北平原、恒河平原等。</p></div><div class="card"><h3>“山结”帕米尔</h3><p>多条高大山脉在此汇聚并向四周延伸，构成亚洲地形骨架。</p></div><div class="card"><h3>放射状水系</h3><p>大河多发源于中部山地高原，向北入北冰洋、向东入太平洋、向南入印度洋。</p></div><div class="card"><h3>内流河</h3><p>塔里木河、阿姆河、锡尔河不注入海洋，消失于沙漠或注入内陆湖。</p></div></div></div><div class="note" style="margin-top:12px"><b>因与果：</b>地势中部高 → 河流由中部向四周流 → 形成放射状水系；中部高原高山 → 成为多条大河的发源地。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>气候：季风显著、大陆性广、类型多样</h2><span class="tag">多样的气候</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>季风气候显著</h3><p>东亚、南亚是世界季风气候面积最大、最典型的地区：冬偏北风少雨，夏偏南风多雨，雨热同期。</p></div><div class="card"><h3>大陆性气候广</h3><p>内陆深居亚欧大陆腹地，冬冷夏暖，气温日较差、年较差大，降水集中夏季。</p></div><div class="card"><h3>类型多样</h3><p>寒带、热带雨林、热带沙漠、地中海、高原山地气候兼备。</p></div><div class="card"><h3>成因三要素</h3><p>纬度决定热量带，海陆决定降水，地形加剧复杂，三者叠加。</p></div></div><div class="note"><b>雨热同期的利与弊：</b>利于农作物生长，但季风进退早晚不定，旱涝灾害频繁，需要修水利、育良种。</div><div class="qlist"><div class="q"><button>为什么亚洲东部季风最典型？</button><div class="a">位于世界最大大陆与最大大洋之间，海陆热力差异最显著，冬夏风向随季节明显反转。</div></div></div></div><figure><div class="frame"><img src="assets/map_asia_climate.png" alt="亚洲气候类型分布：从赤道到北极，几乎囊括世界主要气候类型。"></div><figcaption>亚洲气候类型分布：从赤道到北极，几乎囊括世界主要气候类型。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：用 30°N 剖面解释“低—高—低”</h2><span class="tag">方法迁移</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>沿 30°N 剖面，西段、中段、东段的海拔各有什么特点？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">西段为伊朗高原等中等高度，中段青藏高原、帕米尔高原最高，东段长江中下游平原最低，整体呈“低—高—低”。</div></div><div class="q"><button>这样的地势怎样影响河流流向？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">水往低处流，河流自中部高原向四周分流，形成放射状水系，分别注入北冰洋、太平洋、印度洋。</div></div><div class="q"><button>如果把同样的方法用于北美洲，应该看哪条纬线？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">可沿 40°N 或 35°N 作剖面，观察西部落基山、中部平原、东部低山的“高—低—高”格局。</div></div></div><div class="note"><b>读剖面三步：</b>定方向（自西向东）→ 读起伏（高低变化）→ 找因果（地形对河流、气候的影响）。</div></div><div class="stack"><table class="cmp"><tr><th>河系</th><th>代表河流</th><th>注入海洋</th></tr><tr><td>北冰洋水系</td><td>鄂毕河、叶尼塞河、勒拿河</td><td>北冰洋</td></tr><tr><td>太平洋水系</td><td>黄河、长江、湄公河</td><td>太平洋</td></tr><tr><td>印度洋水系</td><td>恒河、印度河</td><td>印度洋</td></tr><tr><td>内流区</td><td>塔里木河、阿姆河、锡尔河</td><td>内陆湖或消失</td></tr></table><div class="mnemonic" style="margin-top:0">口诀：<b>中部高、四周低；放射状、三洋去</b>。</div></div></div></section><section class="page animpage" data-anim="asia_profile"><div class="bar"><span class="mark"></span><h2>亚洲地势与放射状水系</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage">
 <div class="ga-wrap ga-asia" role="img" aria-label="亚洲地势中部高四周低，河流呈放射状流向四周海洋；下方为北纬30度地势剖面">
 <style>
 .ga-asia{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -298,8 +361,12 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 @keyframes ga-asia-drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
 .ga-asia .ga-asia-dot{animation:ga-asia-trek 10s ease-in-out infinite}
 @keyframes ga-asia-trek{0%,100%{transform:translate(0,0)}20%{transform:translate(118px,28px)}42%{transform:translate(230px,-68px)}64%{transform:translate(364px,34px)}82%{transform:translate(504px,38px)}92%{transform:translate(620px,42px)}}
+.ga-asia .ga-asia-vapor{fill:#bfe6f7;animation:ga-asia-vapor 3.6s ease-out infinite}
+@keyframes ga-asia-vapor{0%{transform:translateY(10px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
+.ga-asia .ga-asia-spark{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-asia-spark 2.2s ease-in-out infinite}
+@keyframes ga-asia-spark{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1.25);opacity:1}}
 .ga-asia .ga-asia-wave{fill:none;stroke:#7cc4ea;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-asia-flow 2.2s linear infinite}
-@media (prefers-reduced-motion:reduce){.ga-asia *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ga-asia *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -325,27 +392,27 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 
 <!-- 上：放射状水系示意 -->
 <path d="M96 150 Q120 84 250 78 Q400 62 548 82 Q690 96 700 156 Q706 218 612 240 Q520 262 400 258 Q250 262 158 238 Q84 216 96 150Z" fill="url(#gaAsiaLand)" stroke="#7ba05c" stroke-width="2"/>
-<ellipse cx="400" cy="150" rx="128" ry="56" fill="url(#gaAsiaHigh)" stroke="#a96f2e" stroke-width="2"/>
+<ellipse data-part="highland" cx="400" cy="150" rx="128" ry="56" fill="url(#gaAsiaHigh)" stroke="#a96f2e" stroke-width="2"/>
 <ellipse class="ga-asia-ring" cx="400" cy="150" rx="128" ry="56"/>
 <ellipse class="ga-asia-ring ga-asia-ring2" cx="400" cy="150" rx="128" ry="56"/>
-<path d="M330 150 l26-34 20 24 18-30 26 32 18-22 24 30z" fill="#fffdf4" stroke="#c9a35f" stroke-width="1.6"/>
-<text x="400" y="196" text-anchor="middle" class="ga-asia-lab">青藏高原 · 帕米尔高原</text>
-<text x="400" y="214" text-anchor="middle" class="ga-asia-sm">“世界屋脊”——亚洲地势的最高处</text>
+<path data-part="highland" d="M330 150 l26-34 20 24 18-30 26 32 18-22 24 30z" fill="#fffdf4" stroke="#c9a35f" stroke-width="1.6"/>
+<text data-part="highland" x="400" y="196" text-anchor="middle" class="ga-asia-lab">青藏高原 · 帕米尔高原</text>
+<text data-part="highland" x="400" y="214" text-anchor="middle" class="ga-asia-sm">“世界屋脊”——亚洲地势的最高处</text>
 
 <!-- 放射状河流：北/东/南/西南 -->
-<path class="ga-asia-river2" d="M368 104 Q350 84 338 66"/>
-<path class="ga-asia-river2" d="M432 104 Q452 84 466 66"/>
-<text x="300" y="60" class="ga-asia-sm">鄂毕河 · 叶尼塞河 → 北冰洋</text>
-<path class="ga-asia-river" d="M512 128 Q590 116 652 132"/>
-<path class="ga-asia-river" d="M516 158 Q600 166 660 196"/>
-<text x="596" y="112" class="ga-asia-sm">黄河</text>
-<text x="612" y="192" class="ga-asia-sm">长江</text>
-<path class="ga-asia-river" d="M452 202 Q478 232 474 256"/>
-<path class="ga-asia-river2" d="M392 206 Q392 234 378 258"/>
-<text x="486" y="244" class="ga-asia-sm">湄公河</text>
-<path class="ga-asia-river" d="M330 188 Q272 214 228 244"/>
-<path class="ga-asia-river2" d="M292 162 Q226 176 176 210"/>
-<text x="196" y="262" class="ga-asia-sm">恒河 · 印度河</text>
+<path class="ga-asia-river2" data-part="rivers" d="M368 104 Q350 84 338 66"/>
+<path class="ga-asia-river2" data-part="rivers" d="M432 104 Q452 84 466 66"/>
+<text data-part="rivers" x="300" y="60" class="ga-asia-sm">鄂毕河 · 叶尼塞河 → 北冰洋</text>
+<path class="ga-asia-river" data-part="rivers" d="M512 128 Q590 116 652 132"/>
+<path class="ga-asia-river" data-part="rivers" d="M516 158 Q600 166 660 196"/>
+<text data-part="rivers" x="596" y="112" class="ga-asia-sm">黄河</text>
+<text data-part="rivers" x="612" y="192" class="ga-asia-sm">长江</text>
+<path class="ga-asia-river" data-part="rivers" d="M452 202 Q478 232 474 256"/>
+<path class="ga-asia-river2" data-part="rivers" d="M392 206 Q392 234 378 258"/>
+<text data-part="rivers" x="486" y="244" class="ga-asia-sm">湄公河</text>
+<path class="ga-asia-river" data-part="rivers" d="M330 188 Q272 214 228 244"/>
+<path class="ga-asia-river2" data-part="rivers" d="M292 162 Q226 176 176 210"/>
+<text data-part="rivers" x="196" y="262" class="ga-asia-sm">恒河 · 印度河</text>
 
 <text x="30" y="128" class="ga-asia-sm">← 欧洲方向</text>
 <text x="716" y="150" class="ga-asia-sea">太平洋</text>
@@ -356,29 +423,30 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 </g>
 <path class="ga-asia-wave" d="M700 196 q14-8 28 0 q14 8 28 0"/>
 <path class="ga-asia-wave" d="M560 282 q14-8 28 0 q14 8 28 0"/>
+<g><circle class="ga-asia-vapor" cx="726" cy="232" r="5"/><circle class="ga-asia-vapor" cx="748" cy="244" r="4" style="animation-delay:1.2s"/><circle class="ga-asia-vapor" cx="606" cy="292" r="4.6" style="animation-delay:.6s"/><circle class="ga-asia-vapor" cx="632" cy="300" r="3.6" style="animation-delay:1.8s"/><circle class="ga-asia-spark" cx="356" cy="122" r="3.4"/><circle class="ga-asia-spark" cx="420" cy="112" r="2.8" style="animation-delay:.7s"/><circle class="ga-asia-spark" cx="448" cy="128" r="3" style="animation-delay:1.4s"/></g>
 
 <!-- 分隔与剖面 -->
 <line x1="34" y1="296" x2="766" y2="296" stroke="#cbb98d" stroke-width="1.6" stroke-dasharray="6 6"/>
 <text x="34" y="322" class="ga-asia-lab">30°N 剖面：西 → 东</text>
 <text x="766" y="322" text-anchor="end" class="ga-asia-sm">高程示意，非等比例</text>
 <rect x="34" y="436" width="732" height="34" fill="url(#gaAsiaSea)" opacity=".85"/>
-<text x="716" y="458" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">东海</text>
+<text data-part="plain" x="716" y="458" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">东海</text>
 <path d="M34 436 L96 402 L150 418 L214 430 L292 344 L326 330 L352 352 L420 452 L486 428 L560 436 L646 438 L700 440 L700 470 L34 470Z" fill="url(#gaAsiaProf)" stroke="#7c4f22" stroke-width="2"/>
 <path d="M292 344 L326 330 L352 352 L338 356 L326 344 L312 358Z" fill="#fffdf4"/>
 <line x1="34" y1="436" x2="766" y2="436" stroke="#0f5e8c" stroke-width="1.6" stroke-dasharray="5 5"/>
 <text x="40" y="430" class="ga-asia-sm">海平面</text>
 <g class="ga-asia-dot"><circle cx="96" cy="398" r="7" fill="#d64541" stroke="#fff" stroke-width="2.5"/></g>
-<text x="96" y="388" text-anchor="middle" class="ga-asia-sm">伊朗高原</text>
-<text x="214" y="416" text-anchor="middle" class="ga-asia-sm">印度河平原</text>
-<text x="326" y="316" text-anchor="middle" class="ga-asia-lab">青藏高原</text>
-<text x="460" y="412" text-anchor="middle" class="ga-asia-sm">四川盆地</text>
-<text x="600" y="416" text-anchor="middle" class="ga-asia-sm">长江中下游平原</text>
+<text data-part="west" x="96" y="388" text-anchor="middle" class="ga-asia-sm">伊朗高原</text>
+<text data-part="indus" x="214" y="416" text-anchor="middle" class="ga-asia-sm">印度河平原</text>
+<text data-part="highland" x="326" y="316" text-anchor="middle" class="ga-asia-lab">青藏高原</text>
+<text data-part="basin" x="460" y="412" text-anchor="middle" class="ga-asia-sm">四川盆地</text>
+<text data-part="plain" x="600" y="416" text-anchor="middle" class="ga-asia-sm">长江中下游平原</text>
 <path d="M34 486 H766" stroke="#b7a678" stroke-width="1.4"/>
 <text x="34" y="498" class="ga-asia-sm" font-size="11">西 → 东</text>
 <text x="766" y="498" text-anchor="end" class="ga-asia-sm" font-size="11">地势起伏大 · 长河多发源于中部山地高原</text>
 </svg>
 </div>
-<div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>上图为水系示意：亚洲中部高、四周低，长河多发源于中部山地高原，呈放射状流向北冰洋、太平洋与印度洋；下图沿 30°N 自西向东剖开，青藏高原隆起最高，向东经四川盆地降至长江中下游平原与东海。轮廓与高程均为示意，非等比例。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>如果亚洲地势改成四周高、中部低，河流流向和内流区范围会怎样变化？</p></div><div class="remember"><b>记一记</b><p>中部高、四周低 → 河流放射状；30°N 剖面记住“高原—盆地—平原—海洋”的起伏顺序。</p></div></aside></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>亚洲季风：冬夏风向相反</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage">
+<div class="ac-readouts"><span class="ac-ro"><em>剖面海拔（示意）</em><b>—</b><small>米</small></span><span class="ac-ro"><em>距东海（示意）</em><b>—</b><small>千米</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">上图为水系示意：亚洲中部高、四周低，长河多发源于中部山地高原，呈放射状流向北冰洋、太平洋与印度洋；下图沿 30°N 自西向东剖开，青藏高原隆起最高，向东经四川盆地降至长江中下游平原与东海。轮廓与高程均为示意，非等比例。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="west" data-i="0"><i>1</i><span>西部：伊朗高原</span></button><button type="button" class="ac-step" data-part="indus" data-i="1"><i>2</i><span>印度河平原</span></button><button type="button" class="ac-step" data-part="highland" data-i="2"><i>3</i><span>青藏高原隆起</span></button><button type="button" class="ac-step" data-part="rivers" data-i="3"><i>4</i><span>河流放射状外流</span></button><button type="button" class="ac-step" data-part="basin" data-i="4"><i>5</i><span>四川盆地</span></button><button type="button" class="ac-step" data-part="plain" data-i="5"><i>6</i><span>平原直抵东海</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>如果亚洲地势改成四周高、中部低，河流流向和内流区范围会怎样变化？</p></div><div class="remember"><b>记一记</b><p>中部高、四周低 → 河流放射状；30°N 剖面记住“高原—盆地—平原—海洋”的起伏顺序。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 10, "loop": "wrap", "steps": [{"part": "west", "at": 0.0, "label": "西部：伊朗高原", "vals": [1500, 5200], "desc": "沿 30°N 自西向东走：起点是伊朗高原，海拔约一千多米。红点将带你横穿亚洲。"}, {"part": "indus", "at": 0.2, "label": "印度河平原", "vals": [200, 3800], "desc": "地势骤降到印度河平原，海拔只有几百米——中部高、四周低，先低后高。"}, {"part": "highland", "at": 0.42, "label": "青藏高原隆起", "vals": [4500, 2600], "desc": "青藏高原平均海拔 4 000 米以上，是“世界屋脊”，与帕米尔高原同为亚洲地势最高处。"}, {"part": "rivers", "at": 0.56, "label": "河流放射状外流", "vals": [4000, 2100], "desc": "长河多发源于中部山地高原：向北入北冰洋、向东入太平洋、向南入印度洋，呈放射状。"}, {"part": "basin", "at": 0.7, "label": "四川盆地", "vals": [500, 1500], "desc": "越过高原陡降入四川盆地，海拔回落到几百米，地势起伏之大一目了然。"}, {"part": "plain", "at": 0.88, "label": "平原直抵东海", "vals": [50, 0], "desc": "长江中下游平原海拔几十米，一路向东汇入东海——记住“高原—盆地—平原—海洋”。"}], "readouts": [["剖面海拔（示意）", "米", 0], ["距东海（示意）", "千米", 0]]}</script></section><section class="page animpage" data-anim="monsoon"><div class="bar"><span class="mark"></span><h2>亚洲季风：冬夏风向相反</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage">
 <div class="ga-wrap ga-mon" role="img" aria-label="亚洲季风冬夏风向相反：冬季风从陆地吹向海洋寒冷干燥，夏季风从海洋吹向陆地温暖湿润">
 <style>
 .ga-mon{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -402,9 +470,11 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 @keyframes ga-mon-snow{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 .ga-mon .ga-mon-pulse{transform-origin:center;transform-box:fill-box;animation:ga-mon-pulse 2.6s ease-in-out infinite}
 @keyframes ga-mon-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.ga-mon .ga-mon-mote{animation:ga-mon-mote 2.8s ease-in-out infinite}
+@keyframes ga-mon-mote{0%{transform:translate(0,0);opacity:0}30%{opacity:.95}100%{transform:translate(46px,30px);opacity:0}}
 .ga-mon .ga-mon-hand{animation:ga-mon-hand 12s ease-in-out infinite}
 @keyframes ga-mon-hand{0%,42%{transform:translateX(0)}52%,92%{transform:translateX(300px)}100%{transform:translateX(0)}}
-@media (prefers-reduced-motion:reduce){.ga-mon *{animation:none!important}.ga-mon .ga-mon-summer{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ga-mon *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -429,15 +499,15 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <!-- 亚洲大陆示意：印度半岛 + 东亚 -->
 <path d="M70 330 L96 168 Q130 92 300 80 Q520 66 648 118 Q726 150 716 232 Q710 292 640 318 L596 330 Q560 286 512 300 Q462 314 430 344 L392 392 L352 330 Q300 318 252 330Z" fill="url(#gaMonLand)" stroke="#7ba05c" stroke-width="2.2"/>
 <path d="M252 330 L392 392 L430 344 Q390 316 330 318 Q282 320 252 330Z" fill="#b9d29a" stroke="#7ba05c" stroke-width="1.6"/>
-<text x="352" y="150" class="ga-mon-lab">亚洲大陆</text>
-<text x="338" y="336" class="ga-mon-sm">印度半岛</text>
-<text x="592" y="252" class="ga-mon-sm">东亚</text>
+<text data-part="land" x="352" y="150" class="ga-mon-lab">亚洲大陆</text>
+<text data-part="land" x="338" y="336" class="ga-mon-sm">印度半岛</text>
+<text data-part="land" x="592" y="252" class="ga-mon-sm">东亚</text>
 <text x="120" y="420" class="ga-mon-sea">印度洋</text>
 <text x="620" y="420" class="ga-mon-sea">太平洋</text>
 <text x="452" y="448" class="ga-mon-sm">南海</text>
 
 <!-- 冬季 -->
-<g class="ga-mon-winter">
+<g class="ga-mon-winter" data-part="winter">
 <circle cx="330" cy="168" r="42" fill="#dceeff" stroke="#2b6fd6" stroke-width="2.5"/>
 <g class="ga-mon-pulse"><text x="330" y="162" text-anchor="middle" font-size="30" font-weight="800" fill="#2b6fd6">高</text></g>
 <text x="330" y="190" text-anchor="middle" class="ga-mon-sm">亚洲高压</text>
@@ -448,26 +518,28 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <text x="556" y="238" class="ga-mon-lab" fill="#2b6fd6">西北风</text>
 <text x="238" y="316" class="ga-mon-lab" fill="#2b6fd6">东北风</text>
 <g><circle class="ga-mon-snow" cx="520" cy="150" r="4"/><circle class="ga-mon-snow" cx="556" cy="168" r="3.4" style="animation-delay:.8s"/><circle class="ga-mon-snow" cx="486" cy="176" r="3" style="animation-delay:1.6s"/></g>
+<g fill="#ffffff"><circle class="ga-mon-mote" cx="452" cy="214" r="4"/><circle class="ga-mon-mote" cx="492" cy="246" r="3.4" style="animation-delay:.9s"/><circle class="ga-mon-mote" cx="318" cy="282" r="3.6" style="animation-delay:1.7s"/></g>
 <rect x="34" y="84" width="150" height="64" rx="12" fill="#2b6fd6"/>
 <text x="109" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">❄ 冬季风</text>
 <text x="109" y="136" text-anchor="middle" font-size="13" fill="#dceeff">陆 → 海 · 寒冷干燥</text>
 </g>
 
 <!-- 夏季 -->
-<g class="ga-mon-summer">
+<g class="ga-mon-summer" data-part="summer">
 <circle cx="330" cy="168" r="42" fill="#ffe3d9" stroke="#e86a4e" stroke-width="2.5"/>
 <g class="ga-mon-pulse"><text x="330" y="162" text-anchor="middle" font-size="30" font-weight="800" fill="#d64f35">低</text></g>
 <text x="330" y="190" text-anchor="middle" class="ga-mon-sm">亚洲低压</text>
 <text x="330" y="228" text-anchor="middle" class="ga-mon-sm">陆地热 · 气压低</text>
 <path class="ga-mon-warm" d="M612 322 Q540 252 472 198" marker-end="url(#gaMonAhR)"/>
 <path class="ga-mon-warm" d="M540 356 Q486 300 424 242" marker-end="url(#gaMonAhR)"/>
-<path class="ga-mon-wet" d="M196 428 Q272 368 330 300" marker-end="url(#gaMonAhG)"/>
+<path class="ga-mon-wet" data-part="sw" d="M196 428 Q272 368 330 300" marker-end="url(#gaMonAhG)"/>
 <text x="556" y="238" class="ga-mon-lab" fill="#d64f35">东南风</text>
-<text x="176" y="384" class="ga-mon-lab" fill="#0f7a60">西南风（最强盛）</text>
+<text data-part="sw" x="176" y="384" class="ga-mon-lab" fill="#0f7a60">西南风（最强盛）</text>
 <g fill="#ffffff" opacity=".95"><ellipse cx="508" cy="158" rx="42" ry="17"/><ellipse cx="538" cy="148" rx="28" ry="15"/></g>
 <g><line class="ga-mon-rain" x1="486" y1="182" x2="480" y2="198"/><line class="ga-mon-rain" x1="512" y1="182" x2="506" y2="198" style="animation-delay:.35s"/><line class="ga-mon-rain" x1="538" y1="182" x2="532" y2="198" style="animation-delay:.7s"/></g>
 <g fill="#ffffff" opacity=".95"><ellipse cx="356" cy="272" rx="36" ry="15"/><ellipse cx="382" cy="263" rx="24" ry="13"/></g>
 <g><line class="ga-mon-rain" x1="338" y1="294" x2="332" y2="310"/><line class="ga-mon-rain" x1="362" y1="294" x2="356" y2="310" style="animation-delay:.4s"/></g>
+<g fill="#bfe6f7"><circle class="ga-mon-mote" cx="560" cy="330" r="4.2"/><circle class="ga-mon-mote" cx="500" cy="292" r="3.6" style="animation-delay:.8s"/><circle class="ga-mon-mote" cx="252" cy="392" r="4" style="animation-delay:1.6s"/></g>
 <rect x="34" y="84" width="150" height="64" rx="12" fill="#e86a4e"/>
 <text x="109" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">☀ 夏季风</text>
 <text x="109" y="136" text-anchor="middle" font-size="13" fill="#ffe9e2">海 → 陆 · 温暖湿润</text>
@@ -483,7 +555,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <text x="400" y="497" text-anchor="middle" class="ga-mon-sm">东亚季风与南亚季风 · 自动切换中</text>
 </svg>
 </div>
-<div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>亚洲东部和南部季风最显著。冬季陆地降温快、形成亚洲高压，风从陆地吹向海洋，寒冷干燥（东亚西北风、南亚东北风）；夏季陆地升温快、形成亚洲低压，风从海洋吹向陆地，温暖湿润（东亚东南风、南亚西南风，南亚西南季风最强盛）。动画自动在冬、夏之间切换。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>同样是夏季风，为什么南亚吹西南风、东亚吹东南风？提示：看风分别从哪片海洋吹来。</p></div><div class="remember"><b>记一记</b><p>海陆热力差异定方向：冬陆→海干冷，夏海→陆湿热；南亚西南、东亚东南。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：位置—地形—气候—河流</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>半球·纬度·海陆三句话，定“在哪里”</div><div class="node"><span class="n">02</span><b>地形</b>中部高、四周低，高原山地为主</div><div class="node"><span class="n">03</span><b>气候</b>季风显著、大陆性广、类型多样</div><div class="node"><span class="n">04</span><b>河流</b>放射状外流，内流区面积广</div></div><div class="sumnote"><div class="mnemonic">分析顺序：<b>位置决定热量与水分 → 地形重塑气候与河流 → 河流影响人口与农业</b>。这套顺序在后面的每一个大洲都能直接套用。</div><div class="note">易错点：亚洲跨纬度最广 ≠ 跨经度最广；跨经度最广的是南极洲。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 亚洲绝大部分位于（ ）</p><div class="opts"><button data-k="1">北半球、东半球</button><button data-k="0">南半球、东半球</button><button data-k="0">北半球、西半球</button></div><div class="exp">约 81°N—11°S、26°E—170°W，主体在北半球和东半球。</div></div><div class="qz"><p>2. 亚洲地势的总特点是（ ）</p><div class="opts"><button data-k="0">东高西低</button><button data-k="1">中部高、四周低</button><button data-k="0">南高北低</button></div><div class="exp">中部青藏高原、帕米尔高原最高。</div></div><div class="qz"><p>3. 亚洲大河呈放射状外流，直接原因是（ ）</p><div class="opts"><button data-k="1">地势中部高、四周低</button><button data-k="0">降水东多西少</button><button data-k="0">纬度跨度大</button></div><div class="exp">水往低处流，地势决定水系形态。</div></div><div class="qz"><p>4. 亚洲气候最突出的三个特点是（ ）</p><div class="opts"><button data-k="1">季风显著、大陆性广、类型多样</button><button data-k="0">全年温和、降水均匀</button><button data-k="0">高温少雨、类型单一</button></div><div class="exp">纬度、海陆、地形三者共同作用。</div></div><div class="qz"><p>5. 下列河流中属于内流河的是（ ）</p><div class="opts"><button data-k="0">长江</button><button data-k="1">塔里木河</button><button data-k="0">湄公河</button></div><div class="exp">塔里木河不注入海洋，是典型内流河。</div></div></div><div class="mnemonic" style="margin-top:16px">本节要能“三句话说位置、一句话说地势、三条说气候”。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+<div class="ac-readouts"><span class="ac-ro"><em>海陆温差（陆−海，示意）</em><b>—</b><small>℃</small></span><span class="ac-ro"><em>陆地月降水（示意）</em><b>—</b><small>毫米</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">亚洲东部和南部季风最显著。冬季陆地降温快、形成亚洲高压，风从陆地吹向海洋，寒冷干燥（东亚西北风、南亚东北风）；夏季陆地升温快、形成亚洲低压，风从海洋吹向陆地，温暖湿润（东亚东南风、南亚西南风，南亚西南季风最强盛）。动画自动在冬、夏之间切换。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="winter" data-i="0"><i>1</i><span>冬季风：陆→海</span></button><button type="button" class="ac-step" data-part="land" data-i="1"><i>2</i><span>海陆热力反转</span></button><button type="button" class="ac-step" data-part="summer" data-i="2"><i>3</i><span>夏季风：海→陆</span></button><button type="button" class="ac-step" data-part="sw" data-i="3"><i>4</i><span>南亚西南季风最强</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>同样是夏季风，为什么南亚吹西南风、东亚吹东南风？提示：看风分别从哪片海洋吹来。</p></div><div class="remember"><b>记一记</b><p>海陆热力差异定方向：冬陆→海干冷，夏海→陆湿热；南亚西南、东亚东南。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 12, "loop": "wrap", "steps": [{"part": "winter", "at": 0.02, "label": "冬季风：陆→海", "vals": [-20, 10], "desc": "冬季陆地降温快，形成亚洲高压；风从陆地吹向海洋，东亚西北风、南亚东北风，寒冷干燥。"}, {"part": "land", "at": 0.44, "label": "海陆热力反转", "vals": [0, 60], "desc": "成因在海陆热力性质差异：陆地升温、降温都比海洋快，冬夏气压中心随之反转。"}, {"part": "summer", "at": 0.62, "label": "夏季风：海→陆", "vals": [15, 170], "desc": "夏季陆地升温快，形成亚洲低压；风从海洋吹向陆地，东亚东南风，温暖湿润、降水集中。"}, {"part": "sw", "at": 0.85, "label": "南亚西南季风最强", "vals": [15, 220], "desc": "南亚夏季吹西南风，来自印度洋，水汽最充沛，是世界上最强盛的季风，带来丰沛雨季降水。"}], "readouts": [["海陆温差（陆−海，示意）", "℃", 0], ["陆地月降水（示意）", "毫米", 0]]}</script></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：位置—地形—气候—河流</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>半球·纬度·海陆三句话，定“在哪里”</div><div class="node"><span class="n">02</span><b>地形</b>中部高、四周低，高原山地为主</div><div class="node"><span class="n">03</span><b>气候</b>季风显著、大陆性广、类型多样</div><div class="node"><span class="n">04</span><b>河流</b>放射状外流，内流区面积广</div></div><div class="sumnote"><div class="mnemonic">分析顺序：<b>位置决定热量与水分 → 地形重塑气候与河流 → 河流影响人口与农业</b>。这套顺序在后面的每一个大洲都能直接套用。</div><div class="note">易错点：亚洲跨纬度最广 ≠ 跨经度最广；跨经度最广的是南极洲。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 亚洲绝大部分位于（ ）</p><div class="opts"><button data-k="1">北半球、东半球</button><button data-k="0">南半球、东半球</button><button data-k="0">北半球、西半球</button></div><div class="exp">约 81°N—11°S、26°E—170°W，主体在北半球和东半球。</div></div><div class="qz"><p>2. 亚洲地势的总特点是（ ）</p><div class="opts"><button data-k="0">东高西低</button><button data-k="1">中部高、四周低</button><button data-k="0">南高北低</button></div><div class="exp">中部青藏高原、帕米尔高原最高。</div></div><div class="qz"><p>3. 亚洲大河呈放射状外流，直接原因是（ ）</p><div class="opts"><button data-k="1">地势中部高、四周低</button><button data-k="0">降水东多西少</button><button data-k="0">纬度跨度大</button></div><div class="exp">水往低处流，地势决定水系形态。</div></div><div class="qz"><p>4. 亚洲气候最突出的三个特点是（ ）</p><div class="opts"><button data-k="1">季风显著、大陆性广、类型多样</button><button data-k="0">全年温和、降水均匀</button><button data-k="0">高温少雨、类型单一</button></div><div class="exp">纬度、海陆、地形三者共同作用。</div></div><div class="qz"><p>5. 下列河流中属于内流河的是（ ）</p><div class="opts"><button data-k="0">长江</button><button data-k="1">塔里木河</button><button data-k="0">湄公河</button></div><div class="exp">塔里木河不注入海洋，是典型内流河。</div></div></div><div class="mnemonic" style="margin-top:16px">本节要能“三句话说位置、一句话说地势、三条说气候”。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -514,6 +586,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   document.getElementById('prev').addEventListener('click',()=>go(cur-1));
   document.getElementById('next').addEventListener('click',()=>go(cur+1));
   document.addEventListener('keydown',e=>{
+    // 焦点在动画控件/进度条内时，方向键归动画外壳（分步/拖动），不翻页
+    if(e.target && e.target.closest && e.target.closest('.animctl,.animsteps,.animstage')) return;
     if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
   });
@@ -614,7 +688,217 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   go(q.has('p') ? +q.get('p') : 0);
 })();
 
-document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
+/* ===== 动画互动外壳（14 模块共用）=====
+   每页 .animpage 内嵌 JSON 元数据（dur/steps/readouts，layout.py 生成）。
+   进度 p∈[0,1] 经 Web Animations API 同步 scrub 舞台内全部 CSS 动画的
+   currentTime，播放/暂停/拖拽/分步/重播共用同一时间轴；当前步高亮舞台
+   [data-part] 部件与右侧分步讲解（悬停/点选/键盘双向联动），读数在各步
+   锚点间线性插值。仅当前可见页推进；减少动态时停在终帧静态呈现。 */
+(function(){
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  document.querySelectorAll('.animpage').forEach(page=>{
+    const metaEl = page.querySelector('.anim-meta');
+    const stage  = page.querySelector('.animstage');
+    if(!metaEl || !stage) return;
+    let meta; try{ meta = JSON.parse(metaEl.textContent); }catch(e){ return; }
+    const dur = (meta.dur || 10) * 1000;
+    const steps = meta.steps || [];
+    const readouts = meta.readouts || [];
+    const playBtn = page.querySelector('.ac-play');
+    const scrub   = page.querySelector('.ac-scrub');
+    const posEl   = page.querySelector('.ac-pos');
+    const descEl  = page.querySelector('.as-desc');
+    const chips   = [...page.querySelectorAll('.ac-step')];
+    const roVals  = [...page.querySelectorAll('.ac-ro b')];
+    const parts   = [...stage.querySelectorAll('[data-part]')];
+
+    let p = 0, playing = !reduceMQ.matches, tween = null, lastTs = null, curStep = -1;
+    let hoverIdx = null, scrubbing = false, dir = 1;
+    const pingpong = meta.loop === 'pingpong';
+    if(reduceMQ.matches) p = 1;               // 减少动态：终帧静态呈现
+
+    // 舞台部件可键盘聚焦（Enter/空格定位到该步）
+    parts.forEach(el=>{
+      el.setAttribute('tabindex','0');
+      const st = steps.find(s=>s.part===el.dataset.part);
+      if(st) el.setAttribute('aria-label', st.label);
+    });
+
+    function collectAnims(){
+      const svg = stage.querySelector('svg');
+      if(!svg) return [];
+      if(svg.getAnimations) return svg.getAnimations({subtree:true})
+        .filter(a=>!window.CSSAnimation || a instanceof CSSAnimation);
+      const out = [];
+      svg.querySelectorAll('*').forEach(el=>{ if(el.getAnimations) out.push(...el.getAnimations()); });
+      return out;
+    }
+    let anims = collectAnims();
+
+    function fmt(v, dec){
+      const s = Math.abs(v).toFixed(dec);
+      const parts2 = s.split('.');
+      parts2[0] = parts2[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v<0?'−':'') + parts2.join('.');
+    }
+    function readoutAt(idx, prog){
+      // 在步锚点（at, vals[idx]）之间插值；锚点外取端值
+      if(!steps.length) return null;
+      const pts = steps.map(s=>[s.at||0, (s.vals||[])[idx]]);
+      if(pts.some(pt=>pt[1]==null)) return null;
+      if(prog<=pts[0][0]) return pts[0][1];
+      for(let i=1;i<pts.length;i++){
+        if(prog<=pts[i][0]){
+          const [a,va]=pts[i-1], [b,vb]=pts[i];
+          return va + (vb-va) * (b>a ? (prog-a)/(b-a) : 1);
+        }
+      }
+      return pts[pts.length-1][1];
+    }
+    function stepAt(prog){
+      let idx = 0;
+      steps.forEach((s,i)=>{ if(prog >= (s.at||0)) idx = i; });
+      return steps.length ? idx : -1;
+    }
+    function highlight(idx){
+      if(idx===curStep) return;
+      curStep = idx;
+      const part = idx>=0 && steps[idx] ? steps[idx].part : null;
+      stage.classList.toggle('has-active', !!part);
+      parts.forEach(el=>el.classList.toggle('part-on', el.dataset.part===part));
+      chips.forEach((c,i)=>{
+        c.classList.toggle('on', i===idx);
+        if(i===idx) c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');
+      });
+      if(descEl && idx>=0 && steps[idx])
+        descEl.innerHTML = '<b>'+steps[idx].label+'：</b>'+steps[idx].desc;
+      if(posEl) posEl.textContent = steps.length
+        ? '第 '+(idx+1)+' / '+steps.length+' 步' : Math.round(p*100)+'%';
+    }
+    function apply(){
+      // p=1 取终帧前 1ms，避免无限循环动画跳回首帧
+      const t = p>=1 ? dur-1 : p*dur;
+      anims.forEach(a=>{ try{ a.pause(); a.currentTime = t; }catch(e){} });
+      if(scrub){
+        scrub.value = Math.round(p*1000);
+        scrub.style.setProperty('--fill', (p*100)+'%');
+        scrub.setAttribute('aria-valuetext',
+          steps.length ? '第 '+(stepAt(p)+1)+' 步，共 '+steps.length+' 步'
+                       : Math.round(p*100)+'%');
+      }
+      readouts.forEach((r,i)=>{
+        const v = readoutAt(i,p);
+        if(roVals[i] && v!=null) roVals[i].textContent = fmt(v, r[2]||0);
+      });
+      highlight(hoverIdx!=null ? hoverIdx : stepAt(p));
+    }
+    function setPlaying(on){
+      playing = on;
+      page.classList.toggle('is-paused', !on);
+      if(playBtn) playBtn.setAttribute('aria-label', on ? '暂停动画' : '播放动画');
+    }
+    function seekTo(target, animate){
+      dir = 1;
+      target = clamp01(target);
+      if(!animate || reduceMQ.matches){ tween=null; p=target; apply(); return; }
+      tween = {from:p, to:target, t0:performance.now(), ms:650};
+    }
+    function goStep(i){
+      if(!steps.length) return;
+      i = Math.max(0, Math.min(steps.length-1, i));
+      seekTo(steps[i].at||0, true);
+    }
+
+    if(playBtn) playBtn.addEventListener('click',()=>{
+      if(!playing && p>=1){ if(pingpong) dir = -1; else p = 0; }  // 终帧处播放：往返型倒播，其余从头
+      setPlaying(!playing); apply();
+    });
+    const prevBtn = page.querySelector('.ac-prev');
+    const nextBtn = page.querySelector('.ac-next');
+    const replayBtn = page.querySelector('.ac-replay');
+    if(prevBtn) prevBtn.addEventListener('click',()=>goStep(stepAt(p)-1));
+    if(nextBtn) nextBtn.addEventListener('click',()=>goStep(stepAt(p)+1));
+    if(replayBtn) replayBtn.addEventListener('click',()=>{ seekTo(0,false); setPlaying(true); });
+
+    if(scrub){
+      scrub.addEventListener('input',()=>{ tween=null; dir=1; p = scrub.value/1000; apply(); });
+      scrub.addEventListener('pointerdown',()=>{ scrubbing = true; });
+      window.addEventListener('pointerup',()=>{ scrubbing = false; });
+    }
+    // 双向联动：点/悬停步骤芯片 ↔ 舞台部件；点选即定位到该步
+    chips.forEach((c,i)=>{
+      c.addEventListener('click',()=>goStep(i));
+      c.addEventListener('mouseenter',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      c.addEventListener('focus',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+    });
+    parts.forEach(el=>{
+      const idx = steps.findIndex(s=>s.part===el.dataset.part);
+      if(idx<0) return;
+      el.addEventListener('click',()=>goStep(idx));
+      el.addEventListener('mouseenter',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('focus',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goStep(idx); }
+      });
+    });
+    // 控件区键盘：←/→ 分步（进度条自身方向键保留原生拖动），空格播放/暂停
+    page.addEventListener('keydown',e=>{
+      const inCtl = e.target.closest && e.target.closest('.animctl,.animsteps,.animstage');
+      if(!inCtl) return;
+      if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+        e.stopPropagation();
+        if(e.target!==scrub){
+          e.preventDefault();
+          goStep(stepAt(p) + (e.key==='ArrowRight' ? 1 : -1));
+        }
+      }
+    });
+
+    reduceMQ.addEventListener && reduceMQ.addEventListener('change',e=>{
+      if(e.matches){ setPlaying(false); p=1; apply(); }
+    });
+
+    setPlaying(playing);
+    apply();
+    // display:none 时 CSS 动画被销毁、再显示时重建，须在变为可见时重新收集，
+    // 并周期性刷新，避免对已失效的动画对象设置 currentTime。
+    let wasVisible = false, lastCollect = 0;
+    function frame(ts){
+      requestAnimationFrame(frame);
+      const visible = page.classList.contains('on');
+      if(!visible){ lastTs = null; wasVisible = false; return; }
+      if(!wasVisible || ts-lastCollect > 500){
+        wasVisible = true; lastCollect = ts;
+        const fresh = collectAnims();
+        if(fresh.length) anims = fresh;
+        apply();
+      }
+      if(lastTs==null){ lastTs = ts; return; }
+      const dt = Math.min(ts-lastTs, 100); lastTs = ts;
+      if(tween){
+        const k = Math.min(1, (ts-tween.t0)/tween.ms);
+        p = tween.from + (tween.to-tween.from)*easeInOut(k);
+        if(k>=1) tween = null;
+        apply();
+      }else if(playing && !scrubbing){
+        p += dir*dt/dur;
+        if(pingpong){                          // 往返型（裂谷张裂/列车运行）到端点反向，不跳变
+          if(p>=1){ p = 1; dir = -1; }
+          if(p<=0){ p = 0; dir = 1; }
+        }else if(p>=1) p -= 1;                 // 其余循环播放（与原 CSS infinite 一致）
+        apply();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
 </script>
 </body>
 </html>

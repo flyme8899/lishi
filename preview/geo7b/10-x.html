@@ -217,10 +217,69 @@ figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
 .animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
 padding:16px;display:flex;flex-direction:column;min-height:0}
 .animstage svg{width:100%;flex:1;min-height:0}
-.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
-.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
-.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
 .think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
@@ -240,8 +299,9 @@ figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
 figure .frame img{width:100%;height:100%;object-fit:contain}
 figure.band{justify-content:flex-start}
 figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
-body.anim-paused .animstage *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
 @media (max-width:768px){
  #app{position:static;display:block;overflow:visible}
@@ -253,6 +313,9 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
  .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
  .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
 }
 </style>
 </head>
@@ -278,7 +341,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
         </div>
         <div class="right"><img src="assets/br_amazon.jpg" alt="亚马孙雨林：地球最大的热带碳库，固碳与排放只在一线之间"><div class="cap">亚马孙雨林：地球最大的热带碳库，固碳与排放只在一线之间</div></div>
       </div>
-    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>固碳的原理：把气态的碳变成固态的碳</h2><span class="tag">跨学科·地理+生物</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>光合作用</h3><p>绿色植物用光能把 CO₂ 和水合成有机物并放出 O₂，碳从此进入生物体。</p></div><div class="card"><h3>呼吸与分解</h3><p>植物呼吸、动物取食、微生物分解又把碳放回大气，形成碳循环。</p></div><div class="card"><h3>净固碳</h3><p>只有“光合固定量 − 呼吸释放量”为正，生态系统才是碳汇。</p></div><div class="card"><h3>碳库</h3><p>植物生物量、枯落物与土壤有机质，三部分合称生态系统碳储量。</p></div></div><div class="note"><b>关键公式：</b>净生态系统生产力 NEP = 总初级生产量 GPP − 呼吸消耗 R；NEP 大于零，才是“汇”。</div><div class="qlist"><div class="q"><button>为什么雨林既是碳汇也可能变成碳源？</button><div class="a">生长时固定碳；一旦砍伐、焚烧或退化，储存的碳迅速释放，净效果转为排放。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>过程</th><th>方向</th><th>说明</th></tr><tr><td>光合作用</td><td>大气 → 生物</td><td>吸收 CO₂，固定为有机物</td></tr><tr><td>呼吸作用</td><td>生物 → 大气</td><td>植物、动物、微生物释放 CO₂</td></tr><tr><td>分解作用</td><td>枯落物 → 大气</td><td>微生物分解有机质</td></tr><tr><td>燃烧与砍伐</td><td>生物 → 大气</td><td>短时间大量释放，形成碳源</td></tr></table><div class="mnemonic" style="margin-top:0">一句话：<b>固碳靠光合，排碳靠呼吸、分解与燃烧</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>为什么热带雨林是超级碳库</h2><span class="tag">地理解释</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>高生产力</h3><p>全年高温多雨，光合作用几乎不停，总初级生产量居陆地生态系统之首。</p></div><div class="card"><h3>高生物量</h3><p>多层结构、藤本与大树密集，单位面积生物量远高于温带森林。</p></div><div class="card"><h3>快速周转</h3><p>枯枝落叶分解快，大量碳以有机质形式储存在土壤中。</p></div><div class="card"><h3>空间规模</h3><p>亚马孙、刚果盆地、东南亚三大雨林区，合计面积巨大。</p></div></div><div class="note"><b>因果链：</b>赤道高温多雨 → 光合效率高 → 生物量与土壤碳库大 → 全球碳循环的关键节点。</div><div class="qlist"><div class="q"><button>为什么雨林的碳更多储存在活体植物中，而温带森林更多在土壤里？</button><div class="a">雨林分解快，有机质不易在土壤长期累积；温带低温分解慢，碳易固定在土壤有机质中。</div></div></div></div><figure><div class="frame"><img src="assets/br_amazon.jpg" alt="河岸两侧连续不断的雨林冠层：面积与密度共同决定碳储量。"></div><figcaption>河岸两侧连续不断的雨林冠层：面积与密度共同决定碳储量。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>怎么测算：从样方到卫星</h2><span class="tag">跨学科·地理+数学</span></div><div class="cards f4"><div class="card"><h3>样方调查</h3><p>设 1 公顷样地，测每株胸径与树高，用异速生长方程估算生物量。</p></div><div class="card"><h3>异速生长方程</h3><p>生物量 ≈ a·D^b（D 为胸径），由大量伐倒实测数据拟合而成。</p></div><div class="card"><h3>遥感与激光雷达</h3><p>卫星估冠层覆盖与高度，激光雷达直接测三维结构，可大范围推算。</p></div><div class="card"><h3>涡度相关通量塔</h3><p>直接测量林冠与大气之间的 CO₂ 交换，得到小时尺度的碳通量。</p></div></div><div class="note" style="margin-top:12px"><b>误差意识：</b>样方精度高但代表性有限，遥感覆盖广但需地面校准——两者必须结合。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>样方实测</b>生物量、碳储量“地面真值”</div><div class="node"><b>方程换算</b>胸径→生物量→含碳量</div><div class="node"><b>遥感外推</b>从点到面，生成区域碳地图</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>探究活动：给一片雨林“算碳账”</h2><span class="tag">方法实践</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>若 1 公顷样地生物量为 300 吨，含碳率 50%，这块地储碳多少？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">300 × 50% = 150 吨碳；换算成 CO₂ 当量约再乘 44/12 ≈ 550 吨。</div></div><div class="q"><button>毁林种大豆后，碳库会发生什么变化？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">植被碳迅速释放，土壤碳逐步流失，十余年内大部分碳回到大气，形成明显碳源。</div></div><div class="q"><button>为什么“保护现有雨林”比“新造林”更划算？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">成熟雨林碳储量大且生物多样性高，新造林需数十年才能接近，且难以恢复原有结构。</div></div></div><div class="note"><b>计算提示：</b>碳与二氧化碳换算用 44/12 ≈ 3.67；报告碳汇时常以 CO₂ 当量表示。</div></div><div class="stack"><table class="cmp"><tr><th>方法</th><th>优点</th><th>局限</th></tr><tr><td>样方调查</td><td>精度高、可测物种</td><td>样本少、费时费力</td></tr><tr><td>遥感</td><td>覆盖广、可重复</td><td>需地面校准、难分树种</td></tr><tr><td>激光雷达</td><td>测三维结构、估生物量</td><td>成本高、数据量大</td></tr><tr><td>通量塔</td><td>连续观测碳交换</td><td>单点代表范围有限</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>点面结合，才能算清一笔碳账</b>。</div></div></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>巴西：亚马孙雨林的碳循环</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-bra"><style>
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>固碳的原理：把气态的碳变成固态的碳</h2><span class="tag">跨学科·地理+生物</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>光合作用</h3><p>绿色植物用光能把 CO₂ 和水合成有机物并放出 O₂，碳从此进入生物体。</p></div><div class="card"><h3>呼吸与分解</h3><p>植物呼吸、动物取食、微生物分解又把碳放回大气，形成碳循环。</p></div><div class="card"><h3>净固碳</h3><p>只有“光合固定量 − 呼吸释放量”为正，生态系统才是碳汇。</p></div><div class="card"><h3>碳库</h3><p>植物生物量、枯落物与土壤有机质，三部分合称生态系统碳储量。</p></div></div><div class="note"><b>关键公式：</b>净生态系统生产力 NEP = 总初级生产量 GPP − 呼吸消耗 R；NEP 大于零，才是“汇”。</div><div class="qlist"><div class="q"><button>为什么雨林既是碳汇也可能变成碳源？</button><div class="a">生长时固定碳；一旦砍伐、焚烧或退化，储存的碳迅速释放，净效果转为排放。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>过程</th><th>方向</th><th>说明</th></tr><tr><td>光合作用</td><td>大气 → 生物</td><td>吸收 CO₂，固定为有机物</td></tr><tr><td>呼吸作用</td><td>生物 → 大气</td><td>植物、动物、微生物释放 CO₂</td></tr><tr><td>分解作用</td><td>枯落物 → 大气</td><td>微生物分解有机质</td></tr><tr><td>燃烧与砍伐</td><td>生物 → 大气</td><td>短时间大量释放，形成碳源</td></tr></table><div class="mnemonic" style="margin-top:0">一句话：<b>固碳靠光合，排碳靠呼吸、分解与燃烧</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>为什么热带雨林是超级碳库</h2><span class="tag">地理解释</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>高生产力</h3><p>全年高温多雨，光合作用几乎不停，总初级生产量居陆地生态系统之首。</p></div><div class="card"><h3>高生物量</h3><p>多层结构、藤本与大树密集，单位面积生物量远高于温带森林。</p></div><div class="card"><h3>快速周转</h3><p>枯枝落叶分解快，大量碳以有机质形式储存在土壤中。</p></div><div class="card"><h3>空间规模</h3><p>亚马孙、刚果盆地、东南亚三大雨林区，合计面积巨大。</p></div></div><div class="note"><b>因果链：</b>赤道高温多雨 → 光合效率高 → 生物量与土壤碳库大 → 全球碳循环的关键节点。</div><div class="qlist"><div class="q"><button>为什么雨林的碳更多储存在活体植物中，而温带森林更多在土壤里？</button><div class="a">雨林分解快，有机质不易在土壤长期累积；温带低温分解慢，碳易固定在土壤有机质中。</div></div></div></div><figure><div class="frame"><img src="assets/br_amazon.jpg" alt="河岸两侧连续不断的雨林冠层：面积与密度共同决定碳储量。"></div><figcaption>河岸两侧连续不断的雨林冠层：面积与密度共同决定碳储量。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>怎么测算：从样方到卫星</h2><span class="tag">跨学科·地理+数学</span></div><div class="cards f4"><div class="card"><h3>样方调查</h3><p>设 1 公顷样地，测每株胸径与树高，用异速生长方程估算生物量。</p></div><div class="card"><h3>异速生长方程</h3><p>生物量 ≈ a·D^b（D 为胸径），由大量伐倒实测数据拟合而成。</p></div><div class="card"><h3>遥感与激光雷达</h3><p>卫星估冠层覆盖与高度，激光雷达直接测三维结构，可大范围推算。</p></div><div class="card"><h3>涡度相关通量塔</h3><p>直接测量林冠与大气之间的 CO₂ 交换，得到小时尺度的碳通量。</p></div></div><div class="note" style="margin-top:12px"><b>误差意识：</b>样方精度高但代表性有限，遥感覆盖广但需地面校准——两者必须结合。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>样方实测</b>生物量、碳储量“地面真值”</div><div class="node"><b>方程换算</b>胸径→生物量→含碳量</div><div class="node"><b>遥感外推</b>从点到面，生成区域碳地图</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>探究活动：给一片雨林“算碳账”</h2><span class="tag">方法实践</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>若 1 公顷样地生物量为 300 吨，含碳率 50%，这块地储碳多少？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">300 × 50% = 150 吨碳；换算成 CO₂ 当量约再乘 44/12 ≈ 550 吨。</div></div><div class="q"><button>毁林种大豆后，碳库会发生什么变化？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">植被碳迅速释放，土壤碳逐步流失，十余年内大部分碳回到大气，形成明显碳源。</div></div><div class="q"><button>为什么“保护现有雨林”比“新造林”更划算？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">成熟雨林碳储量大且生物多样性高，新造林需数十年才能接近，且难以恢复原有结构。</div></div></div><div class="note"><b>计算提示：</b>碳与二氧化碳换算用 44/12 ≈ 3.67；报告碳汇时常以 CO₂ 当量表示。</div></div><div class="stack"><table class="cmp"><tr><th>方法</th><th>优点</th><th>局限</th></tr><tr><td>样方调查</td><td>精度高、可测物种</td><td>样本少、费时费力</td></tr><tr><td>遥感</td><td>覆盖广、可重复</td><td>需地面校准、难分树种</td></tr><tr><td>激光雷达</td><td>测三维结构、估生物量</td><td>成本高、数据量大</td></tr><tr><td>通量塔</td><td>连续观测碳交换</td><td>单点代表范围有限</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>点面结合，才能算清一笔碳账</b>。</div></div></div></section><section class="page animpage" data-anim="brazil_carbon"><div class="bar"><span class="mark"></span><h2>巴西：亚马孙雨林的碳循环</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-bra"><style>
 .gc-wrap{width:100%;max-width:800px;margin:0 auto}
 .gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
 .gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -300,9 +363,15 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 @keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
 .gc-wave{animation:gc-wave 3.4s ease-in-out infinite alternate}
 @keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.gc-mote{animation:gc-mote 3.4s ease-out infinite}
+@keyframes gc-mote{0%{transform:translateY(8px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
+.gc-twinkle{transform-box:fill-box;transform-origin:center;animation:gc-twinkle 2.4s ease-in-out infinite}
+@keyframes gc-twinkle{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+.gc-leaf{transform-box:fill-box;transform-origin:center;animation:gc-leaf 4.2s ease-in-out infinite}
+@keyframes gc-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(34px,42px) rotate(160deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
-    animation:none!important;transition:none!important}
+    animation-play-state:paused!important}
 }
 </style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="亚马孙热带雨林碳循环与破坏的影响示意">
 <defs>
@@ -322,7 +391,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 </defs>
 <rect width="800" height="500" fill="url(#gc-bra-sky)"/>
 <circle cx="70" cy="58" r="26" fill="#F6C453" class="gc-pulse"/>
-<g class="gc-drift" fill="#FFFFFF" opacity=".95">
+<g class="gc-drift" data-part="rain" fill="#FFFFFF" opacity=".95">
   <ellipse cx="300" cy="64" rx="66" ry="22"/><ellipse cx="348" cy="52" rx="46" ry="20"/>
 </g>
 <text x="250" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1E5B33">完整雨林：碳汇</text>
@@ -333,7 +402,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   <rect x="96" y="300" width="16" height="104" fill="#6B4A2A"/>
   <rect x="226" y="286" width="18" height="118" fill="#5A3A1E"/>
   <rect x="356" y="302" width="15" height="102" fill="#6B4A2A"/>
-  <g fill="url(#gc-bra-canopy)">
+  <g data-part="store" fill="url(#gc-bra-canopy)">
     <circle cx="104" cy="262" r="66"/><circle cx="190" cy="226" r="76"/>
     <circle cx="282" cy="252" r="72"/><circle cx="376" cy="268" r="60"/>
     <circle cx="238" cy="196" r="58"/><circle cx="140" cy="200" r="50"/>
@@ -343,29 +412,29 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
     <circle cx="104" cy="244" r="20"/><circle cx="372" cy="250" r="20"/>
   </g>
 </g>
-<rect x="0" y="400" width="508" height="34" fill="#4A3A22"/>
-<text x="250" y="422" text-anchor="middle" font-size="14" fill="#F3E9CF">碳库：树木 + 土壤中储存大量碳</text>
+<rect data-part="store" x="0" y="400" width="508" height="34" fill="#4A3A22"/>
+<text data-part="store" x="250" y="422" text-anchor="middle" font-size="14" fill="#F3E9CF">碳库：树木 + 土壤中储存大量碳</text>
 <path d="M0,446 C120,432 240,458 360,446 C430,440 478,448 508,444 L508,470 L0,470 Z"
       fill="url(#gc-bra-river)" class="gc-wave"/>
-<text x="150" y="462" font-size="14" font-weight="700" fill="#FFFFFF">亚马孙河</text>
+<text data-part="rain" x="150" y="462" font-size="14" font-weight="700" fill="#FFFFFF">亚马孙河</text>
 <!-- CO2 吸收 / O2 释放 / 蒸腾降雨 -->
-<path d="M96,120 C96,158 100,182 112,206" fill="none" stroke="#1E7A5A" stroke-width="4"
+<path data-part="absorb" d="M96,120 C96,158 100,182 112,206" fill="none" stroke="#1E7A5A" stroke-width="4"
       class="gc-flow" marker-end="url(#gc-bra-ar)"/>
-<text x="52" y="108" font-size="15" font-weight="700" fill="#1E7A5A">CO₂</text>
-<text x="40" y="152" font-size="13" fill="#1E7A5A">光合作用</text>
-<text x="40" y="170" font-size="13" fill="#1E7A5A">吸收</text>
-<path d="M404,206 C416,172 420,146 418,118" fill="none" stroke="#2F7C8C" stroke-width="4"
+<text data-part="absorb" x="52" y="108" font-size="15" font-weight="700" fill="#1E7A5A">CO₂</text>
+<text data-part="absorb" x="40" y="152" font-size="13" fill="#1E7A5A">光合作用</text>
+<text data-part="absorb" x="40" y="170" font-size="13" fill="#1E7A5A">吸收</text>
+<path data-part="absorb" d="M404,206 C416,172 420,146 418,118" fill="none" stroke="#2F7C8C" stroke-width="4"
       class="gc-flow" marker-end="url(#gc-bra-ar)"/>
-<text x="424" y="112" font-size="15" font-weight="700" fill="#2F7C8C">O₂ 释放</text>
-<path d="M262,150 C262,124 270,104 286,88" fill="none" stroke="#4A90C4" stroke-width="3.5"
+<text data-part="absorb" x="424" y="112" font-size="15" font-weight="700" fill="#2F7C8C">O₂ 释放</text>
+<path data-part="rain" d="M262,150 C262,124 270,104 286,88" fill="none" stroke="#4A90C4" stroke-width="3.5"
       class="gc-flow" marker-end="url(#gc-bra-ar)"/>
-<text x="196" y="96" font-size="13" fill="#2F5D7C">蒸腾水汽 ↑</text>
+<text data-part="rain" x="196" y="96" font-size="13" fill="#2F5D7C">蒸腾水汽 ↑</text>
 <g stroke="#4A90C4" stroke-width="3" stroke-linecap="round">
   <line x1="286" y1="92" x2="280" y2="108" class="gc-fall"/>
   <line x1="316" y1="92" x2="310" y2="108" class="gc-fall" style="animation-delay:-.6s"/>
   <line x1="346" y1="92" x2="340" y2="108" class="gc-fall" style="animation-delay:-1.2s"/>
 </g>
-<text x="356" y="104" font-size="13" fill="#2F5D7C">降雨回落</text>
+<text data-part="rain" x="356" y="104" font-size="13" fill="#2F5D7C">降雨回落</text>
 <g fill="#1E7A5A"><circle cx="96" cy="150" r="5" class="gc-fall"/>
   <circle cx="404" cy="180" r="5" fill="#2F7C8C" class="gc-rise"/></g>
 <!-- 右：破坏 -->
@@ -374,8 +443,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   <path d="M556,400 L562,362 L578,362 L584,400 Z"/><path d="M648,400 L654,368 L668,368 L674,400 Z"/>
   <path d="M728,400 L734,358 L750,358 L756,400 Z"/>
 </g>
-<text x="654" y="426" text-anchor="middle" font-size="14" fill="#4A3A22">树桩 · 牧场 · 耕地</text>
-<g class="gc-flicker">
+<text data-part="cut" x="654" y="426" text-anchor="middle" font-size="14" fill="#4A3A22">树桩 · 牧场 · 耕地</text>
+<g class="gc-flicker" data-part="cut">
   <path d="M606,402 C590,368 606,344 618,316 C632,346 646,368 634,402 Z" fill="#E8762D"/>
   <path d="M612,402 C604,380 614,364 620,348 C628,366 632,382 626,402 Z" fill="#F6C453"/>
 </g>
@@ -384,15 +453,17 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   <circle cx="646" cy="252" r="20" class="gc-rise" style="animation-delay:-.9s"/>
   <circle cx="676" cy="212" r="24" class="gc-rise" style="animation-delay:-1.7s"/>
 </g>
-<path d="M700,330 C706,282 712,232 714,182" fill="none" stroke="#B4472F" stroke-width="4"
+<path data-part="release" d="M700,330 C706,282 712,232 714,182" fill="none" stroke="#B4472F" stroke-width="4"
       class="gc-flow" marker-end="url(#gc-bra-arr)"/>
-<text x="690" y="162" font-size="15" font-weight="700" fill="#B4472F">CO₂ 大量释放</text>
-<text x="640" y="470" text-anchor="middle" font-size="13.5" fill="#8E3220">碳汇减弱 → 温室气体增多</text>
+<text data-part="release" x="690" y="162" font-size="15" font-weight="700" fill="#B4472F">CO₂ 大量释放</text>
+<text data-part="release" x="640" y="470" text-anchor="middle" font-size="13.5" fill="#8E3220">碳汇减弱 → 温室气体增多</text>
+<g fill="#7FB069"><ellipse class="gc-leaf" cx="180" cy="240" rx="9" ry="5"/><ellipse class="gc-leaf" cx="300" cy="210" rx="8" ry="4.6" style="animation-delay:1.4s"/><ellipse class="gc-leaf" cx="120" cy="300" rx="8" ry="4.6" style="animation-delay:2.6s"/></g>
+<g fill="#F0A83A"><circle class="gc-mote" cx="600" cy="380" r="4"/><circle class="gc-mote" cx="648" cy="372" r="3.4" style="animation-delay:1s"/></g>
 <!-- 底部功能条 -->
 <rect x="0" y="470" width="800" height="30" fill="#1E5B33"/>
 <text x="400" y="490" text-anchor="middle" font-size="14.5" fill="#FFFFFF">
   “地球之肺” · 调节全球气候 · 涵养水源 · 保护土壤 · 生物基因宝库</text>
-</svg></div><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>亚马孙热带雨林通过光合作用吸收二氧化碳、释放氧气，碳大量储存在树木和土壤中，同时蒸腾水汽、促进降雨，起到调节全球气候、涵养水源、保护土壤的作用，是生物基因宝库。砍伐和焚烧会把储存的碳以二氧化碳形式释放，碳汇减弱，加剧全球气候变暖。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>雨林既吸收二氧化碳（光合作用），也释放二氧化碳（呼吸、分解）。为什么保护完整雨林仍然有利于减缓气候变暖？</p></div><div class="remember"><b>记一记</b><p>吸碳储碳在林土，蒸腾降雨调气候；砍伐焚烧变碳源，保护开发要并重。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：原理—碳库—测算—保护</h2><span class="tag">跨学科收束</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>原理</b>光合固碳、呼吸与分解排碳</div><div class="node"><span class="n">02</span><b>碳库</b>高生产力+高生物量+大面积</div><div class="node"><span class="n">03</span><b>测算</b>样方、方程、遥感、通量塔</div><div class="node"><span class="n">04</span><b>保护</b>减少毁林，守住现有碳库</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>固碳是光合作用的“存款”，毁林是“挤兑”</b>；守住雨林，比事后补种更有效。</div><div class="note">延伸任务：用“固碳—储碳—排碳”三段话，向家人解释为什么保护亚马孙雨林与我国的气候安全有关。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 植物固碳的生理过程是（ ）</p><div class="opts"><button data-k="1">光合作用</button><button data-k="0">呼吸作用</button><button data-k="0">蒸腾作用</button></div><div class="exp">吸收 CO₂ 合成有机物。</div></div><div class="qz"><p>2. 生态系统成为“碳汇”的条件是（ ）</p><div class="opts"><button data-k="1">光合固定量大于呼吸释放量</button><button data-k="0">降水多</button><button data-k="0">生物种类多</button></div><div class="exp">净生产力为正才是汇。</div></div><div class="qz"><p>3. 热带雨林生物量高的主要原因是（ ）</p><div class="opts"><button data-k="1">全年高温多雨、光合作用强</button><button data-k="0">土壤特别肥沃</button><button data-k="0">人口稀少</button></div><div class="exp">雨林土壤其实较贫瘠，养分在生物体内循环。</div></div><div class="qz"><p>4. 估算大面积森林碳储量最经济快捷的手段是（ ）</p><div class="opts"><button data-k="0">逐棵伐倒称重</button><button data-k="1">遥感结合地面样方校准</button><button data-k="0">只数树的数量</button></div><div class="exp">点面结合。</div></div><div class="qz"><p>5. 毁林后碳库的变化是（ ）</p><div class="opts"><button data-k="0">继续增加</button><button data-k="1">迅速释放，可能变成碳源</button><button data-k="0">完全不变</button></div><div class="exp">燃烧与分解把碳放回大气。</div></div></div><div class="mnemonic" style="margin-top:16px">把“光合—碳库—测算—保护”连成一条链，本课就完成了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</svg></div><div class="ac-readouts"><span class="ac-ro"><em>碳储量（示意指数）</em><b>—</b><small></small></span><span class="ac-ro"><em>净吸碳（示意指数）</em><b>—</b><small></small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">亚马孙热带雨林通过光合作用吸收二氧化碳、释放氧气，碳大量储存在树木和土壤中，同时蒸腾水汽、促进降雨，起到调节全球气候、涵养水源、保护土壤的作用，是生物基因宝库。砍伐和焚烧会把储存的碳以二氧化碳形式释放，碳汇减弱，加剧全球气候变暖。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="absorb" data-i="0"><i>1</i><span>光合作用吸碳放氧</span></button><button type="button" class="ac-step" data-part="rain" data-i="1"><i>2</i><span>蒸腾降雨·涵养水源</span></button><button type="button" class="ac-step" data-part="store" data-i="2"><i>3</i><span>碳锁在林木与土壤</span></button><button type="button" class="ac-step" data-part="cut" data-i="3"><i>4</i><span>砍伐焚烧开牧场</span></button><button type="button" class="ac-step" data-part="release" data-i="4"><i>5</i><span>碳汇变碳源</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>雨林既吸收二氧化碳（光合作用），也释放二氧化碳（呼吸、分解）。为什么保护完整雨林仍然有利于减缓气候变暖？</p></div><div class="remember"><b>记一记</b><p>吸碳储碳在林土，蒸腾降雨调气候；砍伐焚烧变碳源，保护开发要并重。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 8, "loop": "wrap", "steps": [{"part": "absorb", "at": 0.0, "label": "光合作用吸碳放氧", "vals": [100, 100], "desc": "完整雨林通过光合作用吸收二氧化碳、释放氧气，被称为“地球之肺”。"}, {"part": "rain", "at": 0.28, "label": "蒸腾降雨·涵养水源", "vals": [100, 90], "desc": "雨林蒸腾大量水汽、促进降雨，涵养亚马孙河水源，调节区域乃至全球气候。"}, {"part": "store", "at": 0.52, "label": "碳锁在林木与土壤", "vals": [100, 80], "desc": "吸收的碳大量储存在树木和土壤中形成碳库，完整雨林是重要的碳汇。"}, {"part": "cut", "at": 0.76, "label": "砍伐焚烧开牧场", "vals": [70, -40], "desc": "砍伐、焚烧雨林开辟牧场耕地，碳库被打开，储存的碳开始释放。"}, {"part": "release", "at": 0.92, "label": "碳汇变碳源", "vals": [45, -90], "desc": "二氧化碳大量释放，碳汇减弱甚至变为碳源，加剧全球气候变暖——保护与开发须并重。"}], "readouts": [["碳储量（示意指数）", "", 0], ["净吸碳（示意指数）", "", 0]]}</script></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：原理—碳库—测算—保护</h2><span class="tag">跨学科收束</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>原理</b>光合固碳、呼吸与分解排碳</div><div class="node"><span class="n">02</span><b>碳库</b>高生产力+高生物量+大面积</div><div class="node"><span class="n">03</span><b>测算</b>样方、方程、遥感、通量塔</div><div class="node"><span class="n">04</span><b>保护</b>减少毁林，守住现有碳库</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>固碳是光合作用的“存款”，毁林是“挤兑”</b>；守住雨林，比事后补种更有效。</div><div class="note">延伸任务：用“固碳—储碳—排碳”三段话，向家人解释为什么保护亚马孙雨林与我国的气候安全有关。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 植物固碳的生理过程是（ ）</p><div class="opts"><button data-k="1">光合作用</button><button data-k="0">呼吸作用</button><button data-k="0">蒸腾作用</button></div><div class="exp">吸收 CO₂ 合成有机物。</div></div><div class="qz"><p>2. 生态系统成为“碳汇”的条件是（ ）</p><div class="opts"><button data-k="1">光合固定量大于呼吸释放量</button><button data-k="0">降水多</button><button data-k="0">生物种类多</button></div><div class="exp">净生产力为正才是汇。</div></div><div class="qz"><p>3. 热带雨林生物量高的主要原因是（ ）</p><div class="opts"><button data-k="1">全年高温多雨、光合作用强</button><button data-k="0">土壤特别肥沃</button><button data-k="0">人口稀少</button></div><div class="exp">雨林土壤其实较贫瘠，养分在生物体内循环。</div></div><div class="qz"><p>4. 估算大面积森林碳储量最经济快捷的手段是（ ）</p><div class="opts"><button data-k="0">逐棵伐倒称重</button><button data-k="1">遥感结合地面样方校准</button><button data-k="0">只数树的数量</button></div><div class="exp">点面结合。</div></div><div class="qz"><p>5. 毁林后碳库的变化是（ ）</p><div class="opts"><button data-k="0">继续增加</button><button data-k="1">迅速释放，可能变成碳源</button><button data-k="0">完全不变</button></div><div class="exp">燃烧与分解把碳放回大气。</div></div></div><div class="mnemonic" style="margin-top:16px">把“光合—碳库—测算—保护”连成一条链，本课就完成了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -423,6 +494,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   document.getElementById('prev').addEventListener('click',()=>go(cur-1));
   document.getElementById('next').addEventListener('click',()=>go(cur+1));
   document.addEventListener('keydown',e=>{
+    // 焦点在动画控件/进度条内时，方向键归动画外壳（分步/拖动），不翻页
+    if(e.target && e.target.closest && e.target.closest('.animctl,.animsteps,.animstage')) return;
     if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
   });
@@ -523,7 +596,217 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   go(q.has('p') ? +q.get('p') : 0);
 })();
 
-document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
+/* ===== 动画互动外壳（14 模块共用）=====
+   每页 .animpage 内嵌 JSON 元数据（dur/steps/readouts，layout.py 生成）。
+   进度 p∈[0,1] 经 Web Animations API 同步 scrub 舞台内全部 CSS 动画的
+   currentTime，播放/暂停/拖拽/分步/重播共用同一时间轴；当前步高亮舞台
+   [data-part] 部件与右侧分步讲解（悬停/点选/键盘双向联动），读数在各步
+   锚点间线性插值。仅当前可见页推进；减少动态时停在终帧静态呈现。 */
+(function(){
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  document.querySelectorAll('.animpage').forEach(page=>{
+    const metaEl = page.querySelector('.anim-meta');
+    const stage  = page.querySelector('.animstage');
+    if(!metaEl || !stage) return;
+    let meta; try{ meta = JSON.parse(metaEl.textContent); }catch(e){ return; }
+    const dur = (meta.dur || 10) * 1000;
+    const steps = meta.steps || [];
+    const readouts = meta.readouts || [];
+    const playBtn = page.querySelector('.ac-play');
+    const scrub   = page.querySelector('.ac-scrub');
+    const posEl   = page.querySelector('.ac-pos');
+    const descEl  = page.querySelector('.as-desc');
+    const chips   = [...page.querySelectorAll('.ac-step')];
+    const roVals  = [...page.querySelectorAll('.ac-ro b')];
+    const parts   = [...stage.querySelectorAll('[data-part]')];
+
+    let p = 0, playing = !reduceMQ.matches, tween = null, lastTs = null, curStep = -1;
+    let hoverIdx = null, scrubbing = false, dir = 1;
+    const pingpong = meta.loop === 'pingpong';
+    if(reduceMQ.matches) p = 1;               // 减少动态：终帧静态呈现
+
+    // 舞台部件可键盘聚焦（Enter/空格定位到该步）
+    parts.forEach(el=>{
+      el.setAttribute('tabindex','0');
+      const st = steps.find(s=>s.part===el.dataset.part);
+      if(st) el.setAttribute('aria-label', st.label);
+    });
+
+    function collectAnims(){
+      const svg = stage.querySelector('svg');
+      if(!svg) return [];
+      if(svg.getAnimations) return svg.getAnimations({subtree:true})
+        .filter(a=>!window.CSSAnimation || a instanceof CSSAnimation);
+      const out = [];
+      svg.querySelectorAll('*').forEach(el=>{ if(el.getAnimations) out.push(...el.getAnimations()); });
+      return out;
+    }
+    let anims = collectAnims();
+
+    function fmt(v, dec){
+      const s = Math.abs(v).toFixed(dec);
+      const parts2 = s.split('.');
+      parts2[0] = parts2[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v<0?'−':'') + parts2.join('.');
+    }
+    function readoutAt(idx, prog){
+      // 在步锚点（at, vals[idx]）之间插值；锚点外取端值
+      if(!steps.length) return null;
+      const pts = steps.map(s=>[s.at||0, (s.vals||[])[idx]]);
+      if(pts.some(pt=>pt[1]==null)) return null;
+      if(prog<=pts[0][0]) return pts[0][1];
+      for(let i=1;i<pts.length;i++){
+        if(prog<=pts[i][0]){
+          const [a,va]=pts[i-1], [b,vb]=pts[i];
+          return va + (vb-va) * (b>a ? (prog-a)/(b-a) : 1);
+        }
+      }
+      return pts[pts.length-1][1];
+    }
+    function stepAt(prog){
+      let idx = 0;
+      steps.forEach((s,i)=>{ if(prog >= (s.at||0)) idx = i; });
+      return steps.length ? idx : -1;
+    }
+    function highlight(idx){
+      if(idx===curStep) return;
+      curStep = idx;
+      const part = idx>=0 && steps[idx] ? steps[idx].part : null;
+      stage.classList.toggle('has-active', !!part);
+      parts.forEach(el=>el.classList.toggle('part-on', el.dataset.part===part));
+      chips.forEach((c,i)=>{
+        c.classList.toggle('on', i===idx);
+        if(i===idx) c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');
+      });
+      if(descEl && idx>=0 && steps[idx])
+        descEl.innerHTML = '<b>'+steps[idx].label+'：</b>'+steps[idx].desc;
+      if(posEl) posEl.textContent = steps.length
+        ? '第 '+(idx+1)+' / '+steps.length+' 步' : Math.round(p*100)+'%';
+    }
+    function apply(){
+      // p=1 取终帧前 1ms，避免无限循环动画跳回首帧
+      const t = p>=1 ? dur-1 : p*dur;
+      anims.forEach(a=>{ try{ a.pause(); a.currentTime = t; }catch(e){} });
+      if(scrub){
+        scrub.value = Math.round(p*1000);
+        scrub.style.setProperty('--fill', (p*100)+'%');
+        scrub.setAttribute('aria-valuetext',
+          steps.length ? '第 '+(stepAt(p)+1)+' 步，共 '+steps.length+' 步'
+                       : Math.round(p*100)+'%');
+      }
+      readouts.forEach((r,i)=>{
+        const v = readoutAt(i,p);
+        if(roVals[i] && v!=null) roVals[i].textContent = fmt(v, r[2]||0);
+      });
+      highlight(hoverIdx!=null ? hoverIdx : stepAt(p));
+    }
+    function setPlaying(on){
+      playing = on;
+      page.classList.toggle('is-paused', !on);
+      if(playBtn) playBtn.setAttribute('aria-label', on ? '暂停动画' : '播放动画');
+    }
+    function seekTo(target, animate){
+      dir = 1;
+      target = clamp01(target);
+      if(!animate || reduceMQ.matches){ tween=null; p=target; apply(); return; }
+      tween = {from:p, to:target, t0:performance.now(), ms:650};
+    }
+    function goStep(i){
+      if(!steps.length) return;
+      i = Math.max(0, Math.min(steps.length-1, i));
+      seekTo(steps[i].at||0, true);
+    }
+
+    if(playBtn) playBtn.addEventListener('click',()=>{
+      if(!playing && p>=1){ if(pingpong) dir = -1; else p = 0; }  // 终帧处播放：往返型倒播，其余从头
+      setPlaying(!playing); apply();
+    });
+    const prevBtn = page.querySelector('.ac-prev');
+    const nextBtn = page.querySelector('.ac-next');
+    const replayBtn = page.querySelector('.ac-replay');
+    if(prevBtn) prevBtn.addEventListener('click',()=>goStep(stepAt(p)-1));
+    if(nextBtn) nextBtn.addEventListener('click',()=>goStep(stepAt(p)+1));
+    if(replayBtn) replayBtn.addEventListener('click',()=>{ seekTo(0,false); setPlaying(true); });
+
+    if(scrub){
+      scrub.addEventListener('input',()=>{ tween=null; dir=1; p = scrub.value/1000; apply(); });
+      scrub.addEventListener('pointerdown',()=>{ scrubbing = true; });
+      window.addEventListener('pointerup',()=>{ scrubbing = false; });
+    }
+    // 双向联动：点/悬停步骤芯片 ↔ 舞台部件；点选即定位到该步
+    chips.forEach((c,i)=>{
+      c.addEventListener('click',()=>goStep(i));
+      c.addEventListener('mouseenter',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      c.addEventListener('focus',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+    });
+    parts.forEach(el=>{
+      const idx = steps.findIndex(s=>s.part===el.dataset.part);
+      if(idx<0) return;
+      el.addEventListener('click',()=>goStep(idx));
+      el.addEventListener('mouseenter',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('focus',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goStep(idx); }
+      });
+    });
+    // 控件区键盘：←/→ 分步（进度条自身方向键保留原生拖动），空格播放/暂停
+    page.addEventListener('keydown',e=>{
+      const inCtl = e.target.closest && e.target.closest('.animctl,.animsteps,.animstage');
+      if(!inCtl) return;
+      if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+        e.stopPropagation();
+        if(e.target!==scrub){
+          e.preventDefault();
+          goStep(stepAt(p) + (e.key==='ArrowRight' ? 1 : -1));
+        }
+      }
+    });
+
+    reduceMQ.addEventListener && reduceMQ.addEventListener('change',e=>{
+      if(e.matches){ setPlaying(false); p=1; apply(); }
+    });
+
+    setPlaying(playing);
+    apply();
+    // display:none 时 CSS 动画被销毁、再显示时重建，须在变为可见时重新收集，
+    // 并周期性刷新，避免对已失效的动画对象设置 currentTime。
+    let wasVisible = false, lastCollect = 0;
+    function frame(ts){
+      requestAnimationFrame(frame);
+      const visible = page.classList.contains('on');
+      if(!visible){ lastTs = null; wasVisible = false; return; }
+      if(!wasVisible || ts-lastCollect > 500){
+        wasVisible = true; lastCollect = ts;
+        const fresh = collectAnims();
+        if(fresh.length) anims = fresh;
+        apply();
+      }
+      if(lastTs==null){ lastTs = ts; return; }
+      const dt = Math.min(ts-lastTs, 100); lastTs = ts;
+      if(tween){
+        const k = Math.min(1, (ts-tween.t0)/tween.ms);
+        p = tween.from + (tween.to-tween.from)*easeInOut(k);
+        if(k>=1) tween = null;
+        apply();
+      }else if(playing && !scrubbing){
+        p += dir*dt/dur;
+        if(pingpong){                          // 往返型（裂谷张裂/列车运行）到端点反向，不跳变
+          if(p>=1){ p = 1; dir = -1; }
+          if(p<=0){ p = 0; dir = 1; }
+        }else if(p>=1) p -= 1;                 // 其余循环播放（与原 CSS infinite 一致）
+        apply();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
 </script>
 </body>
 </html>
