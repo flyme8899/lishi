@@ -183,16 +183,73 @@ table.cmp tr:last-child td{border-bottom:none}
 .mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
 .mstat b{color:var(--accent);font-size:17px}
 .mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+
+/* ===== 统一版面对齐 main 地理七上：纸面/白卡/墨色/地理绿 ===== */
+:root{--paper:#F6F1E7;--paper2:#FFFDF8;--ink:#2B2620;--dim:#6F6557;--line:#E3D9C8;
+--accent:#2E7D5B;--accent2:#A9793F;--shadow:0 10px 30px rgba(60,45,20,.10)}
+body{background:#EFE7D6}
+.stage{background:var(--paper);background-image:radial-gradient(rgba(60,45,20,.055) 1px,transparent 1.15px);background-size:22px 22px}
+.uni-crumb{height:44px;display:flex;align-items:center;gap:18px;padding:0 26px;border-bottom:1px solid var(--line);
+background:rgba(246,241,231,.92);font-size:13px;color:var(--dim);position:relative;z-index:5}
+.uni-crumb .uc-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:44px}
+.uni-crumb .uc-brand i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.uni-crumb nav{display:flex;gap:8px;align-items:center}
+.uni-crumb a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;height:44px}
+.uni-crumb a:hover{color:var(--accent)} .uni-crumb b{color:var(--accent)}
+/* 导航栏字体大小排列对齐 main（科学七下同值） */
+header.nav{height:78px;padding:0 26px;gap:14px;background:rgba(255,253,248,.92)}
+.brand{flex:0 1 auto;gap:11px}
+.seal{width:42px;height:42px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,#35936B,#1E5B41)}
+.brand h1{font-size:17.3px;letter-spacing:1.6px}
+.brand span.sub{font-size:11.3px;letter-spacing:1.2px}
+nav.tabs{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;padding:4px 2px;
+-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font-size:16.2px;padding:9px 16px;min-height:44px;flex:none}
+.pager{font-size:13px}.pager button{width:44px;height:44px;border-radius:999px;background:#FFFDF8}
+main.pages{height:calc(900px - 44px - 78px)}
+.card,.node,.qz,.q,.goal,.diagram,.spotpanel,.mitem{border-radius:18px;background:#FFFDF8}
+figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
+.spot{width:44px;height:44px}
+.q>button{min-height:44px}.quiz .opts button{min-height:44px;border-radius:999px}
+.animgrid{display:grid;grid-template-columns:1.55fr .75fr;gap:20px;flex:1;min-height:0}
+.animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+padding:16px;display:flex;flex-direction:column;min-height:0}
+.animstage svg{width:100%;flex:1;min-height:0}
+.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
+.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
+.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.remember b{color:var(--accent2)}
+.think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+body.anim-paused .animstage *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 手机单列：舞台上讲解下，不缩放整页 */
+@media (max-width:768px){
+ #app{position:static;display:block;overflow:visible}
+ .stage{position:static;width:100%;height:auto;transform:none!important;box-shadow:none}
+ header.nav{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 14px}
+ .brand h1{font-size:15px;letter-spacing:.5px} nav.tabs button{font-size:14px;padding:8px 13px}
+ main.pages{height:auto}.page{position:static;display:none;padding:18px 16px 26px}
+ .page.on{display:flex}.hero,.grid2,.grid2.rev,.animgrid,.hotwrap,.sumgrid,.matchwrap{grid-template-columns:1fr}
+ .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
+ .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
+ .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+}
 </style>
 </head>
 <body>
 <div id="app"><div class="stage">
+  <div class="uni-crumb"><a class="uc-brand" href="../"><i></i>初中三年</a><nav><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>第十章</b></nav></div>
   <header class="nav">
     <div class="brand"><span class="seal">西</span>
       <div><h1>第十章 西半球的国家</h1><span class="sub">人教版 · 七年级下册 · 章课件</span></div>
     </div>
-    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">章首页</button><button>美国·自然</button><button>美国·农业</button><button>美国·农业带图</button><button>美国·工业人口</button><button>巴西·自然</button><button>巴西·经济城市</button><button>巴西·雨林</button><button>国家配对</button><button>检测</button></nav>
-    <div class="pager"><span class="pn" id="pn">1 / 10</span>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">章首页</button><button>美国·自然</button><button>美国·农业</button><button>美国·农业带图</button><button>美国·工业人口</button><button>巴西·自然</button><button>巴西·经济城市</button><button>巴西·雨林</button><button>美国：40°</button><button>巴西：亚马孙</button><button>国家配对</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 12</span>
       <button id="prev">‹</button><button id="next">›</button></div>
   </header>
   <main class="pages"><section class="page on">
@@ -244,7 +301,241 @@ table.cmp tr:last-child td{border-bottom:none}
   <text x="0" y="188" font-size="13" fill="#8E3220" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">乳畜带靠市场，玉米带</text>
   <text x="0" y="206" font-size="13" fill="#8E3220" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">靠土壤气候</text>
 </g>
-</svg><button class="spot on" style="left:66.7%;top:38.9%" data-i="0" aria-label="乳畜带">1</button><button class="spot" style="left:55.6%;top:44.4%" data-i="1" aria-label="玉米带">2</button><button class="spot" style="left:32.2%;top:46.3%" data-i="2" aria-label="小麦区">3</button><button class="spot" style="left:60.0%;top:59.3%" data-i="3" aria-label="棉花带">4</button><button class="spot" style="left:26.7%;top:55.6%" data-i="4" aria-label="西部灌溉农业区">5</button></div></div><aside class="spotpanel"><div class="sptip">点击图中编号，或从下面挑一条看</div><ul class="splist"><li><i>1</i>乳畜带</li><li><i>2</i>玉米带</li><li><i>3</i>小麦区</li><li><i>4</i>棉花带</li><li><i>5</i>西部灌溉农业区</li></ul><div class="spt show" data-i="0"><h4>乳畜带</h4><p>东北部靠近五大湖与东北部城市群，气候冷湿宜牧草，鲜奶与乳制品就近供应大城市。</p></div><div class="spt" data-i="1"><h4>玉米带</h4><p>中北部平原，土壤肥沃、夏季暖湿，玉米与大豆轮作，是世界最大玉米产区。</p></div><div class="spt" data-i="2"><h4>小麦区</h4><p>中西部平原，地势平坦、机械化程度高，分冬小麦与春小麦两区。</p></div><div class="spt" data-i="3"><h4>棉花带</h4><p>南部热量充足，历史上是棉花集中区，现部分改种大豆、花生与牧草。</p></div><div class="spt" data-i="4"><h4>西部灌溉农业区</h4><p>西部高原山地干旱，靠河流与地下水灌溉，形成棉花、水果、蔬菜的专业化产区。</p></div></aside></div><div class="note" style="margin-top:14px"><b>形成逻辑：</b>自然条件（气候、土壤）× 市场距离 × 交通与科技 → 一地一业、规模经营。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>美国（三）：三大工业区、移民社会与城市</h2><span class="tag">最发达经济体</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>东北部工业区</h3><p>钢铁、汽车、机械、化工，依托煤铁资源与五大湖航运，城市群连绵。</p></div><div class="card"><h3>南部新兴工业区</h3><p>石油、航天、电子，阳光地带吸引人口与投资（休斯敦、亚特兰大）。</p></div><div class="card"><h3>西部高新技术区</h3><p>硅谷为代表，依托高校、风投与创新环境（洛杉矶、西雅图）。</p></div><div class="card"><h3>移民与问题</h3><p>原住民为印第安人，欧、非、亚移民陆续到来，文化多元；人均资源消耗高、制造业外迁形成“铁锈地带”。</p></div></div><div class="note"><b>结构转型：</b>由制造业主导转向服务与高技术主导，传统工业城市面临就业与更新压力。</div><div class="qlist"><div class="q"><button>美国中部为什么多龙卷风？</button><div class="a">南北纵贯的大平原缺少东西向地形屏障，北方冷空气与墨西哥湾暖湿气流频繁交汇，形成强对流。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>农业带</th><th>分布</th><th>主要条件</th></tr><tr><td>乳畜带</td><td>东北部、五大湖</td><td>市场近、饲料足</td></tr><tr><td>玉米带</td><td>中西部</td><td>土壤肥沃、雨热同期</td></tr><tr><td>小麦区</td><td>中部平原</td><td>地势平坦、机械化</td></tr><tr><td>棉花带</td><td>南部</td><td>热量充足、灌溉改善</td></tr></table><div class="mnemonic" style="margin-top:0">规律：<b>自然条件定类型，市场与交通定规模</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>巴西（一）：一平原一高原，一条大河</h2><span class="tag">南美最大国家</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置与面积</h3><p>南美洲面积最大的国家，赤道穿过北部、南回归线穿过南部，热带为主。</p></div><div class="card"><h3>亚马孙平原</h3><p>世界最大平原，地势低平，热带雨林广布。</p></div><div class="card"><h3>巴西高原</h3><p>世界最大高原，海拔多在 500—1 000 m，热带草原气候为主。</p></div><div class="card"><h3>亚马孙河</h3><p>世界流量最大、流域面积最广的河流，水量稳定、支流众多，河口呈喇叭状。</p></div></div><div class="note"><b>因果链：</b>赤道低气压带 + 北、西、南三面高、向东开口的地形 → 大西洋水汽深入 → 降水丰沛 → 流量世界第一。</div><div class="qlist"><div class="q"><button>为什么亚马孙河水量世界第一？</button><div class="a">流域内全年高温多雨，降水丰沛，支流众多，汇水面积约占南美洲的 40%。</div></div></div></div><figure><div class="frame"><img src="assets/amazon.jpg" alt="亚马孙河与雨林：河宽水稳，两岸是地球最大的热带雨林。"></div><figcaption>亚马孙河与雨林：河宽水稳，两岸是地球最大的热带雨林。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>巴西（二）：咖啡、铁矿与沿海城市带</h2><span class="tag">南美最大经济体</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>农业</h3><p>咖啡、甘蔗、柑橘产量居世界前列；大豆与牛肉出口量大，热带经济作物是重要外汇来源。</p></div><div class="card"><h3>工业与矿产</h3><p>铁矿储量丰富、品位高；钢铁、汽车、飞机制造较发达，伊泰普水电站世界著名。</p></div><div class="card"><h3>人口与城市</h3><p>约 2 亿人，集中在东南沿海（圣保罗、里约热内卢），气候适宜、港口便利、开发早。</p></div><div class="card"><h3>迁都</h3><p>1960 年迁都巴西利亚，带动内陆开发、分散沿海过度集中。</p></div></div><div class="note"><b>发展悖论：</b>资源丰富却贫富差距大，城市化过快带来“城市病”，雨林开发与保护长期拉扯。</div><div class="qlist"><div class="q"><button>巴西为什么把首都从里约迁到巴西利亚？</button><div class="a">带动内陆开发、分散沿海人口与产业、加强国家对内陆的管理。</div></div></div></div><figure><div class="frame"><img src="assets/coffee.jpg" alt="咖啡园：巴西是全球最大的咖啡生产国与出口国。"></div><figcaption>咖啡园：巴西是全球最大的咖啡生产国与出口国。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>巴西（三）：雨林的两难</h2><span class="tag">开发与保护</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>生态功能</h3><p>固碳释氧、涵养水源、调节气候、维护生物多样性，被称为“地球之肺”。</p></div><div class="card"><h3>开发压力</h3><p>修路、开矿、垦荒、放牧导致森林锐减，火点与退化面积扩大。</p></div><div class="card"><h3>后果</h3><p>水土流失、生物栖息地破碎、碳排放增加，影响全球气候。</p></div><div class="card"><h3>保护措施</h3><p>设立保护区与原住民领地、卫星监测、打击非法采伐、发展可持续林业与生态旅游。</p></div></div><div class="note"><b>价值判断：</b>雨林是“全球公共品”，其价值远超一时一地的开发收益，保护需要国际协作与当地生计替代方案。</div><div class="qlist"><div class="q"><button>雨林破坏会对全球产生什么影响？</button><div class="a">减少固碳、加剧温室效应，改变区域水循环，并造成生物多样性不可逆损失。</div></div></div></div><figure><div class="frame"><img src="assets/forest_loss.jpg" alt="雨林退化遥感影像：道路与开垦带呈“鱼骨状”推进。"></div><figcaption>雨林退化遥感影像：道路与开垦带呈“鱼骨状”推进。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>配对练习：六个对象与它们的地理意义</h2><span class="tag">点选配对</span></div><div class="matchbox"><div class="matchwrap" data-n="6"><div class="mcol"><div class="mhead">对象</div><button class="mitem" data-k="0">美国</button><button class="mitem" data-k="1">巴西</button><button class="mitem" data-k="2">亚马孙雨林</button><button class="mitem" data-k="3">巴西利亚</button><button class="mitem" data-k="4">美国玉米带</button><button class="mitem" data-k="5">美国乳畜带</button></div><div class="mcol"><div class="mhead">地理意义</div><button class="mitem" data-k="2">固碳释氧、维护生物多样性，“地球之肺”</button><button class="mitem" data-k="4">土壤肥沃、夏季暖湿，玉米与大豆轮作</button><button class="mitem" data-k="0">平原广阔、市场广大，靠机械化与科技创新</button><button class="mitem" data-k="5">靠近东北部城市市场，鲜奶就近供应</button><button class="mitem" data-k="3">1960 年迁都内陆，带动中西部开发</button><button class="mitem" data-k="1">水热充足、雨林与矿产丰富，靠资源与出口</button></div></div><div class="mstat"><span>已配对 <b>0</b> / 6</span><i>点左边一项，再点右边对应项</i></div></div><div class="note" style="margin-top:14px">对比：<b>美国靠“平原 + 市场”，巴西靠“水热 + 资源”</b>；一个要转型，一个要守林。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 美国地形自西向东依次是（ ）</p><div class="opts"><button data-k="1">高山—平原—低山</button><button data-k="0">平原—高原—山地</button><button data-k="0">低山—平原—高山</button></div><div class="exp">落基山、大平原、阿巴拉契亚山。</div></div><div class="qz"><p>2. 美国中部平原多龙卷风，主要因为（ ）</p><div class="opts"><button data-k="0">海拔太高</button><button data-k="1">南北贯通，冷暖气流易交汇</button><button data-k="0">距海太远</button></div><div class="exp">缺少东西向屏障。</div></div><div class="qz"><p>3. 乳畜带分布在东北部的主要原因是（ ）</p><div class="opts"><button data-k="0">气候干旱</button><button data-k="1">靠近大城市市场</button><button data-k="0">矿产资源丰富</button></div><div class="exp">鲜奶不宜长途运输。</div></div><div class="qz"><p>4. 世界流量最大的河流是（ ）</p><div class="opts"><button data-k="0">尼罗河</button><button data-k="0">密西西比河</button><button data-k="1">亚马孙河</button></div><div class="exp">流域面积最广、降水丰沛。</div></div><div class="qz"><p>5. 巴西地形的主要构成是（ ）</p><div class="opts"><button data-k="1">亚马孙平原与巴西高原</button><button data-k="0">巴西高原与安第斯山</button><button data-k="0">拉普拉塔平原与巴塔哥尼亚高原</button></div><div class="exp">北部平原、南部高原。</div></div><div class="qz"><p>6. 巴西迁都巴西利亚的主要目的是（ ）</p><div class="opts"><button data-k="0">靠近铁矿</button><button data-k="1">带动内陆开发</button><button data-k="0">气候更湿润</button></div><div class="exp">分散沿海集中，开发内陆。</div></div><div class="qz"><p>7. 亚马孙热带雨林的主要生态功能是（ ）</p><div class="opts"><button data-k="1">调节气候、维护生物多样性</button><button data-k="0">提供大量耕地</button><button data-k="0">阻挡寒潮南下</button></div><div class="exp">被称为“地球之肺”。</div></div></div><div class="mnemonic" style="margin-top:16px">两国对比：<b>美国靠平原、市场与创新，巴西靠水、林与矿产</b>；一个要转型，一个要守林。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</svg><button class="spot on" style="left:66.7%;top:38.9%" data-i="0" aria-label="乳畜带">1</button><button class="spot" style="left:55.6%;top:44.4%" data-i="1" aria-label="玉米带">2</button><button class="spot" style="left:32.2%;top:46.3%" data-i="2" aria-label="小麦区">3</button><button class="spot" style="left:60.0%;top:59.3%" data-i="3" aria-label="棉花带">4</button><button class="spot" style="left:26.7%;top:55.6%" data-i="4" aria-label="西部灌溉农业区">5</button></div></div><aside class="spotpanel"><div class="sptip">点击图中编号，或从下面挑一条看</div><ul class="splist"><li><i>1</i>乳畜带</li><li><i>2</i>玉米带</li><li><i>3</i>小麦区</li><li><i>4</i>棉花带</li><li><i>5</i>西部灌溉农业区</li></ul><div class="spt show" data-i="0"><h4>乳畜带</h4><p>东北部靠近五大湖与东北部城市群，气候冷湿宜牧草，鲜奶与乳制品就近供应大城市。</p></div><div class="spt" data-i="1"><h4>玉米带</h4><p>中北部平原，土壤肥沃、夏季暖湿，玉米与大豆轮作，是世界最大玉米产区。</p></div><div class="spt" data-i="2"><h4>小麦区</h4><p>中西部平原，地势平坦、机械化程度高，分冬小麦与春小麦两区。</p></div><div class="spt" data-i="3"><h4>棉花带</h4><p>南部热量充足，历史上是棉花集中区，现部分改种大豆、花生与牧草。</p></div><div class="spt" data-i="4"><h4>西部灌溉农业区</h4><p>西部高原山地干旱，靠河流与地下水灌溉，形成棉花、水果、蔬菜的专业化产区。</p></div></aside></div><div class="note" style="margin-top:14px"><b>形成逻辑：</b>自然条件（气候、土壤）× 市场距离 × 交通与科技 → 一地一业、规模经营。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>美国（三）：三大工业区、移民社会与城市</h2><span class="tag">最发达经济体</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>东北部工业区</h3><p>钢铁、汽车、机械、化工，依托煤铁资源与五大湖航运，城市群连绵。</p></div><div class="card"><h3>南部新兴工业区</h3><p>石油、航天、电子，阳光地带吸引人口与投资（休斯敦、亚特兰大）。</p></div><div class="card"><h3>西部高新技术区</h3><p>硅谷为代表，依托高校、风投与创新环境（洛杉矶、西雅图）。</p></div><div class="card"><h3>移民与问题</h3><p>原住民为印第安人，欧、非、亚移民陆续到来，文化多元；人均资源消耗高、制造业外迁形成“铁锈地带”。</p></div></div><div class="note"><b>结构转型：</b>由制造业主导转向服务与高技术主导，传统工业城市面临就业与更新压力。</div><div class="qlist"><div class="q"><button>美国中部为什么多龙卷风？</button><div class="a">南北纵贯的大平原缺少东西向地形屏障，北方冷空气与墨西哥湾暖湿气流频繁交汇，形成强对流。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>农业带</th><th>分布</th><th>主要条件</th></tr><tr><td>乳畜带</td><td>东北部、五大湖</td><td>市场近、饲料足</td></tr><tr><td>玉米带</td><td>中西部</td><td>土壤肥沃、雨热同期</td></tr><tr><td>小麦区</td><td>中部平原</td><td>地势平坦、机械化</td></tr><tr><td>棉花带</td><td>南部</td><td>热量充足、灌溉改善</td></tr></table><div class="mnemonic" style="margin-top:0">规律：<b>自然条件定类型，市场与交通定规模</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>巴西（一）：一平原一高原，一条大河</h2><span class="tag">南美最大国家</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置与面积</h3><p>南美洲面积最大的国家，赤道穿过北部、南回归线穿过南部，热带为主。</p></div><div class="card"><h3>亚马孙平原</h3><p>世界最大平原，地势低平，热带雨林广布。</p></div><div class="card"><h3>巴西高原</h3><p>世界最大高原，海拔多在 500—1 000 m，热带草原气候为主。</p></div><div class="card"><h3>亚马孙河</h3><p>世界流量最大、流域面积最广的河流，水量稳定、支流众多，河口呈喇叭状。</p></div></div><div class="note"><b>因果链：</b>赤道低气压带 + 北、西、南三面高、向东开口的地形 → 大西洋水汽深入 → 降水丰沛 → 流量世界第一。</div><div class="qlist"><div class="q"><button>为什么亚马孙河水量世界第一？</button><div class="a">流域内全年高温多雨，降水丰沛，支流众多，汇水面积约占南美洲的 40%。</div></div></div></div><figure><div class="frame"><img src="assets/amazon.jpg" alt="亚马孙河与雨林：河宽水稳，两岸是地球最大的热带雨林。"></div><figcaption>亚马孙河与雨林：河宽水稳，两岸是地球最大的热带雨林。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>巴西（二）：咖啡、铁矿与沿海城市带</h2><span class="tag">南美最大经济体</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>农业</h3><p>咖啡、甘蔗、柑橘产量居世界前列；大豆与牛肉出口量大，热带经济作物是重要外汇来源。</p></div><div class="card"><h3>工业与矿产</h3><p>铁矿储量丰富、品位高；钢铁、汽车、飞机制造较发达，伊泰普水电站世界著名。</p></div><div class="card"><h3>人口与城市</h3><p>约 2 亿人，集中在东南沿海（圣保罗、里约热内卢），气候适宜、港口便利、开发早。</p></div><div class="card"><h3>迁都</h3><p>1960 年迁都巴西利亚，带动内陆开发、分散沿海过度集中。</p></div></div><div class="note"><b>发展悖论：</b>资源丰富却贫富差距大，城市化过快带来“城市病”，雨林开发与保护长期拉扯。</div><div class="qlist"><div class="q"><button>巴西为什么把首都从里约迁到巴西利亚？</button><div class="a">带动内陆开发、分散沿海人口与产业、加强国家对内陆的管理。</div></div></div></div><figure><div class="frame"><img src="assets/coffee.jpg" alt="咖啡园：巴西是全球最大的咖啡生产国与出口国。"></div><figcaption>咖啡园：巴西是全球最大的咖啡生产国与出口国。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>巴西（三）：雨林的两难</h2><span class="tag">开发与保护</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>生态功能</h3><p>固碳释氧、涵养水源、调节气候、维护生物多样性，被称为“地球之肺”。</p></div><div class="card"><h3>开发压力</h3><p>修路、开矿、垦荒、放牧导致森林锐减，火点与退化面积扩大。</p></div><div class="card"><h3>后果</h3><p>水土流失、生物栖息地破碎、碳排放增加，影响全球气候。</p></div><div class="card"><h3>保护措施</h3><p>设立保护区与原住民领地、卫星监测、打击非法采伐、发展可持续林业与生态旅游。</p></div></div><div class="note"><b>价值判断：</b>雨林是“全球公共品”，其价值远超一时一地的开发收益，保护需要国际协作与当地生计替代方案。</div><div class="qlist"><div class="q"><button>雨林破坏会对全球产生什么影响？</button><div class="a">减少固碳、加剧温室效应，改变区域水循环，并造成生物多样性不可逆损失。</div></div></div></div><figure><div class="frame"><img src="assets/forest_loss.jpg" alt="雨林退化遥感影像：道路与开垦带呈“鱼骨状”推进。"></div><figcaption>雨林退化遥感影像：道路与开垦带呈“鱼骨状”推进。</figcaption></figure></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>美国：40°N 剖面与农业带</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-usa"><style>
+.gc-wrap{width:100%;max-width:800px;margin:0 auto}
+.gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
+.gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.1s linear infinite}
+@keyframes gc-dash{to{stroke-dashoffset:-28}}
+.gc-fall{animation:gc-fall 1.9s ease-in infinite}
+@keyframes gc-fall{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+.gc-rise{animation:gc-rise 2.6s ease-out infinite}
+@keyframes gc-rise{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.gc-pulse{transform-box:fill-box;transform-origin:center;animation:gc-pulse 2.6s ease-in-out infinite}
+@keyframes gc-pulse{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.09);opacity:1}}
+.gc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gc-sway 3.2s ease-in-out infinite}
+@keyframes gc-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.gc-drift{animation:gc-drift 6s ease-in-out infinite alternate}
+@keyframes gc-drift{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
+.gc-spin{transform-box:fill-box;transform-origin:center;animation:gc-spin 16s linear infinite}
+@keyframes gc-spin{to{transform:rotate(360deg)}}
+.gc-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:gc-flicker 1s ease-in-out infinite alternate}
+@keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
+.gc-wave{animation:gc-wave 3.4s ease-in-out infinite alternate}
+@keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){
+  .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
+    animation:none!important;transition:none!important}
+}
+</style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美国沿北纬40度地形剖面与农业带示意">
+<defs>
+  <linearGradient id="gc-usa-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#DCEEF7"/><stop offset="1" stop-color="#F7F3E3"/>
+  </linearGradient>
+  <linearGradient id="gc-usa-land" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9A46A"/><stop offset=".55" stop-color="#A8B97E"/>
+    <stop offset="1" stop-color="#7E9B5E"/>
+  </linearGradient>
+  <linearGradient id="gc-usa-sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#7FB3D5"/><stop offset="1" stop-color="#2F5D7C"/>
+  </linearGradient>
+  <marker id="gc-usa-ar" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 z" fill="#2F7C8C"/></marker>
+  <clipPath id="gc-usa-clip">
+    <path d="M92,352 L214,342 L336,348 L472,338 L578,334 L638,348 L700,382
+             L692,424 L648,448 L612,436 L596,462 L574,440 L470,462 L318,460
+             L186,452 L104,424 L88,386 Z"/>
+  </clipPath>
+</defs>
+<rect width="800" height="500" fill="url(#gc-usa-sky)"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#33424E">上：沿 40°N 地形剖面（西 → 东，高度夸大示意）</text>
+<circle cx="742" cy="52" r="22" fill="#F6C453" class="gc-pulse"/>
+<!-- 海洋 -->
+<path d="M0,252 L92,252 L92,306 L0,306 Z" fill="url(#gc-usa-sea)"/>
+<path d="M716,252 L800,252 L800,306 L716,306 Z" fill="url(#gc-usa-sea)"/>
+<text x="44" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">太平洋</text>
+<text x="758" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">大西洋</text>
+<!-- 剖面：海岸山脉-中央谷地-内华达-大盆地-落基-大平原-中央平原-阿巴拉契亚-沿海平原 -->
+<path d="M92,252 L116,196 L136,182 L156,232 L176,240 L202,150 L222,128 L244,196
+         L292,204 L322,196 L352,112 L376,92 L402,168 L446,206 L516,230 L566,240
+         L606,238 L640,196 L664,178 L690,226 L716,246 L716,306 L92,306 Z"
+      fill="url(#gc-usa-land)" stroke="#7A6A45" stroke-width="2"/>
+<path d="M210,140 L222,128 L236,146 L226,152 L218,144 L212,152 Z" fill="#FFFFFF"/>
+<path d="M362,104 L376,92 L392,110 L380,116 L372,106 L364,116 Z" fill="#FFFFFF"/>
+<!-- 密西西比河 -->
+<path d="M586,238 C582,258 590,278 584,300" fill="none" stroke="#2F7C8C" stroke-width="4" stroke-linecap="round"/>
+<text x="596" y="282" font-size="13" fill="#2F5D7C">密西西比河</text>
+<!-- 标注 -->
+<g font-size="14" fill="#33424E" text-anchor="middle">
+  <text x="128" y="168" font-weight="700">海岸山脉</text>
+  <text x="216" y="112" font-weight="700">内华达山脉</text>
+  <text x="272" y="188">大盆地</text>
+  <text x="376" y="76" font-weight="700">落基山脉</text>
+  <text x="478" y="196" font-weight="700">大平原</text>
+  <text x="560" y="218">中央平原</text>
+  <text x="652" y="162" font-weight="700">阿巴拉契亚山脉</text>
+  <text x="652" y="182" font-size="12.5" fill="#6C6558">低缓</text>
+  <text x="376" y="52" font-size="13" fill="#8A6329">西部高山（科迪勒拉山系）</text>
+  <text x="516" y="150" font-size="13" fill="#4A6B3A">中部平原广阔</text>
+</g>
+<!-- 太平洋湿润气流与降雨 -->
+<path d="M26,150 C70,132 104,140 132,168" fill="none" stroke="#2F7C8C" stroke-width="3.5"
+      class="gc-flow" marker-end="url(#gc-usa-ar)"/>
+<text x="30" y="128" font-size="13" fill="#2F5D7C">太平洋湿润气流</text>
+<g stroke="#4A90C4" stroke-width="3" stroke-linecap="round">
+  <line x1="118" y1="196" x2="112" y2="212" class="gc-fall"/>
+  <line x1="140" y1="196" x2="134" y2="212" class="gc-fall" style="animation-delay:-.6s"/>
+  <line x1="640" y1="196" x2="634" y2="212" class="gc-fall" style="animation-delay:-1.1s"/>
+  <line x1="664" y1="196" x2="658" y2="212" class="gc-fall" style="animation-delay:-.3s"/>
+</g>
+<line x1="92" y1="252" x2="716" y2="252" stroke="#8A97A3" stroke-dasharray="5 5"/>
+<text x="404" y="326" text-anchor="middle" font-size="13" fill="#6C6558">地势：西高、东低，中部低平——呈南北纵列的三大地形区</text>
+<!-- 下：农业带示意 -->
+<text x="28" y="352" font-size="0" fill="none">.</text>
+<g clip-path="url(#gc-usa-clip)">
+  <rect x="80" y="330" width="180" height="140" fill="#D9B380"/>
+  <rect x="260" y="330" width="150" height="140" fill="#EFD27A"/>
+  <rect x="410" y="330" width="150" height="140" fill="#8FBC6B"/>
+  <rect x="560" y="330" width="150" height="72" fill="#8FC1D9"/>
+  <rect x="410" y="424" width="300" height="46" fill="#E8A0A8"/>
+  <rect x="80" y="424" width="330" height="46" fill="#C9A46A"/>
+</g>
+<path d="M92,352 L214,342 L336,348 L472,338 L578,334 L638,348 L700,382
+         L692,424 L648,448 L612,436 L596,462 L574,440 L470,462 L318,460
+         L186,452 L104,424 L88,386 Z"
+      fill="none" stroke="#7A6A45" stroke-width="2"/>
+<line x1="84" y1="384" x2="706" y2="384" stroke="#B4472F" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="712" y="388" font-size="13" fill="#B4472F" font-weight="700">40°N</text>
+<g font-size="15" font-weight="700" text-anchor="middle" fill="#33424E">
+  <text x="172" y="392">畜牧和灌溉</text><text x="172" y="412">农业区</text>
+  <text x="172" y="432" font-size="12" font-weight="400" fill="#6B5636">西部干旱</text>
+  <text x="335" y="396">小麦区</text>
+  <text x="335" y="416" font-size="12" font-weight="400" fill="#7A6420">大平原</text>
+  <text x="485" y="396">玉米带</text>
+  <text x="485" y="416" font-size="12" font-weight="400" fill="#33512A">中央平原</text>
+  <text x="632" y="372">乳畜带</text>
+  <text x="632" y="390" font-size="12" font-weight="400" fill="#2F5D7C">东北部·五大湖</text>
+  <text x="540" y="450">棉花带（南部）</text>
+</g>
+<g class="gc-sway" stroke="#4A7C3A" stroke-width="3" stroke-linecap="round">
+  <path d="M470,432 L470,448 M462,438 L470,432 L478,438" fill="none"/>
+</g>
+<text x="28" y="488" font-size="14" fill="#33424E">下：农业带分布示意（与剖面上下对应大致经度）——因地制宜，地区专业化</text>
+</svg></div><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>沿40°N自西向东：太平洋—海岸山脉—内华达山脉—大盆地—落基山脉—大平原—中央平原—阿巴拉契亚山脉—大西洋，地势西高东低、中部低平。农业带与地形、气候对应：西部干旱为畜牧和灌溉农业区，大平原为小麦区，中央平原为玉米带，东北部及五大湖沿岸为乳畜带，南部为棉花带。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>为什么玉米带在中央平原、乳畜带在东北部？想一想地形、气候与市场（城市人口）各起了什么作用。</p></div><div class="remember"><b>记一记</b><p>西高东低中平原；西牧中麦玉米，东北乳畜南棉花——因地制宜、地区专业化。</p></div></aside></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>巴西：亚马孙雨林的碳循环</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-bra"><style>
+.gc-wrap{width:100%;max-width:800px;margin:0 auto}
+.gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
+.gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.1s linear infinite}
+@keyframes gc-dash{to{stroke-dashoffset:-28}}
+.gc-fall{animation:gc-fall 1.9s ease-in infinite}
+@keyframes gc-fall{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+.gc-rise{animation:gc-rise 2.6s ease-out infinite}
+@keyframes gc-rise{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.gc-pulse{transform-box:fill-box;transform-origin:center;animation:gc-pulse 2.6s ease-in-out infinite}
+@keyframes gc-pulse{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.09);opacity:1}}
+.gc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gc-sway 3.2s ease-in-out infinite}
+@keyframes gc-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.gc-drift{animation:gc-drift 6s ease-in-out infinite alternate}
+@keyframes gc-drift{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
+.gc-spin{transform-box:fill-box;transform-origin:center;animation:gc-spin 16s linear infinite}
+@keyframes gc-spin{to{transform:rotate(360deg)}}
+.gc-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:gc-flicker 1s ease-in-out infinite alternate}
+@keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
+.gc-wave{animation:gc-wave 3.4s ease-in-out infinite alternate}
+@keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){
+  .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
+    animation:none!important;transition:none!important}
+}
+</style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="亚马孙热带雨林碳循环与破坏的影响示意">
+<defs>
+  <linearGradient id="gc-bra-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#D6EDF7"/><stop offset="1" stop-color="#FFF6DE"/>
+  </linearGradient>
+  <linearGradient id="gc-bra-canopy" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4E9B47"/><stop offset="1" stop-color="#256B33"/>
+  </linearGradient>
+  <linearGradient id="gc-bra-river" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#7FB3D5"/>
+  </linearGradient>
+  <marker id="gc-bra-ar" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 z" fill="#1E7A5A"/></marker>
+  <marker id="gc-bra-arr" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 z" fill="#B4472F"/></marker>
+</defs>
+<rect width="800" height="500" fill="url(#gc-bra-sky)"/>
+<circle cx="70" cy="58" r="26" fill="#F6C453" class="gc-pulse"/>
+<g class="gc-drift" fill="#FFFFFF" opacity=".95">
+  <ellipse cx="300" cy="64" rx="66" ry="22"/><ellipse cx="348" cy="52" rx="46" ry="20"/>
+</g>
+<text x="250" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1E5B33">完整雨林：碳汇</text>
+<text x="640" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#8E3220">砍伐焚烧后：碳源</text>
+<line x1="508" y1="48" x2="508" y2="408" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 7"/>
+<!-- 左：雨林 -->
+<g>
+  <rect x="96" y="300" width="16" height="104" fill="#6B4A2A"/>
+  <rect x="226" y="286" width="18" height="118" fill="#5A3A1E"/>
+  <rect x="356" y="302" width="15" height="102" fill="#6B4A2A"/>
+  <g fill="url(#gc-bra-canopy)">
+    <circle cx="104" cy="262" r="66"/><circle cx="190" cy="226" r="76"/>
+    <circle cx="282" cy="252" r="72"/><circle cx="376" cy="268" r="60"/>
+    <circle cx="238" cy="196" r="58"/><circle cx="140" cy="200" r="50"/>
+  </g>
+  <g fill="#6FBF5E" opacity=".8">
+    <circle cx="168" cy="208" r="26"/><circle cx="292" cy="224" r="24"/>
+    <circle cx="104" cy="244" r="20"/><circle cx="372" cy="250" r="20"/>
+  </g>
+</g>
+<rect x="0" y="400" width="508" height="34" fill="#4A3A22"/>
+<text x="250" y="422" text-anchor="middle" font-size="14" fill="#F3E9CF">碳库：树木 + 土壤中储存大量碳</text>
+<path d="M0,446 C120,432 240,458 360,446 C430,440 478,448 508,444 L508,470 L0,470 Z"
+      fill="url(#gc-bra-river)" class="gc-wave"/>
+<text x="150" y="462" font-size="14" font-weight="700" fill="#FFFFFF">亚马孙河</text>
+<!-- CO2 吸收 / O2 释放 / 蒸腾降雨 -->
+<path d="M96,120 C96,158 100,182 112,206" fill="none" stroke="#1E7A5A" stroke-width="4"
+      class="gc-flow" marker-end="url(#gc-bra-ar)"/>
+<text x="52" y="108" font-size="15" font-weight="700" fill="#1E7A5A">CO₂</text>
+<text x="40" y="152" font-size="13" fill="#1E7A5A">光合作用</text>
+<text x="40" y="170" font-size="13" fill="#1E7A5A">吸收</text>
+<path d="M404,206 C416,172 420,146 418,118" fill="none" stroke="#2F7C8C" stroke-width="4"
+      class="gc-flow" marker-end="url(#gc-bra-ar)"/>
+<text x="424" y="112" font-size="15" font-weight="700" fill="#2F7C8C">O₂ 释放</text>
+<path d="M262,150 C262,124 270,104 286,88" fill="none" stroke="#4A90C4" stroke-width="3.5"
+      class="gc-flow" marker-end="url(#gc-bra-ar)"/>
+<text x="196" y="96" font-size="13" fill="#2F5D7C">蒸腾水汽 ↑</text>
+<g stroke="#4A90C4" stroke-width="3" stroke-linecap="round">
+  <line x1="286" y1="92" x2="280" y2="108" class="gc-fall"/>
+  <line x1="316" y1="92" x2="310" y2="108" class="gc-fall" style="animation-delay:-.6s"/>
+  <line x1="346" y1="92" x2="340" y2="108" class="gc-fall" style="animation-delay:-1.2s"/>
+</g>
+<text x="356" y="104" font-size="13" fill="#2F5D7C">降雨回落</text>
+<g fill="#1E7A5A"><circle cx="96" cy="150" r="5" class="gc-fall"/>
+  <circle cx="404" cy="180" r="5" fill="#2F7C8C" class="gc-rise"/></g>
+<!-- 右：破坏 -->
+<rect x="508" y="400" width="292" height="70" fill="#B98A5A"/>
+<g fill="#8A6A42">
+  <path d="M556,400 L562,362 L578,362 L584,400 Z"/><path d="M648,400 L654,368 L668,368 L674,400 Z"/>
+  <path d="M728,400 L734,358 L750,358 L756,400 Z"/>
+</g>
+<text x="654" y="426" text-anchor="middle" font-size="14" fill="#4A3A22">树桩 · 牧场 · 耕地</text>
+<g class="gc-flicker">
+  <path d="M606,402 C590,368 606,344 618,316 C632,346 646,368 634,402 Z" fill="#E8762D"/>
+  <path d="M612,402 C604,380 614,364 620,348 C628,366 632,382 626,402 Z" fill="#F6C453"/>
+</g>
+<g fill="#9AA5AD" opacity=".8">
+  <circle cx="622" cy="286" r="16" class="gc-rise"/>
+  <circle cx="646" cy="252" r="20" class="gc-rise" style="animation-delay:-.9s"/>
+  <circle cx="676" cy="212" r="24" class="gc-rise" style="animation-delay:-1.7s"/>
+</g>
+<path d="M700,330 C706,282 712,232 714,182" fill="none" stroke="#B4472F" stroke-width="4"
+      class="gc-flow" marker-end="url(#gc-bra-arr)"/>
+<text x="690" y="162" font-size="15" font-weight="700" fill="#B4472F">CO₂ 大量释放</text>
+<text x="640" y="470" text-anchor="middle" font-size="13.5" fill="#8E3220">碳汇减弱 → 温室气体增多</text>
+<!-- 底部功能条 -->
+<rect x="0" y="470" width="800" height="30" fill="#1E5B33"/>
+<text x="400" y="490" text-anchor="middle" font-size="14.5" fill="#FFFFFF">
+  “地球之肺” · 调节全球气候 · 涵养水源 · 保护土壤 · 生物基因宝库</text>
+</svg></div><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>亚马孙热带雨林通过光合作用吸收二氧化碳、释放氧气，碳大量储存在树木和土壤中，同时蒸腾水汽、促进降雨，起到调节全球气候、涵养水源、保护土壤的作用，是生物基因宝库。砍伐和焚烧会把储存的碳以二氧化碳形式释放，碳汇减弱，加剧全球气候变暖。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>雨林既吸收二氧化碳（光合作用），也释放二氧化碳（呼吸、分解）。为什么保护完整雨林仍然有利于减缓气候变暖？</p></div><div class="remember"><b>记一记</b><p>吸碳储碳在林土，蒸腾降雨调气候；砍伐焚烧变碳源，保护开发要并重。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>配对练习：六个对象与它们的地理意义</h2><span class="tag">点选配对</span></div><div class="matchbox"><div class="matchwrap" data-n="6"><div class="mcol"><div class="mhead">对象</div><button class="mitem" data-k="0">美国</button><button class="mitem" data-k="1">巴西</button><button class="mitem" data-k="2">亚马孙雨林</button><button class="mitem" data-k="3">巴西利亚</button><button class="mitem" data-k="4">美国玉米带</button><button class="mitem" data-k="5">美国乳畜带</button></div><div class="mcol"><div class="mhead">地理意义</div><button class="mitem" data-k="2">固碳释氧、维护生物多样性，“地球之肺”</button><button class="mitem" data-k="4">土壤肥沃、夏季暖湿，玉米与大豆轮作</button><button class="mitem" data-k="0">平原广阔、市场广大，靠机械化与科技创新</button><button class="mitem" data-k="5">靠近东北部城市市场，鲜奶就近供应</button><button class="mitem" data-k="3">1960 年迁都内陆，带动中西部开发</button><button class="mitem" data-k="1">水热充足、雨林与矿产丰富，靠资源与出口</button></div></div><div class="mstat"><span>已配对 <b>0</b> / 6</span><i>点左边一项，再点右边对应项</i></div></div><div class="note" style="margin-top:14px">对比：<b>美国靠“平原 + 市场”，巴西靠“水热 + 资源”</b>；一个要转型，一个要守林。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 美国地形自西向东依次是（ ）</p><div class="opts"><button data-k="1">高山—平原—低山</button><button data-k="0">平原—高原—山地</button><button data-k="0">低山—平原—高山</button></div><div class="exp">落基山、大平原、阿巴拉契亚山。</div></div><div class="qz"><p>2. 美国中部平原多龙卷风，主要因为（ ）</p><div class="opts"><button data-k="0">海拔太高</button><button data-k="1">南北贯通，冷暖气流易交汇</button><button data-k="0">距海太远</button></div><div class="exp">缺少东西向屏障。</div></div><div class="qz"><p>3. 乳畜带分布在东北部的主要原因是（ ）</p><div class="opts"><button data-k="0">气候干旱</button><button data-k="1">靠近大城市市场</button><button data-k="0">矿产资源丰富</button></div><div class="exp">鲜奶不宜长途运输。</div></div><div class="qz"><p>4. 世界流量最大的河流是（ ）</p><div class="opts"><button data-k="0">尼罗河</button><button data-k="0">密西西比河</button><button data-k="1">亚马孙河</button></div><div class="exp">流域面积最广、降水丰沛。</div></div><div class="qz"><p>5. 巴西地形的主要构成是（ ）</p><div class="opts"><button data-k="1">亚马孙平原与巴西高原</button><button data-k="0">巴西高原与安第斯山</button><button data-k="0">拉普拉塔平原与巴塔哥尼亚高原</button></div><div class="exp">北部平原、南部高原。</div></div><div class="qz"><p>6. 巴西迁都巴西利亚的主要目的是（ ）</p><div class="opts"><button data-k="0">靠近铁矿</button><button data-k="1">带动内陆开发</button><button data-k="0">气候更湿润</button></div><div class="exp">分散沿海集中，开发内陆。</div></div><div class="qz"><p>7. 亚马孙热带雨林的主要生态功能是（ ）</p><div class="opts"><button data-k="1">调节气候、维护生物多样性</button><button data-k="0">提供大量耕地</button><button data-k="0">阻挡寒潮南下</button></div><div class="exp">被称为“地球之肺”。</div></div></div><div class="mnemonic" style="margin-top:16px">两国对比：<b>美国靠平原、市场与创新，巴西靠水、林与矿产</b>；一个要转型，一个要守林。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -254,6 +545,7 @@ table.cmp tr:last-child td{border-bottom:none}
   let cur = 0;
 
   function fit(){
+    if(window.innerWidth<=768){stage.style.transform='none';return;}
     const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
     const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
     stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
@@ -265,6 +557,7 @@ table.cmp tr:last-child td{border-bottom:none}
     i = Math.max(0, Math.min(pages.length-1, i));
     pages.forEach((p,k)=>p.classList.toggle('on', k===i));
     tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(tabs[i]) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
     cur = i;
     animate(i);
@@ -355,6 +648,8 @@ table.cmp tr:last-child td{border-bottom:none}
   const q = new URLSearchParams(location.search);
   go(q.has('p') ? +q.get('p') : 0);
 })();
+
+document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
 </script>
 </body>
 </html>

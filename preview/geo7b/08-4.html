@@ -183,16 +183,73 @@ table.cmp tr:last-child td{border-bottom:none}
 .mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
 .mstat b{color:var(--accent);font-size:17px}
 .mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+
+/* ===== 统一版面对齐 main 地理七上：纸面/白卡/墨色/地理绿 ===== */
+:root{--paper:#F6F1E7;--paper2:#FFFDF8;--ink:#2B2620;--dim:#6F6557;--line:#E3D9C8;
+--accent:#2E7D5B;--accent2:#A9793F;--shadow:0 10px 30px rgba(60,45,20,.10)}
+body{background:#EFE7D6}
+.stage{background:var(--paper);background-image:radial-gradient(rgba(60,45,20,.055) 1px,transparent 1.15px);background-size:22px 22px}
+.uni-crumb{height:44px;display:flex;align-items:center;gap:18px;padding:0 26px;border-bottom:1px solid var(--line);
+background:rgba(246,241,231,.92);font-size:13px;color:var(--dim);position:relative;z-index:5}
+.uni-crumb .uc-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:44px}
+.uni-crumb .uc-brand i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.uni-crumb nav{display:flex;gap:8px;align-items:center}
+.uni-crumb a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;height:44px}
+.uni-crumb a:hover{color:var(--accent)} .uni-crumb b{color:var(--accent)}
+/* 导航栏字体大小排列对齐 main（科学七下同值） */
+header.nav{height:78px;padding:0 26px;gap:14px;background:rgba(255,253,248,.92)}
+.brand{flex:0 1 auto;gap:11px}
+.seal{width:42px;height:42px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,#35936B,#1E5B41)}
+.brand h1{font-size:17.3px;letter-spacing:1.6px}
+.brand span.sub{font-size:11.3px;letter-spacing:1.2px}
+nav.tabs{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;padding:4px 2px;
+-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font-size:16.2px;padding:9px 16px;min-height:44px;flex:none}
+.pager{font-size:13px}.pager button{width:44px;height:44px;border-radius:999px;background:#FFFDF8}
+main.pages{height:calc(900px - 44px - 78px)}
+.card,.node,.qz,.q,.goal,.diagram,.spotpanel,.mitem{border-radius:18px;background:#FFFDF8}
+figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
+.spot{width:44px;height:44px}
+.q>button{min-height:44px}.quiz .opts button{min-height:44px;border-radius:999px}
+.animgrid{display:grid;grid-template-columns:1.55fr .75fr;gap:20px;flex:1;min-height:0}
+.animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+padding:16px;display:flex;flex-direction:column;min-height:0}
+.animstage svg{width:100%;flex:1;min-height:0}
+.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
+.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
+.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.remember b{color:var(--accent2)}
+.think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+body.anim-paused .animstage *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 手机单列：舞台上讲解下，不缩放整页 */
+@media (max-width:768px){
+ #app{position:static;display:block;overflow:visible}
+ .stage{position:static;width:100%;height:auto;transform:none!important;box-shadow:none}
+ header.nav{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 14px}
+ .brand h1{font-size:15px;letter-spacing:.5px} nav.tabs button{font-size:14px;padding:8px 13px}
+ main.pages{height:auto}.page{position:static;display:none;padding:18px 16px 26px}
+ .page.on{display:flex}.hero,.grid2,.grid2.rev,.animgrid,.hotwrap,.sumgrid,.matchwrap{grid-template-columns:1fr}
+ .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
+ .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
+ .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+}
 </style>
 </head>
 <body>
 <div id="app"><div class="stage">
+  <div class="uni-crumb"><a class="uc-brand" href="../"><i></i>初中三年</a><nav><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>第八章 第四节</b></nav></div>
   <header class="nav">
     <div class="brand"><span class="seal">俄</span>
       <div><h1>第八章 · 第四节</h1><span class="sub">人教版 · 七年级下册 · 单课课件</span></div>
     </div>
-    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">导入</button><button>位置与地形</button><button>气候与资源</button><button>交通与工业</button><button>读图活动</button><button>小结</button><button>检测</button></nav>
-    <div class="pager"><span class="pn" id="pn">1 / 7</span>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">导入</button><button>位置与地形</button><button>气候与资源</button><button>交通与工业</button><button>读图活动</button><button>俄罗斯：人口</button><button>小结</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 8</span>
       <button id="prev">‹</button><button id="next">›</button></div>
   </header>
   <main class="pages"><section class="page on">
@@ -206,7 +263,103 @@ table.cmp tr:last-child td{border-bottom:none}
         </div>
         <div class="right"><img src="assets/ru_rail.jpg" alt="西伯利亚大铁路：横贯东西的交通动脉，也是开发远东的生命线"><div class="cap">西伯利亚大铁路：横贯东西的交通动脉，也是开发远东的生命线</div></div>
       </div>
-    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与地形：平原—平原—高原—山地</h2><span class="tag">跨两洲的大国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置</h3><p>跨亚欧两洲，东西跨 11 个时区，北临北冰洋，东临太平洋。</p></div><div class="card"><h3>地形格局</h3><p>自西向东：东欧平原、西西伯利亚平原、中西伯利亚高原、东西伯利亚山地。</p></div><div class="card"><h3>欧洲部分</h3><p>面积约占 1/4，却集中大部分人口、城市与工业。</p></div><div class="card"><h3>河流</h3><p>伏尔加河是欧洲最长河流，航运价值高；鄂毕河、叶尼塞河、勒拿河自南向北注入北冰洋；贝加尔湖是世界最深的湖泊。</p></div></div><div class="note"><b>“广”的代价：</b>东西距离长 → 运输成本高 → 铁路成为主要交通方式，人口沿铁路与资源产地分布。</div><div class="qlist"><div class="q"><button>为什么俄罗斯的河流航运价值不高？</button><div class="a">纬度高、结冰期长，且多自南向北流，方向与经济联系不一致。</div></div></div></div><figure><div class="frame"><img src="assets/ru_climate.jpg" alt="俄罗斯气候类型：以温带大陆性气候为主，北冰洋沿岸为寒带气候。"></div><figcaption>俄罗斯气候类型：以温带大陆性气候为主，北冰洋沿岸为寒带气候。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>气候与资源：冷是约束，资源是底气</h2><span class="tag">资源大国</span></div><div class="cards f4"><div class="card"><h3>气候</h3><p>温带大陆性气候为主，冬季漫长严寒、年较差大；北冰洋沿岸为寒带气候；南部草原带可种小麦、甜菜。</p></div><div class="card"><h3>冻土</h3><p>西伯利亚广布永久冻土，建筑需特殊基础，农业活动受限。</p></div><div class="card"><h3>资源</h3><p>石油、天然气、煤、铁、森林与淡水资源均居世界前列。</p></div><div class="card"><h3>经济结构</h3><p>能源与原材料出口占比高，重工业发达、轻工业相对薄弱。</p></div></div><div class="note" style="margin-top:12px"><b>因果链：</b>气候寒冷 → 农业集中在南部与西部 → 人口与经济集中于欧洲部分 → 东部靠资源开发与铁路支撑。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>寒冷</b>生长期短、冻土广布</div><div class="node"><b>人口</b>集中于欧洲部分与南部</div><div class="node"><b>产业</b>能源、军工、重工业为主</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>交通与工业：铁路串起资源与市场</h2><span class="tag">西伯利亚大铁路</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>铁路为主</h3><p>西伯利亚大铁路连接莫斯科与符拉迪沃斯托克，是横贯东西的动脉。</p></div><div class="card"><h3>工业区</h3><p>莫斯科—圣彼得堡为核心的老工业区；乌拉尔工业区；西伯利亚资源型工业区。</p></div><div class="card"><h3>能源出口</h3><p>石油、天然气通过管道输往欧洲与中国，是财政重要来源。</p></div><div class="card"><h3>城市</h3><p>莫斯科是最大城市与政治经济中心，人口沿铁路与资源产地呈串珠状分布。</p></div></div><div class="note"><b>资源型经济的两面：</b>带来外汇与就业，也导致结构单一、受国际价格波动影响大。</div><div class="qlist"><div class="q"><button>为什么西伯利亚大铁路被称为“欧亚大陆桥”？</button><div class="a">它把欧洲与东亚连接起来，缩短运输距离，是欧亚之间的陆上通道。</div></div></div></div><figure><div class="frame"><img src="assets/ru_rig.jpg" alt="油气开采：能源出口是俄罗斯财政的重要支柱。"></div><figcaption>油气开采：能源出口是俄罗斯财政的重要支柱。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：为什么人口偏爱欧洲部分</h2><span class="tag">区域差异</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>比较俄罗斯欧洲部分与亚洲部分的人口、气候与交通。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">欧洲部分气候较温和、开发早、交通网密、人口密集；亚洲部分严寒、冻土广布、人口稀少。</div></div><div class="q"><button>资源主要在东部，人口主要在西部，这会带来什么问题？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">运输距离长、开发成本高，需要铁路与管道支撑，劳动力不足。</div></div><div class="q"><button>如果你是规划者，会怎样促进东部开发？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">完善交通与能源基础设施，提供移民与税收优惠，发展资源深加工。</div></div></div><div class="note"><b>方法：</b>分析人口分布，先看气候与地形，再看开发历史与交通条件。</div></div><div class="stack"><table class="cmp"><tr><th>比较项</th><th>欧洲部分</th><th>亚洲部分</th></tr><tr><td>面积</td><td>约 1/4</td><td>约 3/4</td></tr><tr><td>气候</td><td>较温和</td><td>严寒、冻土广布</td></tr><tr><td>人口</td><td>密集</td><td>稀少</td></tr><tr><td>经济</td><td>工业与城市集中</td><td>资源开发为主</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>面积大不等于人口多，气候与交通才是关键</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：广—冷—资源—铁路</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>跨亚欧，11 个时区</div><div class="node"><span class="n">02</span><b>地形</b>平原—平原—高原—山地</div><div class="node"><span class="n">03</span><b>气候</b>冬季漫长严寒，冻土广布</div><div class="node"><span class="n">04</span><b>经济</b>资源出口 + 重工业 + 铁路运输</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>广带来资源，也带来运费；冷限制农业，也塑造人口</b>。</div><div class="note">易错点：俄罗斯地跨亚欧两洲，但传统上被视为欧洲国家，人口与城市集中在欧洲部分。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 俄罗斯地形自西向东依次是（ ）</p><div class="opts"><button data-k="1">平原—平原—高原—山地</button><button data-k="0">山地—高原—平原</button><button data-k="0">高原—平原—山地</button></div><div class="exp">东欧平原、西西伯利亚平原、中西伯利亚高原、东西伯利亚山地。</div></div><div class="qz"><p>2. 俄罗斯面积居世界（ ）</p><div class="opts"><button data-k="1">第一</button><button data-k="0">第二</button><button data-k="0">第三</button></div><div class="exp">约 1 707 万 km²。</div></div><div class="qz"><p>3. 俄罗斯人口与经济主要集中在（ ）</p><div class="opts"><button data-k="0">东西伯利亚山地</button><button data-k="0">西西伯利亚平原</button><button data-k="1">欧洲部分</button></div><div class="exp">气候较温和、开发早。</div></div><div class="qz"><p>4. 俄罗斯河流航运价值不高的主要原因是（ ）</p><div class="opts"><button data-k="0">水量太小</button><button data-k="1">结冰期长、流向不利</button><button data-k="0">含沙量太大</button></div><div class="exp">纬度高，结冰期长。</div></div><div class="qz"><p>5. 西伯利亚大铁路连接的城市是（ ）</p><div class="opts"><button data-k="1">莫斯科与符拉迪沃斯托克</button><button data-k="0">圣彼得堡与新西伯利亚</button><button data-k="0">莫斯科与索契</button></div><div class="exp">横贯东西的交通动脉。</div></div></div><div class="mnemonic" style="margin-top:16px">把“广、冷、富、铁”四个字连起来，就是俄罗斯的地理骨架。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与地形：平原—平原—高原—山地</h2><span class="tag">跨两洲的大国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置</h3><p>跨亚欧两洲，东西跨 11 个时区，北临北冰洋，东临太平洋。</p></div><div class="card"><h3>地形格局</h3><p>自西向东：东欧平原、西西伯利亚平原、中西伯利亚高原、东西伯利亚山地。</p></div><div class="card"><h3>欧洲部分</h3><p>面积约占 1/4，却集中大部分人口、城市与工业。</p></div><div class="card"><h3>河流</h3><p>伏尔加河是欧洲最长河流，航运价值高；鄂毕河、叶尼塞河、勒拿河自南向北注入北冰洋；贝加尔湖是世界最深的湖泊。</p></div></div><div class="note"><b>“广”的代价：</b>东西距离长 → 运输成本高 → 铁路成为主要交通方式，人口沿铁路与资源产地分布。</div><div class="qlist"><div class="q"><button>为什么俄罗斯的河流航运价值不高？</button><div class="a">纬度高、结冰期长，且多自南向北流，方向与经济联系不一致。</div></div></div></div><figure><div class="frame"><img src="assets/ru_climate.jpg" alt="俄罗斯气候类型：以温带大陆性气候为主，北冰洋沿岸为寒带气候。"></div><figcaption>俄罗斯气候类型：以温带大陆性气候为主，北冰洋沿岸为寒带气候。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>气候与资源：冷是约束，资源是底气</h2><span class="tag">资源大国</span></div><div class="cards f4"><div class="card"><h3>气候</h3><p>温带大陆性气候为主，冬季漫长严寒、年较差大；北冰洋沿岸为寒带气候；南部草原带可种小麦、甜菜。</p></div><div class="card"><h3>冻土</h3><p>西伯利亚广布永久冻土，建筑需特殊基础，农业活动受限。</p></div><div class="card"><h3>资源</h3><p>石油、天然气、煤、铁、森林与淡水资源均居世界前列。</p></div><div class="card"><h3>经济结构</h3><p>能源与原材料出口占比高，重工业发达、轻工业相对薄弱。</p></div></div><div class="note" style="margin-top:12px"><b>因果链：</b>气候寒冷 → 农业集中在南部与西部 → 人口与经济集中于欧洲部分 → 东部靠资源开发与铁路支撑。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>寒冷</b>生长期短、冻土广布</div><div class="node"><b>人口</b>集中于欧洲部分与南部</div><div class="node"><b>产业</b>能源、军工、重工业为主</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>交通与工业：铁路串起资源与市场</h2><span class="tag">西伯利亚大铁路</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>铁路为主</h3><p>西伯利亚大铁路连接莫斯科与符拉迪沃斯托克，是横贯东西的动脉。</p></div><div class="card"><h3>工业区</h3><p>莫斯科—圣彼得堡为核心的老工业区；乌拉尔工业区；西伯利亚资源型工业区。</p></div><div class="card"><h3>能源出口</h3><p>石油、天然气通过管道输往欧洲与中国，是财政重要来源。</p></div><div class="card"><h3>城市</h3><p>莫斯科是最大城市与政治经济中心，人口沿铁路与资源产地呈串珠状分布。</p></div></div><div class="note"><b>资源型经济的两面：</b>带来外汇与就业，也导致结构单一、受国际价格波动影响大。</div><div class="qlist"><div class="q"><button>为什么西伯利亚大铁路被称为“欧亚大陆桥”？</button><div class="a">它把欧洲与东亚连接起来，缩短运输距离，是欧亚之间的陆上通道。</div></div></div></div><figure><div class="frame"><img src="assets/ru_rig.jpg" alt="油气开采：能源出口是俄罗斯财政的重要支柱。"></div><figcaption>油气开采：能源出口是俄罗斯财政的重要支柱。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：为什么人口偏爱欧洲部分</h2><span class="tag">区域差异</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>比较俄罗斯欧洲部分与亚洲部分的人口、气候与交通。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">欧洲部分气候较温和、开发早、交通网密、人口密集；亚洲部分严寒、冻土广布、人口稀少。</div></div><div class="q"><button>资源主要在东部，人口主要在西部，这会带来什么问题？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">运输距离长、开发成本高，需要铁路与管道支撑，劳动力不足。</div></div><div class="q"><button>如果你是规划者，会怎样促进东部开发？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">完善交通与能源基础设施，提供移民与税收优惠，发展资源深加工。</div></div></div><div class="note"><b>方法：</b>分析人口分布，先看气候与地形，再看开发历史与交通条件。</div></div><div class="stack"><table class="cmp"><tr><th>比较项</th><th>欧洲部分</th><th>亚洲部分</th></tr><tr><td>面积</td><td>约 1/4</td><td>约 3/4</td></tr><tr><td>气候</td><td>较温和</td><td>严寒、冻土广布</td></tr><tr><td>人口</td><td>密集</td><td>稀少</td></tr><tr><td>经济</td><td>工业与城市集中</td><td>资源开发为主</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>面积大不等于人口多，气候与交通才是关键</b>。</div></div></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>俄罗斯：人口、资源与西伯利亚大铁路</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-russia-rail"><style>.gb-russia-rail{margin:0}.gb-russia-rail svg{display:block;width:100%;height:auto;border-radius:12px}.gb-russia-rail text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@media (prefers-reduced-motion:reduce){.gb-russia-rail *{animation:none!important}}
+.gb-russia-rail .gb-rr-flow{stroke-dasharray:12 10;animation:gb-rr-flow 1.4s linear infinite}
+@keyframes gb-rr-flow{to{stroke-dashoffset:-44}}
+.gb-russia-rail .gb-rr-train{animation:gb-rr-run 14s ease-in-out infinite alternate}
+@keyframes gb-rr-run{
+ 0%{transform:translate(0,0)}18%{transform:translate(122px,30px)}
+ 38%{transform:translate(247px,60px)}55%{transform:translate(337px,65px)}
+ 72%{transform:translate(427px,80px)}88%{transform:translate(557px,80px)}
+ 100%{transform:translate(602px,110px)}}
+.gb-russia-rail .gb-rr-station{animation:gb-rr-pulse 2.6s ease-in-out infinite alternate}
+@keyframes gb-rr-pulse{from{opacity:.45}to{opacity:1}}
+.gb-russia-rail .gb-rr-pop{animation:gb-rr-pulse 3.2s ease-in-out infinite alternate}
+</style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="俄罗斯人口、资源与西伯利亚大铁路示意图">
+<defs>
+ <linearGradient id="gb-rr-sea" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#DCEEF5"/><stop offset="1" stop-color="#C4DFEC"/>
+ </linearGradient>
+ <linearGradient id="gb-rr-land" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#F3E2C2"/><stop offset=".45" stop-color="#E8E4C8"/>
+  <stop offset="1" stop-color="#CFE0D2"/>
+ </linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#gb-rr-sea)"/>
+<text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">俄罗斯：人口在西，资源在东，铁路相连</text>
+<text x="400" y="62" text-anchor="middle" font-size="14" fill="#2F5D7C">北 冰 洋</text>
+<text x="794" y="360" text-anchor="end" font-size="13" fill="#2F5D7C">太平洋</text>
+<!-- 国土轮廓（示意） -->
+<path d="M58,196 C92,128 220,88 380,78 C540,68 688,92 752,142 C776,178 748,222
+ 696,248 C640,276 560,292 478,300 C392,308 316,332 238,324 C156,316 84,272 58,222 Z"
+ fill="url(#gb-rr-land)" stroke="#9AA583" stroke-width="2.2"/>
+<path d="M716,238 C736,252 742,282 730,308 C720,328 702,324 700,300 C698,274
+ 704,250 716,238 Z" fill="url(#gb-rr-land)" stroke="#9AA583" stroke-width="1.8"/>
+<!-- 乌拉尔山分界 -->
+<line x1="248" y1="104" x2="240" y2="320" stroke="#8A7A5C" stroke-width="2.4" stroke-dasharray="8 6"/>
+<text x="244" y="96" text-anchor="middle" font-size="13.5" fill="#6B5A34">乌拉尔山</text>
+<text x="150" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#8A5A10">欧洲部分</text>
+<text x="150" y="162" text-anchor="middle" font-size="12.5" fill="#8A5A10">面积约 1/4 · 人口约 3/4</text>
+<text x="520" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#3F6B4E">亚洲部分（西伯利亚等）</text>
+<text x="520" y="162" text-anchor="middle" font-size="12.5" fill="#3F6B4E">面积大 · 人口稀少 · 资源丰富</text>
+<!-- 西部人口稠密（密集点）与东部稀疏 -->
+<g class="gb-rr-pop" fill="#C0392B">
+ <circle cx="104" cy="196" r="3.4"/><circle cx="126" cy="182" r="3.4"/><circle cx="148" cy="200" r="3.4"/>
+ <circle cx="118" cy="222" r="3.4"/><circle cx="142" cy="230" r="3.4"/><circle cx="168" cy="214" r="3.4"/>
+ <circle cx="186" cy="232" r="3.4"/><circle cx="164" cy="252" r="3.4"/><circle cx="198" cy="256" r="3.4"/>
+ <circle cx="132" cy="256" r="3.4"/><circle cx="214" cy="226" r="3.4"/><circle cx="92" cy="228" r="3.4"/>
+</g>
+<g fill="#C0392B" opacity=".65">
+ <circle cx="420" cy="226" r="3"/><circle cx="540" cy="232" r="3"/><circle cx="650" cy="226" r="3"/>
+</g>
+<text x="150" y="292" text-anchor="middle" font-size="13.5" font-weight="600" fill="#A93226">人口、城市稠密</text>
+<!-- 东部资源 -->
+<g font-size="13" fill="#3A3A3A">
+ <path d="M300,198 c8,12 8,20 0,26 c-8,-6 -8,-14 0,-26" fill="#3A3A3A"/>
+ <text x="318" y="214">西西伯利亚</text><text x="318" y="232">石油、天然气</text>
+ <polygon points="452,214 476,214 464,192" fill="#4A4A4A"/>
+ <text x="430" y="238">库兹巴斯煤</text>
+ <g fill="#2E7A4F">
+  <path d="M566,206 l9,-22 l9,22 z"/><path d="M592,206 l9,-22 l9,22 z"/>
+  <path d="M618,206 l9,-22 l9,22 z"/>
+ </g>
+ <text x="560" y="228">森林资源</text>
+ <circle cx="672" cy="196" r="8" fill="#B4652E"/>
+ <text x="652" y="222">铁矿等矿产</text>
+</g>
+<!-- 西伯利亚大铁路（沿南部） -->
+<path d="M96,182 L133,205 L255,235 L380,265 L470,270 L560,285 L690,285 L735,315"
+ fill="none" stroke="#5A4A3A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="gb-rr-flow" d="M96,182 L133,205 L255,235 L380,265 L470,270 L560,285
+ L690,285 L735,315" fill="none" stroke="#F6C453" stroke-width="3.4"
+ stroke-linecap="round" stroke-linejoin="round"/>
+<g class="gb-rr-station" fill="#FFFFFF" stroke="#8E3220" stroke-width="2.4">
+ <circle cx="96" cy="182" r="5"/><circle cx="133" cy="205" r="6"/><circle cx="255" cy="235" r="5"/>
+ <circle cx="380" cy="265" r="5"/><circle cx="470" cy="270" r="5"/><circle cx="560" cy="285" r="5"/>
+ <circle cx="690" cy="285" r="5"/><circle cx="735" cy="315" r="5"/>
+</g>
+<g font-size="12.5" fill="#4A3423">
+ <text x="62" y="168">圣彼得堡</text><text x="118" y="228">莫斯科</text>
+ <text x="222" y="222">叶卡捷琳堡</text><text x="342" y="290">新西伯利亚</text>
+ <text x="432" y="254">克拉斯诺亚尔斯克</text><text x="532" y="310">伊尔库茨克</text>
+ <text x="652" y="310">哈巴罗夫斯克</text><text x="672" y="340">符拉迪沃斯托克</text>
+</g>
+<!-- 列车（沿站间位移往返） -->
+<g class="gb-rr-train">
+ <rect x="121" y="188" width="26" height="13" rx="4" fill="#C0392B"/>
+ <rect x="126" y="192" width="7" height="6" fill="#FFFFFF"/>
+ <rect x="137" y="192" width="7" height="6" fill="#FFFFFF"/>
+ <circle cx="128" cy="204" r="3.4" fill="#3A3A3A"/><circle cx="141" cy="204" r="3.4" fill="#3A3A3A"/>
+</g>
+<text x="416" y="352" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8E3220">西伯利亚大铁路（第一亚欧大陆桥）</text>
+<!-- 结论框 -->
+<g transform="translate(64,392)">
+ <rect x="-14" y="-26" width="700" height="88" rx="10" fill="#FFFFFF" opacity=".94" stroke="#C9D4DC"/>
+ <text x="0" y="0" font-size="14.5" font-weight="700" fill="#23405A">铁路为何沿南部修建？</text>
+ <text x="0" y="26" font-size="13.5" fill="#4A4437">南部气候较温暖、人口和城市较多，便于资源开发与运输；</text>
+ <text x="0" y="50" font-size="13.5" fill="#4A4437">北部纬度高、严寒漫长、冻土广布，修建和维护困难。</text>
+</g>
+</svg></figure><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>俄罗斯欧洲部分面积约占 1/4，却集中了约 3/4 的人口；石油、天然气、煤、森林等资源多分布在亚洲部分。西伯利亚大铁路沿南部横贯东西，连接人口稠密区与资源产地。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>西伯利亚大铁路为什么不沿北冰洋沿岸修建，而要走南部？</p></div><div class="remember"><b>记一记</b><p>人口在西、资源在东，南部铁路一条线：暖、密、便开发。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：广—冷—资源—铁路</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>跨亚欧，11 个时区</div><div class="node"><span class="n">02</span><b>地形</b>平原—平原—高原—山地</div><div class="node"><span class="n">03</span><b>气候</b>冬季漫长严寒，冻土广布</div><div class="node"><span class="n">04</span><b>经济</b>资源出口 + 重工业 + 铁路运输</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>广带来资源，也带来运费；冷限制农业，也塑造人口</b>。</div><div class="note">易错点：俄罗斯地跨亚欧两洲，但传统上被视为欧洲国家，人口与城市集中在欧洲部分。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 俄罗斯地形自西向东依次是（ ）</p><div class="opts"><button data-k="1">平原—平原—高原—山地</button><button data-k="0">山地—高原—平原</button><button data-k="0">高原—平原—山地</button></div><div class="exp">东欧平原、西西伯利亚平原、中西伯利亚高原、东西伯利亚山地。</div></div><div class="qz"><p>2. 俄罗斯面积居世界（ ）</p><div class="opts"><button data-k="1">第一</button><button data-k="0">第二</button><button data-k="0">第三</button></div><div class="exp">约 1 707 万 km²。</div></div><div class="qz"><p>3. 俄罗斯人口与经济主要集中在（ ）</p><div class="opts"><button data-k="0">东西伯利亚山地</button><button data-k="0">西西伯利亚平原</button><button data-k="1">欧洲部分</button></div><div class="exp">气候较温和、开发早。</div></div><div class="qz"><p>4. 俄罗斯河流航运价值不高的主要原因是（ ）</p><div class="opts"><button data-k="0">水量太小</button><button data-k="1">结冰期长、流向不利</button><button data-k="0">含沙量太大</button></div><div class="exp">纬度高，结冰期长。</div></div><div class="qz"><p>5. 西伯利亚大铁路连接的城市是（ ）</p><div class="opts"><button data-k="1">莫斯科与符拉迪沃斯托克</button><button data-k="0">圣彼得堡与新西伯利亚</button><button data-k="0">莫斯科与索契</button></div><div class="exp">横贯东西的交通动脉。</div></div></div><div class="mnemonic" style="margin-top:16px">把“广、冷、富、铁”四个字连起来，就是俄罗斯的地理骨架。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -216,6 +369,7 @@ table.cmp tr:last-child td{border-bottom:none}
   let cur = 0;
 
   function fit(){
+    if(window.innerWidth<=768){stage.style.transform='none';return;}
     const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
     const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
     stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
@@ -227,6 +381,7 @@ table.cmp tr:last-child td{border-bottom:none}
     i = Math.max(0, Math.min(pages.length-1, i));
     pages.forEach((p,k)=>p.classList.toggle('on', k===i));
     tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(tabs[i]) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
     cur = i;
     animate(i);
@@ -317,6 +472,8 @@ table.cmp tr:last-child td{border-bottom:none}
   const q = new URLSearchParams(location.search);
   go(q.has('p') ? +q.get('p') : 0);
 })();
+
+document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
 </script>
 </body>
 </html>

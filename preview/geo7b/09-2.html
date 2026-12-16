@@ -183,16 +183,73 @@ table.cmp tr:last-child td{border-bottom:none}
 .mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
 .mstat b{color:var(--accent);font-size:17px}
 .mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+
+/* ===== 统一版面对齐 main 地理七上：纸面/白卡/墨色/地理绿 ===== */
+:root{--paper:#F6F1E7;--paper2:#FFFDF8;--ink:#2B2620;--dim:#6F6557;--line:#E3D9C8;
+--accent:#2E7D5B;--accent2:#A9793F;--shadow:0 10px 30px rgba(60,45,20,.10)}
+body{background:#EFE7D6}
+.stage{background:var(--paper);background-image:radial-gradient(rgba(60,45,20,.055) 1px,transparent 1.15px);background-size:22px 22px}
+.uni-crumb{height:44px;display:flex;align-items:center;gap:18px;padding:0 26px;border-bottom:1px solid var(--line);
+background:rgba(246,241,231,.92);font-size:13px;color:var(--dim);position:relative;z-index:5}
+.uni-crumb .uc-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:44px}
+.uni-crumb .uc-brand i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.uni-crumb nav{display:flex;gap:8px;align-items:center}
+.uni-crumb a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;height:44px}
+.uni-crumb a:hover{color:var(--accent)} .uni-crumb b{color:var(--accent)}
+/* 导航栏字体大小排列对齐 main（科学七下同值） */
+header.nav{height:78px;padding:0 26px;gap:14px;background:rgba(255,253,248,.92)}
+.brand{flex:0 1 auto;gap:11px}
+.seal{width:42px;height:42px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,#35936B,#1E5B41)}
+.brand h1{font-size:17.3px;letter-spacing:1.6px}
+.brand span.sub{font-size:11.3px;letter-spacing:1.2px}
+nav.tabs{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;padding:4px 2px;
+-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font-size:16.2px;padding:9px 16px;min-height:44px;flex:none}
+.pager{font-size:13px}.pager button{width:44px;height:44px;border-radius:999px;background:#FFFDF8}
+main.pages{height:calc(900px - 44px - 78px)}
+.card,.node,.qz,.q,.goal,.diagram,.spotpanel,.mitem{border-radius:18px;background:#FFFDF8}
+figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
+.spot{width:44px;height:44px}
+.q>button{min-height:44px}.quiz .opts button{min-height:44px;border-radius:999px}
+.animgrid{display:grid;grid-template-columns:1.55fr .75fr;gap:20px;flex:1;min-height:0}
+.animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+padding:16px;display:flex;flex-direction:column;min-height:0}
+.animstage svg{width:100%;flex:1;min-height:0}
+.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
+.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
+.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.remember b{color:var(--accent2)}
+.think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+body.anim-paused .animstage *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 手机单列：舞台上讲解下，不缩放整页 */
+@media (max-width:768px){
+ #app{position:static;display:block;overflow:visible}
+ .stage{position:static;width:100%;height:auto;transform:none!important;box-shadow:none}
+ header.nav{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 14px}
+ .brand h1{font-size:15px;letter-spacing:.5px} nav.tabs button{font-size:14px;padding:8px 13px}
+ main.pages{height:auto}.page{position:static;display:none;padding:18px 16px 26px}
+ .page.on{display:flex}.hero,.grid2,.grid2.rev,.animgrid,.hotwrap,.sumgrid,.matchwrap{grid-template-columns:1fr}
+ .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
+ .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
+ .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+}
 </style>
 </head>
 <body>
 <div id="app"><div class="stage">
+  <div class="uni-crumb"><a class="uc-brand" href="../"><i></i>初中三年</a><nav><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>第九章 第二节</b></nav></div>
   <header class="nav">
     <div class="brand"><span class="seal">欧</span>
       <div><h1>第九章 · 第二节</h1><span class="sub">人教版 · 七年级下册 · 单课课件</span></div>
     </div>
-    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">导入</button><button>位置与气候</button><button>地形与发达国家</button><button>农业</button><button>旅游与合作</button><button>读图活动</button><button>小结</button><button>检测</button></nav>
-    <div class="pager"><span class="pn" id="pn">1 / 8</span>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">导入</button><button>位置与气候</button><button>地形与发达国家</button><button>农业</button><button>旅游与合作</button><button>读图活动</button><button>欧洲西部：西</button><button>小结</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 9</span>
       <button id="prev">‹</button><button id="next">›</button></div>
   </header>
   <main class="pages"><section class="page on">
@@ -206,7 +263,95 @@ table.cmp tr:last-child td{border-bottom:none}
         </div>
         <div class="right"><img src="assets/eu_pasture.jpg" alt="欧洲西部的牧场：温和湿润的气候适宜多汁牧草，乳畜业发达"><div class="cap">欧洲西部的牧场：温和湿润的气候适宜多汁牧草，乳畜业发达</div></div>
       </div>
-    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与气候：西风与暖流打造的温和西海岸</h2><span class="tag">发达国家集中</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置</h3><p>欧洲西半部，濒临大西洋、北海与地中海，国家密集、面积小。</p></div><div class="card"><h3>温带海洋性气候</h3><p>全年温和湿润、降水均匀，冬无严寒、夏无酷暑。</p></div><div class="card"><h3>成因</h3><p>盛行西风 + 北大西洋暖流增温增湿 + 海洋调节，使同纬度地区更温暖。</p></div><div class="card"><h3>其他气候</h3><p>南部地中海沿岸为地中海气候，内陆为温带大陆性气候。</p></div></div><div class="note"><b>比较：</b>同纬度的我国东北冬季寒冷干燥，而欧洲西部冬季温和湿润——差别就在西风与暖流。</div><div class="qlist"><div class="q"><button>为什么欧洲西部冬季比同纬度的亚洲东部温暖？</button><div class="a">受北大西洋暖流增温与盛行西风影响，海洋调节作用强。</div></div></div></div><figure><div class="frame"><img src="assets/eu_field.jpg" alt="农田与牧场交错：降水均匀、光照偏少，适宜牧草与块根作物。"></div><figcaption>农田与牧场交错：降水均匀、光照偏少，适宜牧草与块根作物。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与发达国家：平原为主，国家密集</h2><span class="tag">发达国家集中</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>地形骨架</h3><p>北部斯堪的纳维亚山脉、南部阿尔卑斯山脉，中部为广阔的平原与丘陵。</p></div><div class="card"><h3>平原为主</h3><p>西欧平原、波德平原连片分布，地势低平，利于耕作、修路与建城。</p></div><div class="card"><h3>发达国家集中</h3><p>世界上发达国家最集中的地区，人均国内生产总值高，英、法、德、意等均为发达国家。</p></div><div class="card"><h3>工业与农业</h3><p>德国鲁尔区、英国中部为传统工业区；巴黎盆地是重要农业区，盛产小麦、甜菜。</p></div></div><div class="note"><b>人地关系：</b>平原为主 + 温带海洋性气候 → 农牧业与交通发达 → 工业化起步早 → 发达国家集中。</div><div class="qlist"><div class="q"><button>为什么欧洲西部平原广布有利于经济发展？</button><div class="a">地势低平便于耕作、修建铁路与港口，人口与城市密集，市场广阔。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>国家</th><th>首都</th><th>突出特点</th></tr><tr><td>英国</td><td>伦敦</td><td>岛国，工业化最早</td></tr><tr><td>法国</td><td>巴黎</td><td>平原广阔，农业发达</td></tr><tr><td>德国</td><td>柏林</td><td>制造业强国，鲁尔区</td></tr><tr><td>意大利</td><td>罗马</td><td>南北差异大，旅游业发达</td></tr></table><div class="mnemonic" style="margin-top:0">读法：<b>地形看平原与山脉，经济看人均与产业</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>农业：牧草好、谷物差，乳畜业发达</h2><span class="tag">因地制宜</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>乳畜业</h3><p>气候湿润、牧草优质，奶牛存栏多，牛奶、奶酪、黄油大量出口。</p></div><div class="card"><h3>园艺业</h3><p>地中海沿岸夏季炎热干燥、冬季温和多雨，适宜柑橘、葡萄、油橄榄。</p></div><div class="card"><h3>谷物</h3><p>光照不足、热量偏少，谷物成熟受影响，需进口饲料与粮食。</p></div><div class="card"><h3>机械化</h3><p>农场规模大、机械化程度高，劳动力少而产出高。</p></div></div><div class="note"><b>因果链：</b>西风 + 暖流 → 温和湿润、光照少 → 牧草好、谷物差 → 乳畜业发达 → 需要进口饲料与谷物。</div><div class="qlist"><div class="q"><button>为什么欧洲西部奶牛特别多？</button><div class="a">气候适宜多汁牧草生长，城市密集、市场需求大，乳制品加工与冷链发达。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>气候类型</th><th>分布</th><th>农业类型</th></tr><tr><td>温带海洋性气候</td><td>西部沿海</td><td>乳畜业、园艺</td></tr><tr><td>地中海气候</td><td>南部沿海</td><td>柑橘、葡萄、油橄榄</td></tr><tr><td>温带大陆性气候</td><td>内陆</td><td>谷物、甜菜</td></tr></table><div class="mnemonic" style="margin-top:0">规律：<b>气候决定农业类型</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>旅游与合作：一张申根签证走遍多国</h2><span class="tag">区域一体化</span></div><div class="cards f4"><div class="card"><h3>旅游资源</h3><p>阿尔卑斯山、地中海海滨、古堡与博物馆、音乐节与美食。</p></div><div class="card"><h3>旅游业</h3><p>交通便捷、服务完善，旅游收入占多国经济重要比重。</p></div><div class="card"><h3>欧盟</h3><p>统一市场、统一货币（欧元）、人员自由流动，经济一体化程度高。</p></div><div class="card"><h3>问题</h3><p>人口老龄化、能源依赖进口、部分国家债务压力大。</p></div></div><div class="note" style="margin-top:12px"><b>一体化的意义：</b>降低贸易成本、扩大市场、增强国际谈判能力，但也要求成员国让渡部分政策主权。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>自然与人文资源</b>山海、古堡、博物馆</div><div class="node"><b>交通与服务</b>高铁、航空、酒店网络</div><div class="node"><b>旅游收入</b>就业与外汇</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：气候图与农业图对照</h2><span class="tag">读图分析</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>在气候图上找出温带海洋性气候的分布范围。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">欧洲西部沿海，自英国、法国西部到德国北部、丹麦一带。</div></div><div class="q"><button>为什么地中海沿岸适合种葡萄和油橄榄？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">夏季炎热干燥、光照强，利于糖分积累；冬季温和多雨，利于越冬。</div></div><div class="q"><button>欧洲西部为什么旅游业发达？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">资源丰富多样、交通便利、服务设施完善、区域一体化带来客流。</div></div></div><div class="note"><b>方法：</b>把气候图与农业图叠在一起看，就能发现“气候—作物”的对应关系。</div></div><figure><div class="frame"><img src="assets/eu_table.jpg" alt="餐桌上的地理：奶酪、面包、葡萄酒，都是气候与农业的产物。"></div><figcaption>餐桌上的地理：奶酪、面包、葡萄酒，都是气候与农业的产物。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：气候—农业—旅游—一体化</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>欧洲西部，三面环海</div><div class="node"><span class="n">02</span><b>气候</b>温带海洋性为主，全年温和湿润</div><div class="node"><span class="n">03</span><b>农业</b>乳畜业 + 地中海园艺业</div><div class="node"><span class="n">04</span><b>经济</b>发达国家集中，欧盟一体化</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>西风暖流送温和，牧草旺而谷物弱；奶香飘出乳畜带，申根一证走多国</b>。</div><div class="note">易错点：温带海洋性气候适宜牧草，不适宜大面积种植谷物；欧洲西部农业以畜牧业为主，而非种植业。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 欧洲西部乳畜业发达的主要原因是（ ）</p><div class="opts"><button data-k="0">地形以山地为主</button><button data-k="1">温带海洋性气候利于牧草生长</button><button data-k="0">劳动力价格低</button></div><div class="exp">全年温和湿润，适宜多汁牧草。</div></div><div class="qz"><p>2. 欧洲西部冬季比同纬度亚洲东部温暖，主要因为（ ）</p><div class="opts"><button data-k="0">纬度更低</button><button data-k="1">西风与北大西洋暖流</button><button data-k="0">海拔更低</button></div><div class="exp">暖流增温、西风带来海洋暖湿气流。</div></div><div class="qz"><p>3. 地中海沿岸的主要农业类型是（ ）</p><div class="opts"><button data-k="0">乳畜业</button><button data-k="1">园艺业</button><button data-k="0">水稻种植业</button></div><div class="exp">柑橘、葡萄、油橄榄。</div></div><div class="qz"><p>4. 欧盟的统一货币是（ ）</p><div class="opts"><button data-k="0">英镑</button><button data-k="1">欧元</button><button data-k="0">法郎</button></div><div class="exp">欧元区统一货币。</div></div><div class="qz"><p>5. 欧洲西部农业的突出特点是（ ）</p><div class="opts"><button data-k="1">机械化程度高、商品率高</button><button data-k="0">以水稻种植为主</button><button data-k="0">劳动力投入极大</button></div><div class="exp">规模大、机械化、商品化。</div></div></div><div class="mnemonic" style="margin-top:16px">把“西风—牧草—乳畜—奶酪”这条链讲顺，本节就掌握了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与气候：西风与暖流打造的温和西海岸</h2><span class="tag">发达国家集中</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置</h3><p>欧洲西半部，濒临大西洋、北海与地中海，国家密集、面积小。</p></div><div class="card"><h3>温带海洋性气候</h3><p>全年温和湿润、降水均匀，冬无严寒、夏无酷暑。</p></div><div class="card"><h3>成因</h3><p>盛行西风 + 北大西洋暖流增温增湿 + 海洋调节，使同纬度地区更温暖。</p></div><div class="card"><h3>其他气候</h3><p>南部地中海沿岸为地中海气候，内陆为温带大陆性气候。</p></div></div><div class="note"><b>比较：</b>同纬度的我国东北冬季寒冷干燥，而欧洲西部冬季温和湿润——差别就在西风与暖流。</div><div class="qlist"><div class="q"><button>为什么欧洲西部冬季比同纬度的亚洲东部温暖？</button><div class="a">受北大西洋暖流增温与盛行西风影响，海洋调节作用强。</div></div></div></div><figure><div class="frame"><img src="assets/eu_field.jpg" alt="农田与牧场交错：降水均匀、光照偏少，适宜牧草与块根作物。"></div><figcaption>农田与牧场交错：降水均匀、光照偏少，适宜牧草与块根作物。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与发达国家：平原为主，国家密集</h2><span class="tag">发达国家集中</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>地形骨架</h3><p>北部斯堪的纳维亚山脉、南部阿尔卑斯山脉，中部为广阔的平原与丘陵。</p></div><div class="card"><h3>平原为主</h3><p>西欧平原、波德平原连片分布，地势低平，利于耕作、修路与建城。</p></div><div class="card"><h3>发达国家集中</h3><p>世界上发达国家最集中的地区，人均国内生产总值高，英、法、德、意等均为发达国家。</p></div><div class="card"><h3>工业与农业</h3><p>德国鲁尔区、英国中部为传统工业区；巴黎盆地是重要农业区，盛产小麦、甜菜。</p></div></div><div class="note"><b>人地关系：</b>平原为主 + 温带海洋性气候 → 农牧业与交通发达 → 工业化起步早 → 发达国家集中。</div><div class="qlist"><div class="q"><button>为什么欧洲西部平原广布有利于经济发展？</button><div class="a">地势低平便于耕作、修建铁路与港口，人口与城市密集，市场广阔。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>国家</th><th>首都</th><th>突出特点</th></tr><tr><td>英国</td><td>伦敦</td><td>岛国，工业化最早</td></tr><tr><td>法国</td><td>巴黎</td><td>平原广阔，农业发达</td></tr><tr><td>德国</td><td>柏林</td><td>制造业强国，鲁尔区</td></tr><tr><td>意大利</td><td>罗马</td><td>南北差异大，旅游业发达</td></tr></table><div class="mnemonic" style="margin-top:0">读法：<b>地形看平原与山脉，经济看人均与产业</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>农业：牧草好、谷物差，乳畜业发达</h2><span class="tag">因地制宜</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>乳畜业</h3><p>气候湿润、牧草优质，奶牛存栏多，牛奶、奶酪、黄油大量出口。</p></div><div class="card"><h3>园艺业</h3><p>地中海沿岸夏季炎热干燥、冬季温和多雨，适宜柑橘、葡萄、油橄榄。</p></div><div class="card"><h3>谷物</h3><p>光照不足、热量偏少，谷物成熟受影响，需进口饲料与粮食。</p></div><div class="card"><h3>机械化</h3><p>农场规模大、机械化程度高，劳动力少而产出高。</p></div></div><div class="note"><b>因果链：</b>西风 + 暖流 → 温和湿润、光照少 → 牧草好、谷物差 → 乳畜业发达 → 需要进口饲料与谷物。</div><div class="qlist"><div class="q"><button>为什么欧洲西部奶牛特别多？</button><div class="a">气候适宜多汁牧草生长，城市密集、市场需求大，乳制品加工与冷链发达。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>气候类型</th><th>分布</th><th>农业类型</th></tr><tr><td>温带海洋性气候</td><td>西部沿海</td><td>乳畜业、园艺</td></tr><tr><td>地中海气候</td><td>南部沿海</td><td>柑橘、葡萄、油橄榄</td></tr><tr><td>温带大陆性气候</td><td>内陆</td><td>谷物、甜菜</td></tr></table><div class="mnemonic" style="margin-top:0">规律：<b>气候决定农业类型</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>旅游与合作：一张申根签证走遍多国</h2><span class="tag">区域一体化</span></div><div class="cards f4"><div class="card"><h3>旅游资源</h3><p>阿尔卑斯山、地中海海滨、古堡与博物馆、音乐节与美食。</p></div><div class="card"><h3>旅游业</h3><p>交通便捷、服务完善，旅游收入占多国经济重要比重。</p></div><div class="card"><h3>欧盟</h3><p>统一市场、统一货币（欧元）、人员自由流动，经济一体化程度高。</p></div><div class="card"><h3>问题</h3><p>人口老龄化、能源依赖进口、部分国家债务压力大。</p></div></div><div class="note" style="margin-top:12px"><b>一体化的意义：</b>降低贸易成本、扩大市场、增强国际谈判能力，但也要求成员国让渡部分政策主权。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>自然与人文资源</b>山海、古堡、博物馆</div><div class="node"><b>交通与服务</b>高铁、航空、酒店网络</div><div class="node"><b>旅游收入</b>就业与外汇</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：气候图与农业图对照</h2><span class="tag">读图分析</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>在气候图上找出温带海洋性气候的分布范围。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">欧洲西部沿海，自英国、法国西部到德国北部、丹麦一带。</div></div><div class="q"><button>为什么地中海沿岸适合种葡萄和油橄榄？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">夏季炎热干燥、光照强，利于糖分积累；冬季温和多雨，利于越冬。</div></div><div class="q"><button>欧洲西部为什么旅游业发达？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">资源丰富多样、交通便利、服务设施完善、区域一体化带来客流。</div></div></div><div class="note"><b>方法：</b>把气候图与农业图叠在一起看，就能发现“气候—作物”的对应关系。</div></div><figure><div class="frame"><img src="assets/eu_table.jpg" alt="餐桌上的地理：奶酪、面包、葡萄酒，都是气候与农业的产物。"></div><figcaption>餐桌上的地理：奶酪、面包、葡萄酒，都是气候与农业的产物。</figcaption></figure></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>欧洲西部：西风与北大西洋暖流</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-europe-westerlies"><style>.gb-europe-westerlies{margin:0}.gb-europe-westerlies svg{display:block;width:100%;height:auto;border-radius:12px}.gb-europe-westerlies text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@media (prefers-reduced-motion:reduce){.gb-europe-westerlies *{animation:none!important}}
+.gb-europe-westerlies .gb-ew-wind{stroke-dasharray:16 12;animation:gb-ew-flow 1.5s linear infinite}
+.gb-europe-westerlies .gb-ew-current{stroke-dasharray:18 13;animation:gb-ew-flow 1.9s linear infinite}
+@keyframes gb-ew-flow{to{stroke-dashoffset:-56}}
+.gb-europe-westerlies .gb-ew-cloud{animation:gb-ew-drift 7s ease-in-out infinite alternate}
+@keyframes gb-ew-drift{from{transform:translateX(-26px);opacity:.75}
+to{transform:translateX(64px);opacity:1}}
+.gb-europe-westerlies .gb-ew-rain{animation:gb-ew-fall 1.4s linear infinite}
+@keyframes gb-ew-fall{0%{transform:translateY(-4px);opacity:0}35%{opacity:.9}
+100%{transform:translateY(14px);opacity:0}}
+.gb-europe-westerlies .gb-ew-pulse{animation:gb-ew-pulse 2.8s ease-in-out infinite alternate}
+@keyframes gb-ew-pulse{from{opacity:.45}to{opacity:.9}}
+</style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="欧洲西部西风带与北大西洋暖流示意图">
+<defs>
+ <linearGradient id="gb-ew-sea" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#A9CFE4"/><stop offset="1" stop-color="#D8EDF5"/>
+ </linearGradient>
+ <linearGradient id="gb-ew-land" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#CFE3B8"/><stop offset="1" stop-color="#A9C98A"/>
+ </linearGradient>
+ <marker id="gb-ew-ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="#2F6FB2"/></marker>
+ <marker id="gb-ew-ah2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+  <path d="M0,0 L10,5 L0,10 z" fill="#D95F2E"/></marker>
+</defs>
+<rect width="800" height="500" fill="url(#gb-ew-sea)"/>
+<text x="520" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">欧洲西部：西风 + 暖流 = 温和湿润</text>
+<!-- 欧洲大陆（西部海岸） -->
+<path d="M360,44 C440,32 540,48 630,74 L800,96 L800,500 L438,500 C408,452 366,432
+ 334,448 C294,458 266,432 276,402 C286,372 322,362 337,332 C302,302 286,262 312,222
+ 332,192 322,150 347,110 C357,82 352,58 360,44 Z"
+ fill="url(#gb-ew-land)" stroke="#7A9A5E" stroke-width="2.2"/>
+<path d="M292,140 C316,128 336,146 330,178 C324,208 306,230 290,224 C274,218
+ 268,188 276,164 C280,152 284,146 292,140 Z" fill="url(#gb-ew-land)" stroke="#7A9A5E" stroke-width="2"/>
+<ellipse cx="240" cy="212" rx="30" ry="22" transform="rotate(-14 240 212)"
+ fill="url(#gb-ew-land)" stroke="#7A9A5E" stroke-width="2"/>
+<text x="300" y="262" text-anchor="middle" font-size="13" fill="#4A5E3A">英国</text>
+<text x="118" y="250" font-size="17" font-weight="600" fill="#2F5D7C">大西洋</text>
+<text x="600" y="150" font-size="16" font-weight="600" fill="#4A5E3A">欧洲西部</text>
+<!-- 北大西洋暖流 -->
+<path class="gb-ew-current" d="M66,478 C120,400 176,318 226,238 C268,172 306,112 362,74
+ C420,36 520,34 612,56" fill="none" stroke="#D95F2E" stroke-width="9"
+ stroke-linecap="round" opacity=".88" marker-end="url(#gb-ew-ah2)"/>
+<text x="86" y="392" font-size="15" font-weight="700" fill="#B44A20"
+ transform="rotate(-52 86 392)">北大西洋暖流</text>
+<text x="52" y="452" font-size="13" fill="#B44A20">增温增湿</text>
+<!-- 盛行西风 -->
+<g fill="none" stroke="#2F6FB2" stroke-width="5" stroke-linecap="round">
+ <path class="gb-ew-wind" d="M70,150 C220,138 400,142 560,158" marker-end="url(#gb-ew-ah)"/>
+ <path class="gb-ew-wind" style="animation-delay:.3s" d="M60,232 C220,220 420,226 600,244" marker-end="url(#gb-ew-ah)"/>
+ <path class="gb-ew-wind" style="animation-delay:.6s" d="M66,318 C220,306 410,312 580,330" marker-end="url(#gb-ew-ah)"/>
+ <path class="gb-ew-wind" style="animation-delay:.9s" d="M120,402 C260,392 420,398 560,414" marker-end="url(#gb-ew-ah)"/>
+</g>
+<text x="150" y="128" font-size="15" font-weight="700" fill="#2F6FB2">西风带（盛行西风）</text>
+<text x="150" y="296" font-size="13.5" fill="#2F6FB2">从大西洋带来暖湿气流</text>
+<!-- 云与雨 -->
+<g class="gb-ew-cloud">
+ <g fill="#FFFFFF" opacity=".95">
+  <ellipse cx="430" cy="196" rx="46" ry="20"/><ellipse cx="462" cy="184" rx="34" ry="18"/>
+  <ellipse cx="400" cy="186" rx="28" ry="15"/>
+ </g>
+ <g stroke="#2F6FB2" stroke-width="2.6" stroke-linecap="round">
+  <line class="gb-ew-rain" x1="408" y1="220" x2="404" y2="234"/>
+  <line class="gb-ew-rain" style="animation-delay:.45s" x1="436" y1="220" x2="432" y2="234"/>
+  <line class="gb-ew-rain" style="animation-delay:.9s" x1="464" y1="220" x2="460" y2="234"/>
+ </g>
+</g>
+<g class="gb-ew-cloud" style="animation-delay:2.2s">
+ <g fill="#FFFFFF" opacity=".9">
+  <ellipse cx="540" cy="356" rx="42" ry="18"/><ellipse cx="568" cy="346" rx="30" ry="16"/>
+ </g>
+ <g stroke="#2F6FB2" stroke-width="2.6" stroke-linecap="round">
+  <line class="gb-ew-rain" x1="524" y1="378" x2="520" y2="392"/>
+  <line class="gb-ew-rain" style="animation-delay:.6s" x1="552" y1="378" x2="548" y2="392"/>
+ </g>
+</g>
+<!-- 城市与结论 -->
+<g fill="#8E3220"><circle cx="304" cy="196" r="4.5"/><circle cx="372" cy="300" r="4.5"/>
+<circle cx="540" cy="252" r="4.5"/></g>
+<g font-size="13" fill="#5A3421">
+ <text x="316" y="200">伦敦</text><text x="384" y="304">巴黎</text><text x="552" y="256">柏林</text>
+</g>
+<g transform="translate(452,428)">
+ <rect x="-14" y="-26" width="332" height="82" rx="10" fill="#FFFFFF" opacity=".93" stroke="#C9D4DC"/>
+ <text x="0" y="0" font-size="14.5" font-weight="700" fill="#23405A">温带海洋性气候分布广：终年温和湿润</text>
+ <text x="0" y="24" font-size="13.5" fill="#4A5E3A">平原广阔、地势低平 → 西风深入内陆</text>
+ <text x="0" y="46" font-size="13.5" fill="#4A5E3A">利于多汁牧草生长 → 畜牧业发达</text>
+</g>
+</svg></figure><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>欧洲西部常年受西风带控制，西风从大西洋带来暖湿气流；北大西洋暖流沿岸北上，增温增湿。加上平原广阔、地势低平，西风可深入内陆，温带海洋性气候分布广，终年温和湿润。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>同纬度的欧洲西部与亚洲内陆，冬季气温和降水为什么差别很大？</p></div><div class="remember"><b>记一记</b><p>西风送暖湿、暖流增温湿、平原迎西风：温和湿润牧草丰。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：气候—农业—旅游—一体化</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>欧洲西部，三面环海</div><div class="node"><span class="n">02</span><b>气候</b>温带海洋性为主，全年温和湿润</div><div class="node"><span class="n">03</span><b>农业</b>乳畜业 + 地中海园艺业</div><div class="node"><span class="n">04</span><b>经济</b>发达国家集中，欧盟一体化</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>西风暖流送温和，牧草旺而谷物弱；奶香飘出乳畜带，申根一证走多国</b>。</div><div class="note">易错点：温带海洋性气候适宜牧草，不适宜大面积种植谷物；欧洲西部农业以畜牧业为主，而非种植业。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 欧洲西部乳畜业发达的主要原因是（ ）</p><div class="opts"><button data-k="0">地形以山地为主</button><button data-k="1">温带海洋性气候利于牧草生长</button><button data-k="0">劳动力价格低</button></div><div class="exp">全年温和湿润，适宜多汁牧草。</div></div><div class="qz"><p>2. 欧洲西部冬季比同纬度亚洲东部温暖，主要因为（ ）</p><div class="opts"><button data-k="0">纬度更低</button><button data-k="1">西风与北大西洋暖流</button><button data-k="0">海拔更低</button></div><div class="exp">暖流增温、西风带来海洋暖湿气流。</div></div><div class="qz"><p>3. 地中海沿岸的主要农业类型是（ ）</p><div class="opts"><button data-k="0">乳畜业</button><button data-k="1">园艺业</button><button data-k="0">水稻种植业</button></div><div class="exp">柑橘、葡萄、油橄榄。</div></div><div class="qz"><p>4. 欧盟的统一货币是（ ）</p><div class="opts"><button data-k="0">英镑</button><button data-k="1">欧元</button><button data-k="0">法郎</button></div><div class="exp">欧元区统一货币。</div></div><div class="qz"><p>5. 欧洲西部农业的突出特点是（ ）</p><div class="opts"><button data-k="1">机械化程度高、商品率高</button><button data-k="0">以水稻种植为主</button><button data-k="0">劳动力投入极大</button></div><div class="exp">规模大、机械化、商品化。</div></div></div><div class="mnemonic" style="margin-top:16px">把“西风—牧草—乳畜—奶酪”这条链讲顺，本节就掌握了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -216,6 +361,7 @@ table.cmp tr:last-child td{border-bottom:none}
   let cur = 0;
 
   function fit(){
+    if(window.innerWidth<=768){stage.style.transform='none';return;}
     const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
     const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
     stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
@@ -227,6 +373,7 @@ table.cmp tr:last-child td{border-bottom:none}
     i = Math.max(0, Math.min(pages.length-1, i));
     pages.forEach((p,k)=>p.classList.toggle('on', k===i));
     tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(tabs[i]) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
     cur = i;
     animate(i);
@@ -317,6 +464,8 @@ table.cmp tr:last-child td{border-bottom:none}
   const q = new URLSearchParams(location.search);
   go(q.has('p') ? +q.get('p') : 0);
 })();
+
+document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
 </script>
 </body>
 </html>
