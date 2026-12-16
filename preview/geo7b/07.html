@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七章 · 章课件（人教版七年级下册）</title>
+<style>:root{
+  --paper:#F4F1E6; --paper2:#FBF9F1; --ink:#23201A; --dim:#6C6558;
+  --line:rgba(35,32,26,.14); --accent:#2F5D7C; --accent2:#A9793F;
+  --shadow:0 10px 30px rgba(45,38,25,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1a16;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;background:var(--paper);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;transform-origin:0 0}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(800px 500px at 100% 110%,rgba(47,93,124,.06),transparent 60%);}
+header.nav{height:68px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:1px solid var(--line);position:relative;z-index:4;background:rgba(244,241,230,.86);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 420px}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:19px;box-shadow:0 4px 12px rgba(47,93,124,.28)}
+.brand h1{font-family:"Noto Serif SC",serif;font-size:18px;margin:0;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span.sub{display:block;font-size:11.5px;color:var(--dim);letter-spacing:2px;margin-top:2px}
+nav.tabs{display:flex;gap:4px;flex:1 1 auto;flex-wrap:nowrap;overflow:hidden;justify-content:center}
+nav.tabs button{border:1px solid transparent;background:transparent;color:#4A4438;font-size:13px;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
+nav.tabs button:hover{background:rgba(47,93,124,.08)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,93,124,.25)}
+.pager{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pager button{border:1px solid var(--line);background:#fff;color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.pager .pn{font-size:12.5px;color:var(--dim);min-width:52px;text-align:center}
+main.pages{position:relative;height:calc(900px - 68px)}
+.page{position:absolute;inset:0;padding:26px 40px 30px;display:none;flex-direction:column}
+.page.on{display:flex;animation:fade .26s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 首页 ---------- */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;height:100%}
+.hero .left{display:flex;flex-direction:column;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;color:var(--accent);border:1px solid rgba(47,93,124,.35);padding:5px 12px;border-radius:999px;background:rgba(47,93,124,.06);align-self:flex-start}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.hero h2{font-family:"Noto Serif SC",serif;font-size:52px;line-height:1.22;margin:20px 0 12px;letter-spacing:1px}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--dim);font-size:17px;line-height:1.8;margin:0 0 22px;max-width:600px}
+.nums{display:flex;gap:14px;margin:6px 0 24px}
+.nums .num{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.nums .num b{display:block;font-family:"Noto Serif SC",serif;font-size:30px;color:var(--accent);line-height:1.1}
+.nums .num span{font-size:12px;color:var(--dim);display:block;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;color:#3A342A;cursor:pointer;transition:.18s}
+.chips button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hero .right{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero .right img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .right .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 20px 14px;color:#fff;font-size:12.5px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+
+/* ---------- 内容页 ---------- */
+.bar{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex:0 0 auto}
+.bar .mark{width:5px;height:22px;border-radius:3px;background:var(--accent);display:block}
+.bar h2{font-family:"Noto Serif SC",serif;font-size:31px;margin:0}
+.bar .tag{font-size:12px;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;flex:1;min-height:0}
+.grid2.rev{grid-template-columns:.9fr 1.1fr}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0;justify-content:center}
+.fillwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding-top:6px}
+.fillwrap .flow{flex:0 0 auto}
+.sumgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.06fr .94fr;gap:18px}
+.vflow{display:flex;flex-direction:column;gap:13px;min-height:0}
+.vflow .node{flex:1 1 0;justify-content:center;padding:16px 20px}
+.vflow .node:after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);font-size:15px;color:rgba(47,93,124,.5)}
+.vflow .node:last-child:after{content:""}
+.sumnote{display:flex;flex-direction:column;gap:14px;min-height:0;justify-content:space-between}
+.sumnote .mnemonic{margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;font-size:18px;line-height:2.2;position:relative;padding:46px 30px 34px}
+.sumnote .mnemonic:after{content:"”";position:absolute;right:24px;bottom:0;font-family:"Noto Serif SC",serif;font-size:120px;line-height:1;color:rgba(169,121,63,.10)}
+.sumnote .note{flex:0 0 auto;font-size:16px;line-height:1.9}
+.node .n{position:absolute;right:16px;top:12px;font-family:"Noto Serif SC",serif;font-size:34px;line-height:1;color:rgba(47,93,124,.16)}
+.fillwrap>.quiz{flex:0 0 auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;flex:0 1 auto;min-height:0;align-content:start}
+.cards.f4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(45,38,25,.05);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+.card h3{margin:0 0 10px;font-size:20px;font-family:"Noto Serif SC",serif;letter-spacing:.4px}
+.card p{margin:0;font-size:16.6px;line-height:1.95;color:#3E382E}
+.card .kv{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.card .kv b{color:var(--accent);font-size:16px;font-family:"Noto Serif SC",serif}
+figure{margin:0;display:flex;flex-direction:column;min-height:0}
+figure .frame{flex:1;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+figcaption{font-size:13px;color:var(--dim);margin-top:9px;line-height:1.6}
+.note{background:rgba(169,121,63,.09);border:1px dashed rgba(169,121,63,.45);border-radius:12px;padding:15px 19px;font-size:16px;line-height:1.85;color:#4A3B25}
+.note b{color:var(--accent2)}
+/* 读图任务 */
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qlist:has(.q:nth-child(2)){flex:1 1 auto;min-height:0;gap:12px}
+.qlist:has(.q:nth-child(2)) .q{flex:1 1 0;display:flex;flex-direction:column}
+.qlist:has(.q:nth-child(2)) .q>button{align-items:flex-start;padding-top:16px;font-size:13.8px}
+.lines{padding:0 16px 14px 45px;display:flex;flex-direction:column;gap:19px;margin-top:auto}
+.lines i{display:block;height:0;border-bottom:1px dashed rgba(35,32,26,.24)}
+.q.open .lines{display:none}
+.q{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.q>button{all:unset;display:flex;gap:11px;width:100%;padding:13px 16px;cursor:pointer;font-size:15.2px;color:#332E25;line-height:1.65}
+.q>button:before{content:"问";flex:0 0 20px;height:20px;border-radius:6px;background:rgba(47,93,124,.12);color:var(--accent);font-size:11px;display:grid;place-items:center}
+.q .a{display:none;padding:0 16px 13px 46px;font-size:14.4px;line-height:1.8;color:#4B4438;border-top:1px dashed var(--line);margin-top:-1px}
+.q.open .a{display:block}
+.q.open>button:before{content:"答";background:rgba(169,121,63,.18);color:#7C531F}
+/* 数据条 */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:10px;font-size:12.8px}
+.bar-row .t{color:#3E382E}
+.bar-row .track{display:block;height:12px;border-radius:7px;background:rgba(35,32,26,.08);overflow:hidden}
+.bar-row .fill{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--accent),#6E9CB8);transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.bar-row .v{text-align:right;color:var(--accent);font-weight:600}
+/* 检测 */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.qz{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.quiz .qz:last-child:nth-child(odd){grid-column:1 / -1}
+.qz p{margin:0 0 14px;font-size:15.8px;line-height:1.7}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz .opts button{border:1px solid var(--line);background:#FDFCF7;border-radius:9px;padding:9px 15px;font-size:14.4px;cursor:pointer;color:#3A342A}
+.qz .opts button:hover{border-color:var(--accent)}
+.qz .opts button.ok{background:#E6F2E8;border-color:#5E9B6B;color:#2E5E3A}
+.qz .opts button.no{background:#FBEAEA;border-color:#C47676;color:#8C3B3B}
+.qz .exp{display:none;margin-top:10px;font-size:13.4px;line-height:1.7;color:#5B5346;border-top:1px dashed var(--line);padding-top:8px}
+.qz.done .exp{display:block}
+.score{position:absolute;right:40px;bottom:18px;font-size:12.5px;color:var(--dim)}
+.score b{color:var(--accent);font-size:18px;font-family:"Noto Serif SC",serif}
+/* 小结 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;flex:1 1 auto;min-height:0}
+.node{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;font-size:17px;line-height:2;position:relative;display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;font-family:"Noto Serif SC",serif;font-size:20.5px;margin-bottom:9px;color:var(--accent)}
+.node:after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:rgba(47,93,124,.45);font-size:14px}
+.flow .node:last-child:after{content:""}
+.mnemonic{margin-top:14px;background:#fff;border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;padding:17px 22px;font-size:15.8px;line-height:1.95}
+.mnemonic b{color:var(--accent2)}
+.sumnote .mnemonic:before{content:"本课主线";position:absolute;left:26px;top:16px;font-size:12.5px;letter-spacing:3px;color:rgba(169,121,63,.75)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.2px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.cmp th,table.cmp td{vertical-align:middle}
+table.cmp th{background:rgba(47,93,124,.08);color:var(--accent);font-weight:600}
+table.cmp tr:last-child td{border-bottom:none}
+.hint{position:absolute;left:40px;bottom:10px;font-size:11.5px;color:rgba(35,32,26,.35);letter-spacing:.5px}
+/* 横向图带 */
+.band{display:flex;flex-direction:column;min-height:280px;flex:1 1 auto}
+.band .frame{flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2F5F6;display:flex;align-items:center;justify-content:center}
+.band img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.band figcaption{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.55}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px;color:#4B4438;align-items:center}
+.legend i{display:inline-block;width:22px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* 学习目标 */
+.goal{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 14px}
+.goal b{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--accent);letter-spacing:1px;display:block;margin-bottom:6px}
+.goal ul{margin:0;padding-left:18px}
+.goal li{font-size:14.2px;line-height:1.85;color:#3E382E}
+
+/* ---------- 图示热点互动 ---------- */
+.hotwrap{display:grid;grid-template-columns:1.42fr .58fr;gap:18px;flex:1 1 auto;min-height:0;align-items:start}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;height:604px}
+.dwrap{position:relative;width:990px;height:594px;max-width:100%}
+.dwrap svg{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;display:block}
+.spot{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.28);transition:transform .18s,background .18s;padding:0;line-height:1;z-index:2;font-family:"Noto Sans SC",sans-serif}
+.spot:hover{transform:translate(-50%,-50%) scale(1.12)}
+.spot.on{background:var(--accent2);box-shadow:0 0 0 7px rgba(169,121,63,.22)}
+.spotpanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;height:604px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sptip{font-size:13.5px;color:var(--dim);border-left:3px solid rgba(169,121,63,.5);padding-left:10px;line-height:1.7;margin-bottom:6px}
+.spt{display:none;border-top:1px dashed var(--line);padding-top:14px;margin-top:8px}
+.spt.show{display:block;animation:fade .2s ease both}
+.spt h4{margin:0 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--accent)}
+.spt p{margin:0;font-size:16.4px;line-height:2.02;color:#3E382E}
+.splist{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14.4px;line-height:1.5;color:#4A4437}
+.splist li{display:flex;gap:9px;align-items:flex-start}
+.splist i{font-style:normal;font-weight:700;color:var(--accent2);min-width:15px}
+/* ---------- 配对互动 ---------- */
+.matchbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1 1 auto;min-height:0;margin-top:8px}
+.mcol{display:flex;flex-direction:column;gap:11px;flex:1 1 auto;min-height:0}
+.mhead{font-size:12.5px;letter-spacing:3px;color:var(--dim);padding-left:2px}
+.mitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:16.4px;flex:1 1 0;max-height:104px;display:flex;align-items:center;text-align:left;cursor:pointer;transition:.16s;color:var(--ink);line-height:1.6;font-family:inherit}
+.mitem:hover{border-color:var(--accent);color:var(--accent)}
+.mitem.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,124,.16);background:#F4F8FA}
+.mitem.done{background:#EDF4EE;border-color:#89AE95;color:#3D5B47;cursor:default;box-shadow:none}
+.mitem.bad{animation:shake .32s;border-color:#B4472F;color:#B4472F}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
+.mstat b{color:var(--accent);font-size:17px}
+.mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"><div class="stage">
+  <header class="nav">
+    <div class="brand"><span class="seal">亚</span>
+      <div><h1>第七章 我们生活的大洲——亚洲</h1><span class="sub">人教版 · 七年级下册 · 章课件</span></div>
+    </div>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">章首页</button><button>位置与范围</button><button>地形与地势</button><button>地形水系图</button><button>河流与湖泊</button><button>气候</button><button>人文环境</button><button>分区配对</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 9</span>
+      <button id="prev">‹</button><button id="next">›</button></div>
+  </header>
+  <main class="pages"><section class="page on">
+      <div class="hero">
+        <div class="left">
+          <span class="chip"><i></i>第七章 · 世界第一大洲</span>
+          <h2>亚洲：<em>一洲之地，装下世界的起伏</em></h2>
+          <p class="sub">面积最大、人口最多、跨纬度最广。用“位置—地形—河流—气候—人文”五步，把一个大洲讲清楚。</p>
+          <div class="nums"><div class="num"><b>4 400 万</b><span>面积（km²），约占陆地 30%</span></div><div class="num"><b>92°</b><span>跨纬度（81°N—11°S）</span></div><div class="num"><b>59%</b><span>人口占世界比重</span></div></div>
+          <div class="goal"><b>本章要点</b><ul><li>能用三句话说清亚洲的位置与范围</li><li>能说出主要地形区与河流，解释放射状水系</li><li>能说明亚洲气候的三大特征及成因</li><li>能概括亚洲人口、文化、经济的总体特征</li></ul></div>
+        </div>
+        <div class="right"><img src="assets/hero7.jpg" alt="亚洲地形：中部青藏高原、帕米尔高原最高峻，四周平原与高原环绕"><div class="cap">亚洲地形：中部青藏高原、帕米尔高原最高峻，四周平原与高原环绕</div></div>
+      </div>
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与范围：三句话说清一个大洲在哪里</h2><span class="tag">世界第一大洲</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>半球位置</h3><p>绝大部分位于北半球、东半球；东南部少数岛屿跨入南半球，无领土跨西半球。</p></div><div class="card"><h3>经纬度位置</h3><p>约 81°N—11°S，跨纬度 92°，是跨纬度最广的大洲；经度约 26°E—170°W。</p></div><div class="card"><h3>海陆位置</h3><p>占据亚欧大陆大部，北临北冰洋、东临太平洋、南临印度洋，西接欧洲，西南邻非洲。</p></div><div class="card"><h3>面积与四至</h3><p>约 4 400 万 km²，世界第一。北至切列斯金角，南至努沙登加拉群岛，东至杰日尼奥夫角，西至巴巴角。</p></div></div><div class="note"><b>方法：</b>描述任何大洲的位置，都按“半球 → 纬度 → 海陆”三句话展开，再补面积与四至；三个层次从大到小，不遗漏也不重复。</div><div class="qlist"><div class="q"><button>亚洲与欧洲、非洲的分界线分别是什么？</button><div class="a">亚欧分界：乌拉尔山脉—乌拉尔河—里海—大高加索山脉—黑海—土耳其海峡；亚非分界：苏伊士运河—红海—曼德海峡。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>地理分区</th><th>主要国家/地区</th><th>突出特征</th></tr><tr><td>东亚</td><td>中国、日本、韩国、朝鲜、蒙古</td><td>季风显著，经济总量大</td></tr><tr><td>东南亚</td><td>中南半岛与马来群岛 11 国</td><td>十字路口，热带物产</td></tr><tr><td>南亚</td><td>印度、巴基斯坦、孟加拉国等</td><td>季风与人口密集</td></tr><tr><td>西亚</td><td>阿拉伯半岛与伊朗高原诸国</td><td>石油与干旱</td></tr><tr><td>中亚</td><td>哈萨克斯坦等五国</td><td>深居内陆，干旱</td></tr><tr><td>北亚</td><td>俄罗斯西伯利亚</td><td>严寒，资源丰富</td></tr></table><div class="mnemonic" style="margin-top:0">分区依据是<b>地理位置</b>，不是面积或人口。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与地势：中部高、四周低，高原山地为主</h2><span class="tag">地势起伏大</span></div><figure class="band" style="min-height:300px"><div class="frame"><img src="assets/asia_profile.png" alt="地形与地势：中部高、四周低，高原山地为主"></div><figcaption>亚洲沿 30°N 地形剖面（Blender 立体块，垂向夸张 4.2 倍）：①地中海沿岸 ②伊朗高原 ③帕米尔高原 ④青藏高原 ⑤四川盆地 ⑥长江中下游平原 ⑦东海。<span class="legend" style="margin-top:5px"><span><i style="background:#3D6647"></i>平原</span><span><i style="background:#9E9E54"></i>丘陵</span><span><i style="background:#C7A059"></i>高原</span><span><i style="background:#8C614A"></i>高山</span><span><i style="background:#F0EEE8"></i>雪线以上</span><span><i style="background:#2C6E9B"></i>海洋</span></span></figcaption></figure><div style="margin-top:12px;flex:0 0 auto"><div class="cards f4"><div class="card"><h3>地势</h3><p>中部高、四周低：青藏高原、帕米尔高原平均海拔 4 000 m 以上，四周为平原与低高原。</p></div><div class="card"><h3>主要高原</h3><p>青藏高原（世界最高）、帕米尔高原（“山结”）、蒙古高原、伊朗高原、德干高原。</p></div><div class="card"><h3>主要平原</h3><p>西西伯利亚平原（世界最大之一）、东北平原、华北平原、恒河平原、美索不达米亚平原。</p></div><div class="card"><h3>地形影响</h3><p>高原山地面积广 → 耕地集中于沿海与河谷 → 人口与城市沿平原、河口分布。</p></div></div></div><div class="note" style="margin-top:12px"><b>因果链：</b>中部高 → 河流由中部向四周分流；高原高山 → 成为大河发源地，也阻隔水汽、加剧内陆干旱。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与水系示意：中间高、四周低怎么读</h2><span class="tag">示意图 · 点编号互动</span></div><div class="hotwrap"><div class="diagram"><div class="dwrap"><svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="540" fill="#E6F0F4"/>
+<defs>
+  <marker id="ar" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 z" fill="#2F5D7C"/></marker>
+  <marker id="ar2" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+    <path d="M0,0 L9,4.5 L0,9 z" fill="#A9793F"/></marker>
+</defs>
+<path d="M118,118 C198,84 320,72 432,78 C544,84 646,94 726,120 C796,142 830,192 822,252
+         C814,314 778,364 716,396 C644,434 534,452 424,446 C314,440 214,414 154,374
+         C98,336 80,280 90,220 C98,170 104,136 118,118 Z"
+      fill="#F1EBD9" stroke="#B9AF97" stroke-width="2"/>
+<!-- 四周平原 -->
+<ellipse cx="268" cy="164" rx="74" ry="26" fill="#C3D6B8" opacity=".85"/>
+<ellipse cx="636" cy="172" rx="66" ry="24" fill="#C3D6B8" opacity=".85"/>
+<ellipse cx="446" cy="404" rx="78" ry="22" fill="#C3D6B8" opacity=".85"/>
+<ellipse cx="248" cy="330" rx="42" ry="22" fill="#C3D6B8" opacity=".85"/>
+<text x="268" y="169" text-anchor="middle" font-size="14.5" fill="#3F5842" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">西西伯利亚平原</text>
+<text x="636" y="177" text-anchor="middle" font-size="14.5" fill="#3F5842" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">东北平原</text>
+<text x="446" y="409" text-anchor="middle" font-size="14.5" fill="#3F5842" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">恒河—印度河平原</text>
+<text x="248" y="335" text-anchor="middle" font-size="14" fill="#3F5842" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">美索不达米亚</text>
+<!-- 中部高原 -->
+<path d="M356,198 C398,172 460,164 510,180 C556,194 578,226 568,258
+         C558,290 522,312 476,318 C428,324 388,306 368,278 C348,250 340,218 356,198 Z"
+      fill="#C9A46A" stroke="#9C7840" stroke-width="2"/>
+<text x="466" y="244" text-anchor="middle" font-size="17" fill="#4A3A22" font-weight="600" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">青藏高原·帕米尔高原</text>
+<text x="466" y="270" text-anchor="middle" font-size="14.5" fill="#6B5636" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">亚洲地势中心，“世界屋脊”</text>
+<!-- 放射状河流 -->
+<path d="M470,196 C472,158 480,128 492,102" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M516,192 C572,166 630,140 686,120" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M562,236 C640,236 702,242 764,250" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M470,318 C470,354 464,392 456,424" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M392,306 C346,330 306,354 274,378" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M356,242 C312,246 262,250 216,256" fill="none" stroke="#A9793F" stroke-width="2.6" stroke-dasharray="9 7" marker-end="url(#ar2)"/>
+<!-- 海洋标注 -->
+<text x="452" y="42" text-anchor="middle" font-size="17" fill="#2F5D7C" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">北 冰 洋</text>
+<text x="836" y="286" text-anchor="end" font-size="17" fill="#2F5D7C" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">太 平 洋</text>
+<text x="470" y="512" text-anchor="middle" font-size="17" fill="#2F5D7C" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">印 度 洋</text>
+<text x="62" y="252" font-size="16" fill="#2F5D7C" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">地中海</text>
+<!-- 内流区 -->
+<ellipse cx="298" cy="270" rx="60" ry="34" fill="none" stroke="#A9793F" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="298" y="266" text-anchor="middle" font-size="14.5" fill="#8A6329" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">内流区</text>
+<text x="298" y="286" text-anchor="middle" font-size="13" fill="#8A6329" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">塔里木河·阿姆河</text>
+<!-- 三大半岛 -->
+<text x="560" y="404" text-anchor="middle" font-size="14" fill="#5A5344" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">中南半岛</text>
+<text x="668" y="368" text-anchor="middle" font-size="14" fill="#5A5344" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">印度半岛</text>
+<text x="470" y="452" text-anchor="middle" font-size="13.5" fill="#5A5344" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">阿拉伯半岛</text>
+<!-- 图例 -->
+<g transform="translate(704,432)">
+  <rect x="-10" y="-20" width="196" height="92" rx="10" fill="#FFFFFF" opacity=".86" stroke="#D8D2C2"/>
+  <rect x="0" y="-8" width="16" height="12" fill="#C9A46A"/><text x="24" y="3" font-size="13.5" fill="#4A3A22" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">高原、山地</text>
+  <rect x="0" y="14" width="16" height="12" fill="#C3D6B8"/><text x="24" y="25" font-size="13.5" fill="#3F5842" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">平原</text>
+  <line x1="0" y1="44" x2="16" y2="44" stroke="#2F5D7C" stroke-width="3"/><text x="24" y="49" font-size="13.5" fill="#2F5D7C" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">外流河（放射状）</text>
+</g>
+</svg><button class="spot on" style="left:51.8%;top:36.3%" data-i="0" aria-label="中部高原">1</button><button class="spot" style="left:77.8%;top:45.2%" data-i="1" aria-label="放射状外流河">2</button><button class="spot" style="left:29.8%;top:25.9%" data-i="2" aria-label="四周平原">3</button><button class="spot" style="left:26.7%;top:45.6%" data-i="3" aria-label="内流区">4</button><button class="spot" style="left:67.8%;top:77.8%" data-i="4" aria-label="半岛与岛屿">5</button></div></div><aside class="spotpanel"><div class="sptip">点击图中编号，或从下面挑一条看</div><ul class="splist"><li><i>1</i>中部高原</li><li><i>2</i>放射状外流河</li><li><i>3</i>四周平原</li><li><i>4</i>内流区</li><li><i>5</i>半岛与岛屿</li></ul><div class="spt show" data-i="0"><h4>中部高原</h4><p>青藏高原、帕米尔高原连成亚洲地势中心，平均海拔 4 000 m 以上，号称“世界屋脊”，也是许多大河的发源地。</p></div><div class="spt" data-i="1"><h4>放射状外流河</h4><p>长江、黄河、湄公河（澜沧江）、恒河、印度河都从这里出发，向东、向南注入太平洋与印度洋，形成放射状水系。</p></div><div class="spt" data-i="2"><h4>四周平原</h4><p>河流下游堆积出西西伯利亚平原、东北平原、恒河—印度河平原，土层深厚、灌溉便利，是人口与农业最集中的地带。</p></div><div class="spt" data-i="3"><h4>内流区</h4><p>中亚与塔里木盆地深居内陆、距海遥远，水汽难以到达，河流多为内流河（塔里木河、阿姆河），最终消失于沙漠或注入内陆湖。</p></div><div class="spt" data-i="4"><h4>半岛与岛屿</h4><p>南部三大半岛（中南、印度、阿拉伯）与东南部岛弧，使海岸线漫长曲折，多良港与海峡。</p></div></aside></div><div class="note" style="margin-top:14px"><b>读图顺序：</b>先看高度（中部高原）→ 再看河流流向（放射状）→ 最后看平原与人口的落点。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>河流与湖泊：放射状外流，内流区面积广大</h2><span class="tag">长河众多</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>放射状水系</h3><p>大河多发源于中部山地高原，向北入北冰洋、向东入太平洋、向南入印度洋。</p></div><div class="card"><h3>外流河</h3><p>长江（中国第一长河）、黄河、湄公河、恒河、印度河、鄂毕河、叶尼塞河、勒拿河。</p></div><div class="card"><h3>内流河</h3><p>塔里木河（中国最长内流河）、阿姆河、锡尔河，消失于沙漠或注入内陆湖。</p></div><div class="card"><h3>湖泊之最</h3><p>里海（世界最大湖泊）、贝加尔湖（世界最深、淡水储量最大）、死海（世界最低点 −430 m）。</p></div></div><div class="note"><b>水文特征差异：</b>季风区河流水量大、夏汛明显；内陆河中下游水量减少甚至断流；北亚河流结冰期长、春汛显著。</div><div class="qlist"><div class="q"><button>为什么亚洲内流区面积广大？</button><div class="a">内陆深居亚欧大陆腹地、距海远，加上周围山地阻挡水汽，降水稀少，河流难以入海。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>水系</th><th>代表河流</th><th>注入</th><th>水文特点</th></tr><tr><td>北冰洋水系</td><td>鄂毕河、叶尼塞河、勒拿河</td><td>北冰洋</td><td>结冰期长，春汛</td></tr><tr><td>太平洋水系</td><td>长江、黄河、湄公河</td><td>太平洋</td><td>夏汛明显，含沙量差异大</td></tr><tr><td>印度洋水系</td><td>恒河、印度河</td><td>印度洋</td><td>西南季风补给，夏汛</td></tr><tr><td>内流区</td><td>塔里木河、阿姆河</td><td>内陆湖/消失</td><td>水量小，常断流</td></tr></table><div class="mnemonic" style="margin-top:0">口诀：<b>中部高、四周低；放射状、三洋去</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>气候：季风显著、大陆性广、类型多样</h2><span class="tag">气候复杂多样</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>季风气候显著</h3><p>东亚、南亚、东南亚是世界季风气候面积最大、最典型的地区：冬偏北风少雨，夏偏南风多雨。</p></div><div class="card"><h3>大陆性气候广</h3><p>内陆深居大陆腹地，冬冷夏热、气温年较差大，降水集中夏季。</p></div><div class="card"><h3>类型多样</h3><p>从寒带到热带、从湿润到干旱，几乎囊括世界主要气候类型（除温带海洋性气候外均有分布）。</p></div><div class="card"><h3>成因三要素</h3><p>纬度决定热量带，海陆决定降水量，地形加剧复杂性——三者叠加。</p></div></div><div class="note"><b>雨热同期的两面：</b>利于水稻等作物生长；但季风进退早晚不定，旱涝频繁，需兴修水利、培育良种。</div><div class="qlist"><div class="q"><button>为什么亚洲东部季风最典型？</button><div class="a">位于世界最大大陆（亚欧大陆）与最大大洋（太平洋）之间，海陆热力差异最显著，冬夏风向随季节明显反转。</div></div></div></div><figure><div class="frame"><img src="assets/map_asia_climate.png" alt="亚洲气候类型分布：以赤道为中心向北更替，季风区与干旱区并存。"></div><figcaption>亚洲气候类型分布：以赤道为中心向北更替，季风区与干旱区并存。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>人文环境：人口最多，文化多元，发展差异大</h2><span class="tag">人口最多的大洲</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>人口</h3><p>约 47 亿，占世界 59%；稠密区在东亚、南亚、东南亚的平原与河口三角洲。</p></div><div class="card"><h3>文化</h3><p>黄河—长江流域、印度河—恒河流域、两河流域为三大文明发源地；佛教、伊斯兰教、基督教均发源于此。</p></div><div class="card"><h3>语言与人种</h3><p>语言上百种，汉语使用人数最多；黄种人为主，兼有白种人、黑种人分布。</p></div><div class="card"><h3>经济发展</h3><p>日本、韩国为发达国家；中国、印度为新兴经济体；西亚产油国依赖石油；部分国家以农业为主。</p></div></div><div class="note"><b>差异根源：</b>自然禀赋不同 + 殖民历史 + 工业化起步早晚，共同造成今天的发展格局。</div><div class="qlist"><div class="q"><button>为什么青藏高原、北亚人口稀少？</button><div class="a">前者海拔高、气温低、空气稀薄；后者纬度高、冬季漫长严寒、冻土广布，环境承载力都有限。</div></div></div></div><div class="stack"><div class="bars"><div class="bar-row"><span class="t">亚洲</span><span class="track"><span class="fill" data-w="59"></span></span><span class="v">59%</span></div><div class="bar-row"><span class="t">非洲</span><span class="track"><span class="fill" data-w="18"></span></span><span class="v">18%</span></div><div class="bar-row"><span class="t">欧洲</span><span class="track"><span class="fill" data-w="9"></span></span><span class="v">9%</span></div><div class="bar-row"><span class="t">南北美洲</span><span class="track"><span class="fill" data-w="13"></span></span><span class="v">13%</span></div><div class="bar-row"><span class="t">大洋洲</span><span class="track"><span class="fill" data-w="1"></span></span><span class="v">1%</span></div></div><div class="mnemonic" style="margin-top:0">世界人口大洲分布：<b>亚洲一洲过半</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>配对练习：六个地理分区与它们的“名片”</h2><span class="tag">点选配对</span></div><div class="matchbox"><div class="matchwrap" data-n="6"><div class="mcol"><div class="mhead">地理分区</div><button class="mitem" data-k="0">东亚</button><button class="mitem" data-k="1">东南亚</button><button class="mitem" data-k="2">南亚</button><button class="mitem" data-k="3">西亚</button><button class="mitem" data-k="4">中亚</button><button class="mitem" data-k="5">北亚</button></div><div class="mcol"><div class="mhead">区域名片</div><button class="mitem" data-k="3">五海三洲之地，石油多、水极少</button><button class="mitem" data-k="0">季风显著，经济发达，人口稠密</button><button class="mitem" data-k="5">纬度高、气候严寒，亚寒带针叶林广布</button><button class="mitem" data-k="2">三大地形区与热带季风，人口大国</button><button class="mitem" data-k="4">深居内陆，干旱少雨，灌溉农业与畜牧业</button><button class="mitem" data-k="1">两洋之间的十字路口，华人华侨最集中</button></div></div><div class="mstat"><span>已配对 <b>0</b> / 6</span><i>点左边一项，再点右边对应项</i></div></div><div class="note" style="margin-top:14px">配对依据：<b>位置 + 自然特征 + 人文特征</b>；分区不是按面积或人口多少划分的。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 亚洲绝大部分位于（ ）</p><div class="opts"><button data-k="1">北半球、东半球</button><button data-k="0">南半球、东半球</button><button data-k="0">北半球、西半球</button></div><div class="exp">约 81°N—11°S、26°E—170°W。</div></div><div class="qz"><p>2. 亚洲地势的总特点是（ ）</p><div class="opts"><button data-k="0">东高西低</button><button data-k="1">中部高、四周低</button><button data-k="0">南高北低</button></div><div class="exp">青藏高原、帕米尔高原居中最高。</div></div><div class="qz"><p>3. 世界最深、淡水储量最大的湖泊是（ ）</p><div class="opts"><button data-k="0">里海</button><button data-k="1">贝加尔湖</button><button data-k="0">死海</button></div><div class="exp">贝加尔湖最深逾 1 600 m。</div></div><div class="qz"><p>4. 亚洲大河呈放射状外流，直接原因是（ ）</p><div class="opts"><button data-k="1">地势中部高、四周低</button><button data-k="0">降水东多西少</button><button data-k="0">纬度跨度大</button></div><div class="exp">水往低处流，地势决定水系形态。</div></div><div class="qz"><p>5. 亚洲气候最突出的三个特点是（ ）</p><div class="opts"><button data-k="1">季风显著、大陆性广、类型多样</button><button data-k="0">全年温和、降水均匀</button><button data-k="0">高温少雨、类型单一</button></div><div class="exp">纬度、海陆、地形共同作用。</div></div><div class="qz"><p>6. 亚洲人口最稠密的地区是（ ）</p><div class="opts"><button data-k="0">西亚、中亚</button><button data-k="1">东亚、南亚、东南亚</button><button data-k="0">北亚、青藏高原</button></div><div class="exp">平原、三角洲与季风气候区农业条件好。</div></div><div class="qz"><p>7. 下列属于内流河的是（ ）</p><div class="opts"><button data-k="0">长江</button><button data-k="1">塔里木河</button><button data-k="0">湄公河</button></div><div class="exp">塔里木河消失于沙漠，不注入海洋。</div></div></div><div class="mnemonic" style="margin-top:16px">本章主线：<b>位置决定热量与水分 → 地形重塑气候与河流 → 自然条件支撑人口与产业</b>。这套顺序后面每章都能套用。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</div></div>
+<script>(function(){
+  const stage = document.querySelector('.stage');
+  const pages = [...document.querySelectorAll('.page')];
+  const tabs  = [...document.querySelectorAll('#tabs button')];
+  const pn    = document.getElementById('pn');
+  let cur = 0;
+
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
+    stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+  window.__go = go;
+
+  function go(i){
+    i = Math.max(0, Math.min(pages.length-1, i));
+    pages.forEach((p,k)=>p.classList.toggle('on', k===i));
+    tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
+    cur = i;
+    animate(i);
+  }
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+  document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('next').addEventListener('click',()=>go(cur+1));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+  function animate(i){
+    const page = pages[i];
+    page.querySelectorAll('.bar-row .fill').forEach((f,idx)=>{
+      f.style.width = '0%';
+      setTimeout(()=>{ f.style.width = (f.dataset.w||'50') + '%'; }, 60 + idx*90);
+    });
+  }
+
+  // 读图任务展开
+  document.querySelectorAll('.q > button').forEach(btn=>{
+    btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open'));
+  });
+
+  // 检测判分
+  document.querySelectorAll('.qz').forEach(qz=>{
+    qz.querySelectorAll('.opts button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        if(qz.classList.contains('done')) return;
+        qz.classList.add('done');
+        const right = b.dataset.k === '1';
+        b.classList.add(right ? 'ok' : 'no');
+        if(!right){
+          const ok = qz.querySelector('.opts button[data-k="1"]');
+          if(ok) ok.classList.add('ok');
+        }
+        const box = document.getElementById('score');
+        if(box){
+          box.dataset.got = (+box.dataset.got||0) + (right?1:0);
+          box.dataset.all = (+box.dataset.all||0) + 1;
+          box.innerHTML = '本题得分 <b>' + box.dataset.got + '</b> / ' + box.dataset.all;
+        }
+      });
+    });
+  });
+
+  // 图示热点：点编号展开知识点
+  document.querySelectorAll('.hotwrap').forEach(w=>{
+    const spots=[...w.querySelectorAll('.spot')], panels=[...w.querySelectorAll('.spt')];
+    spots.forEach((s,i)=>s.addEventListener('click',()=>{
+      spots.forEach(x=>x.classList.remove('on'));
+      s.classList.add('on');
+      panels.forEach((p,k)=>p.classList.toggle('show', k===i));
+    }));
+  });
+
+  // 配对互动：先点左项，再点右项
+  document.querySelectorAll('.matchwrap').forEach(w=>{
+    const cols=w.querySelectorAll('.mcol');
+    const lefts=[...cols[0].querySelectorAll('.mitem')];
+    const rights=[...cols[1].querySelectorAll('.mitem')];
+    const total=+w.dataset.n;
+    const stat=w.parentElement.querySelector('.mstat');
+    let sel=null, done=0;
+    lefts.forEach(l=>l.addEventListener('click',()=>{
+      if(l.classList.contains('done')) return;
+      lefts.forEach(x=>x.classList.remove('sel'));
+      l.classList.add('sel'); sel=l;
+    }));
+    rights.forEach(r=>r.addEventListener('click',()=>{
+      if(r.classList.contains('done')||!sel) return;
+      if(r.dataset.k===sel.dataset.k){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        r.classList.add('done'); sel=null; done++;
+        if(stat){
+          stat.querySelector('b').textContent=done;
+          if(done===total) stat.querySelector('i').innerHTML='<em>全部配对完成 ✓</em>';
+        }
+      }else{
+        const s=sel; r.classList.add('bad'); s.classList.add('bad');
+        setTimeout(()=>{r.classList.remove('bad'); s.classList.remove('bad');},420);
+      }
+    }));
+  });
+
+  const q = new URLSearchParams(location.search);
+  go(q.has('p') ? +q.get('p') : 0);
+})();
+</script>
+</body>
+</html>

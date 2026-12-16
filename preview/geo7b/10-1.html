@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十章 · 第一节 · 单课课件（人教版七年级下册）</title>
+<style>:root{
+  --paper:#F4F1E6; --paper2:#FBF9F1; --ink:#23201A; --dim:#6C6558;
+  --line:rgba(35,32,26,.14); --accent:#2F5D7C; --accent2:#A9793F;
+  --shadow:0 10px 30px rgba(45,38,25,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1a16;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;background:var(--paper);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;transform-origin:0 0}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(800px 500px at 100% 110%,rgba(47,93,124,.06),transparent 60%);}
+header.nav{height:68px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:1px solid var(--line);position:relative;z-index:4;background:rgba(244,241,230,.86);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 420px}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:19px;box-shadow:0 4px 12px rgba(47,93,124,.28)}
+.brand h1{font-family:"Noto Serif SC",serif;font-size:18px;margin:0;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span.sub{display:block;font-size:11.5px;color:var(--dim);letter-spacing:2px;margin-top:2px}
+nav.tabs{display:flex;gap:4px;flex:1 1 auto;flex-wrap:nowrap;overflow:hidden;justify-content:center}
+nav.tabs button{border:1px solid transparent;background:transparent;color:#4A4438;font-size:13px;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
+nav.tabs button:hover{background:rgba(47,93,124,.08)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,93,124,.25)}
+.pager{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pager button{border:1px solid var(--line);background:#fff;color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.pager .pn{font-size:12.5px;color:var(--dim);min-width:52px;text-align:center}
+main.pages{position:relative;height:calc(900px - 68px)}
+.page{position:absolute;inset:0;padding:26px 40px 30px;display:none;flex-direction:column}
+.page.on{display:flex;animation:fade .26s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 首页 ---------- */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;height:100%}
+.hero .left{display:flex;flex-direction:column;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;color:var(--accent);border:1px solid rgba(47,93,124,.35);padding:5px 12px;border-radius:999px;background:rgba(47,93,124,.06);align-self:flex-start}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.hero h2{font-family:"Noto Serif SC",serif;font-size:52px;line-height:1.22;margin:20px 0 12px;letter-spacing:1px}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--dim);font-size:17px;line-height:1.8;margin:0 0 22px;max-width:600px}
+.nums{display:flex;gap:14px;margin:6px 0 24px}
+.nums .num{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.nums .num b{display:block;font-family:"Noto Serif SC",serif;font-size:30px;color:var(--accent);line-height:1.1}
+.nums .num span{font-size:12px;color:var(--dim);display:block;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;color:#3A342A;cursor:pointer;transition:.18s}
+.chips button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hero .right{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero .right img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .right .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 20px 14px;color:#fff;font-size:12.5px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+
+/* ---------- 内容页 ---------- */
+.bar{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex:0 0 auto}
+.bar .mark{width:5px;height:22px;border-radius:3px;background:var(--accent);display:block}
+.bar h2{font-family:"Noto Serif SC",serif;font-size:31px;margin:0}
+.bar .tag{font-size:12px;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;flex:1;min-height:0}
+.grid2.rev{grid-template-columns:.9fr 1.1fr}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0;justify-content:center}
+.fillwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding-top:6px}
+.fillwrap .flow{flex:0 0 auto}
+.sumgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.06fr .94fr;gap:18px}
+.vflow{display:flex;flex-direction:column;gap:13px;min-height:0}
+.vflow .node{flex:1 1 0;justify-content:center;padding:16px 20px}
+.vflow .node:after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);font-size:15px;color:rgba(47,93,124,.5)}
+.vflow .node:last-child:after{content:""}
+.sumnote{display:flex;flex-direction:column;gap:14px;min-height:0;justify-content:space-between}
+.sumnote .mnemonic{margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;font-size:18px;line-height:2.2;position:relative;padding:46px 30px 34px}
+.sumnote .mnemonic:after{content:"”";position:absolute;right:24px;bottom:0;font-family:"Noto Serif SC",serif;font-size:120px;line-height:1;color:rgba(169,121,63,.10)}
+.sumnote .note{flex:0 0 auto;font-size:16px;line-height:1.9}
+.node .n{position:absolute;right:16px;top:12px;font-family:"Noto Serif SC",serif;font-size:34px;line-height:1;color:rgba(47,93,124,.16)}
+.fillwrap>.quiz{flex:0 0 auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;flex:0 1 auto;min-height:0;align-content:start}
+.cards.f4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(45,38,25,.05);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+.card h3{margin:0 0 10px;font-size:20px;font-family:"Noto Serif SC",serif;letter-spacing:.4px}
+.card p{margin:0;font-size:16.6px;line-height:1.95;color:#3E382E}
+.card .kv{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.card .kv b{color:var(--accent);font-size:16px;font-family:"Noto Serif SC",serif}
+figure{margin:0;display:flex;flex-direction:column;min-height:0}
+figure .frame{flex:1;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+figcaption{font-size:13px;color:var(--dim);margin-top:9px;line-height:1.6}
+.note{background:rgba(169,121,63,.09);border:1px dashed rgba(169,121,63,.45);border-radius:12px;padding:15px 19px;font-size:16px;line-height:1.85;color:#4A3B25}
+.note b{color:var(--accent2)}
+/* 读图任务 */
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qlist:has(.q:nth-child(2)){flex:1 1 auto;min-height:0;gap:12px}
+.qlist:has(.q:nth-child(2)) .q{flex:1 1 0;display:flex;flex-direction:column}
+.qlist:has(.q:nth-child(2)) .q>button{align-items:flex-start;padding-top:16px;font-size:13.8px}
+.lines{padding:0 16px 14px 45px;display:flex;flex-direction:column;gap:19px;margin-top:auto}
+.lines i{display:block;height:0;border-bottom:1px dashed rgba(35,32,26,.24)}
+.q.open .lines{display:none}
+.q{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.q>button{all:unset;display:flex;gap:11px;width:100%;padding:13px 16px;cursor:pointer;font-size:15.2px;color:#332E25;line-height:1.65}
+.q>button:before{content:"问";flex:0 0 20px;height:20px;border-radius:6px;background:rgba(47,93,124,.12);color:var(--accent);font-size:11px;display:grid;place-items:center}
+.q .a{display:none;padding:0 16px 13px 46px;font-size:14.4px;line-height:1.8;color:#4B4438;border-top:1px dashed var(--line);margin-top:-1px}
+.q.open .a{display:block}
+.q.open>button:before{content:"答";background:rgba(169,121,63,.18);color:#7C531F}
+/* 数据条 */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:10px;font-size:12.8px}
+.bar-row .t{color:#3E382E}
+.bar-row .track{display:block;height:12px;border-radius:7px;background:rgba(35,32,26,.08);overflow:hidden}
+.bar-row .fill{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--accent),#6E9CB8);transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.bar-row .v{text-align:right;color:var(--accent);font-weight:600}
+/* 检测 */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.qz{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.quiz .qz:last-child:nth-child(odd){grid-column:1 / -1}
+.qz p{margin:0 0 14px;font-size:15.8px;line-height:1.7}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz .opts button{border:1px solid var(--line);background:#FDFCF7;border-radius:9px;padding:9px 15px;font-size:14.4px;cursor:pointer;color:#3A342A}
+.qz .opts button:hover{border-color:var(--accent)}
+.qz .opts button.ok{background:#E6F2E8;border-color:#5E9B6B;color:#2E5E3A}
+.qz .opts button.no{background:#FBEAEA;border-color:#C47676;color:#8C3B3B}
+.qz .exp{display:none;margin-top:10px;font-size:13.4px;line-height:1.7;color:#5B5346;border-top:1px dashed var(--line);padding-top:8px}
+.qz.done .exp{display:block}
+.score{position:absolute;right:40px;bottom:18px;font-size:12.5px;color:var(--dim)}
+.score b{color:var(--accent);font-size:18px;font-family:"Noto Serif SC",serif}
+/* 小结 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;flex:1 1 auto;min-height:0}
+.node{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;font-size:17px;line-height:2;position:relative;display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;font-family:"Noto Serif SC",serif;font-size:20.5px;margin-bottom:9px;color:var(--accent)}
+.node:after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:rgba(47,93,124,.45);font-size:14px}
+.flow .node:last-child:after{content:""}
+.mnemonic{margin-top:14px;background:#fff;border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;padding:17px 22px;font-size:15.8px;line-height:1.95}
+.mnemonic b{color:var(--accent2)}
+.sumnote .mnemonic:before{content:"本课主线";position:absolute;left:26px;top:16px;font-size:12.5px;letter-spacing:3px;color:rgba(169,121,63,.75)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.2px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.cmp th,table.cmp td{vertical-align:middle}
+table.cmp th{background:rgba(47,93,124,.08);color:var(--accent);font-weight:600}
+table.cmp tr:last-child td{border-bottom:none}
+.hint{position:absolute;left:40px;bottom:10px;font-size:11.5px;color:rgba(35,32,26,.35);letter-spacing:.5px}
+/* 横向图带 */
+.band{display:flex;flex-direction:column;min-height:280px;flex:1 1 auto}
+.band .frame{flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2F5F6;display:flex;align-items:center;justify-content:center}
+.band img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.band figcaption{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.55}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px;color:#4B4438;align-items:center}
+.legend i{display:inline-block;width:22px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* 学习目标 */
+.goal{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 14px}
+.goal b{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--accent);letter-spacing:1px;display:block;margin-bottom:6px}
+.goal ul{margin:0;padding-left:18px}
+.goal li{font-size:14.2px;line-height:1.85;color:#3E382E}
+
+/* ---------- 图示热点互动 ---------- */
+.hotwrap{display:grid;grid-template-columns:1.42fr .58fr;gap:18px;flex:1 1 auto;min-height:0;align-items:start}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;height:604px}
+.dwrap{position:relative;width:990px;height:594px;max-width:100%}
+.dwrap svg{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;display:block}
+.spot{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.28);transition:transform .18s,background .18s;padding:0;line-height:1;z-index:2;font-family:"Noto Sans SC",sans-serif}
+.spot:hover{transform:translate(-50%,-50%) scale(1.12)}
+.spot.on{background:var(--accent2);box-shadow:0 0 0 7px rgba(169,121,63,.22)}
+.spotpanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;height:604px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sptip{font-size:13.5px;color:var(--dim);border-left:3px solid rgba(169,121,63,.5);padding-left:10px;line-height:1.7;margin-bottom:6px}
+.spt{display:none;border-top:1px dashed var(--line);padding-top:14px;margin-top:8px}
+.spt.show{display:block;animation:fade .2s ease both}
+.spt h4{margin:0 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--accent)}
+.spt p{margin:0;font-size:16.4px;line-height:2.02;color:#3E382E}
+.splist{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14.4px;line-height:1.5;color:#4A4437}
+.splist li{display:flex;gap:9px;align-items:flex-start}
+.splist i{font-style:normal;font-weight:700;color:var(--accent2);min-width:15px}
+/* ---------- 配对互动 ---------- */
+.matchbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1 1 auto;min-height:0;margin-top:8px}
+.mcol{display:flex;flex-direction:column;gap:11px;flex:1 1 auto;min-height:0}
+.mhead{font-size:12.5px;letter-spacing:3px;color:var(--dim);padding-left:2px}
+.mitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:16.4px;flex:1 1 0;max-height:104px;display:flex;align-items:center;text-align:left;cursor:pointer;transition:.16s;color:var(--ink);line-height:1.6;font-family:inherit}
+.mitem:hover{border-color:var(--accent);color:var(--accent)}
+.mitem.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,124,.16);background:#F4F8FA}
+.mitem.done{background:#EDF4EE;border-color:#89AE95;color:#3D5B47;cursor:default;box-shadow:none}
+.mitem.bad{animation:shake .32s;border-color:#B4472F;color:#B4472F}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
+.mstat b{color:var(--accent);font-size:17px}
+.mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+</style>
+</head>
+<body>
+<div id="app"><div class="stage">
+  <header class="nav">
+    <div class="brand"><span class="seal">美</span>
+      <div><h1>第十章 · 第一节</h1><span class="sub">人教版 · 七年级下册 · 单课课件</span></div>
+    </div>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">导入</button><button>地形与气候</button><button>农业专业化</button><button>工业与移民</button><button>资源消耗</button><button>读图活动</button><button>小结</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 8</span>
+      <button id="prev">‹</button><button id="next">›</button></div>
+  </header>
+  <main class="pages"><section class="page on">
+      <div class="hero">
+        <div class="left">
+          <span class="chip"><i></i>第十章 · 第一节</span>
+          <h2>美国：<em>三列地形与专业化农业</em></h2>
+          <p class="sub">西部高山、中部平原、东部低山，三条纵列决定了美国的农业带、工业区与灾害类型。一个移民国家，把平原与市场变成了世界最大的农业出口国。</p>
+          <div class="nums"><div class="num"><b>983 万</b><span>面积（km²）</span></div><div class="num"><b>4 300 m</b><span>落基山脉海拔量级</span></div><div class="num"><b>48 州</b><span>本土州数</span></div></div>
+          <div class="goal"><b>学习目标</b><ul><li>能说出美国的位置、领土组成与三大地形区</li><li>能解释地形对气候与灾害的影响</li><li>能说明农业地区专业化的形成条件</li></ul></div>
+        </div>
+        <div class="right"><img src="assets/us_chinatown.jpg" alt="美国城市中的唐人街：移民国家最直观的文化印记"><div class="cap">美国城市中的唐人街：移民国家最直观的文化印记</div></div>
+      </div>
+    </section><section class="page"><div class="bar"><span class="mark"></span><h2>地形与气候：三条纵列，南北贯通</h2><span class="tag">40°N 剖面</span></div><figure class="band" style="min-height:320px"><div class="frame"><img src="assets/scene_usa.png" alt="地形与气候：三条纵列，南北贯通"></div><figcaption>美国沿 40°N 地形剖面（Blender 立体块，垂向夸张 3.4 倍）：①海岸山脉 ②内华达山 ③大盆地 ④落基山脉 ⑤大平原 ⑥密西西比河 ⑦阿巴拉契亚山 ⑧大西洋。<span class="legend" style="margin-top:5px"><span><i style="background:#4C7346"></i>平原</span><span><i style="background:#C8B85C"></i>高原盆地</span><span><i style="background:#B98F5E"></i>山地</span><span><i style="background:#2E75A0"></i>海洋</span></span></figcaption></figure><div style="margin-top:12px;flex:0 0 auto"><div class="cards f4"><div class="card"><h3>西部高山</h3><p>科迪勒拉山系，落基山脉为主，阻挡太平洋水汽，内陆干旱。</p></div><div class="card"><h3>中部平原</h3><p>大平原广阔，密西西比河纵贯，是世界重要农业区。</p></div><div class="card"><h3>东部低山</h3><p>阿巴拉契亚山地，煤铁资源丰富，传统工业起点。</p></div><div class="card"><h3>气候与灾害</h3><p>温带大陆性气候为主；中部南北贯通，冷暖气流易交汇，多龙卷风与暴风雪。</p></div></div></div><div class="note" style="margin-top:12px"><b>地形—灾害链：</b>中部无东西向山脉阻挡 → 北方冷空气长驱南下、墨西哥湾暖湿气流北上 → 强对流天气频发。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>农业：一地一业的专业化地带</h2><span class="tag">农业强国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>乳畜带</h3><p>东北部与五大湖附近，靠近城市市场，饲料充足。</p></div><div class="card"><h3>玉米带</h3><p>中西部，土壤肥沃、雨热同期，玉米与大豆轮作。</p></div><div class="card"><h3>小麦带</h3><p>中部与西部平原，地势平坦、机械化程度高。</p></div><div class="card"><h3>棉花带</h3><p>南部，热量充足，灌溉条件改善后重新布局。</p></div></div><div class="note"><b>专业化条件：</b>平原广阔便于机械化 + 河流铁路降低运输成本 + 靠近市场与加工中心 → 形成“一地一业”的规模经济。</div><div class="qlist"><div class="q"><button>为什么乳畜带分布在东北部？</button><div class="a">靠近大城市群，鲜奶与乳制品需求大，且气候适宜牧草与饲料。</div></div></div></div><figure><div class="frame"><img src="assets/us_terrain.jpg" alt="美国本土地形：西部高山、中部平原、东部低山，平原面积广大是农业发达的自然基础。"></div><figcaption>美国本土地形：西部高山、中部平原、东部低山，平原面积广大是农业发达的自然基础。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>工业与移民：三大工业区与多元文化</h2><span class="tag">最发达经济体</span></div><div class="cards f4"><div class="card"><h3>东北部工业区</h3><p>钢铁、汽车、机械，依托煤铁资源与五大湖航运。</p></div><div class="card"><h3>南部新兴工业区</h3><p>石油、航天、电子，阳光地带吸引人口与投资。</p></div><div class="card"><h3>西部高新技术区</h3><p>硅谷为代表，依托高校、风投与创新环境。</p></div><div class="card"><h3>移民社会</h3><p>原住民为印第安人，欧洲、非洲、亚洲移民陆续到来，文化多元。</p></div></div><div class="note" style="margin-top:12px"><b>问题：</b>人均资源消耗高、碳排放量大；制造业外迁带来“铁锈地带”与就业结构变化。</div><div style="margin-top:12px"><div class="flow" style="grid-template-columns:repeat(3,1fr)"><div class="node"><b>资源与交通</b>煤铁、五大湖、铁路网</div><div class="node"><b>工业集聚</b>东北部传统工业区</div><div class="node"><b>转型升级</b>南部与西部新兴、高新技术</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>资源消耗大国：高消费生活方式的代价</h2><span class="tag">资源与环境</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>资源消耗</h3><p>美国人口不足世界 5%，却消费世界约 1/5 的石油，人均能源消费量居世界前列。</p></div><div class="card"><h3>生活方式</h3><p>大排量汽车、大面积住宅、一次性用品，形成“高消耗、高排放”的生活模式。</p></div><div class="card"><h3>资源进口</h3><p>石油、铁矿石等大量依赖进口，是世界最大的石油消费国之一。</p></div><div class="card"><h3>影响与反思</h3><p>资源压力与碳排放加剧全球环境问题，美国人均碳排放远高于世界平均水平。</p></div></div><div class="note"><b>对比视角：</b>国土辽阔、平原广阔、消费文化共同塑造了高消耗模式，也带来资源安全与环境压力。</div><div class="qlist"><div class="q"><button>为什么说美国是资源消耗大国？</button><div class="a">人口占比小，但资源消费总量与人均量都高，石油等大量依赖进口。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>指标</th><th>美国</th><th>世界平均</th></tr><tr><td>人口占世界比重</td><td>约 4%—5%</td><td>—</td></tr><tr><td>石油消费占世界</td><td>约 1/5</td><td>—</td></tr><tr><td>人均能源消费</td><td>约世界平均 4 倍</td><td>1</td></tr><tr><td>人均碳排放</td><td>约世界平均 3 倍</td><td>1</td></tr></table><div class="mnemonic" style="margin-top:0">读法：<b>总量看占比，压力看人均</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：地形如何决定农业带</h2><span class="tag">读图推理</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>在剖面图上指出落基山、大平原与阿巴拉契亚山。</button><div class="lines"><i></i><i></i><i></i></div><div class="a">自西向东：落基山脉—大平原—阿巴拉契亚山。</div></div><div class="q"><button>为什么玉米带集中在中西部？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">土壤肥沃、雨热同期、地势平坦便于机械化，且靠近五大湖水运。</div></div><div class="q"><button>中部多龙卷风与地形有什么关系？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">南北纵贯的平原缺少东西向屏障，冷暖气团频繁交汇形成强对流。</div></div></div><div class="note"><b>方法：</b>把地形剖面、气候分布与农业带三张图叠起来看，因果关系一目了然。</div></div><div class="stack"><table class="cmp"><tr><th>农业带</th><th>分布</th><th>主要条件</th></tr><tr><td>乳畜带</td><td>东北部、五大湖</td><td>市场近、饲料足</td></tr><tr><td>玉米带</td><td>中西部</td><td>土壤肥沃、雨热同期</td></tr><tr><td>小麦带</td><td>中部平原</td><td>地势平坦、机械化</td></tr><tr><td>棉花带</td><td>南部</td><td>热量充足、灌溉改善</td></tr></table><div class="mnemonic" style="margin-top:0">规律：<b>自然条件定类型，市场与交通定规模</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：地形—气候—农业—工业</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>地形</b>西部高山、中部平原、东部低山</div><div class="node"><span class="n">02</span><b>气候</b>温带大陆性为主，灾害多发</div><div class="node"><span class="n">03</span><b>农业</b>地区专业化，一地一业</div><div class="node"><span class="n">04</span><b>工业</b>三大工业区 + 移民社会</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>三列地形定格局，平原市场育农带；移民汇聚成多元，创新驱动再升级</b>。</div><div class="note">易错点：美国领土包括阿拉斯加与夏威夷，跨北美洲与大洋洲；本土 48 州不含这两地。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 美国地形自西向东依次是（ ）</p><div class="opts"><button data-k="1">高山—平原—低山</button><button data-k="0">平原—高原—山地</button><button data-k="0">低山—平原—高山</button></div><div class="exp">落基山、大平原、阿巴拉契亚山。</div></div><div class="qz"><p>2. 美国中部平原多龙卷风，主要因为（ ）</p><div class="opts"><button data-k="0">海拔太高</button><button data-k="1">南北贯通，冷暖气流易交汇</button><button data-k="0">距海太远</button></div><div class="exp">缺少东西向屏障。</div></div><div class="qz"><p>3. 乳畜带分布在东北部的主要原因是（ ）</p><div class="opts"><button data-k="0">气候干旱</button><button data-k="1">靠近大城市市场</button><button data-k="0">矿产资源丰富</button></div><div class="exp">鲜奶不宜长途运输，需靠近市场。</div></div><div class="qz"><p>4. 美国农业的突出特点是（ ）</p><div class="opts"><button data-k="1">地区专业化、机械化</button><button data-k="0">小农经营</button><button data-k="0">以水稻为主</button></div><div class="exp">一地一业，规模经济。</div></div><div class="qz"><p>5. 美国西部的“硅谷”属于（ ）</p><div class="opts"><button data-k="0">传统钢铁工业区</button><button data-k="1">高新技术产业区</button><button data-k="0">石油化工区</button></div><div class="exp">依托高校与风投。</div></div></div><div class="mnemonic" style="margin-top:16px">能用一句话解释每个农业带的形成条件，本节就掌握了。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</div></div>
+<script>(function(){
+  const stage = document.querySelector('.stage');
+  const pages = [...document.querySelectorAll('.page')];
+  const tabs  = [...document.querySelectorAll('#tabs button')];
+  const pn    = document.getElementById('pn');
+  let cur = 0;
+
+  function fit(){
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
+    stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+  window.__go = go;
+
+  function go(i){
+    i = Math.max(0, Math.min(pages.length-1, i));
+    pages.forEach((p,k)=>p.classList.toggle('on', k===i));
+    tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
+    cur = i;
+    animate(i);
+  }
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+  document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('next').addEventListener('click',()=>go(cur+1));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+  function animate(i){
+    const page = pages[i];
+    page.querySelectorAll('.bar-row .fill').forEach((f,idx)=>{
+      f.style.width = '0%';
+      setTimeout(()=>{ f.style.width = (f.dataset.w||'50') + '%'; }, 60 + idx*90);
+    });
+  }
+
+  // 读图任务展开
+  document.querySelectorAll('.q > button').forEach(btn=>{
+    btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open'));
+  });
+
+  // 检测判分
+  document.querySelectorAll('.qz').forEach(qz=>{
+    qz.querySelectorAll('.opts button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        if(qz.classList.contains('done')) return;
+        qz.classList.add('done');
+        const right = b.dataset.k === '1';
+        b.classList.add(right ? 'ok' : 'no');
+        if(!right){
+          const ok = qz.querySelector('.opts button[data-k="1"]');
+          if(ok) ok.classList.add('ok');
+        }
+        const box = document.getElementById('score');
+        if(box){
+          box.dataset.got = (+box.dataset.got||0) + (right?1:0);
+          box.dataset.all = (+box.dataset.all||0) + 1;
+          box.innerHTML = '本题得分 <b>' + box.dataset.got + '</b> / ' + box.dataset.all;
+        }
+      });
+    });
+  });
+
+  // 图示热点：点编号展开知识点
+  document.querySelectorAll('.hotwrap').forEach(w=>{
+    const spots=[...w.querySelectorAll('.spot')], panels=[...w.querySelectorAll('.spt')];
+    spots.forEach((s,i)=>s.addEventListener('click',()=>{
+      spots.forEach(x=>x.classList.remove('on'));
+      s.classList.add('on');
+      panels.forEach((p,k)=>p.classList.toggle('show', k===i));
+    }));
+  });
+
+  // 配对互动：先点左项，再点右项
+  document.querySelectorAll('.matchwrap').forEach(w=>{
+    const cols=w.querySelectorAll('.mcol');
+    const lefts=[...cols[0].querySelectorAll('.mitem')];
+    const rights=[...cols[1].querySelectorAll('.mitem')];
+    const total=+w.dataset.n;
+    const stat=w.parentElement.querySelector('.mstat');
+    let sel=null, done=0;
+    lefts.forEach(l=>l.addEventListener('click',()=>{
+      if(l.classList.contains('done')) return;
+      lefts.forEach(x=>x.classList.remove('sel'));
+      l.classList.add('sel'); sel=l;
+    }));
+    rights.forEach(r=>r.addEventListener('click',()=>{
+      if(r.classList.contains('done')||!sel) return;
+      if(r.dataset.k===sel.dataset.k){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        r.classList.add('done'); sel=null; done++;
+        if(stat){
+          stat.querySelector('b').textContent=done;
+          if(done===total) stat.querySelector('i').innerHTML='<em>全部配对完成 ✓</em>';
+        }
+      }else{
+        const s=sel; r.classList.add('bad'); s.classList.add('bad');
+        setTimeout(()=>{r.classList.remove('bad'); s.classList.remove('bad');},420);
+      }
+    }));
+  });
+
+  const q = new URLSearchParams(location.search);
+  go(q.has('p') ? +q.get('p') : 0);
+})();
+</script>
+</body>
+</html>
