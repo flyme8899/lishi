@@ -164,7 +164,7 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
                     xs,ys=zip(*r); ax.plot(xs,ys,color='#4a3b2c',lw=.7,alpha=.65,zorder=5)
     ax.set_axis_off()
     if title:
-        ax.text(ext[0]+(ext[1]-ext[0])*.018,ext[3]-(ext[3]-ext[2])*.022,title,fontsize=25,weight='bold',
+        ax.text(ext[0]+(ext[1]-ext[0])*.035,ext[3]-(ext[3]-ext[2])*.04,title,fontsize=25,weight='bold',
                 color='#17324a',va='top',ha='left',zorder=20,
                 bbox=dict(boxstyle='round,pad=0.45',facecolor='white',alpha=.82,edgecolor='none'))
     if scale:
@@ -183,7 +183,7 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
                     arrowprops=dict(facecolor='#17324a',edgecolor='white',width=3,headwidth=14,headlength=16),zorder=20)
         ax.text(nx,ny+(ext[3]-ext[2])*.052,'北',fontsize=15,weight='bold',ha='center',va='bottom',color='#17324a',zorder=20,path_effects=HALO)
     if credit:
-        ax.text(ext[1]-(ext[1]-ext[0])*.012,ext[2]+(ext[3]-ext[2])*.032,'底图: Natural Earth / 高程: Terrarium · 晕渲垂直夸大',
+        ax.text(ext[1]-(ext[1]-ext[0])*.03,ext[2]+(ext[3]-ext[2])*.045,'底图: Natural Earth / 高程: Terrarium · 晕渲垂直夸大',
                 fontsize=10.5,color='white',ha='right',va='bottom',zorder=20,path_effects=HALOD)
     return fig,ax,elev,lons,lats
 
@@ -314,7 +314,7 @@ def asia_profile():
     ax2.axhline(30,color='#c0392b',lw=2.4)
     ax2.text(41,30.7,'剖面线 30°N',fontsize=14,weight='bold',color='#c0392b',path_effects=HALO)
     ax2.set_yticks([25,30,35]); ax2.tick_params(labelsize=11)
-    fig.text(.985,.012,'底图: Natural Earth / 高程: Terrarium · 剖面纵轴为真实海拔',fontsize=10.5,ha='right',color='#456')
+    fig.text(.965,.028,'底图: Natural Earth / 高程: Terrarium · 剖面纵轴为真实海拔',fontsize=10.5,ha='right',color='#456')
     save(fig,'asia_profile.png')
 
 def asia_city_map():
@@ -538,12 +538,12 @@ def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_query
         iy=int(np.argmin(np.abs(la2-lat))); ix=int(np.argmin(np.abs(lo2-lon)))
         zz=max(float(zsurf[iy,ix]),0)+zmax*0.06
         ax.text(lon*kx,lat,zz,txt,fontsize=fs,weight='bold',color=col,ha='center',zorder=30,path_effects=HALO)
-    fig.text(.022,.955,title,fontsize=30,weight='bold',color='#17324a',va='top',ha='left',
+    fig.text(.04,.94,title,fontsize=30,weight='bold',color='#17324a',va='top',ha='left',
              bbox=dict(boxstyle='round,pad=0.45',facecolor='white',alpha=.85,edgecolor='none'))
     if subtitle:
-        fig.text(.022,.885,subtitle,fontsize=16.5,color='#23455f',va='top',ha='left',
+        fig.text(.04,.87,subtitle,fontsize=16.5,color='#23455f',va='top',ha='left',
                  bbox=dict(boxstyle='round,pad=0.4',facecolor='white',alpha=.75,edgecolor='none'))
-    fig.text(.985,.018,f'真实高程 DEM 立体渲染 · 垂直夸大 ×{exag} · 底图: Natural Earth / 高程: Terrarium',
+    fig.text(.965,.03,f'真实高程 DEM 立体渲染 · 垂直夸大 ×{exag} · 底图: Natural Earth / 高程: Terrarium',
              fontsize=11,ha='right',color='#17324a',path_effects=HALO)
     if photo_query:
         cands=rank_cands(commons_search(photo_query),['Rice-Terraces','rice terraces'],['Tribesman','portrait'])
@@ -671,8 +671,8 @@ def make_photo(name,query,caption):
             d.text((48,40),caption,font=fcap,fill=(23,50,74))
             credit=f"照片: Wikimedia Commons / {c['author'] or '佚名'} / {c['license']}"
             cw=d.textlength(credit,font=fcr)
-            d.rectangle([1600-cw-36,1067-42,1600,1067],fill=(0,0,0,120))
-            d.text((1600-cw-18,1067-34),credit,font=fcr,fill=(255,255,255))
+            d.rectangle([1600-cw-58,1067-60,1584,1051],fill=(0,0,0,120))
+            d.text((1600-cw-40,1067-52),credit,font=fcr,fill=(255,255,255))
             im.save(f'{OUT}/{name}',quality=92)
             print('photo saved',name,c['title'],c['license'])
             return c

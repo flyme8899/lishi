@@ -193,12 +193,12 @@ def new_fig():
 
 def title_box(ax, title, sub=None):
     txt = title + (('\n' + sub) if sub else '')
-    ax.text(0.018, 0.972, txt, transform=ax.transAxes, fontsize=25, fontweight='bold',
+    ax.text(0.04, 0.95, txt, transform=ax.transAxes, fontsize=25, fontweight='bold',
             color='#1d2b33', va='top', ha='left', linespacing=1.35, zorder=60,
             bbox=dict(boxstyle='round,pad=0.45', fc='white', ec='#9db3bd', alpha=0.88))
 
 def credit(ax, text='底图: Natural Earth / 高程: Terrarium'):
-    ax.text(0.992, 0.012, text, transform=ax.transAxes, fontsize=11.5, color='#33505e',
+    ax.text(0.965, 0.03, text, transform=ax.transAxes, fontsize=11.5, color='#33505e',
             va='bottom', ha='right', zorder=60, path_effects=HALO)
 
 def north_arrow(ax, x=0.962, y=0.90):
@@ -457,12 +457,12 @@ def fetch_photo(out_name, title, caption, focal_y):
     f_cap = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', 34)
     f_cred = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc', 19)
     tw = dr.textlength(caption, font=f_cap)
-    dr.rounded_rectangle([26, H - 88, 26 + tw + 40, H - 26], radius=14, fill=(18, 32, 40, 178))
-    dr.text((46, H - 76), caption, font=f_cap, fill=(255, 255, 255, 255))
+    dr.rounded_rectangle([48, H - 110, 48 + tw + 40, H - 48], radius=14, fill=(18, 32, 40, 178))
+    dr.text((68, H - 98), caption, font=f_cap, fill=(255, 255, 255, 255))
     cred = f'照片: {artist} · {lic} · Wikimedia Commons'
     cw = dr.textlength(cred, font=f_cred)
-    dr.rounded_rectangle([W - cw - 44, H - 58, W - 18, H - 18], radius=9, fill=(18, 32, 40, 150))
-    dr.text((W - cw - 31, H - 50), cred, font=f_cred, fill=(235, 242, 246, 255))
+    dr.rounded_rectangle([W - cw - 70, H - 80, W - 44, H - 40], radius=9, fill=(18, 32, 40, 150))
+    dr.text((W - cw - 57, H - 72), cred, font=f_cred, fill=(235, 242, 246, 255))
     im.save(os.path.join(OUT, out_name), quality=90)
     print('photo', out_name, im.size, lic, artist, os.path.getsize(os.path.join(OUT, out_name)))
     page = 'https://commons.wikimedia.org/wiki/' + urllib.parse.quote(title.replace(' ', '_'))

@@ -787,7 +787,7 @@ def make_photo(out, title, cap_t, cap_s, focal):
     credit = f"照片: {info['artist'][:38]} / Wikimedia Commons · {info['license']}"
     fnt = ImageFont.truetype(FONT, 19)
     twd = dr.textlength(credit, font=fnt)
-    dr.text((W - 24 - twd, H - 30), credit, font=fnt, fill=(205, 220, 210))
+    dr.text((W - 48 - twd, H - 48), credit, font=fnt, fill=(205, 220, 210))
     im.save(f"{OUT}/{out}", quality=90)
     print(out, im.size, os.path.getsize(f"{OUT}/{out}"), "|", info["license"], "|", info["artist"][:50])
     return info
