@@ -13,8 +13,8 @@
       https://commons.wikimedia.org/wiki/File:Peach_flowers_21_March_2022.jpg
   ch2 微观结构  “Common-salt.jpg”（食盐晶体微距）  Edal Anton Lefterov  CC BY-SA 3.0
       https://commons.wikimedia.org/wiki/File:Common-salt.jpg
-  ch3 物质特性  “Balance5.jpg”（古董分析天平细节） Sarcyn              CC BY-SA 3.0
-      https://commons.wikimedia.org/wiki/File:Balance5.jpg
+  ch3 物质特性  “Simple balance scales-02.jpg”（双盘天平全景，左右秤盘与横梁完整入画） Lilly M  CC BY-SA 3.0
+      https://commons.wikimedia.org/wiki/File:Simple_balance_scales-02.jpg
   ch4 大地      “Grand Canyon 20060612.jpg”（地层） Rigel              CC BY-SA 3.0
       https://commons.wikimedia.org/wiki/File:Grand_Canyon_20060612.jpg
   ch5 制造工程  “ITMO 3D Print.jpg”（3D 打印机）    ITMO University     CC BY-SA 4.0
@@ -47,8 +47,8 @@ CHAPTERS = [
      (0.50, 0.42), 1.00, (178, 58, 44), (1.12, 1.05, 1.02, 1.25)),
     ('ch2', 'Common-salt.jpg', 'Edal Anton Lefterov', 'CC BY-SA 3.0',
      (0.50, 0.50), 1.04, (42, 107, 168), (1.05, 1.10, 1.04, 1.35)),
-    ('ch3', 'Balance5.jpg', 'Sarcyn', 'CC BY-SA 3.0',
-     (0.52, 0.27), 1.00, (185, 114, 19), (1.06, 1.07, 1.01, 1.30)),
+    ('ch3', 'Simple balance scales-02.jpg', 'Lilly M', 'CC BY-SA 3.0',
+     (0.50, 0.48), 1.00, (185, 114, 19), (1.06, 1.07, 1.01, 1.30)),
     ('ch4', 'Grand Canyon 20060612.jpg', 'Rigel', 'CC BY-SA 3.0',
      (0.50, 0.60), 1.24, (185, 114, 19), (1.14, 1.06, 1.02, 1.25)),
     ('ch5', 'ITMO 3D Print.jpg', 'ITMO University', 'CC BY-SA 4.0',
@@ -139,7 +139,7 @@ def style(img, accent):
     m = 26 * SS
     d.rectangle([m, m, img.width - m, img.height - m],
                 outline=PAPER + (110,), width=3 * SS // 2)
-    bx, by = 54 * SS, img.height - 62 * SS
+    bx, by = 96 * SS, img.height - 118 * SS
     d.rounded_rectangle([bx, by, bx + 118 * SS, by + 13 * SS], 6 * SS,
                         fill=accent + (235,))
     d.ellipse([bx + 132 * SS, by, bx + 145 * SS, by + 13 * SS],

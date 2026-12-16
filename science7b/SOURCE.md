@@ -35,7 +35,7 @@ python3 audit2.py                                      # 章级知识点核查
 
 - ch1 桃花：Terragio67, *Peach flowers 21 March 2022.jpg*, CC BY-SA 4.0
 - ch2 食盐晶体：Edal Anton Lefterov, *Common-salt.jpg*, CC BY-SA 3.0
-- ch3 分析天平：Sarcyn, *Balance5.jpg*, CC BY-SA 3.0
+- ch3 双盘天平：Lilly M, *Simple balance scales-02.jpg*, CC BY-SA 3.0
 - ch4 大峡谷地层：Rigel, *Grand Canyon 20060612.jpg*, CC BY-SA 3.0
 - ch5 3D 打印机：ITMO University, *ITMO 3D Print.jpg*, CC BY-SA 4.0
 
