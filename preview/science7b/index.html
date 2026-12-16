@@ -73,6 +73,9 @@ h1 em{font-style:normal;color:#FFE1A8;}
 .thumb.safe img{position:absolute;inset:0;height:100%;}
 .thumb.safe img.thumb-bg{object-fit:cover;filter:blur(22px) brightness(.94);transform:scale(1.15);}
 .thumb.safe img.thumb-fg{object-fit:contain;object-position:right center;}
+/* 五章全宽卡：加高取景框，打印机整图完整入画居中放大，不再偏右偏小/裁顶 */
+.chapter.wide .thumb.safe{height:300px;}
+.chapter.wide .thumb.safe img.thumb-fg{object-position:center;}
 .thumb::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,transparent 55%,rgba(18,38,58,.38));}
 .badge{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
@@ -142,6 +145,7 @@ h1 em{font-style:normal;color:#FFE1A8;}
   .chapters{grid-template-columns:1fr;gap:16px;margin-top:18px;}
   .thumb img{height:176px;}
   .thumb.safe{height:176px;}
+  .chapter.wide .thumb.safe{height:240px;}
   .body{padding:18px 20px 20px;}
   .btn-unit{width:100%;justify-content:center;min-height:48px;}
   .lessons a{min-height:54px;padding:9px 8px;}

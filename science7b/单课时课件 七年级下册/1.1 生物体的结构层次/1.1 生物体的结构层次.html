@@ -374,10 +374,16 @@ main{inset:78px 0 0 0;}
   display:grid;place-items:center;}
 .brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;white-space:nowrap;}
 .brand small{display:block;margin-top:3px;font-size:11.3px;letter-spacing:2.4px;color:#8A7F6F;}
-.tabs{display:flex;gap:6px;margin-left:10px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
-  mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);}
+.tabs-wrap{position:relative;flex:1;min-width:0;margin-left:10px;display:flex;}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:52px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);}
 .tabs::-webkit-scrollbar{display:none;}
+.tabs-more{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;
+  min-width:44px;height:44px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(90deg,rgba(246,241,231,0),#F6F1E7 45%);color:#2563A8;
+  font-size:22px;font-weight:700;line-height:1;display:none;align-items:center;justify-content:flex-end;padding-right:6px;}
+.tabs-wrap.has-more .tabs-more{display:inline-flex;}
 .tabs button{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;font-size:16.2px;
   color:#6B6257;white-space:nowrap;}
 .tabs button:hover{background:#E3EDF7;color:#2563A8;}
@@ -394,7 +400,8 @@ main{inset:78px 0 0 0;}
   .brand small{font-size:10px;letter-spacing:1.2px;}
   .pager{margin-left:auto;gap:6px;font-size:12.5px;}
   .pager button{min-width:44px;height:44px;}
-  .tabs{order:3;flex:1 1 100%;margin-left:0;gap:4px;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+  .tabs-wrap{order:3;flex:1 1 100%;margin-left:0;}
+  .tabs{gap:4px;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
   .tabs button{min-height:44px;padding:10px 12px;font-size:14px;}
 }
 </style>
@@ -404,7 +411,7 @@ main{inset:78px 0 0 0;}
 <div id="viewport"><div id="canvas">
 <header class="nav">
   <div class="brand"><span class="logo">科</span><div><b>1.1 生物体的结构层次</b><small>浙教版 · 七年级下册</small></div></div>
-  <nav class="tabs" id="tabs"><button class="on">单元首页</button><button>你身上有多少个“零件”</button><button>从细胞到个体</button><button>在显微镜下找组织</button><button>五种组织</button><button>本课小结与检测</button></nav>
+  <div class="tabs-wrap" id="tabs-wrap"><nav class="tabs" id="tabs" aria-label="章节导航"><button class="on" title="单元首页">单元首页</button><button title="你身上有多少个“零件”">你身上有多少个“零件”</button><button title="从细胞到个体，一层一层搭起来">从细胞到个体</button><button title="在显微镜下找组织">显微找组织</button><button title="细胞分化出五类植物组织、四类动物组织">五种组织</button><button title="本课小结与检测">本课小结与检测</button></nav><button class="tabs-more" id="tabs-more" type="button" title="更多导航" aria-label="滚动查看更多导航">›</button></div>
   <div class="pager">
     <button id="kp-toggle" title="显示/隐藏考点">考点</button>
     <button id="prev">‹</button><span id="pager">01 / 06</span><button id="next">›</button>
@@ -531,6 +538,16 @@ main{inset:78px 0 0 0;}
   }
   window.go=go;
   tabs.forEach(function(t,k){t.addEventListener('click',function(){go(k);});});
+  var tabsEl=document.getElementById('tabs'),tabsWrap=document.getElementById('tabs-wrap'),
+      tabsMore=document.getElementById('tabs-more');
+  function tabsHint(){
+    if(!tabsEl||!tabsWrap)return;
+    var more=tabsEl.scrollWidth-tabsEl.clientWidth-tabsEl.scrollLeft>8;
+    tabsWrap.classList.toggle('has-more',more);
+  }
+  if(tabsEl){tabsEl.addEventListener('scroll',tabsHint,{passive:true});
+    addEventListener('resize',tabsHint);setTimeout(tabsHint,60);tabsHint();}
+  if(tabsMore)tabsMore.onclick=function(){tabsEl.scrollBy({left:260,behavior:'smooth'});};
   document.getElementById('prev').onclick=function(){go(cur-1);};
   document.getElementById('next').onclick=function(){go(cur+1);};
   addEventListener('keydown',function(e){
