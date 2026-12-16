@@ -14,6 +14,63 @@ from figbase import (AMBER, BLUE, GREEN, GRAY, INK, LINE, PAPER, PURPLE, RED, SO
 MUT = '#5A6E78'      # 次要文字（对比度足够）
 EARTHY = '#8C7A5B'
 
+_FEARTH_STYLE = """<style>
+.fearth-lf-fold{transform-box:fill-box;transform-origin:center;animation:fearth-lf-fold 3.6s ease-in-out infinite alternate}
+@keyframes fearth-lf-fold{from{transform:scaleX(1.015)}to{transform:scaleX(.955)}}
+.fearth-lf-push-l{animation:fearth-lf-push-l 3.6s ease-in-out infinite alternate}
+@keyframes fearth-lf-push-l{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.fearth-lf-push-r{animation:fearth-lf-push-r 3.6s ease-in-out infinite alternate}
+@keyframes fearth-lf-push-r{from{transform:translateX(5px)}to{transform:translateX(-5px)}}
+.fearth-lf-up{animation:fearth-lf-up 4.2s ease-in-out infinite alternate}
+@keyframes fearth-lf-up{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+.fearth-lf-down{animation:fearth-lf-down 4.2s ease-in-out infinite alternate}
+@keyframes fearth-lf-down{from{transform:translateY(-3px)}to{transform:translateY(5px)}}
+.fearth-lf-rock{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-lf-rock 2.8s ease-in-out infinite alternate}
+@keyframes fearth-lf-rock{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.fearth-lf-debris{animation:fearth-lf-debris 1.8s ease-in-out infinite alternate}
+@keyframes fearth-lf-debris{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.fearth-lf-river{stroke-dasharray:3 11;animation:fearth-dash 1s linear infinite}
+@keyframes fearth-dash{to{stroke-dashoffset:-56}}
+.fearth-lf-delta{transform-box:fill-box;transform-origin:0 50%;animation:fearth-lf-delta 3.4s ease-in-out infinite alternate}
+@keyframes fearth-lf-delta{from{transform:scaleX(.82);opacity:.75}to{transform:scaleX(1.06);opacity:1}}
+.fearth-lf-wind{stroke-dasharray:7 7;animation:fearth-dash 1.2s linear infinite}
+.fearth-lf-sand{animation:fearth-lf-sand 2.4s ease-in-out infinite}
+@keyframes fearth-lf-sand{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(30px,7px);opacity:0}}
+.fearth-wx-sun{transform-box:view-box;animation:fearth-spin 26s linear infinite}
+@keyframes fearth-spin{to{transform:rotate(360deg)}}
+.fearth-wx-rain{animation:fearth-wx-rain 1.7s ease-in infinite}
+@keyframes fearth-wx-rain{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(74px);opacity:0}}
+.fearth-wx-card{opacity:0;animation:fearth-wx-card 8s ease-in-out infinite}
+@keyframes fearth-wx-card{0%{opacity:0}5%,20%{opacity:.9}28%,100%{opacity:0}}
+.fearth-wx-crack{stroke-dasharray:6 7;animation:fearth-dash 1.4s linear infinite}
+.fearth-wx-blocks{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-wx-blocks 3s ease-in-out infinite alternate}
+@keyframes fearth-wx-blocks{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(3px) rotate(.4deg)}}
+.fearth-wx-shoot{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-sway 3s ease-in-out infinite alternate}
+@keyframes fearth-sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.fearth-wx-layer{animation:fearth-wx-layer 3.6s ease-in-out infinite alternate}
+@keyframes fearth-wx-layer{from{opacity:.3}to{opacity:1}}
+.fearth-wx-arrow{animation:fearth-wx-arrow 1.6s ease-in-out infinite alternate}
+@keyframes fearth-wx-arrow{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
+.fearth-up-leaf-l{transform-box:fill-box;transform-origin:100% 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
+.fearth-up-leaf-r{transform-box:fill-box;transform-origin:0 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
+.fearth-up-vapor{animation:fearth-up-vapor 2.6s ease-in-out infinite}
+@keyframes fearth-up-vapor{0%{transform:translateY(7px);opacity:0}35%{opacity:.85}100%{transform:translateY(-15px);opacity:0}}
+.fearth-up-up{animation:fearth-up-up 2.8s linear infinite}
+@keyframes fearth-up-up{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(-132px);opacity:0}}
+.fearth-up-down{animation:fearth-up-down 2.8s linear infinite}
+@keyframes fearth-up-down{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(132px);opacity:0}}
+.fearth-up-stem{animation:fearth-up-stem 3.4s linear infinite}
+@keyframes fearth-up-stem{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-176px);opacity:0}}
+.fearth-up-soil{animation:fearth-up-soil 3s ease-in-out infinite}
+@keyframes fearth-up-soil{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx,0px),-36px);opacity:0}}
+.fearth-up-vessel{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
+.fearth-up-sieve{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
+@keyframes fearth-up-pulse{from{transform:scale(.78);opacity:.6}to{transform:scale(1.22);opacity:1}}
+.fearth-up-cambium{transform-box:fill-box;transform-origin:center;animation:fearth-up-cambium 3.6s ease-in-out infinite alternate}
+@keyframes fearth-up-cambium{from{transform:scale(.992);opacity:.75}to{transform:scale(1.008);opacity:1}}
+@media (prefers-reduced-motion:reduce){[class*="fearth-"]{animation:none!important}}
+</style>"""
+
 
 def _grads(prefix, stops):
     """stops: [(id, [(offset, color), ...])] 径向渐变，id 带前缀防同页冲突。"""
@@ -119,24 +176,32 @@ def fig_landform(w=1010, h=470):
     b.append(box(514, 10, 486, h - 20, '', color=GREEN, fill='#FBFEFB', stroke_w=1.2))
     b.append(txt(253, 44, '内力作用 · 来自地球内部', fs=18, fill=RED, weight=700))
     b.append(txt(757, 44, '外力作用 · 太阳能与重力', fs=18, fill=GREEN, weight=700))
+    b.append(_FEARTH_STYLE)
     b.append(txt(253, 68, '使地表高低起伏', fs=13, fill=MUT))
     b.append(txt(757, 68, '使地表趋于平缓', fs=13, fill=MUT))
 
     # 褶皱：三层岩层同步弯曲（背斜—向斜相间），两侧水平挤压箭头
     strata = ['#E8C98F', '#D9A86C', '#B97F45']
+    b.append('<g class="fearth-lf-fold">')  # 两侧挤压下岩层弯曲
     for k, col in enumerate(strata):
         base = 118 + k * 17
         d = f'M 70 {base} q 42 -34 84 0 q 42 30 84 0 q 42 -34 84 0 q 42 30 84 0'
         b.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="13" stroke-linecap="round"/>')
-    b.append(arrow(34, 128, 62, 128, color=RED, w=3))
-    b.append(arrow(472, 128, 444, 128, color=RED, w=3))
+    b.append('</g>')
+    b.append('<g class="fearth-lf-push-l">' + arrow(34, 128, 62, 128, color=RED, w=3) + '</g>')
+    b.append('<g class="fearth-lf-push-r">' + arrow(472, 128, 444, 128, color=RED, w=3) + '</g>')
     b.append(txt(253, 196, '水平挤压 → 岩层弯曲成褶皱（背斜成山）', fs=13.5, fill='#6B5327', weight=600))
 
     # 断层：同一组地层被断层面错断，左盘抬升、右盘下降，层位可对照
+    b.append('<g class="fearth-lf-up">')  # 左盘抬升
     for i, col in enumerate(strata):
         y = 232 + i * 24
         b.append(f'<path d="M 56 {y} L 232 {y} L 218 {y + 22} L 56 {y + 22} Z" fill="{col}" stroke="#8C7A5B" stroke-width="1"/>')
+    b.append('</g><g class="fearth-lf-down">')  # 右盘下降
+    for i, col in enumerate(strata):
+        y = 232 + i * 24
         b.append(f'<path d="M 258 {y + 30} L 450 {y + 30} L 450 {y + 52} L 244 {y + 52} Z" fill="{col}" stroke="#8C7A5B" stroke-width="1"/>')
+    b.append('</g>')
     b.append(f'<path d="M 244 222 L 216 332" stroke="{RED}" stroke-width="3"/>')
     b.append(arrow(150, 224, 150, 204, color=RED, w=2.6))
     b.append(arrow(360, 352, 360, 372, color=RED, w=2.6))
@@ -148,24 +213,31 @@ def fig_landform(w=1010, h=470):
     for cx, name, note in scenes:
         b.append(_card(cx - 62, 88, 124, 128, GREEN, '#FFFFFF'))
         if name == '风化':
+            b.append('<g class="fearth-lf-rock">')
             b.append(f'<path d="M {cx - 36} 186 L {cx - 26} 128 L {cx - 4} 108 L {cx + 24} 120 L {cx + 38} 186 Z" '
                      f'fill="url(#l-rock)" stroke="{EARTHY}" stroke-width="1.6"/>')
             b.append(f'<path d="M {cx - 4} 108 L {cx - 10} 140 L {cx + 4} 158 L {cx - 2} 186 '
                      f'M {cx - 10} 140 L {cx - 30} 152 M {cx + 4} 158 L {cx + 30} 146" fill="none" stroke="#6B5327" stroke-width="1.8"/>')
-            for dx in (-30, -8, 16, 34):
-                b.append(f'<circle cx="{cx + dx}" cy="196" r="4" fill="#D8CDB6" stroke="{EARTHY}"/>')
+            b.append('</g>')
+            for dk, dx in enumerate((-30, -8, 16, 34)):
+                b.append(f'<circle class="fearth-lf-debris" style="animation-delay:{dk * .3}s" '
+                         f'cx="{cx + dx}" cy="196" r="4" fill="#D8CDB6" stroke="{EARTHY}"/>')
         elif name == '流水':
             b.append(f'<path d="M {cx - 44} 104 L {cx - 12} 104 L {cx} 158 L {cx + 12} 104 L {cx + 44} 104 '
                      f'L {cx + 44} 196 L {cx - 44} 196 Z" fill="#DCE8C8" stroke="#8CA86B" stroke-width="1.4"/>')
             b.append(f'<path d="M {cx} 110 q -4 26 0 48 q 14 14 30 20" fill="none" stroke="{BLUE}" stroke-width="5" stroke-linecap="round"/>')
-            b.append(f'<path d="M {cx + 8} 190 q 24 -12 38 -2 q -18 10 -38 2 Z" fill="#EAD9A8" stroke="#C9A24A"/>')
+            b.append(f'<path class="fearth-lf-river" d="M {cx} 110 q -4 26 0 48 q 14 14 30 20" fill="none" '
+                     f'stroke="#DCEBF7" stroke-width="2.4" stroke-linecap="round"/>')
+            b.append(f'<path class="fearth-lf-delta" d="M {cx + 8} 190 q 24 -12 38 -2 q -18 10 -38 2 Z" fill="#EAD9A8" stroke="#C9A24A"/>')
         else:
             b.append(f'<path d="M {cx - 48} 196 q 26 -52 58 -44 q 30 8 40 44 Z" fill="#F0DFB4" stroke="#C9A24A" stroke-width="1.6"/>')
             b.append(f'<path d="M {cx + 10} 152 q 22 10 34 40" fill="none" stroke="#C9A24A" stroke-width="2"/>')
-            for yy in (116, 130, 144):
-                b.append(f'<path d="M {cx - 46} {yy} q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/>')
-            for dx, dy in ((-20, 108), (6, 100), (28, 112)):
-                b.append(f'<circle cx="{cx + dx}" cy="{dy}" r="2.4" fill="#C9A24A"/>')
+            for wk, yy in enumerate((116, 130, 144)):
+                b.append(f'<path class="fearth-lf-wind" style="animation-delay:{wk * .3}s" '
+                         f'd="M {cx - 46} {yy} q 26 -8 48 0" fill="none" stroke="#B9A98A" stroke-width="2"/>')
+            for sk, (dx, dy) in enumerate(((-20, 108), (6, 100), (28, 112))):
+                b.append(f'<circle class="fearth-lf-sand" style="animation-delay:{sk * .7}s" '
+                         f'cx="{cx + dx}" cy="{dy}" r="2.4" fill="#C9A24A" opacity="0"/>')
         b.append(txt(cx, 242, name, fs=16, fill=GREEN, weight=700))
         b.append(txt(cx, 266, note, fs=13, fill=MUT))
     b.append(txt(757, 312, '长江三角洲是流水堆积，黄土沟壑是流水侵蚀', fs=13.5, fill='#4B6472'))
@@ -182,13 +254,17 @@ def fig_weather(w=1000, h=470):
          _grads('s', [('rock', [('0%', '#D8CDB6'), ('100%', '#A99B7E')]),
                       ('soil', [('0%', '#9A7648'), ('100%', '#5A4630')])])]
     # 日照与降雨（成土的外因，贯穿全程）
+    b.append(_FEARTH_STYLE)
     b.append('<circle cx="72" cy="56" r="24" fill="#F6C453" stroke="#D99A26" stroke-width="2"/>')
+    b.append('<g class="fearth-wx-sun" style="transform-origin:72px 56px">')
     for k in range(8):
         a = k * math.pi / 4
         b.append(f'<path d="M {72 + 30 * math.cos(a):.0f} {56 + 30 * math.sin(a):.0f} '
                  f'L {72 + 40 * math.cos(a):.0f} {56 + 40 * math.sin(a):.0f}" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/>')
-    for x in (430, 478, 526):
-        b.append(f'<path d="M {x} 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="{BLUE}" stroke-width="1.4"/>')
+    b.append('</g>')
+    for rk, x in enumerate((430, 478, 526)):
+        b.append(f'<path class="fearth-wx-rain" style="animation-delay:{rk * .5}s" '
+                 f'd="M {x} 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="{BLUE}" stroke-width="1.4"/>')
     b.append(txt(500, 88, '冷热交替 · 水与冰 · 生物作用', fs=13.5, fill=MUT))
     stages = [
         ('裸露岩石', ['岩浆岩、沉积岩出露地表'], '#8C7A5B'),
@@ -200,20 +276,26 @@ def fig_weather(w=1000, h=470):
     for i, (t, lines, col) in enumerate(stages):
         cx = 128 + i * 246
         b.append(f'<line x1="{cx - 100}" y1="{base + 4}" x2="{cx + 100}" y2="{base + 4}" stroke="#D9CBB4" stroke-width="3"/>')
+        b.append(f'<rect class="fearth-wx-card" style="animation-delay:{i * 2}s" x="{cx - 104}" y="148" '
+                 f'width="208" height="150" rx="14" fill="none" stroke="{AMBER}" stroke-width="3"/>')
         if i == 0:  # 完整基岩：节理面
             b.append(f'<path d="M {cx - 88} {base} L {cx - 64} {base - 78} L {cx - 24} {base - 112} '
                      f'L {cx + 22} {base - 100} L {cx + 58} {base - 68} L {cx + 88} {base} Z" '
                      f'fill="url(#s-rock)" stroke="{col}" stroke-width="2"/>')
             b.append(f'<path d="M {cx - 64} {base - 78} L {cx - 8} {base - 58} L {cx + 22} {base - 100} '
                      f'M {cx - 8} {base - 58} L {cx - 2} {base}" fill="none" stroke="{col}" stroke-width="1.4" opacity=".6"/>')
+            b.append(f'<path class="fearth-wx-crack" d="M {cx - 24} {base - 110} L {cx - 8} {base - 58} '
+                     f'L {cx - 2} {base - 2}" fill="none" stroke="#6B5327" stroke-width="2.6" stroke-linecap="round"/>')
         elif i == 1:  # 碎块堆积，粒径向下变细
             blocks = [(-58, -34, 44, 34), (-6, -52, 52, 52), (48, -30, 40, 30), (-34, -78, 38, 30), (22, -84, 34, 26)]
+            b.append('<g class="fearth-wx-blocks">')  # 碎块松动沉降
             for dx, dy, bw, bh in blocks:
                 b.append(f'<path d="M {cx + dx - bw // 2} {base + dy + bh} L {cx + dx - bw // 3} {base + dy} '
                          f'L {cx + dx + bw // 3} {base + dy + 6} L {cx + dx + bw // 2} {base + dy + bh} Z" '
                          f'fill="#E4D6BC" stroke="{col}" stroke-width="1.6"/>')
             for dx in (-76, -44, 0, 40, 74):
                 b.append(f'<circle cx="{cx + dx}" cy="{base - 6}" r="4" fill="#D8CDB6" stroke="{col}"/>')
+            b.append('</g>')
         else:  # 土体剖面丘
             fill = '#B99A66' if i == 2 else 'url(#s-soil)'
             b.append(f'<path d="M {cx - 90} {base} q 20 -92 90 -92 q 70 0 90 92 Z" fill="{fill}" stroke="{col}" stroke-width="2"/>')
@@ -222,19 +304,22 @@ def fig_weather(w=1000, h=470):
             # 幼苗与根系
             for k in range(3):
                 bx = cx - 44 + k * 44
-                b.append(f'<path d="M {bx} {base - 88} q 0 -20 -12 -28 M {bx} {base - 88} q 2 -22 14 -30" '
-                         f'fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/>')
+                b.append(f'<g class="fearth-wx-shoot" style="animation-delay:{k * .3}s">'
+                         f'<path d="M {bx} {base - 88} q 0 -20 -12 -28 M {bx} {base - 88} q 2 -22 14 -30" '
+                         f'fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round"/></g>')
                 b.append(f'<path d="M {bx} {base - 84} q -6 18 -14 26 M {bx} {base - 84} q 0 20 2 30 M {bx} {base - 84} q 8 16 14 24" '
                          f'fill="none" stroke="#E8DCC2" stroke-width="1.8"/>')
             if i == 3:  # 土壤分层（表层 / 淋溶层 / 母质层，自上而下）
-                for dy, lab in ((-64, '表层'), (-38, '淋溶层'), (-12, '母质层')):
-                    b.append(f'<path d="M {cx - 82} {base + dy + 14} q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="1.6" opacity=".8"/>')
+                for lk, (dy, lab) in enumerate(((-64, '表层'), (-38, '淋溶层'), (-12, '母质层'))):
+                    b.append(f'<path class="fearth-wx-layer" style="animation-delay:{lk * .8}s" '
+                             f'd="M {cx - 82} {base + dy + 14} q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="2.2"/>')
                     b.append(txt(cx + 86, base + dy + 18, lab, fs=13, fill=col, anchor='start', weight=700, halo=True))
         b.append(txt(cx, 340, t, fs=16, fill=col, weight=700))
         for k, ln in enumerate(lines):
             b.append(txt(cx, 366 + k * 20, ln, fs=13, fill=MUT))
         if i < 3:
-            b.append(arrow(cx + 102, base - 52, cx + 142, base - 52, color=GRAY, w=2.6))
+            b.append(f'<g class="fearth-wx-arrow" style="animation-delay:{i * .25}s">'
+                     + arrow(cx + 102, base - 52, cx + 142, base - 52, color=GRAY, w=2.6) + '</g>')
     b.append(_card(210, 398, 580, 48, AMBER, '#FFFCF5'))
     b.append(txt(500, 428, '形成 1 cm 土壤往往需要上百年 · 须珍惜保护', fs=14, fill='#8A6A2E', weight=600))
     return svg(w, h, ''.join(b))
@@ -330,6 +415,7 @@ def fig_uptake(w=1000, h=470):
     b = [defs(TEAL, GREEN, AMBER, BLUE, RED),
          _grads('u', [('soil', [('0%', '#EFE3C8'), ('100%', '#D8BE8E')]),
                       ('leaf', [('0%', '#A8D8B0'), ('100%', '#4E9A5F')])])]
+    b.append(_FEARTH_STYLE)
     # 土壤层
     b.append(f'<rect x="36" y="318" width="330" height="92" rx="10" fill="url(#u-soil)" stroke="#C9A24A" stroke-width="1.4"/>')
     for dx, dy in ((60, 352), (120, 382), (300, 356), (250, 392), (90, 398)):
@@ -339,9 +425,11 @@ def fig_uptake(w=1000, h=470):
     px = 200
     b.append(f'<path d="M {px} 326 L {px} 150" stroke="#2C8355" stroke-width="10" stroke-linecap="round"/>')
     for sgn, y, ln in ((-1, 168, 104), (1, 150, 112), (-1, 128, 84), (1, 108, 78)):
+        b.append(f'<g class="fearth-up-leaf-{"l" if sgn < 0 else "r"}" style="animation-delay:{(y % 3) * .4}s">')
         b.append(f'<path d="M {px} {y} q {ln * .55 * sgn:.0f} -30 {ln * sgn} -8 q {-ln * .4 * sgn:.0f} 34 {-ln * sgn} 8 Z" '
                  f'fill="url(#u-leaf)" stroke="{GREEN}" stroke-width="1.8"/>')
         b.append(f'<path d="M {px} {y} q {ln * .55 * sgn:.0f} -16 {ln * .92 * sgn:.0f} -8" fill="none" stroke="#2C6B45" stroke-width="1.6"/>')
+        b.append('</g>')
     b.append(f'<path d="M {px - 6} 322 L {px} 402 L {px + 6} 322 Z" fill="#C89B62" stroke="#8C6B45"/>')
     for k in range(3):
         y = 338 + k * 18
@@ -352,8 +440,9 @@ def fig_uptake(w=1000, h=470):
                  f'stroke="#B99A66" stroke-width="1.6" fill="none"/>')
     b.append(txt(px, 66, '叶：光合作用 · 蒸腾散水', fs=15, fill=GREEN, weight=700))
     # 蒸腾水汽
-    for dx in (-70, 0, 70):
-        b.append(f'<path d="M {px + dx} 96 q -8 -12 0 -22 q 8 -10 0 -20" fill="none" stroke="{BLUE}" stroke-width="2.4" opacity=".65"/>')
+    for vk, dx in enumerate((-70, 0, 70)):
+        b.append(f'<path class="fearth-up-vapor" style="animation-delay:{vk * .8}s" '
+                 f'd="M {px + dx} 96 q -8 -12 0 -22 q 8 -10 0 -20" fill="none" stroke="{BLUE}" stroke-width="2.4"/>')
     # 双向运输箭头（贴茎两侧，标签外置不压图）
     b.append(arrow(px + 34, 308, px + 34, 176, color=BLUE, w=3.4))
     b.append(txt(px + 48, 232, '导管 ↑ 水、无机盐', fs=14, fill=BLUE, anchor='start', weight=700))
@@ -362,19 +451,34 @@ def fig_uptake(w=1000, h=470):
     b.append(txt(px - 48, 232, '筛管 ↓ 有机物', fs=14, fill=AMBER, anchor='end', weight=700))
     b.append(txt(px - 48, 256, '在韧皮部中', fs=13, fill=MUT, anchor='end'))
 
+    # 物质流：土壤溶液 → 根毛 → 导管上行至叶；有机物经筛管下行
+    for k in range(4):
+        b.append(f'<circle class="fearth-up-up" style="animation-delay:{k * .7}s" cx="{px + 34}" cy="308" '
+                 f'r="4.4" fill="{BLUE}" stroke="#FFFFFF" stroke-width="1.2" opacity="0"/>')
+        b.append(f'<circle class="fearth-up-down" style="animation-delay:{k * .7 + .35}s" cx="{px - 34}" cy="176" '
+                 f'r="4.4" fill="{AMBER}" stroke="#FFFFFF" stroke-width="1.2" opacity="0"/>')
+        b.append(f'<circle class="fearth-up-stem" style="animation-delay:{k * .85}s" cx="{px - 3}" cy="326" '
+                 f'r="3.4" fill="#7FB6D9" opacity="0"/>')
+        b.append(f'<circle class="fearth-up-stem" style="animation-delay:{k * .85 + .42}s" cx="{px + 3}" cy="326" '
+                 f'r="3" fill="#E8B34B" opacity="0"/>')
+    for k, (sx, sy, sdx) in enumerate(((92, 388, 74), (142, 400, 42), (262, 394, -46), (312, 380, -78))):
+        b.append(f'<circle class="fearth-up-soil" style="--dx:{sdx}px;animation-delay:{k * .75}s" '
+                 f'cx="{sx}" cy="{sy}" r="4" fill="{BLUE}" opacity="0"/>')
     # 茎横切放大（与 fig_rootstem 同一结构语言）
     b.append(txt(620, 70, '茎横切放大', fs=16, fill=INK, weight=700))
     cx, cy = 620, 218
     b.append(f'<circle cx="{cx}" cy="{cy}" r="108" fill="#8C6B45"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="97" fill="#B7D3A8"/>')
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="90" fill="#E88CA0"/>')
+    b.append(f'<circle class="fearth-up-cambium" cx="{cx}" cy="{cy}" r="90" fill="#E88CA0"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="86" fill="#F3E2BC"/>')
     for r in (68, 50, 34):
         b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#C9A24A" stroke-width="2" opacity=".7"/>')
     for k in range(12):
         a = k * math.pi / 6 + .15
-        b.append(f'<circle cx="{cx + 58 * math.cos(a):.0f}" cy="{cy + 58 * math.sin(a):.0f}" r="6" fill="#DCEBF7" stroke="{BLUE}" stroke-width="1.4"/>')
-        b.append(f'<circle cx="{cx + 93 * math.cos(a + .26):.0f}" cy="{cy + 93 * math.sin(a + .26):.0f}" r="3.6" fill="#E4F1DA" stroke="{GREEN}" stroke-width="1.2"/>')
+        b.append(f'<circle class="fearth-up-vessel" style="animation-delay:{k * .12}s" '
+                 f'cx="{cx + 58 * math.cos(a):.0f}" cy="{cy + 58 * math.sin(a):.0f}" r="6" fill="#DCEBF7" stroke="{BLUE}" stroke-width="1.4"/>')
+        b.append(f'<circle class="fearth-up-sieve" style="animation-delay:{k * .12 + .6}s" '
+                 f'cx="{cx + 93 * math.cos(a + .26):.0f}" cy="{cy + 93 * math.sin(a + .26):.0f}" r="3.6" fill="#E4F1DA" stroke="{GREEN}" stroke-width="1.2"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="12" fill="#FFF6DE" stroke="#C9A24A" stroke-width="1.6"/>')
     for name, ax, ay, tx, ty, col in [
             ('韧皮部 · 筛管', cx + 72, cy - 62, 764, 128, GREEN),

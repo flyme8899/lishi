@@ -6,7 +6,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, fig_compare, fig_mind, fig_states
 from pages_ch2_5 import DENSITY, HEAT, TEMP
-from lesson_kit import act, b64, build_lesson, photo, quiz, sec, viewer
+from lesson_kit import (act, b64, build_lesson, photo, quiz, sec, viewer,
+                        vx_density, vx_icemelt)
 
 M = os.path.join(ROOT, 'models', 'balance.glb')
 
@@ -42,7 +43,7 @@ p31 = [
         [('单位换算', '计算', '1 mL = 1 cm³；1 g/cm³ = 1×10³ kg/m³，换算时不要漏掉 10³。', ''),
          ('误差', '分析', '先测质量再测体积，避免橡皮沾水后质量偏大。', 'blue')],
         ['天平读数', '排水法测体积', '密度计算与单位换算'],
-        task='设计步骤测出一枚硬币的密度（写出需要补充的测量量）。'),
+        task='设计步骤测出一枚硬币的密度（写出需要补充的测量量）。', widget=vx_density()),
     quiz('本课小结与检测', '三道题检查天平读数、密度概念与计算。',
          [('砝码总质量 50 g，游码在 2.4 g 处，物体质量为', ['50 g', '52.4 g', '47.6 g', '2.4 g'], 1,
            '读数 = 砝码总质量 + 游码所对刻度值。'),
@@ -93,7 +94,7 @@ p32 = [
         [('读数', '规范', '温度计玻璃泡不能碰容器壁和底；读数时视线与液柱上表面齐平。', ''),
          ('解释', '结论', '水平段表示冰在熔化，吸热但温度不变，这个温度就是熔点。', 'blue')],
         ['晶体熔化的特点', '温度—时间图像的读法', '水浴加热的作用'],
-        task='比较冰和蜡的熔化图像，说出哪一个是晶体，依据是什么。'),
+        task='比较冰和蜡的熔化图像，说出哪一个是晶体，依据是什么。', widget=vx_icemelt()),
     quiz('本课小结与检测', '三道题检查物态变化名称与吸放热。',
          [('下列现象属于凝华的是', ['冰雪消融', '湿衣服晾干', '霜的形成', '水沸腾'], 2,
            '霜是水蒸气直接变成固态冰晶，属凝华，放热。'),

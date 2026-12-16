@@ -5,7 +5,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, fig_compare, fig_cycle, fig_levels, fig_mind
-from lesson_kit import act, b64, build_lesson, photo, quiz, sec, viewer
+from lesson_kit import (act, b64, build_lesson, photo, quiz, sec, viewer,
+                        vx_microbe, vx_pollen)
 from pages_ch1 import BUD, GERMINATE, ORGANS, OVIPAROUS, PROTIST, REPRO, SEED
 
 MODEL_FLOWER = os.path.join(ROOT, 'models', 'peach_flower.glb')
@@ -150,9 +151,8 @@ p13 = [
                         '昆虫、风、水都能帮助传粉。', ''),
          ('受精', '第二步', '花粉萌发形成花粉管，穿过花柱进入胚珠，精子与卵细胞结合形成<b>受精卵</b>。', 'blue'),
          ('发育', '第三步', '受精后，<b>子房发育成果实</b>，<b>胚珠发育成种子</b>，子房壁发育成果皮，受精卵发育成胚。', 'green')],
-        '<div style="display:flex;height:100%;align-items:center;justify-content:center;font-size:17px;color:#4B6472;">'
-        '<div style="text-align:center;line-height:2.4;">传粉 → 花粉管萌发 → 受精 → <b style="color:#0E6E7E;">子房→果实</b>　<b style="color:#B97213;">胚珠→种子</b></div></div>',
-        '一条线串起传粉、受精与果实种子的形成。',
+        vx_pollen(),
+        '虚拟实验：切换自花/异花/套袋对照，看花粉管生长、受精与子房发育成果实。',
         ['传粉与受精的先后顺序', '子房→果实、胚珠→种子', '果实内种子数目与胚珠数目的关系'],
         tip='<b>推算</b>一个果实里有多粒种子（如西瓜），说明子房里有多个胚珠。'),
     quiz('本课小结与检测', '三道题检查花的结构、发育对应关系与无性生殖。',
@@ -212,7 +212,8 @@ p14 = [
         [('控制变量', '方法', '设置“未接触”的对照培养皿，说明菌落来自环境而不是培养基本身。', ''),
          ('安全', '规范', '不培养人体致病菌，不打开培养皿嗅闻，实验后彻底洗手。', 'blue')],
         ['微生物的分布与繁殖', '菌落形态的初步判断', '对照实验的设置'],
-        task='记录三天内菌落数目和形态的变化，用一句话解释“为什么温暖处更容易长霉”。'),
+        task='记录三天内菌落数目和形态的变化，用一句话解释“为什么温暖处更容易长霉”。',
+        widget=vx_microbe()),
     quiz('本课小结与检测', '三道题检查三类微生物的结构与生殖方式。',
          [('细菌与真菌在结构上的主要区别是', ['有无细胞壁', '有无成形的细胞核', '有无细胞膜', '有无细胞质'], 1,
            '细菌没有成形的细胞核，真菌有细胞核，这是两者最本质的区别。'),

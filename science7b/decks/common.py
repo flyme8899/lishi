@@ -112,8 +112,25 @@ def fig_flow(steps, w=980, h=300, note=''):
 
 def fig_cycle(nodes, w=760, h=560, cx=380, cy=272, r=185, note=''):
     import math
-    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', _marker('cycle-ar', TEAL2)]
     n = len(nodes)
+    pct = 100 / max(n, 1)  # 每节点高亮占整圈的百分比；类名带 n 防同页多环图样式互覆
+    fcyc_style = (
+        '<style>'
+        f'.fcyc{n}-arc{{stroke-dasharray:2.5 13.5;animation:fcyc{n}-dash 1s linear infinite}}'
+        f'@keyframes fcyc{n}-dash{{to{{stroke-dashoffset:-16}}}}'
+        f'.fcyc{n}-dot{{transform-box:view-box;animation:fcyc{n}-spin {n * 2}s linear infinite}}'
+        f'@keyframes fcyc{n}-spin{{to{{transform:rotate(360deg)}}}}'
+        f'.fcyc{n}-node{{opacity:0;animation:fcyc{n}-node {n * 2}s ease-in-out infinite}}'
+        f'@keyframes fcyc{n}-node{{0%{{opacity:0}}3%,{max(pct - 3, 4):.1f}%{{opacity:1}}'
+        f'{min(pct + 2, 99):.1f}%,100%{{opacity:0}}}}'
+        f'.fcyc{n}-badge{{transform-box:fill-box;transform-origin:center;'
+        f'animation:fcyc{n}-badge {n * 2}s ease-in-out infinite}}'
+        f'@keyframes fcyc{n}-badge{{0%,100%{{transform:scale(1)}}'
+        f'{min(pct / 2, 12):.1f}%{{transform:scale(1.35)}}'
+        f'{min(pct, 24):.1f}%{{transform:scale(1)}}}}'
+        f'@media (prefers-reduced-motion:reduce){{[class*="fcyc{n}-"]{{animation:none!important}}}}'
+        '</style>')
+    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', fcyc_style, _marker('cycle-ar', TEAL2)]
     # 先画环形箭头（在节点卡片之下），再画节点，避免箭头压字
     for i in range(n):
         a0 = -math.pi / 2 + 2 * math.pi * (i + 0.16) / n
@@ -123,17 +140,28 @@ def fig_cycle(nodes, w=760, h=560, cx=380, cy=272, r=185, note=''):
         x1, y1 = cx + rr * math.cos(a1), cy + rr * math.sin(a1)
         out.append(f'<path d="M{x0:.1f} {y0:.1f} A{rr} {rr} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" '
                    f'stroke="{TEAL2}" stroke-width="3" opacity=".8" marker-end="url(#cycle-ar)"/>')
+        # 沿环流动的虚线点，指示循环方向
+        out.append(f'<path class="fcyc{n}-arc" d="M{x0:.1f} {y0:.1f} A{rr} {rr} 0 0 1 {x1:.1f} {y1:.1f}" '
+                   f'fill="none" stroke="{TEAL}" stroke-width="3.6" stroke-linecap="round"/>')
     for i, (main, sub) in enumerate(nodes):
         a = -math.pi / 2 + 2 * math.pi * i / n
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
         bw, bh = 168, 88
         out.append(_card(x - bw / 2, y - bh / 2, bw, bh, '#CFE2E8'))
-        out.append(f'<circle cx="{x - bw / 2 + 22:.1f}" cy="{y - bh / 2 + 22:.1f}" r="12" fill="{TEAL}"/>')
+        out.append(f'<circle class="fcyc{n}-badge" style="animation-delay:{i * 2}s" '
+                   f'cx="{x - bw / 2 + 22:.1f}" cy="{y - bh / 2 + 22:.1f}" r="12" fill="{TEAL}"/>')
         out.append(f'<text x="{x - bw / 2 + 22:.1f}" y="{y - bh / 2 + 27:.1f}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{i + 1}</text>')
         out.append(f'<text x="{x:.1f}" y="{y - 4:.1f}" text-anchor="middle" font-size="{_fit_fs(main, bw - 24, 23)}" font-weight="700" fill="{INK}">{_esc(main)}</text>')
         lines = _wrap(sub, bw - 24, 14.5)
         for k, line in enumerate(lines[:2]):
             out.append(f'<text x="{x:.1f}" y="{y + 24 + k * 20:.1f}" text-anchor="middle" font-size="14.5" fill="{MUT}">{_esc(line)}</text>')
+        # 当前节点依次高亮（与旅行点同步，2 秒/节点）
+        out.append(f'<rect class="fcyc{n}-node" style="animation-delay:{i * 2}s" x="{x - bw / 2:.1f}" '
+                   f'y="{y - bh / 2:.1f}" width="{bw}" height="{bh}" rx="16" fill="none" '
+                   f'stroke="{TEAL}" stroke-width="3.2"/>')
+    # 沿环旅行的圆点（自顶部节点起顺时针）
+    out.append(f'<circle class="fcyc{n}-dot" style="transform-origin:{cx}px {cy}px" '
+               f'cx="{cx}" cy="{cy - (r - 6)}" r="7" fill="{TEAL}" stroke="#FFFFFF" stroke-width="2"/>')
     if note:
         lines = _wrap(note, 240, 16)
         for k, line in enumerate(lines[:3]):
@@ -240,7 +268,13 @@ def fig_atom(w=760, h=520):
     """氧原子结构示意：8 质子 + 8 中子，核外电子 2,6 分层（未按真实比例）。"""
     import math
     cx, cy = 330, 258
-    s = ['<defs>' + _ball_grad('atom-p', '#F6C9BC', '#E08A72', RED)
+    s = ['<style>'
+         '.atom-orb1{transform-box:view-box;transform-origin:330px 258px;animation:atom-spin 6s linear infinite}'
+         '.atom-orb2{transform-box:view-box;transform-origin:330px 258px;animation:atom-spin 11s linear infinite}'
+         '@keyframes atom-spin{to{transform:rotate(360deg)}}'
+         '@media (prefers-reduced-motion:reduce){[class*="atom-"]{animation:none!important}}'
+         '</style>',
+         '<defs>' + _ball_grad('atom-p', '#F6C9BC', '#E08A72', RED)
          + _ball_grad('atom-n', '#EDEFF1', '#B9C2C9', '#7E8A92')
          + _ball_grad('atom-cloud', '#EAF1FA', '#C4D9EE', '#8FB4D8') + '</defs>']
     s.append(f'<circle cx="{cx}" cy="{cy}" r="212" fill="url(#atom-cloud)" opacity=".30"/>')
@@ -258,12 +292,13 @@ def fig_atom(w=760, h=520):
                  f'stroke="{RED if is_p else "#7E8A92"}" stroke-width="1.2"/>')
         if is_p:
             s.append(f'<text x="{cx + dx:.0f}" y="{cy + dy + 5:.0f}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">+</text>')
-    for k in range(2):
-        a = math.radians(50 + k * 180)
-        s.append(_electron(cx + 104 * math.cos(a), cy + 104 * math.sin(a), 10, BLUE))
-    for k in range(6):
-        a = math.radians(k * 60 + 18)
-        s.append(_electron(cx + 178 * math.cos(a), cy + 178 * math.sin(a), 10, BLUE))
+    inner = ''.join(_electron(cx + 104 * math.cos(math.radians(50 + k * 180)),
+                              cy + 104 * math.sin(math.radians(50 + k * 180)), 10, BLUE)
+                    for k in range(2))
+    outer = ''.join(_electron(cx + 178 * math.cos(math.radians(k * 60 + 18)),
+                              cy + 178 * math.sin(math.radians(k * 60 + 18)), 10, BLUE)
+                    for k in range(6))
+    s.append(f'<g class="atom-orb1">{inner}</g><g class="atom-orb2">{outer}</g>')
     # 引线标注（全部落在画布内）
     def leader(x1, y1, x2, y2, col=GRAY if False else '#8FA3AD'):
         return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="1.3"/>'
@@ -285,7 +320,23 @@ def fig_atom(w=760, h=520):
 def fig_diffusion(w=900, h=470):
     """扩散：左右两种气体抽去隔板后均匀混合，微粒数守恒。"""
     import math
-    s = [_marker('diff-ar', TEAL2),
+    s = ['<style>'
+         '.diff-jit{animation:diff-jit 2.6s ease-in-out infinite alternate}'
+         '.diff-mix-a{animation:diff-mix-a 5s ease-in-out infinite alternate}'
+         '.diff-mix-b{animation:diff-mix-b 6s ease-in-out infinite alternate}'
+         '.diff-mix-c{animation:diff-mix-c 5.5s ease-in-out infinite alternate}'
+         '.diff-mix-d{animation:diff-mix-d 6.5s ease-in-out infinite alternate}'
+         '.diff-flow{stroke-dasharray:7 6;animation:diff-flow 1s linear infinite}'
+         '.diff-trail{animation:diff-trail 2.4s ease-in-out infinite alternate}'
+         '@keyframes diff-jit{from{transform:translate(-3px,2px)}to{transform:translate(3px,-3px)}}'
+         '@keyframes diff-mix-a{from{transform:translate(-13px,7px)}to{transform:translate(6px,-9px)}}'
+         '@keyframes diff-mix-b{from{transform:translate(6px,-11px)}to{transform:translate(-14px,10px)}}'
+         '@keyframes diff-mix-c{from{transform:translate(-10px,-13px)}to{transform:translate(6px,12px)}}'
+         '@keyframes diff-mix-d{from{transform:translate(6px,9px)}to{transform:translate(-14px,-11px)}}'
+         '@keyframes diff-flow{to{stroke-dashoffset:-13}}'
+         '@keyframes diff-trail{from{opacity:.2}to{opacity:.75}}'
+         '@media (prefers-reduced-motion:reduce){[class*="diff-"]{animation:none!important}}'
+         '</style>', _marker('diff-ar', TEAL2),
          '<defs>' + _ball_grad('diff-a', '#F8D9AE', '#EEA15C', AMBER)
          + _ball_grad('diff-b', '#BFE6EC', '#5FB3C2', TEAL) + '</defs>']
     boxes = [(36, '混合前：隔板分隔'), (492, '混合后：均匀混合')]
@@ -306,27 +357,32 @@ def fig_diffusion(w=900, h=470):
         return pts
 
     # 左箱：左半橙、右半青，中间隔板
-    for (x, y) in scatter(62, 92, 196, 344, 3, 16):
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="url(#diff-a)" stroke="{AMBER}" stroke-width="1.3"/>')
-    for (x, y) in scatter(248, 92, 382, 344, 7, 16):
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="url(#diff-b)" stroke="{TEAL}" stroke-width="1.3"/>')
+    for i, (x, y) in enumerate(scatter(62, 92, 196, 344, 3, 16)):
+        s.append(f'<g class="diff-jit" style="animation-delay:{-i * .37:.2f}s">'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="url(#diff-a)" stroke="{AMBER}" stroke-width="1.3"/></g>')
+    for i, (x, y) in enumerate(scatter(248, 92, 382, 344, 7, 16)):
+        s.append(f'<g class="diff-jit" style="animation-delay:{-i * .43:.2f}s">'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="url(#diff-b)" stroke="{TEAL}" stroke-width="1.3"/></g>')
     s.append(f'<rect x="218" y="64" width="8" height="308" fill="#8FA9B5"/>')
     s.append(f'<rect x="212" y="52" width="20" height="16" rx="4" fill="#6E8A96"/>')
     s.append(f'<text x="238" y="46" font-size="14" font-weight="700" fill="{FAINT}">↑ 抽去隔板</text>')
-    s.append(f'<line x1="424" y1="218" x2="474" y2="218" stroke="{TEAL2}" stroke-width="3" marker-end="url(#diff-ar)"/>')
+    s.append(f'<line class="diff-flow" x1="424" y1="218" x2="474" y2="218" stroke="{TEAL2}" stroke-width="3" marker-end="url(#diff-ar)"/>')
     # 右箱：统一网格交错排布两种微粒（各 16 个，与混合前守恒），带运动轨迹
     for i in range(32):
         col_i, row_i = i % 8, i // 8
         x = 528 + (col_i + 0.5) * 42 + math.sin(i * 39.7) * 7
         y = 96 + (row_i + 0.5) * 64 + math.cos(i * 27.3) * 10
         is_a = (col_i + row_i * 3) % 2 == 0
+        mix = 'abcd'[i % 4]
         if is_a:
             a = i * 2.4
-            s.append(f'<path d="M{x - 19 * math.cos(a):.1f} {y - 19 * math.sin(a):.1f} q {9 * math.sin(a):.1f} {-9 * math.cos(a):.1f} {19 * math.cos(a):.1f} {19 * math.sin(a):.1f}" '
+            s.append(f'<path class="diff-trail" style="animation-delay:{-i * .29:.2f}s" d="M{x - 19 * math.cos(a):.1f} {y - 19 * math.sin(a):.1f} q {9 * math.sin(a):.1f} {-9 * math.cos(a):.1f} {19 * math.cos(a):.1f} {19 * math.sin(a):.1f}" '
                      f'fill="none" stroke="{AMBER}" stroke-width="1.6" opacity=".55"/>')
-            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="url(#diff-a)" stroke="{AMBER}" stroke-width="1.3"/>')
+            s.append(f'<g class="diff-mix-{mix}" style="animation-delay:{-i * .53:.2f}s">'
+                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="url(#diff-a)" stroke="{AMBER}" stroke-width="1.3"/></g>')
         else:
-            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="url(#diff-b)" stroke="{TEAL}" stroke-width="1.3"/>')
+            s.append(f'<g class="diff-mix-{mix}" style="animation-delay:{-i * .61:.2f}s">'
+                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="url(#diff-b)" stroke="{TEAL}" stroke-width="1.3"/></g>')
     s.append(f'<circle cx="60" cy="410" r="9" fill="url(#diff-a)" stroke="{AMBER}"/>')
     s.append(f'<text x="78" y="415" font-size="14" fill="{MUT}">气体甲微粒</text>')
     s.append(f'<circle cx="196" cy="410" r="9" fill="url(#diff-b)" stroke="{TEAL}"/>')
@@ -490,7 +546,20 @@ def fig_states(w=960, h=552):
     rows = [('固', '液', '熔化', '凝固', '晶体熔化时温度不变（熔点）'),
             ('液', '气', '汽化', '液化', '汽化有蒸发和沸腾两种方式'),
             ('固', '气', '升华', '凝华', '如干冰升华、霜的形成（凝华）')]
-    s = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', _marker('states-ar', TEAL2)]
+    s = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', _marker('states-ar', TEAL2), _marker('states-ar-red', RED), _marker('states-ar-blue', BLUE),
+         '<style>'
+         '.states-solid{animation:states-solid .9s ease-in-out infinite alternate}'
+         '.states-liquid{animation:states-liquid 2.8s ease-in-out infinite alternate}'
+         '.states-gas{animation:states-gas 1.7s ease-in-out infinite alternate}'
+         '.states-flow{stroke-dasharray:7 6;animation:states-flow .9s linear infinite}'
+         '.states-flow-r{stroke-dasharray:7 6;animation:states-flow-r .9s linear infinite}'
+         '@keyframes states-solid{from{transform:translate(-1.6px,1px)}to{transform:translate(1.6px,-1.2px)}}'
+         '@keyframes states-liquid{from{transform:translate(-5px,2.5px)}to{transform:translate(5px,-3px)}}'
+         '@keyframes states-gas{from{transform:translate(-11px,6px)}to{transform:translate(12px,-7px)}}'
+         '@keyframes states-flow{to{stroke-dashoffset:-13}}'
+         '@keyframes states-flow-r{to{stroke-dashoffset:13}}'
+         '@media (prefers-reduced-motion:reduce){[class*="states-"]{animation:none!important}}'
+         '</style>']
 
     def particles(cx, cy, state):
         o = []
@@ -498,20 +567,23 @@ def fig_states(w=960, h=552):
             for r_ in range(3):
                 for c_ in range(4):
                     x, y = cx - 33 + c_ * 22, cy - 22 + r_ * 22
-                    o.append(f'<circle cx="{x}" cy="{y}" r="8.5" fill="{BLUE}" opacity=".88"/>')
+                    o.append(f'<g class="states-solid" style="animation-delay:{-(r_ * 4 + c_) * .13:.2f}s">'
+                             f'<circle cx="{x}" cy="{y}" r="8.5" fill="{BLUE}" opacity=".88"/></g>')
                     o.append(f'<path d="M{x - 11} {y} h4 M{x + 7} {y} h4" stroke="{BLUE}" stroke-width="1.6" opacity=".6"/>')
         elif state == '液':    # 间距小、排列无序、可滑动
             pts = [(-34, -18), (-10, -26), (16, -16), (36, -24), (-24, 2), (2, -4),
                    (28, 4), (-36, 22), (-8, 20), (18, 24), (38, 18)]
-            for dx, dy in pts:
-                o.append(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="8.5" fill="{TEAL2}" opacity=".88"/>')
+            for i, (dx, dy) in enumerate(pts):
+                o.append(f'<g class="states-liquid" style="animation-delay:{-i * .31:.2f}s">'
+                         f'<circle cx="{cx + dx}" cy="{cy + dy}" r="8.5" fill="{TEAL2}" opacity=".88"/></g>')
         else:                  # 间距大、自由运动
             pts = [(-40, -26), (6, -32), (42, -18), (-18, 6), (30, 14), (-42, 28), (12, 32)]
             for i, (dx, dy) in enumerate(pts):
                 a = i * 2.1
                 o.append(f'<line x1="{cx + dx - 16 * math.cos(a):.1f}" y1="{cy + dy - 16 * math.sin(a):.1f}" '
                          f'x2="{cx + dx - 8 * math.cos(a):.1f}" y2="{cy + dy - 8 * math.sin(a):.1f}" stroke="{AMBER}" stroke-width="2" opacity=".7"/>')
-                o.append(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="8" fill="{AMBER}" opacity=".9"/>')
+                o.append(f'<g class="states-gas" style="animation-delay:{-i * .23:.2f}s">'
+                         f'<circle cx="{cx + dx}" cy="{cy + dy}" r="8" fill="{AMBER}" opacity=".9"/></g>')
         return ''.join(o)
 
     c0, c1, c2 = 14, 330, 648
@@ -524,17 +596,21 @@ def fig_states(w=960, h=552):
         s.append(_card(c0, y, wd[0], 132, '#DCE8EC', '#F7FAFB'))
         s.append(particles(c0 + 72, y + 62, st_a))
         s.append(f'<text x="{c0 + 72}" y="{y + 118}" text-anchor="middle" font-size="15" font-weight="700" fill="{INK}">{st_a}态</text>')
-        s.append(f'<line x1="{c0 + 128}" y1="{y + 62}" x2="{c0 + 168}" y2="{y + 62}" stroke="{TEAL2}" stroke-width="2.6" marker-end="url(#states-ar)"/>')
+        s.append(f'<line class="states-flow" x1="{c0 + 128}" y1="{y + 62}" x2="{c0 + 168}" y2="{y + 62}" stroke="{TEAL2}" stroke-width="2.6" marker-end="url(#states-ar)"/>')
         s.append(particles(c0 + 228, y + 62, st_b))
         s.append(f'<text x="{c0 + 228}" y="{y + 118}" text-anchor="middle" font-size="15" font-weight="700" fill="{INK}">{st_b}态</text>')
         s.append(_card(c1, y, wd[1], 132, '#EBC9C1', '#FDF3F1'))
         s.append(f'<text x="{c1 + 26}" y="{y + 52}" font-size="27" font-weight="800" fill="{RED}">{h1}</text>')
         s.append(f'<text x="{c1 + 26}" y="{y + 88}" font-size="18" fill="#8C5A50">{st_a} → {st_b}　吸热</text>')
         s.append(f'<text x="{c1 + 26}" y="{y + 116}" font-size="13.5" fill="{FAINT}">{note}</text>')
+        s.append(f'<line class="states-flow" x1="{c1 + 196}" y1="{y + 40}" x2="{c1 + 272}" y2="{y + 40}" '
+                 f'stroke="{RED}" stroke-width="3" marker-end="url(#states-ar-red)"/>')
         s.append(_card(c2, y, wd[2], 132, '#C6D8E8', '#F1F6FB'))
         s.append(f'<text x="{c2 + 26}" y="{y + 52}" font-size="27" font-weight="800" fill="{BLUE}">{h2}</text>')
         s.append(f'<text x="{c2 + 26}" y="{y + 88}" font-size="18" fill="#4A6478">{st_b} → {st_a}　放热</text>')
         s.append(f'<text x="{c2 + 26}" y="{y + 116}" font-size="13.5" fill="{FAINT}">与{h1}互为逆过程</text>')
+        s.append(f'<line class="states-flow-r" x1="{c2 + 272}" y1="{y + 40}" x2="{c2 + 196}" y2="{y + 40}" '
+                 f'stroke="{BLUE}" stroke-width="3" marker-end="url(#states-ar-blue)"/>')
         y += 148
     s.append(f'<text x="{w / 2}" y="{y + 26}" text-anchor="middle" font-size="15" fill="{MUT}">'
              '物态变化中微粒本身不变，改变的是微粒的间距与排列；吸热向“更活”的状态变，放热反之。</text>')

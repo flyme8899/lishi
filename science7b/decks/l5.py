@@ -6,7 +6,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, fig_cycle, fig_flow, fig_mind
 from pages_ch2_5 import CERAMIC, MAKECAT, METAL, PLASTIC
-from lesson_kit import act, b64, build_lesson, photo, quiz, sec, viewer
+from lesson_kit import (act, b64, build_lesson, photo, quiz, sec, viewer,
+                        vx_nameplate)
 
 M = os.path.join(ROOT, 'models', 'printer.glb')
 
@@ -45,7 +46,7 @@ p51 = [
         [('安全', '规范', '喷头与热床高温，取件戴手套；设备运行时不要伸手进入运动区域。', ''),
          ('工程', '权衡', '在“强度—时间—表面质量”之间做取舍，记录你的参数选择理由。', 'blue')],
         ['三维建模与切片', '打印参数对质量的影响', '尺寸精度与测量'],
-        task='为班级设计一件实用小物件（如手机支架），写出建模要点与打印参数。'),
+        task='为班级设计一件实用小物件（如手机支架），写出建模要点与打印参数。', widget=vx_nameplate()),
     quiz('本课小结与检测', '三道题检查制造方式与打印流程。',
          [('3D 打印属于', ['减材制造', '等材制造', '增材制造', '无材料制造'], 2,
            '逐层堆积材料，属增材制造。'),

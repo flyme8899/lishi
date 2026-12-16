@@ -95,7 +95,26 @@ def _thermo(x, y_top, y_bulb, col, level=.62):
 def fig_molforce(w=980, h=430):
     extra = (_ball_grad('mf-ball', '#EAF8F5', '#BFE3DA', '#7FBFB2')
              + _lin_grad('mf-lead', '#D8DEE3', '#9AA5AD', vertical=False))
-    b = [_defs([TEAL, RED, BLUE, GREEN, GRAY], extra)]
+    b = [_defs([TEAL, RED, BLUE, GREEN, GRAY], extra),
+         '<style>'
+         '.mf-in-l{animation:mf-in-l 2.8s ease-in-out infinite alternate}'
+         '.mf-in-r{animation:mf-in-r 2.8s ease-in-out infinite alternate}'
+         '.mf-out-l{animation:mf-out-l 2.8s ease-in-out infinite alternate}'
+         '.mf-out-r{animation:mf-out-r 2.8s ease-in-out infinite alternate}'
+         '.mf-eq-l{animation:mf-eq-l 1.6s ease-in-out infinite alternate}'
+         '.mf-eq-r{animation:mf-eq-r 1.6s ease-in-out infinite alternate}'
+         '.mf-force{animation:mf-force 1.4s ease-in-out infinite alternate}'
+         '.mf-sway{transform-box:view-box;transform-origin:692px 336px;animation:mf-sway 3.2s ease-in-out infinite alternate}'
+         '@keyframes mf-in-l{from{transform:translateX(-4px)}to{transform:translateX(7px)}}'
+         '@keyframes mf-in-r{from{transform:translateX(4px)}to{transform:translateX(-7px)}}'
+         '@keyframes mf-out-l{from{transform:translateX(4px)}to{transform:translateX(-7px)}}'
+         '@keyframes mf-out-r{from{transform:translateX(-4px)}to{transform:translateX(7px)}}'
+         '@keyframes mf-eq-l{from{transform:translateX(-1.6px)}to{transform:translateX(1.6px)}}'
+         '@keyframes mf-eq-r{from{transform:translateX(1.6px)}to{transform:translateX(-1.6px)}}'
+         '@keyframes mf-force{from{opacity:.45}to{opacity:1}}'
+         '@keyframes mf-sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}'
+         '@media (prefers-reduced-motion:reduce){[class*="mf-"]{animation:none!important}}'
+         '</style>']
     # (中心, 标题, 分子半距, 半径, 主导力色, 结论, 说明, 间距标注)
     panels = [(165, '距离较大', 58, 33, GREEN, '引力 &gt; 斥力', '分子相互吸引，靠得更近', '间距 &gt; 平衡距离'),
               (490, '距离很小', 34, 33, RED, '斥力 &gt; 引力', '分子相互排斥，难以再压缩', '间距 &lt; 平衡距离'),
@@ -104,25 +123,26 @@ def fig_molforce(w=980, h=430):
         b.append(_card(cx - 150, 16, 300, 254, col))
         b.append(txt(cx, 48, t1, fs=17, fill=col, weight=700))
         cy = 122
-        for sx in (cx - half, cx + half):
-            b.append(_ball(sx, cy, r, 'mf-ball', TEAL))
-            b.append(f'<circle cx="{sx}" cy="{cy}" r="9" fill="{TEAL}" opacity=".35"/>')
+        move = {GREEN: ('mf-in-l', 'mf-in-r'), RED: ('mf-out-l', 'mf-out-r')}.get(col, ('mf-eq-l', 'mf-eq-r'))
+        for k, sx in enumerate((cx - half, cx + half)):
+            b.append(f'<g class="{move[k]}">' + _ball(sx, cy, r, 'mf-ball', TEAL)
+                     + f'<circle cx="{sx}" cy="{cy}" r="9" fill="{TEAL}" opacity=".35"/></g>')
         # 引力（绿，指向彼此）与斥力（红，背离彼此）始终同时存在，粗细表示大小
         if col == GREEN:      # 引力占优
-            b.append(arrow(cx - half + r - 4, cy - 16, cx - 6, cy - 16, color=GREEN, w=3.4))
-            b.append(arrow(cx + half - r + 4, cy - 16, cx + 6, cy - 16, color=GREEN, w=3.4))
-            b.append(arrow(cx - 8, cy + 20, cx - half + 6, cy + 20, color=RED, w=1.6, dash='4 4'))
-            b.append(arrow(cx + 8, cy + 20, cx + half - 6, cy + 20, color=RED, w=1.6, dash='4 4'))
+            b.append(f'<g class="mf-force">' + arrow(cx - half + r - 4, cy - 16, cx - 6, cy - 16, color=GREEN, w=3.4) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx + half - r + 4, cy - 16, cx + 6, cy - 16, color=GREEN, w=3.4) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx - 8, cy + 20, cx - half + 6, cy + 20, color=RED, w=1.6, dash='4 4') + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx + 8, cy + 20, cx + half - 6, cy + 20, color=RED, w=1.6, dash='4 4') + '</g>')
         elif col == RED:      # 斥力占优
-            b.append(arrow(cx - 6, cy - 16, cx - half - r + 14, cy - 16, color=RED, w=3.4))
-            b.append(arrow(cx + 6, cy - 16, cx + half + r - 14, cy - 16, color=RED, w=3.4))
-            b.append(arrow(cx - half - 2, cy + 20, cx - 10, cy + 20, color=GREEN, w=1.6, dash='4 4'))
-            b.append(arrow(cx + half + 2, cy + 20, cx + 10, cy + 20, color=GREEN, w=1.6, dash='4 4'))
+            b.append(f'<g class="mf-force">' + arrow(cx - 6, cy - 16, cx - half - r + 14, cy - 16, color=RED, w=3.4) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx + 6, cy - 16, cx + half + r - 14, cy - 16, color=RED, w=3.4) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx - half - 2, cy + 20, cx - 10, cy + 20, color=GREEN, w=1.6, dash='4 4') + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx + half + 2, cy + 20, cx + 10, cy + 20, color=GREEN, w=1.6, dash='4 4') + '</g>')
         else:                 # 平衡：两力等大
-            b.append(arrow(cx - half + r - 6, cy - 16, cx - 6, cy - 16, color=GREEN, w=2.6))
-            b.append(arrow(cx + half - r + 6, cy - 16, cx + 6, cy - 16, color=GREEN, w=2.6))
-            b.append(arrow(cx - 6, cy + 20, cx - half - r + 22, cy + 20, color=RED, w=2.6))
-            b.append(arrow(cx + 6, cy + 20, cx + half + r - 22, cy + 20, color=RED, w=2.6))
+            b.append(f'<g class="mf-force">' + arrow(cx - half + r - 6, cy - 16, cx - 6, cy - 16, color=GREEN, w=2.6) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx + half - r + 6, cy - 16, cx + 6, cy - 16, color=GREEN, w=2.6) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx - 6, cy + 20, cx - half - r + 22, cy + 20, color=RED, w=2.6) + '</g>')
+            b.append(f'<g class="mf-force">' + arrow(cx + 6, cy + 20, cx + half + r - 22, cy + 20, color=RED, w=2.6) + '</g>')
         b.append(txt(cx - 96, 84, '引力', fs=13, fill=GREEN, weight=700))
         b.append(txt(cx + 96, 84, '斥力', fs=13, fill=RED, weight=700))
         # 间距双向标注（量两分子中心距）
@@ -147,8 +167,8 @@ def fig_molforce(w=980, h=430):
         b.append(f'<ellipse cx="{px}" cy="{yy + 3}" rx="28" ry="4.5" fill="#EDF1F4" opacity=".8"/>')
         b.append(f'<rect x="{px - 22}" y="{yy + 5}" width="7" height="24" rx="3.5" fill="#FFFFFF" opacity=".45"/>')
     b.append(f'<line x1="{px - 32}" y1="336" x2="{px + 32}" y2="336" stroke="{GREEN}" stroke-width="2.6" stroke-dasharray="6 4"/>')
-    b.append(f'<path d="M {px} 370 v 8 q 0 7 -7 7" fill="none" stroke="#7E8A92" stroke-width="2.4"/>')
-    b.append(f'<path d="M {px - 16} 390 h 32 l -5 18 h -22 Z" fill="#8C959C" stroke="#6E787F" stroke-width="1.2"/>')
+    b.append(f'<g class="mf-sway"><path d="M {px} 370 v 8 q 0 7 -7 7" fill="none" stroke="#7E8A92" stroke-width="2.4"/>'
+             f'<path d="M {px - 16} 390 h 32 l -5 18 h -22 Z" fill="#8C959C" stroke="#6E787F" stroke-width="1.2"/></g>')
     b.append(_leader(px + 30, 336, 748, 322, GREEN))
     b.append(txt(754, 318, '端面锉平、压紧后', fs=13.5, fill=MUT, anchor='start'))
     b.append(txt(754, 340, '两铅柱“粘”在一起', fs=13.5, fill=MUT, anchor='start'))
@@ -163,7 +183,21 @@ def fig_atomstory(w=1020, h=470):
              + _ball_grad('as-thomson', '#EAF1FA', '#BFD6EE', '#7FA8CF')
              + _ball_grad('as-nucleus', '#F6C98F', '#E39A3B', '#A96A14')
              + _ball_grad('as-cloud', '#E7E1F7', '#B9AEE0', '#7E6FC0'))
-    b = [_defs([TEAL, BLUE, AMBER, PURPLE, RED, GRAY], extra)]
+    b = [_defs([TEAL, BLUE, AMBER, PURPLE, RED, GRAY], extra),
+         '<style>'
+         '.as-hl{opacity:0;animation:as-hl 8s ease-in-out infinite}'
+         '.as-next{animation:as-next 8s ease-in-out infinite}'
+         '.as-orb{animation:as-spin 7s linear infinite}'
+         '.as-orb2{animation:as-spin 10s linear infinite}'
+         '.as-jit{animation:as-jit 2.2s ease-in-out infinite alternate}'
+         '.as-flow{animation:as-flow 1.6s ease-in-out infinite alternate}'
+         '@keyframes as-hl{0%{opacity:0}4%{opacity:1}21%{opacity:1}25%{opacity:0}100%{opacity:0}}'
+         '@keyframes as-next{0%,100%{opacity:.3}50%{opacity:1}}'
+         '@keyframes as-spin{to{transform:rotate(360deg)}}'
+         '@keyframes as-jit{from{transform:translate(-2.5px,1.5px)}to{transform:translate(2.5px,-2px)}}'
+         '@keyframes as-flow{from{opacity:.35}to{opacity:1}}'
+         '@media (prefers-reduced-motion:reduce){[class*="as-"]{animation:none!important}}'
+         '</style>']
     stages = [
         ('1808 · 道尔顿', '实心球模型', ('原子是不可再分的', '实心球体'), TEAL),
         ('1897 · 汤姆生', '葡萄干布丁模型', ('正电荷均匀分布，电子', '像葡萄干嵌在其中'), BLUE),
@@ -182,17 +216,19 @@ def fig_atomstory(w=1020, h=470):
             b.append(_ball(cx, cy, r, 'as-thomson', BLUE))
             for dx, dy in [(-34, -30), (4, -42), (38, -14), (-14, -6), (22, 22), (-38, 24), (0, 44), (44, 38)]:
                 b.append(txt(cx + dx, cy + dy + 5, '+', fs=15, fill=BLUE, weight=700, op=.65))
-            for dx, dy in [(-24, -20), (18, -28), (30, 8), (-8, 18), (-34, 6), (8, -2)]:
-                b.append(_electron(cx + dx, cy + dy, 7.5, BLUE))
+            for k, (dx, dy) in enumerate([(-24, -20), (18, -28), (30, 8), (-8, 18), (-34, 6), (8, -2)]):
+                b.append(f'<g class="as-jit" style="animation-delay:{-k * .34:.2f}s">'
+                         + _electron(cx + dx, cy + dy, 7.5, BLUE) + '</g>')
         elif i == 2:
             b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFCF5" stroke="{AMBER}" stroke-width="1.6" stroke-dasharray="5 5"/>')
             for ang in (18, 78, 138):
                 b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="52" ry="21" fill="none" stroke="{AMBER}" stroke-width="1.3" opacity=".75" '
                          f'transform="rotate({ang} {cx} {cy})"/>')
             b.append(_ball(cx, cy, 13, 'as-nucleus', AMBER))
-            for ang in (18, 138, 258):
-                a = math.radians(ang)
-                b.append(_electron(cx + 52 * math.cos(a), cy + 21 * math.sin(a) * 1.9, 7, AMBER))
+            els = ''.join(_electron(cx + 52 * math.cos(math.radians(ang)),
+                                    cy + 21 * math.sin(math.radians(ang)) * 1.9, 7, AMBER)
+                          for ang in (18, 138, 258))
+            b.append(f'<g class="as-orb" style="transform-box:view-box;transform-origin:{cx}px {cy}px">{els}</g>')
             b.append(_leader(cx + 10, cy - 10, cx + 62, cy - 62, AMBER))
             b.append(txt(cx + 66, cy - 58, '原子核', fs=13, fill=AMBER, anchor='start', weight=700))
         else:
@@ -200,17 +236,22 @@ def fig_atomstory(w=1020, h=470):
             for rr in (26, 44, 58):
                 b.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{PURPLE}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>')
             b.append(_ball(cx, cy, 12, 'as-nucleus', AMBER))
-            for k in range(2):
-                a = math.radians(40 + k * 180)
-                b.append(_electron(cx + 26 * math.cos(a), cy + 26 * math.sin(a), 6.5, PURPLE))
-            for k in range(8):
-                a = math.radians(k * 45 + 14)
-                b.append(_electron(cx + 44 * math.cos(a), cy + 44 * math.sin(a), 6.5, PURPLE))
+            inner = ''.join(_electron(cx + 26 * math.cos(math.radians(40 + k * 180)),
+                                      cy + 26 * math.sin(math.radians(40 + k * 180)), 6.5, PURPLE)
+                            for k in range(2))
+            outer = ''.join(_electron(cx + 44 * math.cos(math.radians(k * 45 + 14)),
+                                      cy + 44 * math.sin(math.radians(k * 45 + 14)), 6.5, PURPLE)
+                            for k in range(8))
+            b.append(f'<g class="as-orb" style="transform-box:view-box;transform-origin:{cx}px {cy}px">{inner}</g>')
+            b.append(f'<g class="as-orb2" style="transform-box:view-box;transform-origin:{cx}px {cy}px">{outer}</g>')
         b.append(txt(cx, 232, name, fs=16, fill=INK, weight=700))
         b.append(txt(cx, 256, note[0], fs=13, fill=MUT))
         b.append(txt(cx, 275, note[1], fs=13, fill=MUT))
+        b.append(f'<rect class="as-hl" style="animation-delay:{i * 2}s" x="{cx - 115}" y="20" width="230" '
+                 f'height="262" rx="16" fill="none" stroke="{col}" stroke-width="3.4"/>')
         if i < 3:
-            b.append(arrow(cx + 119, cy, cx + 131, cy, color=GRAY, w=2.6))
+            b.append(f'<g class="as-next" style="animation-delay:{i * 2 + 1.4}s">'
+                     + arrow(cx + 119, cy, cx + 131, cy, color=GRAY, w=2.6) + '</g>')
     # 底部：α 粒子散射实验装置（放射源 → 金箔 → 荧光屏）
     b.append(_card(20, 300, 980, 150, AMBER, '#FFFCF5'))
     b.append(txt(48, 332, '卢瑟福 α 粒子散射实验', fs=15.5, fill='#6B5327', weight=700, anchor='start'))
@@ -226,13 +267,14 @@ def fig_atomstory(w=1020, h=470):
     b.append(f'<path d="M 452 348 A 118 118 0 0 1 452 440" fill="none" stroke="{BLUE}" stroke-width="5" stroke-linecap="round" opacity=".75"/>')
     b.append(txt(478, 444, '荧光屏', fs=13, fill=BLUE, weight=700, anchor='start'))
     # 绝大多数直穿
-    for dy in (-22, -8, 6, 20):
-        b.append(arrow(112, 398 + dy * .35, 446, 398 + dy * 1.55, color=RED, w=1.8))
+    for k, dy in enumerate((-22, -8, 6, 20)):
+        b.append(f'<g class="as-flow" style="animation-delay:{-k * .4:.2f}s">'
+                 + arrow(112, 398 + dy * .35, 446, 398 + dy * 1.55, color=RED, w=1.8) + '</g>')
     # 极少数大角度偏转 / 弹回
     b.append(arrow(112, 392, 290, 382, color=RED, w=1.8))
-    b.append(arrow(292, 380, 372, 330, color=RED, w=2.2))
+    b.append(f'<g class="as-flow">' + arrow(292, 380, 372, 330, color=RED, w=2.2) + '</g>')
     b.append(arrow(112, 404, 290, 410, color=RED, w=1.8))
-    b.append(arrow(292, 412, 196, 446, color=RED, w=2.2))
+    b.append(f'<g class="as-flow">' + arrow(292, 412, 196, 446, color=RED, w=2.2) + '</g>')
     b.append(txt(196, 352, '绝大多数直穿', fs=13, fill=RED, weight=700))
     b.append(txt(392, 330, '极少数大角度偏转', fs=13, fill=RED, weight=700))
     b.append(txt(176, 440, '甚至被弹回', fs=13, fill=RED, weight=700))
@@ -248,7 +290,23 @@ def fig_atomstory(w=1020, h=470):
 def fig_ion(w=1000, h=420):
     extra = (_ball_grad('ion-na', '#DCEBF7', '#9CC3E2', '#4E82B4')
              + _ball_grad('ion-cl', '#DDF0E4', '#9FD0B2', '#4E9A6E'))
-    b = [_defs([BLUE, GREEN, AMBER, RED, GRAY], extra)]
+    b = [_defs([BLUE, GREEN, AMBER, RED, GRAY], extra),
+         '<style>'
+         '.ion-orb{animation:ion-spin 9s linear infinite}'
+         '.ion-orb2{animation:ion-spin 13s linear infinite}'
+         '.ion-orb3{animation:ion-spin 17s linear infinite}'
+         '.ion-leave{animation:ion-leave 3.2s ease-in-out infinite}'
+         '.ion-join{animation:ion-join 3.2s ease-in-out infinite}'
+         '.ion-arrow{animation:ion-arrow 1.6s ease-in-out infinite alternate}'
+         '.ion-lat{animation:ion-lat 2.6s ease-in-out infinite alternate}'
+         '@keyframes ion-spin{to{transform:rotate(360deg)}}'
+         '@keyframes ion-leave{0%{transform:translate(-34px,10px);opacity:0}22%{opacity:1}72%{transform:translate(30px,-4px);opacity:1}100%{transform:translate(44px,-6px);opacity:0}}'
+         '@keyframes ion-join{0%{transform:translate(-44px,-6px);opacity:0}28%{opacity:1}78%{transform:translate(34px,10px);opacity:1}100%{transform:translate(46px,14px);opacity:0}}'
+         '@keyframes ion-arrow{from{opacity:.4}to{opacity:1}}'
+         '@keyframes ion-lat{from{transform:translate(-1.4px,1px)}to{transform:translate(1.4px,-1.2px)}}'
+         '@media (prefers-reduced-motion:reduce){[class*="ion-"]{animation:none!important}}'
+         '</style>']
+    _ion_orb = ['ion-orb', 'ion-orb2', 'ion-orb3']
 
     def atom(cx, cy, counts, col, grad, protons, highlight_outer=False, badge=''):
         """玻尔式结构示意：核内标质子数，各电子层电子数与真实排布一致。"""
@@ -261,12 +319,15 @@ def fig_ion(w=1000, h=420):
         o.append(txt(cx, cy + 5, f'+{protons}', fs=15, fill='#12303F', weight=800))
         for ring, n in enumerate(counts):
             rr = radii[ring]
+            shell = []
             for k in range(n):
                 a = -math.pi / 2 + 2 * math.pi * k / n + ring * 0.42
                 ex, ey = cx + rr * math.cos(a), cy + rr * math.sin(a)
                 if highlight_outer and ring == len(counts) - 1:
-                    o.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="12.5" fill="none" stroke="{RED}" stroke-width="2"/>')
-                o.append(_electron(ex, ey, 7.5, col))
+                    shell.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="12.5" fill="none" stroke="{RED}" stroke-width="2"/>')
+                shell.append(_electron(ex, ey, 7.5, col))
+            o.append(f'<g class="{_ion_orb[ring]}" style="transform-box:view-box;'
+                     f'transform-origin:{cx}px {cy}px">' + ''.join(shell) + '</g>')
         if badge:
             bx, by = cx + 66, cy - 66
             o.append(f'<circle cx="{bx}" cy="{by}" r="15" fill="{col}" stroke="#FFFFFF" stroke-width="2"/>')
@@ -278,8 +339,8 @@ def fig_ion(w=1000, h=420):
     b.append(atom(138, cy, [2, 8, 1], BLUE, 'ion-na', 11, highlight_outer=True))
     b.append(txt(138, 238, '钠原子 Na', fs=15, fill=INK, weight=700))
     b.append(txt(138, 262, '质子 11 · 电子 11（2,8,1）', fs=13, fill=MUT))
-    b.append(arrow(238, cy, 300, cy, color=RED, w=2.8))
-    b.append(_electron(269, cy - 26, 7.5, RED))
+    b.append(f'<g class="ion-arrow">' + arrow(238, cy, 300, cy, color=RED, w=2.8) + '</g>')
+    b.append(f'<g class="ion-leave">' + _electron(269, cy - 26, 7.5, RED) + '</g>')
     b.append(txt(269, cy - 48, '失去 1 个电子', fs=13.5, fill=RED, weight=700))
     b.append(atom(398, cy, [2, 8], BLUE, 'ion-na', 11, badge='+'))
     b.append(_rich(398, 238, [('钠离子 Na', 0, 15), ('+', -7, 13), ('（阳离子）', 0, 15)], fill=BLUE, weight=700))
@@ -288,8 +349,8 @@ def fig_ion(w=1000, h=420):
     b.append(atom(618, cy, [2, 8, 7], GREEN, 'ion-cl', 17, highlight_outer=True))
     b.append(txt(618, 238, '氯原子 Cl', fs=15, fill=INK, weight=700))
     b.append(txt(618, 262, '质子 17 · 电子 17（2,8,7）', fs=13, fill=MUT))
-    b.append(arrow(718, cy, 780, cy, color=GREEN, w=2.8))
-    b.append(_electron(749, cy - 26, 7.5, GREEN))
+    b.append(f'<g class="ion-arrow">' + arrow(718, cy, 780, cy, color=GREEN, w=2.8) + '</g>')
+    b.append(f'<g class="ion-join">' + _electron(749, cy - 26, 7.5, GREEN) + '</g>')
     b.append(txt(749, cy - 48, '得到 1 个电子', fs=13.5, fill=GREEN, weight=700))
     b.append(atom(878, cy, [2, 8, 8], GREEN, 'ion-cl', 17, badge='−'))
     b.append(_rich(878, 238, [('氯离子 Cl', 0, 15), ('−', -7, 13), ('（阴离子）', 0, 15)], fill=GREEN, weight=700))
@@ -301,9 +362,11 @@ def fig_ion(w=1000, h=420):
         for k in range(6):
             gx, gy = 84 + k * 46, 314 + row * 42
             is_na = (k + row) % 2 == 0
-            b.append(_ball(gx, gy, 19 if is_na else 21, 'ion-na' if is_na else 'ion-cl',
-                           BLUE if is_na else GREEN))
-            b.append(_rich(gx, gy + 5, [('Na' if is_na else 'Cl', 0, 13), ('+' if is_na else '−', -6, 13)], fill='#12303F', weight=700))
+            b.append(f'<g class="ion-lat" style="animation-delay:{-(k + row * 3) * .29:.2f}s">'
+                     + _ball(gx, gy, 19 if is_na else 21, 'ion-na' if is_na else 'ion-cl',
+                             BLUE if is_na else GREEN)
+                     + _rich(gx, gy + 5, [('Na' if is_na else 'Cl', 0, 13), ('+' if is_na else '−', -6, 13)], fill='#12303F', weight=700)
+                     + '</g>')
     b.append(_rich(212, 394, [('氯化钠晶体中 Na', 0, 13), ('+', -6, 13), (' 与 Cl', 0, 13), ('−', -6, 13), (' 交替排列（1∶1）', 0, 13)], fill=MUT))
     b.append(f'<line x1="392" y1="306" x2="392" y2="382" stroke="#EADFC4" stroke-width="1.6"/>')
     b.append(txt(420, 330, '带相反电荷的离子靠静电作用结合，整块晶体不显电性', fs=14.5, fill='#6B5327', anchor='start', weight=700))
@@ -442,7 +505,22 @@ def fig_elements(w=1020, h=486):
 def fig_heat(w=1000, h=460):
     extra = (_lin_grad('ht-hot', '#F6C98F', '#E8833B')
              + _lin_grad('ht-cold', '#CFE7F5', '#7FB7D8'))
-    b = [_defs([RED, BLUE, AMBER, GREEN, GRAY], extra)]
+    b = [_defs([RED, BLUE, AMBER, GREEN, GRAY], extra),
+         '<style>'
+         '.ht-flow{animation:ht-flow 1.3s ease-in-out infinite alternate}'
+         '.ht-conv{stroke-dasharray:6 6;animation:ht-conv 1.1s linear infinite}'
+         '.ht-conv-r{stroke-dasharray:6 6;animation:ht-conv-r 1.4s linear infinite}'
+         '.ht-curve{stroke-dasharray:640;animation:ht-draw 7s ease-in-out infinite}'
+         '.ht-pt{animation:ht-pt 7s ease-in-out infinite}'
+         '.ht-eq{animation:ht-eq 7s ease-in-out infinite}'
+         '@keyframes ht-flow{from{opacity:.35}to{opacity:1}}'
+         '@keyframes ht-conv{to{stroke-dashoffset:-12}}'
+         '@keyframes ht-conv-r{to{stroke-dashoffset:12}}'
+         '@keyframes ht-draw{0%{stroke-dashoffset:640}55%{stroke-dashoffset:0}88%{stroke-dashoffset:0}100%{stroke-dashoffset:640}}'
+         '@keyframes ht-pt{0%,12%{opacity:0}30%,88%{opacity:1}100%{opacity:0}}'
+         '@keyframes ht-eq{0%,42%{opacity:0}58%,88%{opacity:1}100%{opacity:0}}'
+         '@media (prefers-reduced-motion:reduce){[class*="ht-"]{animation:none!important}}'
+         '</style>']
     # 左：嵌套烧杯实验装置
     b.append(_card(14, 14, 404, 332, LINE))
     b.append(txt(36, 46, '热水与冷水的热传递实验', fs=15.5, fill=INK, weight=700, anchor='start'))
@@ -450,9 +528,17 @@ def fig_heat(w=1000, h=460):
     b.append(_beaker('ht-small', 146, 96, 140, 168, 140, 'ht-hot'))
     b.append(_thermo(216, 62, 196, RED, level=.78))
     b.append(_thermo(112, 84, 252, BLUE, level=.30))
-    # 热由热水经杯壁传向冷水
-    b.append(arrow(150, 226, 104, 226, color=RED, w=2.8))
-    b.append(arrow(282, 226, 328, 226, color=RED, w=2.8))
+    # 热由热水经杯壁传向冷水（传导）；杯内虚线环流为对流示意
+    b.append(f'<g class="ht-flow">' + arrow(150, 226, 104, 226, color=RED, w=2.8) + '</g>')
+    b.append(f'<g class="ht-flow">' + arrow(282, 226, 328, 226, color=RED, w=2.8) + '</g>')
+    b.append(f'<path class="ht-conv" d="M 216 248 q -34 -6 -36 -44 q -1 -30 20 -44" fill="none" '
+             f'stroke="{RED}" stroke-width="2.2" opacity=".65" marker-end="url(#ah-{RED.strip("#")})"/>')
+    b.append(f'<path class="ht-conv" d="M 216 248 q 34 -6 36 -44 q 1 -30 -20 -44" fill="none" '
+             f'stroke="{RED}" stroke-width="2.2" opacity=".65" marker-end="url(#ah-{RED.strip("#")})"/>')
+    b.append(f'<path class="ht-conv-r" d="M 112 292 q -26 -34 -12 -70" fill="none" '
+             f'stroke="{BLUE}" stroke-width="2.2" opacity=".6" marker-end="url(#ah-{BLUE.strip("#")})"/>')
+    b.append(f'<path class="ht-conv-r" d="M 322 292 q 26 -34 12 -70" fill="none" '
+             f'stroke="{BLUE}" stroke-width="2.2" opacity=".6" marker-end="url(#ah-{BLUE.strip("#")})"/>')
     b.append(txt(232, 84, '温度计', fs=13, fill=MUT, anchor='start'))
     b.append(_leader(286, 150, 336, 128, RED))
     b.append(txt(340, 124, '热水', fs=14, fill=RED, anchor='start', weight=700))
@@ -481,11 +567,12 @@ def fig_heat(w=1000, h=460):
     cold = [pt(m, 45 - 25 * math.exp(-m / 2.6)) for m in range(11)]
     for pts, col in [(hot, RED), (cold, BLUE)]:
         d = 'M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in pts)
-        b.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round"/>')
-        for x, y in pts[::2]:
-            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#FFFFFF" stroke="{col}" stroke-width="2.2"/>')
+        b.append(f'<path class="ht-curve" d="{d}" fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round"/>')
+        for k, (x, y) in enumerate(pts[::2]):
+            b.append(f'<circle class="ht-pt" style="animation-delay:{k * .55:.2f}s" cx="{x:.1f}" cy="{y:.1f}" '
+                     f'r="4" fill="#FFFFFF" stroke="{col}" stroke-width="2.2"/>')
     ey = pt(0, 45)[1]
-    b.append(f'<line x1="{pt(6, 45)[0]:.1f}" y1="{ey:.1f}" x2="{x2}" y2="{ey:.1f}" stroke="{GRAY}" stroke-width="1.6" stroke-dasharray="6 5"/>')
+    b.append(f'<line class="ht-eq" x1="{pt(6, 45)[0]:.1f}" y1="{ey:.1f}" x2="{x2}" y2="{ey:.1f}" stroke="{GRAY}" stroke-width="1.6" stroke-dasharray="6 5"/>')
     b.append(txt(880, ey - 14, '热平衡（温度相同）', fs=13.5, fill=MUT, weight=700))
     b.append(txt(pt(0, 80)[0] + 8, pt(0, 80)[1] - 12, '热水 80℃ 放热降温', fs=13.5, fill=RED, anchor='start', weight=700))
     b.append(txt(pt(0, 20)[0] + 8, pt(0, 20)[1] + 24, '冷水 20℃ 吸热升温', fs=13.5, fill=BLUE, anchor='start', weight=700))
@@ -503,7 +590,25 @@ def fig_temp(w=1000, h=436):
     extra = (_lin_grad('tp-cold', '#CFE7F5', '#8FC3E2')
              + _lin_grad('tp-hot', '#F8D9AE', '#EEA15C')
              + _lin_grad('tp-rail', '#C9D2D8', '#8C959C', vertical=False))
-    b = [_defs([AMBER, RED, BLUE, GREEN, GRAY], extra)]
+    b = [_defs([AMBER, RED, BLUE, GREEN, GRAY], extra),
+         '<style>'
+         '.tp-cube{transform-box:fill-box;transform-origin:center;animation:tp-cube 4.5s ease-in-out infinite alternate}'
+         '.tp-fast{animation:tp-fast .85s ease-in-out infinite alternate}'
+         '.tp-slow{animation:tp-slow 3.4s ease-in-out infinite alternate}'
+         '.tp-bub{animation:tp-bub 2.6s ease-in infinite}'
+         '.tp-bub-fast{animation:tp-bub 1.25s ease-in infinite}'
+         '.tp-steam{animation:tp-steam 2.4s ease-in-out infinite}'
+         '.tp-flow{animation:tp-flow 1.2s ease-in-out infinite alternate}'
+         '.tp-rail{animation:tp-rail 3.6s ease-in-out infinite alternate}'
+         '@keyframes tp-cube{from{transform:scale(1)}to{transform:scale(.72) translateY(3px)}}'
+         '@keyframes tp-fast{from{transform:translate(-5px,4px)}to{transform:translate(6px,-5px)}}'
+         '@keyframes tp-slow{from{transform:translate(-2px,1.5px)}to{transform:translate(2px,-2px)}}'
+         '@keyframes tp-bub{0%{transform:translateY(8px);opacity:0}30%{opacity:.95}85%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}'
+         '@keyframes tp-steam{0%{transform:translateY(7px);opacity:.25}55%{opacity:.95}100%{transform:translateY(-11px);opacity:.2}}'
+         '@keyframes tp-flow{from{opacity:.35}to{opacity:1}}'
+         '@keyframes tp-rail{from{transform:translateX(5px)}to{transform:translateX(-5px)}}'
+         '@media (prefers-reduced-motion:reduce){[class*="tp-"]{animation:none!important}}'
+         '</style>']
     b.append(txt(500, 34, '同一种物质，温度改变时性质也会改变', fs=16, fill=INK, weight=700))
     panels = [('溶解性', GREEN, ('温度升高，蔗糖溶解得', '更快，溶解得也更多'), '例：热水冲糖水更快'),
               ('反应快慢', RED, ('温度升高，化学反应', '通常加快；降温则变慢'), '例：冰箱保鲜、夏食易腐'),
@@ -517,9 +622,14 @@ def fig_temp(w=1000, h=436):
             b.append(_beaker('tp-b1', x + 26, 116, 112, 108, 152, 'tp-cold'))
             b.append(_beaker('tp-b2', x + 172, 116, 112, 108, 152, 'tp-hot'))
             for k, (dx, dy) in enumerate([(52, 204), (78, 210), (104, 204)]):
-                b.append(f'<rect x="{x + dx}" y="{dy}" width="20" height="16" rx="3" fill="#FFFFFF" stroke="{BLUE}" stroke-width="1.4"/>')
-            for k in range(9):
-                b.append(f'<circle cx="{x + 192 + (k % 3) * 30}" cy="{168 + (k // 3) * 20}" r="3.6" fill="#FFFFFF" opacity=".85"/>')
+                b.append(f'<rect class="tp-cube" style="animation-delay:{-k * 1.1:.2f}s" x="{x + dx}" y="{dy}" '
+                         f'width="20" height="16" rx="3" fill="#FFFFFF" stroke="{BLUE}" stroke-width="1.4"/>')
+            for k in range(5):  # 冷水里已溶的少量微粒：运动慢
+                b.append(f'<circle class="tp-slow" style="animation-delay:{-k * .7:.2f}s" '
+                         f'cx="{x + 52 + k * 18}" cy="{172 + (k % 2) * 16}" r="3.2" fill="#FFFFFF" opacity=".8"/>')
+            for k in range(9):  # 热水里微粒：运动快、溶解多
+                b.append(f'<circle class="tp-fast" style="animation-delay:{-k * .17:.2f}s" '
+                         f'cx="{x + 192 + (k % 3) * 30}" cy="{168 + (k // 3) * 20}" r="3.6" fill="#FFFFFF" opacity=".85"/>')
             b.append(_thermo(x + 252, 96, 168, RED, level=.8))
             b.append(txt(x + 82, 248, '冷水：溶解慢', fs=13.5, fill=BLUE, weight=700))
             b.append(txt(x + 228, 248, '热水：溶解快', fs=13.5, fill=AMBER, weight=700))
@@ -534,7 +644,9 @@ def fig_temp(w=1000, h=436):
                 for k in range(bubbles):
                     bx = tx + 12 + (k * 17) % 26
                     by = 212 - (k * 13) % 56
-                    b.append(f'<circle cx="{bx}" cy="{by}" r="{3 + k % 3}" fill="#FFFFFF" opacity=".9" stroke="{ncol}"/>')
+                    cls = 'tp-bub' if j == 0 else 'tp-bub-fast'
+                    b.append(f'<circle class="{cls}" style="animation-delay:{-k * .33:.2f}s" cx="{bx}" cy="{by}" '
+                             f'r="{3 + k % 3}" fill="#FFFFFF" opacity=".9" stroke="{ncol}"/>')
             b.append(txt(x + 86, 248, '低温：反应慢', fs=13.5, fill=BLUE, weight=700))
             b.append(txt(x + 220, 248, '高温：反应快', fs=13.5, fill=RED, weight=700))
         else:
@@ -543,18 +655,19 @@ def fig_temp(w=1000, h=436):
                      f'<rect x="{x + 30}" y="132" width="34" height="34" fill="#CFE7F5" stroke="{BLUE}" stroke-width="1.6"/>'
                      f'<path d="M {x + 64} 132 l 14 -14 v 34 l -14 14 Z" fill="#A9CFE8" stroke="{BLUE}" stroke-width="1.6"/>')
             b.append(txt(x + 58, 186, '冰', fs=14, fill=BLUE, weight=700))
-            b.append(arrow(x + 96, 146, x + 122, 146, color=RED, w=2.4))
+            b.append(f'<g class="tp-flow">' + arrow(x + 96, 146, x + 122, 146, color=RED, w=2.4) + '</g>')
             b.append(f'<path d="M {x + 150} 118 q 20 26 20 40 a 20 18 0 1 1 -40 0 q 0 -14 20 -40 Z" fill="url(#tp-cold)" stroke="{BLUE}" stroke-width="1.6"/>')
             b.append(txt(x + 150, 186, '水', fs=14, fill=BLUE, weight=700))
-            b.append(arrow(x + 182, 146, x + 208, 146, color=RED, w=2.4))
+            b.append(f'<g class="tp-flow">' + arrow(x + 182, 146, x + 208, 146, color=RED, w=2.4) + '</g>')
             for k in range(3):
                 sx = x + 228 + k * 22
-                b.append(f'<path d="M {sx} 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="{GRAY}" stroke-width="2.4" stroke-linecap="round"/>')
+                b.append(f'<path class="tp-steam" style="animation-delay:{-k * .8:.2f}s" '
+                         f'd="M {sx} 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="{GRAY}" stroke-width="2.4" stroke-linecap="round"/>')
             b.append(txt(x + 250, 186, '水蒸气', fs=14, fill=MUT, weight=700))
             for k in range(5):
                 b.append(f'<rect x="{x + 30 + k * 56}" y="222" width="34" height="10" rx="3" fill="#A98A68"/>')
             b.append(f'<rect x="{x + 24}" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/>')
-            b.append(f'<rect x="{x + 150}" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/>')
+            b.append(f'<rect class="tp-rail" x="{x + 150}" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/>')
             b.append(arrow(x + 128, 196, x + 142, 196, color=RED, w=2.4))
             b.append(arrow(x + 164, 196, x + 150, 196, color=RED, w=2.4))
             b.append(txt(x + 146, 248, '受热伸长，轨缝变小', fs=13.5, fill=RED, weight=700))
@@ -572,7 +685,27 @@ def fig_density(w=1000, h=470):
     extra = (_lin_grad('dn-water', '#CFE7F5', '#8FC3E2')
              + _ball_grad('dn-stone', '#D5DBE0', '#A7B0B8', '#75818A')
              + _lin_grad('dn-brass', '#EFD28A', '#C79A3B'))
-    b = [_defs([BLUE, AMBER, GREEN, TEAL, GRAY], extra)]
+    b = [_defs([BLUE, AMBER, GREEN, TEAL, GRAY], extra),
+         '<style>'
+         '.dn-hl{opacity:0;animation:dn-hl 10s ease-in-out infinite}'
+         '.dn-ptr{transform-box:view-box;transform-origin:172px 168px;animation:dn-ptr 3.4s ease-in-out infinite alternate}'
+         '.dn-pan{animation:dn-pan 3.4s ease-in-out infinite alternate}'
+         '.dn-pan-r{animation:dn-pan-r 3.4s ease-in-out infinite alternate}'
+         '.dn-dip{animation:dn-dip 4.6s ease-in-out infinite alternate}'
+         '.dn-men{animation:dn-men 2.2s ease-in-out infinite alternate}'
+         '.dn-formula{transform-box:fill-box;transform-origin:center;animation:dn-formula 10s ease-in-out infinite}'
+         '@keyframes dn-hl{0%{opacity:0}3%{opacity:1}17%{opacity:1}20%{opacity:0}100%{opacity:0}}'
+         '@keyframes dn-ptr{from{transform:rotate(-3.6deg)}to{transform:rotate(3.6deg)}}'
+         '@keyframes dn-pan{from{transform:translateY(-2.2px)}to{transform:translateY(2.2px)}}'
+         '@keyframes dn-pan-r{from{transform:translateY(2.2px)}to{transform:translateY(-2.2px)}}'
+         '@keyframes dn-dip{from{transform:translateY(-13px)}to{transform:translateY(0)}}'
+         '@keyframes dn-men{from{transform:translateY(-1.4px);opacity:.65}to{transform:translateY(1.4px);opacity:1}}'
+         '@keyframes dn-formula{0%,76%{transform:scale(1)}84%,94%{transform:scale(1.055)}100%{transform:scale(1)}}'
+         '@media (prefers-reduced-motion:reduce){[class*="dn-"]{animation:none!important}}'
+         '</style>']
+    _dn_hl = lambda x, y, w, h, col, d: (
+        f'<rect class="dn-hl" style="animation-delay:{d}s" x="{x}" y="{y}" width="{w}" height="{h}" '
+        f'rx="16" fill="none" stroke="{col}" stroke-width="3.2"/>')
 
     def stone(cx, cy, s=1.0):
         pts = [(-30, 14), (-26, -6), (-12, -18), (6, -22), (24, -12), (30, 4), (22, 15), (-8, 17)]
@@ -602,22 +735,24 @@ def fig_density(w=1000, h=470):
     for k in range(5):
         tx = 148 + k * 12
         b.append(f'<line x1="{tx}" y1="264" x2="{tx}" y2="{276 if k == 2 else 272}" stroke="{"#B23A2C" if k == 2 else "#8FA3AD"}" stroke-width="1.8"/>')
-    b.append(f'<line x1="172" y1="168" x2="172" y2="262" stroke="{BLUE}" stroke-width="3"/>')
-    b.append(f'<path d="M 172 270 l -6 -11 l 12 0 Z" fill="{BLUE}"/>')
+    b.append(f'<g class="dn-ptr"><line x1="172" y1="168" x2="172" y2="262" stroke="{BLUE}" stroke-width="3"/>'
+             f'<path d="M 172 270 l -6 -11 l 12 0 Z" fill="{BLUE}"/></g>')
     b.append(txt(172, 306, '指针指中央刻度线', fs=13, fill=MUT))
-    for px in (84, 260):  # 吊盘：三根吊线 + 盘
-        b.append(f'<line x1="{px}" y1="164" x2="{px - 36}" y2="216" stroke="#9AA0A6" stroke-width="1.6"/>')
-        b.append(f'<line x1="{px}" y1="164" x2="{px + 36}" y2="216" stroke="#9AA0A6" stroke-width="1.6"/>')
-        b.append(f'<path d="M {px - 40} 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/>')
-    b.append(stone(84, 202, 0.92))
+    for px in (84, 260):  # 吊盘：三根吊线 + 盘（两盘反相微动，示意趋于平衡）
+        cls = 'dn-pan' if px == 84 else 'dn-pan-r'
+        b.append(f'<g class="{cls}"><line x1="{px}" y1="164" x2="{px - 36}" y2="216" stroke="#9AA0A6" stroke-width="1.6"/>'
+                 f'<line x1="{px}" y1="164" x2="{px + 36}" y2="216" stroke="#9AA0A6" stroke-width="1.6"/>'
+                 f'<path d="M {px - 40} 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/></g>')
+    b.append(f'<g class="dn-pan">' + stone(84, 202, 0.92) + '</g>')
     b.append(txt(84, 262, '左物：石块', fs=13, fill=MUT, weight=600))
     for k, (ww, hh, lab) in enumerate([(30, 30, '50'), (24, 24, '20'), (18, 18, '10')]):
         wx = 232 + k * 27
-        b.append(f'<rect x="{wx}" y="{216 - hh}" width="{ww - 4}" height="{hh}" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/>')
-        b.append(f'<circle cx="{wx + (ww - 4) / 2:.0f}" cy="{212 - hh}" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/>')
-        b.append(txt(wx + (ww - 4) / 2, 216 - hh / 2 + 5, lab, fs=13, fill='#6B5327', weight=700))
+        b.append(f'<g class="dn-pan-r"><rect x="{wx}" y="{216 - hh}" width="{ww - 4}" height="{hh}" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/>'
+                 f'<circle cx="{wx + (ww - 4) / 2:.0f}" cy="{212 - hh}" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/>'
+                 + txt(wx + (ww - 4) / 2, 216 - hh / 2 + 5, lab, fs=13, fill='#6B5327', weight=700) + '</g>')
     b.append(txt(260, 262, '右码：砝码（g）', fs=13, fill=MUT, weight=600))
 
+    b.append(_dn_hl(14, 52, 316, 306, BLUE, 0))
     # ② 量筒排水法（刻度、凹液面、细线系石块浸没）
     b.append(_card(346, 52, 300, 306, LINE))
     b.append(txt(368, 86, '② 用量筒测体积 V', fs=15, fill=AMBER, weight=700, anchor='start'))
@@ -628,7 +763,7 @@ def fig_density(w=1000, h=470):
     b.append(f'<path d="M {gx + 3} 176 L {gx + 3} {gy + gh - 14} Q {gx + 3} {gy + gh - 3} {gx + 16} {gy + gh - 3} '
              f'L {gx + gw - 16} {gy + gh - 3} Q {gx + gw - 3} {gy + gh - 3} {gx + gw - 3} {gy + gh - 14} L {gx + gw - 3} 176 Z" '
              f'fill="url(#dn-water)" opacity=".85"/>')
-    b.append(f'<path d="M {gx + 3} 176 Q {gx + gw / 2} 186 {gx + gw - 3} 176" fill="none" stroke="{BLUE}" stroke-width="2.4"/>')
+    b.append(f'<path class="dn-men" d="M {gx + 3} 176 Q {gx + gw / 2} 186 {gx + gw - 3} 176" fill="none" stroke="{BLUE}" stroke-width="2.4"/>')
     b.append(f'<line x1="{gx - 34}" y1="228" x2="{gx + gw + 6}" y2="228" stroke="{BLUE}" stroke-width="1.6" stroke-dasharray="6 4"/>')
     b.append(f'<text x="{gx - 40}" y="233" text-anchor="end" font-size="15" font-weight="700" fill="{BLUE}">V<tspan dy="4" font-size="13">1</tspan></text>')
     b.append(_leader(gx + gw - 4, 180, gx + gw + 34, 158, BLUE))
@@ -643,15 +778,16 @@ def fig_density(w=1000, h=470):
         for j in range(1, 5):
             b.append(f'<line x1="{gx}" y1="{ty + j * 10.4:.1f}" x2="{gx + 11}" y2="{ty + j * 10.4:.1f}" stroke="#A9BEC8" stroke-width="1.2"/>')
     b.append(f'<line x1="{gx + 72}" y1="{gy - 6}" x2="{gx + 66}" y2="262" stroke="#8A6D3B" stroke-width="1.8" stroke-dasharray="5 3"/>')
-    b.append(stone(gx + 62, 288, 0.95))
+    b.append(f'<g class="dn-dip">' + stone(gx + 62, 288, 0.95) + '</g>')
     b.append(_rich(496, 348, [('石块浸没，V = V', 0, 13.5), ('2', 4, 13), (' − V', 0, 13.5),
                               ('1', 4, 13), (' = 20 cm', 0, 13.5), ('3', -6, 13)], fill=MUT))
     b.append(txt(496, 112, '读数时视线与凹液面最低处相平', fs=13, fill=FAINT))
 
+    b.append(_dn_hl(346, 52, 300, 306, AMBER, 2))
     # ③ 公式与例算
     b.append(_card(662, 52, 324, 306, TEAL, '#F7FBFC'))
     b.append(txt(824, 92, '③ 代入公式算密度', fs=15, fill=TEAL, weight=700))
-    b.append(f'<text x="824" y="162" text-anchor="middle" font-size="42" font-weight="800" fill="{TEAL}">ρ = m / V</text>')
+    b.append(f'<text class="dn-formula" x="824" y="162" text-anchor="middle" font-size="42" font-weight="800" fill="{TEAL}">ρ = m / V</text>')
     b.append(txt(824, 196, '单位：kg/m³ 或 g/cm³', fs=14, fill=MUT))
     b.append(txt(824, 220, '1 g/cm³ = 1×10³ kg/m³', fs=14, fill=MUT))
     b.append(f'<line x1="696" y1="238" x2="952" y2="238" stroke="#CFE0E4" stroke-width="1.4"/>')
@@ -659,12 +795,15 @@ def fig_density(w=1000, h=470):
     b.append(txt(824, 298, 'ρ = 54 ÷ 20 = 2.7 g/cm³', fs=16, fill=TEAL, weight=800))
     b.append(f'<rect x="712" y="312" width="224" height="32" rx="9" fill="#E9F4F6"/>')
     b.append(txt(824, 333, '对照密度表：可能是铝', fs=13.5, fill='#0E6E7E', weight=600))
+    b.append(_dn_hl(662, 52, 324, 306, TEAL, 8))
     # 底部步骤条
     steps = ['天平测质量 m', '量筒读 V1', '浸没石块读 V2', 'V = V2 − V1', '算 ρ = m/V']
     sx = 14
     for i, s in enumerate(steps):
         sw = 182
         b.append(f'<rect x="{sx}" y="378" width="{sw}" height="40" rx="12" fill="#F4FAFC" stroke="{LINE}"/>')
+        b.append(f'<rect class="dn-hl" style="animation-delay:{i * 2}s" x="{sx}" y="378" width="{sw}" '
+                 f'height="40" rx="12" fill="none" stroke="{TEAL}" stroke-width="2.8"/>')
         b.append(f'<circle cx="{sx + 24}" cy="398" r="12" fill="{TEAL}"/>')
         b.append(txt(sx + 24, 403, str(i + 1), fs=13.5, fill='#FFFFFF', weight=800))
         b.append(txt(sx + 44, 403, s, fs=13.5, fill='#3A5563', anchor='start', weight=600))

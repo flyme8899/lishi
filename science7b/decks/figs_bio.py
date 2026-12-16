@@ -13,6 +13,52 @@ from figbase import (AMBER, BLUE, GREEN, GRAY, INK, LINE, PAPER, PURPLE, RED, SO
 MUT = '#5C7280'      # 次要文字（13px 仍可读）
 FAINT = '#7E939E'
 
+_FBIO_STYLE = """<style>
+.fbio-hr-fetus{transform-box:fill-box;transform-origin:50% 55%;animation:fbio-hr-grow 3.2s ease-in-out infinite alternate}
+@keyframes fbio-hr-grow{from{transform:scale(.985)}to{transform:scale(1.02)}}
+.fbio-hr-placenta{transform-box:fill-box;transform-origin:center;animation:fbio-hr-grow 2.4s ease-in-out infinite alternate}
+.fbio-hr-heart{transform-box:fill-box;transform-origin:center;animation:fbio-hr-beat 1.05s ease-in-out infinite}
+@keyframes fbio-hr-beat{0%,100%{transform:scale(1)}18%{transform:scale(1.5)}36%{transform:scale(1.05)}52%{transform:scale(1.32)}}
+.fbio-hr-ring{transform-box:fill-box;transform-origin:center;animation:fbio-hr-ring 1.05s ease-out infinite}
+@keyframes fbio-hr-ring{0%{transform:scale(.55);opacity:.8}80%,100%{transform:scale(1.9);opacity:0}}
+.fbio-hr-flow{stroke-dasharray:3 11;animation:fbio-dash 1.1s linear infinite}
+.fbio-hr-tube{stroke-dasharray:2.5 13.5;animation:fbio-dash 1.6s linear infinite}
+@keyframes fbio-dash{to{stroke-dashoffset:-56}}
+.fbio-hr-node{transform-box:fill-box;transform-origin:center;animation:fbio-hr-node 6s ease-in-out infinite}
+@keyframes fbio-hr-node{0%,100%{transform:scale(1)}4%{transform:scale(1.6)}14%{transform:scale(1)}}
+.fbio-hr-travel{animation:fbio-hr-travel 6s ease-in-out infinite}
+@keyframes fbio-hr-travel{0%{transform:translateX(0);opacity:0}4%{transform:translateX(64px);opacity:1}29%{transform:translateX(304px)}54%{transform:translateX(544px)}79%,90%{transform:translateX(784px);opacity:1}100%{transform:translateX(784px);opacity:0}}
+.fbio-gm-card{opacity:0;animation:fbio-gm-card 8s ease-in-out infinite}
+@keyframes fbio-gm-card{0%{opacity:0}5%,20%{opacity:.95}28%,100%{opacity:0}}
+.fbio-gm-swell{transform-box:fill-box;transform-origin:center;animation:fbio-gm-swell 2.6s ease-in-out infinite alternate}
+@keyframes fbio-gm-swell{from{transform:scale(.93)}to{transform:scale(1.06)}}
+.fbio-gm-drop{animation:fbio-gm-drop 2.2s ease-in-out infinite alternate}
+@keyframes fbio-gm-drop{from{transform:translateY(-5px);opacity:.45}to{transform:translateY(6px);opacity:1}}
+.fbio-gm-root{transform-box:fill-box;transform-origin:50% 0;animation:fbio-gm-growy 4s ease-in-out infinite}
+@keyframes fbio-gm-growy{0%,12%{transform:scaleY(.55);opacity:.55}55%,86%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.55);opacity:.55}}
+.fbio-gm-shoot{transform-box:fill-box;transform-origin:5% 100%;animation:fbio-gm-grow 4s ease-in-out infinite}
+.fbio-gm-seedling{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-gm-grow 4s ease-in-out infinite}
+@keyframes fbio-gm-grow{0%,12%{transform:scale(.72);opacity:.6}55%,86%{transform:scale(1);opacity:1}100%{transform:scale(.72);opacity:.6}}
+.fbio-gm-arrow{animation:fbio-gm-arrow 1.6s ease-in-out infinite alternate}
+@keyframes fbio-gm-arrow{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
+.fbio-gm-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-sway 2.8s ease-in-out infinite alternate}
+@keyframes fbio-sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.fbio-gm-snow{transform-box:fill-box;transform-origin:center;animation:fbio-spin 7s linear infinite}
+@keyframes fbio-spin{to{transform:rotate(360deg)}}
+.fbio-bd-bud{transform-box:fill-box;transform-origin:50% 100%;animation:fbio-bd-bud 3s ease-in-out infinite alternate}
+@keyframes fbio-bd-bud{from{transform:scale(.94)}to{transform:scale(1.1)}}
+.fbio-bd-side{transform-box:fill-box;transform-origin:15% 88%;animation:fbio-bd-bud 3s ease-in-out infinite alternate}
+.fbio-bd-side-l{transform-box:fill-box;transform-origin:85% 90%;animation:fbio-bd-bud 3s ease-in-out infinite alternate}
+.fbio-bd-flower{transform-box:fill-box;transform-origin:100% 50%;animation:fbio-bd-bud 3.4s ease-in-out infinite alternate}
+.fbio-bd-auxin{animation:fbio-bd-auxin 3.6s linear infinite}
+@keyframes fbio-bd-auxin{0%{transform:translateY(0);opacity:0}12%{opacity:.95}82%{transform:translateY(238px);opacity:.95}100%{transform:translateY(262px);opacity:0}}
+.fbio-bd-tree{transform-box:fill-box;transform-origin:50% 96%;animation:fbio-bd-sway 4.5s ease-in-out infinite alternate}
+@keyframes fbio-bd-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.fbio-bd-tree2{transform-box:fill-box;transform-origin:50% 96%;animation:fbio-bd-grow 4.5s ease-in-out infinite alternate}
+@keyframes fbio-bd-grow{from{transform:scale(.985)}to{transform:scale(1.015)}}
+@media (prefers-reduced-motion:reduce){[class*="fbio-"]{animation:none!important}}
+</style>"""
+
 
 def _grad(gid, stops, radial=False, x1=0, y1=0, x2=0, y2=1):
     inner = ''.join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{a}"/>'
@@ -279,6 +325,7 @@ def fig_human_repro(w=1020, h=586):
         _grad('hr-fetus', [(0, '#FDEBD9', 1), (1, '#F5CFA9', 1)], radial=True),
         _grad('hr-ovary', [(0, '#FDE8EA', 1), (1, '#F2C3CB', 1)], radial=True),
     ])]
+    b.append(_FBIO_STYLE)
     cx = 300
     # 输卵管：宫角 → 峡部 → 壶腹部（受精处）→ 漏斗部伞端，环抱卵巢
     for sgn in (-1, 1):
@@ -303,6 +350,10 @@ def fig_human_repro(w=1020, h=586):
         # 卵巢固有韧带
         b.append(f'<path d="M {cx + 96 * sgn} 158 Q {cx + 170 * sgn} 186 {ox - 24 * sgn} {oy - 4}" '
                  f'fill="none" stroke="#D98A97" stroke-width="3.5" stroke-linecap="round"/>')
+    # 卵细胞沿输卵管向子宫移动（虚线流向：伞端 → 宫腔）
+    b.append(f'<path class="fbio-hr-tube" d="M {cx + 222} 164 C {cx + 240} 156 {cx + 244} 136 '
+             f'{cx + 226} 122 C {cx + 196} 100 {cx + 150} 104 {cx + 88} 128" fill="none" '
+             f'stroke="{RED}" stroke-width="3.4" stroke-linecap="round" opacity=".85"/>')
     # 子宫外形：宫底圆钝、宫体宽、向下收为宫颈
     uterus = (f'M {cx - 104} 118 C {cx - 104} 82 {cx - 58} 62 {cx} 62 C {cx + 58} 62 {cx + 104} 82 '
               f'{cx + 104} 118 C {cx + 104} 196 {cx + 82} 268 {cx + 40} 312 L {cx + 30} 352 '
@@ -313,13 +364,16 @@ def fig_human_repro(w=1020, h=586):
               f'{cx + 78} 124 C {cx + 78} 192 {cx + 60} 254 {cx + 26} 298 L {cx + 14} 330 '
               f'L {cx - 14} 330 L {cx - 26} 298 C {cx - 60} 254 {cx - 78} 192 {cx - 78} 124 Z')
     b.append(f'<path d="{cavity}" fill="url(#hr-cavity)" stroke="#D98A97" stroke-width="1.6"/>')
+    b.append('<g class="fbio-hr-placenta">')
     # 胎盘：附着于宫底偏右内壁，母体面分叶
     b.append(f'<path d="M {cx + 22} 92 C {cx + 58} 88 {cx + 78} 108 {cx + 76} 140 '
              f'C {cx + 74} 168 {cx + 52} 182 {cx + 30} 174 C {cx + 8} 166 {cx} 140 {cx + 6} 116 '
              f'C {cx + 9} 102 {cx + 14} 94 {cx + 22} 92 Z" fill="#D96A72" stroke="{RED}" stroke-width="1.6"/>')
     for dx, dy in ((24, 112), (48, 106), (62, 128), (38, 134), (20, 150), (52, 156)):
         b.append(f'<path d="M {cx + dx - 11} {dy} q 11 -8 22 0 q -11 8 -22 0 Z" fill="#E88A90" opacity=".8"/>')
-    # 胎儿：头位蜷曲，头朝宫颈，脊背贴左侧宫壁，四肢屈曲
+    b.append('</g>')
+    # 胎儿：头位蜷曲，头朝宫颈，脊背贴左侧宫壁，四肢屈曲（整体缓慢生长）
+    b.append('<g class="fbio-hr-fetus">')
     b.append(f'<ellipse cx="{cx - 16}" cy="206" rx="47" ry="64" fill="url(#hr-fetus)" '
              f'stroke="{AMBER}" stroke-width="1.8" transform="rotate(16 {cx - 16} 206)"/>')
     # 屈曲下肢：大腿贴腹、小腿折回、脚在臀旁
@@ -335,12 +389,21 @@ def fig_human_repro(w=1020, h=586):
     b.append(f'<path d="M {cx + 14} 268 q 7 4 13 0" fill="none" stroke="{INK}" stroke-width="1.8" stroke-linecap="round"/>')
     b.append(f'<circle cx="{cx - 14}" cy="270" r="7" fill="none" stroke="{AMBER}" stroke-width="1.5"/>')
     b.append(f'<path d="M {cx + 24} 284 q 5 4 10 1" fill="none" stroke="{INK}" stroke-width="1.5" stroke-linecap="round"/>')
+    # 胎心搏动：心点缩放 + 扩散环
+    b.append(f'<circle class="fbio-hr-ring" cx="{cx - 18}" cy="222" r="10" fill="none" '
+             f'stroke="{RED}" stroke-width="2" opacity="0"/>')
+    b.append(f'<circle class="fbio-hr-heart" cx="{cx - 18}" cy="222" r="5.5" fill="#D64550" '
+             f'stroke="#FFFFFF" stroke-width="1.4"/>')
+    b.append('</g>')
     # 脐带：螺旋扭曲，胎盘 → 胎儿腹壁
     cord = 'M ' + ' L '.join(f'{cx + 34 - k * 3.4:.0f} {168 + k * 6.4:.0f}' for k in range(9))
     b.append(f'<path d="{cord}" fill="none" stroke="{AMBER}" stroke-width="7" stroke-linecap="round"/>')
     for k in range(8):
         x0, y0 = cx + 34 - k * 3.4, 168 + k * 6.4
         b.append(f'<path d="M {x0 - 4:.0f} {y0:.0f} q 4 5 8 1" fill="none" stroke="#B97213" stroke-width="1.2"/>')
+    # 脐带物质流：胎盘 → 胎儿（虚线沿脐带向下流动）
+    b.append(f'<path class="fbio-hr-flow" d="{cord}" fill="none" stroke="#D64550" '
+             f'stroke-width="3" stroke-linecap="round"/>')
     # 宫颈管与阴道
     b.append(f'<path d="M {cx - 16} 330 L {cx - 20} 428 M {cx + 16} 330 L {cx + 20} 428" '
              f'stroke="#E79CA8" stroke-width="10" stroke-linecap="round"/>')
@@ -365,11 +428,14 @@ def fig_human_repro(w=1020, h=586):
              (390, '植入', '胚泡植入子宫内膜'),
              (630, '第 8 周', '初具人形，器官形成'),
              (870, '第 38～40 周', '胎儿成熟，分娩出生')]
-    for x, t, d in nodes:
+    for ni, (x, t, d) in enumerate(nodes):
         b.append(f'<circle cx="{x}" cy="{ty}" r="10" fill="#FFFFFF" stroke="{RED}" stroke-width="2.8"/>')
-        b.append(f'<circle cx="{x}" cy="{ty}" r="3.8" fill="{RED}"/>')
+        b.append(f'<circle class="fbio-hr-node" style="animation-delay:{ni * 1.5}s" '
+                 f'cx="{x}" cy="{ty}" r="3.8" fill="{RED}"/>')
         b.append(txt(x, ty - 22, t, fs=15.5, fill=RED, weight=700))
         b.append(txt(x, ty + 32, d, fs=13, fill=MUT))
+    b.append(f'<circle class="fbio-hr-travel" cx="86" cy="{ty}" r="6.5" fill="{RED}" '
+             f'stroke="#FFFFFF" stroke-width="1.6" opacity="0"/>')
     b.append(txt(510, 566, '受精在输卵管，发育在子宫；胎盘与脐带完成母胎物质交换', fs=13.5, fill=FAINT))
     return svg(w, h, ''.join(b))
 
@@ -568,22 +634,27 @@ def fig_germinate(w=1000, h=478):
               ('② 胚根先出', '突破种皮，向下生长'),
               ('③ 胚轴伸长', '下胚轴拱起，子叶出土'),
               ('④ 幼苗', '真叶展开，自己光合作用')]
+    b.append(_FBIO_STYLE)
     surf = 196
     for i in range(4):
         cx = 132 + i * 246
         b.append(f'<rect x="{cx - 112}" y="14" width="224" height="282" rx="14" fill="#FCFEFB" stroke="{LINE}" stroke-width="1.4"/>')
+        b.append(f'<rect class="fbio-gm-card" style="animation-delay:{i * 2}s" x="{cx - 112}" y="14" '
+                 f'width="224" height="282" rx="14" fill="none" stroke="{GREEN}" stroke-width="3"/>')
         b.append(txt(cx, 44, stages[i][0], fs=16.5, fill=GREEN, weight=700))
         b.append(txt(cx, 66, stages[i][1], fs=13, fill=MUT))
         b.append(f'<clipPath id="gm-c{i}"><rect x="{cx - 104}" y="76" width="208" height="212" rx="10"/></clipPath>')
         scene = [f'<rect x="{cx - 104}" y="76" width="208" height="120" fill="#F2F8FC"/>',
                  _soil(cx, surf, i + 1)]
         if i == 0:  # 埋在土中吸水，周围水滴
-            scene.append(_bean_seed(cx, surf + 36, 40, 30, -14))
-            for dx, dy in ((-62, -6), (58, 2), (-40, 52), (66, 46), (0, -22)):
-                scene.append(f'<path d="M {cx + dx} {surf + dy} q 7 11 0 16 q -7 -5 0 -16 Z" '
+            scene.append('<g class="fbio-gm-swell">' + _bean_seed(cx, surf + 36, 40, 30, -14) + '</g>')
+            for dk, (dx, dy) in enumerate(((-62, -6), (58, 2), (-40, 52), (66, 46), (0, -22))):
+                scene.append(f'<path class="fbio-gm-drop" style="animation-delay:{dk * .35}s" '
+                             f'd="M {cx + dx} {surf + dy} q 7 11 0 16 q -7 -5 0 -16 Z" '
                              f'fill="#BFDDF2" stroke="{BLUE}" stroke-width="1.3"/>')
         elif i == 1:  # 胚根带根冠伸出，根毛出现
             scene.append(_bean_seed(cx - 6, surf + 14, 38, 28, -18))
+            scene.append('<g class="fbio-gm-root">')  # 胚根向下生长
             scene.append(f'<path d="M {cx + 22} {surf + 30} C {cx + 30} {surf + 52} {cx + 24} {surf + 70} {cx + 14} {surf + 82}" '
                          f'fill="none" stroke="#F3E7CF" stroke-width="7" stroke-linecap="round"/>')
             scene.append(f'<path d="M {cx + 8} {surf + 74} q 6 12 12 0 q -6 -5 -12 0 Z" fill="#D9BE85"/>')
@@ -591,25 +662,32 @@ def fig_germinate(w=1000, h=478):
                 yy = surf + 40 + k * 7
                 scene.append(f'<path d="M {cx + 26 - k} {yy} q 12 2 16 10 M {cx + 24 - k} {yy} q -12 3 -15 11" '
                              f'fill="none" stroke="#E8D5A9" stroke-width="1.4"/>')
+            scene.append('</g>')
         elif i == 2:  # 下胚轴弯钩把子叶带出土（菜豆上胚轴出土型）
             scene.append(_root(cx - 26, surf, 78, 38))
+            scene.append('<g class="fbio-gm-shoot">')  # 下胚轴伸长、子叶出土
             scene.append(f'<path d="M {cx - 26} {surf} C {cx - 28} {surf - 44} {cx - 16} {surf - 72} {cx + 8} {surf - 78} '
                          f'C {cx + 30} {surf - 82} {cx + 40} {surf - 66} {cx + 34} {surf - 50}" fill="none" '
                          f'stroke="#8FBE6E" stroke-width="8" stroke-linecap="round"/>')
             scene.append(_bean_seed(cx + 30, surf - 38, 30, 23, 24))
             scene.append(_leaf(cx + 18, surf - 72, 40, 14, -122, 'url(#gm-leaf)', GREEN))
             scene.append(_leaf(cx + 22, surf - 74, 36, 13, -48, 'url(#gm-leaf)', GREEN))
+            scene.append('</g>')
         else:  # 幼苗：茎直立，三出复叶，子叶皱缩，主根+侧根
-            scene.append(_root(cx, surf, 84, 48))
+            scene.append('<g class="fbio-gm-root" style="animation-delay:.4s">'
+                         + _root(cx, surf, 84, 48) + '</g>')
+            scene.append('<g class="fbio-gm-seedling">')  # 幼苗向上生长
             scene.append(f'<path d="M {cx} {surf} C {cx - 3} {surf - 40} {cx + 2} {surf - 78} {cx} {surf - 104}" '
                          f'fill="none" stroke="{GREEN}" stroke-width="6" stroke-linecap="round"/>')
             scene.append(_bean_seed(cx - 16, surf - 34, 17, 12, 30))
             scene.append(_bean_seed(cx + 16, surf - 30, 17, 12, -30))
             for yy, ang, ln in ((-104, -96, 46), (-88, -152, 52), (-84, -28, 52), (-62, -168, 44), (-58, -12, 44)):
                 scene.append(_leaf(cx, surf + yy, ln, 17, ang, 'url(#gm-leaf)', GREEN))
+            scene.append('</g>')
         b.append(f'<g clip-path="url(#gm-c{i})">' + ''.join(scene) + '</g>')
         if i < 3:
-            b.append(arrow(cx + 116, 156, cx + 136, 156, color=GRAY, w=3))
+            b.append(f'<g class="fbio-gm-arrow" style="animation-delay:{i * .25}s">'
+                     + arrow(cx + 116, 156, cx + 136, 156, color=GRAY, w=3) + '</g>')
 
     # 底部对照实验
     b.append(f'<rect x="20" y="312" width="960" height="150" rx="14" fill="#F7FAFC" stroke="{LINE}" stroke-width="1.4"/>')
@@ -632,16 +710,20 @@ def fig_germinate(w=1000, h=478):
         if i == 2:
             b.append(f'<rect x="{px - 32}" y="{py - 14}" width="64" height="14" fill="#BFDDF2" opacity=".85"/>')
         if ok:
+            b.append('<g class="fbio-gm-sprout">')
             b.append(f'<path d="M {px} {py} q -2 -16 4 -24" fill="none" stroke="{GREEN}" stroke-width="3.4" stroke-linecap="round"/>')
             b.append(_leaf(px + 4, py - 24, 24, 9, -55, 'url(#gm-leaf)', GREEN))
             b.append(_leaf(px + 4, py - 24, 22, 8, -125, 'url(#gm-leaf)', GREEN))
+            b.append('</g>')
         else:
             b.append(_bean_seed(px, py - 4, 17, 12, -12))
             if i == 3:  # 雪花（线条绘制，不依赖字体字形）
+                b.append('<g class="fbio-gm-snow">')
                 for a in (0, 60, 120):
                     dx, dy = 9 * math.cos(math.radians(a)), 9 * math.sin(math.radians(a))
                     b.append(f'<path d="M {px + 30 - dx:.0f} {py - 16 - dy:.0f} L {px + 30 + dx:.0f} {py - 16 + dy:.0f}" '
                              f'stroke="{BLUE}" stroke-width="2" stroke-linecap="round"/>')
+                b.append('</g>')
         b.append(txt(gx + 150, 428, res, fs=16, fill=GREEN if ok else RED, weight=700))
     return svg(w, h, ''.join(b))
 
@@ -693,6 +775,7 @@ def fig_bud(w=980, h=430):
         _grad('bd-leaf', [(0, '#BFE3B0', 1), (1, '#6FA85C', 1)]),
         _grad('bd-flower', [(0, '#FBDCE4', 1), (1, '#E79AB0', 1)], radial=True),
     ])]
+    b.append(_FBIO_STYLE)
     # 左：真实枝条 —— 主茎、侧枝、叶与叶腋
     b.append(f'<path d="M 228 398 C 222 316 230 206 224 104 L 240 104 C 244 206 240 316 246 398 Z" '
              f'fill="url(#bd-bark)" stroke="#7A5F42" stroke-width="1.6"/>')
@@ -708,10 +791,14 @@ def fig_bud(w=980, h=430):
     b.append(f'<path d="M 234 262 q -30 -4 -48 -18" fill="none" stroke="{GREEN}" stroke-width="3.4" stroke-linecap="round"/>')
     b.append(_leaf(186, 244, 72, 28, 196, 'url(#bd-leaf)', GREEN))
     # 顶芽（枝芽）、侧芽（叶腋）、花芽（圆胖、粉色芽鳞）
-    b.append(_bud_shape(232, 106, 56, 19, -90, '#CDE8DA', GREEN))
-    b.append(_bud_shape(342, 160, 38, 14, -52, '#CDE8DA', GREEN))
-    b.append(_bud_shape(228, 258, 30, 12, -128, '#DFF0CF', GREEN))
-    b.append(_bud_shape(152, 250, 46, 24, 168, 'url(#bd-flower)', '#C4667E'))
+    b.append('<g class="fbio-bd-bud">' + _bud_shape(232, 106, 56, 19, -90, '#CDE8DA', GREEN) + '</g>')
+    b.append('<g class="fbio-bd-side" style="animation-delay:.5s">' + _bud_shape(342, 160, 38, 14, -52, '#CDE8DA', GREEN) + '</g>')
+    b.append('<g class="fbio-bd-side-l" style="animation-delay:1s">' + _bud_shape(228, 258, 30, 12, -128, '#DFF0CF', GREEN) + '</g>')
+    b.append('<g class="fbio-bd-flower">' + _bud_shape(152, 250, 46, 24, 168, 'url(#bd-flower)', '#C4667E') + '</g>')
+    # 生长素自顶芽沿茎向下运输（抑制侧芽，形成顶端优势）
+    for k in range(4):
+        b.append(f'<circle class="fbio-bd-auxin" style="animation-delay:{k * .9}s" cx="235" cy="114" '
+                 f'r="4.2" fill="{AMBER}" stroke="#FFFFFF" stroke-width="1.2" opacity="0"/>')
     b.append(_lab(232, 62, 306, 52, '顶芽（枝芽）', GREEN, '发育使主茎长高'))
     b.append(_lab(356, 132, 404, 102, '侧芽', GREEN, '叶腋 → 侧枝'))
     b.append(_lab(208, 234, 96, 196, '侧芽', GREEN, None, anchor='end'))
@@ -719,8 +806,8 @@ def fig_bud(w=980, h=430):
 
     b.append(box(512, 36, 218, 340, '保留顶芽', color=GREEN, fill='#FBFEFB', stroke_w=1.3, fs=16))
     b.append(box(746, 36, 218, 340, '摘除顶芽（摘心）', color=AMBER, fill='#FFFDF6', stroke_w=1.3, fs=16))
-    b.append(_twig_tree(621, 330, 104, pinched=False))
-    b.append(_twig_tree(855, 330, 150, pinched=True))
+    b.append('<g class="fbio-bd-tree">' + _twig_tree(621, 330, 104, pinched=False) + '</g>')
+    b.append('<g class="fbio-bd-tree2">' + _twig_tree(855, 330, 150, pinched=True) + '</g>')
     b.append(txt(621, 360, '顶芽旺盛，侧芽受抑制', fs=13.5, fill=MUT))
     b.append(txt(855, 360, '侧枝多发，结果部位降低', fs=13.5, fill=MUT))
     b.append(txt(490, 416, '顶端优势：顶芽优先生长、侧芽受抑制；棉花打顶、果树修剪都在利用它', fs=13.5, fill=FAINT))

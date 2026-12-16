@@ -135,11 +135,13 @@ def style(img, accent):
     img = Image.composite(img, Image.new('RGB', img.size, INK),
                           mask.point(lambda v: round(105 + 150 * v / 255)))
     # 内框细线 + 左下章色标（无文字，五章一致）
+    # 章色标须避开 object-fit:cover 的侧裁区：封面框最窄约 640x620，
+    # 1200x800 图左右各裁约 187px，故胶囊左缘内移到 204px（原 96px 被裁）。
     d = ImageDraw.Draw(img, 'RGBA')
     m = 26 * SS
     d.rectangle([m, m, img.width - m, img.height - m],
                 outline=PAPER + (110,), width=3 * SS // 2)
-    bx, by = 96 * SS, img.height - 118 * SS
+    bx, by = 204 * SS, img.height - 118 * SS
     d.rounded_rectangle([bx, by, bx + 118 * SS, by + 13 * SS], 6 * SS,
                         fill=accent + (235,))
     d.ellipse([bx + 132 * SS, by, bx + 145 * SS, by + 13 * SS],

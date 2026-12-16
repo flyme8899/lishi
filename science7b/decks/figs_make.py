@@ -112,7 +112,33 @@ def fig_makecat(w=1000, h=400):
 def fig_metal(w=1000, h=492):
     b = [defs(AMBER, BLUE, RED, GREEN, PURPLE, TEAL, GRAY, '#FFFFFF'),
          _grads('m', [('steel', [('0%', '#D7DEE4'), ('55%', '#A9B7C2'), ('100%', '#7E8F9C')]),
-                      ('hot', [('0%', '#F6C453'), ('60%', '#E07B39'), ('100%', '#B84A24')])])]
+                      ('hot', [('0%', '#F6C453'), ('60%', '#E07B39'), ('100%', '#B84A24')])]),
+         '<style>'
+         '.mt-roll{transform-box:fill-box;transform-origin:center;animation:mt-spin 2.6s linear infinite}'
+         '.mt-roll-r{transform-box:fill-box;transform-origin:center;animation:mt-spin-r 2.6s linear infinite}'
+         '.mt-feed{animation:mt-feed 2.4s ease-in-out infinite alternate}'
+         '.mt-hammer{animation:mt-hammer 1.5s ease-in-out infinite}'
+         '.mt-spark{animation:mt-spark 1.5s ease-in-out infinite}'
+         '.mt-punch{animation:mt-hammer 2s ease-in-out infinite}'
+         '.mt-hl{opacity:0;animation:mt-hl 8s ease-in-out infinite}'
+         '.mt-flame{transform-box:fill-box;transform-origin:50% 100%;animation:mt-flame .55s ease-in-out infinite alternate}'
+         '.mt-pour{stroke-dasharray:7 6;animation:mt-pour .8s linear infinite}'
+         '.mt-steam{animation:mt-steam 2.3s ease-in-out infinite}'
+         '.mt-pop{transform-box:fill-box;transform-origin:center;animation:mt-pop 8s ease-in-out infinite}'
+         '.mt-flow{animation:mt-flow 1.2s ease-in-out infinite alternate}'
+         '@keyframes mt-spin{to{transform:rotate(360deg)}}'
+         '@keyframes mt-spin-r{to{transform:rotate(-360deg)}}'
+         '@keyframes mt-feed{from{transform:translateX(-4px)}to{transform:translateX(6px)}}'
+         '@keyframes mt-hammer{0%,100%{transform:translateY(-7px)}42%{transform:translateY(5px)}58%{transform:translateY(5px)}}'
+         '@keyframes mt-spark{0%,34%{opacity:0}46%{opacity:1}70%,100%{opacity:0}}'
+         '@keyframes mt-hl{0%{opacity:0}4%{opacity:1}21%{opacity:1}25%{opacity:0}100%{opacity:0}}'
+         '@keyframes mt-flame{from{transform:scaleY(.8) skewX(-4deg)}to{transform:scaleY(1.2) skewX(5deg)}}'
+         '@keyframes mt-pour{to{stroke-dashoffset:-13}}'
+         '@keyframes mt-steam{0%{transform:translateY(6px);opacity:0}40%{opacity:.85}100%{transform:translateY(-12px);opacity:0}}'
+         '@keyframes mt-pop{0%,74%{transform:scale(.94)}84%,94%{transform:scale(1.05)}100%{transform:scale(.94)}}'
+         '@keyframes mt-flow{from{opacity:.35}to{opacity:1}}'
+         '@media (prefers-reduced-motion:reduce){[class*="mt-"]{animation:none!important}}'
+         '</style>']
     b.append(txt(20, 34, '成型：固态金属受压永久变形', fs=16, fill=INK, weight=700, anchor='start'))
     items = [('轧制', '钢板、钢轨'), ('挤压', '铝合金型材'), ('拉拔', '铜丝、钢丝'),
              ('锻造', '曲轴、马蹄铁'), ('冲压', '车身覆盖件')]
@@ -123,34 +149,36 @@ def fig_metal(w=1000, h=492):
         b.append(txt(x + 76, y + 24, name, fs=15, fill=AMBER, weight=700))
         cx, cy = x + 76, y + 62
         if i == 0:  # 轧制：上下轧辊夹压，板坯由厚变薄
-            b.append(f'<path d="M {x + 14} {cy - 4} h 34 l 66 0" stroke="url(#m-steel)" stroke-width="16"/>')
-            b.append(f'<path d="M {x + 48} {cy} h 90" stroke="url(#m-steel)" stroke-width="6"/>')
+            b.append(f'<g class="mt-feed"><path d="M {x + 14} {cy - 4} h 34 l 66 0" stroke="url(#m-steel)" stroke-width="16"/>'
+                     f'<path d="M {x + 48} {cy} h 90" stroke="url(#m-steel)" stroke-width="6"/></g>')
             for dy in (-22, 22):
-                b.append(f'<circle cx="{cx - 6}" cy="{cy + dy}" r="17" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>')
-                b.append(f'<circle cx="{cx - 6}" cy="{cy + dy}" r="4" fill="{STEEL_D}"/>')
-            b.append(arrow(x + 118, cy - 16, x + 136, cy - 16, color=AMBER, w=2.2))
+                cls = 'mt-roll' if dy < 0 else 'mt-roll-r'
+                b.append(f'<g class="{cls}"><circle cx="{cx - 6}" cy="{cy + dy}" r="17" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>'
+                         f'<path d="M {cx - 20} {cy + dy} h 28 M {cx - 6} {cy + dy - 14} v 28" stroke="{STEEL_D}" stroke-width="2" opacity=".65"/>'
+                         f'<circle cx="{cx - 6}" cy="{cy + dy}" r="4" fill="{STEEL_D}"/></g>')
+            b.append(f'<g class="mt-flow">' + arrow(x + 118, cy - 16, x + 136, cy - 16, color=AMBER, w=2.2) + '</g>')
         elif i == 1:  # 挤压：冲头推坯料穿过模具孔，成型材截面
-            b.append(f'<rect x="{x + 14}" y="{cy - 18}" width="46" height="36" rx="4" fill="url(#m-hot)" stroke="#9E3B1E"/>')
-            b.append(arrow(x + 20, cy, x + 52, cy, color='#FFFFFF', w=3))
+            b.append(f'<g class="mt-feed"><rect x="{x + 14}" y="{cy - 18}" width="46" height="36" rx="4" fill="url(#m-hot)" stroke="#9E3B1E"/>'
+                     + arrow(x + 20, cy, x + 52, cy, color='#FFFFFF', w=3) + '</g>')
             b.append(f'<path d="M {x + 62} {cy - 26} h 14 v 16 h -6 v 20 h 6 v 16 h -14 Z" fill="{STEEL_D}"/>')
-            b.append(f'<path d="M {x + 76} {cy - 6} h 58 M {x + 76} {cy + 6} h 58 M {x + 122} {cy - 6} v 12" '
-                     f'stroke="{BLUE}" stroke-width="5" fill="none"/>')
+            b.append(f'<g class="mt-feed"><path d="M {x + 76} {cy - 6} h 58 M {x + 76} {cy + 6} h 58 M {x + 122} {cy - 6} v 12" '
+                     f'stroke="{BLUE}" stroke-width="5" fill="none"/></g>')
         elif i == 2:  # 拉拔：粗丝穿过拉丝模孔变细
             b.append(f'<path d="M {x + 12} {cy} h 44" stroke="#C97B3D" stroke-width="11" stroke-linecap="round"/>')
             b.append(f'<path d="M {x + 58} {cy - 24} h 16 l -6 18 h -4 l -6 -18 Z M {x + 58} {cy + 24} h 16 l -6 -18 h -4 l -6 18 Z" fill="{STEEL_D}"/>')
-            b.append(f'<path d="M {x + 72} {cy} h 62" stroke="#C97B3D" stroke-width="3.4" stroke-linecap="round"/>')
-            b.append(arrow(x + 112, cy - 18, x + 134, cy - 18, color=AMBER, w=2.2))
+            b.append(f'<g class="mt-feed"><path d="M {x + 72} {cy} h 62" stroke="#C97B3D" stroke-width="3.4" stroke-linecap="round"/></g>')
+            b.append(f'<g class="mt-flow">' + arrow(x + 112, cy - 18, x + 134, cy - 18, color=AMBER, w=2.2) + '</g>')
         elif i == 3:  # 锻造：锻锤 + 砧座 + 红热坯料
-            b.append(f'<rect x="{cx - 26}" y="{cy - 34}" width="52" height="26" rx="4" fill="url(#m-steel)" stroke="{STEEL_D}"/>')
-            b.append(f'<rect x="{cx - 7}" y="{cy - 44}" width="14" height="12" fill="{STEEL_D}"/>')
-            b.append(arrow(cx + 42, cy - 34, cx + 42, cy - 12, color=RED, w=2.6))
+            b.append(f'<g class="mt-hammer"><rect x="{cx - 26}" y="{cy - 34}" width="52" height="26" rx="4" fill="url(#m-steel)" stroke="{STEEL_D}"/>'
+                     f'<rect x="{cx - 7}" y="{cy - 44}" width="14" height="12" fill="{STEEL_D}"/></g>')
+            b.append(f'<g class="mt-flow">' + arrow(cx + 42, cy - 34, cx + 42, cy - 12, color=RED, w=2.6) + '</g>')
             b.append(f'<rect x="{cx - 30}" y="{cy - 2}" width="60" height="13" rx="5" fill="url(#m-hot)" stroke="#9E3B1E"/>')
             b.append(f'<path d="M {cx - 20} {cy + 11} h 40 l 8 12 h -56 Z" fill="{STEEL_D}"/>')
             for dx in (-36, 36):
-                b.append(f'<path d="M {cx + dx} {cy + 2} l {dx // 3} -8" stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round"/>')
+                b.append(f'<path class="mt-spark" d="M {cx + dx} {cy + 2} l {dx // 3} -8" stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round"/>')
         else:  # 冲压：凸模压入凹模，板料成形
-            b.append(f'<path d="M {cx - 18} {cy - 40} h 36 v 22 l -8 14 h -20 l -8 -14 Z" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>')
-            b.append(arrow(cx + 44, cy - 38, cx + 44, cy - 16, color=RED, w=2.6))
+            b.append(f'<g class="mt-punch"><path d="M {cx - 18} {cy - 40} h 36 v 22 l -8 14 h -20 l -8 -14 Z" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/></g>')
+            b.append(f'<g class="mt-flow">' + arrow(cx + 44, cy - 38, cx + 44, cy - 16, color=RED, w=2.6) + '</g>')
             b.append(f'<path d="M {x + 16} {cy + 8} h 34 l 10 16 h 32 l 10 -16 h 34" fill="none" stroke="{BLUE}" stroke-width="5"/>')
             b.append(f'<path d="M {x + 14} {cy + 30} h 40 v -14 h 8 l 8 14 h 12 l 8 -14 h 8 v 14 h 40 v 10 h -124 Z" fill="{STEEL_D}"/>')
         b.append(txt(cx, y + 106, ex, fs=13, fill=MUT))
@@ -166,30 +194,34 @@ def fig_metal(w=1000, h=492):
         if i == 0:  # 熔炉 + 火焰
             b.append(f'<path d="M {cx - 30} {cy - 6} h 60 l -8 34 h -44 Z" fill="#5A4630"/>')
             b.append(f'<ellipse cx="{cx}" cy="{cy - 6}" rx="30" ry="7" fill="url(#m-hot)"/>')
-            for dx in (-16, 0, 16):
-                b.append(f'<path d="M {cx + dx} {cy - 12} q -7 -14 0 -24 q 7 10 0 24" fill="#F2A93B" opacity=".9"/>')
+            for k, dx in enumerate((-16, 0, 16)):
+                b.append(f'<path class="mt-flame" style="animation-delay:{-k * .18:.2f}s" '
+                         f'd="M {cx + dx} {cy - 12} q -7 -14 0 -24 q 7 10 0 24" fill="#F2A93B" opacity=".9"/>')
         elif i == 1:  # 浇包倾倒金属液入砂型浇口
             b.append(f'<path d="M {cx - 42} {cy - 30} l 34 10 l -8 24 l -30 -8 Z" fill="{STEEL_D}"/>')
-            b.append(f'<path d="M {cx - 8} {cy - 14} q 4 20 2 34" stroke="#E07B39" stroke-width="5" fill="none" stroke-linecap="round"/>')
+            b.append(f'<path class="mt-pour" d="M {cx - 8} {cy - 14} q 4 20 2 34" stroke="#E07B39" stroke-width="5" fill="none" stroke-linecap="round"/>')
             b.append(f'<path d="M {cx - 26} {cy + 20} h 64 v 18 h -64 Z" fill="#D8CDB6" stroke="#8C7A5B"/>')
             b.append(f'<path d="M {cx - 4} {cy + 20} h 14 l -3 10 h -8 Z" fill="#E07B39"/>')
         elif i == 2:  # 砂型内铸件冷却
             b.append(f'<rect x="{cx - 38}" y="{cy - 24}" width="76" height="52" rx="4" fill="#D8CDB6" stroke="#8C7A5B" stroke-width="1.6"/>')
             b.append(f'<path d="M {cx - 22} {cy + 14} v -22 h 16 v 12 h 28 v 10 Z" fill="url(#m-hot)" stroke="#9E3B1E"/>')
-            for dx in (-24, 0, 24):
-                b.append(f'<path d="M {cx + dx} {cy - 32} q -6 -8 0 -15" fill="none" stroke="{BLUE}" stroke-width="2.2" opacity=".7"/>')
+            for k, dx in enumerate((-24, 0, 24)):
+                b.append(f'<path class="mt-steam" style="animation-delay:{-k * .75:.2f}s" '
+                         f'd="M {cx + dx} {cy - 32} q -6 -8 0 -15" fill="none" stroke="{BLUE}" stroke-width="2.2" opacity=".7"/>')
         else:  # 脱模：铸件（齿轮毛坯）+ 破碎砂型
             pts = []
             for k in range(16):
                 a = k * math.pi / 8
                 r = 27 if k % 2 == 0 else 21
                 pts.append(f'{cx + r * math.cos(a):.0f},{cy - 4 + r * math.sin(a):.0f}')
-            b.append(f'<polygon points="{" ".join(pts)}" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.8"/>')
-            b.append(f'<circle cx="{cx}" cy="{cy - 4}" r="8" fill="#FFF" stroke="{STEEL_D}" stroke-width="2"/>')
+            b.append(f'<g class="mt-pop"><polygon points="{" ".join(pts)}" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.8"/>'
+                     f'<circle cx="{cx}" cy="{cy - 4}" r="8" fill="#FFF" stroke="{STEEL_D}" stroke-width="2"/></g>')
             for dx in (-34, -14, 16, 34):
                 b.append(f'<path d="M {cx + dx} {cy + 30} l 8 -8 l 8 8 Z" fill="#D8CDB6" stroke="#8C7A5B"/>')
         b.append(txt(x + 140, y + 52, t, fs=16, fill=RED, weight=700))
         b.append(txt(x + 140, y + 78, d, fs=13, fill=MUT))
+        b.append(f'<rect class="mt-hl" style="animation-delay:{i * 2}s" x="{x}" y="{y}" width="210" '
+                 f'height="116" rx="12" fill="none" stroke="{RED}" stroke-width="3"/>')
         if i in (0, 2):
             b.append(arrow(x + 212, y + 58, x + 224, y + 58, color=GRAY, w=2.4))
     b.append(arrow(872, 166, 872, 174, color=GRAY, w=2.4))
@@ -205,7 +237,31 @@ def fig_metal(w=1000, h=492):
 def fig_plastic(w=1000, h=486):
     b = [defs(BLUE, RED, GREEN, AMBER, PURPLE, GRAY),
          _grads('p', [('melt', [('0%', '#F6C453'), ('100%', '#E07B39')]),
-                      ('steel', [('0%', '#D7DEE4'), ('55%', '#A9B7C2'), ('100%', '#7E8F9C')])])]
+                      ('steel', [('0%', '#D7DEE4'), ('55%', '#A9B7C2'), ('100%', '#7E8F9C')])]),
+         '<defs><clipPath id="pl-barrel"><rect x="694" y="0" width="150" height="486"/></clipPath></defs>',
+         '<style>'
+         '.pl-chain{animation:pl-chain 3.4s ease-in-out infinite alternate}'
+         '.pl-chain-r{animation:pl-chain-r 3.9s ease-in-out infinite alternate}'
+         '.pl-lock{animation:pl-lock 2.8s ease-in-out infinite alternate}'
+         '.pl-press{animation:pl-press 2.2s ease-in-out infinite}'
+         '.pl-screw{animation:pl-screw 1.15s linear infinite}'
+         '.pl-out{stroke-dasharray:9 7;animation:pl-out .9s linear infinite}'
+         '.pl-pellet{animation:pl-pellet 1.8s ease-in infinite}'
+         '.pl-fill{transform-box:fill-box;transform-origin:0 50%;animation:pl-fill 3.6s ease-in-out infinite}'
+         '.pl-pour{stroke-dasharray:7 6;animation:pl-pour .8s linear infinite}'
+         '.pl-flow{animation:pl-flow 1.2s ease-in-out infinite alternate}'
+         '@keyframes pl-chain{from{transform:translateX(-9px)}to{transform:translateX(10px)}}'
+         '@keyframes pl-chain-r{from{transform:translateX(9px)}to{transform:translateX(-10px)}}'
+         '@keyframes pl-lock{from{transform:translate(-1.2px,.8px)}to{transform:translate(1.2px,-.9px)}}'
+         '@keyframes pl-press{0%,100%{transform:translateY(-6px)}45%,60%{transform:translateY(4px)}}'
+         '@keyframes pl-screw{from{transform:translateX(-22px)}to{transform:translateX(0)}}'
+         '@keyframes pl-out{to{stroke-dashoffset:-16}}'
+         '@keyframes pl-pellet{0%{transform:translateY(-16px);opacity:0}30%{opacity:1}85%{opacity:1}100%{transform:translateY(22px);opacity:0}}'
+         '@keyframes pl-fill{0%{transform:scaleX(.18)}55%,88%{transform:scaleX(1)}100%{transform:scaleX(.18)}}'
+         '@keyframes pl-pour{to{stroke-dashoffset:-13}}'
+         '@keyframes pl-flow{from{opacity:.35}to{opacity:1}}'
+         '@media (prefers-reduced-motion:reduce){[class*="pl-"]{animation:none!important}}'
+         '</style>']
     b.append(txt(20, 34, '两类塑料：分子结构不同', fs=16, fill=INK, weight=700, anchor='start'))
     # 热塑性：线型长链，受热链间滑动
     b.append(box(20, 48, 300, 176, '', color=BLUE, fill='#FBFDFF'))
@@ -213,9 +269,11 @@ def fig_plastic(w=1000, h=486):
     for r in range(3):
         y = 102 + r * 22
         pts = ' '.join(f'{52 + k * 30},{y + (8 if k % 2 else -8)}' for k in range(9))
-        b.append(f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="3" stroke-linejoin="round"/>')
-        for k in range(9):
-            b.append(f'<circle cx="{52 + k * 30}" cy="{y + (8 if k % 2 else -8)}" r="4.4" fill="#BFD9F0" stroke="{BLUE}"/>')
+        cls = 'pl-chain' if r % 2 == 0 else 'pl-chain-r'
+        beads = ''.join(f'<circle cx="{52 + k * 30}" cy="{y + (8 if k % 2 else -8)}" r="4.4" fill="#BFD9F0" stroke="{BLUE}"/>'
+                        for k in range(9))
+        b.append(f'<g class="{cls}" style="animation-delay:{-r * .8:.2f}s">'
+                 f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="3" stroke-linejoin="round"/>{beads}</g>')
     b.append(txt(170, 182, '线型长链 · 加热软化', fs=13.5, fill='#3A5563'))
     b.append(txt(170, 206, '可反复重塑 · PE、PP、PVC', fs=13.5, fill=MUT))
     # 热固性：交联网络
@@ -227,7 +285,7 @@ def fig_plastic(w=1000, h=486):
             if (x2 - x1, y2 - y1) in ((50, 0), (0, 30), (50, 30)):
                 b.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{RED}" stroke-width="2.2" opacity=".65"/>')
     for x1, y1 in nodes:
-        b.append(f'<circle cx="{x1}" cy="{y1}" r="5" fill="#F6D9C8" stroke="{RED}" stroke-width="1.4"/>')
+        b.append(f'<circle class="pl-lock" cx="{x1}" cy="{y1}" r="5" fill="#F6D9C8" stroke="{RED}" stroke-width="1.4"/>')
     b.append(txt(170, 392, '交联网络 · 受热硬化', fs=13.5, fill='#3A5563'))
     b.append(txt(170, 416, '不能重塑 · 酚醛、环氧树脂', fs=13.5, fill=MUT))
 
@@ -243,19 +301,22 @@ def fig_plastic(w=1000, h=486):
         b.append(txt(x + 20, y + 30, name, fs=15.5, fill=col, weight=700, anchor='start'))
         cx, cy = x + 151, y + 92
         if i == 0:  # 模压：上模下压粉料
-            b.append(f'<rect x="{cx - 62}" y="{cy - 44}" width="124" height="26" rx="4" fill="{STEEL_D}"/>')
-            b.append(arrow(cx + 86, cy - 42, cx + 86, cy - 18, color=RED, w=2.6))
+            b.append(f'<rect class="pl-press" x="{cx - 62}" y="{cy - 44}" width="124" height="26" rx="4" fill="{STEEL_D}"/>')
+            b.append(f'<g class="pl-flow">' + arrow(cx + 86, cy - 42, cx + 86, cy - 18, color=RED, w=2.6) + '</g>')
             b.append(f'<rect x="{cx - 56}" y="{cy - 14}" width="112" height="16" fill="url(#p-melt)"/>')
             b.append(f'<path d="M {cx - 72} {cy + 2} h 144 v 26 h -144 Z" fill="#D8CDB6" stroke="#8C7A5B" stroke-width="1.6"/>')
             b.append(f'<path d="M {cx - 56} {cy + 2} h 112 v 12 h -112 Z" fill="#C9A24A"/>')
         elif i == 1:  # 挤出：料斗—螺杆机筒—口模—管材
             b.append(f'<path d="M {x + 36} {cy - 46} h 44 l -10 26 h -24 Z" fill="#D8CDB6" stroke="#8C7A5B"/>')
+            for k in range(3):
+                b.append(f'<circle class="pl-pellet" style="animation-delay:{-k * .6:.2f}s" '
+                         f'cx="{x + 50 + k * 9}" cy="{cy - 34}" r="4" fill="{GREEN}"/>')
             b.append(f'<rect x="{x + 28}" y="{cy - 18}" width="150" height="38" rx="8" fill="url(#p-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>')
-            for k in range(6):  # 螺杆螺纹
-                sx = x + 44 + k * 22
-                b.append(f'<path d="M {sx} {cy + 14} l 12 -30" stroke="{STEEL_D}" stroke-width="3.4"/>')
+            threads = ''.join(f'<path d="M {x + 44 + k * 22} {cy + 14} l 12 -30" stroke="{STEEL_D}" stroke-width="3.4"/>'
+                              for k in range(7))  # 螺杆螺纹（多画一节供循环推进）
+            b.append(f'<g clip-path="url(#pl-barrel)"><g class="pl-screw">{threads}</g></g>')
             b.append(f'<path d="M {x + 178} {cy - 14} h 22 l 8 15 l -8 15 h -22 Z" fill="{STEEL_D}"/>')
-            b.append(f'<path d="M {x + 208} {cy - 7} h 74 M {x + 208} {cy + 9} h 74" stroke="{GREEN}" stroke-width="6"/>')
+            b.append(f'<path class="pl-out" d="M {x + 208} {cy - 7} h 74 M {x + 208} {cy + 9} h 74" stroke="{GREEN}" stroke-width="6"/>')
             b.append(f'<ellipse cx="{x + 284}" cy="{cy + 1}" rx="6" ry="11" fill="#CDE8DA" stroke="{GREEN}" stroke-width="2"/>')
         elif i == 2:  # 注射：注射机喷嘴—模具—成型件
             b.append(f'<rect x="{x + 24}" y="{cy - 26}" width="92" height="52" rx="8" fill="url(#p-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>')
@@ -265,10 +326,10 @@ def fig_plastic(w=1000, h=486):
             b.append(f'<path d="M {x + 116} {cy - 8} l 26 8 l -26 8 Z" fill="{STEEL_D}"/>')
             b.append(f'<rect x="{x + 144}" y="{cy - 42}" width="52" height="84" rx="4" fill="#DCEBF7" stroke="{BLUE}" stroke-width="1.8"/>')
             b.append(f'<rect x="{x + 196}" y="{cy - 42}" width="52" height="84" rx="4" fill="#EDF3F8" stroke="{BLUE}" stroke-width="1.8"/>')
-            b.append(f'<path d="M {x + 158} {cy - 24} h 76 v 48 h -76 Z" fill="url(#p-melt)" opacity=".9"/>')
+            b.append(f'<path class="pl-fill" d="M {x + 158} {cy - 24} h 76 v 48 h -76 Z" fill="url(#p-melt)" opacity=".9"/>')
         else:  # 浇铸：浇壶倒入敞口模具
             b.append(f'<path d="M {cx - 66} {cy - 46} l 44 8 l -10 28 l -38 -6 Z" fill="{PURPLE}" opacity=".85"/>')
-            b.append(f'<path d="M {cx - 18} {cy - 22} q 6 24 2 40" stroke="{PURPLE}" stroke-width="5" fill="none" stroke-linecap="round"/>')
+            b.append(f'<path class="pl-pour" d="M {cx - 18} {cy - 22} q 6 24 2 40" stroke="{PURPLE}" stroke-width="5" fill="none" stroke-linecap="round"/>')
             b.append(f'<path d="M {cx - 52} {cy + 18} h 118 l -12 30 h -94 Z" fill="#EDE7F8" stroke="{PURPLE}" stroke-width="1.8"/>')
             b.append(f'<path d="M {cx - 44} {cy + 26} h 102 l -6 14 h -90 Z" fill="#C9BEE6"/>')
         b.append(txt(cx, y + 160, note, fs=13.5, fill=MUT))
