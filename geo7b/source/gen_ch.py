@@ -14,6 +14,7 @@ import html, pathlib
 BASE = pathlib.Path(__file__).parent
 CSS = (BASE / "styles.css").read_text(encoding="utf-8")
 JS = (BASE / "app.js").read_text(encoding="utf-8")
+from layout import CRUMB, EXTRA_CSS, anim_pages, CHAPTER_ANIMS
 
 from chapters import CHAPTERS
 
@@ -189,7 +190,10 @@ def render_page(p, idx):
 def render_lesson(L):
     pages = L["pages"]
     nav = ['<button data-i="0" aria-selected="true">导入</button>']
-    names = L.get("nav", [])
+    names = list(L.get("nav", []))
+    _ap,_an = anim_pages(CHAPTER_ANIMS.get(L["file"], []))
+    _cut=max(0,len(names)-1)
+    names = names[:_cut]+_an+names[_cut:]
     for i, n in enumerate(names, 1):
         nav.append("<button>%s</button>" % n)
     nav.append("<button>检测</button>")
@@ -212,8 +216,11 @@ def render_lesson(L):
       </div>
     </section>''' % (L["chapter"], L["section"], L["title1"], L["title2"], L["lead"], nums, obj,
                      hero["src"], hero["cap"], hero["cap"]))
-    for i, p in enumerate(pages, 1):
-        body.append(render_page(p, i))
+    rendered=[render_page(p,i) for i,p in enumerate(pages,1)]
+    apages, anames = anim_pages(CHAPTER_ANIMS.get(L["file"], []))
+    cut=max(0,len(rendered)-2)
+    body.extend(rendered[:cut]+apages+rendered[cut:])
+    L["_anames"]=anames; L["_acut"]=cut
 
     return '''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -225,6 +232,7 @@ def render_lesson(L):
 </head>
 <body>
 <div id="app"><div class="stage">
+  {CRUMB}
   <header class="nav">
     <div class="brand"><span class="seal">%s</span>
       <div><h1>%s · %s</h1><span class="sub">人教版 · 七年级下册 · 单课课件</span></div>
@@ -244,7 +252,9 @@ def render_lesson(L):
 def render_lesson(L):
     pages = L["pages"]
     nav = ['<button data-i="0" aria-selected="true">章首页</button>']
-    for n in L.get("nav", []):
+    _names=list(L.get("nav", [])); _ap,_an=anim_pages(CHAPTER_ANIMS.get(L["file"],[]))
+    _c=max(0,len(_names)-1); _names=_names[:_c]+_an+_names[_c:]
+    for n in _names:
         nav.append("<button>%s</button>" % n)
     nav.append("<button>检测</button>")
     body = []
@@ -264,8 +274,11 @@ def render_lesson(L):
       </div>
     </section>''' % (L["chapter"], L["tagline"], L["title1"], L["title2"], L["lead"], nums, obj,
                      hero["src"], hero["cap"], hero["cap"]))
-    for i, p in enumerate(pages, 1):
-        body.append(render_page(p, i))
+    rendered=[render_page(p,i) for i,p in enumerate(pages,1)]
+    apages, anames = anim_pages(CHAPTER_ANIMS.get(L["file"], []))
+    cut=max(0,len(rendered)-2)
+    body.extend(rendered[:cut]+apages+rendered[cut:])
+    L["_anames"]=anames; L["_acut"]=cut
     return '''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -276,6 +289,7 @@ def render_lesson(L):
 </head>
 <body>
 <div id="app"><div class="stage">
+  {CRUMB}
   <header class="nav">
     <div class="brand"><span class="seal">%s</span>
       <div><h1>%s %s</h1><span class="sub">人教版 · 七年级下册 · 章课件</span></div>
@@ -301,7 +315,7 @@ def main():
             shutil.rmtree(dst)
         shutil.copytree(BASE / "assets", dst)
     for L in CHAPTERS:
-        h = render_lesson(L).replace("__CSS__", CSS).replace("__JS__", JS)
+        h = render_lesson(L).replace("__CSS__", CSS+EXTRA_CSS).replace("__JS__", JS).replace("{CRUMB}", CRUMB.format(cur=L["chapter"]))
         (out / (L["file"] + ".html")).write_text(h, encoding="utf-8")
         print("built", L["file"], len(L["pages"]) + 2, "页", round(len(h) / 1024), "KB")
 

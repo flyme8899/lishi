@@ -14,6 +14,7 @@ import html, pathlib
 BASE = pathlib.Path(__file__).parent
 CSS = (BASE / "styles.css").read_text(encoding="utf-8")
 JS = (BASE / "app.js").read_text(encoding="utf-8")
+from layout import CRUMB, EXTRA_CSS, anim_pages, LESSON_ANIMS
 
 from lessons import LESSONS
 
@@ -151,7 +152,10 @@ def render_page(p, idx):
 def render_lesson(L):
     pages = L["pages"]
     nav = ['<button data-i="0" aria-selected="true">导入</button>']
-    names = L.get("nav", [])
+    names = list(L.get("nav", []))
+    _ap,_an = anim_pages(LESSON_ANIMS.get(L["file"], []))
+    _cut=max(0,len(names)-1)
+    names = names[:_cut]+_an+names[_cut:]
     for i, n in enumerate(names, 1):
         nav.append("<button>%s</button>" % n)
     nav.append("<button>检测</button>")
@@ -174,8 +178,11 @@ def render_lesson(L):
       </div>
     </section>''' % (L["chapter"], L["section"], L["title1"], L["title2"], L["lead"], nums, obj,
                      hero["src"], hero["cap"], hero["cap"]))
-    for i, p in enumerate(pages, 1):
-        body.append(render_page(p, i))
+    rendered=[render_page(p,i) for i,p in enumerate(pages,1)]
+    apages, anames = anim_pages(LESSON_ANIMS.get(L["file"], []))
+    cut=max(0,len(rendered)-2)
+    body.extend(rendered[:cut]+apages+rendered[cut:])
+    L["_anames"]=anames; L["_acut"]=cut
 
     return '''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -187,6 +194,7 @@ def render_lesson(L):
 </head>
 <body>
 <div id="app"><div class="stage">
+  {CRUMB}
   <header class="nav">
     <div class="brand"><span class="seal">%s</span>
       <div><h1>%s · %s</h1><span class="sub">人教版 · 七年级下册 · 单课课件</span></div>
@@ -207,7 +215,7 @@ def main():
     out = BASE / "site"
     out.mkdir(exist_ok=True)
     for L in LESSONS:
-        h = render_lesson(L).replace("/*__CSS__*/", CSS).replace("/*__JS__*/", JS)
+        h = render_lesson(L).replace("/*__CSS__*/", CSS+EXTRA_CSS).replace("/*__JS__*/", JS).replace("{CRUMB}", CRUMB.format(cur=L["chapter"]+" "+L["section"]))
         (out / (L["file"] + ".html")).write_text(h, encoding="utf-8")
         print("built", L["file"], round(len(h) / 1024), "KB")
     # 门户页
@@ -215,73 +223,92 @@ def main():
     print("built index.html")
 
 
+
 def portal():
     import shutil
     if (BASE / "assets").exists():
         dst = BASE / "site" / "assets"
-        if dst.exists():
-            shutil.rmtree(dst)
+        if dst.exists(): shutil.rmtree(dst)
         shutil.copytree(BASE / "assets", dst)
-    # 章总结由 gen_ch.py 生成到同一 site/，图片为本地 assets/
-    # 按章分组
     order, groups = [], {}
     for L in LESSONS:
         if L["chapter"] not in groups:
-            groups[L["chapter"]] = {"desc": L["chapdesc"], "items": []}
-            order.append(L["chapter"])
+            groups[L["chapter"]] = {"desc": L["chapdesc"], "items": []}; order.append(L["chapter"])
         groups[L["chapter"]]["items"].append(L)
-    rows = []
+    meta = {"第七章": ("07","我们生活的大洲——亚洲","assets/hero7.jpg"),
+            "第八章": ("08","我们邻近的地区和国家","assets/hero8.jpg"),
+            "第九章": ("09","东半球其他的地区和国家","assets/hero9.jpg"),
+            "第十章": ("10","西半球的国家","assets/hero10.jpg"),
+            "第十一章": ("11","极地地区","assets/hero11.jpg")}
+    cards=[]
     for ch in order:
-        g = groups[ch]
-        cards = "".join(
-            '<a class="ch" href="%s.html"><span class="no">%s</span><h3>%s</h3>'
-            '<p>%s</p><span class="go">进入课件<span>→</span></span></a>'
-            % (L["file"], L["section"], L["portal_title"], L["portal_desc"]) for L in g["items"])
-        num = {"第七章": "07", "第八章": "08", "第九章": "09", "第十章": "10", "第十一章": "11"}[ch]
-        short = {"第七章": "我们生活的大洲", "第八章": "邻近的地区和国家", "第九章": "其他地区和国家",
-                 "第十章": "西半球的国家", "第十一章": "极地地区"}
-        rows.append('<div class="row"><div class="lab"><b>%s</b><i>%s</i>'
-                    '<a class="sum" href="%s.html">%s总结 →</a></div>%s</div>'
-                    % (ch, short.get(ch, g["desc"]), num, ch, cards))
-    return """<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>地理 七年级下册 · 单课课件（人教版 2025春）</title>
-<style>%s</style>
-<style>
-.portal{padding:26px 42px 22px;display:flex;flex-direction:column;height:100%%}
-.portal .hd{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:13px;flex:0 0 auto}
-.portal h1{font-family:"Noto Serif SC",serif;font-size:33px;margin:0;letter-spacing:1px}
-.portal h1 em{font-style:normal;color:var(--accent)}
-.portal .meta{font-size:13px;color:var(--dim);letter-spacing:.6px;line-height:1.7;text-align:right}
-.rows{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.row{flex:1 1 0;min-height:0;display:grid;grid-template-columns:142px repeat(5,1fr);gap:12px}
-.lab{display:flex;flex-direction:column;justify-content:center;padding-left:14px;border-left:3px solid var(--accent)}
-.lab b{font-family:"Noto Serif SC",serif;font-size:18px;color:var(--accent);letter-spacing:1px}
-.lab i{font-style:normal;font-size:11.5px;color:var(--dim);line-height:1.55;margin-top:4px}
-.lab a.sum{margin-top:9px;align-self:flex-start;font-size:11.5px;color:var(--accent);text-decoration:none;
-  border:1px solid rgba(47,93,124,.4);border-radius:999px;padding:3px 9px;transition:.16s}
-.lab a.sum:hover{background:var(--accent);color:#fff}
-.ch{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;display:flex;flex-direction:column;
-    box-shadow:0 5px 16px rgba(45,38,25,.06);text-decoration:none;color:inherit;transition:.18s;min-height:0;overflow:hidden}
-.ch:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 26px rgba(47,93,124,.16)}
-.ch .no{font-size:11.5px;color:var(--accent);letter-spacing:1.8px}
-.ch h3{font-family:"Noto Serif SC",serif;font-size:17px;margin:4px 0 6px;line-height:1.25}
-.ch p{font-size:12.2px;line-height:1.62;color:#4B4438;margin:0 0 7px;flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.ch .go{font-size:11.5px;color:var(--accent);border-top:1px dashed var(--line);padding-top:6px;display:flex;justify-content:space-between}
-</style></head>
-<body><div id="app"><div class="stage"><div class="portal">
-  <div class="hd"><div><h1>地理 · 七年级下册 <em>单课课件</em></h1>
-    <div class="meta" style="text-align:left;margin-top:7px">人教版（2025 春） · 5 章 15 个课件（13 节 + 2 个跨学科主题） · 每节 7—8 页</div></div>
-    <div class="meta">左侧「章总结」为整章梳理 · 页内用 ← → 或顶部标签翻页</div></div>
-  <div class="rows">%s</div>
-</div></div></div>
-<script>
-(function(){var st=document.querySelector('.stage');
-function fit(){var s=Math.min(innerWidth/1600,innerHeight/900);
-st.style.transform='translate('+(innerWidth-1600*s)/2+'px,'+(innerHeight-900*s)/2+'px) scale('+s+')';}
-addEventListener('resize',fit);fit();})();
-</script>
-</body></html>""" % (CSS, "".join(rows))
+        num,full,cover = meta[ch]; items=groups[ch]["items"]
+        rows="".join('<a class="lesson-row" href="%s.html"><span class="code">%s</span><span class="lname">%s</span><span class="arr">›</span></a>'
+                     % (L["file"], L["section"], L["portal_title"]) for L in items)
+        cards.append('<article class="ch-card"><div class="thumb"><img src="%s" alt="%s">'
+          '<span class="ch-badge">%s %s</span></div><div class="ch-body"><h3>%s</h3>'
+          '<p>%s</p><div class="ch-chips"><span class="ch-chip">%d 节单课</span><span class="ch-chip">动画演示</span></div>'
+          '<div class="lessons">%s</div><a class="btn-enter" href="%s.html">进入整章课件</a></div></article>'
+          % (cover, full, num, ch, full, groups[ch]["desc"], len(items), rows, num))
+    soon="".join('<article class="card-soon"><div class="thumb-soon"><span class="glyph2">%s</span>'
+      '<span class="ch-badge soon">预留</span></div><div class="ch-body"><h3>%s</h3><p>%s</p>'
+      '<div class="ch-chips"><span class="ch-chip">预留位置</span><span class="ch-chip">建设中</span></div>'
+      '<span class="btn-soon">敬请期待</span></div></article>' % x for x in
+      [("疆","八上 · 中国地理","位置、自然环境与自然资源。"),("域","八下 · 中国区域","区域发展与区域联系。"),("球","九年级 · 世界与中国","位置待建设。")])
+    return """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地理 · 七年级下册 · 初中三年</title><style>
+:root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--muted:#6F6557;--line:#E3D9C8;--accent:#2E7D5B;--accent-dark:#25684C;--radius:18px;--shadow:0 10px 30px rgba(60,45,20,.10);--serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+background-image:radial-gradient(rgba(60,45,20,.055) 1px,transparent 1.15px);background-size:22px 22px}
+a{text-decoration:none;color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 24px 40px}
+.topbar{position:sticky;top:0;z-index:50;height:44px;background:rgba(246,241,231,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:0 24px;height:44px;display:flex;align-items:center;gap:18px}
+.brand{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.06em;display:inline-flex;align-items:center;gap:8px;height:44px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.crumb{display:flex;gap:8px;font-size:13px;color:var(--muted);align-items:center}.crumb a{display:inline-flex;align-items:center;height:44px}
+.crumb a:hover{color:var(--accent)}.crumb b{color:var(--accent)}
+.hero{margin-top:22px;border-radius:var(--radius);box-shadow:var(--shadow);color:#FFFDF8;padding:36px 38px;
+background:radial-gradient(rgba(255,253,248,.14) 1px,transparent 1.15px),linear-gradient(135deg,#35936B,var(--accent) 48%,#1E5B41);background-size:22px 22px,100% 100%}
+.kicker{display:inline-flex;border:1px solid rgba(255,253,248,.45);background:rgba(255,253,248,.12);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.14em;margin-bottom:16px}
+h1{font-family:var(--serif);font-size:56px;line-height:1.08;margin:0 0 12px}h1 small{display:block;font-family:var(--sans);font-size:16px;color:rgba(255,253,248,.88);margin-top:12px;letter-spacing:.08em}
+.hero p{font-size:15px;line-height:1.9;color:rgba(255,253,248,.9);max-width:36em}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.stat{border:1px solid rgba(255,253,248,.4);background:rgba(255,253,248,.13);border-radius:999px;padding:6px 14px;font-size:12.5px}
+.stat b{font-family:var(--serif);font-size:17px}
+.section-head{display:flex;align-items:baseline;gap:14px;margin:30px 0 14px;flex-wrap:wrap}
+.section-head h2{font-family:var(--serif);font-size:22px;margin:0}.section-head p{font-size:12.5px;color:var(--muted);margin:0}
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ch-card,.card-soon{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.ch-card:last-child{grid-column:1/-1}
+.thumb{height:240px;background:#E4F0E9;display:grid;place-items:center;position:relative;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.ch-badge{position:absolute;left:16px;top:16px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.ch-badge.soon{background:#8A7E6B}.ch-body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
+.ch-body h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}.ch-body p{font-size:13.5px;line-height:1.75;color:var(--muted);margin:0 0 12px}
+.ch-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ch-chip{font-size:12px;color:var(--accent-dark);background:#E4F0E9;border:1px solid rgba(46,125,91,.25);border-radius:999px;padding:4px 11px}
+.lessons{display:flex;flex-direction:column}.lesson-row{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px dashed var(--line);font-size:14px}
+.lesson-row:hover{color:var(--accent)}.lesson-row .code{color:var(--accent);font-size:12.5px;min-width:64px}.lesson-row .lname{flex:1}
+.btn-enter{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--accent);color:#fff;border-radius:999px;font-weight:600;font-size:14.5px}
+.card-soon{border-style:dashed}.thumb-soon{height:120px;display:grid;place-items:center;position:relative;background:rgba(107,98,87,.06)}
+.glyph2{font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(107,98,87,.28)}
+.btn-soon{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;border:1px dashed #CBBFA5;color:var(--muted)}
+.grid-reserve{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.foot{margin-top:28px;font-size:12.5px;color:var(--muted);line-height:1.8}
+@media(max-width:768px){.wrap{padding:0 16px 32px}h1{font-size:38px}.hero{padding:26px 22px}
+.ch-grid,.grid-reserve{grid-template-columns:1fr}.thumb{height:200px}.topbar-in{padding:0 16px}}
+</style></head><body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="../"><i></i>初中三年</a>
+<nav class="crumb"><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>七年级下册</b></nav></div></header>
+<main class="wrap"><section class="hero"><span class="kicker">地理 · 人教版七年级下册</span>
+<h1>我们生活的世界<small>亚洲 · 邻近地区 · 其他地区 · 西半球 · 极地</small></h1>
+<p>五章整章课件与十五节单课同源套用：真实地图与 DEM 地形配图、过程动画演示、热点读图与点选配对，左舞台右讲解。</p>
+<div class="stats"><span class="stat"><b>5</b> 章</span><span class="stat"><b>15</b> 节单课</span><span class="stat"><b>14</b> 个动画模块</span><span class="stat">验收中</span></div></section>
+<div class="section-head"><h2>七年级下册 · 验收中</h2><p>进入整章课件，或从课时行直达单课。</p></div>
+<div class="ch-grid">""" + "".join(cards) + """</div>
+<div class="section-head"><h2>后续学期</h2><p>位置已经留好，暂不放入内容。</p></div>
+<div class="grid-reserve">""" + soon + """</div>
+<p class="foot">配图来源与授权见源码 assets/SOURCES.md；专题界线为教材示意，图内已注明。真实浏览器与真机手势待目检。</p>
+</main></body></html>"""
 
 
 if __name__ == "__main__":

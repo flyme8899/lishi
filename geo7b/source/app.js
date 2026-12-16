@@ -6,6 +6,7 @@
   let cur = 0;
 
   function fit(){
+    if(window.innerWidth<=768){stage.style.transform='none';return;}
     const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
     const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
     stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
@@ -17,6 +18,7 @@
     i = Math.max(0, Math.min(pages.length-1, i));
     pages.forEach((p,k)=>p.classList.toggle('on', k===i));
     tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(tabs[i]) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
     cur = i;
     animate(i);
@@ -107,3 +109,5 @@
   const q = new URLSearchParams(location.search);
   go(q.has('p') ? +q.get('p') : 0);
 })();
+
+document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
