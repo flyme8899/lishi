@@ -10,6 +10,8 @@ from common import (ROOT, build, fig_atom, fig_bars, fig_compare, fig_cycle, fig
                     page_cover, page_quiz, page_section, page_viewer)
 from figs_earth import fig_uptake
 import pages_ch2_5 as P2
+from vx_pages import (VX_ATOM, VX_CONTOUR, VX_DENSITY, VX_DIFFUSION, VX_EROSION, VX_ICEMELT,
+                      VX_MOISTURE, VX_MOLECULE, VX_NAMEPLATE, VX_PERMEABILITY)
 
 SHOTS = os.path.join(ROOT, 'shots')
 COV = os.path.join(ROOT, 'assets', 'covers')
@@ -31,7 +33,7 @@ c2_cover = page_cover(
     '把物质<br><span>一层层拆开</span>看',
     '从一滴水的扩散，到水分子里的两个氢原子和一个氧原子，再到原子核与核外电子——'
     '人类用模型把看不见的微观世界画了出来。',
-    [('5', '节 · 从分子到原子'), ('2', '个三维模型 + 5 张图解'), ('12', '屏 · 每课都有互动')],
+    [('5', '节 · 从分子到原子'), ('2', '个三维模型 + 5 张图解'), ('15', '屏 · 含 3 个虚拟实验')],
     b64('ch2.jpg', COV), '食盐晶体 · 微观结构')
 
 c2_1 = page_section(
@@ -133,8 +135,8 @@ c3_cover = page_cover(
     '把物质<span>称一称</span><br>再<span>看它怎么变</span>',
     '质量是物质多少的量度，密度把质量与体积联系起来；温度改变时，物质会在固、液、气三态之间转化。'
     '本章用天平和温度计，把“特性”变成可以测量的数据。',
-    [('3', '节 · 质量 / 物态 / 变化'), ('1', '台三维天平 + 3 张图解'), ('8', '屏 · 每课都有互动')],
-    b64('ch3.jpg', COV), '实验室 · 天平与砝码')
+    [('3', '节 · 质量 / 物态 / 变化'), ('1', '台三维天平 + 3 张图解'), ('10', '屏 · 含 2 个虚拟实验')],
+    b64('ch3.jpg', COV), '实验室 · 托盘天平双盘全景', fit='contain')
 
 c3_1 = page_viewer(
     '第 1 节', '质量和密度',
@@ -213,7 +215,7 @@ c4_cover = page_cover(
     '读懂脚下<br>这<span>一层薄薄的土</span>',
     '地表起伏用等高线画在平面图上；土壤由矿物质、有机质、水和空气组成，'
     '它支撑植物，也承受着流失与污染的压力。',
-    [('4', '节 · 地形与土壤'), ('1', '个三维地形模型 + 4 张图解'), ('10', '屏 · 每课都有互动')],
+    [('4', '节 · 地形与土壤'), ('1', '个三维地形模型 + 4 张图解'), ('14', '屏 · 含 4 个虚拟实验')],
     b64('ch4.jpg', COV), '峡谷 · 岩层层叠')
 
 c4_1 = page_viewer(
@@ -309,7 +311,7 @@ c5_cover = page_cover(
     '把想法<br>变成<span>拿在手里的东西</span>',
     '制造是把原材料变成产品的过程：切削、成型、连接、表面处理，每一步都要选择合适的方法。'
     '工程设计则从需求出发，经过设计、制作、测试与改进，反复逼近更好的方案。',
-    [('2', '节 · 制造与工程'), ('1', '台三维打印机 + 4 张图解'), ('8', '屏 · 每课都有互动')],
+    [('2', '节 · 制造与工程'), ('1', '台三维打印机 + 4 张图解'), ('9', '屏 · 含 1 个虚拟实验')],
     b64('ch5.jpg', COV), '3D 打印 · 逐层成型')
 
 c5_1 = page_viewer(
@@ -367,21 +369,22 @@ c5_quiz = page_quiz(
 
 build('第二章 物质的微观结构', os.path.join(os.path.dirname(ROOT), '第二章 物质的微观结构课件'),
       '第二章 物质的微观结构.html',
-      [c2_cover, c2_1, P2.MOLFORCE, c2_2, c2_3, P2.ATOMSTORY, P2.ION, c2_4, P2.ISOTOPE, P2.ELEMENTS,
-       c2_5, c2_quiz],
+      [c2_cover, c2_1, VX_DIFFUSION, P2.MOLFORCE, c2_2, VX_MOLECULE, c2_3, VX_ATOM, P2.ATOMSTORY, P2.ION,
+       c2_4, P2.ISOTOPE, P2.ELEMENTS, c2_5, c2_quiz],
       {'molecule': model('molecule_salt.glb')})
 
 build('第三章 物质的特性', os.path.join(os.path.dirname(ROOT), '第三章 物质的特性课件'),
       '第三章 物质的特性.html',
-      [c3_cover, c3_1, P2.DENSITY, c3_2, P2.HEAT, c3_3, P2.TEMP, c3_quiz],
+      [c3_cover, c3_1, VX_DENSITY, P2.DENSITY, c3_2, VX_ICEMELT, P2.HEAT, c3_3, P2.TEMP, c3_quiz],
       {'balance': model('balance.glb')})
 
 build('第四章 我们生活的大地', os.path.join(os.path.dirname(ROOT), '第四章 我们生活的大地课件'),
       '第四章 我们生活的大地.html',
-      [c4_cover, c4_1, P2.EARTH, P2.LANDFORM, c4_2, P2.WEATHER, c4_3, P2.ROOTSTEM, c4_4, c4_quiz],
+      [c4_cover, c4_1, VX_CONTOUR, P2.EARTH, P2.LANDFORM, c4_2, VX_PERMEABILITY, P2.WEATHER,
+       c4_3, VX_MOISTURE, P2.ROOTSTEM, c4_4, VX_EROSION, c4_quiz],
       {'terrain': model('terrain.glb')})
 
 build('第五章 制造技术与工程', os.path.join(os.path.dirname(ROOT), '第五章 制造技术与工程课件'),
       '第五章 制造技术与工程.html',
-      [c5_cover, c5_1, P2.MAKECAT, P2.METAL, P2.PLASTIC, P2.CERAMIC, c5_2, c5_quiz],
+      [c5_cover, c5_1, VX_NAMEPLATE, P2.MAKECAT, P2.METAL, P2.PLASTIC, P2.CERAMIC, c5_2, c5_quiz],
       {'printer': model('printer.glb')})

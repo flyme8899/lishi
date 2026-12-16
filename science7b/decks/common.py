@@ -1613,6 +1613,8 @@ body.hide-kp .kps{display:none;}
 .cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff;
   box-shadow:0 24px 60px rgba(14,110,126,.16),inset 0 1px 0 rgba(255,255,255,.9);}
 .cover .art img{width:100%;height:100%;object-fit:cover;display:block;}
+.cover .art img.art-bg{position:absolute;inset:0;filter:blur(26px) brightness(.92);transform:scale(1.15);}
+.cover .art img.art-fg{position:relative;object-fit:contain;}
 .cover .art .tag{position:absolute;left:18px;bottom:18px;background:linear-gradient(180deg,rgba(10,36,46,.78),rgba(8,28,36,.72));
   border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-pop);color:#fff;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:8px;}
 /* 3D */
@@ -1729,6 +1731,7 @@ CSS += """
 .hl-part{filter:drop-shadow(0 0 8px rgba(224,106,38,.95))!important;}
 .dim-part{opacity:.35!important;}
 .kps b{letter-spacing:1px;}
+.rail .steps ol{gap:8px;} .rail .steps li{padding:10px 14px;} .rail .steps em{font-size:13.5px;line-height:1.6;}
 /* 手机：舞台上、讲解下，整页滚动，触控≥44px */
 @media (max-width:820px){
   html,body{overflow:auto;}
@@ -2165,13 +2168,15 @@ def _stage_bar():
             '<span class="hint2">悬停右侧步骤可高亮对应部位</span></div>')
 
 
-def _rail(cards, tip=None, task=None):
+def _rail(cards, tip=None, task=None, extra=''):
     """右讲解栏：分步卡 + 想一想 + 记一记。"""
     out = ['<div class="rail"><div class="rail-head"><b>分步讲解</b><span>STEP BY STEP</span></div>']
     for i, (h, tag, body, cls) in enumerate(cards):
         key = re.split(r'[：:，,、·]', h)[0].strip()
         out.append(f'<div class="step-card {cls}" tabindex="0" data-key="{_esc(key)}">'
                    f'<span class="num">{i + 1}</span><h3><em>{tag}</em>{h}</h3><p>{body}</p></div>')
+    if extra:
+        out.append(extra)
     think = task or '先盯住舞台看一遍：哪些部位或量在变化？变化的方向和原因是什么？'
     out.append(f'<div class="think"><span class="badge">?</span><b class="t">想一想</b><p>{think}</p></div>')
     if tip:
@@ -2207,7 +2212,20 @@ def page_viewer(kick, title, lead, cards, model_key, legend, caption, kps, fig_t
   <div class="kps"><b>记一记 · 考点</b><ul>{kp_html}</ul></div>
 </section>'''
 
-def page_cover(no, chapter, title_html, sub, stats, img_b64, tag):
+def _cover_art(img_b64, alt, tag, fit='cover', style=''):
+    """封面图框。fit='contain' 时全景完整入画（模糊同图垫底），
+    供天平双盘这类宽幅主体不被近方形框裁掉两侧。"""
+    if fit == 'contain':
+        return (f'<div class="art" style="{style}">'
+                f'<img class="art-bg" src="data:image/jpeg;base64,{img_b64}" alt="" aria-hidden="true">'
+                f'<img class="art-fg" src="data:image/jpeg;base64,{img_b64}" alt="{alt}">'
+                f'<div class="tag">{tag}</div></div>')
+    return (f'<div class="art" style="{style}">'
+            f'<img src="data:image/jpeg;base64,{img_b64}" alt="{alt}">'
+            f'<div class="tag">{tag}</div></div>')
+
+
+def page_cover(no, chapter, title_html, sub, stats, img_b64, tag, fit='cover'):
     st = ''.join(f'<div class="stat"><b>{v}</b><span>{k}</span></div>' for v, k in stats)
     return f'''<section class="page">
   <div class="cover">
@@ -2217,21 +2235,29 @@ def page_cover(no, chapter, title_html, sub, stats, img_b64, tag):
       <p class="sub">{sub}</p>
       <div class="stats">{st}</div>
     </div>
-    <div class="art"><img src="data:image/jpeg;base64,{img_b64}" alt="{chapter}"><div class="tag">{tag}</div></div>
+    {_cover_art(img_b64, chapter, tag, fit)}
   </div>
 </section>'''
 
 
-def page_activity(kick, title, lead, steps, cards, kps, tip=None, task=None):
+def page_activity(kick, title, lead, steps, cards, kps, tip=None, task=None, widget=None):
     rows = []
     for i, (t, d) in enumerate(steps):
         rows.append(f'<li><span class="n">{i + 1}</span><div><b>{t}</b><em>{d}</em></div></li>')
     kp_html = ''.join(f'<li>{k}</li>' for k in kps)
-    stage = (f'<div class="figbox"><div class="fig-title">探究步骤 · 按顺序操作</div>'
-             f'<div class="steps"><ol>{"".join(rows)}</ol></div>{_stage_bar()}</div>')
+    steps_html = f'<div class="steps"><ol>{"".join(rows)}</ol></div>'
+    if widget:
+        # 虚拟实验占左舞台（与章/单课共用同一组件），探究步骤移入右讲解栏
+        stage = (f'<div class="figbox"><div class="fig-title">虚拟实验 · 动手操作</div>'
+                 f'{widget}{_stage_bar()}</div>')
+        rail = _rail(cards, tip, task, extra=steps_html)
+    else:
+        stage = (f'<div class="figbox"><div class="fig-title">探究步骤 · 按顺序操作</div>'
+                 f'{steps_html}{_stage_bar()}</div>')
+        rail = _rail(cards, tip, task)
     return f'''<section class="page">
   <div class="phead"><div class="kick"><i></i>{kick}</div><h2>{title}</h2><p class="lead">{lead}</p></div>
-  <div class="pbody">{stage}{_rail(cards, tip, task)}</div>
+  <div class="pbody">{stage}{rail}</div>
   <div class="kps"><b>记一记 · 考点</b><ul>{kp_html}</ul></div>
 </section>'''
 
@@ -2241,7 +2267,7 @@ def photo_panel(b64data, caption, tag=''):
             f'</div>')
 
 
-def lesson_cover(no, chapter, title, sub, objectives, img_b64, tag):
+def lesson_cover(no, chapter, title, sub, objectives, img_b64, tag, fit='cover'):
     objs = ''.join(f'<li><i></i>{o}</li>' for o in objectives)
     return f'''<section class="page">
   <div class="cover">
@@ -2252,7 +2278,7 @@ def lesson_cover(no, chapter, title, sub, objectives, img_b64, tag):
       <p class="sub" style="margin:0;">{sub}</p>
       <ul class="objs">{objs}</ul>
     </div>
-    <div class="art" style="height:520px;"><img src="data:image/jpeg;base64,{img_b64}" alt="{title}"><div class="tag">{tag}</div></div>
+    {_cover_art(img_b64, title, tag, fit, 'height:520px;')}
   </div>
 </section>'''
 

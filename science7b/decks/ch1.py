@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import (ROOT, build, fig_compare, fig_cycle, fig_flower_cycle, fig_levels, fig_mind,
                     page_cover, page_quiz, page_section, page_viewer)
 import pages_ch1 as P1
+from vx_pages import VX_MICROBE, VX_POLLEN
 
 IMG = os.path.join(ROOT, 'shots')
 COV = os.path.join(ROOT, 'assets', 'covers')
@@ -23,7 +24,7 @@ cover = page_cover(
     '从一个<span>细胞</span><br>到一棵<span>桃树</span>',
     '生物体怎样把自身搭建起来，又怎样把生命传递下去：细胞构成组织，组织构成器官，'
     '器官组成个体；开花、传粉、受精之后，果实与种子把下一代带到春天。',
-    [('4', '节 · 结构 / 生殖'), ('1', '个三维模型 + 9 张图解'), ('13', '屏 · 每课都有互动')],
+    [('4', '节 · 结构 / 生殖'), ('1', '个三维模型 + 9 张图解'), ('15', '屏 · 含 2 个虚拟实验')],
     b64(os.path.join(COV, 'ch1.jpg')), '桃花 · 花的形态')
 
 p11 = page_section(
@@ -116,5 +117,5 @@ quiz = page_quiz(
 build('第一章 生物的结构与生殖', os.path.join(os.path.dirname(ROOT), '第一章 生物的结构与生殖课件'),
       '第一章 生物的结构与生殖.html',
       [cover, p11, P1.ORGANS, p12, P1.REPRO, P1.OVIPAROUS,
-       p13, P1.SEED, P1.GERMINATE, P1.BUD, p14, P1.PROTIST, quiz],
+       p13, VX_POLLEN, P1.SEED, P1.GERMINATE, P1.BUD, p14, VX_MICROBE, P1.PROTIST, quiz],
       {'flower': os.path.join(ROOT, 'models', 'peach_flower.glb')})

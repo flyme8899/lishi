@@ -6,8 +6,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, fig_cycle, fig_flow, fig_mind
 from pages_ch2_5 import CERAMIC, MAKECAT, METAL, PLASTIC
-from lesson_kit import (act, b64, build_lesson, photo, quiz, sec, viewer,
-                        vx_nameplate)
+from vx_pages import VX_NAMEPLATE
+from lesson_kit import (act, b64, build_lesson, photo, quiz, sec, viewer)
 
 M = os.path.join(ROOT, 'models', 'printer.glb')
 
@@ -37,16 +37,7 @@ p51 = [
         '点「逐层打印」看喷头移动、26 层逐层成型，可暂停拖进度。',
         ['增材制造逐层堆积', '建模→切片→成型→后处理', '3D 打印的优势与局限'],
         tip='<b>关键参数</b>层高越小，表面越细腻但耗时越长；填充率影响强度与用料。'),
-    act('探究活动', '设计并打印一枚姓名牌',
-        '用三维软件建一个 60 mm×20 mm×4 mm 的姓名牌，切片后估算耗材与时间，打印并后处理。',
-        [('建模', '拉伸一个长方体，倒角，浮雕文字（注意最小壁厚不小于 1.2 mm）。'),
-         ('切片', '层高 0.2 mm，填充 15%，是否需要支撑？观察预览中的路径。'),
-         ('打印', '调平平台、确认耗材，开始打印并观察首层附着。'),
-         ('后处理', '去除支撑、修整毛边，测量实际尺寸与模型尺寸的偏差。')],
-        [('安全', '规范', '喷头与热床高温，取件戴手套；设备运行时不要伸手进入运动区域。', ''),
-         ('工程', '权衡', '在“强度—时间—表面质量”之间做取舍，记录你的参数选择理由。', 'blue')],
-        ['三维建模与切片', '打印参数对质量的影响', '尺寸精度与测量'],
-        task='为班级设计一件实用小物件（如手机支架），写出建模要点与打印参数。', widget=vx_nameplate()),
+    VX_NAMEPLATE,
     quiz('本课小结与检测', '三道题检查制造方式与打印流程。',
          [('3D 打印属于', ['减材制造', '等材制造', '增材制造', '无材料制造'], 2,
            '逐层堆积材料，属增材制造。'),

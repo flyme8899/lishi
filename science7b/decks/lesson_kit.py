@@ -28,24 +28,9 @@ def photo(kick, title, lead, cards, img, caption, kps, tip=None, task=None):
 
 
 def act(kick, title, lead, steps, cards, kps, tip=None, task=None, widget=None):
-    """探究活动页。widget 为虚拟实验 HTML（见下方 vx_* 函数）时注入右栏：
-    page_activity 无 fig 参数，故在此对生成的页面做结构注入——左栏步骤收窄，
-    右栏改为「虚拟实验 figbox + 原卡片横排」，不改 common.py。"""
-    page = page_activity(kick, title, lead, steps, cards, kps, tip=tip, task=task)
-    if not widget:
-        return page
-    page = page.replace('<div class="pbody">',
-                        '<div class="pbody vx-page" style="grid-template-columns:500px 1fr;">', 1)
-    page = page.replace(
-        '<div class="cards">',
-        '<div style="display:flex;flex-direction:column;gap:14px;min-height:0;">'
-        '<div class="figbox" style="flex:1;min-height:0;">'
-        '<div class="fig-title">虚拟实验 · 动手操作</div>' + widget + '</div>'
-        '<div class="cards vx-cards">', 1)
-    page = page.replace('</div>\n  </div>\n  <div class="kps">',
-                        '</div></div>\n  </div>\n  <div class="kps">', 1)
-    return page
-
+    """探究活动页。widget 为虚拟实验 HTML（vx_*）时由 page_activity 原生注入左舞台，
+    章课件与单课时共用同一路径（旧字符串注入在小册版式改版后已失效，勿恢复）。"""
+    return page_activity(kick, title, lead, steps, cards, kps, tip=tip, task=task, widget=widget)
 
 def viewer(kick, title, lead, cards, model, legend, caption, kps, tip=None, task=None):
     return page_viewer(kick, title, lead, cards, model, legend, caption, kps, tip=tip, task=task)
@@ -61,8 +46,8 @@ def adopt(page, kick='核心新知'):
                   lambda m: m.group(1) + kick + m.group(3), page, count=1)
 
 
-def build_lesson(code, chapter, title, sub, objectives, photo_name, tag, pages, models=None, extra=None):
-    cover = lesson_cover(code, chapter, title, sub, objectives, b64(photo_name), tag)
+def build_lesson(code, chapter, title, sub, objectives, photo_name, tag, pages, models=None, extra=None, cover_fit='cover'):
+    cover = lesson_cover(code, chapter, title, sub, objectives, b64(photo_name), tag, fit=cover_fit)
     if extra:
         pages = pages[:-1] + [adopt(p, '核心新知') for p in extra] + pages[-1:]
     d = os.path.join(OUTROOT, f'{code} {title}')
