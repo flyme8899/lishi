@@ -2,7 +2,7 @@
 """五章封面 assets/covers/ch1-5.jpg：实物照片（Wikimedia Commons 自由授权）统一加工。
 
 每张封面 = 一张实拍照片，经裁切（3:2 焦点构图）、调色（饱和/对比/锐化）、
-科学蓝-纸面风格叠层（底部青蓝渐变、暗角、内框线、章色标）后，
+科学蓝-纸面风格叠层（底部青蓝渐变、暗角；不画内框/章色标，避免 object-fit:cover 裁切残影）后，
 以 2400x1600 超采样渲染再降采样到 1200x800，JPEG quality=92 输出。
 封面本身无文字；出处与授权见下表（CC BY / CC BY-SA 要求署名并注明改动，
 改动即上述裁切/调色/叠层；BY-SA 封面再分发须沿用相同或兼容许可）。
@@ -134,18 +134,8 @@ def style(img, accent):
     mask = mask.filter(ImageFilter.GaussianBlur(180 * SS // 2))
     img = Image.composite(img, Image.new('RGB', img.size, INK),
                           mask.point(lambda v: round(105 + 150 * v / 255)))
-    # 内框细线 + 左下章色标（无文字，五章一致）
-    # 章色标须避开 object-fit:cover 的侧裁区：封面框最窄约 640x620，
-    # 1200x800 图左右各裁约 187px，故胶囊左缘内移到 204px（原 96px 被裁）。
-    d = ImageDraw.Draw(img, 'RGBA')
-    m = 26 * SS
-    d.rectangle([m, m, img.width - m, img.height - m],
-                outline=PAPER + (110,), width=3 * SS // 2)
-    bx, by = 204 * SS, img.height - 118 * SS
-    d.rounded_rectangle([bx, by, bx + 118 * SS, by + 13 * SS], 6 * SS,
-                        fill=accent + (235,))
-    d.ellipse([bx + 132 * SS, by, bx + 145 * SS, by + 13 * SS],
-              fill=PAPER + (235,))
+    # 不画内框/章色标胶囊：封面在章页（近方形）与目录缩略图（宽幅）中
+    # 均以 object-fit:cover 裁切，任何靠边装饰都会被切半或留残影。
     return img
 
 
