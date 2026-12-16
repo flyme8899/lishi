@@ -298,6 +298,36 @@ for s in (-1, 1):
          M_STEEL, '砝码盒', bevel=0.003, rot=(0, 0, math.radians(-4 * s)))
 slab('镊子柄', 0.715, -0.23, 0.180, 0.045, 0.075, 0.011, M_STEEL_D, '砝码盒', bevel=0.004)
 
+# ---------- 互动称量：盘上分级砝码 + 枢轴分组（课件 JS 驱动） ----------
+# 50 g 已在盘心；补 20/20/10/5 g 围放盘内，课件初始隐藏、点选上盘。
+pan_weights = [weight('砝码20g甲', PAN_X - 0.135, 0.105, PAN_Z + 0.021, 0.082, 0.150),
+               weight('砝码20g乙', PAN_X + 0.135, 0.105, PAN_Z + 0.021, 0.082, 0.150),
+               weight('砝码10g', PAN_X - 0.125, -0.115, PAN_Z + 0.021, 0.068, 0.128),
+               weight('砝码5g', PAN_X + 0.125, -0.115, PAN_Z + 0.021, 0.056, 0.106)]
+
+def pivot(name, loc):
+    e = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(e)
+    e.location = loc
+    return e
+
+def adopt(obj, parent):
+    bpy.context.view_layer.update()
+    obj.parent = parent
+    obj.matrix_parent_inverse = parent.matrix_world.inverted()
+
+beam_pivot = pivot('横梁组', (0, 0, 1.300))          # 中刀支点
+left_pivot = pivot('左盘组', (-PAN_X, 0, 1.272))     # 左端刀
+right_pivot = pivot('右盘组', (PAN_X, 0, 1.272))     # 右端刀
+for _n in ('横梁', '标尺', '游码', '平衡螺母', '指针'):
+    adopt(GROUPS[_n], beam_pivot)
+for _n in ('左吊盘', '被测物'):
+    adopt(GROUPS[_n], left_pivot)
+adopt(GROUPS['右吊盘'], right_pivot)
+for _o in bpy.context.scene.objects:
+    if _o.name.startswith('砝码') and _o.name[2:3].isdigit():
+        adopt(_o, right_pivot)
+
 bpy.context.view_layer.update()
 lib.normalize(2.7)
 OUT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'models', 'balance.glb'))
@@ -309,4 +339,7 @@ bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_apply=True,
 print('EXPORT', OUT, os.path.getsize(OUT))
 _shot = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'shots', 'balance.png'))
 os.makedirs(os.path.dirname(_shot), exist_ok=True)
-lib.render(_shot, cam_loc=(1.35, -4.8, 1.30), target=(0.05, 0, 0.0), lens=50)
+try:
+    lib.render(_shot, cam_loc=(1.35, -4.8, 1.30), target=(0.05, 0, 0.0), lens=50)
+except Exception as _e:
+    print('RENDER skipped', _e)

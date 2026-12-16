@@ -744,6 +744,18 @@ body.hide-kp .kps{display:none;}
   background:radial-gradient(circle at 50% 42%,#FDFEFF 0,#E8F2F6 78%);}
 .viewer canvas{display:block;width:100%;height:100%;}
 .viewer .hint{position:absolute;right:10px;bottom:8px;font-size:12px;color:#8397A1;background:rgba(255,255,255,.8);padding:4px 8px;border-radius:6px;}
+
+.viewer .vpanel{position:absolute;left:10px;bottom:10px;z-index:5;background:rgba(255,255,255,.92);
+  border:1px solid #DCE8EE;border-radius:12px;padding:10px 12px;max-width:340px;
+  box-shadow:0 8px 24px rgba(18,42,54,.12);font-size:13px;color:#3A5563;}
+.viewer .vpanel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
+.viewer .vpanel button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
+  padding:5px 12px;font-size:13px;cursor:pointer;}
+.viewer .vpanel button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.viewer .vpanel input[type=range]{flex:1;min-width:110px;accent-color:#0E6E7E;}
+.viewer .vpanel .stat{font-size:13px;line-height:1.55;}
+.viewer .vpanel .stat b{color:#0E6E7E;}
+.viewer .vpanel .ok{color:#1E7A46;font-weight:700;}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
 .legend span{font-size:12.5px;color:#4B6472;background:#F1F8FA;border:1px solid #DCE8EE;border-radius:20px;padding:4px 10px;}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
@@ -837,11 +849,257 @@ JS = r"""
     });
   });
   /* 3D */
+
+  /* ---------- 3D 互动面板（分子/天平/桃花/打印机） ---------- */
+  function findNode(root,name){ var hit=null;
+    root.traverse(function(o){ if(!hit && o.name===name) hit=o; }); return hit; }
+  function vpanel(box){
+    var d=document.createElement('div'); d.className='vpanel';
+    ['pointerdown','pointermove','wheel','touchstart'].forEach(function(ev){
+      d.addEventListener(ev,function(e){ e.stopPropagation(); }); });
+    box.appendChild(d); return d;
+  }
+  function vbtn(parent,text,fn){
+    var b=document.createElement('button'); b.textContent=text;
+    b.onclick=function(){ fn(b); }; parent.appendChild(b); return b;
+  }
+  function vrow(parent){ var r=document.createElement('div');
+    r.className='row'; parent.appendChild(r); return r; }
+
+  function moleculeUI(box,root){
+    var bs=findNode(root,'mode_ballstick'), sf=findNode(root,'mode_spacefill');
+    if(!bs||!sf) return;
+    var panel=vpanel(box), row=vrow(panel);
+    var stat=document.createElement('div'); stat.className='stat';
+    function set(mode){
+      bs.visible = mode==='bs'; sf.visible = mode==='sf';
+      b1.classList.toggle('on',mode==='bs'); b2.classList.toggle('on',mode==='sf');
+      stat.innerHTML = mode==='bs'
+        ? '球棍模型看<b>连接关系</b>：水分子键角 104.5°；金色键是中心 Na⁺ 与 6 个 Cl⁻ 的配位。'
+        : '比例模型看<b>真实大小与堆积</b>：Cl⁻ 明显大于 Na⁺，离子相切、交替排列，个数比 1∶1。';
+    }
+    var b1=vbtn(row,'球棍模型',function(){ set('bs'); });
+    var b2=vbtn(row,'比例模型',function(){ set('sf'); });
+    panel.appendChild(stat); set('bs');
+  }
+
+  function balanceUI(box,root){
+    var beam=findNode(root,'横梁组'), lp=findNode(root,'左盘组'),
+        rp=findNode(root,'右盘组'), rider=findNode(root,'游码');
+    if(!beam||!lp||!rp||!rider) return;
+    var defs=[['砝码50g',50],['砝码20g甲',20],['砝码20g乙',20],['砝码10g',10],['砝码5g',5]];
+    var weights=defs.map(function(d){ return {node:findNode(root,d[0]),g:d[1],on:false}; })
+                    .filter(function(w){ return w.node; });
+    var target=52.4, riderG=2.4, angle=0, vel=0;
+    var lp0=lp.position.clone(), rp0=rp.position.clone();
+    var arm=Math.abs(rp0.x-beam.position.x);
+    var panel=vpanel(box);
+    var row=vrow(panel);
+    var label=document.createElement('span'); label.textContent='砝码(g)：'; row.appendChild(label);
+    var btns=weights.map(function(w){
+      return vbtn(row,String(w.g),function(b){
+        w.on=!w.on; w.node.visible=w.on; b.classList.toggle('on',w.on); update(); });
+    });
+    var row2=vrow(panel);
+    var rl=document.createElement('span'); rl.textContent='游码'; row2.appendChild(rl);
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='5'; slider.step='0.1'; slider.value='2.4';
+    row2.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat'; panel.appendChild(stat);
+    var row3=vrow(panel);
+    vbtn(row3,'换一个物体',function(){
+      target=Math.round((8+Math.random()*72)*10)/10;
+      weights.forEach(function(w,i){ w.on=false; w.node.visible=false;
+        btns[i].classList.remove('on'); });
+      riderG=0; slider.value='0'; update();
+    });
+    function rightMass(){
+      return weights.reduce(function(a,w){ return a+(w.on?w.g:0); },0)+riderG;
+    }
+    function update(){
+      riderG=parseFloat(slider.value);
+      rider.position.x=0.12*(riderG-2.4);
+      var m=rightMass(), diff=m-target;
+      var state=Math.abs(diff)<0.05 ? '<span class="ok">平衡 ✓ 读数就是物体质量</span>'
+        : (diff>0 ? '右盘偏重（指针偏左）' : '右盘偏轻（指针偏右）');
+      stat.innerHTML='读数 = 砝码 + 游码 = <b>'+m.toFixed(1)+' g</b>（游码 '+riderG.toFixed(1)+' g）<br>'+state;
+    }
+    slider.addEventListener('input',update);
+    weights.forEach(function(w,i){
+      w.on = w.g===50; w.node.visible=w.on; btns[i].classList.toggle('on',w.on); });
+    update();
+    (function anim(){
+      requestAnimationFrame(anim);
+      var diff=rightMass()-target;
+      var want=Math.max(-0.085,Math.min(0.085,diff*0.007));
+      vel += (want-angle)*0.045 - vel*0.10;   /* 阻尼摆动 */
+      angle += vel;
+      beam.rotation.z=-angle;
+      var dy=Math.sin(angle)*arm, dx=(1-Math.cos(angle))*arm;
+      rp.position.set(rp0.x-dx, rp0.y-dy, rp0.z);
+      lp.position.set(lp0.x+dx, lp0.y+dy, lp0.z);
+    })();
+  }
+
+  function flowerUI(box,root,api){
+    var info={'花瓣':'<b>花瓣</b>：5 枚，颜色鲜艳，吸引昆虫来传粉。',
+      '萼片':'<b>萼片</b>：5 枚绿色，保护未开放的花蕾。',
+      '雄蕊':'<b>雄蕊</b>：花药里有花粉，花丝支撑花药。',
+      '雌蕊':'<b>雌蕊</b>：柱头接受花粉，花柱连接子房；子房内有胚珠，受精后子房→果实、胚珠→种子。',
+      '花托':'<b>花托</b>：连接花柄，支撑整朵花。'};
+    var groups={}; Object.keys(info).forEach(function(k){ groups[k]=findNode(root,k); });
+    if(!groups['花瓣']) return;
+    var base={};
+    Object.keys(groups).forEach(function(k){ var g=groups[k]; if(!g) return;
+      base[k]={g:g.position.clone(),kids:g.children.map(function(c){ return c.position.clone(); })}; });
+    var panel=vpanel(box);
+    var row=vrow(panel);
+    var dl=document.createElement('span'); dl.textContent='分解视图'; row.appendChild(dl);
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='100'; slider.value='0';
+    row.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat';
+    stat.innerHTML='点选花的部位看说明，或拖动分解视图。';
+    var row2=vrow(panel);
+    var pollenBtn=vbtn(row2,'传粉演示',function(){ pollinate(); });
+    panel.appendChild(stat);
+    function explode(f){
+      ['花瓣','萼片'].forEach(function(k){ var g=groups[k]; if(!g) return;
+        g.children.forEach(function(c,i){ var b=base[k].kids[i];
+          var len=Math.hypot(b.x,b.z)||1;
+          c.position.set(b.x+b.x/len*0.34*f,
+                         b.y+(k==='花瓣'?0.30:-0.20)*f,
+                         b.z+b.z/len*0.34*f); }); });
+      if(groups['雄蕊']) groups['雄蕊'].position.y=base['雄蕊'].g.y+0.20*f;
+      if(groups['雌蕊']) groups['雌蕊'].position.y=base['雌蕊'].g.y+0.46*f;
+      if(groups['花托']) groups['花托'].position.y=base['花托'].g.y-0.30*f;
+    }
+    slider.addEventListener('input',function(){ explode(slider.value/100); });
+    /* 点选部位高亮 */
+    var selected=null;
+    function highlight(name){
+      Object.keys(groups).forEach(function(k){ var g=groups[k]; if(!g) return;
+        g.traverse(function(o){ if(o.isMesh){
+          if(!o.userData._mat){ o.material=o.material.clone(); o.userData._mat=1; }
+          if(o.material.emissive) o.material.emissive.setHex(k===name?0x7A3A10:0x000000);
+        }}); });
+      selected=name;
+      if(name) stat.innerHTML=info[name];
+    }
+    var downPos=null;
+    api.renderer.domElement.addEventListener('pointerdown',function(e){
+      downPos=[e.clientX,e.clientY]; });
+    api.renderer.domElement.addEventListener('pointerup',function(e){
+      if(!downPos) return;
+      var moved=Math.hypot(e.clientX-downPos[0],e.clientY-downPos[1]); downPos=null;
+      if(moved>6) return;
+      var r=api.renderer.domElement.getBoundingClientRect();
+      var ray=new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2(
+        ((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1), api.camera);
+      var hits=ray.intersectObject(root,true);
+      if(!hits.length){ highlight(null); return; }
+      var o=hits[0].object;
+      while(o && !info[o.name]) o=o.parent;
+      highlight(o?o.name:null);
+    });
+    /* 传粉：花粉粒从花药飞向柱头，随后花粉管沿花柱生长 */
+    var pollen=null, tube=null, animating=false;
+    function pollinate(){
+      if(animating) return; animating=true;
+      slider.value='0'; explode(0); highlight('雌蕊');
+      root.updateMatrixWorld(true);
+      var stigma=findNode(root,'雌蕊-柱头'), ovary=findNode(root,'雌蕊-胚珠1');
+      var sPos=new THREE.Vector3(), oPos=new THREE.Vector3();
+      if(stigma) stigma.getWorldPosition(sPos);
+      if(ovary) ovary.getWorldPosition(oPos);
+      var N=70, pos=new Float32Array(N*3), starts=[];
+      for(var i=0;i<N;i++){
+        var a=Math.random()*Math.PI*2, rr=0.20+Math.random()*0.16;
+        starts.push(new THREE.Vector3(Math.cos(a)*rr, sPos.y-0.34+Math.random()*0.10,
+                                      Math.sin(a)*rr));
+      }
+      if(pollen) api.scene.remove(pollen);
+      var geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      pollen=new THREE.Points(geo,new THREE.PointsMaterial(
+        {color:0xF2A93B,size:0.045,transparent:true,opacity:0.95}));
+      api.scene.add(pollen);
+      if(tube) api.scene.remove(tube);
+      var tGeo=new THREE.BufferGeometry().setFromPoints([sPos,oPos]);
+      tube=new THREE.Line(tGeo,new THREE.LineBasicMaterial({color:0x2C8355}));
+      tube.geometry.setDrawRange(0,0); api.scene.add(tube);
+      var t0=performance.now();
+      stat.innerHTML='<b>传粉</b>：昆虫把花粉带到柱头上…';
+      (function step(now){
+        var t=(now-t0)/4200;
+        if(t<0.55){
+          var f=t/0.55, e=f*f*(3-2*f);
+          for(var i=0;i<N;i++){
+            var p=starts[i].clone().lerp(sPos,e);
+            p.y+=Math.sin(e*Math.PI)*0.16;
+            pos.set([p.x,p.y,p.z],i*3);
+          }
+          geo.attributes.position.needsUpdate=true;
+          requestAnimationFrame(step);
+        } else if(t<1){
+          stat.innerHTML='<b>受精</b>：花粉萌发花粉管，精子沿花柱进入胚珠…';
+          tube.geometry.setDrawRange(0,2);
+          pollen.material.opacity=Math.max(0,0.95-(t-0.55)*2.2);
+          requestAnimationFrame(step);
+        } else {
+          stat.innerHTML='<b>传粉受精完成</b>：此后子房发育成果实，胚珠发育成种子。';
+          animating=false;
+        }
+      })(t0);
+    }
+  }
+
+  function printerUI(box,root,g){
+    if(!B3D.animation) return;
+    var anim=B3D.animation(g,root,'逐层打印');
+    if(!anim) return;
+    var panel=vpanel(box), row=vrow(panel);
+    var playing=false, t=anim.duration, last=0;
+    var playBtn=vbtn(row,'▶ 逐层打印',function(){
+      if(!playing && t>=anim.duration-0.001) t=0;
+      playing=!playing;
+      playBtn.textContent=playing?'⏸ 暂停':'▶ 逐层打印';
+      last=performance.now();
+      if(playing) requestAnimationFrame(step);
+    });
+    var slider=document.createElement('input');
+    slider.type='range'; slider.min='0'; slider.max='1000'; slider.value='1000';
+    row.appendChild(slider);
+    var stat=document.createElement('div'); stat.className='stat'; panel.appendChild(stat);
+    function show(){
+      anim.setTime(t);
+      slider.value=String(Math.round(t/anim.duration*1000));
+      var layer=Math.min(26,Math.max(0,Math.ceil(t/anim.duration*26)));
+      stat.innerHTML='打印进度 <b>'+Math.round(t/anim.duration*100)+'%</b> · 第 '+layer+' / 26 层'
+        +(t>=anim.duration-0.001?' · <span class="ok">打印完成</span>':'');
+    }
+    function step(now){
+      if(!playing) return;
+      t+=(now-last)/1000*(anim.duration/14); last=now;   /* 全程约 14 秒 */
+      if(t>=anim.duration){ t=anim.duration; playing=false;
+        playBtn.textContent='▶ 逐层打印'; }
+      show();
+      if(playing) requestAnimationFrame(step);
+    }
+    slider.addEventListener('input',function(){
+      playing=false; playBtn.textContent='▶ 逐层打印';
+      t=slider.value/1000*anim.duration; show();
+    });
+    show();
+  }
+
   function initViewer(box){
     var key=box.dataset.model, data=window.B3D_ASSETS&&window.B3D_ASSETS[key];
     if(!data||!window.B3D){box.innerHTML='<div style="padding:30px;color:#8397A1">3D 资源未加载</div>';return;}
-    B3D.load(data,function(root){
-      var api=B3D.make(box,{autoRotate:true,exposure:1.0,fov:34});
+    B3D.load(data,function(root,g){
+      var api=B3D.make(box,{autoRotate:(key==='molecule'||key==='terrain'),
+                            exposure:1.0,fov:34});
       api.add(root);
       root.updateMatrixWorld(true);
       var box3=new THREE.Box3().setFromObject(root), size=new THREE.Vector3(), ctr=new THREE.Vector3();
@@ -851,6 +1109,10 @@ JS = r"""
       api.view({dist:maxd*2.05,phi:1.25,theta:0.6});
       var hint=document.createElement('div'); hint.className='hint'; hint.textContent='拖动旋转 · 滚轮缩放';
       box.appendChild(hint);
+      if(key==='molecule') moleculeUI(box,root);
+      else if(key==='balance'){ api.view({dist:maxd*2.05,phi:1.22,theta:0.35}); balanceUI(box,root); }
+      else if(key==='flower') flowerUI(box,root,api);
+      else if(key==='printer') printerUI(box,root,g);
       window['_v_'+box.id]=api;
       setTimeout(function(){api.resize();},80);
     });

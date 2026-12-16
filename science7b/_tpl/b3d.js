@@ -104,11 +104,66 @@ window.B3D = (function () {
     return group;
   }
 
+  var nodeObjs = {};
   function build(g) {
+    nodeObjs = {};
     var root = new THREE.Group();
     var scene = g.json.scenes[g.json.scene || 0];
     (scene.nodes || []).forEach(function (ni) { root.add(node(g, ni)); });
+    root.userData.nodeObjs = nodeObjs;
     return root;
+  }
+
+  /* glTF 动画采样（线性插值；旋转用四元数 slerp） */
+  function animation(g, root, name) {
+    var anims = g.json.animations || [];
+    var anim = null;
+    for (var i = 0; i < anims.length; i++)
+      if (!name || anims[i].name === name) { anim = anims[i]; break; }
+    if (!anim) return null;
+    var objs = root.userData.nodeObjs || {};
+    var tracks = [], duration = 0;
+    anim.channels.forEach(function (ch) {
+      var obj = objs[ch.target.node];
+      if (!obj) return;
+      var smp = anim.samplers[ch.sampler];
+      var times = accessorData(g, smp.input).data;
+      var vals = accessorData(g, smp.output);
+      duration = Math.max(duration, times[times.length - 1]);
+      tracks.push({ obj: obj, path: ch.target.path, times: times,
+                    data: vals.data, n: vals.n });
+    });
+    function sample(tr, t) {
+      var times = tr.times, last = times.length - 1;
+      if (t <= times[0]) return 0;
+      if (t >= times[last]) return last;
+      var lo = 0, hi = last;
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1;
+        if (times[mid] <= t) lo = mid; else hi = mid; }
+      return lo;
+    }
+    var qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+    function setTime(t) {
+      t = Math.max(0, Math.min(duration, t));
+      tracks.forEach(function (tr) {
+        var k = sample(tr, t), k2 = Math.min(k + 1, tr.times.length - 1);
+        var span = tr.times[k2] - tr.times[k];
+        var f = span > 0 ? (t - tr.times[k]) / span : 0;
+        var a = k * tr.n, b = k2 * tr.n, d = tr.data;
+        if (tr.path === 'rotation') {
+          qa.set(d[a], d[a + 1], d[a + 2], d[a + 3]);
+          qb.set(d[b], d[b + 1], d[b + 2], d[b + 3]);
+          qa.slerp(qb, f);
+          tr.obj.quaternion.copy(qa);
+        } else {
+          var v = tr.path === 'translation' ? tr.obj.position : tr.obj.scale;
+          v.set(d[a] + (d[b] - d[a]) * f,
+                d[a + 1] + (d[b + 1] - d[a + 1]) * f,
+                d[a + 2] + (d[b + 2] - d[a + 2]) * f);
+        }
+      });
+    }
+    return { duration: duration, setTime: setTime, name: anim.name };
   }
 
   function node(g, ni) {
@@ -116,6 +171,7 @@ window.B3D = (function () {
     if (nd.mesh !== undefined) obj = mesh(g, nd.mesh);
     else obj = new THREE.Group();
     if (nd.name) obj.name = nd.name;
+    nodeObjs[ni] = obj;
     if (nd.translation) obj.position.fromArray(nd.translation);
     if (nd.rotation) obj.quaternion.fromArray(nd.rotation);
     if (nd.scale) obj.scale.fromArray(nd.scale);
@@ -330,6 +386,6 @@ window.B3D = (function () {
     return new THREE.Mesh(g, m);
   }
 
-  return { load: load, make: make, atmosphere: atmosphere, clouds: clouds, stars: stars, tail: tail, grid: grid, parseGLB: parseGLB, D2R: D2R, util: {} };
+  return { load: load, make: make, animation: animation, atmosphere: atmosphere, clouds: clouds, stars: stars, tail: tail, grid: grid, parseGLB: parseGLB, D2R: D2R, util: {} };
 })();
 
