@@ -146,6 +146,8 @@ body.hide-kp .kps{display:none;}
 .cover .art{position:relative;height:620px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff;
   box-shadow:0 24px 60px rgba(14,110,126,.16),inset 0 1px 0 rgba(255,255,255,.9);}
 .cover .art img{width:100%;height:100%;object-fit:cover;display:block;}
+.cover .art img.art-bg{position:absolute;inset:0;filter:blur(26px) brightness(.92);transform:scale(1.15);}
+.cover .art img.art-fg{position:relative;object-fit:contain;}
 .cover .art .tag{position:absolute;left:18px;bottom:18px;background:linear-gradient(180deg,rgba(10,36,46,.78),rgba(8,28,36,.72));
   border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-pop);color:#fff;font-size:13px;letter-spacing:2px;padding:6px 12px;border-radius:8px;}
 /* 3D */
@@ -260,6 +262,7 @@ body.hide-kp .kps{display:none;}
 .hl-part{filter:drop-shadow(0 0 8px rgba(224,106,38,.95))!important;}
 .dim-part{opacity:.35!important;}
 .kps b{letter-spacing:1px;}
+.rail .steps ol{gap:8px;} .rail .steps li{padding:10px 14px;} .rail .steps em{font-size:13.5px;line-height:1.6;}
 /* 手机：舞台上、讲解下，整页滚动，触控≥44px */
 @media (max-width:820px){
   html,body{overflow:auto;}
@@ -320,11 +323,268 @@ body.hide-kp .kps{display:none;}
   <div class="kps"><b>记一记 · 考点</b><ul><li>土壤固定植物</li><li>根吸收水分和无机盐</li><li>根系呼吸需要氧气</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>探究活动</div><h2>土壤含水量与植物生长</h2><p class="lead">用三盆同种同龄幼苗，分别控制“适量浇水”“过量浇水”“不浇水”，观察一周并记录。</p></div>
-  <div class="pbody vx-page" style="grid-template-columns:500px 1fr;"><div class="figbox"><div class="fig-title">探究步骤 · 按顺序操作</div><div class="steps"><ol><li><span class="n">1</span><div><b>分组</b><em>三组各 3 盆，土壤、光照、温度相同，只有浇水量不同。</em></div></li><li><span class="n">2</span><div><b>记录</b><em>每天同一时间观察叶片形态、株高，记录土壤干湿状态。</em></div></li><li><span class="n">3</span><div><b>比较</b><em>一周后比较三组差异，拍照留证。</em></div></li><li><span class="n">4</span><div><b>解释</b><em>用“水—气—根”的关系解释过量浇水为何不利于生长。</em></div></li></ol></div><div class="stage-bar"><button data-act="pause" type="button">⏸ 暂停</button><button data-act="replay" type="button">↺ 重播</button><button data-act="labels" type="button">标注开关</button><span class="hint2">悬停右侧步骤可高亮对应部位</span></div></div><div class="rail"><div class="rail-head"><b>分步讲解</b><span>STEP BY STEP</span></div><div class="step-card " tabindex="0" data-key="伦理"><span class="num">1</span><h3><em>规范</em>伦理</h3><p>实验结束妥善养护植株，不做破坏性处理。</p></div><div class="step-card blue" tabindex="0" data-key="变量"><span class="num">2</span><h3><em>控制</em>变量</h3><p>“适量”要量化，如每盆每次 50 mL，避免主观判断。</p></div><div class="think"><span class="badge">?</span><b class="t">想一想</b><p>给家里的盆栽制定一份“浇水+松土”周计划，并说明依据。</p></div></div></div>
+  <div class="pbody"><div class="figbox"><div class="fig-title">虚拟实验 · 动手操作</div>
+<style>
+/* ===== 虚拟实验台：统一器材台面 / 变量控制台 / 读数仪表盘 =====
+   所有可点控件在 1920 画布尺度下 >=44px（按钮、滑杆轨道高、输入框）。 */
+.vx{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;font-size:15px;color:#1E2E38;
+  --vx-teal:#0B6472;--vx-teal2:#128294;--vx-amber:#B97213;--vx-line:#C9DCE4;
+  --vx-panel:linear-gradient(180deg,#FFFFFF,#F2F8FA);}
+.vx-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.vx-title{font-size:17px;font-weight:800;letter-spacing:.02em;color:#17333F;
+  display:flex;align-items:center;gap:8px;}
+.vx-title::before{content:"";width:11px;height:11px;border-radius:3px;
+  background:linear-gradient(135deg,var(--vx-teal2),var(--vx-teal));
+  box-shadow:0 2px 5px rgba(11,100,114,.35);}
+.vx-var{font-size:13px;font-weight:700;color:#7A4A0E;background:#FDF3E0;
+  border:1px solid #EAD3A3;border-radius:999px;padding:5px 12px;}
+.vx-var::before{content:"变量 · ";color:var(--vx-amber);}
+.vx-steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;}
+.vx-step{display:flex;align-items:center;gap:6px;font-size:13px;color:#7A939F;
+  background:#EDF4F6;border:1px solid #DCE8EE;border-radius:999px;padding:5px 12px 5px 6px;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;}
+.vx-step i{width:20px;height:20px;border-radius:50%;background:#C9DCE4;color:#fff;
+  font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.vx-step.on{background:#E3F2F5;border-color:var(--vx-teal2);color:var(--vx-teal);font-weight:700;}
+.vx-step.on i{background:var(--vx-teal2);box-shadow:0 2px 6px rgba(18,130,148,.4);}
+.vx-step.done{color:#2C8355;border-color:#BFE0CC;background:#EDF7F0;}
+.vx-step.done i{background:#2C8355;}
+.vx-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;position:relative;
+  background:var(--vx-panel);border:1px solid var(--vx-line);border-radius:14px;
+  padding:10px 12px;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(30,46,56,.05);}
+.vx-ctl .grp{display:flex;align-items:center;gap:8px;background:#F7FBFC;
+  border:1px solid #E1EDF1;border-radius:12px;padding:4px 10px 4px 12px;min-height:52px;}
+.vx-ctl>label{display:flex;align-items:center;font-size:14px;font-weight:700;color:#33586B;padding:0 2px;}
+.vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
+.vx-ctl label b{color:var(--vx-teal);font-variant-numeric:tabular-nums;background:#E3F2F5;
+  border:1px solid #CBE6EC;border-radius:8px;padding:2px 8px;font-size:15px;}
+.vx-ctl [data-seg]{background:#E4EFF3;border:1px solid #CFE2EA;border-radius:14px;padding:4px;gap:4px;}
+.vx button{border:1px solid #B9D2DC;background:linear-gradient(180deg,#FFFFFF,#EFF7F9);
+  color:#2C4E5E;border-radius:12px;min-height:44px;min-width:44px;padding:8px 16px;
+  font-size:14.5px;cursor:pointer;font-family:inherit;
+  box-shadow:0 1px 3px rgba(30,46,56,.10),inset 0 1px 0 #fff;
+  transition:transform .13s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease;}
+.vx-ctl>[type=button]{align-self:center;}
+.vx button:hover{border-color:var(--vx-teal2);color:var(--vx-teal);
+  box-shadow:0 4px 12px rgba(11,100,114,.18);transform:translateY(-1px);}
+.vx button:active{transform:translateY(0) scale(.965);}
+.vx button:focus-visible,.vx input:focus-visible{outline:3px solid rgba(18,130,148,.5);outline-offset:2px;}
+.vx button.on{background:linear-gradient(180deg,#1490A4,var(--vx-teal));border-color:var(--vx-teal);
+  color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(11,100,114,.35),inset 0 1px 0 rgba(255,255,255,.4);}
+.vx button.go{background:linear-gradient(180deg,#E0962A,#B97213);border-color:#9A5F0E;color:#fff;
+  font-weight:800;font-size:15px;padding:8px 20px;
+  box-shadow:0 4px 14px rgba(185,114,19,.38),inset 0 1px 0 rgba(255,255,255,.4);}
+.vx button.go::before{content:"▶ ";}
+.vx button.go:hover{color:#fff;}
+.vx button.reset{background:#fff;border-style:dashed;color:#5A7482;font-weight:600;}
+.vx button.reset::before{content:"↺ ";}
+.vx button.vx-pause{min-width:78px;}
+.vx button.vx-pause[aria-pressed="true"]{background:linear-gradient(180deg,#1490A4,var(--vx-teal));
+  color:#fff;border-color:var(--vx-teal);}
+.vx button:disabled{opacity:.42;cursor:default;transform:none;box-shadow:none;}
+.vx input[type=range]{-webkit-appearance:none;appearance:none;accent-color:var(--vx-teal);
+  width:172px;height:44px;background:transparent;cursor:pointer;touch-action:pan-y;}
+.vx input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;
+  background:linear-gradient(90deg,var(--vx-teal2) var(--vx-fill,50%),#D5E5EC var(--vx-fill,50%));
+  box-shadow:inset 0 1px 3px rgba(30,46,56,.22);}
+.vx input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#8FC3D0);
+  border:2.5px solid var(--vx-teal);box-shadow:0 3px 8px rgba(11,100,114,.4);transition:transform .13s ease;}
+.vx input[type=range]:active::-webkit-slider-thumb{transform:scale(1.16);}
+.vx input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#D5E5EC;}
+.vx input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--vx-teal2);}
+.vx input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#D9EEF2 55%,#8FC3D0);
+  border:2.5px solid var(--vx-teal);box-shadow:0 3px 8px rgba(11,100,114,.4);}
+.vx input[type=text]{border:1.5px solid #B9D2DC;border-radius:11px;padding:8px 12px;min-height:44px;
+  font-size:16px;width:118px;font-family:inherit;color:#1E2E38;background:#fff;
+  box-shadow:inset 0 1px 3px rgba(30,46,56,.10);}
+.vx input[type=text]:focus{border-color:var(--vx-teal2);box-shadow:0 0 0 3px rgba(18,130,148,.2);}
+.vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;
+  background:
+    radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F4FAFB 55%,#E7F1F4 100%);
+  border:1.5px solid var(--vx-line);border-radius:16px;overflow:hidden;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -26px 44px rgba(11,100,114,.07),
+    inset 0 0 0 6px rgba(255,255,255,.35),0 4px 16px rgba(30,46,56,.08);}
+.vx-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 22%);}
+.vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
+.vx-stage svg text{text-rendering:optimizeLegibility;}
+.vx-read{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;}
+.vx-read>span:not(.concl){flex:1 1 150px;display:flex;flex-direction:column;justify-content:center;gap:1px;
+  background:var(--vx-panel);border:1px solid var(--vx-line);border-radius:12px;
+  padding:7px 14px;font-size:13.5px;color:#5A7482;line-height:1.45;
+  box-shadow:inset 0 1px 0 #fff,0 1px 4px rgba(30,46,56,.05);}
+.vx-read b{color:var(--vx-teal);font-size:16.5px;font-variant-numeric:tabular-nums;display:inline-block;}
+.vx-read .concl{flex-basis:100%;display:block;background:linear-gradient(180deg,#FFFDF6,#FDF6E7);
+  border:1px solid #EAD3A3;border-left:5px solid var(--vx-amber);border-radius:12px;
+  padding:10px 16px;font-size:15px;line-height:1.6;color:#5A4630;}
+.vx-read .concl b{color:var(--vx-amber);font-size:15px;}
+@keyframes vx-pop{0%{transform:scale(1);}40%{transform:scale(1.13);}100%{transform:scale(1);}}
+.vx-read b.vx-pop{animation:vx-pop .34s ease;}
+.vx-page .vx-cards{flex-direction:row;}
+.vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
+.vx-page .card{padding:12px 16px;}
+.vx-page .card h3{font-size:17px;margin-bottom:4px;}
+.vx-page .card p{font-size:14px;line-height:1.58;}
+.vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
+.vx-page .steps li{padding:13px 16px;}
+.vx-page .steps em{font-size:14px;line-height:1.6;}
+@media (prefers-reduced-motion:reduce){
+  .vx button,.vx input,.vx-step{transition:none !important;}
+  .vx button:hover,.vx button:active{transform:none;}
+  .vx-read b.vx-pop{animation:none;}
+}
+</style>
+<div class="vx" id="vx-moisture"><div class="vx-head"><span class="vx-title">浇水量与植物生长</span><span class="vx-var">每次浇水量</span><span class="vx-steps" aria-label="实验步骤"><span class="vx-step on" data-step="1"><i>1</i>定浇水量</span><span class="vx-step" data-step="2"><i>2</i>观察一周</span><span class="vx-step" data-step="3"><i>3</i>看水—气平衡</span></span></div><div class="vx-ctl" role="group" aria-label="变量控制"><span class="grp"><label>每次浇水量 <b class="wval">50 mL</b></label><input type="range" class="water" min="0" max="120" step="10" value="50"></span><span class="grp"><label>快捷</label><button type="button" data-w="10">少量</button><button type="button" data-w="50">适量</button><button type="button" data-w="110">过量</button></span><button type="button" class="go run">观察一周</button><button type="button" class="reset">重置</button><button type="button" class="vx-pause" aria-pressed="false" title="暂停/继续动画">暂停</button></div><div class="vx-stage"><svg viewBox="0 0 960 400"><defs><linearGradient id="moisture-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFEFE"/><stop offset="0.55" stop-color="#F2F8FA"/><stop offset="1" stop-color="#E6F1F4"/></linearGradient><linearGradient id="moisture-warmbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="0.6" stop-color="#FDF6EC"/><stop offset="1" stop-color="#F7EBD8"/></linearGradient><linearGradient id="moisture-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="0.18" stop-color="#EAF4FA" stop-opacity="0.55"/><stop offset="0.5" stop-color="#DCEEF7" stop-opacity="0.28"/><stop offset="0.82" stop-color="#EFF8FC" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.9"/></linearGradient><linearGradient id="moisture-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE3F2" stop-opacity="0.92"/><stop offset="0.35" stop-color="#7FB8D8" stop-opacity="0.88"/><stop offset="1" stop-color="#4E8FB5" stop-opacity="0.92"/></linearGradient><linearGradient id="moisture-waterdeep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCFE8"/><stop offset="1" stop-color="#35779E"/></linearGradient><linearGradient id="moisture-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.55" stop-color="#7FA45A"/><stop offset="1" stop-color="#55763A"/></linearGradient><linearGradient id="moisture-leafdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA45A"/><stop offset="1" stop-color="#44632E"/></linearGradient><radialGradient id="moisture-petal" cx="0.5" cy="0.85" r="0.95"><stop offset="0" stop-color="#FDE9EF"/><stop offset="0.55" stop-color="#F7C3D2"/><stop offset="1" stop-color="#E98AA6"/></radialGradient><radialGradient id="moisture-petal2" cx="0.5" cy="0.9" r="0.95"><stop offset="0" stop-color="#FFF3F6"/><stop offset="0.6" stop-color="#F9D3DE"/><stop offset="1" stop-color="#F0A3B9"/></radialGradient><radialGradient id="moisture-fruit" cx="0.36" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFD9CE"/><stop offset="0.45" stop-color="#F6A48F"/><stop offset="1" stop-color="#D96A5A"/></radialGradient><radialGradient id="moisture-bee" cx="0.38" cy="0.32" r="0.9"><stop offset="0" stop-color="#FFE58A"/><stop offset="0.6" stop-color="#F5B921"/><stop offset="1" stop-color="#D99A0E"/></radialGradient><radialGradient id="moisture-agar" cx="0.42" cy="0.38" r="0.85"><stop offset="0" stop-color="#FBF3DE"/><stop offset="0.7" stop-color="#F4EAD2"/><stop offset="1" stop-color="#E4D3AC"/></radialGradient><linearGradient id="moisture-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A98A68"/><stop offset="0.5" stop-color="#8A6B52"/><stop offset="1" stop-color="#6E5138"/></linearGradient><linearGradient id="moisture-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAD9AE"/><stop offset="1" stop-color="#C9AE72"/></linearGradient><linearGradient id="moisture-clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A7A5E"/><stop offset="1" stop-color="#75573F"/></linearGradient><linearGradient id="moisture-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF1F4"/><stop offset="0.45" stop-color="#C9D2D9"/><stop offset="0.55" stop-color="#A9B6BF"/><stop offset="1" stop-color="#7E8A92"/></linearGradient><linearGradient id="moisture-darkmetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A646E"/><stop offset="0.5" stop-color="#3A4046"/><stop offset="1" stop-color="#23272B"/></linearGradient><linearGradient id="moisture-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset="0.5" stop-color="#C9A24A"/><stop offset="1" stop-color="#9A7A2E"/></linearGradient><linearGradient id="moisture-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98A5E"/><stop offset="0.5" stop-color="#9A6B42"/><stop offset="1" stop-color="#7A5230"/></linearGradient><linearGradient id="moisture-terra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98A68"/><stop offset="0.55" stop-color="#C46A4A"/><stop offset="1" stop-color="#9A4E33"/></linearGradient><radialGradient id="moisture-flame" cx="0.5" cy="0.82" r="0.85"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.4" stop-color="#F5B921"/><stop offset="0.75" stop-color="#E8762C"/><stop offset="1" stop-color="#C24E1E"/></radialGradient><linearGradient id="moisture-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="0.55" stop-color="#EAF6FC" stop-opacity="0.9"/><stop offset="1" stop-color="#BFE0F0" stop-opacity="0.94"/></linearGradient><linearGradient id="moisture-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FC3D8"/><stop offset="0.5" stop-color="#2A9DB8"/><stop offset="1" stop-color="#1E7A90"/></linearGradient><linearGradient id="moisture-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D9AE"/><stop offset="0.55" stop-color="#D9BE8C"/><stop offset="1" stop-color="#B08A62"/></linearGradient><linearGradient id="moisture-grasshill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8C686"/><stop offset="0.6" stop-color="#7A9A5E"/><stop offset="1" stop-color="#55763A"/></linearGradient><radialGradient id="moisture-sphereH" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#EDF3F6"/><stop offset="1" stop-color="#B9CBD4"/></radialGradient><radialGradient id="moisture-sphereO" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFB4A2"/><stop offset="0.55" stop-color="#E06A5A"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="moisture-sphereC" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#9AA6B1"/><stop offset="0.55" stop-color="#4A5560"/><stop offset="1" stop-color="#232A31"/></radialGradient><radialGradient id="moisture-proton" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFC9B4"/><stop offset="0.6" stop-color="#E08A72"/><stop offset="1" stop-color="#B23A2C"/></radialGradient><radialGradient id="moisture-neutron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#C9D2D9"/><stop offset="1" stop-color="#8A97A1"/></radialGradient><radialGradient id="moisture-electron" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#A9D2F2"/><stop offset="0.6" stop-color="#2A6BA8"/><stop offset="1" stop-color="#1C4A76"/></radialGradient><linearGradient id="moisture-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8A87E"/><stop offset="0.12" stop-color="#B98A5E"/><stop offset="1" stop-color="#8A6238"/></linearGradient><linearGradient id="moisture-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F2F5F7"/><stop offset="0.35" stop-color="#C9D2D9"/><stop offset="0.55" stop-color="#8A97A1"/><stop offset="0.8" stop-color="#D5DDE2"/><stop offset="1" stop-color="#7E8A92"/></linearGradient><linearGradient id="moisture-plastic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#EAF1F4"/><stop offset="1" stop-color="#C9D8DF"/></linearGradient><linearGradient id="moisture-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4250"/><stop offset="1" stop-color="#16242E"/></linearGradient><linearGradient id="moisture-copper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B48A"/><stop offset="0.5" stop-color="#C97A4A"/><stop offset="1" stop-color="#96502A"/></linearGradient><linearGradient id="moisture-rubber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A525A"/><stop offset="1" stop-color="#22272C"/></linearGradient><filter id="moisture-soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#22323B" flood-opacity="0.20"/></filter><filter id="moisture-soft2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#22323B" flood-opacity="0.22"/></filter><pattern id="moisture-speck" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1.6" fill="#5A4630" opacity="0.20"/><circle cx="11" cy="12" r="1.2" fill="#FFFFFF" opacity="0.24"/><circle cx="14" cy="3" r="1" fill="#5A4630" opacity="0.14"/></pattern><pattern id="moisture-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/></pattern><pattern id="moisture-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="#0E6E7E" opacity="0.16"/></pattern><pattern id="moisture-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="none"/><line x1="0" y1="0" x2="0" y2="9" stroke="#5A4630" stroke-width="2.2" opacity="0.20"/></pattern></defs>
+<rect width="960" height="400" fill="url(#moisture-warmbg)"/>
+<circle cx="96" cy="66" r="26" fill="#FBE3A1"/><circle cx="96" cy="66" r="40" fill="#FBE3A1" opacity=".3"/>
+<path d="M130 92 L560 300 L430 344 L96 120Z" fill="#FBE3A1" opacity=".16"/>
+<rect x="0" y="356" width="960" height="44" fill="url(#moisture-bench)"/>
+<g><path d="M118 356 L126 306 L178 306 L186 356 Z" fill="url(#moisture-steel)" stroke="#7E8A92" stroke-width="2"/>
+<path d="M178 318 L226 292 L234 302 L188 332 Z" fill="url(#moisture-steel)" stroke="#7E8A92" stroke-width="2"/>
+<ellipse cx="232" cy="297" rx="10" ry="6" fill="#5A646E" transform="rotate(28 232 297)"/>
+<path d="M126 314 q-26 6-24 26" fill="none" stroke="#7E8A92" stroke-width="5"/>
+<text x="152" y="378" text-anchor="middle" font-size="12.5" fill="#5A4630">量杯定量浇水</text></g>
+<g class="pots"></g>
+<text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">同种同龄幼苗、土壤光照温度相同——唯一不同的是浇水量（图中为一周后）</text>
+</svg></div><div class="vx-read"><span>土壤状态：<b class="r-soil">—</b></span><span>一周后株高：<b class="r-h">—</b></span><span>根系：<b class="r-root">—</b></span><span class="concl">水越多长得越好吗？拖动浇水量，再点「观察一周」。</span></div><script>(function(){var root=document.getElementById("vx-moisture");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});var VXUID="moisture";var VXRM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);function paint(n){return "url(#"+VXUID+"-"+n+")";}function clamp(v,a,b){return Math.max(a,Math.min(b,v));}function lerp(a,b,p){return a+(b-a)*p;}function easeOut(p){return 1-Math.pow(1-p,3);}function easeInOut(p){return p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}function easeBack(p){var c=1.70158;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}function smooth(p){return p*p*(3-2*p);}var vxPaused=false,vxVisible=true;function vxHeld(){return vxPaused||!vxVisible;}function vxRate(base){return VXRM?base*7:base;}if(window.IntersectionObserver){new IntersectionObserver(function(es){vxVisible=es[0].isIntersecting;},{threshold:0.02}).observe(root);}var vxPauseBtn=$(".vx-pause");function vxSetPaused(v){vxPaused=v;if(vxPauseBtn){vxPauseBtn.textContent=v?"继续":"暂停";vxPauseBtn.setAttribute("aria-pressed",v?"true":"false");}}if(vxPauseBtn)vxPauseBtn.onclick=function(){vxSetPaused(!vxPaused);};root.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".go,.slice,.reset"))vxSetPaused(false);},true);function anim(dur,fn,done,ease){var t0=null,last=null,elapsed=0,dead=false;ease=ease||easeInOut;if(VXRM)dur=Math.min(dur,50);function fr(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(64,ts-last);last=ts;if(!vxHeld())elapsed+=dt;var p=dur<=0?1:Math.min(1,elapsed/dur);fn(ease(p),p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);return{cancel:function(){dead=true;}};}function tweenVal(from,to,dur,fn,done){return anim(dur,function(p){fn(lerp(from,to,p));},done,easeOut);}function rafThrottle(fn){var queued=false,args=null;return function(){args=arguments;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fn.apply(null,args);});};}function vxPaintSlider(el){var mn=+el.min||0,mx=+el.max||100;var pc=mx>mn?((+el.value-mn)/(mx-mn)*100):0;el.style.setProperty("--vx-fill",pc.toFixed(1)+"%");}$$("input[type=range]").forEach(function(el){vxPaintSlider(el);el.addEventListener("input",function(){vxPaintSlider(el);});});function vxSyncSeg(){$$("[data-seg] button").forEach(function(b){b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false");});}vxSyncSeg();root.addEventListener("click",function(){setTimeout(vxSyncSeg,0);});if(!VXRM&&window.MutationObserver){var vxPopT={};new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target.nodeType===3?m.target.parentElement:m.target;if(!el||el.tagName!=="B"||el.closest(".concl"))return;var k=el.className;clearTimeout(vxPopT[k]);el.classList.remove("vx-pop");void el.offsetWidth;el.classList.add("vx-pop");vxPopT[k]=setTimeout(function(){el.classList.remove("vx-pop");},380);});}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}function vxStep(n){$$(".vx-step").forEach(function(s,i){s.classList.toggle("on",i===n-1);s.classList.toggle("done",i<n-1);});}root.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("button"):null;if(!b)return;if(b.classList.contains("reset"))vxStep(1);else if(b.classList.contains("go")||b.classList.contains("slice"))vxStep(2);});root.addEventListener("input",function(e){if(e.target.type==="range"&&!e.target.classList.contains("scrub"))vxStep(1);});if(window.MutationObserver){new MutationObserver(function(){var c=$(".concl");if(c&&/结论|搭对了/.test(c.textContent))vxStep(3);}).observe($(".vx-read"),{subtree:true,characterData:true,childList:true});}
+var NS='http://www.w3.org/2000/svg';
+function el(g,t,at){var x=document.createElementNS(NS,t);
+  for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
+var day=7,dispW=50,wTween=null,dayAnim=null;
+function setWater(target){
+  /* 浇水量目标值平滑追随：株高/叶色/仪表连续变化，不跳变 */
+  if(wTween)wTween.cancel();
+  wTween=tweenVal(dispW,target,480,function(v){dispW=v;draw();});
+}
+function growth(w){ /* 适量约 50 mL 最佳，过少缺水、过多缺氧 */
+  return Math.exp(-Math.pow(w-52,2)/(2*34*34));
+}
+function draw(){
+  var w=dispW;
+  var g0=growth(w),g=g0*Math.min(1,day/7);
+  var h=34+118*g;                       /* 株高像素 */
+  var wilt=w<28?(28-w)/28:0;            /* 缺水萎蔫 */
+  var soggy=w>82?(w-82)/38:0;           /* 过量积水 */
+  var leafCol=wilt>0.4||soggy>0.5?'#B9A24A':(wilt>0.1||soggy>0.15?'#8FA94E':'#4E9A51');
+  var soilCol=w<25?'#C9B18C':(w>85?'#5E4A36':'#8A6B52');
+  var p=$('.pots');p.innerHTML='';
+  var cx=400,soilY=252;
+  /* 盆与土：陶盆渐变 + 盆沿 + 托盘 + 土面纹理/干裂/水光 */
+  el(p,'ellipse',{cx:cx,cy:362,rx:132,ry:10,fill:'#22323B',opacity:0.14});
+  el(p,'ellipse',{cx:cx,cy:356,rx:118,ry:13,fill:paint('terra'),stroke:'#9A4E33','stroke-width':2});
+  el(p,'path',{d:'M'+(cx-118)+' '+soilY+' L'+(cx+118)+' '+soilY+' L'+(cx+92)
+    +' 356 L'+(cx-92)+' 356 Z',fill:paint('terra'),stroke:'#9A4E33','stroke-width':2.4});
+  el(p,'path',{d:'M'+(cx-118)+' '+soilY+' L'+(cx+118)+' '+soilY+' L'+(cx+92)
+    +' 356 L'+(cx-92)+' 356 Z',fill:'url(#'+VXUID+'-speck)'});
+  el(p,'path',{d:'M'+(cx-104)+' '+(soilY+34)+' L'+(cx+104)+' '+(soilY+34),
+    stroke:'#9A4E33','stroke-width':3,opacity:0.5});
+  el(p,'rect',{x:cx-126,y:soilY-16,width:252,height:22,rx:6,fill:paint('terra'),
+    stroke:'#9A4E33','stroke-width':1.8});
+  el(p,'ellipse',{cx:cx,cy:soilY-14,rx:112,ry:13,fill:soilCol});
+  el(p,'ellipse',{cx:cx,cy:soilY-14,rx:112,ry:13,fill:'url(#'+VXUID+'-speck)'});
+  if(wilt>0.15)el(p,'path',{d:'M'+(cx-78)+' '+(soilY-16)+' l22 5 l18-6 M'+(cx+18)
+    +' '+(soilY-20)+' l24 6 l20-4 M'+(cx-30)+' '+(soilY-10)+' l26 4',
+    stroke:'#7A5A3E','stroke-width':2,fill:'none',opacity:wilt*0.9});
+  if(soggy>0)el(p,'ellipse',{cx:cx,cy:soilY-17,rx:96,ry:10,fill:'#7FB8D8',
+    opacity:0.35+0.55*soggy});
+  /* 根系（剖面示意，画在盆前半透明区） */
+  var rootCol=soggy>0.45?'#6E5138':'#E8DCC2';
+  for(var i=-2;i<=2;i++){
+    el(p,'path',{d:'M'+cx+' '+(soilY-8)+' q '+(i*22)+' 34 '+(i*34)+' '+(62-Math.abs(i)*8),
+      fill:'none',stroke:rootCol,'stroke-width':3.4,'stroke-linecap':'round',opacity:0.9});
+    el(p,'path',{d:'M'+(cx+i*24)+' '+(soilY+30)+' q '+(i*10+8)+' 12 '+(i*14+14)+' 26',
+      fill:'none',stroke:rootCol,'stroke-width':2,'stroke-linecap':'round',opacity:0.75});
+  }
+  /* 茎与叶 */
+  var topY=soilY-14-h;
+  var lean=wilt*26;
+  el(p,'path',{d:'M'+cx+' '+(soilY-14)+' Q '+(cx+lean*0.4)+' '+(soilY-14-h*0.55)
+    +' '+(cx+lean)+' '+topY,fill:'none',stroke:leafCol,'stroke-width':7,
+    'stroke-linecap':'round'});
+  el(p,'path',{d:'M'+(cx-2)+' '+(soilY-14)+' Q '+(cx+lean*0.4-2)+' '+(soilY-14-h*0.55)
+    +' '+(cx+lean-2)+' '+topY,fill:'none',stroke:'#fff','stroke-width':2,
+    opacity:0.35,'stroke-linecap':'round'});
+  var droop=wilt*46+soggy*22;
+  [[-1,0.92],[1,0.78],[-1,0.55],[1,0.38]].forEach(function(pr){
+    var ly=soilY-14-h*pr[1],lx=cx+lean*pr[1];
+    var ang=pr[0]*(38-droop);
+    var lg=document.createElementNS(NS,'g');p.appendChild(lg);
+    var leaf=el(lg,'path',{d:'M0 0 Q 34 -20 66 -6 Q 36 14 0 0 Z',fill:leafCol,opacity:0.94});
+    el(lg,'path',{d:'M2 -1 Q 34 -8 62 -6',fill:'none',stroke:'#2C5A2E',
+      'stroke-width':1.8,opacity:0.55});
+    el(lg,'path',{d:'M18 -4 l8 -7 M34 -6 l8 -6 M18 -2 l9 6 M36 -4 l9 5',
+      stroke:'#2C5A2E','stroke-width':1.2,opacity:0.4,fill:'none'});
+    if(soggy>0.1||(w>=35&&w<=75))
+      el(lg,'circle',{cx:44,cy:-9,r:3.2,fill:'#BFE3F2',opacity:0.9});
+    lg.setAttribute('transform','translate('+lx+' '+ly+') rotate('
+      +(pr[0]<0?180-ang:-ang)+') scale('+(0.75+0.45*g)+')');
+  });
+  el(p,'circle',{cx:cx+lean,cy:topY-4,r:9,fill:leafCol});
+  /* 株高标尺（盆边直尺） */
+  el(p,'rect',{x:cx+148,y:soilY-176,width:16,height:190,rx:3,fill:'#FFF6D8',stroke:'#D9C9A3'});
+  for(var rk=0;rk<=9;rk++){
+    el(p,'line',{x1:cx+148,y1:soilY-14-rk*18,x2:cx+(rk%5===0?162:157),
+      y2:soilY-14-rk*18,stroke:'#8A7B52','stroke-width':1.5});
+    if(rk%5===0){var rt=el(p,'text',{x:cx+170,y:soilY-10-rk*18,'font-size':11.5,fill:'#8A7B52'});
+      rt.textContent=(rk*2)+' cm';}}
+  /* 右侧仪表：水—气平衡 */
+  var bx=640;
+  el(p,'rect',{x:bx-22,y:66,width:356,height:258,rx:16,fill:'#FFFFFF',opacity:0.92,
+    stroke:'#DCE8EE','stroke-width':1.8});
+  var bt=el(p,'text',{x:bx+110,y:96,'text-anchor':'middle','font-size':16,
+    'font-weight':700,fill:'#4B6472'});
+  bt.textContent='土壤空隙里：水与空气';
+  [['水分',Math.min(1,w/110),'#2A6BA8'],['空气（氧气）',Math.max(0.06,1-w/125),'#A9C6D8'],
+   ['生长势',g0,'#2C8355']].forEach(function(row,i){
+    var y=122+i*52;
+    var lt=el(p,'text',{x:bx,y:y+6,'font-size':14.5,fill:'#4B6472'});
+    lt.textContent=row[0];
+    el(p,'rect',{x:bx+104,y:y-12,width:170,height:18,rx:9,fill:'#EEF5F8',
+      stroke:'#DCE8EE'});
+    el(p,'rect',{x:bx+104,y:y-12,width:170*clamp(row[1],0,1),height:18,rx:9,fill:row[2]});
+    var pct=el(p,'text',{x:bx+284,y:y+6,'font-size':13.5,fill:'#4B6472',
+      'font-variant-numeric':'tabular-nums'});
+    pct.textContent=Math.round(clamp(row[1],0,1)*100)+'%';
+  });
+  var nt=el(p,'text',{x:bx+110,y:300,'text-anchor':'middle','font-size':14.5,fill:'#93A5AE'});
+  nt.textContent='根既要喝水，也要呼吸';
+  $('.r-soil').textContent=w<25?'干燥':(w>85?'积水、空隙被水占满':'湿润疏松');
+  $('.r-h').textContent=(6+9.5*g0).toFixed(1)+' cm';
+  $('.r-root').textContent=soggy>0.45?'缺氧发黑（烂根）':(wilt>0.4?'吸不到水':'白色健壮，根毛多');
+  if(day>=7){
+    $('.concl').innerHTML=w<28
+      ?'结论：浇水太少，土壤干燥，根吸不到水，叶片萎蔫——植物生长需要<b>适量水分</b>。'
+      :(w>85?'结论：浇水过量，空隙被水占满，根系<b>缺氧烂根</b>，长势反而差。水多 ≠ 长得好。'
+            :'结论：适量浇水时水、气平衡，根能吸水吸肥又能呼吸，长势最好。松土、排水都是为了保住这份平衡。');
+  }
+}
+$('.water').oninput=function(){day=7;
+  $('.wval').textContent=this.value+' mL';setWater(+this.value);};
+$$('[data-w]').forEach(function(b){b.onclick=function(){
+  $('.water').value=b.dataset.w;vxPaintSlider($('.water'));
+  $('.wval').textContent=b.dataset.w+' mL';day=7;setWater(+b.dataset.w);};});
+$('.reset').onclick=function(){
+  if(dayAnim)dayAnim.cancel();
+  $('.water').value=50;vxPaintSlider($('.water'));
+  $('.wval').textContent='50 mL';day=7;setWater(50);
+  $('.concl').innerHTML='水越多长得越好吗？拖动浇水量，再点「观察一周」。';};
+$('.run').onclick=function(){
+  if(dayAnim)dayAnim.cancel();
+  dispW=+$('.water').value;day=0;draw();
+  dayAnim=anim(2400,function(p){
+    day=p*7;draw();
+    if(day<7)$('.concl').innerHTML='第 '+Math.max(1,Math.ceil(day))
+      +' 天……每天同一时间观察叶片与株高（株高约 '+(6+9.5*growth(dispW)*day/7).toFixed(1)+' cm）。';
+  },function(){day=7;draw();},function(p){return p;});
+};
+draw();
+})();</script></div><div class="stage-bar"><button data-act="pause" type="button">⏸ 暂停</button><button data-act="replay" type="button">↺ 重播</button><button data-act="labels" type="button">标注开关</button><span class="hint2">悬停右侧步骤可高亮对应部位</span></div></div><div class="rail"><div class="rail-head"><b>分步讲解</b><span>STEP BY STEP</span></div><div class="step-card " tabindex="0" data-key="伦理"><span class="num">1</span><h3><em>规范</em>伦理</h3><p>实验结束妥善养护植株，不做破坏性处理。</p></div><div class="step-card blue" tabindex="0" data-key="变量"><span class="num">2</span><h3><em>控制</em>变量</h3><p>“适量”要量化，如每盆每次 50 mL，避免主观判断。</p></div><div class="steps"><ol><li><span class="n">1</span><div><b>分组</b><em>三组各 3 盆，土壤、光照、温度相同，只有浇水量不同。</em></div></li><li><span class="n">2</span><div><b>记录</b><em>每天同一时间观察叶片形态、株高，记录土壤干湿状态。</em></div></li><li><span class="n">3</span><div><b>比较</b><em>一周后比较三组差异，拍照留证。</em></div></li><li><span class="n">4</span><div><b>解释</b><em>用“水—气—根”的关系解释过量浇水为何不利于生长。</em></div></li></ol></div><div class="think"><span class="badge">?</span><b class="t">想一想</b><p>给家里的盆栽制定一份“浇水+松土”周计划，并说明依据。</p></div></div></div>
   <div class="kps"><b>记一记 · 考点</b><ul><li>水分对植物生长的影响</li><li>过量浇水的危害</li><li>对照实验设计</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>根怎样吸水，茎怎样运输</h2><p class="lead">根靠根毛从土壤中吸收水和无机盐，经根、茎中的导管自下而上运到茎叶；叶制造的有机物则经韧皮部的筛管自上而下运到根、果实和种子。茎的形成层还能让茎逐年加粗。</p></div>
-  <div class="pbody"><div class="figbox"><div class="fig-title">根、茎与物质运输</div><svg class="" viewBox="0 0 1010 520" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker></defs><style>
+  <div class="pbody"><div class="figbox"><div class="fig-title">根、茎与物质运输</div><svg class="" viewBox="0 0 1010 520" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-5B4F9E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5B4F9E"/></marker></defs><style>
 .fe-stage{opacity:.42;animation:fe-stage 10s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes fe-stage{0%{opacity:.42}4%,16%{opacity:1}24%,100%{opacity:.42}}
 .fe-ring{opacity:0;transform-box:fill-box;transform-origin:center;animation:fe-ring 10s cubic-bezier(.22,1,.36,1) infinite}
