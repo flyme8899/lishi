@@ -1845,10 +1845,16 @@ main{inset:78px 0 0 0;}
   display:grid;place-items:center;}
 .brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;white-space:nowrap;}
 .brand small{display:block;margin-top:3px;font-size:11.3px;letter-spacing:2.4px;color:#8A7F6F;}
-.tabs{display:flex;gap:6px;margin-left:10px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
-  mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);}
+.tabs-wrap{position:relative;flex:1;min-width:0;margin-left:10px;display:flex;}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding-right:52px;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);}
 .tabs::-webkit-scrollbar{display:none;}
+.tabs-more{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:2;
+  min-width:44px;height:44px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(90deg,rgba(246,241,231,0),#F6F1E7 45%);color:#2563A8;
+  font-size:22px;font-weight:700;line-height:1;display:none;align-items:center;justify-content:flex-end;padding-right:6px;}
+.tabs-wrap.has-more .tabs-more{display:inline-flex;}
 .tabs button{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;font-size:16.2px;
   color:#6B6257;white-space:nowrap;}
 .tabs button:hover{background:#E3EDF7;color:#2563A8;}
@@ -1865,7 +1871,8 @@ main{inset:78px 0 0 0;}
   .brand small{font-size:10px;letter-spacing:1.2px;}
   .pager{margin-left:auto;gap:6px;font-size:12.5px;}
   .pager button{min-width:44px;height:44px;}
-  .tabs{order:3;flex:1 1 100%;margin-left:0;gap:4px;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+  .tabs-wrap{order:3;flex:1 1 100%;margin-left:0;}
+  .tabs{gap:4px;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
   .tabs button{min-height:44px;padding:10px 12px;font-size:14px;}
 }
 """
@@ -1897,6 +1904,16 @@ JS = r"""
   }
   window.go=go;
   tabs.forEach(function(t,k){t.addEventListener('click',function(){go(k);});});
+  var tabsEl=document.getElementById('tabs'),tabsWrap=document.getElementById('tabs-wrap'),
+      tabsMore=document.getElementById('tabs-more');
+  function tabsHint(){
+    if(!tabsEl||!tabsWrap)return;
+    var more=tabsEl.scrollWidth-tabsEl.clientWidth-tabsEl.scrollLeft>8;
+    tabsWrap.classList.toggle('has-more',more);
+  }
+  if(tabsEl){tabsEl.addEventListener('scroll',tabsHint,{passive:true});
+    addEventListener('resize',tabsHint);setTimeout(tabsHint,60);tabsHint();}
+  if(tabsMore)tabsMore.onclick=function(){tabsEl.scrollBy({left:260,behavior:'smooth'});};
   document.getElementById('prev').onclick=function(){go(cur-1);};
   document.getElementById('next').onclick=function(){go(cur+1);};
   addEventListener('keydown',function(e){
@@ -2457,6 +2474,19 @@ NAV_ALIAS = {
     '陶瓷器：六步成器，陶与瓷不同': '陶瓷',
     '我们一起来制造': '动手制造',
     '本章学习评价': '学习评价',
+    '培养并观察微生物': '观察微生物',
+    '土壤含水量与植物生长': '土壤含水量',
+    '在显微镜下找组织': '显微找组织',
+    '完成一件班级作品': '班级作品',
+    '搭一个分子模型': '搭分子',
+    '有没有新物质生成，是唯一的判断标准': '判断标准',
+    '比较三种土壤的渗水性': '土壤渗水',
+    '比较蝗虫与蝴蝶的发育': '蝗虫蝴蝶',
+    '测一块橡皮的密度': '测密度',
+    '温度对扩散快慢的影响': '扩散温度',
+    '物质由微粒构成，微粒在不停运动': '微粒运动',
+    '用橡皮泥做一座山，再画它的等高线': '等高线',
+    '设计并打印一枚姓名牌': '姓名牌',
 }
 
 
@@ -2464,11 +2494,11 @@ def build(ch, out_dir, out_name, pages, models):
     tabs = []
     for p in pages:
         t = p.split('<h2>')[1].split('</h2>')[0] if '<h2>' in p else '单元首页'
+        full = t
         t = NAV_ALIAS.get(t, re.split(r'[，。、：；！？]', t)[0])
-        if len(pages) > 8 and len(t) > 6:
-            t = t[:6]
-        tabs.append(t)
-    tabs_html = ''.join(f'<button{" class=\"on\"" if i == 0 else ""}>{t}</button>' for i, t in enumerate(tabs))
+        tabs.append((t, full))
+    tabs_html = ''.join(f'<button{" class=\"on\"" if i == 0 else ""} title="{full}">{t}</button>'
+                        for i, (t, full) in enumerate(tabs))
     assets = {}
     for k, path in models.items():
         with open(path, 'rb') as f:
@@ -2504,7 +2534,7 @@ def build(ch, out_dir, out_name, pages, models):
 <div id="viewport"><div id="canvas">
 <header class="nav">
   <div class="brand"><span class="logo">科</span><div><b>{ch}</b><small>浙教版 · 七年级下册</small></div></div>
-  <nav class="tabs" id="tabs">{tabs_html}</nav>
+  <div class="tabs-wrap" id="tabs-wrap"><nav class="tabs" id="tabs" aria-label="章节导航">{tabs_html}</nav><button class="tabs-more" id="tabs-more" type="button" title="更多导航" aria-label="滚动查看更多导航">›</button></div>
   <div class="pager">
     <button id="kp-toggle" title="显示/隐藏考点">考点</button>
     <button id="prev">‹</button><span id="pager">01 / {len(pages):02d}</span><button id="next">›</button>
