@@ -47,9 +47,17 @@ for no, chno, title, desc, chip, link, img, lessons in CH:
         f'<span class="code">{c}</span><span class="t">{t}</span>'
         f'<span class="arrow">→</span></a></li>' for c, t in lessons)
     wide = ' wide' if no == '05' else ''
+    if no in ('03', '05'):  # 宽幅主体安全取景：完整入画不裁顶/底，徽章落在模糊垫底区
+        thumb = (f'<a class="thumb safe" href="{link}" aria-label="进入{chno}整章课件">'
+                 f'<img class="thumb-bg" src="data:image/jpeg;base64,{b64(img)}" alt="" aria-hidden="true">'
+                 f'<img class="thumb-fg" src="data:image/jpeg;base64,{b64(img)}" alt="{chno} {title}封面" loading="lazy">'
+                 f'<span class="badge"><b>{no}</b>{chno}</span></a>')
+    else:
+        thumb = (f'<a class="thumb" href="{link}" aria-label="进入{chno}整章课件">'
+                 f'<img src="data:image/jpeg;base64,{b64(img)}" alt="{chno} {title}封面" loading="lazy">'
+                 f'<span class="badge"><b>{no}</b>{chno}</span></a>')
     cards.append(f'''<section class="chapter{wide}">
-      <a class="thumb" href="{link}" aria-label="进入{chno}整章课件"><img src="data:image/jpeg;base64,{b64(img)}" alt="{chno} {title}封面" loading="lazy">
-        <span class="badge"><b>{no}</b>{chno}</span></a>
+      {thumb}
       <div class="body"><h2>{title}</h2>
         <p class="desc">{desc}</p>
         <div class="chips"><span class="chip">{len(lessons)} 节单课时</span><span class="chip">{chip}</span></div>

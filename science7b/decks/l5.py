@@ -59,7 +59,7 @@ p51 = [
 build_lesson('5.1', '第五章 制造技术与工程 · 第 1 节', '走进制造',
              '一层一层，把设计变成实物。',
              ['区分三种制造方式', '描述 3D 打印流程', '说明关键参数的影响'],
-             'ch5.jpg', '第五章 · 制造技术与工程', p51, {'printer': M}, extra=[MAKECAT])
+             'ch5.jpg', '第五章 · 制造技术与工程', p51, {'printer': M}, extra=[MAKECAT], cover_fit='contain')
 
 # ---------------- 5.2 ----------------
 p52 = [
@@ -115,4 +115,4 @@ p52 = [
 build_lesson('5.2', '第五章 制造技术与工程 · 第 2 节', '我们一起来制造',
              '一个人出想法，一个团队出成品。',
              ['说出工程实践流程', '按约束设计方案', '用量表测试并迭代'],
-             'ch5.jpg', '第五章 · 制造技术与工程', p52, extra=[METAL, PLASTIC, CERAMIC])
+             'ch5.jpg', '第五章 · 制造技术与工程', p52, extra=[METAL, PLASTIC, CERAMIC], cover_fit='contain')

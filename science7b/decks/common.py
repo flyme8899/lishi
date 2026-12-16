@@ -1837,6 +1837,37 @@ body{color:var(--ink);}
   .stage-bar .hint2{margin-left:0;flex-basis:100%;}
   .viewer .vpanel{left:8px;right:8px;bottom:8px;max-width:none;}
 }
+/* 导航栏与 main 七上课件壳原值对齐（science7a 章课件 .nav/.brand/.tabs/.pager） */
+.nav{height:78px;padding:0 26px;gap:16px;}
+main{inset:78px 0 0 0;}
+.brand{display:flex;align-items:center;gap:12px;flex:none;min-width:0;}
+.brand .logo{width:42px;height:42px;border-radius:12px;font-size:22px;font-weight:700;
+  display:grid;place-items:center;}
+.brand b{display:block;font-size:17.3px;letter-spacing:1.6px;font-weight:700;white-space:nowrap;}
+.brand small{display:block;margin-top:3px;font-size:11.3px;letter-spacing:2.4px;color:#8A7F6F;}
+.tabs{display:flex;gap:6px;margin-left:10px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);}
+.tabs::-webkit-scrollbar{display:none;}
+.tabs button{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;font-size:16.2px;
+  color:#6B6257;white-space:nowrap;}
+.tabs button:hover{background:#E3EDF7;color:#2563A8;}
+.tabs button.on{background:#2563A8;color:#FFFDF8;font-weight:700;box-shadow:0 4px 14px rgba(37,99,168,.3);}
+.pager{margin-left:auto;display:flex;align-items:center;gap:8px;color:#8A7F6F;
+  font-size:13px;letter-spacing:1px;flex:none;}
+.pager button{min-width:44px;height:44px;padding:0 12px;border-radius:999px;font-size:17.3px;line-height:1;}
+.pager #pager{font-size:13px;letter-spacing:1px;min-width:64px;text-align:center;color:#8A7F6F;}
+@media (max-width:820px){
+  .nav{height:auto;min-height:56px;padding:10px 12px;flex-wrap:wrap;gap:6px 8px;}
+  .brand{flex:1 1 auto;min-width:0;gap:9px;}
+  .brand .logo{width:36px;height:36px;font-size:18px;}
+  .brand b{font-size:15px;letter-spacing:.6px;overflow:hidden;text-overflow:ellipsis;}
+  .brand small{font-size:10px;letter-spacing:1.2px;}
+  .pager{margin-left:auto;gap:6px;font-size:12.5px;}
+  .pager button{min-width:44px;height:44px;}
+  .tabs{order:3;flex:1 1 100%;margin-left:0;gap:4px;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+  .tabs button{min-height:44px;padding:10px 12px;font-size:14px;}
+}
 """
 
 JS = r"""
@@ -1857,6 +1888,7 @@ JS = r"""
     i=Math.max(0,Math.min(pages.length-1,i));
     pages.forEach(function(p,k){p.classList.toggle('on',k===i);});
     tabs.forEach(function(t,k){t.classList.toggle('on',k===i);});
+    if(tabs[i]&&tabs[i].scrollIntoView)tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});
     cur=i;
     document.getElementById('pager').textContent=String(i+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
     var v=pages[i].querySelector('.viewer');
