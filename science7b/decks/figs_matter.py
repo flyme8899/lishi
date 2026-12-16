@@ -1,343 +1,675 @@
 # -*- coding: utf-8 -*-
-"""第二、三章补充图解。"""
+"""第二、三章补充图解（原创 SVG，按实物/真实结构绘制）。"""
+import math
+
 from figbase import (AMBER, BLUE, GREEN, GRAY, INK, LINE, PAPER, PURPLE, RED, SOFT, TEAL,
                      arrow, box, defs, multi, sp, svg, txt)
+
+MUT = '#5A6E78'
+FAINT = '#7A8C95'
+
+
+def _defs(colors, extra=''):
+    return defs(*colors)[:-7] + extra + '</defs>'
+
+
+def _ball_grad(uid, light, mid, dark):
+    return (f'<radialGradient id="{uid}" cx="35%" cy="30%" r="80%">'
+            f'<stop offset="0%" stop-color="{light}"/><stop offset="55%" stop-color="{mid}"/>'
+            f'<stop offset="100%" stop-color="{dark}"/></radialGradient>')
+
+
+def _lin_grad(uid, c1, c2, vertical=True):
+    xy = 'x1="0" y1="0" x2="0" y2="1"' if vertical else 'x1="0" y1="0" x2="1" y2="0"'
+    return (f'<linearGradient id="{uid}" {xy}><stop offset="0%" stop-color="{c1}"/>'
+            f'<stop offset="100%" stop-color="{c2}"/></linearGradient>')
+
+
+def _card(x, y, w, h, col=LINE, fill='#FFFFFF', r=16):
+    return (f'<rect x="{x}" y="{y + 4}" width="{w}" height="{h}" rx="{r}" fill="#122A36" opacity=".06"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+
+
+def _ball(cx, cy, r, grad, stroke):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#{grad})" stroke="{stroke}" stroke-width="1.4"/>'
+            f'<ellipse cx="{cx - r * .36:.1f}" cy="{cy - r * .42:.1f}" rx="{r * .30:.1f}" ry="{r * .18:.1f}" '
+            f'fill="#FFFFFF" opacity=".55" transform="rotate(-28 {cx - r * .36:.1f} {cy - r * .42:.1f})"/>')
+
+
+def _leader(x1, y1, x2, y2, col=GRAY):
+    return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="1.3"/>'
+            f'<circle cx="{x1}" cy="{y1}" r="3" fill="{col}"/>')
+
+
+def _rich(cx, y, parts, fs=14, fill=MUT, weight=400, anchor='middle'):
+    """带上下标的文本：parts=[(文字, dy, 字号)]，逐段定位排版。"""
+    def wid(t, f):
+        return sum(f if ord(c) > 0x2E7F else f * (0.34 if c == ' ' else 0.58) for c in t)
+    total = sum(wid(t, f) for t, _, f in parts)
+    x = cx - total / 2 if anchor == 'middle' else cx
+    o = []
+    for t, dy, f in parts:
+        o.append(f'<text x="{x:.1f}" y="{y + dy}" font-size="{f}" font-weight="{weight}" fill="{fill}">{t}</text>')
+        x += wid(t, f)
+    return ''.join(o)
+
+
+def _electron(cx, cy, r=8, col=BLUE):
+    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{col}" stroke="#FFFFFF" stroke-width="1.4"/>'
+            f'<text x="{cx:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">−</text>')
+
+
+def _beaker(uid, x, y, w, h, water_y, water_grad, water_op=.82):
+    """真实烧杯：微梯形杯身、杯口、刻度、液面椭圆与玻璃高光。y 为杯口，water_y 为液面。"""
+    bx, bw = x + 7, w - 14
+    body = (f'M {x} {y} L {bx} {y + h - 12} Q {bx + 1} {y + h} {bx + 14} {y + h} '
+            f'L {bx + bw - 14} {y + h} Q {bx + bw - 1} {y + h} {bx + bw} {y + h - 12} L {x + w} {y}')
+    o = [f'<clipPath id="{uid}"><path d="{body} Z"/></clipPath>',
+         f'<path d="{body}" fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/>',
+         f'<g clip-path="url(#{uid})">'
+         f'<rect x="{x}" y="{water_y}" width="{w}" height="{y + h - water_y}" fill="url(#{water_grad})" opacity="{water_op}"/>'
+         f'<rect x="{x + 12}" y="{y + 6}" width="10" height="{h - 22}" rx="5" fill="#FFFFFF" opacity=".5"/></g>',
+         f'<ellipse cx="{x + w / 2}" cy="{water_y}" rx="{w / 2 - 9}" ry="5" fill="#FFFFFF" opacity=".45"/>',
+         f'<ellipse cx="{x + w / 2}" cy="{y}" rx="{w / 2}" ry="6" fill="none" stroke="#8FA9B5" stroke-width="2"/>']
+    for k in range(3):
+        ty = y + h - 26 - k * 26
+        o.append(f'<line x1="{x + w - 26}" y1="{ty}" x2="{x + w - 13}" y2="{ty}" stroke="#9FB6C0" stroke-width="1.4"/>')
+    return ''.join(o)
+
+
+def _thermo(x, y_top, y_bulb, col, level=.62):
+    """温度计：玻璃管、刻度、液柱与感温泡。"""
+    h = y_bulb - y_top
+    ly = y_bulb - h * level
+    o = [f'<rect x="{x - 6}" y="{y_top}" width="12" height="{h}" rx="6" fill="#FFFFFF" fill-opacity=".75" stroke="#8FA9B5" stroke-width="1.6"/>',
+         f'<rect x="{x - 2.6}" y="{ly:.1f}" width="5.2" height="{y_bulb - ly:.1f}" fill="{col}"/>',
+         f'<circle cx="{x}" cy="{y_bulb + 7}" r="10" fill="{col}" stroke="#8FA9B5" stroke-width="1.6"/>',
+         f'<ellipse cx="{x - 3.4}" cy="{y_bulb + 3.4}" rx="3" ry="2" fill="#FFFFFF" opacity=".6"/>']
+    for k in range(5):
+        ty = y_top + 12 + k * (h - 30) / 4
+        o.append(f'<line x1="{x + 6}" y1="{ty:.1f}" x2="{x + 13}" y2="{ty:.1f}" stroke="#9FB6C0" stroke-width="1.3"/>')
+    return ''.join(o)
 
 
 # ---------- 2.1 分子间的引力与斥力 ----------
 def fig_molforce(w=980, h=430):
-    b = [defs(TEAL, RED, BLUE, GREEN)]
-    panels = [(150, '距离较大', '引力 > 斥力', '分子相互吸引，靠得更近', GREEN),
-              (490, '距离很小', '斥力 > 引力', '分子相互排斥，难以再压缩', RED),
-              (830, '平衡距离', '引力 = 斥力', '分子保持相对稳定位置', BLUE)]
-    for cx, t1, t2, t3, col in panels:
-        b.append(f'<rect x="{cx - 136}" y="24" width="272" height="250" rx="16" fill="#FBFDFE" stroke="{col}" stroke-width="1.4"/>')
-        b.append(txt(cx, 54, t1, fs=16, fill=col, weight=700))
-        # 两个分子
-        r = 30
-        b.append(f'<circle cx="{cx - 34}" cy="132" r="{r}" fill="#EAF6F5" stroke="{TEAL}" stroke-width="2"/>')
-        b.append(f'<circle cx="{cx + 34}" cy="132" r="{r}" fill="#EAF6F5" stroke="{TEAL}" stroke-width="2"/>')
-        b.append(f'<circle cx="{cx - 34}" cy="132" r="10" fill="#BFE3DA" stroke="{TEAL}"/>')
-        b.append(f'<circle cx="{cx + 34}" cy="132" r="10" fill="#BFE3DA" stroke="{TEAL}"/>')
-        if col == GREEN:
-            b.append(arrow(cx - 66, 132, cx - 10, 132, color=GREEN, w=2.6))
-            b.append(arrow(cx + 66, 132, cx + 10, 132, color=GREEN, w=2.6))
-            b.append(arrow(cx - 128, 132, cx - 74, 132, color=GRAY, w=1.6, dash="4 4"))
-            b.append(arrow(cx + 128, 132, cx + 74, 132, color=GRAY, w=1.6, dash="4 4"))
-        elif col == RED:
-            b.append(arrow(cx - 10, 132, cx - 58, 132, color=RED, w=2.6))
-            b.append(arrow(cx + 10, 132, cx + 58, 132, color=RED, w=2.6))
-        else:
-            b.append(arrow(cx - 64, 132, cx - 8, 132, color=GREEN, w=2.4))
-            b.append(arrow(cx + 64, 132, cx + 8, 132, color=GREEN, w=2.4))
-            b.append(f'<path d="M {cx} 132 l 0 -1" stroke="{BLUE}" stroke-width="1"/>')
-        b.append(txt(cx, 208, t2, fs=15.5, fill=col, weight=700))
-        b.append(txt(cx, 236, t3, fs=12.5, fill='#5A6E78'))
-    b.append(box(150, 292, 680, 60, '', color=TEAL, fill='#F4FAFC'))
-    b.append(txt(490, 318, '分子之间同时存在引力和斥力，只是不同距离下谁占优势不同', fs=14, fill='#0E6E7E'))
-    b.append(txt(490, 340, '固体、液体很难被压缩 → 斥力在起作用；两块铅柱压紧后能吊起重物 → 引力在起作用', fs=12.5, fill='#5A6E78'))
-    # 铅柱实验示意
-    b.append(f'<rect x="170" y="368" width="58" height="26" rx="4" fill="#C6CCD2" stroke="#8C959C"/>')
-    b.append(f'<rect x="170" y="394" width="58" height="26" rx="4" fill="#D7DCE1" stroke="#8C959C"/>')
-    b.append(f'<line x1="168" y1="394" x2="230" y2="394" stroke="{GREEN}" stroke-width="2.2" stroke-dasharray="5 4"/>')
-    b.append(f'<path d="M 199 420 l 0 12" stroke="#8C959C" stroke-width="2"/>')
-    b.append(f'<rect x="186" y="432" width="26" height="16" rx="3" fill="#8C959C"/>')
-    b.append(arrow(199, 452, 199, 462, color=GRAY, w=1.6))
-    b.append(txt(244, 386, '两块铅柱端面锉平、压紧后“粘”在一起', fs=12.2, fill='#6B7C86', anchor='start'))
-    b.append(txt(244, 406, '下面挂重物也拉不开 → 分子间有引力', fs=12.2, fill='#6B7C86', anchor='start'))
+    extra = (_ball_grad('mf-ball', '#EAF8F5', '#BFE3DA', '#7FBFB2')
+             + _lin_grad('mf-lead', '#D8DEE3', '#9AA5AD', vertical=False))
+    b = [_defs([TEAL, RED, BLUE, GREEN, GRAY], extra)]
+    # (中心, 标题, 分子半距, 半径, 主导力色, 结论, 说明, 间距标注)
+    panels = [(165, '距离较大', 58, 33, GREEN, '引力 &gt; 斥力', '分子相互吸引，靠得更近', '间距 &gt; 平衡距离'),
+              (490, '距离很小', 34, 33, RED, '斥力 &gt; 引力', '分子相互排斥，难以再压缩', '间距 &lt; 平衡距离'),
+              (815, '平衡距离', 44, 33, BLUE, '引力 = 斥力', '分子保持相对稳定的位置', '间距 = 平衡距离')]
+    for cx, t1, half, r, col, t2, t3, dist in panels:
+        b.append(_card(cx - 150, 16, 300, 254, col))
+        b.append(txt(cx, 48, t1, fs=17, fill=col, weight=700))
+        cy = 122
+        for sx in (cx - half, cx + half):
+            b.append(_ball(sx, cy, r, 'mf-ball', TEAL))
+            b.append(f'<circle cx="{sx}" cy="{cy}" r="9" fill="{TEAL}" opacity=".35"/>')
+        # 引力（绿，指向彼此）与斥力（红，背离彼此）始终同时存在，粗细表示大小
+        if col == GREEN:      # 引力占优
+            b.append(arrow(cx - half + r - 4, cy - 16, cx - 6, cy - 16, color=GREEN, w=3.4))
+            b.append(arrow(cx + half - r + 4, cy - 16, cx + 6, cy - 16, color=GREEN, w=3.4))
+            b.append(arrow(cx - 8, cy + 20, cx - half + 6, cy + 20, color=RED, w=1.6, dash='4 4'))
+            b.append(arrow(cx + 8, cy + 20, cx + half - 6, cy + 20, color=RED, w=1.6, dash='4 4'))
+        elif col == RED:      # 斥力占优
+            b.append(arrow(cx - 6, cy - 16, cx - half - r + 14, cy - 16, color=RED, w=3.4))
+            b.append(arrow(cx + 6, cy - 16, cx + half + r - 14, cy - 16, color=RED, w=3.4))
+            b.append(arrow(cx - half - 2, cy + 20, cx - 10, cy + 20, color=GREEN, w=1.6, dash='4 4'))
+            b.append(arrow(cx + half + 2, cy + 20, cx + 10, cy + 20, color=GREEN, w=1.6, dash='4 4'))
+        else:                 # 平衡：两力等大
+            b.append(arrow(cx - half + r - 6, cy - 16, cx - 6, cy - 16, color=GREEN, w=2.6))
+            b.append(arrow(cx + half - r + 6, cy - 16, cx + 6, cy - 16, color=GREEN, w=2.6))
+            b.append(arrow(cx - 6, cy + 20, cx - half - r + 22, cy + 20, color=RED, w=2.6))
+            b.append(arrow(cx + 6, cy + 20, cx + half + r - 22, cy + 20, color=RED, w=2.6))
+        b.append(txt(cx - 96, 84, '引力', fs=13, fill=GREEN, weight=700))
+        b.append(txt(cx + 96, 84, '斥力', fs=13, fill=RED, weight=700))
+        # 间距双向标注（量两分子中心距）
+        dy = 182
+        b.append(f'<line x1="{cx - half}" y1="{cy + r + 4}" x2="{cx - half}" y2="{dy + 5}" stroke="{GRAY}" stroke-width="1" stroke-dasharray="3 3"/>')
+        b.append(f'<line x1="{cx + half}" y1="{cy + r + 4}" x2="{cx + half}" y2="{dy + 5}" stroke="{GRAY}" stroke-width="1" stroke-dasharray="3 3"/>')
+        b.append(arrow(cx, dy, cx - half, dy, color=GRAY, w=1.6))
+        b.append(arrow(cx, dy, cx + half, dy, color=GRAY, w=1.6))
+        b.append(txt(cx, dy + 24, dist, fs=13, fill=MUT))
+        b.append(txt(cx, 232, t2, fs=16, fill=col, weight=700))
+        b.append(txt(cx, 256, t3, fs=13.5, fill=MUT))
+    # 底部：结论 + 铅柱实验（按实物：两圆柱端面压紧，下挂钩码）
+    b.append(_card(15, 286, 600, 128, TEAL, '#F4FAFC'))
+    b.append(txt(315, 322, '分子之间同时存在引力和斥力', fs=16, fill='#0E6E7E', weight=700))
+    b.append(txt(315, 350, '只是不同距离下谁占优势不同', fs=14, fill=MUT))
+    b.append(txt(315, 382, '固、液体很难压缩 → 斥力起作用', fs=13.5, fill=MUT))
+    b.append(txt(315, 404, '铅柱压紧能吊重物 → 引力起作用', fs=13.5, fill=MUT))
+    b.append(_card(631, 286, 334, 128, GREEN, '#FBFDFE'))
+    px = 692
+    for i, yy in enumerate((300, 336)):
+        b.append(f'<rect x="{px - 30}" y="{yy}" width="60" height="34" rx="5" fill="url(#mf-lead)" stroke="#7E8A92" stroke-width="1.4"/>')
+        b.append(f'<ellipse cx="{px}" cy="{yy + 3}" rx="28" ry="4.5" fill="#EDF1F4" opacity=".8"/>')
+        b.append(f'<rect x="{px - 22}" y="{yy + 5}" width="7" height="24" rx="3.5" fill="#FFFFFF" opacity=".45"/>')
+    b.append(f'<line x1="{px - 32}" y1="336" x2="{px + 32}" y2="336" stroke="{GREEN}" stroke-width="2.6" stroke-dasharray="6 4"/>')
+    b.append(f'<path d="M {px} 370 v 8 q 0 7 -7 7" fill="none" stroke="#7E8A92" stroke-width="2.4"/>')
+    b.append(f'<path d="M {px - 16} 390 h 32 l -5 18 h -22 Z" fill="#8C959C" stroke="#6E787F" stroke-width="1.2"/>')
+    b.append(_leader(px + 30, 336, 748, 322, GREEN))
+    b.append(txt(754, 318, '端面锉平、压紧后', fs=13.5, fill=MUT, anchor='start'))
+    b.append(txt(754, 340, '两铅柱“粘”在一起', fs=13.5, fill=MUT, anchor='start'))
+    b.append(txt(754, 372, '下挂重物也拉不开', fs=13.5, fill=GREEN, anchor='start', weight=700))
+    b.append(txt(754, 394, '→ 分子间有引力', fs=13.5, fill=GREEN, anchor='start', weight=700))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 2.3 原子结构模型的建立 ----------
 def fig_atomstory(w=1020, h=470):
-    b = [defs(TEAL, BLUE, AMBER, PURPLE, RED)]
+    extra = (_ball_grad('as-dalton', '#DFF2EC', '#A9D8CC', '#5FA393')
+             + _ball_grad('as-thomson', '#EAF1FA', '#BFD6EE', '#7FA8CF')
+             + _ball_grad('as-nucleus', '#F6C98F', '#E39A3B', '#A96A14')
+             + _ball_grad('as-cloud', '#E7E1F7', '#B9AEE0', '#7E6FC0'))
+    b = [_defs([TEAL, BLUE, AMBER, PURPLE, RED, GRAY], extra)]
     stages = [
-        ('1808 · 道尔顿', '实心球模型', '原子是不可再分的实心球体', TEAL),
-        ('1897 · 汤姆生', '葡萄干布丁模型', '正电荷均匀分布，电子像葡萄干嵌在其中', BLUE),
-        ('1911 · 卢瑟福', '核式结构模型', '中心是原子核，电子在核外空间运动', AMBER),
-        ('此后', '不断修正的模型', '电子分层排布，模型随新证据继续完善', PURPLE),
+        ('1808 · 道尔顿', '实心球模型', ('原子是不可再分的', '实心球体'), TEAL),
+        ('1897 · 汤姆生', '葡萄干布丁模型', ('正电荷均匀分布，电子', '像葡萄干嵌在其中'), BLUE),
+        ('1911 · 卢瑟福', '核式结构模型', ('中心是很小的原子核，', '电子在核外空间运动'), AMBER),
+        ('此后 · 不断修正', '电子云与分层排布', ('电子分层排布，模型随', '新证据继续完善'), PURPLE),
     ]
-    x0, gap = 140, 250
     for i, (who, name, note, col) in enumerate(stages):
-        cx = x0 + i * gap
-        b.append(f'<rect x="{cx - 104}" y="40" width="208" height="176" rx="14" fill="#FFFFFF" stroke="{col}" stroke-width="1.5"/>')
+        cx = 135 + i * 250
+        b.append(_card(cx - 115, 20, 230, 262, col))
+        b.append(txt(cx, 52, who, fs=14.5, fill=col, weight=700))
+        cy, r = 142, 60
         if i == 0:
-            b.append(f'<circle cx="{cx}" cy="126" r="46" fill="#D8EEE9" stroke="{TEAL}" stroke-width="2"/>')
-            for k in range(6):
-                import math
-                b.append(f'<circle cx="{cx + 26 * math.cos(k * 1.047):.0f}" cy="{126 + 26 * math.sin(k * 1.047):.0f}" r="4" fill="{TEAL}" opacity=".35"/>')
+            b.append(_ball(cx, cy, r, 'as-dalton', TEAL))
+            b.append(txt(cx, cy + 5, '实心', fs=15, fill='#0E6E7E', weight=700))
         elif i == 1:
-            b.append(f'<circle cx="{cx}" cy="126" r="46" fill="#EAF1FA" stroke="{BLUE}" stroke-width="2"/>')
-            for k, (dx, dy) in enumerate([(-22, -18), (12, -24), (24, 6), (-6, 20), (-26, 8), (6, -4)]):
-                b.append(f'<circle cx="{cx + dx}" cy="{126 + dy}" r="5.6" fill="{BLUE}"/>')
+            b.append(_ball(cx, cy, r, 'as-thomson', BLUE))
+            for dx, dy in [(-34, -30), (4, -42), (38, -14), (-14, -6), (22, 22), (-38, 24), (0, 44), (44, 38)]:
+                b.append(txt(cx + dx, cy + dy + 5, '+', fs=15, fill=BLUE, weight=700, op=.65))
+            for dx, dy in [(-24, -20), (18, -28), (30, 8), (-8, 18), (-34, 6), (8, -2)]:
+                b.append(_electron(cx + dx, cy + dy, 7.5, BLUE))
         elif i == 2:
-            b.append(f'<circle cx="{cx}" cy="126" r="46" fill="#FCF3E4" stroke="{AMBER}" stroke-width="2"/>')
-            b.append(f'<circle cx="{cx}" cy="126" r="13" fill="{AMBER}"/>')
-            b.append(f'<ellipse cx="{cx}" cy="126" rx="34" ry="16" fill="none" stroke="{AMBER}" stroke-width="1.4" opacity=".8"/>')
-            b.append(f'<ellipse cx="{cx}" cy="126" rx="16" ry="34" fill="none" stroke="{AMBER}" stroke-width="1.4" opacity=".8"/>')
-            b.append(f'<circle cx="{cx + 34}" cy="126" r="4" fill="{AMBER}"/>')
-            b.append(f'<circle cx="{cx}" cy="160" r="4" fill="{AMBER}"/>')
+            b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFCF5" stroke="{AMBER}" stroke-width="1.6" stroke-dasharray="5 5"/>')
+            for ang in (18, 78, 138):
+                b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="52" ry="21" fill="none" stroke="{AMBER}" stroke-width="1.3" opacity=".75" '
+                         f'transform="rotate({ang} {cx} {cy})"/>')
+            b.append(_ball(cx, cy, 13, 'as-nucleus', AMBER))
+            for ang in (18, 138, 258):
+                a = math.radians(ang)
+                b.append(_electron(cx + 52 * math.cos(a), cy + 21 * math.sin(a) * 1.9, 7, AMBER))
+            b.append(_leader(cx + 10, cy - 10, cx + 62, cy - 62, AMBER))
+            b.append(txt(cx + 66, cy - 58, '原子核', fs=13, fill=AMBER, anchor='start', weight=700))
         else:
-            b.append(f'<circle cx="{cx}" cy="126" r="46" fill="#EFEBF9" stroke="{PURPLE}" stroke-width="2"/>')
-            b.append(f'<circle cx="{cx}" cy="126" r="11" fill="{PURPLE}"/>')
-            b.append(f'<circle cx="{cx}" cy="126" r="24" fill="none" stroke="{PURPLE}" stroke-width="1.4" stroke-dasharray="4 4"/>')
-            b.append(f'<circle cx="{cx}" cy="126" r="37" fill="none" stroke="{PURPLE}" stroke-width="1.4" stroke-dasharray="4 4"/>')
-            for k in range(4):
-                import math
-                b.append(f'<circle cx="{cx + 24 * math.cos(k * 1.57 + .5):.0f}" cy="{126 + 24 * math.sin(k * 1.57 + .5):.0f}" r="3.4" fill="{PURPLE}"/>')
-        b.append(txt(cx, 240, who, fs=13.5, fill=col, weight=700))
-        b.append(txt(cx, 264, name, fs=15, fill=INK, weight=600))
-        b.append(txt(cx, 288, note, fs=11.4, fill='#7A8C95'))
+            b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#as-cloud)" opacity=".38"/>')
+            for rr in (26, 44, 58):
+                b.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{PURPLE}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>')
+            b.append(_ball(cx, cy, 12, 'as-nucleus', AMBER))
+            for k in range(2):
+                a = math.radians(40 + k * 180)
+                b.append(_electron(cx + 26 * math.cos(a), cy + 26 * math.sin(a), 6.5, PURPLE))
+            for k in range(8):
+                a = math.radians(k * 45 + 14)
+                b.append(_electron(cx + 44 * math.cos(a), cy + 44 * math.sin(a), 6.5, PURPLE))
+        b.append(txt(cx, 232, name, fs=16, fill=INK, weight=700))
+        b.append(txt(cx, 256, note[0], fs=13, fill=MUT))
+        b.append(txt(cx, 275, note[1], fs=13, fill=MUT))
         if i < 3:
-            b.append(arrow(cx + 106, 128, cx + gap - 108, 128, color=GRAY, w=2))
-    b.append(box(110, 322, 800, 66, '', color=AMBER, fill='#FFFCF5'))
-    b.append(txt(510, 348, '卢瑟福的 α 粒子散射实验：绝大多数 α 粒子直穿而过，极少数大角度偏转甚至被弹回', fs=13.6, fill='#6B5327'))
-    b.append(txt(510, 372, '→ 说明原子内部大部分是“空的”，正电荷和几乎全部质量集中在很小的原子核上', fs=13, fill='#8A7A5E'))
-    b.append(txt(510, 418, '科学模型不是一次建成的：新证据出现，旧模型被修正——这正是“建构模型”的过程', fs=12.4, fill='#93A5AE'))
+            b.append(arrow(cx + 119, cy, cx + 131, cy, color=GRAY, w=2.6))
+    # 底部：α 粒子散射实验装置（放射源 → 金箔 → 荧光屏）
+    b.append(_card(20, 300, 980, 150, AMBER, '#FFFCF5'))
+    b.append(txt(48, 332, '卢瑟福 α 粒子散射实验', fs=15.5, fill='#6B5327', weight=700, anchor='start'))
+    # 放射源铅盒与准直孔
+    b.append(f'<rect x="58" y="372" width="54" height="52" rx="6" fill="#8C959C" stroke="#6E787F" stroke-width="1.4"/>')
+    b.append(f'<rect x="66" y="380" width="8" height="36" rx="4" fill="#FFFFFF" opacity=".4"/>')
+    b.append(f'<circle cx="104" cy="398" r="5" fill="#3A454D"/>')
+    b.append(txt(85, 442, 'α 粒子源', fs=13, fill=MUT))
+    # 金箔
+    b.append(f'<rect x="292" y="356" width="7" height="76" fill="#E8C96A" stroke="{AMBER}" stroke-width="1.4"/>')
+    b.append(txt(296, 444, '金箔', fs=13, fill=AMBER, weight=700))
+    # 荧光屏（圆弧）
+    b.append(f'<path d="M 452 348 A 118 118 0 0 1 452 440" fill="none" stroke="{BLUE}" stroke-width="5" stroke-linecap="round" opacity=".75"/>')
+    b.append(txt(478, 444, '荧光屏', fs=13, fill=BLUE, weight=700, anchor='start'))
+    # 绝大多数直穿
+    for dy in (-22, -8, 6, 20):
+        b.append(arrow(112, 398 + dy * .35, 446, 398 + dy * 1.55, color=RED, w=1.8))
+    # 极少数大角度偏转 / 弹回
+    b.append(arrow(112, 392, 290, 382, color=RED, w=1.8))
+    b.append(arrow(292, 380, 372, 330, color=RED, w=2.2))
+    b.append(arrow(112, 404, 290, 410, color=RED, w=1.8))
+    b.append(arrow(292, 412, 196, 446, color=RED, w=2.2))
+    b.append(txt(196, 352, '绝大多数直穿', fs=13, fill=RED, weight=700))
+    b.append(txt(392, 330, '极少数大角度偏转', fs=13, fill=RED, weight=700))
+    b.append(txt(176, 440, '甚至被弹回', fs=13, fill=RED, weight=700))
+    b.append(f'<line x1="560" y1="322" x2="560" y2="428" stroke="#EADFC4" stroke-width="1.6"/>')
+    b.append(txt(584, 356, '→ 原子内部大部分是“空的”', fs=15, fill='#6B5327', anchor='start', weight=700))
+    b.append(txt(584, 386, '正电荷和几乎全部质量集中在', fs=14, fill=MUT, anchor='start'))
+    b.append(txt(584, 410, '体积很小的原子核上', fs=14, fill=MUT, anchor='start'))
+    b.append(txt(584, 440, '新证据出现，旧模型就被修正', fs=13.5, fill=FAINT, anchor='start'))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 2.3 离子的形成 ----------
 def fig_ion(w=1000, h=420):
-    b = [defs(BLUE, GREEN, AMBER, RED)]
-    def shell(cx, cy, r, counts, col, label, charge=''):
-        o = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#FFFFFF" stroke="{col}" stroke-width="2"/>',
-             f'<circle cx="{cx}" cy="{cy}" r="{r * .34:.0f}" fill="{col}" opacity=".18" stroke="{col}" stroke-width="1.2"/>',
-             txt(cx, cy + 5, label, fs=13, fill=col, weight=700)]
+    extra = (_ball_grad('ion-na', '#DCEBF7', '#9CC3E2', '#4E82B4')
+             + _ball_grad('ion-cl', '#DDF0E4', '#9FD0B2', '#4E9A6E'))
+    b = [_defs([BLUE, GREEN, AMBER, RED, GRAY], extra)]
+
+    def atom(cx, cy, counts, col, grad, protons, highlight_outer=False, badge=''):
+        """玻尔式结构示意：核内标质子数，各电子层电子数与真实排布一致。"""
+        o = []
+        radii = [36, 58, 80][:len(counts)]
+        for rr in radii:
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{col}" stroke-width="1.3" '
+                     f'stroke-dasharray="4 4" opacity=".65"/>')
+        o.append(_ball(cx, cy, 23, grad, col))
+        o.append(txt(cx, cy + 5, f'+{protons}', fs=15, fill='#12303F', weight=800))
         for ring, n in enumerate(counts):
-            rr = r * (0.52 + 0.22 * ring)
-            import math
-            o.append(f'<circle cx="{cx}" cy="{cy}" r="{rr:.0f}" fill="none" stroke="{col}" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>')
+            rr = radii[ring]
             for k in range(n):
-                a = -math.pi / 2 + 2 * math.pi * k / n + ring * 0.3
-                o.append(f'<circle cx="{cx + rr * math.cos(a):.1f}" cy="{cy + rr * math.sin(a):.1f}" r="4.6" fill="{col}"/>')
-        if charge:
-            o.append(txt(cx + r * .52 + 8, cy - 2, charge, fs=18, fill=col, weight=800))
+                a = -math.pi / 2 + 2 * math.pi * k / n + ring * 0.42
+                ex, ey = cx + rr * math.cos(a), cy + rr * math.sin(a)
+                if highlight_outer and ring == len(counts) - 1:
+                    o.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="12.5" fill="none" stroke="{RED}" stroke-width="2"/>')
+                o.append(_electron(ex, ey, 7.5, col))
+        if badge:
+            bx, by = cx + 66, cy - 66
+            o.append(f'<circle cx="{bx}" cy="{by}" r="15" fill="{col}" stroke="#FFFFFF" stroke-width="2"/>')
+            o.append(txt(bx, by + 6, badge, fs=17, fill='#FFFFFF', weight=800))
         return ''.join(o)
-    b.append(shell(150, 150, 66, [2, 8], BLUE, 'Na'))
-    b.append(txt(150, 244, '钠原子 11 个电子', fs=12.5, fill='#5A6E78'))
-    b.append(arrow(228, 150, 322, 150, color=RED, w=2.6))
-    b.append(txt(275, 132, '失去 1 个电子', fs=12, fill=RED, weight=600))
-    b.append(shell(400, 150, 62, [2, 8], BLUE, 'Na', '＋'))
-    b.append(txt(400, 244, '钠离子 Na⁺（阳离子）', fs=12.5, fill=BLUE))
 
-    b.append(shell(650, 150, 66, [2, 8, 7], GREEN, 'Cl'))
-    b.append(txt(650, 244, '氯原子 17 个电子', fs=12.5, fill='#5A6E78'))
-    b.append(arrow(728, 150, 822, 150, color=GREEN, w=2.6))
-    b.append(txt(775, 132, '得到 1 个电子', fs=12, fill=GREEN, weight=600))
-    b.append(shell(900, 150, 62, [2, 8, 8], GREEN, 'Cl', '－'))
-    b.append(txt(900, 244, '氯离子 Cl⁻（阴离子）', fs=12.5, fill=GREEN))
-
-    b.append(box(120, 278, 760, 62, '', color=AMBER, fill='#FFFCF5'))
-    b.append(txt(500, 304, '带相反电荷的 Na⁺ 与 Cl⁻ 相互吸引，按 1∶1 结合成电中性的氯化钠', fs=13.6, fill='#6B5327'))
-    b.append(txt(500, 326, '离子：带电的原子或原子团。原子得电子→阴离子，失电子→阳离子', fs=12.6, fill='#8A7A5E'))
-    b.append(txt(500, 378, '常见：Na⁺、Mg²⁺、Al³⁺、Cl⁻、O²⁻、SO₄²⁻、CO₃²⁻', fs=12.6, fill='#93A5AE'))
+    cy = 128
+    # 钠：2,8,1 → 失最外层 1 个电子 → Na+（2,8）
+    b.append(atom(138, cy, [2, 8, 1], BLUE, 'ion-na', 11, highlight_outer=True))
+    b.append(txt(138, 238, '钠原子 Na', fs=15, fill=INK, weight=700))
+    b.append(txt(138, 262, '质子 11 · 电子 11（2,8,1）', fs=13, fill=MUT))
+    b.append(arrow(238, cy, 300, cy, color=RED, w=2.8))
+    b.append(_electron(269, cy - 26, 7.5, RED))
+    b.append(txt(269, cy - 48, '失去 1 个电子', fs=13.5, fill=RED, weight=700))
+    b.append(atom(398, cy, [2, 8], BLUE, 'ion-na', 11, badge='+'))
+    b.append(_rich(398, 238, [('钠离子 Na', 0, 15), ('+', -7, 13), ('（阳离子）', 0, 15)], fill=BLUE, weight=700))
+    b.append(txt(398, 262, '质子 11 · 电子 10（2,8）', fs=13, fill=MUT))
+    # 氯：2,8,7 → 得 1 个电子 → Cl-（2,8,8）
+    b.append(atom(618, cy, [2, 8, 7], GREEN, 'ion-cl', 17, highlight_outer=True))
+    b.append(txt(618, 238, '氯原子 Cl', fs=15, fill=INK, weight=700))
+    b.append(txt(618, 262, '质子 17 · 电子 17（2,8,7）', fs=13, fill=MUT))
+    b.append(arrow(718, cy, 780, cy, color=GREEN, w=2.8))
+    b.append(_electron(749, cy - 26, 7.5, GREEN))
+    b.append(txt(749, cy - 48, '得到 1 个电子', fs=13.5, fill=GREEN, weight=700))
+    b.append(atom(878, cy, [2, 8, 8], GREEN, 'ion-cl', 17, badge='−'))
+    b.append(_rich(878, 238, [('氯离子 Cl', 0, 15), ('−', -7, 13), ('（阴离子）', 0, 15)], fill=GREEN, weight=700))
+    b.append(txt(878, 262, '质子 17 · 电子 18（2,8,8）', fs=13, fill=MUT))
+    b.append(txt(500, 30, '红圈是最外层电子：钠易失、氯易得，都趋向 8 电子稳定结构', fs=13.5, fill=FAINT))
+    # 底部：氯化钠晶格（Na+/Cl- 交替排列）+ 结论
+    b.append(_card(30, 288, 940, 112, AMBER, '#FFFCF5'))
+    for row in range(2):
+        for k in range(6):
+            gx, gy = 84 + k * 46, 314 + row * 42
+            is_na = (k + row) % 2 == 0
+            b.append(_ball(gx, gy, 19 if is_na else 21, 'ion-na' if is_na else 'ion-cl',
+                           BLUE if is_na else GREEN))
+            b.append(_rich(gx, gy + 5, [('Na' if is_na else 'Cl', 0, 13), ('+' if is_na else '−', -6, 13)], fill='#12303F', weight=700))
+    b.append(_rich(212, 394, [('氯化钠晶体中 Na', 0, 13), ('+', -6, 13), (' 与 Cl', 0, 13), ('−', -6, 13), (' 交替排列（1∶1）', 0, 13)], fill=MUT))
+    b.append(f'<line x1="392" y1="306" x2="392" y2="382" stroke="#EADFC4" stroke-width="1.6"/>')
+    b.append(txt(420, 330, '带相反电荷的离子靠静电作用结合，整块晶体不显电性', fs=14.5, fill='#6B5327', anchor='start', weight=700))
+    b.append(txt(420, 358, '离子＝带电的原子或原子团；失电子→阳离子，得电子→阴离子', fs=13.5, fill=MUT, anchor='start'))
+    b.append(_rich(420, 384, [('常见：Na', 0, 13.5), ('+', -6, 13), ('、Mg', 0, 13.5), ('2+', -6, 13),
+                              ('、Al', 0, 13.5), ('3+', -6, 13), ('、Cl', 0, 13.5), ('−', -6, 13),
+                              ('、O', 0, 13.5), ('2−', -6, 13), ('、SO', 0, 13.5), ('4', 5, 13),
+                              ('2−', -6, 13), ('、CO', 0, 13.5), ('3', 5, 13), ('2−', -6, 13)],
+                   fill=FAINT, anchor='start'))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 2.4 同位素 ----------
 def fig_isotope(w=960, h=390):
-    b = [defs(BLUE, AMBER, RED, TEAL)]
-    data = [('氕 ¹H', 0, '1 个质子，0 个中子', '相对原子质量 1'),
-            ('氘 ²H', 1, '1 个质子，1 个中子', '相对原子质量 2'),
-            ('氚 ³H', 2, '1 个质子，2 个中子', '相对原子质量 3')]
-    for i, (name, n, note, mass) in enumerate(data):
-        cx = 190 + i * 290
-        b.append(f'<rect x="{cx - 116}" y="26" width="232" height="248" rx="16" fill="#FFFFFF" stroke="{BLUE}" stroke-width="1.3"/>')
-        b.append(txt(cx, 56, name, fs=17, fill=BLUE, weight=800))
-        b.append(f'<circle cx="{cx}" cy="132" r="46" fill="#EAF1FA" stroke="{BLUE}" stroke-width="1.4"/>')
-        parts = [('#F3C9C0', RED)] + [('#F6E0A8', AMBER)] * n
-        for k, (fill, st) in enumerate(parts):
-            b.append(f'<circle cx="{cx - 12 + (k % 2) * 24}" cy="{132 - 14 + (k // 2) * 24}" r="11" fill="{fill}" stroke="{st}" stroke-width="1.2"/>')
-        b.append(f'<circle cx="{cx}" cy="132" r="46" fill="none" stroke="{BLUE}" stroke-width="1.4"/>')
-        b.append(f'<circle cx="{cx - 66}" cy="132" r="4.4" fill="{BLUE}"/>')
-        b.append(txt(cx, 208, note, fs=12.5, fill='#5A6E78'))
-        b.append(txt(cx, 234, mass, fs=12.5, fill='#7A8C95'))
-        b.append(txt(cx, 258, '质子数相同 → 同种元素', fs=12, fill=BLUE, weight=600))
-    b.append(box(90, 292, 780, 66, '', color=TEAL, fill='#F4FAFC'))
-    b.append(txt(480, 318, '同位素：质子数相同、中子数不同的原子。它们属于同一种元素，化学性质几乎相同', fs=13.4, fill='#0E6E7E'))
-    b.append(txt(480, 340, '相对原子质量按各同位素的含量取平均值，所以常不是整数', fs=12.4, fill='#5A6E78'))
+    extra = (_ball_grad('iso-p', '#F6C9BC', '#E08A72', '#B23A2C')
+             + _ball_grad('iso-n', '#EDEFF1', '#B9C2C9', '#7E8A92')
+             + _ball_grad('iso-cloud', '#EAF1FA', '#C4D9EE', '#8FB4D8'))
+    b = [_defs([BLUE, AMBER, RED, TEAL, GRAY], extra)]
+    data = [('氕', '¹H', 0, '相对原子质量 ≈ 1', ''),
+            ('氘', '²H', 1, '相对原子质量 ≈ 2', '重氢'),
+            ('氚', '³H', 2, '相对原子质量 ≈ 3', '有放射性')]
+    for i, (name, sym, n, mass, tag) in enumerate(data):
+        cx = 170 + i * 310
+        b.append(_card(cx - 140, 18, 280, 252, BLUE))
+        b.append(txt(cx, 54, f'{name}　{sym}', fs=20, fill=BLUE, weight=800))
+        if tag:
+            b.append(f'<rect x="{cx + 62}" y="34" width="66" height="24" rx="12" fill="#FDF1E4" stroke="{AMBER}"/>')
+            b.append(txt(cx + 95, 51, tag, fs=13, fill=AMBER, weight=700))
+        cy = 146
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="64" fill="url(#iso-cloud)" opacity=".35"/>')
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="64" fill="none" stroke="{BLUE}" stroke-width="1.4" stroke-dasharray="5 5"/>')
+        # 原子核：质子（红，+）与中子（灰）紧密堆积
+        if n == 0:
+            parts = [(0, 0, True)]
+        elif n == 1:
+            parts = [(-16, 0, True), (16, 0, False)]
+        else:
+            parts = [(0, -15, True), (-16, 13, False), (16, 13, False)]
+        for dx, dy, is_p in parts:
+            b.append(_ball(cx + dx, cy + dy, 17, 'iso-p' if is_p else 'iso-n', RED if is_p else GRAY))
+            if is_p:
+                b.append(txt(cx + dx, cy + dy + 5, '+', fs=15, fill='#FFFFFF', weight=800))
+        a = math.radians(-38)
+        b.append(_electron(cx + 64 * math.cos(a), cy + 64 * math.sin(a), 8, BLUE))
+        b.append(txt(cx, 240, f'质子 1 · 中子 {n} · 电子 1', fs=14, fill=INK, weight=600))
+        b.append(txt(cx, 262, mass, fs=13.5, fill=MUT))
+    b.append(_card(30, 288, 900, 84, TEAL, '#F4FAFC'))
+    # 图例
+    lx = 70
+    for grad, stroke, label in [('iso-p', RED, '质子（带正电）'), ('iso-n', GRAY, '中子（不带电）')]:
+        b.append(_ball(lx, 322, 13, grad, stroke))
+        b.append(txt(lx + 22, 327, label, fs=13.5, fill=MUT, anchor='start'))
+        lx += 176
+    b.append(_electron(lx, 322, 8, BLUE))
+    b.append(txt(lx + 20, 327, '电子（带负电）', fs=13.5, fill=MUT, anchor='start'))
+    b.append(txt(480, 358, '同位素：质子数相同、中子数不同的原子，属于同一种元素，化学性质几乎相同；'
+                           '左上标＝质子数＋中子数', fs=13.5, fill='#0E6E7E'))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 2.4 元素分布与周期表 ----------
 def fig_elements(w=1020, h=486):
-    b = [defs(BLUE, GREEN, AMBER, PURPLE)]
-    b.append(txt(228, 34, '地壳中主要元素的含量（质量分数）', fs=15, fill=INK, weight=700))
+    b = [_defs([BLUE, GREEN, AMBER, PURPLE, GRAY],
+               _lin_grad('el-bar', '#5B93C4', '#2A6BA8', vertical=False))]
+    # 左：地壳含量条形图（按含量降序，其余元素合计单列）
+    b.append(_card(14, 14, 428, 458, LINE))
+    b.append(txt(36, 48, '地壳中主要元素的含量（质量分数）', fs=15.5, fill=INK, weight=700, anchor='start'))
     bars = [('氧 O', 48.60, BLUE), ('硅 Si', 26.30, GREEN), ('铝 Al', 7.73, AMBER),
-            ('铁 Fe', 4.75, '#B23A2C'), ('钙 Ca', 3.45, PURPLE), ('其他', 9.17, GRAY)]
-    y = 56
+            ('铁 Fe', 4.75, RED), ('钙 Ca', 3.45, PURPLE)]
+    y = 72
     for name, v, col in bars:
-        b.append(txt(56, y + 16, name, fs=12.8, fill='#4B6472', anchor='start'))
-        wbar = 300 * (v / 50)
-        b.append(f'<rect x="120" y="{y}" width="{wbar:.1f}" height="20" rx="6" fill="{col}" opacity=".82"/>')
-        b.append(txt(126 + wbar, y + 15, f'{v}%', fs=11.8, fill=col, anchor='start', weight=600))
-        y += 30
-    b.append(txt(56, y + 18, '人体中含量前三：氧 65%、碳 18%、氢 10%', fs=12, fill='#7A8C95', anchor='start'))
-
-    # 短式周期表
-    ox, oy, cw, ch = 470, 78, 60, 62
-    head = ['ⅠA', 'ⅡA', 'ⅢA', 'ⅣA', 'ⅤA', 'ⅥA', 'ⅦA', '0']
-    for i, hd in enumerate(head):
-        b.append(txt(ox + i * cw + cw / 2, oy - 12, hd, fs=11.5, fill='#93A5AE', weight=600))
+        b.append(txt(36, y + 20, name, fs=14, fill='#4B6472', anchor='start', weight=600))
+        b.append(f'<rect x="112" y="{y}" width="216" height="24" rx="7" fill="#EEF5F8"/>')
+        bw = 216 * v / 50
+        b.append(f'<rect x="112" y="{y}" width="{bw:.1f}" height="24" rx="7" fill="{col}" opacity=".85"/>')
+        b.append(f'<rect x="116" y="{y + 3}" width="{max(bw - 8, 0):.1f}" height="7" rx="3.5" fill="#FFFFFF" opacity=".35"/>')
+        b.append(txt(120 + bw, y + 18, f'{v:.2f}%', fs=13.5, fill=col, anchor='start', weight=700))
+        y += 42
+    b.append(txt(36, y + 20, '其他合计', fs=14, fill='#4B6472', anchor='start', weight=600))
+    b.append(f'<rect x="112" y="{y}" width="216" height="24" rx="7" fill="#EEF5F8"/>')
+    bw = 216 * 9.17 / 50
+    b.append(f'<rect x="112" y="{y}" width="{bw:.1f}" height="24" rx="7" fill="{GRAY}" opacity=".7" stroke="#7E8A92" stroke-dasharray="4 3"/>')
+    b.append(txt(120 + bw, y + 18, '9.17%', fs=13.5, fill=MUT, anchor='start', weight=700))
+    b.append(txt(36, y + 56, '含量最多的元素是氧，最多的金属是铝', fs=13.5, fill=MUT, anchor='start'))
+    # 人体元素堆积条
+    hy = y + 84
+    b.append(txt(36, hy, '人体中含量前三：氧 65% · 碳 18% · 氢 10%', fs=14, fill=INK, anchor='start', weight=700))
+    segs = [(65, BLUE, '氧 65%'), (18, GREEN, '碳 18%'), (10, AMBER, '氢 10%'), (7, GRAY, '其他')]
+    sx = 36
+    for v, col, label in segs:
+        sw = 384 * v / 100
+        b.append(f'<rect x="{sx:.1f}" y="{hy + 14}" width="{sw - 3:.1f}" height="30" rx="6" fill="{col}" opacity=".85"/>')
+        if sw > 52:
+            b.append(txt(sx + sw / 2, hy + 34, label, fs=13, fill='#FFFFFF', weight=700))
+        sx += sw
+    # 右：短式周期表（前 20 号）
+    b.append(_card(458, 14, 548, 458, LINE))
+    b.append(txt(482, 48, '元素周期表（前 20 号节选）', fs=15.5, fill=INK, weight=700, anchor='start'))
+    # 类型：M 金属 / N 非金属 / S 类金属 / G 稀有气体
+    style = {'M': (BLUE, '#E7F0F9'), 'N': (GREEN, '#E3F2EA'), 'S': (AMBER, '#FCF1DC'), 'G': (PURPLE, '#EFEBF9')}
     rows = [
-        [('H', 1, BLUE, 0), ('', 0, '', 0), ('', 0, '', 0), ('', 0, '', 0), ('', 0, '', 0), ('', 0, '', 0), ('', 0, '', 0), ('He', 2, PURPLE, 0)],
-        [('Li', 3, BLUE, 1), ('Be', 4, AMBER, 1), ('B', 5, GREEN, 1), ('C', 6, GREEN, 1), ('N', 7, GREEN, 1), ('O', 8, GREEN, 1), ('F', 9, GREEN, 1), ('Ne', 10, PURPLE, 1)],
-        [('Na', 11, BLUE, 2), ('Mg', 12, AMBER, 2), ('Al', 13, AMBER, 2), ('Si', 14, GREEN, 2), ('P', 15, GREEN, 2), ('S', 16, GREEN, 2), ('Cl', 17, GREEN, 2), ('Ar', 18, PURPLE, 2)],
-        [('K', 19, BLUE, 3), ('Ca', 20, AMBER, 3), ('', 0, '', 3), ('', 0, '', 3), ('', 0, '', 3), ('', 0, '', 3), ('', 0, '', 3), ('', 0, '', 3)],
+        [('H', 1, 'N'), None, None, None, None, None, None, ('He', 2, 'G')],
+        [('Li', 3, 'M'), ('Be', 4, 'M'), ('B', 5, 'S'), ('C', 6, 'N'), ('N', 7, 'N'), ('O', 8, 'N'), ('F', 9, 'N'), ('Ne', 10, 'G')],
+        [('Na', 11, 'M'), ('Mg', 12, 'M'), ('Al', 13, 'M'), ('Si', 14, 'S'), ('P', 15, 'N'), ('S', 16, 'N'), ('Cl', 17, 'N'), ('Ar', 18, 'G')],
+        [('K', 19, 'M'), ('Ca', 20, 'M'), None, None, None, None, None, None],
     ]
+    ox, oy, cw, ch = 500, 92, 60, 62
+    for i, hd in enumerate(['ⅠA', 'ⅡA', 'ⅢA', 'ⅣA', 'ⅤA', 'ⅥA', 'ⅦA', '0 族']):
+        b.append(txt(ox + i * cw + cw / 2 - 3, oy - 12, hd, fs=13, fill=FAINT, weight=700))
     for r, row in enumerate(rows):
-        for c, (sym, num, col, _) in enumerate(row):
-            x, y2 = ox + c * cw, oy + r * ch
-            if sym:
-                b.append(f'<rect x="{x}" y="{y2}" width="{cw - 6}" height="{ch - 6}" rx="7" fill="#FFFFFF" stroke="{col}" stroke-width="1.3"/>')
-                b.append(txt(x + 24, y2 + 22, sym, fs=15, fill=col, weight=700))
-                b.append(txt(x + 24, y2 + 40, str(num), fs=10, fill='#93A5AE'))
+        b.append(txt(ox - 16, oy + r * ch + 36, str(r + 1), fs=13.5, fill=FAINT, weight=700))
+        for c, cell in enumerate(row):
+            x, yy = ox + c * cw, oy + r * ch
+            if cell:
+                sym, num, kind = cell
+                col, fill = style[kind]
+                b.append(f'<rect x="{x}" y="{yy}" width="{cw - 6}" height="{ch - 6}" rx="8" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+                b.append(txt(x + 9, yy + 18, str(num), fs=13, fill=MUT, anchor='start', weight=600))
+                b.append(txt(x + (cw - 6) / 2, yy + 44, sym, fs=21, fill=col, weight=800))
             else:
-                b.append(f'<rect x="{x}" y="{y2}" width="{cw - 6}" height="{ch - 6}" rx="7" fill="#F4F7F8" stroke="#E6EDF0" stroke-width="1"/>')
-        if r in (1, 2, 3):
-            b.append(txt(ox - 16, oy + r * ch + 34, f'{r + 1}', fs=11.5, fill='#93A5AE', weight=600))
-    b.append(txt(ox - 16, oy + 34, '1', fs=11.5, fill='#93A5AE', weight=600))
-    b.append(txt(ox + 4 * cw, oy + 4 * ch + 16, '按原子序数递增排列，横行是周期（电子层数相同），纵列是族（最外层电子数相同）', fs=11.6, fill='#7A8C95'))
-    b.append(txt(228, 448, '地壳中含量最多的金属是铝，最多的非金属是氧', fs=12, fill='#93A5AE'))
+                b.append(f'<rect x="{x}" y="{yy}" width="{cw - 6}" height="{ch - 6}" rx="8" fill="#F7FAFB" stroke="#E6EDF0" stroke-dasharray="4 4"/>')
+    b.append(txt(ox - 16, oy - 12, '周期', fs=13, fill=FAINT, weight=700))
+    ly = oy + 4 * ch + 26
+    lx = 482
+    for kind, label in [('M', '金属'), ('N', '非金属'), ('S', '类金属'), ('G', '稀有气体')]:
+        col, fill = style[kind]
+        b.append(f'<rect x="{lx}" y="{ly - 14}" width="18" height="18" rx="5" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+        b.append(txt(lx + 26, ly, label, fs=13.5, fill=MUT, anchor='start'))
+        lx += 118
+    b.append(txt(732, ly + 34, '左上角数字是原子序数（＝质子数）；氢是非金属，硼、硅是类金属', fs=13, fill=FAINT))
+    b.append(txt(732, ly + 58, '横行是周期（电子层数相同），纵列是族（最外层电子数相同）', fs=13.5, fill=MUT))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 3.2 热量与热传递 ----------
 def fig_heat(w=1000, h=460):
-    b = [defs(RED, BLUE, AMBER, GREEN)]
-    # 实验装置
-    b.append(f'<path d="M 96 130 L 96 300 Q 96 322 118 322 L 236 322 Q 258 322 258 300 L 258 130" fill="#F4FAFC" stroke="#9FB0B8" stroke-width="2"/>')
-    b.append(f'<path d="M 96 150 L 258 150" stroke="#9FB0B8" stroke-width="1.4"/>')
-    b.append(f'<path d="M 136 196 L 136 300 Q 136 312 148 312 L 208 312 Q 220 312 220 300 L 220 196" fill="#FDF4E4" stroke="#C9A24A" stroke-width="2"/>')
-    b.append(f'<rect x="140" y="220" width="76" height="86" fill="#F7C948" opacity=".55"/>')
-    b.append(f'<rect x="140" y="228" width="76" height="70" fill="#FBE3B8" opacity=".6"/>')
-    b.append(f'<rect x="96" y="252" width="162" height="66" fill="#DCEBF7" opacity=".5"/>')
-    for x, col in [(168, RED), (118, BLUE)]:
-        b.append(f'<line x1="{x}" y1="150" x2="{x}" y2="236" stroke="#8C959C" stroke-width="3"/>')
-        b.append(f'<circle cx="{x}" cy="246" r="9" fill="{col}"/>')
-    b.append(txt(168, 118, '热水', fs=12.5, fill=RED, weight=700))
-    b.append(txt(118, 118, '冷水', fs=12.5, fill=BLUE, weight=700))
-    b.append(txt(177, 348, '小烧杯浮在大烧杯中，每 1 min 记录一次温度', fs=11.6, fill='#7A8C95'))
-
-    # 曲线
-    ox, oy = 420, 300
-    b.append(f'<line x1="{ox}" y1="{oy}" x2="940" y2="{oy}" stroke="#C9D3D8" stroke-width="1.6"/>')
-    b.append(f'<line x1="{ox}" y1="{oy}" x2="{ox}" y2="120" stroke="#C9D3D8" stroke-width="1.6"/>')
-    b.append(txt(ox - 12, 128, '温度/℃', fs=11.5, fill='#93A5AE', anchor='end'))
-    b.append(txt(936, oy + 20, '时间/min', fs=11.5, fill='#93A5AE', anchor='end'))
-    b.append(f'<path d="M {ox + 30} 150 C {ox + 90} 158 {ox + 130} 190 {ox + 190} 216 C {ox + 230} 232 {ox + 260} 238 {ox + 300} 240" fill="none" stroke="{RED}" stroke-width="2.6"/>')
-    b.append(f'<path d="M {ox + 30} 292 C {ox + 90} 286 {ox + 130} 268 {ox + 190} 250 C {ox + 230} 242 {ox + 260} 240 {ox + 300} 240" fill="none" stroke="{BLUE}" stroke-width="2.6"/>')
-    b.append(f'<line x1="{ox + 300}" y1="240" x2="{ox + 470}" y2="240" stroke="#8FA3AD" stroke-width="1.8" stroke-dasharray="6 5"/>')
-    b.append(txt(ox + 372, 232, '热平衡', fs=12, fill='#5A6E78', weight=600))
-    b.append(txt(ox + 92, 142, '热水放热，温度下降', fs=11.8, fill=RED, anchor='start'))
-    b.append(txt(ox + 92, 300, '冷水吸热，温度上升', fs=11.8, fill=BLUE, anchor='start'))
-
-    b.append(box(96, 366, 810, 62, '', color=AMBER, fill='#FFFCF4'))
-    b.append(txt(500, 392, '热量 Q：物体吸收或放出热的多少，单位焦耳（J）、千焦（kJ）', fs=13.6, fill='#6B5327'))
-    b.append(txt(500, 414, '升高相同温度：质量越大吸热越多；同一物体：温度变化越大吸热越多', fs=12.6, fill='#8A7A5E'))
+    extra = (_lin_grad('ht-hot', '#F6C98F', '#E8833B')
+             + _lin_grad('ht-cold', '#CFE7F5', '#7FB7D8'))
+    b = [_defs([RED, BLUE, AMBER, GREEN, GRAY], extra)]
+    # 左：嵌套烧杯实验装置
+    b.append(_card(14, 14, 404, 332, LINE))
+    b.append(txt(36, 46, '热水与冷水的热传递实验', fs=15.5, fill=INK, weight=700, anchor='start'))
+    b.append(_beaker('ht-big', 74, 116, 284, 196, 196, 'ht-cold'))
+    b.append(_beaker('ht-small', 146, 96, 140, 168, 140, 'ht-hot'))
+    b.append(_thermo(216, 62, 196, RED, level=.78))
+    b.append(_thermo(112, 84, 252, BLUE, level=.30))
+    # 热由热水经杯壁传向冷水
+    b.append(arrow(150, 226, 104, 226, color=RED, w=2.8))
+    b.append(arrow(282, 226, 328, 226, color=RED, w=2.8))
+    b.append(txt(232, 84, '温度计', fs=13, fill=MUT, anchor='start'))
+    b.append(_leader(286, 150, 336, 128, RED))
+    b.append(txt(340, 124, '热水', fs=14, fill=RED, anchor='start', weight=700))
+    b.append(txt(340, 146, '放热', fs=13, fill=RED, anchor='start'))
+    b.append(_leader(96, 250, 48, 282, BLUE))
+    b.append(txt(44, 306, '冷水吸热', fs=14, fill=BLUE, anchor='start', weight=700))
+    b.append(txt(216, 334, '小烧杯浸在大烧杯中，每 1 min 记录一次温度', fs=13, fill=FAINT))
+    # 右：温度—时间曲线
+    b.append(_card(434, 14, 552, 332, LINE))
+    b.append(txt(458, 46, '温度随时间的变化', fs=15.5, fill=INK, weight=700, anchor='start'))
+    ox, oy, x2, y2 = 512, 296, 940, 84
+    for t in (20, 40, 60, 80):
+        gy = oy - (t - 10) / 80 * (oy - y2)
+        b.append(f'<line x1="{ox}" y1="{gy:.1f}" x2="{x2}" y2="{gy:.1f}" stroke="#E6EEF2" stroke-width="1.2"/>')
+        b.append(txt(ox - 10, gy + 5, str(t), fs=13, fill=FAINT, anchor='end'))
+    for m in range(0, 11, 2):
+        gx = ox + m / 10 * (x2 - ox)
+        b.append(txt(gx, oy + 24, str(m), fs=13, fill=FAINT))
+    b.append(f'<line x1="{ox}" y1="{oy}" x2="{x2}" y2="{oy}" stroke="#B9C9D2" stroke-width="1.8"/>')
+    b.append(f'<line x1="{ox}" y1="{oy}" x2="{ox}" y2="{y2}" stroke="#B9C9D2" stroke-width="1.8"/>')
+    b.append(txt(ox - 10, y2 - 8, '温度/℃', fs=13, fill=MUT, anchor='end'))
+    b.append(txt(x2, oy + 46, '时间/min', fs=13, fill=MUT, anchor='end'))
+    def pt(minute, temp):
+        return (ox + minute / 10 * (x2 - ox), oy - (temp - 10) / 80 * (oy - y2))
+    hot = [pt(m, 45 + 35 * math.exp(-m / 2.6)) for m in range(11)]
+    cold = [pt(m, 45 - 25 * math.exp(-m / 2.6)) for m in range(11)]
+    for pts, col in [(hot, RED), (cold, BLUE)]:
+        d = 'M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in pts)
+        b.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round"/>')
+        for x, y in pts[::2]:
+            b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#FFFFFF" stroke="{col}" stroke-width="2.2"/>')
+    ey = pt(0, 45)[1]
+    b.append(f'<line x1="{pt(6, 45)[0]:.1f}" y1="{ey:.1f}" x2="{x2}" y2="{ey:.1f}" stroke="{GRAY}" stroke-width="1.6" stroke-dasharray="6 5"/>')
+    b.append(txt(880, ey - 14, '热平衡（温度相同）', fs=13.5, fill=MUT, weight=700))
+    b.append(txt(pt(0, 80)[0] + 8, pt(0, 80)[1] - 12, '热水 80℃ 放热降温', fs=13.5, fill=RED, anchor='start', weight=700))
+    b.append(txt(pt(0, 20)[0] + 8, pt(0, 20)[1] + 24, '冷水 20℃ 吸热升温', fs=13.5, fill=BLUE, anchor='start', weight=700))
+    # 底部结论
+    b.append(_card(14, 360, 972, 86, AMBER, '#FFFCF4'))
+    b.append(txt(500, 394, '热量 Q：物体吸收或放出热的多少，单位焦耳（J）、千焦（kJ）；不能说物体“含有热量”',
+                 fs=14.5, fill='#6B5327', weight=700))
+    b.append(txt(500, 424, '同种物质升高相同温度：质量越大吸热越多；同一物体：温度变化越大，吸（放）热越多',
+                 fs=13.5, fill=MUT))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 3.3 温度对物质性质的影响 ----------
 def fig_temp(w=1000, h=436):
-    b = [defs(AMBER, RED, BLUE, GREEN)]
-    b.append(txt(500, 32, '同一种物质，温度改变时性质也会改变', fs=15, fill=INK, weight=700))
-    panels = [
-        ('溶解性', '温度升高，蔗糖在水中溶解得更快、溶解得更多', '热水中糖块消失得更快', GREEN),
-        ('反应快慢', '温度升高，化学反应通常加快；温度降低则变慢', '夏天食物更容易腐败', RED),
-        ('状态与体积', '温度改变可引起物态变化，也会让物体热胀冷缩', '铁轨之间要留缝隙', BLUE),
-    ]
-    for i, (name, note, ex, col) in enumerate(panels):
-        x = 60 + i * 300
-        b.append(f'<rect x="{x}" y="56" width="270" height="286" rx="16" fill="#FFFFFF" stroke="{col}" stroke-width="1.3"/>')
-        b.append(txt(x + 135, 86, name, fs=16, fill=col, weight=700))
+    extra = (_lin_grad('tp-cold', '#CFE7F5', '#8FC3E2')
+             + _lin_grad('tp-hot', '#F8D9AE', '#EEA15C')
+             + _lin_grad('tp-rail', '#C9D2D8', '#8C959C', vertical=False))
+    b = [_defs([AMBER, RED, BLUE, GREEN, GRAY], extra)]
+    b.append(txt(500, 34, '同一种物质，温度改变时性质也会改变', fs=16, fill=INK, weight=700))
+    panels = [('溶解性', GREEN, ('温度升高，蔗糖溶解得', '更快，溶解得也更多'), '例：热水冲糖水更快'),
+              ('反应快慢', RED, ('温度升高，化学反应', '通常加快；降温则变慢'), '例：冰箱保鲜、夏食易腐'),
+              ('状态与体积', BLUE, ('温度改变可引起物态', '变化，也会热胀冷缩'), '例：铁轨之间留缝隙')]
+    for i, (name, col, note, ex) in enumerate(panels):
+        x = 20 + i * 330
+        b.append(_card(x, 52, 310, 298, col))
+        b.append(txt(x + 155, 86, name, fs=17, fill=col, weight=700))
         if i == 0:
-            b.append(f'<rect x="{x + 28}" y="112" width="88" height="96" rx="8" fill="#EAF6F5" stroke="{TEAL}" stroke-width="1.4"/>')
-            b.append(f'<rect x="{x + 34}" y="150" width="76" height="52" fill="#CFE7F5" opacity=".85"/>')
-            b.append(f'<rect x="{x + 150}" y="112" width="88" height="96" rx="8" fill="#FDF1E4" stroke="{AMBER}" stroke-width="1.4"/>')
-            b.append(f'<rect x="{x + 156}" y="150" width="76" height="52" fill="#F6C98F" opacity=".85"/>')
-            for k in range(3):
-                b.append(f'<circle cx="{x + 56}" cy="{184 + k * 6}" r="5" fill="#FFFFFF" stroke="{BLUE}"/>')
-            for k in range(6):
-                b.append(f'<circle cx="{x + 176 + (k % 3) * 14}" cy="{168 + (k // 3) * 14}" r="3.4" fill="#FFFFFF" stroke="{AMBER}"/>')
-            b.append(txt(x + 72, 224, '冷水', fs=11.5, fill=BLUE))
-            b.append(txt(x + 194, 224, '热水', fs=11.5, fill=AMBER))
+            # 冷/热水两杯：冷水杯底留糖块，热水糖已溶、溶液均匀
+            b.append(_beaker('tp-b1', x + 26, 116, 112, 108, 152, 'tp-cold'))
+            b.append(_beaker('tp-b2', x + 172, 116, 112, 108, 152, 'tp-hot'))
+            for k, (dx, dy) in enumerate([(52, 204), (78, 210), (104, 204)]):
+                b.append(f'<rect x="{x + dx}" y="{dy}" width="20" height="16" rx="3" fill="#FFFFFF" stroke="{BLUE}" stroke-width="1.4"/>')
+            for k in range(9):
+                b.append(f'<circle cx="{x + 192 + (k % 3) * 30}" cy="{168 + (k // 3) * 20}" r="3.6" fill="#FFFFFF" opacity=".85"/>')
+            b.append(_thermo(x + 252, 96, 168, RED, level=.8))
+            b.append(txt(x + 82, 248, '冷水：溶解慢', fs=13.5, fill=BLUE, weight=700))
+            b.append(txt(x + 228, 248, '热水：溶解快', fs=13.5, fill=AMBER, weight=700))
         elif i == 1:
-            b.append(f'<path d="M {x + 40} 210 L {x + 60} 130 L {x + 96} 210" fill="none" stroke="{RED}" stroke-width="2.4"/>')
-            b.append(f'<path d="M {x + 150} 210 L {x + 178} 118 L {x + 214} 210" fill="none" stroke="{AMBER}" stroke-width="2.6"/>')
-            b.append(txt(x + 70, 232, '低温', fs=11.5, fill='#7A8C95'))
-            b.append(txt(x + 186, 232, '高温', fs=11.5, fill='#7A8C95'))
-            b.append(f'<path d="M {x + 108} 168 L {x + 140} 150" stroke="{RED}" stroke-width="2" marker-end="url(#ah-B23A2C)"/>')
+            # 两支试管反应冒泡：低温少泡、高温多泡
+            for j, (tx, ncol, bubbles) in enumerate([(x + 62, BLUE, 3), (x + 196, RED, 11)]):
+                b.append(f'<path d="M {tx} 108 L {tx} 206 Q {tx} 226 {tx + 24} 226 Q {tx + 48} 226 {tx + 48} 206 L {tx + 48} 108" '
+                         f'fill="#F2F9FC" fill-opacity=".6" stroke="#8FA9B5" stroke-width="2"/>')
+                b.append(f'<path d="M {tx + 3} 150 L {tx + 3} 206 Q {tx + 3} 223 {tx + 24} 223 Q {tx + 45} 223 {tx + 45} 206 L {tx + 45} 150 Z" '
+                         f'fill="{ncol}" opacity=".28"/>')
+                b.append(f'<ellipse cx="{tx + 24}" cy="108" rx="24" ry="5" fill="none" stroke="#8FA9B5" stroke-width="2"/>')
+                for k in range(bubbles):
+                    bx = tx + 12 + (k * 17) % 26
+                    by = 212 - (k * 13) % 56
+                    b.append(f'<circle cx="{bx}" cy="{by}" r="{3 + k % 3}" fill="#FFFFFF" opacity=".9" stroke="{ncol}"/>')
+            b.append(txt(x + 86, 248, '低温：反应慢', fs=13.5, fill=BLUE, weight=700))
+            b.append(txt(x + 220, 248, '高温：反应快', fs=13.5, fill=RED, weight=700))
         else:
-            b.append(f'<rect x="{x + 30}" y="176" width="70" height="34" fill="#DCEBF7" stroke="{BLUE}" stroke-width="1.4"/>')
-            b.append(f'<rect x="{x + 120}" y="176" width="70" height="34" fill="#CFE7F5" stroke="{BLUE}" stroke-width="1.4"/>')
-            b.append(f'<path d="M {x + 100} 176 L {x + 100} 210" stroke="{BLUE}" stroke-width="2" stroke-dasharray="4 4"/>')
-            b.append(f'<path d="M {x + 30} 160 q 35 -26 70 0" fill="none" stroke="{GRAY}" stroke-width="1.4" stroke-dasharray="3 3"/>')
-            b.append(txt(x + 65, 150, '受热伸长', fs=10.8, fill='#7A8C95'))
-            b.append(f'<path d="M {x + 190} 166 L {x + 210} 166" stroke="{RED}" stroke-width="2"/>')
-        b.append(f'<text x="{x + 24}" y="272" font-size="12" fill="#4B6472">{note[0:16]}</text>')
-        b.append(f'<text x="{x + 24}" y="292" font-size="12" fill="#4B6472">{note[16:32]}</text>')
-        b.append(f'<text x="{x + 24}" y="312" font-size="12" fill="#4B6472">{note[32:48]}</text>')
-        b.append(txt(x + 135, 332, '例：' + ex, fs=11.4, fill=col))
-    b.append(box(90, 364, 820, 54, '', color=GREEN, fill='#F7FCF8'))
-    b.append(txt(500, 388, '性质是“在变化中表现出来”的能力；温度变了，溶解性、反应快慢、状态都可能变', fs=13, fill='#2C8355'))
-    b.append(txt(500, 408, '所以描述性质要说明条件，实验也要控制温度相同', fs=12.2, fill='#5A6E78'))
+            # 冰→水→水蒸气 + 铁轨热胀（轨枕、轨头、缝隙变小）
+            b.append(f'<path d="M {x + 30} 132 l 14 -14 h 34 l -14 14 Z" fill="#EAF4FA" stroke="{BLUE}" stroke-width="1.6"/>'
+                     f'<rect x="{x + 30}" y="132" width="34" height="34" fill="#CFE7F5" stroke="{BLUE}" stroke-width="1.6"/>'
+                     f'<path d="M {x + 64} 132 l 14 -14 v 34 l -14 14 Z" fill="#A9CFE8" stroke="{BLUE}" stroke-width="1.6"/>')
+            b.append(txt(x + 58, 186, '冰', fs=14, fill=BLUE, weight=700))
+            b.append(arrow(x + 96, 146, x + 122, 146, color=RED, w=2.4))
+            b.append(f'<path d="M {x + 150} 118 q 20 26 20 40 a 20 18 0 1 1 -40 0 q 0 -14 20 -40 Z" fill="url(#tp-cold)" stroke="{BLUE}" stroke-width="1.6"/>')
+            b.append(txt(x + 150, 186, '水', fs=14, fill=BLUE, weight=700))
+            b.append(arrow(x + 182, 146, x + 208, 146, color=RED, w=2.4))
+            for k in range(3):
+                sx = x + 228 + k * 22
+                b.append(f'<path d="M {sx} 168 q -8 -14 0 -26 q 8 -12 0 -24" fill="none" stroke="{GRAY}" stroke-width="2.4" stroke-linecap="round"/>')
+            b.append(txt(x + 250, 186, '水蒸气', fs=14, fill=MUT, weight=700))
+            for k in range(5):
+                b.append(f'<rect x="{x + 30 + k * 56}" y="222" width="34" height="10" rx="3" fill="#A98A68"/>')
+            b.append(f'<rect x="{x + 24}" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/>')
+            b.append(f'<rect x="{x + 150}" y="206" width="118" height="13" rx="4" fill="url(#tp-rail)" stroke="#6E787F"/>')
+            b.append(arrow(x + 128, 196, x + 142, 196, color=RED, w=2.4))
+            b.append(arrow(x + 164, 196, x + 150, 196, color=RED, w=2.4))
+            b.append(txt(x + 146, 248, '受热伸长，轨缝变小', fs=13.5, fill=RED, weight=700))
+        b.append(txt(x + 155, 282, note[0], fs=14, fill='#3A5563'))
+        b.append(txt(x + 155, 304, note[1], fs=14, fill='#3A5563'))
+        b.append(txt(x + 155, 332, ex, fs=13.5, fill=col, weight=600))
+    b.append(_card(90, 364, 820, 58, GREEN, '#F7FCF8'))
+    b.append(txt(500, 390, '描述性质要说明温度条件；探究时也要控制温度相同（控制变量）', fs=14, fill='#2C8355', weight=700))
+    b.append(txt(500, 412, '温度变了，溶解性、反应快慢、状态与体积都可能改变', fs=13, fill=MUT))
     return svg(w, h, ''.join(b))
 
 
 # ---------- 3.1 测量密度 ----------
 def fig_density(w=1000, h=470):
-    b = [defs(BLUE, AMBER, GREEN, TEAL)]
-    frame = "#E3EBF0"
-    # ① 天平
-    b.append(f'<rect x="24" y="56" width="296" height="296" rx="12" fill="#FDFEFF" stroke="{frame}"/>')
-    b.append(txt(52, 84, '① 用天平测质量 m', fs=13.4, fill=BLUE, weight=700, anchor='start'))
-    b.append(f'<rect x="66" y="300" width="212" height="12" rx="4" fill="#C9CBCE" stroke="#9AA0A6"/>')
-    b.append(f'<rect x="163" y="176" width="18" height="126" rx="3" fill="#D7DCE1" stroke="#9AA0A6"/>')
-    b.append(f'<line x1="70" y1="172" x2="274" y2="172" stroke="#9AA0A6" stroke-width="6" stroke-linecap="round"/>')
-    b.append(f'<line x1="172" y1="176" x2="172" y2="246" stroke="#2A6BA8" stroke-width="3"/>')
-    b.append(f'<path d="M 172 246 l -7 12 l 14 0 Z" fill="#2A6BA8"/>')
-    b.append(f'<path d="M 136 262 A 38 38 0 0 0 208 262" fill="none" stroke="#B8C4CC" stroke-width="1.6"/>')
-    b.append(f'<line x1="172" y1="252" x2="172" y2="262" stroke="#5A6E78" stroke-width="1.6"/>')
-    # 托盘
-    for px in (92, 252):
-        b.append(f'<line x1="{px}" y1="172" x2="{px}" y2="196" stroke="#9AA0A6" stroke-width="1.8"/>')
-        b.append(f'<path d="M {px - 34} 196 h 68 q -8 22 -34 22 q -26 0 -34 -22 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.4"/>')
-    # 左盘石块，右盘砝码
-    b.append(f'<path d="M 74 196 q 10 -16 26 -10 q 16 6 12 20 q -4 12 -22 10 q -18 -2 -16 -20 Z" fill="#BFC6CD" stroke="#8C959C" stroke-width="1.4"/>')
-    for k, cw in enumerate([16, 12, 8]):
-        b.append(f'<rect x="{236 + k * 12}" y="{196 - cw}" width="{cw}" height="{cw}" rx="2" fill="#D9B45C" stroke="#A9793F" stroke-width="1.1"/>')
-    b.append(txt(172, 330, '左盘放石块，右盘加砝码并移游码', fs=11.4, fill='#7A8C95'))
+    extra = (_lin_grad('dn-water', '#CFE7F5', '#8FC3E2')
+             + _ball_grad('dn-stone', '#D5DBE0', '#A7B0B8', '#75818A')
+             + _lin_grad('dn-brass', '#EFD28A', '#C79A3B'))
+    b = [_defs([BLUE, AMBER, GREEN, TEAL, GRAY], extra)]
 
-    # ② 量筒
-    b.append(f'<rect x="342" y="56" width="300" height="296" rx="12" fill="#FDFEFF" stroke="{frame}"/>')
-    b.append(txt(370, 84, '② 用量筒测体积 V', fs=13.4, fill=AMBER, weight=700, anchor='start'))
-    b.append(f'<path d="M 424 106 L 424 288 Q 424 306 442 306 L 494 306 Q 512 306 512 288 L 512 106" fill="#F7FBFD" stroke="#9FB0B8" stroke-width="2"/>')
-    b.append(f'<path d="M 424 176 h 88 v 112 q 0 18 -18 18 h -52 q -18 0 -18 -18 Z" fill="#CFE7F5" opacity=".85"/>')
-    b.append(f'<line x1="424" y1="200" x2="512" y2="200" stroke="{BLUE}" stroke-width="1.6" stroke-dasharray="6 4"/>')
-    b.append(f'<line x1="424" y1="176" x2="512" y2="176" stroke="#2A6BA8" stroke-width="2"/>')
-    b.append(txt(524, 202, 'V₁', fs=13, fill=BLUE, weight=700, anchor='start'))
-    b.append(txt(524, 178, 'V₂', fs=13, fill="#2A6BA8", weight=700, anchor='start'))
-    for k in range(6):
-        y = 120 + k * 30
-        b.append(f'<line x1="424" y1="{y}" x2="440" y2="{y}" stroke="#9FB0B8" stroke-width="1.2"/>')
-    b.append(f'<path d="M 452 262 q 14 -16 32 -8 q 18 8 14 24 q -4 16 -26 14 q -22 -2 -20 -30 Z" fill="#C6CBD1" stroke="#8C959C" stroke-width="1.6"/>')
-    b.append(f'<path d="M 440 176 q -8 10 0 18" stroke="{AMBER}" stroke-width="2.4" fill="none"/>')
-    b.append(txt(492, 330, '先读 V₁，放入石块后读 V₂，V = V₂ − V₁', fs=11.4, fill='#7A8C95'))
+    def stone(cx, cy, s=1.0):
+        pts = [(-30, 14), (-26, -6), (-12, -18), (6, -22), (24, -12), (30, 4), (22, 15), (-8, 17)]
+        d = 'M ' + ' L '.join(f'{cx + dx * s:.0f} {cy + dy * s:.0f}' for dx, dy in pts) + ' Z'
+        return (f'<path d="{d}" fill="url(#dn-stone)" stroke="#6E787F" stroke-width="1.6" stroke-linejoin="round"/>'
+                f'<path d="M {cx - 18 * s:.0f} {cy - 6 * s:.0f} L {cx - 2 * s:.0f} {cy - 14 * s:.0f} L {cx + 12 * s:.0f} {cy - 4 * s:.0f}" '
+                f'fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity=".45"/>'
+                f'<circle cx="{cx + 10 * s:.0f}" cy="{cy + 6 * s:.0f}" r="{3 * s:.0f}" fill="#6E787F" opacity=".5"/>'
+                f'<circle cx="{cx - 12 * s:.0f}" cy="{cy + 8 * s:.0f}" r="{2.4 * s:.0f}" fill="#6E787F" opacity=".5"/>')
 
-    # ③ 公式与计算
-    b.append(f'<rect x="660" y="56" width="316" height="296" rx="12" fill="#F7FBFC" stroke="{TEAL}"/>')
-    b.append(txt(818, 96, '③ 代入公式算密度', fs=13.4, fill=TEAL, weight=700))
-    b.append(txt(818, 152, 'ρ = m / V', fs=34, fill=TEAL, weight=700))
-    b.append(txt(818, 186, '单位：kg/m³ 或 g/cm³', fs=12, fill='#5A6E78'))
-    b.append(txt(818, 208, '1 g/cm³ = 1×10³ kg/m³', fs=12, fill='#5A6E78'))
-    b.append(f'<line x1="694" y1="226" x2="942" y2="226" stroke="#CFE0E4" stroke-width="1.2"/>')
-    b.append(txt(818, 252, '例：m = 54 g，V = 20 cm³', fs=12, fill='#5A6E78'))
-    b.append(txt(818, 280, 'ρ = 54 ÷ 20 = 2.7 g/cm³', fs=13.2, fill=TEAL, weight=700))
-    b.append(txt(818, 304, '对照密度表：可能是铝', fs=11.6, fill='#7A8C95'))
-    b.append(f'<rect x="694" y="318" width="248" height="24" rx="6" fill="#E9F4F6"/>')
-    b.append(txt(818, 335, '密度是物质的特性，可用来鉴别物质', fs=11.2, fill="#0E6E7E"))
-    b.append(txt(490, 396, '步骤：天平测质量 → 量筒放适量水读 V₁ → 放入石块读 V₂ → V = V₂ − V₁ → 算 ρ', fs=13, fill='#5A6E78'))
-    b.append(txt(490, 424, '顺序：先测质量再测体积（石块沾水后质量偏大）；测液体密度则先测总质量', fs=12.2, fill='#93A5AE'))
+    # ① 托盘天平（底座、立柱、横梁、吊盘、指针标尺、游码、平衡螺母）
+    b.append(_card(14, 52, 316, 306, LINE))
+    b.append(txt(36, 86, '① 用天平测质量 m', fs=15, fill=BLUE, weight=700, anchor='start'))
+    b.append(f'<rect x="52" y="318" width="240" height="14" rx="5" fill="#C9CBCE" stroke="#9AA0A6"/>')
+    b.append(f'<rect x="66" y="332" width="26" height="8" rx="3" fill="#9AA0A6"/>')
+    b.append(f'<rect x="252" y="332" width="26" height="8" rx="3" fill="#9AA0A6"/>')
+    b.append(f'<path d="M 160 318 L 172 168 L 184 318 Z" fill="#D7DCE1" stroke="#9AA0A6"/>')
+    b.append(f'<line x1="56" y1="164" x2="288" y2="164" stroke="#8C959C" stroke-width="7" stroke-linecap="round"/>')
+    for k in range(9):  # 横梁刻度（游码移动范围）
+        gx = 196 + k * 9
+        b.append(f'<line x1="{gx}" y1="158" x2="{gx}" y2="170" stroke="#FFFFFF" stroke-width="1.4"/>')
+    b.append(f'<rect x="222" y="152" width="16" height="24" rx="4" fill="{BLUE}"/>')
+    b.append(txt(230, 142, '游码', fs=13, fill=BLUE, weight=700))
+    for ex in (52, 292):  # 平衡螺母
+        b.append(f'<circle cx="{ex}" cy="164" r="9" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.4"/>')
+    b.append(f'<rect x="140" y="258" width="64" height="30" rx="6" fill="#FFFFFF" stroke="#B8C4CC" stroke-width="1.4"/>')
+    for k in range(5):
+        tx = 148 + k * 12
+        b.append(f'<line x1="{tx}" y1="264" x2="{tx}" y2="{276 if k == 2 else 272}" stroke="{"#B23A2C" if k == 2 else "#8FA3AD"}" stroke-width="1.8"/>')
+    b.append(f'<line x1="172" y1="168" x2="172" y2="262" stroke="{BLUE}" stroke-width="3"/>')
+    b.append(f'<path d="M 172 270 l -6 -11 l 12 0 Z" fill="{BLUE}"/>')
+    b.append(txt(172, 306, '指针指中央刻度线', fs=13, fill=MUT))
+    for px in (84, 260):  # 吊盘：三根吊线 + 盘
+        b.append(f'<line x1="{px}" y1="164" x2="{px - 36}" y2="216" stroke="#9AA0A6" stroke-width="1.6"/>')
+        b.append(f'<line x1="{px}" y1="164" x2="{px + 36}" y2="216" stroke="#9AA0A6" stroke-width="1.6"/>')
+        b.append(f'<path d="M {px - 40} 216 h 80 q -8 24 -40 24 q -32 0 -40 -24 Z" fill="#E4E8EC" stroke="#9AA0A6" stroke-width="1.6"/>')
+    b.append(stone(84, 202, 0.92))
+    b.append(txt(84, 262, '左物：石块', fs=13, fill=MUT, weight=600))
+    for k, (ww, hh, lab) in enumerate([(30, 30, '50'), (24, 24, '20'), (18, 18, '10')]):
+        wx = 232 + k * 27
+        b.append(f'<rect x="{wx}" y="{216 - hh}" width="{ww - 4}" height="{hh}" rx="3" fill="url(#dn-brass)" stroke="#A9793F" stroke-width="1.2"/>')
+        b.append(f'<circle cx="{wx + (ww - 4) / 2:.0f}" cy="{212 - hh}" r="4.5" fill="url(#dn-brass)" stroke="#A9793F"/>')
+        b.append(txt(wx + (ww - 4) / 2, 216 - hh / 2 + 5, lab, fs=13, fill='#6B5327', weight=700))
+    b.append(txt(260, 262, '右码：砝码（g）', fs=13, fill=MUT, weight=600))
+
+    # ② 量筒排水法（刻度、凹液面、细线系石块浸没）
+    b.append(_card(346, 52, 300, 306, LINE))
+    b.append(txt(368, 86, '② 用量筒测体积 V', fs=15, fill=AMBER, weight=700, anchor='start'))
+    gx, gw, gy, gh = 442, 104, 122, 200
+    b.append(f'<path d="M {gx} {gy} L {gx} {gy + gh - 14} Q {gx} {gy + gh} {gx + 16} {gy + gh} '
+             f'L {gx + gw - 16} {gy + gh} Q {gx + gw} {gy + gh} {gx + gw} {gy + gh - 14} L {gx + gw} {gy}" '
+             f'fill="#F2F9FC" fill-opacity=".55" stroke="#8FA9B5" stroke-width="2.2"/>')
+    b.append(f'<path d="M {gx + 3} 176 L {gx + 3} {gy + gh - 14} Q {gx + 3} {gy + gh - 3} {gx + 16} {gy + gh - 3} '
+             f'L {gx + gw - 16} {gy + gh - 3} Q {gx + gw - 3} {gy + gh - 3} {gx + gw - 3} {gy + gh - 14} L {gx + gw - 3} 176 Z" '
+             f'fill="url(#dn-water)" opacity=".85"/>')
+    b.append(f'<path d="M {gx + 3} 176 Q {gx + gw / 2} 186 {gx + gw - 3} 176" fill="none" stroke="{BLUE}" stroke-width="2.4"/>')
+    b.append(f'<line x1="{gx - 34}" y1="228" x2="{gx + gw + 6}" y2="228" stroke="{BLUE}" stroke-width="1.6" stroke-dasharray="6 4"/>')
+    b.append(f'<text x="{gx - 40}" y="233" text-anchor="end" font-size="15" font-weight="700" fill="{BLUE}">V<tspan dy="4" font-size="13">1</tspan></text>')
+    b.append(_leader(gx + gw - 4, 180, gx + gw + 34, 158, BLUE))
+    b.append(f'<text x="{gx + gw + 38}" y="154" font-size="15" font-weight="800" fill="{BLUE}">V<tspan dy="4" font-size="13">2</tspan><tspan dy="-4"> = 70</tspan></text>')
+    b.append(txt(gx + gw + 38, 178, '放入石块后', fs=13, fill=MUT, anchor='start'))
+    b.append(txt(gx - 40, 208, '原水面', fs=13, fill=MUT, anchor='end'))
+    b.append(txt(gx - 40, 252, '50 mL', fs=13, fill=BLUE, anchor='end', weight=600))
+    for k, val in enumerate([80, 60, 40, 20]):
+        ty = 150 + k * 52
+        b.append(f'<line x1="{gx}" y1="{ty}" x2="{gx + 20}" y2="{ty}" stroke="#7E97A3" stroke-width="1.8"/>')
+        b.append(txt(gx + 26, ty + 5, str(val), fs=13, fill=MUT, anchor='start'))
+        for j in range(1, 5):
+            b.append(f'<line x1="{gx}" y1="{ty + j * 10.4:.1f}" x2="{gx + 11}" y2="{ty + j * 10.4:.1f}" stroke="#A9BEC8" stroke-width="1.2"/>')
+    b.append(f'<line x1="{gx + 72}" y1="{gy - 6}" x2="{gx + 66}" y2="262" stroke="#8A6D3B" stroke-width="1.8" stroke-dasharray="5 3"/>')
+    b.append(stone(gx + 62, 288, 0.95))
+    b.append(_rich(496, 348, [('石块浸没，V = V', 0, 13.5), ('2', 4, 13), (' − V', 0, 13.5),
+                              ('1', 4, 13), (' = 20 cm', 0, 13.5), ('3', -6, 13)], fill=MUT))
+    b.append(txt(496, 112, '读数时视线与凹液面最低处相平', fs=13, fill=FAINT))
+
+    # ③ 公式与例算
+    b.append(_card(662, 52, 324, 306, TEAL, '#F7FBFC'))
+    b.append(txt(824, 92, '③ 代入公式算密度', fs=15, fill=TEAL, weight=700))
+    b.append(f'<text x="824" y="162" text-anchor="middle" font-size="42" font-weight="800" fill="{TEAL}">ρ = m / V</text>')
+    b.append(txt(824, 196, '单位：kg/m³ 或 g/cm³', fs=14, fill=MUT))
+    b.append(txt(824, 220, '1 g/cm³ = 1×10³ kg/m³', fs=14, fill=MUT))
+    b.append(f'<line x1="696" y1="238" x2="952" y2="238" stroke="#CFE0E4" stroke-width="1.4"/>')
+    b.append(txt(824, 268, '例：m = 54 g，V = 20 cm³', fs=14.5, fill='#3A5563'))
+    b.append(txt(824, 298, 'ρ = 54 ÷ 20 = 2.7 g/cm³', fs=16, fill=TEAL, weight=800))
+    b.append(f'<rect x="712" y="312" width="224" height="32" rx="9" fill="#E9F4F6"/>')
+    b.append(txt(824, 333, '对照密度表：可能是铝', fs=13.5, fill='#0E6E7E', weight=600))
+    # 底部步骤条
+    steps = ['天平测质量 m', '量筒读 V1', '浸没石块读 V2', 'V = V2 − V1', '算 ρ = m/V']
+    sx = 14
+    for i, s in enumerate(steps):
+        sw = 182
+        b.append(f'<rect x="{sx}" y="378" width="{sw}" height="40" rx="12" fill="#F4FAFC" stroke="{LINE}"/>')
+        b.append(f'<circle cx="{sx + 24}" cy="398" r="12" fill="{TEAL}"/>')
+        b.append(txt(sx + 24, 403, str(i + 1), fs=13.5, fill='#FFFFFF', weight=800))
+        b.append(txt(sx + 44, 403, s, fs=13.5, fill='#3A5563', anchor='start', weight=600))
+        if i < len(steps) - 1:
+            b.append(arrow(sx + sw + 3, 398, sx + sw + 15, 398, color=TEAL, w=2.4))
+        sx += sw + 18
+    b.append(txt(500, 450, '先测质量再测体积：石块沾水后质量偏大，算出的密度会偏大', fs=13.5, fill=FAINT))
     return svg(w, h, ''.join(b))

@@ -23,54 +23,122 @@ B3D = read(os.path.join(TPL, 'b3d.js'))
 
 
 # ---------------- 图形构件 ----------------
+# 统一风格：figbase 色板、白卡片+柔和投影、字号 ≥13、原创 SVG。
+# 每个图形的渐变/标记 id 带图形前缀，避免同一页面多图时 id 冲突。
+INK = '#22323B'
+MUT = '#4B6472'
+FAINT = '#7A8C95'
+LINE = '#DCE8EE'
+
+
+def _esc(t):
+    return str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def _fit_fs(text, max_w, fs):
+    """按中文字宽≈字号估算，超宽时缩小字号（下限 13）。"""
+    est = sum(fs if ord(c) > 0x2E7F else fs * 0.58 for c in str(text))
+    if est <= max_w:
+        return fs
+    return max(13, round(fs * max_w / est, 1))
+
+
+def _wrap(text, max_w, fs):
+    """按估算字宽折行（中英文混排）。"""
+    lines, cur, cur_w = [], '', 0.0
+    for c in str(text):
+        cw = fs if ord(c) > 0x2E7F else fs * 0.58
+        if cur and cur_w + cw > max_w:
+            lines.append(cur)
+            cur, cur_w = c, cw
+        else:
+            cur += c
+            cur_w += cw
+    if cur:
+        lines.append(cur)
+    return lines or ['']
+
+
+def _card(x, y, w, h, col=LINE, fill='#FFFFFF', r=16):
+    return (f'<rect x="{x:.1f}" y="{y + 4:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="#122A36" opacity=".06"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}" stroke="{col}" stroke-width="1.4"/>')
+
+
+def _marker(uid, col):
+    return (f'<defs><marker id="{uid}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" '
+            f'markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{col}"/></marker></defs>')
+
+
+def _ball_grad(uid, light, mid, dark):
+    return (f'<radialGradient id="{uid}" cx="35%" cy="30%" r="80%">'
+            f'<stop offset="0%" stop-color="{light}"/><stop offset="55%" stop-color="{mid}"/>'
+            f'<stop offset="100%" stop-color="{dark}"/></radialGradient>')
+
+
+def _electron(cx, cy, r=9, col=BLUE):
+    return (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{col}" stroke="#FFFFFF" stroke-width="1.5"/>'
+            f'<text x="{cx:.1f}" y="{cy + 4.5:.1f}" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">−</text>')
+
+
 def fig_flow(steps, w=980, h=300, note=''):
-    """横向流程条，steps=[(主文, 副文)]"""
+    """横向流程条，steps=[(主文, 副文)]，副文可用 | 分行。"""
     n = len(steps)
-    gap = 26
+    gap = 34
     cw = (w - 40 - gap * (n - 1)) / n
-    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">']
-    out.append('<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">'
-               f'<path d="M0 0 L8 4 L0 8 z" fill="{TEAL2}"/></marker></defs>')
-    y = h / 2 - 58
+    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', _marker('flow-ar', TEAL2)]
+    ch = 132
+    y = (h - ch) / 2 - (16 if note else 0)
     for i, (main, sub) in enumerate(steps):
         x = 20 + i * (cw + gap)
-        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="116" rx="16" fill="#FFFFFF" stroke="#D6E6EC"/>')
-        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="6" height="116" rx="3" fill="{TEAL2}" opacity="{0.35 + 0.13 * i:.2f}"/>')
-        out.append(f'<text x="{x + cw / 2:.1f}" y="{y + 50:.1f}" text-anchor="middle" font-size="27" font-weight="700" fill="#122A36">{main}</text>')
-        for k, line in enumerate(sub.split('|')):
-            out.append(f'<text x="{x + cw / 2:.1f}" y="{y + 84 + k * 22:.1f}" text-anchor="middle" font-size="15" fill="#4B6472">{line}</text>')
+        out.append(_card(x, y, cw, ch))
+        out.append(f'<rect x="{x + 3:.1f}" y="{y + 10:.1f}" width="6" height="{ch - 20}" rx="3" fill="{TEAL2}" opacity="{0.4 + 0.12 * i:.2f}"/>')
+        out.append(f'<circle cx="{x + 30:.1f}" cy="{y + 30:.1f}" r="14" fill="{TEAL}"/>')
+        out.append(f'<text x="{x + 30:.1f}" y="{y + 35:.1f}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">{i + 1}</text>')
+        fs = _fit_fs(main, cw - 36, 25)
+        out.append(f'<text x="{x + cw / 2 + 8:.1f}" y="{y + 62:.1f}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{INK}">{_esc(main)}</text>')
+        lines = []
+        for part in str(sub).split('|'):
+            lines += _wrap(part, cw - 32, 15)
+        for k, line in enumerate(lines[:2]):
+            out.append(f'<text x="{x + cw / 2 + 4:.1f}" y="{y + 92 + k * 23:.1f}" text-anchor="middle" font-size="15" fill="{MUT}">{_esc(line)}</text>')
         if i < n - 1:
-            x1, x2 = x + cw + 4, x + cw + gap - 6
-            out.append(f'<line x1="{x1:.1f}" y1="{y + 58:.1f}" x2="{x2:.1f}" y2="{y + 58:.1f}" stroke="{TEAL2}" stroke-width="2.2" marker-end="url(#ar)"/>')
+            out.append(f'<line x1="{x + cw + 5:.1f}" y1="{y + ch / 2:.1f}" x2="{x + cw + gap - 6:.1f}" y2="{y + ch / 2:.1f}" '
+                       f'stroke="{TEAL2}" stroke-width="2.8" marker-end="url(#flow-ar)"/>')
     if note:
-        out.append(f'<text x="{w / 2}" y="{h - 28}" text-anchor="middle" font-size="16" fill="#8397A1">{note}</text>')
+        out.append(f'<text x="{w / 2}" y="{h - 26}" text-anchor="middle" font-size="{_fit_fs(note, w - 60, 16)}" fill="{FAINT}">{_esc(note)}</text>')
     out.append('</svg>')
     return ''.join(out)
 
 
 def fig_cycle(nodes, w=760, h=560, cx=380, cy=272, r=185, note=''):
-    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">']
-    out.append('<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto">'
-               f'<path d="M0 0 L8 4 L0 8 z" fill="{TEAL2}"/></marker></defs>')
     import math
+    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', _marker('cycle-ar', TEAL2)]
     n = len(nodes)
-    pts = []
+    # 先画环形箭头（在节点卡片之下），再画节点，避免箭头压字
+    for i in range(n):
+        a0 = -math.pi / 2 + 2 * math.pi * (i + 0.16) / n
+        a1 = -math.pi / 2 + 2 * math.pi * (i + 0.80) / n
+        rr = r - 6
+        x0, y0 = cx + rr * math.cos(a0), cy + rr * math.sin(a0)
+        x1, y1 = cx + rr * math.cos(a1), cy + rr * math.sin(a1)
+        out.append(f'<path d="M{x0:.1f} {y0:.1f} A{rr} {rr} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" '
+                   f'stroke="{TEAL2}" stroke-width="3" opacity=".8" marker-end="url(#cycle-ar)"/>')
     for i, (main, sub) in enumerate(nodes):
         a = -math.pi / 2 + 2 * math.pi * i / n
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
-        pts.append((x, y))
-        bw, bh = 156, 84
-        out.append(f'<rect x="{x - bw / 2:.1f}" y="{y - bh / 2:.1f}" width="{bw}" height="{bh}" rx="14" fill="#FFFFFF" stroke="#CFE2E8" stroke-width="1.4"/>')
-        out.append(f'<text x="{x:.1f}" y="{y - 6:.1f}" text-anchor="middle" font-size="23" font-weight="700" fill="#122A36">{main}</text>')
-        out.append(f'<text x="{x:.1f}" y="{y + 22:.1f}" text-anchor="middle" font-size="15" fill="#4B6472">{sub}</text>')
-    for i in range(n):
-        a0 = -math.pi / 2 + 2 * math.pi * (i + 0.12) / n
-        a1 = -math.pi / 2 + 2 * math.pi * (i + 0.88) / n
-        x0, y0 = cx + (r - 52) * math.cos(a0), cy + (r - 52) * math.sin(a0)
-        x1, y1 = cx + (r - 52) * math.cos(a1), cy + (r - 52) * math.sin(a1)
-        out.append(f'<path d="M{x0:.1f} {y0:.1f} A{r - 52} {r - 52} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{TEAL2}" stroke-width="2.6" opacity=".85" marker-end="url(#ar2)"/>')
+        bw, bh = 168, 88
+        out.append(_card(x - bw / 2, y - bh / 2, bw, bh, '#CFE2E8'))
+        out.append(f'<circle cx="{x - bw / 2 + 22:.1f}" cy="{y - bh / 2 + 22:.1f}" r="12" fill="{TEAL}"/>')
+        out.append(f'<text x="{x - bw / 2 + 22:.1f}" y="{y - bh / 2 + 27:.1f}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{i + 1}</text>')
+        out.append(f'<text x="{x:.1f}" y="{y - 4:.1f}" text-anchor="middle" font-size="{_fit_fs(main, bw - 24, 23)}" font-weight="700" fill="{INK}">{_esc(main)}</text>')
+        lines = _wrap(sub, bw - 24, 14.5)
+        for k, line in enumerate(lines[:2]):
+            out.append(f'<text x="{x:.1f}" y="{y + 24 + k * 20:.1f}" text-anchor="middle" font-size="14.5" fill="{MUT}">{_esc(line)}</text>')
     if note:
-        out.append(f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" font-size="17" fill="{TEAL}">{note}</text>')
+        lines = _wrap(note, 240, 16)
+        for k, line in enumerate(lines[:3]):
+            out.append(f'<text x="{cx}" y="{cy + 6 + (k - (len(lines[:3]) - 1) / 2) * 24:.1f}" text-anchor="middle" '
+                       f'font-size="16" font-weight="600" fill="{TEAL}">{_esc(line)}</text>')
     out.append('</svg>')
     return ''.join(out)
 
@@ -83,14 +151,20 @@ def fig_compare(cols, w=980, h=560):
     out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">']
     for i, (title, color, items) in enumerate(cols):
         x = 10 + i * (cw + gap)
-        out.append(f'<rect x="{x:.1f}" y="10" width="{cw:.1f}" height="{h - 40}" rx="18" fill="#FFFFFF" stroke="#DCE8EE"/>')
-        out.append(f'<path d="M{x + 18:.1f} 10 h{cw - 36:.1f} a18 18 0 0 1 18 18 v34 h-{cw:.1f} v-34 a18 18 0 0 1 18 -18 z" fill="{color}" opacity=".10"/>')
-        out.append(f'<text x="{x + cw / 2:.1f}" y="52" text-anchor="middle" font-size="24" font-weight="700" fill="{color}">{title}</text>')
-        step = (h - 150) / max(1, len(items))
-        for k, it in enumerate(items):
-            ty = 96 + k * step
-            out.append(f'<circle cx="{x + 26:.1f}" cy="{ty - 6}" r="4" fill="{color}"/>')
-            out.append(f'<text x="{x + 40:.1f}" y="{ty}" font-size="16.5" fill="#1F3A46">{it}</text>')
+        out.append(_card(x, 10, cw, h - 40, '#DCE8EE', r=18))
+        out.append(f'<path d="M{x + 18:.1f} 10 h{cw - 36:.1f} a18 18 0 0 1 18 18 v40 h-{cw:.1f} v-40 a18 18 0 0 1 18 -18 z" fill="{color}" opacity=".12"/>')
+        out.append(f'<text x="{x + cw / 2:.1f}" y="54" text-anchor="middle" font-size="{_fit_fs(title, cw - 30, 24)}" font-weight="700" fill="{color}">{_esc(title)}</text>')
+        # 要点先折行，再按总行数均布，避免长要点溢出卡片
+        wrapped = [_wrap(it, cw - 64, 16.5) for it in items]
+        total = sum(len(v) for v in wrapped)
+        step = min(108, (h - 168) / max(1, total))
+        ty = 108
+        for lines in wrapped:
+            out.append(f'<circle cx="{x + 28:.1f}" cy="{ty - 6}" r="4.5" fill="{color}"/>')
+            for line in lines:
+                out.append(f'<text x="{x + 44:.1f}" y="{ty}" font-size="16.5" fill="#1F3A46">{_esc(line)}</text>')
+                ty += step
+            ty += 8
     out.append('</svg>')
     return ''.join(out)
 
@@ -99,44 +173,61 @@ def fig_bars(items, w=900, h=460, unit='%', title=''):
     """items=[(名称, 百分比, 颜色)]"""
     out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">']
     if title:
-        out.append(f'<text x="20" y="34" font-size="19" font-weight="700" fill="#122A36">{title}</text>')
+        out.append(f'<text x="20" y="36" font-size="{_fit_fs(title, w - 40, 20)}" font-weight="700" fill="{INK}">{_esc(title)}</text>')
     maxv = max(i[1] for i in items) or 1
-    bh, gap = 46, 30
-    top = 68
+    name_w = min(240, max(120, max(len(str(i[0])) for i in items) * 18 + 24))
+    bar_x = 20 + name_w
+    bar_w = w - bar_x - 130
+    top = 72 if title else 40
+    bh = 44
+    gap = max(16, min(34, (h - top - 30) / max(1, len(items)) - bh))
     for k, (name, v, color) in enumerate(items):
         y = top + k * (bh + gap)
-        bw = (v / maxv) * (w - 320)
-        out.append(f'<text x="20" y="{y + 30}" font-size="17" fill="#1F3A46">{name}</text>')
-        out.append(f'<rect x="150" y="{y}" width="{w - 320}" height="{bh}" rx="10" fill="#EEF5F8"/>')
-        out.append(f'<rect x="150" y="{y}" width="{bw:.1f}" height="{bh}" rx="10" fill="{color}" opacity=".82"/>')
-        out.append(f'<text x="{150 + bw + 14:.1f}" y="{y + 30}" font-size="18" font-weight="700" fill="{color}">{v}{unit}</text>')
+        bw = (v / maxv) * bar_w
+        out.append(f'<text x="20" y="{y + 29}" font-size="{_fit_fs(name, name_w - 14, 17)}" fill="#1F3A46">{_esc(name)}</text>')
+        out.append(f'<rect x="{bar_x}" y="{y}" width="{bar_w}" height="{bh}" rx="10" fill="#EEF5F8"/>')
+        out.append(f'<rect x="{bar_x}" y="{y}" width="{bw:.1f}" height="{bh}" rx="10" fill="{color}" opacity=".85"/>')
+        out.append(f'<rect x="{bar_x + 5}" y="{y + 5}" width="{max(bw - 10, 0):.1f}" height="11" rx="5.5" fill="#FFFFFF" opacity=".32"/>')
+        out.append(f'<text x="{bar_x + bw + 14:.1f}" y="{y + 30}" font-size="18" font-weight="700" fill="{color}">{v}{unit}</text>')
     out.append('</svg>')
     return ''.join(out)
 
 
 def fig_mind(center, branches, w=1340, h=360):
     """中心概念 + 左右分支的知识网络。branches=[(标题, 说明, 颜色)]"""
-    import math
     n = len(branches)
     cx, cy = w / 2, h / 2
-    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">']
+    out = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">',
+           '<defs><linearGradient id="mind-c" x1="0" y1="0" x2="1" y2="1">'
+           f'<stop offset="0%" stop-color="{TEAL2}"/><stop offset="100%" stop-color="{TEAL}"/></linearGradient></defs>']
     left = [b for i, b in enumerate(branches) if i % 2 == 0]
     right = [b for i, b in enumerate(branches) if i % 2 == 1]
-    out.append(f'<rect x="{cx - 110}" y="{cy - 44}" width="220" height="88" rx="18" fill="{TEAL}"/>')
-    out.append(f'<text x="{cx}" y="{cy + 9}" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">{center}</text>')
-    def col(items, dx, anchor):
+    out.append(f'<rect x="{cx - 116}" y="{cy - 42}" width="232" height="92" rx="18" fill="#122A36" opacity=".10"/>')
+    out.append(f'<rect x="{cx - 116}" y="{cy - 46}" width="232" height="92" rx="18" fill="url(#mind-c)"/>')
+    clines = _wrap(center, 204, 24)
+    for k, line in enumerate(clines[:2]):
+        out.append(f'<text x="{cx}" y="{cy + 8 + (k - (len(clines[:2]) - 1) / 2) * 30:.1f}" text-anchor="middle" '
+                   f'font-size="{_fit_fs(line, 204, 24)}" font-weight="700" fill="#fff">{_esc(line)}</text>')
+
+    def col(items, side):
+        if not items:
+            return
+        spacing = min(92, (h - 84) / max(1, len(items) - 1)) if len(items) > 1 else 0
+        wbox, hbox = 330, 70
+        bx = cx + 196 if side > 0 else cx - 196 - wbox
         for k, (t, d, c) in enumerate(items):
-            y = cy + (k - (len(items) - 1) / 2) * 92
-            x = cx + dx
-            out.append(f'<line x1="{cx + (110 if dx > 0 else -110)}" y1="{cy}" x2="{x - (170 if dx > 0 else -170)}" y2="{y}" stroke="#CFE2E8" stroke-width="2"/>')
-            wbox, hbox = 320, 68
-            bx = x if dx > 0 else x - wbox
-            out.append(f'<rect x="{bx}" y="{y - hbox / 2}" width="{wbox}" height="{hbox}" rx="12" fill="#fff" stroke="#DCE8EE"/>')
-            out.append(f'<circle cx="{bx + 18}" cy="{y}" r="5" fill="{c}"/>')
-            out.append(f'<text x="{bx + 32}" y="{y - 4}" font-size="17" font-weight="700" fill="#122A36">{t}</text>')
-            out.append(f'<text x="{bx + 32}" y="{y + 19}" font-size="13.5" fill="#4B6472">{d}</text>')
-    col(left, -300, 'end')
-    col(right, 300, 'start')
+            y = cy + (k - (len(items) - 1) / 2) * spacing
+            x_edge = bx if side > 0 else bx + wbox
+            x_c = cx + 116 if side > 0 else cx - 116
+            mx = (x_c + x_edge) / 2
+            out.append(f'<path d="M{x_c} {cy} C {mx} {cy}, {mx} {y}, {x_edge} {y}" fill="none" stroke="{c}" stroke-width="2.2" opacity=".55"/>')
+            out.append(_card(bx, y - hbox / 2, wbox, hbox, '#DCE8EE', r=12))
+            out.append(f'<rect x="{bx + 3}" y="{y - hbox / 2 + 9}" width="6" height="{hbox - 18}" rx="3" fill="{c}"/>')
+            out.append(f'<text x="{bx + 22}" y="{y - 5}" font-size="{_fit_fs(t, wbox - 40, 17)}" font-weight="700" fill="{INK}">{_esc(t)}</text>')
+            dlines = _wrap(d, wbox - 40, 14)
+            out.append(f'<text x="{bx + 22}" y="{y + 20}" font-size="14" fill="{MUT}">{_esc(dlines[0] if dlines else "")}</text>')
+    col(left, -1)
+    col(right, 1)
     out.append('</svg>')
     return ''.join(out)
 
@@ -146,208 +237,421 @@ def fig_wrap(inner, w=900, h=520):
 
 
 def fig_atom(w=760, h=520):
-    s = []
-    cx, cy = 380, 258
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="#F2F9FB" stroke="#D6E6EC"/>')
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="128" fill="none" stroke="{TEAL2}" stroke-width="1.6" stroke-dasharray="6 7" opacity=".7"/>')
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="{AMBER}" opacity=".16"/>')
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="58" fill="none" stroke="{AMBER}" stroke-width="1.4"/>')
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="190" fill="none" stroke="#9FC3D6" stroke-width="1.4" stroke-dasharray="5 8" opacity=".75"/>')
+    """氧原子结构示意：8 质子 + 8 中子，核外电子 2,6 分层（未按真实比例）。"""
     import math
-    for i in range(2):
-        x = cx - 16 + i * 32
-        s.append(f'<circle cx="{x}" cy="{cy - 6}" r="14" fill="{RED}" opacity=".9"/>')
-        s.append(f'<text x="{x}" y="{cy - 1}" text-anchor="middle" font-size="12" fill="#fff">+</text>')
-    for i in range(2):
-        x = cx - 16 + i * 32
-        s.append(f'<circle cx="{x}" cy="{cy + 24}" r="13" fill="#8A939C"/>')
-    for i in range(8):
-        a = math.radians(i * 45 + 12)
-        x, y = cx + 128 * math.cos(a), cy + 128 * math.sin(a)
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="{BLUE}"/>')
-    for i in range(2):
-        a = math.radians(i * 180 + 40)
-        x, y = cx + 190 * math.cos(a), cy + 190 * math.sin(a)
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="#7FB7D8"/>')
-    s.append(f'<line x1="{cx + 74}" y1="{cy - 30}" x2="{cx + 210}" y2="{cy - 96}" stroke="#BED4DE" stroke-width="1.2"/>')
-    s.append(f'<text x="{cx + 214}" y="{cy - 96}" font-size="15" fill="#4B6472">原子核（质子 + 中子）</text>')
-    s.append(f'<line x1="{cx + 132}" y1="{cy + 40}" x2="{cx + 222}" y2="{cy + 96}" stroke="#BED4DE" stroke-width="1.2"/>')
-    s.append(f'<text x="{cx + 196}" y="{cy + 116}" font-size="15" fill="#4B6472">核外电子（分层排布）</text>')
+    cx, cy = 330, 258
+    s = ['<defs>' + _ball_grad('atom-p', '#F6C9BC', '#E08A72', RED)
+         + _ball_grad('atom-n', '#EDEFF1', '#B9C2C9', '#7E8A92')
+         + _ball_grad('atom-cloud', '#EAF1FA', '#C4D9EE', '#8FB4D8') + '</defs>']
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="212" fill="url(#atom-cloud)" opacity=".30"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="212" fill="none" stroke="{LINE}" stroke-width="1.6"/>')
+    for rr in (104, 178):
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{TEAL2}" stroke-width="1.6" stroke-dasharray="6 7" opacity=".75"/>')
+    # 原子核：质子与中子交错堆积
+    nucleus = []
+    for row, count in enumerate([4, 5, 4, 3]):
+        for k in range(count):
+            nucleus.append(((k - (count - 1) / 2) * 27, (row - 1.5) * 25))
+    for i, (dx, dy) in enumerate(nucleus[:16]):
+        is_p = i % 2 == 0
+        s.append(f'<circle cx="{cx + dx:.0f}" cy="{cy + dy:.0f}" r="14.5" fill="url(#atom-{"p" if is_p else "n"})" '
+                 f'stroke="{RED if is_p else "#7E8A92"}" stroke-width="1.2"/>')
+        if is_p:
+            s.append(f'<text x="{cx + dx:.0f}" y="{cy + dy + 5:.0f}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">+</text>')
+    for k in range(2):
+        a = math.radians(50 + k * 180)
+        s.append(_electron(cx + 104 * math.cos(a), cy + 104 * math.sin(a), 10, BLUE))
+    for k in range(6):
+        a = math.radians(k * 60 + 18)
+        s.append(_electron(cx + 178 * math.cos(a), cy + 178 * math.sin(a), 10, BLUE))
+    # 引线标注（全部落在画布内）
+    def leader(x1, y1, x2, y2, col=GRAY if False else '#8FA3AD'):
+        return (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="1.3"/>'
+                f'<circle cx="{x1}" cy="{y1}" r="3.2" fill="{col}"/>')
+    s.append(leader(cx + 42, cy - 38, 548, 92, RED))
+    s.append(f'<text x="556" y="88" font-size="15" font-weight="700" fill="{RED}">质子 ×8（正电）</text>')
+    s.append(leader(cx + 30, cy + 44, 548, 140, '#7E8A92'))
+    s.append(f'<text x="556" y="136" font-size="15" font-weight="700" fill="#5A6E78">中子 ×8（不带电）</text>')
+    s.append(f'<text x="556" y="164" font-size="13.5" fill="{FAINT}">质子与中子构成原子核</text>')
+    s.append(leader(cx + 150, cy + 96, 548, 392, BLUE))
+    s.append(f'<text x="556" y="388" font-size="15" font-weight="700" fill="{BLUE}">核外电子 ×8（负电）</text>')
+    s.append(f'<text x="556" y="416" font-size="13.5" fill="{FAINT}">分两层排布：2, 6</text>')
+    s.append(f'<text x="556" y="444" font-size="13.5" fill="{FAINT}">质子数 = 电子数</text>')
+    s.append(f'<text x="556" y="468" font-size="13.5" fill="{FAINT}">原子不显电性</text>')
+    s.append(f'<text x="{cx}" y="500" text-anchor="middle" font-size="15" font-weight="700" fill="{INK}">氧原子（示意，未按真实比例：原子核实际极小）</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_diffusion(w=900, h=470):
-    s = []
-    boxes = [(40, '混合前'), (470, '混合后')]
-    for i, (x, label) in enumerate(boxes):
-        s.append(f'<rect x="{x}" y="70" width="380" height="300" rx="14" fill="#FFFFFF" stroke="#CFE2E8"/>')
-        s.append(f'<text x="{x + 16}" y="52" font-size="16" fill="#4B6472">{label}</text>')
-    import random
-    random.seed(7)
-    pts = [(random.uniform(90, 350), random.uniform(120, 330)) for _ in range(16)]
-    for (x, y) in pts:
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="{TEAL2}" opacity=".85"/>')
-    s.append(f'<line x1="220" y1="70" x2="220" y2="370" stroke="#DCE8EE" stroke-width="2" stroke-dasharray="6 6"/>')
-    random.seed(3)
-    for _ in range(34):
-        x = random.uniform(500, 830)
-        y = random.uniform(110, 340)
-        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="{AMBER if random.random() > .5 else TEAL2}" opacity=".8"/>')
-    s.append(f'<text x="210" y="410" text-anchor="end" font-size="15" fill="#8397A1">两种气体分隔放置</text>')
-    s.append(f'<text x="500" y="410" font-size="15" fill="#8397A1">抽去隔板后彼此进入对方</text>')
+    """扩散：左右两种气体抽去隔板后均匀混合，微粒数守恒。"""
+    import math
+    s = [_marker('diff-ar', TEAL2),
+         '<defs>' + _ball_grad('diff-a', '#F8D9AE', '#EEA15C', AMBER)
+         + _ball_grad('diff-b', '#BFE6EC', '#5FB3C2', TEAL) + '</defs>']
+    boxes = [(36, '混合前：隔板分隔'), (492, '混合后：均匀混合')]
+    for x, label in boxes:
+        s.append(_card(x, 64, 372, 308, '#CFE2E8', r=14))
+        s.append(f'<text x="{x + 4}" y="46" font-size="16" font-weight="700" fill="{MUT}">{label}</text>')
+
+    def scatter(x0, y0, x1, y1, seed, count):
+        # 确定性伪随机 + 网格抖动，避免微粒重叠
+        pts, cols = [], 4
+        rows = math.ceil(count / cols)
+        for i in range(count):
+            gx = x0 + (i % cols + 0.5) * (x1 - x0) / cols
+            gy = y0 + (i // cols + 0.5) * (y1 - y0) / rows
+            jx = math.sin(seed * 12.9898 + i * 78.233) * 6
+            jy = math.cos(seed * 26.651 + i * 41.317) * 8
+            pts.append((gx + jx, gy + jy))
+        return pts
+
+    # 左箱：左半橙、右半青，中间隔板
+    for (x, y) in scatter(62, 92, 196, 344, 3, 16):
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="url(#diff-a)" stroke="{AMBER}" stroke-width="1.3"/>')
+    for (x, y) in scatter(248, 92, 382, 344, 7, 16):
+        s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="url(#diff-b)" stroke="{TEAL}" stroke-width="1.3"/>')
+    s.append(f'<rect x="218" y="64" width="8" height="308" fill="#8FA9B5"/>')
+    s.append(f'<rect x="212" y="52" width="20" height="16" rx="4" fill="#6E8A96"/>')
+    s.append(f'<text x="238" y="46" font-size="14" font-weight="700" fill="{FAINT}">↑ 抽去隔板</text>')
+    s.append(f'<line x1="424" y1="218" x2="474" y2="218" stroke="{TEAL2}" stroke-width="3" marker-end="url(#diff-ar)"/>')
+    # 右箱：统一网格交错排布两种微粒（各 16 个，与混合前守恒），带运动轨迹
+    for i in range(32):
+        col_i, row_i = i % 8, i // 8
+        x = 528 + (col_i + 0.5) * 42 + math.sin(i * 39.7) * 7
+        y = 96 + (row_i + 0.5) * 64 + math.cos(i * 27.3) * 10
+        is_a = (col_i + row_i * 3) % 2 == 0
+        if is_a:
+            a = i * 2.4
+            s.append(f'<path d="M{x - 19 * math.cos(a):.1f} {y - 19 * math.sin(a):.1f} q {9 * math.sin(a):.1f} {-9 * math.cos(a):.1f} {19 * math.cos(a):.1f} {19 * math.sin(a):.1f}" '
+                     f'fill="none" stroke="{AMBER}" stroke-width="1.6" opacity=".55"/>')
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="url(#diff-a)" stroke="{AMBER}" stroke-width="1.3"/>')
+        else:
+            s.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="url(#diff-b)" stroke="{TEAL}" stroke-width="1.3"/>')
+    s.append(f'<circle cx="60" cy="410" r="9" fill="url(#diff-a)" stroke="{AMBER}"/>')
+    s.append(f'<text x="78" y="415" font-size="14" fill="{MUT}">气体甲微粒</text>')
+    s.append(f'<circle cx="196" cy="410" r="9" fill="url(#diff-b)" stroke="{TEAL}"/>')
+    s.append(f'<text x="214" y="415" font-size="14" fill="{MUT}">气体乙微粒</text>')
+    s.append(f'<text x="678" y="415" text-anchor="middle" font-size="14" fill="{FAINT}">微粒不停做无规则运动，彼此进入对方</text>')
+    s.append(f'<text x="450" y="452" text-anchor="middle" font-size="14.5" fill="{TEAL}">扩散：不同物质的微粒自发地彼此进入对方的现象</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_formula(w=820, h=470):
-    s = []
-    s.append('<text x="410" y="150" text-anchor="middle" font-size="96" font-weight="700" fill="#122A36">H<tspan font-size="54" dy="26">2</tspan><tspan font-size="96" dy="-26">O</tspan></text>')
-    s.append(f'<path d="M300 190 C300 260 180 250 180 300" fill="none" stroke="{TEAL2}" stroke-width="1.4" stroke-dasharray="5 5"/>')
-    s.append(f'<path d="M520 190 C520 260 640 250 640 300" fill="none" stroke="{AMBER}" stroke-width="1.4" stroke-dasharray="5 5"/>')
-    s.append(f'<text x="180" y="330" text-anchor="middle" font-size="18" fill="{TEAL}">2 个氢原子</text>')
-    s.append(f'<text x="180" y="356" text-anchor="middle" font-size="14" fill="#8397A1">H 的相对原子质量 1</text>')
-    s.append(f'<text x="640" y="330" text-anchor="middle" font-size="18" fill="{AMBER}">1 个氧原子</text>')
-    s.append(f'<text x="640" y="356" text-anchor="middle" font-size="14" fill="#8397A1">O 的相对原子质量 16</text>')
-    s.append(f'<rect x="250" y="384" width="320" height="52" rx="12" fill="{TEAL}" opacity=".08"/>')
-    s.append(f'<text x="410" y="418" text-anchor="middle" font-size="19" fill="{TEAL}">相对分子质量 = 1×2 + 16 = 18</text>')
+    """化学式 H2O：符号读法 + 水分子真实弯曲结构（键角约 104.5°）。"""
+    import math
+    s = ['<defs>' + _ball_grad('fm-o', '#F6C9BC', '#E08A72', RED)
+         + _ball_grad('fm-h', '#FFFFFF', '#DCE6EC', '#9FB6C0') + '</defs>']
+    s.append(f'<text x="268" y="142" text-anchor="middle" font-size="104" font-weight="800" fill="{INK}">'
+             f'H<tspan font-size="58" dy="30">2</tspan><tspan font-size="104" dy="-30">O</tspan></text>')
+    s.append(f'<path d="M264 188 C232 242 140 236 128 288" fill="none" stroke="{TEAL2}" stroke-width="1.6" stroke-dasharray="5 5"/>')
+    s.append(f'<path d="M356 104 C404 170 420 226 412 288" fill="none" stroke="{AMBER}" stroke-width="1.6" stroke-dasharray="5 5"/>')
+    s.append(f'<circle cx="264" cy="186" r="4.5" fill="{TEAL2}"/><circle cx="356" cy="100" r="4.5" fill="{AMBER}"/>')
+    s.append(f'<text x="128" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="{TEAL}">下标 2：2 个氢原子</text>')
+    s.append(f'<text x="128" y="350" text-anchor="middle" font-size="14" fill="{FAINT}">H 的相对原子质量 1</text>')
+    s.append(f'<text x="412" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="{AMBER}">1 个氧原子</text>')
+    s.append(f'<text x="412" y="350" text-anchor="middle" font-size="14" fill="{FAINT}">O 的相对原子质量 16</text>')
+    s.append(f'<rect x="92" y="384" width="356" height="54" rx="13" fill="{TEAL}" opacity=".09"/>')
+    s.append(f'<text x="270" y="419" text-anchor="middle" font-size="19" font-weight="700" fill="{TEAL}">相对分子质量 = 1×2 + 16 = 18</text>')
+    # 右：水分子球棍模型（弯曲形，键角 104.5°）
+    s.append(_card(496, 36, 292, 402, '#CFE2E8', '#FBFDFE', r=16))
+    s.append(f'<text x="642" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="{INK}">一个水分子</text>')
+    ox, oy = 642, 196
+    half = math.radians(104.5 / 2)
+    bond = 104
+    hs = [(ox - bond * math.sin(half), oy + bond * math.cos(half)),
+          (ox + bond * math.sin(half), oy + bond * math.cos(half))]
+    for hx, hy in hs:
+        s.append(f'<line x1="{ox}" y1="{oy}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="#8FA9B5" stroke-width="11" stroke-linecap="round"/>')
+        s.append(f'<line x1="{ox}" y1="{oy}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>')
+    s.append(f'<path d="M {ox - 44 * math.sin(half):.1f} {oy + 44 * math.cos(half):.1f} A 44 44 0 0 0 {ox + 44 * math.sin(half):.1f} {oy + 44 * math.cos(half):.1f}" '
+             f'fill="none" stroke="{AMBER}" stroke-width="1.8" stroke-dasharray="4 4"/>')
+    s.append(f'<text x="{ox}" y="{oy + 66}" text-anchor="middle" font-size="13.5" fill="{AMBER}" font-weight="700">键角约 104.5°</text>')
+    s.append(f'<circle cx="{ox}" cy="{oy}" r="44" fill="url(#fm-o)" stroke="{RED}" stroke-width="1.6"/>')
+    s.append(f'<ellipse cx="{ox - 15}" cy="{oy - 17}" rx="13" ry="8" fill="#FFFFFF" opacity=".55" transform="rotate(-28 {ox - 15} {oy - 17})"/>')
+    s.append(f'<text x="{ox}" y="{oy + 8}" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">O</text>')
+    for hx, hy in hs:
+        s.append(f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="27" fill="url(#fm-h)" stroke="#8FA9B5" stroke-width="1.6"/>')
+        s.append(f'<ellipse cx="{hx - 9:.1f}" cy="{hy - 11:.1f}" rx="8" ry="5" fill="#FFFFFF" opacity=".8" transform="rotate(-28 {hx - 9:.1f} {hy - 11:.1f})"/>')
+        s.append(f'<text x="{hx:.1f}" y="{hy + 7:.1f}" text-anchor="middle" font-size="19" font-weight="800" fill="{MUT}">H</text>')
+    s.append(f'<text x="642" y="352" text-anchor="middle" font-size="14.5" fill="{MUT}">氧原子与 2 个氢原子结合</text>')
+    s.append(f'<text x="642" y="378" text-anchor="middle" font-size="14.5" fill="{MUT}">氢、氧原子个数比 2∶1</text>')
+    s.append(f'<text x="642" y="412" text-anchor="middle" font-size="13.5" fill="{FAINT}">球棍模型（弯曲形，非直线）</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_soil(w=900, h=470):
-    s = []
-    cx, cy, r = 260, 245, 168
+    """土壤体积组成：环形图 + 颗粒空隙放大示意。"""
     import math
-    parts = [('矿物质', 45, '#8C7A5B'), ('有机质', 5, '#5E7C36'), ('水', 25, '#2A6BA8'), ('空气', 25, '#A9C6D8')]
+    cx, cy, r = 222, 232, 158
+    parts = [('矿物质', 45, '#8C7A5B'), ('有机质', 5, '#5E7C36'), ('水', 25, BLUE), ('空气', 25, '#A9C6D8')]
+    s = []
     a0 = -90
     for name, v, color in parts:
         a1 = a0 + v * 3.6
-        if v >= 100:
-            s.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}"/>')
+        x0, y0 = cx + r * math.cos(math.radians(a0)), cy + r * math.sin(math.radians(a0))
+        x1, y1 = cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1))
+        large = 1 if v * 3.6 > 180 else 0
+        s.append(f'<path d="M{cx} {cy} L{x0:.1f} {y0:.1f} A{r} {r} 0 {large} 1 {x1:.1f} {y1:.1f} z" fill="{color}" opacity=".92" stroke="#FFFFFF" stroke-width="2.5"/>')
+        mid = math.radians((a0 + a1) / 2)
+        if v >= 40:  # 大扇区标注在扇区内，避免与右侧卡片相撞
+            lx2 = cx + (r * 0.76) * math.cos(mid)
+            ly2 = cy + (r * 0.76) * math.sin(mid)
+            s.append(f'<text x="{lx2:.1f}" y="{ly2 - 2:.1f}" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">{name}</text>')
+            s.append(f'<text x="{lx2:.1f}" y="{ly2 + 22:.1f}" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">{v}%</text>')
         else:
-            x0, y0 = cx + r * math.cos(math.radians(a0)), cy + r * math.sin(math.radians(a0))
-            x1, y1 = cx + r * math.cos(math.radians(a1)), cy + r * math.sin(math.radians(a1))
-            large = 1 if v * 3.6 > 180 else 0
-            s.append(f'<path d="M{cx} {cy} L{x0:.1f} {y0:.1f} A{r} {r} 0 {large} 1 {x1:.1f} {y1:.1f} z" fill="{color}" opacity=".9"/>')
+            lx, ly = cx + (r + 24) * math.cos(mid), cy + (r + 24) * math.sin(mid)
+            anchor = 'start' if math.cos(mid) > 0.25 else ('end' if math.cos(mid) < -0.25 else 'middle')
+            s.append(f'<line x1="{cx + r * math.cos(mid):.1f}" y1="{cy + r * math.sin(mid):.1f}" x2="{lx:.1f}" y2="{ly:.1f}" stroke="{color}" stroke-width="1.6"/>')
+            s.append(f'<text x="{lx + (6 if anchor == "start" else -6 if anchor == "end" else 0):.1f}" y="{ly + 6:.1f}" text-anchor="{anchor}" '
+                     f'font-size="16" font-weight="700" fill="{color}">{name} {v}%</text>')
         a0 = a1
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="{r * 0.46}" fill="#FFF"/>')
-    s.append(f'<text x="{cx}" y="{cy - 4}" text-anchor="middle" font-size="18" font-weight="700" fill="#122A36">土壤</text>')
-    s.append(f'<text x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="14" fill="#8397A1">体积占比</text>')
-    for i, (name, v, color) in enumerate(parts):
-        y = 130 + i * 56
-        s.append(f'<rect x="500" y="{y - 16}" width="16" height="16" rx="4" fill="{color}"/>')
-        s.append(f'<text x="528" y="{y}" font-size="18" fill="#1F3A46">{name}</text>')
-        s.append(f'<text x="700" y="{y}" font-size="18" font-weight="700" fill="{color}">{v}%</text>')
-    s.append(f'<text x="500" y="392" font-size="15" fill="#8397A1">矿物质与有机质构成土壤颗粒，</text>')
-    s.append(f'<text x="500" y="416" font-size="15" fill="#8397A1">水分和空气存在于颗粒间的空隙中。</text>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{r * 0.46:.0f}" fill="#FFF" stroke="{LINE}"/>')
+    s.append(f'<text x="{cx}" y="{cy - 4}" text-anchor="middle" font-size="19" font-weight="800" fill="{INK}">土壤</text>')
+    s.append(f'<text x="{cx}" y="{cy + 24}" text-anchor="middle" font-size="14" fill="{FAINT}">体积占比（典型值）</text>')
+    # 右：颗粒与空隙放大图
+    s.append(_card(500, 56, 368, 300, '#CFE2E8', '#FBFDFE', r=16))
+    s.append(f'<text x="684" y="92" text-anchor="middle" font-size="16" font-weight="700" fill="{INK}">放大看：颗粒与空隙</text>')
+    grains = [(566, 160, 34, '#B49B72'), (640, 142, 27, '#8C7A5B'), (716, 158, 36, '#C2AB84'),
+              (798, 146, 26, '#9A8560'), (596, 238, 30, '#A68F66'), (684, 232, 38, '#8C7A5B'),
+              (782, 240, 32, '#B49B72'), (640, 304, 26, '#9A8560'), (740, 306, 28, '#A68F66')]
+    for gi, (gx, gy, gr, col) in enumerate(grains):
+        rot = (gi * 37) % 70 - 35
+        s.append(f'<ellipse cx="{gx}" cy="{gy}" rx="{gr}" ry="{gr * 0.76:.0f}" fill="{col}" stroke="#6E5B3E" stroke-width="1.2" '
+                 f'opacity=".95" transform="rotate({rot} {gx} {gy})"/>')
+        s.append(f'<ellipse cx="{gx - gr * .32:.0f}" cy="{gy - gr * .34:.0f}" rx="{gr * .36:.0f}" ry="{gr * .17:.0f}" fill="#FFFFFF" opacity=".38" transform="rotate({rot - 18} {gx - gr * .32:.0f} {gy - gr * .34:.0f})"/>')
+        s.append(f'<circle cx="{gx + gr * .3:.0f}" cy="{gy + gr * .22:.0f}" r="2.6" fill="#6E5B3E" opacity=".55"/>')
+    # 空隙中的水膜与气泡、根毛
+    for wx, wy in [(612, 196), (752, 200), (664, 278)]:
+        s.append(f'<path d="M {wx} {wy - 16} q 13 17 13 26 a 13 12 0 1 1 -26 0 q 0 -9 13 -26 Z" fill="{BLUE}" opacity=".75"/>')
+    for ax, ay in [(684, 182), (812, 206), (576, 292)]:
+        s.append(f'<circle cx="{ax}" cy="{ay}" r="11" fill="#EAF4FA" stroke="#A9C6D8" stroke-width="1.6"/>')
+        s.append(f'<circle cx="{ax - 3.5}" cy="{ay - 3.5}" r="3" fill="#FFFFFF"/>')
+    for ox_, oy_ in [(604, 128), (764, 122), (560, 282), (824, 292)]:
+        s.append(f'<path d="M {ox_} {oy_} q 12 -7 22 2 q -8 9 -22 6 q -7 -3 0 -8 Z" fill="#5E7C36" opacity=".85"/>')
+    s.append(f'<path d="M 684 104 q -3 38 -18 64 M 684 104 q 7 34 22 58 M 684 104 q 0 30 -5 50" fill="none" stroke="#7A9A4E" stroke-width="2.6" stroke-linecap="round"/>')
+    s.append(f'<text x="684" y="392" text-anchor="middle" font-size="14" fill="{MUT}">矿物质与有机质构成颗粒，水和空气在空隙中</text>')
+    s.append(f'<text x="684" y="418" text-anchor="middle" font-size="14" fill="{FAINT}">根毛伸入空隙，吸收水分和无机盐、进行呼吸</text>')
+    s.append(f'<text x="222" y="452" text-anchor="middle" font-size="14" fill="{FAINT}">不同土壤比例差异较大，图中为常见典型值</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_tree(w=980, h=470):
-    """物质分类树：物质 → 纯净物 / 混合物 → 单质 / 化合物。"""
+    """物质分类树：物质 → 纯净物 / 混合物 → 单质 / 化合物（附微粒示意）。"""
     s = []
+
     def box(x, y, bw, bh, title, sub, color, fill, fs=22):
-        s.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="14" fill="{fill}" stroke="{color}" stroke-opacity=".45" stroke-width="1.5"/>')
-        s.append(f'<text x="{x + bw / 2}" y="{y + 36}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{color}">{title}</text>')
+        s.append(_card(x, y, bw, bh, color, fill, r=14))
+        s.append(f'<text x="{x + bw / 2}" y="{y + 38}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{color}">{title}</text>')
         if sub:
-            s.append(f'<text x="{x + bw / 2}" y="{y + 58}" text-anchor="middle" font-size="14" fill="#5B7079">{sub}</text>')
-    def vline(x, y1, y2):
-        s.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="#C3D6DE" stroke-width="2"/>')
-    def hline(x1, x2, y):
-        s.append(f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" stroke="#C3D6DE" stroke-width="2"/>')
-    box(390, 6, 200, 62, '物质', '', TEAL, '#EAF5F7', 24)
-    vline(490, 68, 92); hline(340, 640, 92)
-    vline(340, 92, 112); vline(640, 92, 112)
-    box(210, 112, 260, 64, '纯净物', '只含一种物质', '#1F7A5C', '#EAF6F0', 21)
-    box(510, 112, 260, 64, '混合物', '含两种或以上物质', '#8A5A3B', '#F8F1EA', 21)
-    vline(340, 176, 200); hline(160, 420, 200)
-    vline(160, 200, 220); vline(420, 200, 220)
-    box(40, 220, 240, 64, '单质', '只含一种元素', AMBER, '#FBF2E4', 21)
-    box(300, 220, 240, 64, '化合物', '含两种或以上元素', BLUE, '#EDF3FA', 21)
-    vline(680, 176, 220)
-    box(600, 220, 240, 64, '空气、海水、合金', '由多种物质混合而成', '#8A5A3B', '#FBF7F2', 16)
-    for x, txt in ((160, 'O₂、Fe、He'), (420, 'H₂O、NaCl、CO₂')):
-        s.append(f'<text x="{x}" y="326" text-anchor="middle" font-size="17" fill="#1F3A46">{txt}</text>')
-    s.append(f'<text x="490" y="392" text-anchor="middle" font-size="15.5" fill="#8397A1">'
-             '先看是否只含一种物质，再看纯净物中是否只含一种元素。</text>')
-    s.append(f'<text x="490" y="424" text-anchor="middle" font-size="15.5" fill="#8397A1">'
-             '元素＝质子数（核电荷数）相同的一类原子的总称。</text>')
+            s.append(f'<text x="{x + bw / 2}" y="{y + 62}" text-anchor="middle" font-size="14" fill="{MUT}">{sub}</text>')
+
+    def link(x1, y1, x2, y2):
+        s.append(f'<path d="M{x1} {y1} V{(y1 + y2) / 2:.0f} H{x2} V{y2}" fill="none" stroke="#B9D2DC" stroke-width="2.2"/>')
+
+    def dots(cx, cy, units):
+        # 微粒单元示意：每组相切圆是一个微粒；同色=同种原子
+        cols = {'a': TEAL2, 'b': AMBER, 'c': BLUE}
+        for k, unit in enumerate(units):
+            ux = cx + (k % 3 - 1) * 62
+            uy = cy + (k // 3 - 0.5) * 34
+            for j, kind in enumerate(unit):
+                s.append(f'<circle cx="{ux + (j - (len(unit) - 1) / 2) * 19:.0f}" cy="{uy:.0f}" r="10.5" fill="{cols[kind]}" opacity=".9" stroke="#FFFFFF" stroke-width="1.4"/>')
+
+    box(390, 8, 200, 64, '物质', '', TEAL, '#EAF5F7', 24)
+    link(490, 72, 300, 104)
+    link(490, 72, 680, 104)
+    box(170, 104, 260, 72, '纯净物', '只含一种物质', '#1F7A5C', '#EAF6F0', 21)
+    box(550, 104, 260, 72, '混合物', '含两种或以上物质', '#8A5A3B', '#F8F1EA', 21)
+    link(300, 176, 165, 212)
+    link(300, 176, 435, 212)
+    link(680, 176, 715, 212)
+    box(45, 212, 240, 72, '单质', '只含一种元素', AMBER, '#FBF2E4', 21)
+    box(315, 212, 240, 72, '化合物', '含两种或以上元素', BLUE, '#EDF3FA', 21)
+    box(595, 212, 240, 72, '空气、海水、合金', '由多种物质混合而成', '#8A5A3B', '#FBF7F2', 17)
+    dots(165, 322, ['aa'] * 6)
+    dots(435, 322, ['ab'] * 6)
+    dots(715, 322, ['aa', 'ab', 'c', 'ab', 'aa', 'bc'])
+    s.append(f'<text x="118" y="372" font-size="16" fill="#1F3A46">O</text>')
+    s.append(f'<text x="131" y="376" font-size="13" fill="#1F3A46">2</text>')
+    s.append(f'<text x="141" y="372" font-size="16" fill="#1F3A46">、Fe、He</text>')
+    s.append(f'<text x="352" y="372" font-size="16" fill="#1F3A46">H</text>')
+    s.append(f'<text x="364" y="376" font-size="13" fill="#1F3A46">2</text>')
+    s.append(f'<text x="374" y="372" font-size="16" fill="#1F3A46">O、NaCl、CO</text>')
+    s.append(f'<text x="480" y="376" font-size="13" fill="#1F3A46">2</text>')
+    s.append(f'<text x="715" y="372" text-anchor="middle" font-size="16" fill="#1F3A46">各成分保持原有性质</text>')
+    s.append(f'<text x="490" y="420" text-anchor="middle" font-size="15.5" fill="{FAINT}">先看是否只含一种物质，再看纯净物中是否只含一种元素。</text>')
+    s.append(f'<text x="490" y="448" text-anchor="middle" font-size="15.5" fill="{FAINT}">元素＝质子数（核电荷数）相同的一类原子的总称。</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_states(w=960, h=552):
-    """三态六变：三行（固液 / 液气 / 固气）× 两列（吸热 / 放热）对照矩阵。"""
-    rows = [('固 ⇄ 液', '熔化', '固 → 液', '凝固', '液 → 固'),
-            ('液 ⇄ 气', '汽化', '液 → 气', '液化', '气 → 液'),
-            ('固 ⇄ 气', '升华', '固 → 气', '凝华', '气 → 固')]
-    s = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">']
-    c0, c1, c2 = 14, 250, 610
-    wd = [222, 348, 336]
-    s.append(f'<text x="{c0 + 8}" y="52" font-size="16" fill="#5B7079">物质状态</text>')
-    s.append(f'<text x="{c1 + 16}" y="52" font-size="16" font-weight="700" fill="{RED}">吸热</text>')
-    s.append(f'<text x="{c1 + 74}" y="52" font-size="14" fill="#8C5A50">（向“更活”的状态变化）</text>')
-    s.append(f'<text x="{c2 + 16}" y="52" font-size="16" font-weight="700" fill="{BLUE}">放热</text>')
-    s.append(f'<text x="{c2 + 74}" y="52" font-size="14" fill="#4A6478">（向“更稳”的状态变化）</text>')
-    y = 74
-    for label, h1, d1, h2, d2 in rows:
-        for x, ww in ((c0, wd[0]), (c1, wd[1]), (c2, wd[2])):
-            s.append(f'<rect x="{x}" y="{y}" width="{ww}" height="126" rx="16" fill="#F7FAFB" stroke="#DCE8EC"/>')
-        s.append(f'<text x="{c0 + wd[0] / 2}" y="{y + 58}" text-anchor="middle" font-size="25" font-weight="700" fill="#122A36">{label}</text>')
-        s.append(f'<text x="{c0 + wd[0] / 2}" y="{y + 90}" text-anchor="middle" font-size="14" fill="#7C919B">同种物质</text>')
-        s.append(f'<rect x="{c1}" y="{y}" width="{wd[1]}" height="126" rx="16" fill="#FDF3F1" stroke="#EBC9C1"/>')
-        s.append(f'<text x="{c1 + 24}" y="{y + 54}" font-size="26" font-weight="700" fill="{RED}">{h1}</text>')
-        s.append(f'<text x="{c1 + 24}" y="{y + 90}" font-size="19" fill="#8C5A50">{d1}　↑吸热</text>')
-        s.append(f'<rect x="{c2}" y="{y}" width="{wd[2]}" height="126" rx="16" fill="#F1F6FB" stroke="#C6D8E8"/>')
-        s.append(f'<text x="{c2 + 24}" y="{y + 54}" font-size="26" font-weight="700" fill="{BLUE}">{h2}</text>')
-        s.append(f'<text x="{c2 + 24}" y="{y + 90}" font-size="19" fill="#4A6478">{d2}　↓放热</text>')
-        y += 142
-    s.append(f'<text x="{w / 2}" y="{y + 28}" text-anchor="middle" font-size="15" fill="#5B7079">'
-             '晶体的熔化与凝固温度不变（熔点）；汽化有蒸发和沸腾两种方式。</text>')
+    """三态六变：左列微粒排列示意，中列吸热、右列放热。"""
+    import math
+    rows = [('固', '液', '熔化', '凝固', '晶体熔化时温度不变（熔点）'),
+            ('液', '气', '汽化', '液化', '汽化有蒸发和沸腾两种方式'),
+            ('固', '气', '升华', '凝华', '如干冰升华、霜的形成（凝华）')]
+    s = [f'<svg viewBox="0 0 {w} {h}" class="fig-svg">', _marker('states-ar', TEAL2)]
+
+    def particles(cx, cy, state):
+        o = []
+        if state == '固':      # 排列规则、间距小、原地振动
+            for r_ in range(3):
+                for c_ in range(4):
+                    x, y = cx - 33 + c_ * 22, cy - 22 + r_ * 22
+                    o.append(f'<circle cx="{x}" cy="{y}" r="8.5" fill="{BLUE}" opacity=".88"/>')
+                    o.append(f'<path d="M{x - 11} {y} h4 M{x + 7} {y} h4" stroke="{BLUE}" stroke-width="1.6" opacity=".6"/>')
+        elif state == '液':    # 间距小、排列无序、可滑动
+            pts = [(-34, -18), (-10, -26), (16, -16), (36, -24), (-24, 2), (2, -4),
+                   (28, 4), (-36, 22), (-8, 20), (18, 24), (38, 18)]
+            for dx, dy in pts:
+                o.append(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="8.5" fill="{TEAL2}" opacity=".88"/>')
+        else:                  # 间距大、自由运动
+            pts = [(-40, -26), (6, -32), (42, -18), (-18, 6), (30, 14), (-42, 28), (12, 32)]
+            for i, (dx, dy) in enumerate(pts):
+                a = i * 2.1
+                o.append(f'<line x1="{cx + dx - 16 * math.cos(a):.1f}" y1="{cy + dy - 16 * math.sin(a):.1f}" '
+                         f'x2="{cx + dx - 8 * math.cos(a):.1f}" y2="{cy + dy - 8 * math.sin(a):.1f}" stroke="{AMBER}" stroke-width="2" opacity=".7"/>')
+                o.append(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="8" fill="{AMBER}" opacity=".9"/>')
+        return ''.join(o)
+
+    c0, c1, c2 = 14, 330, 648
+    wd = [300, 302, 298]
+    s.append(f'<text x="{c0 + 8}" y="40" font-size="15" fill="{MUT}">同种物质的两种状态（微粒排列）</text>')
+    s.append(f'<text x="{c1 + 16}" y="40" font-size="16" font-weight="700" fill="{RED}">吸热变化</text>')
+    s.append(f'<text x="{c2 + 16}" y="40" font-size="16" font-weight="700" fill="{BLUE}">放热变化</text>')
+    y = 58
+    for st_a, st_b, h1, h2, note in rows:
+        s.append(_card(c0, y, wd[0], 132, '#DCE8EC', '#F7FAFB'))
+        s.append(particles(c0 + 72, y + 62, st_a))
+        s.append(f'<text x="{c0 + 72}" y="{y + 118}" text-anchor="middle" font-size="15" font-weight="700" fill="{INK}">{st_a}态</text>')
+        s.append(f'<line x1="{c0 + 128}" y1="{y + 62}" x2="{c0 + 168}" y2="{y + 62}" stroke="{TEAL2}" stroke-width="2.6" marker-end="url(#states-ar)"/>')
+        s.append(particles(c0 + 228, y + 62, st_b))
+        s.append(f'<text x="{c0 + 228}" y="{y + 118}" text-anchor="middle" font-size="15" font-weight="700" fill="{INK}">{st_b}态</text>')
+        s.append(_card(c1, y, wd[1], 132, '#EBC9C1', '#FDF3F1'))
+        s.append(f'<text x="{c1 + 26}" y="{y + 52}" font-size="27" font-weight="800" fill="{RED}">{h1}</text>')
+        s.append(f'<text x="{c1 + 26}" y="{y + 88}" font-size="18" fill="#8C5A50">{st_a} → {st_b}　吸热</text>')
+        s.append(f'<text x="{c1 + 26}" y="{y + 116}" font-size="13.5" fill="{FAINT}">{note}</text>')
+        s.append(_card(c2, y, wd[2], 132, '#C6D8E8', '#F1F6FB'))
+        s.append(f'<text x="{c2 + 26}" y="{y + 52}" font-size="27" font-weight="800" fill="{BLUE}">{h2}</text>')
+        s.append(f'<text x="{c2 + 26}" y="{y + 88}" font-size="18" fill="#4A6478">{st_b} → {st_a}　放热</text>')
+        s.append(f'<text x="{c2 + 26}" y="{y + 116}" font-size="13.5" fill="{FAINT}">与{h1}互为逆过程</text>')
+        y += 148
+    s.append(f'<text x="{w / 2}" y="{y + 26}" text-anchor="middle" font-size="15" fill="{MUT}">'
+             '物态变化中微粒本身不变，改变的是微粒的间距与排列；吸热向“更活”的状态变，放热反之。</text>')
     s.append('</svg>')
-    return fig_wrap(''.join(s), w, h)
+    return ''.join(s)
 
 
 def fig_process(w=900, h=430):
-    steps = [('明确需求', '要解决什么问题'), ('设计方案', '画图、选材料'), ('动手制作', '按图加工、装配'), ('测试评价', '是否达到要求'), ('改进优化', '迭代再制造')]
-    s = []
+    steps = [('明确需求', '要解决什么问题'), ('设计方案', '画图、选材料'), ('动手制作', '按图加工、装配'),
+             ('测试评价', '是否达到要求'), ('改进优化', '迭代再制造')]
+    s = [_marker('process-ar', TEAL2), _marker('process-ar2', AMBER)]
     n = len(steps)
+    bw, bh, gap = 152, 104, 22
+    x0 = (w - (n * bw + (n - 1) * gap)) / 2
+    y = 96
     for i, (t, d) in enumerate(steps):
-        x = 30 + i * 172
-        y = 150 if i % 2 == 0 else 210
-        s.append(f'<rect x="{x}" y="{y}" width="146" height="96" rx="14" fill="#FFFFFF" stroke="#CFE2E8"/>')
-        s.append(f'<text x="{x + 10}" y="{y + 26}" font-size="13" fill="{TEAL2}">0{i + 1}</text>')
-        s.append(f'<text x="{x + 73}" y="{y + 56}" text-anchor="middle" font-size="19" font-weight="700" fill="#122A36">{t}</text>')
-        s.append(f'<text x="{x + 73}" y="{y + 80}" text-anchor="middle" font-size="13.5" fill="#4B6472">{d}</text>')
+        x = x0 + i * (bw + gap)
+        s.append(_card(x, y, bw, bh, '#CFE2E8'))
+        s.append(f'<circle cx="{x + 26}" cy="{y + 28}" r="13" fill="{TEAL}"/>')
+        s.append(f'<text x="{x + 26}" y="{y + 33}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">{i + 1}</text>')
+        s.append(f'<text x="{x + bw / 2}" y="{y + 62}" text-anchor="middle" font-size="20" font-weight="700" fill="{INK}">{t}</text>')
+        s.append(f'<text x="{x + bw / 2}" y="{y + 88}" text-anchor="middle" font-size="14" fill="{MUT}">{d}</text>')
         if i < n - 1:
-            x1 = x + 148
-            x2 = x + 170
-            yy = y + 48
-            s.append(f'<line x1="{x1}" y1="{yy}" x2="{x2}" y2="{yy}" stroke="{TEAL2}" stroke-width="2"/>')
-    s.append(f'<path d="M860 200 C910 250 910 300 820 306" fill="none" stroke="{AMBER}" stroke-width="2" stroke-dasharray="6 6"/>')
-    s.append(f'<text x="450" y="392" text-anchor="middle" font-size="15" fill="#8397A1">制造不是一次成功，测试后的改进会让产品更接近需求</text>')
+            s.append(f'<line x1="{x + bw + 3}" y1="{y + bh / 2}" x2="{x + bw + gap - 4}" y2="{y + bh / 2}" '
+                     f'stroke="{TEAL2}" stroke-width="2.8" marker-end="url(#process-ar)"/>')
+    # 迭代回路：测试不达标 → 回到设计/制作
+    x_last = x0 + (n - 1) * (bw + gap) + bw / 2
+    x_back = x0 + (bw + gap) + bw / 2
+    s.append(f'<path d="M{x_last:.0f} {y + bh + 6} V 300 H {x_back:.0f} V {y + bh + 14}" fill="none" '
+             f'stroke="{AMBER}" stroke-width="2.6" stroke-dasharray="7 6" marker-end="url(#process-ar2)"/>')
+    s.append(f'<rect x="{(x_last + x_back) / 2 - 118:.0f}" y="284" width="236" height="32" rx="16" fill="#FCF1DC" stroke="{AMBER}"/>')
+    s.append(f'<text x="{(x_last + x_back) / 2:.0f}" y="306" text-anchor="middle" font-size="14.5" font-weight="700" fill="{AMBER}">测试不达标 → 改进后再测</text>')
+    s.append(f'<text x="450" y="392" text-anchor="middle" font-size="15" fill="{FAINT}">制造不是一次成功，测试后的改进会让产品更接近需求</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_levels(w=980, h=470):
-    s = []
-    animal = ['细胞', '组织', '器官', '系统', '个体']
-    plant = ['细胞', '组织', '器官', '植物体']
-    for row, (label, items, color, y0) in enumerate([('动物体', animal, BLUE, 40), ('植物体', plant, GREEN, 258)]):
-        s.append(f'<text x="14" y="{y0 + 44}" font-size="17" font-weight="700" fill="{color}">{label}</text>')
+    """动植物结构层次链，附各层次的真实结构小图。"""
+    import math
+    s = [_marker('levels-ar', TEAL2)]
+
+    def icon(kind, cx, cy, col, plant=False):
+        o = []
+        if kind == '细胞' and plant:
+            # 植物细胞：细胞壁（方框）+ 液泡 + 叶绿体
+            o.append(f'<rect x="{cx - 28}" y="{cy - 20}" width="56" height="40" rx="7" fill="#EAF6EC" stroke="{GREEN}" stroke-width="2.4"/>')
+            o.append(f'<ellipse cx="{cx + 2}" cy="{cy}" rx="15" ry="11" fill="#CFE7F5" stroke="{BLUE}" stroke-width="1.3"/>')
+            o.append(f'<circle cx="{cx - 17}" cy="{cy - 9}" r="6" fill="{AMBER}" opacity=".85"/>')
+            for dx, dy in [(-18, 10), (18, -12), (19, 11)]:
+                o.append(f'<ellipse cx="{cx + dx}" cy="{cy + dy}" rx="6.5" ry="4" fill="{GREEN}" opacity=".85" transform="rotate(-24 {cx + dx} {cy + dy})"/>')
+        elif kind == '细胞':
+            o.append(f'<ellipse cx="{cx}" cy="{cy}" rx="26" ry="19" fill="#FDF1E4" stroke="{AMBER}" stroke-width="2"/>')
+            o.append(f'<circle cx="{cx - 4}" cy="{cy}" r="8" fill="{AMBER}" opacity=".8"/>')
+            o.append(f'<circle cx="{cx + 13}" cy="{cy - 6}" r="3.4" fill="{AMBER}" opacity=".55"/>')
+            o.append(f'<circle cx="{cx + 10}" cy="{cy + 8}" r="2.8" fill="{AMBER}" opacity=".55"/>')
+        elif kind == '组织':
+            for r_ in range(3):
+                for c_ in range(4):
+                    x = cx - 27 + c_ * 18 + (9 if r_ % 2 else 0)
+                    y = cy - 17 + r_ * 17
+                    o.append(f'<rect x="{x - 8}" y="{y - 7}" width="16" height="14" rx="5" fill="{col}" opacity=".28" stroke="{col}" stroke-width="1.3"/>')
+                    o.append(f'<circle cx="{x}" cy="{y}" r="2.6" fill="{col}"/>')
+        elif kind == '器官' and plant:
+            # 植物器官：叶（叶柄、叶片、主脉与侧脉）
+            o.append(f'<path d="M{cx - 24} {cy + 24} Q {cx - 30} {cy - 18} {cx + 26} {cy - 24} Q {cx + 30} {cy + 16} {cx - 24} {cy + 24} Z" fill="{GREEN}" opacity=".82"/>')
+            o.append(f'<path d="M{cx - 24} {cy + 24} Q {cx} {cy} {cx + 24} {cy - 22}" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".8"/>')
+            for t in (0.3, 0.55, 0.8):
+                vx, vy = cx - 24 + 48 * t, cy + 24 - 46 * t
+                o.append(f'<path d="M{vx:.0f} {vy:.0f} q 10 -2 16 -10 M{vx:.0f} {vy:.0f} q -2 10 -10 14" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".65"/>')
+            o.append(f'<path d="M{cx - 24} {cy + 24} q -6 6 -12 8" fill="none" stroke="{GREEN}" stroke-width="3.4" stroke-linecap="round"/>')
+        elif kind == '器官':
+            o.append(f'<path d="M{cx} {cy + 22} C {cx - 34} {cy + 2} {cx - 26} {cy - 24} {cx - 10} {cy - 22} '
+                     f'C {cx - 3} {cy - 21} {cx} {cy - 14} {cx} {cy - 10} C {cx} {cy - 14} {cx + 3} {cy - 21} {cx + 10} {cy - 22} '
+                     f'C {cx + 26} {cy - 24} {cx + 34} {cy + 2} {cx} {cy + 22} Z" fill="{RED}" opacity=".82"/>')
+            o.append(f'<path d="M{cx - 14} {cy - 12} q 6 -6 13 -4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>')
+        elif kind == '系统':
+            pts = [(-26, -14), (0, -22), (26, -12), (-14, 12), (16, 14), (0, 0)]
+            for (x1, y1), (x2, y2) in [(pts[0], pts[5]), (pts[1], pts[5]), (pts[2], pts[5]), (pts[3], pts[5]), (pts[4], pts[5])]:
+                o.append(f'<line x1="{cx + x1}" y1="{cy + y1}" x2="{cx + x2}" y2="{cy + y2}" stroke="{col}" stroke-width="2.2" opacity=".7"/>')
+            for dx, dy in pts:
+                o.append(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="7.5" fill="{col}"/>')
+        elif kind == '个体':
+            o.append(f'<circle cx="{cx}" cy="{cy - 20}" r="9" fill="{col}"/>')
+            o.append(f'<path d="M{cx} {cy - 10} V {cy + 10} M{cx - 18} {cy - 2} L {cx + 18} {cy - 2} '
+                     f'M{cx} {cy + 10} L {cx - 14} {cy + 26} M{cx} {cy + 10} L {cx + 14} {cy + 26}" '
+                     f'stroke="{col}" stroke-width="5" stroke-linecap="round" fill="none"/>')
+        else:  # 植物体
+            o.append(f'<path d="M{cx} {cy + 26} V {cy - 6}" stroke="{GREEN}" stroke-width="4.5" stroke-linecap="round"/>')
+            for sgn in (-1, 1):
+                o.append(f'<path d="M{cx} {cy - 2} q {sgn * 26} -4 {sgn * 30} -24 q {-sgn * 24} 2 {-sgn * 30} 24 Z" fill="{GREEN}" opacity=".8"/>')
+            o.append(f'<path d="M{cx} {cy - 6} q -3 -20 6 -28 q 8 12 -6 28 Z" fill="{GREEN}"/>')
+            o.append(f'<path d="M{cx - 20} {cy + 28} h 40" stroke="#A98A68" stroke-width="4" stroke-linecap="round"/>')
+        return ''.join(o)
+
+    rows = [('动物体', ['细胞', '组织', '器官', '系统', '个体'], BLUE, 36),
+            ('植物体', ['细胞', '组织', '器官', '植物体'], GREEN, 252)]
+    for label, items, color, y0 in rows:
+        s.append(f'<text x="14" y="{y0 + 62}" font-size="17" font-weight="800" fill="{color}">{label}</text>')
         n = len(items)
-        gap = 18
-        cw = (w - 130 - gap * (n - 1)) / n
+        gap = 26
+        cw = (w - 128 - gap * (n - 1)) / n
         for i, it in enumerate(items):
-            x = 120 + i * (cw + gap)
-            s.append(f'<rect x="{x:.1f}" y="{y0}" width="{cw:.1f}" height="88" rx="14" fill="#FFFFFF" stroke="#CFE2E8"/>')
-            s.append(f'<text x="{x + cw / 2:.1f}" y="{y0 + 52}" text-anchor="middle" font-size="26" font-weight="700" fill="#122A36">{it}</text>')
+            x = 112 + i * (cw + gap)
+            s.append(_card(x, y0, cw, 122, '#CFE2E8'))
+            s.append(icon(it, x + cw / 2, y0 + 44, color, plant=(label == '植物体')))
+            s.append(f'<text x="{x + cw / 2:.1f}" y="{y0 + 104}" text-anchor="middle" font-size="21" font-weight="700" fill="{INK}">{it}</text>')
             if i < n - 1:
-                s.append(f'<line x1="{x + cw + 1:.1f}" y1="{y0 + 44}" x2="{x + cw + gap - 1:.1f}" y2="{y0 + 44}" stroke="{color}" stroke-width="2"/>')
-    s.append(f'<text x="490" y="424" text-anchor="middle" font-size="15" fill="#8397A1">植物没有“系统”这一层次；动物体的结构层次比植物体多“系统”</text>')
+                s.append(f'<line x1="{x + cw + 3:.1f}" y1="{y0 + 61}" x2="{x + cw + gap - 5:.1f}" y2="{y0 + 61}" '
+                         f'stroke="{color}" stroke-width="2.8" marker-end="url(#levels-ar)"/>')
+    s.append(f'<text x="490" y="432" text-anchor="middle" font-size="15" fill="{FAINT}">植物没有“系统”这一层次；动物体的结构层次比植物体多“系统”</text>')
     return fig_wrap(''.join(s), w, h)
 
 
 def fig_flower_cycle(w=760, h=520):
     return fig_cycle([('传粉', '花粉落到柱头'), ('受精', '精子与卵细胞结合'), ('结果', '子房发育成果实'), ('萌发', '种子长成幼苗')],
                      w, h, cx=380, cy=260, r=178, note='有性生殖的完整链条')
+
 
 
 # ---------------- 页面模板 ----------------

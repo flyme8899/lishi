@@ -1,126 +1,171 @@
 # -*- coding: utf-8 -*-
-"""程序化原创生成五章封面 assets/covers/ch1-5.jpg（无外部图源）。"""
-import math
+"""五章封面 assets/covers/ch1-5.jpg：实物照片（Wikimedia Commons 自由授权）统一加工。
+
+每张封面 = 一张实拍照片，经裁切（3:2 焦点构图）、调色（饱和/对比/锐化）、
+科学蓝-纸面风格叠层（底部青蓝渐变、暗角、内框线、章色标）后，
+以 2400x1600 超采样渲染再降采样到 1200x800，JPEG quality=92 输出。
+封面本身无文字；出处与授权见下表（CC BY / CC BY-SA 要求署名并注明改动，
+改动即上述裁切/调色/叠层；BY-SA 封面再分发须沿用相同或兼容许可）。
+
+来源（2026-12-16 经 Commons API 核对授权后下载至 tools/cover_src/ 缓存，
+输出图为本地文件，不热链）：
+  ch1 生物生殖  “Peach flowers 21 March 2022.jpg”  Terragio67          CC BY-SA 4.0
+      https://commons.wikimedia.org/wiki/File:Peach_flowers_21_March_2022.jpg
+  ch2 微观结构  “Common-salt.jpg”（食盐晶体微距）  Edal Anton Lefterov  CC BY-SA 3.0
+      https://commons.wikimedia.org/wiki/File:Common-salt.jpg
+  ch3 物质特性  “Balance5.jpg”（古董分析天平细节） Sarcyn              CC BY-SA 3.0
+      https://commons.wikimedia.org/wiki/File:Balance5.jpg
+  ch4 大地      “Grand Canyon 20060612.jpg”（地层） Rigel              CC BY-SA 3.0
+      https://commons.wikimedia.org/wiki/File:Grand_Canyon_20060612.jpg
+  ch5 制造工程  “ITMO 3D Print.jpg”（3D 打印机）    ITMO University     CC BY-SA 4.0
+      https://commons.wikimedia.org/wiki/File:ITMO_3D_Print.jpg
+
+用法：python3 tools/make_covers.py [--force]   # --force 重新下载原图
+缓存命中时不联网；首次运行经 Commons API 校验授权与预期一致才下载，
+授权不符直接报错停下，避免误用未授权图片。
+"""
+import json
 import os
-import random
+import sys
+import urllib.parse
+import urllib.request
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                   'assets', 'covers')
-W, H = 1200, 800
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(HERE), 'assets', 'covers')
+CACHE = os.path.join(HERE, 'cover_src')
+W, H = 1200, 800          # 输出尺寸
+SS = 2                    # 超采样倍率（2400x1600 渲染后降采样，边缘更干净）
+API = 'https://commons.wikimedia.org/w/api.php'
+UA = {'User-Agent': 'lishi-science7b-cover-tool/1.0 (educational courseware)'}
+
+# 章色与 decks/figbase.py 配色一致：RED / BLUE / AMBER / AMBER / PURPLE
+CHAPTERS = [
+    # key, Commons 文件名, 作者, 预期授权, 焦点(fx, fy), 缩放, 章色, 调色(color, contrast, bright, sharp)
+    ('ch1', 'Peach flowers 21 March 2022.jpg', 'Terragio67', 'CC BY-SA 4.0',
+     (0.50, 0.42), 1.00, (178, 58, 44), (1.12, 1.05, 1.02, 1.25)),
+    ('ch2', 'Common-salt.jpg', 'Edal Anton Lefterov', 'CC BY-SA 3.0',
+     (0.50, 0.50), 1.04, (42, 107, 168), (1.05, 1.10, 1.04, 1.35)),
+    ('ch3', 'Balance5.jpg', 'Sarcyn', 'CC BY-SA 3.0',
+     (0.52, 0.27), 1.00, (185, 114, 19), (1.06, 1.07, 1.01, 1.30)),
+    ('ch4', 'Grand Canyon 20060612.jpg', 'Rigel', 'CC BY-SA 3.0',
+     (0.50, 0.60), 1.24, (185, 114, 19), (1.14, 1.06, 1.02, 1.25)),
+    ('ch5', 'ITMO 3D Print.jpg', 'ITMO University', 'CC BY-SA 4.0',
+     (0.37, 0.54), 1.28, (91, 79, 158), (1.10, 1.06, 1.01, 1.30)),
+]
+
+TEAL = (14, 110, 126)     # figbase TEAL #0E6E7E
+PAPER = (255, 253, 248)   # figbase PAPER #FFFDF8
+INK = (34, 50, 59)        # figbase INK #22323B
 
 
-def gradient(top, bottom):
-    img = Image.new('RGB', (W, H), top)
+def _get(req, tries=3):
+    """带重试的 GET（Commons 偶发断连）。"""
+    import time
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(2 * (i + 1))
+
+
+def fetch(title, expect_license, cache_path, force=False):
+    """经 Commons API 核授权后下载 2400px 宽版本到缓存；缓存命中直接用。"""
+    if os.path.exists(cache_path) and not force:
+        return cache_path
+    q = urllib.parse.urlencode({
+        'action': 'query', 'format': 'json', 'prop': 'imageinfo',
+        'iiprop': 'url|extmetadata', 'iiurlwidth': '2400',
+        'titles': 'File:' + title})
+    req = urllib.request.Request(API + '?' + q, headers=UA)
+    data = json.loads(_get(req))
+    page = next(iter(data['query']['pages'].values()))
+    info = page['imageinfo'][0]
+    lic = info['extmetadata']['LicenseShortName']['value']
+    if lic != expect_license:
+        raise SystemExit(f'授权不符，停下：{title} 预期 {expect_license}，实际 {lic}')
+    url = info.get('thumburl') or info['url']
+    blob = _get(urllib.request.Request(url, headers=UA))
+    os.makedirs(CACHE, exist_ok=True)
+    with open(cache_path, 'wb') as f:
+        f.write(blob)
+    print(f'  下载 {title} [{lic}] {len(blob)} bytes')
+    return cache_path
+
+
+def cover_crop(img, fx, fy, zoom):
+    """按焦点 (fx, fy) 与缩放裁出 3:2 画面并放大到超采样尺寸。"""
+    tw, th = W * SS, H * SS
+    scale = max(tw / img.width, th / img.height) * zoom
+    cw, ch = tw / scale, th / scale
+    x0 = min(max(img.width * fx - cw / 2, 0), img.width - cw)
+    y0 = min(max(img.height * fy - ch / 2, 0), img.height - ch)
+    box = (round(x0), round(y0), round(x0 + cw), round(y0 + ch))
+    return img.crop(box).resize((tw, th), Image.LANCZOS)
+
+
+def _alpha_gradient(size, top_alpha, bottom_alpha):
+    """竖直 alpha 渐变蒙版（top_alpha -> bottom_alpha）。"""
+    g = Image.linear_gradient('L').resize(size)
+    if bottom_alpha < top_alpha:  # 反向：上浓下淡
+        g = ImageOps.invert(g)
+        lo, hi = bottom_alpha, top_alpha
+    else:
+        lo, hi = top_alpha, bottom_alpha
+    return g.point(lambda v: round(lo + (hi - lo) * v / 255))
+
+
+def style(img, accent):
+    """统一风格叠层：科学蓝染色、底部青蓝渐变、顶部纸光、暗角、内框、章色标。"""
+    img = Image.blend(img, Image.new('RGB', img.size, TEAL), 0.03)
+    # 底部青蓝渐变（压暗下沿，托住卡片标题区）+ 顶部纸面微光
+    for color, a_top, a_bot in ((TEAL, 0, 82), (PAPER, 30, 0)):
+        layer = Image.new('RGB', img.size, color)
+        img = Image.composite(layer, img, _alpha_gradient(img.size, a_top, a_bot))
+    # 暗角：椭圆蒙版模糊后反相，边缘压向 INK
+    mask = Image.new('L', img.size, 0)
+    ImageDraw.Draw(mask).ellipse(
+        [-img.width * 0.18, -img.height * 0.28, img.width * 1.18, img.height * 1.28],
+        fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(180 * SS // 2))
+    img = Image.composite(img, Image.new('RGB', img.size, INK),
+                          mask.point(lambda v: round(105 + 150 * v / 255)))
+    # 内框细线 + 左下章色标（无文字，五章一致）
     d = ImageDraw.Draw(img, 'RGBA')
-    for y in range(H):
-        t = y / H
-        d.line([(0, y), (W, y)],
-               fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
-    return img, d
-
-
-def ch1():
-    img, d = gradient((214, 240, 232), (250, 226, 224))
-    random.seed(1)
-    for _ in range(26):  # 枝条与叶
-        x, y = random.uniform(0, W), random.uniform(0, H)
-        d.ellipse([x, y, x + 90, y + 34], fill=(70, 150, 105, 70))
-    cx, cy = 600, 400
-    for k in range(5):  # 五瓣桃花
-        a = -math.pi / 2 + k * 2 * math.pi / 5
-        px, py = cx + 190 * math.cos(a), cy + 190 * math.sin(a)
-        d.ellipse([px - 150, py - 150, px + 150, py + 150],
-                  fill=(244, 150, 170, 235), outline=(205, 95, 125, 255), width=5)
-    d.ellipse([cx - 70, cy - 70, cx + 70, cy + 70], fill=(252, 214, 120, 255))
-    for k in range(28):  # 雄蕊
-        a = k * 2 * math.pi / 28
-        x2, y2 = cx + 115 * math.cos(a), cy + 115 * math.sin(a)
-        d.line([(cx, cy), (x2, y2)], fill=(190, 90, 110, 255), width=4)
-        d.ellipse([x2 - 9, y2 - 9, x2 + 9, y2 + 9], fill=(160, 60, 85, 255))
+    m = 26 * SS
+    d.rectangle([m, m, img.width - m, img.height - m],
+                outline=PAPER + (110,), width=3 * SS // 2)
+    bx, by = 54 * SS, img.height - 62 * SS
+    d.rounded_rectangle([bx, by, bx + 118 * SS, by + 13 * SS], 6 * SS,
+                        fill=accent + (235,))
+    d.ellipse([bx + 132 * SS, by, bx + 145 * SS, by + 13 * SS],
+              fill=PAPER + (235,))
     return img
 
 
-def ch2():
-    img, d = gradient((18, 48, 92), (32, 96, 150))
-    random.seed(2)
-    for _ in range(90):  # 微粒
-        x, y, r = random.uniform(0, W), random.uniform(0, H), random.uniform(4, 16)
-        d.ellipse([x - r, y - r, x + r, y + r], fill=(170, 215, 255, 110))
-    # 食盐晶体格点
-    for i in range(5):
-        for j in range(4):
-            x, y = 360 + i * 120, 210 + j * 120
-            if i < 4:
-                d.line([(x, y), (x + 120, y)], fill=(200, 225, 255, 160), width=5)
-            if j < 3:
-                d.line([(x, y), (x, y + 120)], fill=(200, 225, 255, 160), width=5)
-            r = 34 if (i + j) % 2 == 0 else 24
-            c = (120, 90, 220, 255) if (i + j) % 2 == 0 else (110, 220, 170, 255)
-            d.ellipse([x - r, y - r, x + r, y + r], fill=c,
-                      outline=(255, 255, 255, 220), width=3)
-    return img
-
-
-def ch3():
-    img, d = gradient((250, 238, 214), (240, 214, 170))
-    cx = 600
-    d.line([(cx, 150), (cx, 620)], fill=(90, 70, 45, 255), width=16)
-    d.line([(cx - 340, 230), (cx + 340, 230)], fill=(90, 70, 45, 255), width=14)
-    d.polygon([(cx - 26, 620), (cx + 26, 620), (cx, 150)], fill=(120, 95, 60, 255))
-    d.rectangle([cx - 190, 620, cx + 190, 665], fill=(90, 70, 45, 255))
-    for sx in (cx - 340, cx + 340):  # 吊盘
-        for dx in (-110, 0, 110):
-            d.line([(sx, 230), (sx + dx, 430)], fill=(110, 90, 60, 255), width=5)
-        d.chord([sx - 140, 380, sx + 140, 500], 0, 180, fill=(205, 170, 105, 255),
-                outline=(120, 95, 60, 255), width=5)
-    d.ellipse([cx - 395, 360, cx - 285, 445], fill=(185, 115, 55, 255))  # 物体
-    for i, h in enumerate((70, 52, 38)):  # 砝码
-        x = cx + 255 + i * 62
-        d.rectangle([x, 445 - h, x + 48, 445], fill=(70, 70, 80, 255))
-    d.ellipse([cx - 14, 128, cx + 14, 156], fill=(185, 60, 45, 255))
-    return img
-
-
-def ch4():
-    img, d = gradient((225, 240, 220), (170, 205, 165))
-    cols = [(120, 175, 105), (150, 190, 110), (195, 205, 130),
-            (220, 195, 135), (205, 165, 110), (175, 130, 95)]
-    for k in range(6):  # 等高线分层
-        pts = []
-        for x in range(0, W + 40, 40):
-            y = 640 - k * 82 + 55 * math.sin(x / 230 + k * 0.9)
-            pts.append((x, y))
-        d.polygon(pts + [(W, H), (0, H)], fill=cols[k] + (255,))
-        d.line(pts, fill=(105, 85, 60, 200), width=4)
-    for cx, cy in ((380, 300), (820, 230)):  # 山峰同心等高线
-        for r in range(150, 20, -26):
-            d.ellipse([cx - r, cy - r * 0.62, cx + r, cy + r * 0.62],
-                      outline=(120, 95, 65, 210), width=4)
-    return img
-
-
-def ch5():
-    img, d = gradient((232, 230, 248), (205, 200, 235))
-    d.rectangle([250, 120, 950, 680], outline=(80, 70, 140, 255), width=18)
-    d.line([(250, 210), (950, 210)], fill=(80, 70, 140, 255), width=14)
-    d.rectangle([540, 175, 660, 260], fill=(95, 80, 165, 255))  # 喷头
-    d.polygon([(585, 260), (615, 260), (600, 300)], fill=(60, 50, 110, 255))
-    for i in range(9):  # 逐层成型
-        wdt = 300 - abs(i - 4) * 26
-        y = 640 - i * 34
-        d.rounded_rectangle([600 - wdt // 2, y - 28, 600 + wdt // 2, y],
-                            12, fill=(240, 150, 70, 255),
-                            outline=(200, 110, 45, 255), width=3)
-    d.line([(600, 300), (600, 370)], fill=(240, 150, 70, 255), width=7)
-    return img
+def make(ch, force=False):
+    key, title, author, lic, (fx, fy), zoom, accent, grade = ch
+    src = fetch(title, lic, os.path.join(CACHE, key + '.jpg'), force)
+    img = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
+    img = cover_crop(img, fx, fy, zoom)
+    for enhancer, factor in zip(
+            (ImageEnhance.Color, ImageEnhance.Contrast,
+             ImageEnhance.Brightness, ImageEnhance.Sharpness), grade):
+        img = enhancer(img).enhance(factor)
+    img = style(img, accent).resize((W, H), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, key + '.jpg')
+    img.save(path, quality=92, subsampling=1, optimize=True, progressive=True)
+    print(f'OK {path} {img.width}x{img.height} {os.path.getsize(path)} bytes'
+          f'  <- {title} / {author} / {lic}（裁切+调色+叠层）')
+    return path
 
 
 if __name__ == '__main__':
-    os.makedirs(OUT, exist_ok=True)
-    for name, fn in [('ch1', ch1), ('ch2', ch2), ('ch3', ch3),
-                     ('ch4', ch4), ('ch5', ch5)]:
-        p = os.path.join(OUT, name + '.jpg')
-        fn().save(p, quality=88)
-        print('OK', p, os.path.getsize(p))
+    force = '--force' in sys.argv
+    for chapter in CHAPTERS:
+        make(chapter, force)

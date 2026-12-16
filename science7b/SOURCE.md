@@ -7,7 +7,7 @@ decks/     课件生成器（common / figbase / figs_* / pages_* / ch* / l1–l5
 _blender/  Blender 建模脚本（lib + 桃花、氯化钠晶体、托盘天平、等高线地形、FDM 打印机）
 models/    导出的 GLB（5 个已入库：peach_flower / molecule_salt / balance / terrain / printer）
 _tpl/      three.js 与 b3d.js（本地三维查看器 + 兼容层）
-assets/covers/  五章封面 ch1–ch5.jpg（tools/make_covers.py 程序化原创生成）
+assets/covers/  五章封面 ch1–ch5.jpg（实物照片，Wikimedia Commons CC BY-SA，见下）
 tools/     make_covers.py 封面生成器
 ```
 
@@ -30,3 +30,13 @@ python3 audit2.py                                      # 章级知识点核查
 
 三维模型由 `_blender/*.py` 在 Blender 4.x 中生成并导出到 `models/`；
 修改模型后重新导出 GLB 再重跑生成器即可，页面无需改动。
+
+## 封面照片出处（CC BY-SA，裁切调色后使用）
+
+- ch1 桃花：Terragio67, *Peach flowers 21 March 2022.jpg*, CC BY-SA 4.0
+- ch2 食盐晶体：Edal Anton Lefterov, *Common-salt.jpg*, CC BY-SA 3.0
+- ch3 分析天平：Sarcyn, *Balance5.jpg*, CC BY-SA 3.0
+- ch4 大峡谷地层：Rigel, *Grand Canyon 20060612.jpg*, CC BY-SA 3.0
+- ch5 3D 打印机：ITMO University, *ITMO 3D Print.jpg*, CC BY-SA 4.0
+
+均经 Wikimedia Commons 下载，焦点裁切、调色并加统一叠层；再分发须保留署名并沿用相同/兼容许可。生成脚本 `tools/make_covers.py` 头注释含完整出处。

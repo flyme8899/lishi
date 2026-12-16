@@ -83,10 +83,10 @@ window.B3D = (function () {
     var mdef = g.json.meshes[mi], group = new THREE.Group();
     mdef.primitives.forEach(function (p) {
       var geo = new THREE.BufferGeometry();
-      ['POSITION', 'NORMAL', 'TEXCOORD_0'].forEach(function (k) {
+      ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0'].forEach(function (k) {
         if (p.attributes[k] === undefined) return;
         var a = accessorData(g, p.attributes[k]);
-        var name = k === 'POSITION' ? 'position' : (k === 'NORMAL' ? 'normal' : 'uv');
+        var name = k === 'POSITION' ? 'position' : (k === 'NORMAL' ? 'normal' : (k === 'COLOR_0' ? 'color' : 'uv'));
         geo.setAttribute(name, new THREE.BufferAttribute(a.data, a.n));
       });
       if (p.indices !== undefined) {
@@ -95,6 +95,7 @@ window.B3D = (function () {
       }
       if (!geo.attributes.normal) geo.computeVertexNormals();
       var mtl = p.material !== undefined ? material(g, p.material) : new THREE.MeshStandardMaterial({ color: 0xcccccc });
+      if (geo.attributes.color) mtl.vertexColors = true;   /* 分层设色等顶点色烘焙 */
       var node = new THREE.Mesh(geo, mtl);
       node.name = mdef.name || ('mesh' + mi);
       node.userData.prim = p;
