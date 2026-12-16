@@ -171,16 +171,189 @@ body.hide-kp .kps{display:none;}
   <div class="kps"><b>考 点</b><ul><li>土壤由矿物质、腐殖质、水、空气组成</li><li>砂土、壤土、黏土的差异</li><li>团粒结构利于保水通气</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>探究活动</div><h2>比较三种土壤的渗水性</h2><p class="lead">取等量砂土、壤土、黏土装入漏斗，倒入等量水，比较渗出水量的多少和快慢。</p></div>
-  <div class="pbody">
+  <div class="pbody vx-page" style="grid-template-columns:500px 1fr;">
     <div class="steps"><ol><li><span class="n">1</span><div><b>装样</b><em>三个相同漏斗，铺滤纸，分别加入等量（如 50 g）三种土壤，轻压实程度相同。</em></div></li><li><span class="n">2</span><div><b>注水</b><em>同时倒入等量水（如 50 mL），开始计时。</em></div></li><li><span class="n">3</span><div><b>观察</b><em>记录 1 分钟内渗出的水量，比较快慢与浑浊程度。</em></div></li><li><span class="n">4</span><div><b>归纳</b><em>砂土渗水最快最多，黏土最慢最少，壤土居中。</em></div></li></ol></div>
-    <div class="cards"><div class="card "><h3><em>控制</em>变量</h3><p>土壤质量、压实程度、水量、漏斗规格必须相同。</p></div><div class="card blue"><h3><em>规范</em>安全</h3><p>实验后洗手；土壤样本不取自污染地块。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>当地要种蔬菜，请根据渗水性实验结果推荐一种土壤，并说明理由。</p></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0;"><div class="figbox" style="flex:1;min-height:0;"><div class="fig-title">虚拟实验 · 动手操作</div>
+<style>
+.vx{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;font-size:15px;color:#22323B;}
+.vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
+.vx-ctl .grp{display:flex;align-items:center;gap:6px;}
+.vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
+.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
+  padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;}
+.vx button:hover{border-color:#16909F;color:#0E6E7E;}
+.vx button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.vx button.go{background:#B97213;border-color:#B97213;color:#fff;font-weight:700;}
+.vx button:disabled{opacity:.45;cursor:default;}
+.vx input[type=range]{accent-color:#0E6E7E;width:150px;}
+.vx input[type=text]{border:1px solid #C8DCE4;border-radius:8px;padding:5px 10px;
+  font-size:15px;width:110px;font-family:inherit;color:#22323B;}
+.vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#FCFEFE,#F2F8FA);border:1px solid #E1EDF1;border-radius:12px;overflow:hidden;}
+.vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
+.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#F4FAFC;
+  border:1px solid #DCE8EE;border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.55;}
+.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx-read .concl{flex-basis:100%;color:#5A4630;}
+.vx-read .concl b{color:#B97213;}
+.vx-page .vx-cards{flex-direction:row;}
+.vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
+.vx-page .card{padding:12px 16px;}
+.vx-page .card h3{font-size:17px;margin-bottom:4px;}
+.vx-page .card p{font-size:14px;line-height:1.58;}
+.vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
+.vx-page .steps li{padding:13px 16px;}
+.vx-page .steps em{font-size:14px;line-height:1.6;}
+</style>
+<div class="vx" id="vx-permeability"><div class="vx-ctl"><span class="grp"><label>每组倒入水量 <b class="wval">50 mL</b>（三组相同）</label><input type="range" class="water" min="20" max="80" step="10" value="50"></span><button type="button" class="go run">同时倒水并计时</button><button type="button" class="reset">重置</button></div><div class="vx-stage"><svg viewBox="0 0 960 400">
+<rect width="960" height="400" fill="#F7FAFB"/>
+<g class="setups"></g>
+<text x="480" y="384" text-anchor="middle" font-size="14.5" fill="#93A5AE">三组土壤质量、压实程度、漏斗规格、水量都相同——唯一不同的是土壤质地</text>
+</svg></div><div class="vx-read"><span>计时：<b class="r-t">0 s</b></span><span>砂土渗出：<b class="r-0">0 mL</b></span><span>壤土渗出：<b class="r-1">0 mL</b></span><span>黏土渗出：<b class="r-2">0 mL</b></span><span class="concl">预测：同样倒 50 mL 水，1 分钟后哪组渗出的水最多？</span></div><script>(function(){var root=document.getElementById("vx-permeability");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});function anim(dur,fn,done){var t0=null;function fr(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);fn(p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);}
+var NS='http://www.w3.org/2000/svg';
+function el(g,t,at){var x=document.createElementNS(NS,t);
+  for(var k in at)x.setAttribute(k,at[k]);g.appendChild(x);return x;}
+/* frac: 最终渗出比例（其余被土壤保住），tau: 快慢 */
+var SOILS=[{name:'砂土',col:'#D9BE8C',grain:5.5,frac:0.86,tau:7},
+           {name:'壤土',col:'#A98A68',grain:3.6,frac:0.62,tau:18},
+           {name:'黏土',col:'#8A6B52',grain:2.0,frac:0.34,tau:42}];
+var XS=[200,480,760];
+function seeded(s){return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
+function draw(t,poured){
+  var g=$('.setups');g.innerHTML='';
+  SOILS.forEach(function(s,i){
+    var cx=XS[i];
+    var out=poured*s.frac*(1-Math.exp(-t/s.tau));
+    var remain=Math.max(0,poured-out);
+    var title=el(g,'text',{x:cx,y:44,'text-anchor':'middle','font-size':18,
+      'font-weight':700,fill:'#4B6472'});
+    title.textContent=s.name+'（50 g）';
+    /* 漏斗 */
+    el(g,'path',{d:'M'+(cx-96)+' 66 L'+(cx+96)+' 66 L'+(cx+16)+' 168 L'+(cx+16)
+      +' 216 L'+(cx-16)+' 216 L'+(cx-16)+' 168 Z',fill:'#EFF6FA',
+      stroke:'#9FBCCB','stroke-width':2.6});
+    /* 土壤层（颗粒大小示意质地） */
+    el(g,'path',{d:'M'+(cx-78)+' 88 L'+(cx+78)+' 88 L'+(cx+22)+' 160 L'+(cx-22)+' 160 Z',
+      fill:s.col,opacity:0.9});
+    var rnd=seeded(400+i*31);
+    for(var k=0;k<26;k++){
+      var gy=94+rnd()*58,half=74-(gy-88)*0.72;
+      el(g,'circle',{cx:cx+(rnd()*2-1)*half,cy:gy,r:s.grain*(0.6+rnd()*0.7),
+        fill:'#fff',opacity:0.28});
+    }
+    /* 土壤上方积水：渗得慢的积得久 */
+    var pondH=Math.min(20,remain/poured*20)*(t>0?1:0);
+    if(pondH>1)el(g,'rect',{x:cx-84,y:88-pondH,width:168,height:pondH,
+      fill:'#7FB8D8',opacity:0.8});
+    /* 滴水 */
+    if(t>0&&out<poured*s.frac*0.98){
+      var speed=1/s.tau;
+      for(var dI=0;dI<3;dI++){
+        var dy=224+((t*90*speed*8+dI*26)%52);
+        el(g,'path',{d:'M'+cx+' '+dy+' q6 9 6 13 a6 6 0 1 1 -12 0 q0-4 6-13z',
+          fill:'#4E8FB5',opacity:0.85});
+      }
+    }
+    /* 量筒接水 */
+    el(g,'path',{d:'M'+(cx-44)+' 262 L'+(cx-44)+' 344 Q'+(cx-44)+' 356 '+(cx-32)
+      +' 356 L'+(cx+32)+' 356 Q'+(cx+44)+' 356 '+(cx+44)+' 344 L'+(cx+44)+' 262',
+      fill:'#EFF6FA',stroke:'#9FBCCB','stroke-width':2.6});
+    var h=out/80*82;
+    el(g,'rect',{x:cx-40,y:352-h,width:80,height:h,fill:'#7FB8D8',opacity:0.85});
+    var vt=el(g,'text',{x:cx,y:376,'text-anchor':'middle','font-size':14.5,
+      'font-weight':700,fill:'#0E6E7E'});
+    vt.textContent=out.toFixed(1)+' mL';
+    $('.r-'+i).textContent=out.toFixed(1)+' mL';
+  });
+  $('.r-t').textContent=t.toFixed(0)+' s';
+}
+var running=false;
+$('.water').oninput=function(){$('.wval').textContent=this.value+' mL';draw(0,0);};
+function reset(){running=false;draw(0,0);
+  $('.concl').innerHTML='预测：同样倒水，1 分钟后哪组渗出的水最多？';}
+$('.reset').onclick=reset;
+$('.run').onclick=function(){
+  if(running)return;running=true;
+  var poured=+$('.water').value,last=null,t=0;
+  function fr(ts){
+    if(!running)return;
+    if(last===null)last=ts;
+    t+=(ts-last)/1000*6;last=ts;          /* 6 倍速，60 s 约 10 s 播完 */
+    if(t>=60){draw(60,poured);running=false;
+      var o=SOILS.map(function(s){return poured*s.frac*(1-Math.exp(-60/s.tau));});
+      $('.concl').innerHTML='结论：1 分钟渗出砂土 <b>'+o[0].toFixed(1)+' mL</b> ＞ 壤土 <b>'
+        +o[1].toFixed(1)+' mL</b> ＞ 黏土 <b>'+o[2].toFixed(1)+' mL</b>。'
+        +'砂粒大、空隙大，渗水快但保水差；黏粒细，保水强但通气透水差；壤土居中，最宜种植。';
+      return;}
+    draw(t,poured);requestAnimationFrame(fr);
+  }
+  requestAnimationFrame(fr);
+};
+draw(0,0);
+})();</script></div></div><div class="cards vx-cards"><div class="card "><h3><em>控制</em>变量</h3><p>土壤质量、压实程度、水量、漏斗规格必须相同。</p></div><div class="card blue"><h3><em>规范</em>安全</h3><p>实验后洗手；土壤样本不取自污染地块。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>当地要种蔬菜，请根据渗水性实验结果推荐一种土壤，并说明理由。</p></div></div></div>
   </div>
   <div class="kps"><b>考 点</b><ul><li>渗水性与土壤质地的关系</li><li>对照实验的变量控制</li><li>因地制宜选土壤</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>核心新知</div><h2>土壤从哪里来</h2><p class="lead">土壤不是天生就有的。裸露的岩石先被风化变成碎屑，碎屑中混入动植物遗体分解形成的腐殖质，经过漫长的时间，才形成能供植物生长的土壤。</p></div>
   <div class="pbody">
       <div class="cards"><div class="card "><h3><em>物理·化学</em>风化：岩石变碎屑</h3><p><b>物理风化</b>：温度变化使岩石胀裂，水结冰把岩石撑开；<b>化学风化</b>：水、空气与岩石发生反应，使其分解。</p></div><div class="card green"><h3><em>生物作用</em>腐殖质的积累</h3><p>动植物遗体被细菌、真菌分解，形成<b>腐殖质</b>，使土壤颜色变深、结构变好，能保水保肥。腐殖质越多，土壤越肥沃。</p></div><div class="card blue"><h3><em>时间</em>成土很慢</h3><p>形成 1 cm 厚的土壤，往往需要上百年甚至更久；而一场暴雨可能冲走多年的表土。所以土壤是“不可再生”的资源，必须保护。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>用一句话概括“岩石→土壤”的关键步骤，并说明为什么裸露的坡地容易水土流失。</p></div><div class="tip"><b>联系</b>土壤的固体部分＝风化形成的矿物质＋腐烂动植物形成的有机质；空隙中充满水和空气。</div></div>
-      <div class="figbox"><div class="fig-title">土壤的形成过程</div><svg class="" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker></defs><defs><radialGradient id="s-rock" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#D8CDB6"/><stop offset="100%" stop-color="#A99B7E"/></radialGradient><radialGradient id="s-soil" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#9A7648"/><stop offset="100%" stop-color="#5A4630"/></radialGradient></defs><circle cx="72" cy="56" r="24" fill="#F6C453" stroke="#D99A26" stroke-width="2"/><path d="M 102 56 L 112 56" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 93 77 L 100 84" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 72 86 L 72 96" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 51 77 L 44 84" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 42 56 L 32 56" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 51 35 L 44 28" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 72 26 L 72 16" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 93 35 L 100 28" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 430 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="#2A6BA8" stroke-width="1.4"/><path d="M 478 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="#2A6BA8" stroke-width="1.4"/><path d="M 526 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="#2A6BA8" stroke-width="1.4"/><text x="500" y="88" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冷热交替 · 水与冰 · 生物作用</text><line x1="28" y1="296" x2="228" y2="296" stroke="#D9CBB4" stroke-width="3"/><path d="M 40 292 L 64 214 L 104 180 L 150 192 L 186 224 L 216 292 Z" fill="url(#s-rock)" stroke="#8C7A5B" stroke-width="2"/><path d="M 64 214 L 120 234 L 150 192 M 120 234 L 126 292" fill="none" stroke="#8C7A5B" stroke-width="1.4" opacity=".6"/><text x="128" y="340" font-size="16" fill="#8C7A5B" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">裸露岩石</text><text x="128" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">岩浆岩、沉积岩出露地表</text><path d="M 230 240 L 270 240" fill="none" stroke="#8FA3AD" stroke-width="2.6" marker-end="url(#ah-8FA3AD)"/><line x1="274" y1="296" x2="474" y2="296" stroke="#D9CBB4" stroke-width="3"/><path d="M 294 292 L 302 258 L 330 264 L 338 292 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 342 292 L 351 240 L 385 246 L 394 292 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 402 292 L 409 262 L 435 268 L 442 292 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 321 244 L 328 214 L 352 220 L 359 244 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 379 234 L 385 208 L 407 214 L 413 234 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><circle cx="298" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="330" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="374" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="414" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="448" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><text x="374" y="340" font-size="16" fill="#A9793F" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风化碎屑</text><text x="374" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">热胀冷缩、冰劈、水蚀</text><path d="M 476 240 L 516 240" fill="none" stroke="#8FA3AD" stroke-width="2.6" marker-end="url(#ah-8FA3AD)"/><line x1="520" y1="296" x2="720" y2="296" stroke="#D9CBB4" stroke-width="3"/><path d="M 530 292 q 20 -92 90 -92 q 70 0 90 92 Z" fill="#B99A66" stroke="#7A6040" stroke-width="2"/><circle cx="568" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="596" cy="252" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="628" cy="240" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="658" cy="256" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="680" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="614" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="646" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><path d="M 576 204 q 0 -20 -12 -28 M 576 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/><path d="M 576 208 q -6 18 -14 26 M 576 208 q 0 20 2 30 M 576 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><path d="M 620 204 q 0 -20 -12 -28 M 620 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/><path d="M 620 208 q -6 18 -14 26 M 620 208 q 0 20 2 30 M 620 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><path d="M 664 204 q 0 -20 -12 -28 M 664 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/><path d="M 664 208 q -6 18 -14 26 M 664 208 q 0 20 2 30 M 664 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><text x="620" y="340" font-size="16" fill="#7A6040" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">混入腐殖质</text><text x="620" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">动植物遗体分解变黑</text><path d="M 722 240 L 762 240" fill="none" stroke="#8FA3AD" stroke-width="2.6" marker-end="url(#ah-8FA3AD)"/><line x1="766" y1="296" x2="966" y2="296" stroke="#D9CBB4" stroke-width="3"/><path d="M 776 292 q 20 -92 90 -92 q 70 0 90 92 Z" fill="url(#s-soil)" stroke="#5A4630" stroke-width="2"/><circle cx="814" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="842" cy="252" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="874" cy="240" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="904" cy="256" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="926" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="860" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="892" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><path d="M 822 204 q 0 -20 -12 -28 M 822 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/><path d="M 822 208 q -6 18 -14 26 M 822 208 q 0 20 2 30 M 822 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><path d="M 866 204 q 0 -20 -12 -28 M 866 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/><path d="M 866 208 q -6 18 -14 26 M 866 208 q 0 20 2 30 M 866 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><path d="M 910 204 q 0 -20 -12 -28 M 910 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/><path d="M 910 208 q -6 18 -14 26 M 910 208 q 0 20 2 30 M 910 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><path d="M 784 242 q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="1.6" opacity=".8"/><text x="952" y="246" font-size="13" fill="#5A4630" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">表层</text><path d="M 784 268 q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="1.6" opacity=".8"/><text x="952" y="272" font-size="13" fill="#5A4630" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">淋溶层</text><path d="M 784 294 q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="1.6" opacity=".8"/><text x="952" y="298" font-size="13" fill="#5A4630" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">母质层</text><text x="866" y="340" font-size="16" fill="#5A4630" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">成熟土壤</text><text x="866" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分层明显 · 供植物生长</text><rect x="210" y="398" width="580" height="48" rx="12" fill="#FFFCF5" stroke="#B97213" stroke-width="1.3"/><text x="500" y="428" font-size="14" fill="#8A6A2E" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">形成 1 cm 土壤往往需要上百年 · 须珍惜保护</text></svg><div class="cap">从裸露岩石到成熟土壤的四个阶段。</div></div>
+      <div class="figbox"><div class="fig-title">土壤的形成过程</div><svg class="" viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif"><defs><marker id="ah-2C8355" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2C8355"/></marker><marker id="ah-2A6BA8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2A6BA8"/></marker><marker id="ah-B23A2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A2C"/></marker><marker id="ah-8FA3AD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8FA3AD"/></marker><marker id="ah-B97213" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B97213"/></marker></defs><defs><radialGradient id="s-rock" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#D8CDB6"/><stop offset="100%" stop-color="#A99B7E"/></radialGradient><radialGradient id="s-soil" cx="38%" cy="34%" r="80%"><stop offset="0%" stop-color="#9A7648"/><stop offset="100%" stop-color="#5A4630"/></radialGradient></defs><style>
+.fearth-lf-fold{transform-box:fill-box;transform-origin:center;animation:fearth-lf-fold 3.6s ease-in-out infinite alternate}
+@keyframes fearth-lf-fold{from{transform:scaleX(1.015)}to{transform:scaleX(.955)}}
+.fearth-lf-push-l{animation:fearth-lf-push-l 3.6s ease-in-out infinite alternate}
+@keyframes fearth-lf-push-l{from{transform:translateX(-5px)}to{transform:translateX(5px)}}
+.fearth-lf-push-r{animation:fearth-lf-push-r 3.6s ease-in-out infinite alternate}
+@keyframes fearth-lf-push-r{from{transform:translateX(5px)}to{transform:translateX(-5px)}}
+.fearth-lf-up{animation:fearth-lf-up 4.2s ease-in-out infinite alternate}
+@keyframes fearth-lf-up{from{transform:translateY(3px)}to{transform:translateY(-5px)}}
+.fearth-lf-down{animation:fearth-lf-down 4.2s ease-in-out infinite alternate}
+@keyframes fearth-lf-down{from{transform:translateY(-3px)}to{transform:translateY(5px)}}
+.fearth-lf-rock{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-lf-rock 2.8s ease-in-out infinite alternate}
+@keyframes fearth-lf-rock{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.fearth-lf-debris{animation:fearth-lf-debris 1.8s ease-in-out infinite alternate}
+@keyframes fearth-lf-debris{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.fearth-lf-river{stroke-dasharray:3 11;animation:fearth-dash 1s linear infinite}
+@keyframes fearth-dash{to{stroke-dashoffset:-56}}
+.fearth-lf-delta{transform-box:fill-box;transform-origin:0 50%;animation:fearth-lf-delta 3.4s ease-in-out infinite alternate}
+@keyframes fearth-lf-delta{from{transform:scaleX(.82);opacity:.75}to{transform:scaleX(1.06);opacity:1}}
+.fearth-lf-wind{stroke-dasharray:7 7;animation:fearth-dash 1.2s linear infinite}
+.fearth-lf-sand{animation:fearth-lf-sand 2.4s ease-in-out infinite}
+@keyframes fearth-lf-sand{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(30px,7px);opacity:0}}
+.fearth-wx-sun{transform-box:view-box;animation:fearth-spin 26s linear infinite}
+@keyframes fearth-spin{to{transform:rotate(360deg)}}
+.fearth-wx-rain{animation:fearth-wx-rain 1.7s ease-in infinite}
+@keyframes fearth-wx-rain{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(74px);opacity:0}}
+.fearth-wx-card{opacity:0;animation:fearth-wx-card 8s ease-in-out infinite}
+@keyframes fearth-wx-card{0%{opacity:0}5%,20%{opacity:.9}28%,100%{opacity:0}}
+.fearth-wx-crack{stroke-dasharray:6 7;animation:fearth-dash 1.4s linear infinite}
+.fearth-wx-blocks{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-wx-blocks 3s ease-in-out infinite alternate}
+@keyframes fearth-wx-blocks{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(3px) rotate(.4deg)}}
+.fearth-wx-shoot{transform-box:fill-box;transform-origin:50% 100%;animation:fearth-sway 3s ease-in-out infinite alternate}
+@keyframes fearth-sway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.fearth-wx-layer{animation:fearth-wx-layer 3.6s ease-in-out infinite alternate}
+@keyframes fearth-wx-layer{from{opacity:.3}to{opacity:1}}
+.fearth-wx-arrow{animation:fearth-wx-arrow 1.6s ease-in-out infinite alternate}
+@keyframes fearth-wx-arrow{from{transform:translateX(-2px);opacity:.6}to{transform:translateX(3px);opacity:1}}
+.fearth-up-leaf-l{transform-box:fill-box;transform-origin:100% 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
+.fearth-up-leaf-r{transform-box:fill-box;transform-origin:0 82%;animation:fearth-sway 3.6s ease-in-out infinite alternate}
+.fearth-up-vapor{animation:fearth-up-vapor 2.6s ease-in-out infinite}
+@keyframes fearth-up-vapor{0%{transform:translateY(7px);opacity:0}35%{opacity:.85}100%{transform:translateY(-15px);opacity:0}}
+.fearth-up-up{animation:fearth-up-up 2.8s linear infinite}
+@keyframes fearth-up-up{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(-132px);opacity:0}}
+.fearth-up-down{animation:fearth-up-down 2.8s linear infinite}
+@keyframes fearth-up-down{0%{transform:translateY(0);opacity:0}14%{opacity:1}86%{opacity:1}100%{transform:translateY(132px);opacity:0}}
+.fearth-up-stem{animation:fearth-up-stem 3.4s linear infinite}
+@keyframes fearth-up-stem{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(-176px);opacity:0}}
+.fearth-up-soil{animation:fearth-up-soil 3s ease-in-out infinite}
+@keyframes fearth-up-soil{0%{transform:translate(0,0);opacity:0}25%{opacity:1}100%{transform:translate(var(--dx,0px),-36px);opacity:0}}
+.fearth-up-vessel{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
+.fearth-up-sieve{transform-box:fill-box;transform-origin:center;animation:fearth-up-pulse 2.2s ease-in-out infinite alternate}
+@keyframes fearth-up-pulse{from{transform:scale(.78);opacity:.6}to{transform:scale(1.22);opacity:1}}
+.fearth-up-cambium{transform-box:fill-box;transform-origin:center;animation:fearth-up-cambium 3.6s ease-in-out infinite alternate}
+@keyframes fearth-up-cambium{from{transform:scale(.992);opacity:.75}to{transform:scale(1.008);opacity:1}}
+@media (prefers-reduced-motion:reduce){[class*="fearth-"]{animation:none!important}}
+</style><circle cx="72" cy="56" r="24" fill="#F6C453" stroke="#D99A26" stroke-width="2"/><g class="fearth-wx-sun" style="transform-origin:72px 56px"><path d="M 102 56 L 112 56" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 93 77 L 100 84" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 72 86 L 72 96" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 51 77 L 44 84" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 42 56 L 32 56" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 51 35 L 44 28" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 72 26 L 72 16" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/><path d="M 93 35 L 100 28" stroke="#D99A26" stroke-width="2.6" stroke-linecap="round"/></g><path class="fearth-wx-rain" style="animation-delay:0.0s" d="M 430 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="#2A6BA8" stroke-width="1.4"/><path class="fearth-wx-rain" style="animation-delay:0.5s" d="M 478 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="#2A6BA8" stroke-width="1.4"/><path class="fearth-wx-rain" style="animation-delay:1.0s" d="M 526 30 q 14 16 0 30 q -14 -14 0 -30 Z" fill="#BFD9F0" stroke="#2A6BA8" stroke-width="1.4"/><text x="500" y="88" font-size="13.5" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">冷热交替 · 水与冰 · 生物作用</text><line x1="28" y1="296" x2="228" y2="296" stroke="#D9CBB4" stroke-width="3"/><rect class="fearth-wx-card" style="animation-delay:0s" x="24" y="148" width="208" height="150" rx="14" fill="none" stroke="#B97213" stroke-width="3"/><path d="M 40 292 L 64 214 L 104 180 L 150 192 L 186 224 L 216 292 Z" fill="url(#s-rock)" stroke="#8C7A5B" stroke-width="2"/><path d="M 64 214 L 120 234 L 150 192 M 120 234 L 126 292" fill="none" stroke="#8C7A5B" stroke-width="1.4" opacity=".6"/><path class="fearth-wx-crack" d="M 104 182 L 120 234 L 126 290" fill="none" stroke="#6B5327" stroke-width="2.6" stroke-linecap="round"/><text x="128" y="340" font-size="16" fill="#8C7A5B" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">裸露岩石</text><text x="128" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">岩浆岩、沉积岩出露地表</text><g class="fearth-wx-arrow" style="animation-delay:0.0s"><path d="M 230 240 L 270 240" fill="none" stroke="#8FA3AD" stroke-width="2.6" marker-end="url(#ah-8FA3AD)"/></g><line x1="274" y1="296" x2="474" y2="296" stroke="#D9CBB4" stroke-width="3"/><rect class="fearth-wx-card" style="animation-delay:2s" x="270" y="148" width="208" height="150" rx="14" fill="none" stroke="#B97213" stroke-width="3"/><g class="fearth-wx-blocks"><path d="M 294 292 L 302 258 L 330 264 L 338 292 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 342 292 L 351 240 L 385 246 L 394 292 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 402 292 L 409 262 L 435 268 L 442 292 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 321 244 L 328 214 L 352 220 L 359 244 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><path d="M 379 234 L 385 208 L 407 214 L 413 234 Z" fill="#E4D6BC" stroke="#A9793F" stroke-width="1.6"/><circle cx="298" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="330" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="374" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="414" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/><circle cx="448" cy="286" r="4" fill="#D8CDB6" stroke="#A9793F"/></g><text x="374" y="340" font-size="16" fill="#A9793F" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">风化碎屑</text><text x="374" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">热胀冷缩、冰劈、水蚀</text><g class="fearth-wx-arrow" style="animation-delay:0.25s"><path d="M 476 240 L 516 240" fill="none" stroke="#8FA3AD" stroke-width="2.6" marker-end="url(#ah-8FA3AD)"/></g><line x1="520" y1="296" x2="720" y2="296" stroke="#D9CBB4" stroke-width="3"/><rect class="fearth-wx-card" style="animation-delay:4s" x="516" y="148" width="208" height="150" rx="14" fill="none" stroke="#B97213" stroke-width="3"/><path d="M 530 292 q 20 -92 90 -92 q 70 0 90 92 Z" fill="#B99A66" stroke="#7A6040" stroke-width="2"/><circle cx="568" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="596" cy="252" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="628" cy="240" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="658" cy="256" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="680" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="614" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="646" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><g class="fearth-wx-shoot" style="animation-delay:0.0s"><path d="M 576 204 q 0 -20 -12 -28 M 576 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/></g><path d="M 576 208 q -6 18 -14 26 M 576 208 q 0 20 2 30 M 576 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><g class="fearth-wx-shoot" style="animation-delay:0.3s"><path d="M 620 204 q 0 -20 -12 -28 M 620 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/></g><path d="M 620 208 q -6 18 -14 26 M 620 208 q 0 20 2 30 M 620 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><g class="fearth-wx-shoot" style="animation-delay:0.6s"><path d="M 664 204 q 0 -20 -12 -28 M 664 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/></g><path d="M 664 208 q -6 18 -14 26 M 664 208 q 0 20 2 30 M 664 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><text x="620" y="340" font-size="16" fill="#7A6040" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">混入腐殖质</text><text x="620" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">动植物遗体分解变黑</text><g class="fearth-wx-arrow" style="animation-delay:0.5s"><path d="M 722 240 L 762 240" fill="none" stroke="#8FA3AD" stroke-width="2.6" marker-end="url(#ah-8FA3AD)"/></g><line x1="766" y1="296" x2="966" y2="296" stroke="#D9CBB4" stroke-width="3"/><rect class="fearth-wx-card" style="animation-delay:6s" x="762" y="148" width="208" height="150" rx="14" fill="none" stroke="#B97213" stroke-width="3"/><path d="M 776 292 q 20 -92 90 -92 q 70 0 90 92 Z" fill="url(#s-soil)" stroke="#5A4630" stroke-width="2"/><circle cx="814" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="842" cy="252" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="874" cy="240" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="904" cy="256" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="926" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="860" cy="274" r="3" fill="#3E2F1E" opacity=".55"/><circle cx="892" cy="270" r="3" fill="#3E2F1E" opacity=".55"/><g class="fearth-wx-shoot" style="animation-delay:0.0s"><path d="M 822 204 q 0 -20 -12 -28 M 822 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/></g><path d="M 822 208 q -6 18 -14 26 M 822 208 q 0 20 2 30 M 822 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><g class="fearth-wx-shoot" style="animation-delay:0.3s"><path d="M 866 204 q 0 -20 -12 -28 M 866 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/></g><path d="M 866 208 q -6 18 -14 26 M 866 208 q 0 20 2 30 M 866 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><g class="fearth-wx-shoot" style="animation-delay:0.6s"><path d="M 910 204 q 0 -20 -12 -28 M 910 204 q 2 -22 14 -30" fill="none" stroke="#2C8355" stroke-width="3" stroke-linecap="round"/></g><path d="M 910 208 q -6 18 -14 26 M 910 208 q 0 20 2 30 M 910 208 q 8 16 14 24" fill="none" stroke="#E8DCC2" stroke-width="1.8"/><path class="fearth-wx-layer" style="animation-delay:0.0s" d="M 784 242 q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="2.2"/><text x="952" y="246" font-size="13" fill="#5A4630" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">表层</text><path class="fearth-wx-layer" style="animation-delay:0.8s" d="M 784 268 q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="2.2"/><text x="952" y="272" font-size="13" fill="#5A4630" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">淋溶层</text><path class="fearth-wx-layer" style="animation-delay:1.6s" d="M 784 294 q 82 -18 164 0" fill="none" stroke="#F2E4C4" stroke-width="2.2"/><text x="952" y="298" font-size="13" fill="#5A4630" text-anchor="start" font-weight="700" letter-spacing="0" opacity="1" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">母质层</text><text x="866" y="340" font-size="16" fill="#5A4630" text-anchor="middle" font-weight="700" letter-spacing="0" opacity="1">成熟土壤</text><text x="866" y="366" font-size="13" fill="#5A6E78" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">分层明显 · 供植物生长</text><rect x="210" y="398" width="580" height="48" rx="12" fill="#FFFCF5" stroke="#B97213" stroke-width="1.3"/><text x="500" y="428" font-size="14" fill="#8A6A2E" text-anchor="middle" font-weight="600" letter-spacing="0" opacity="1">形成 1 cm 土壤往往需要上百年 · 须珍惜保护</text></svg><div class="cap">从裸露岩石到成熟土壤的四个阶段。</div></div>
     </div>
   <div class="kps"><b>考 点</b><ul><li>土壤由岩石风化碎屑与腐殖质等组成</li><li>物理风化与化学风化</li><li>成土极慢，土壤需要保护</li></ul></div>
 </section><section class="page">

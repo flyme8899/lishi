@@ -175,9 +175,152 @@ body.hide-kp .kps{display:none;}
   <div class="kps"><b>考 点</b><ul><li>1 个水分子由 2 个氢原子、1 个氧原子构成</li><li>模型是人为建构的</li><li>氯化钠中 Na⁺ 与 Cl⁻ 个数比为 1∶1</li></ul></div>
 </section><section class="page">
   <div class="phead"><div class="kick"><i></i>探究活动</div><h2>搭一个分子模型</h2><p class="lead">用不同颜色的橡皮泥表示不同原子，用牙签表示化学键，搭建水分子与二氧化碳分子模型。</p></div>
-  <div class="pbody">
+  <div class="pbody vx-page" style="grid-template-columns:500px 1fr;">
     <div class="steps"><ol><li><span class="n">1</span><div><b>分工</b><em>两人一组，一人搓球，一人负责连接与记录。</em></div></li><li><span class="n">2</span><div><b>搭建</b><em>先做 1 个大球（氧）和 2 个小球（氢），按约 105° 角连接。</em></div></li><li><span class="n">3</span><div><b>比较</b><em>再搭二氧化碳：1 个碳原子在中间，2 个氧原子在两侧呈直线排列。</em></div></li><li><span class="n">4</span><div><b>展示</b><em>说出模型中每种颜色代表什么原子，共有几个原子。</em></div></li></ol></div>
-    <div class="cards"><div class="card "><h3><em>规范</em>比例</h3><p>球的大小要区分原子种类，但不必按真实比例，避免误导。</p></div><div class="card blue"><h3><em>习惯</em>记录</h3><p>在模型旁贴标签，写清“颜色—原子种类—个数”。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>给你一个分子模型，数出原子种类和个数，写出它的化学式。</p></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0;"><div class="figbox" style="flex:1;min-height:0;"><div class="fig-title">虚拟实验 · 动手操作</div>
+<style>
+.vx{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;font-size:15px;color:#22323B;}
+.vx-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;}
+.vx-ctl .grp{display:flex;align-items:center;gap:6px;}
+.vx-ctl label{font-size:14px;color:#4B6472;white-space:nowrap;}
+.vx-ctl label b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx button{border:1px solid #C8DCE4;background:#F4FAFC;color:#33586B;border-radius:16px;
+  padding:5px 13px;font-size:14px;cursor:pointer;font-family:inherit;}
+.vx button:hover{border-color:#16909F;color:#0E6E7E;}
+.vx button.on{background:#0E6E7E;border-color:#0E6E7E;color:#fff;font-weight:600;}
+.vx button.go{background:#B97213;border-color:#B97213;color:#fff;font-weight:700;}
+.vx button:disabled{opacity:.45;cursor:default;}
+.vx input[type=range]{accent-color:#0E6E7E;width:150px;}
+.vx input[type=text]{border:1px solid #C8DCE4;border-radius:8px;padding:5px 10px;
+  font-size:15px;width:110px;font-family:inherit;color:#22323B;}
+.vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#FCFEFE,#F2F8FA);border:1px solid #E1EDF1;border-radius:12px;overflow:hidden;}
+.vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
+.vx-read{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#F4FAFC;
+  border:1px solid #DCE8EE;border-radius:10px;padding:8px 14px;font-size:14.5px;line-height:1.55;}
+.vx-read b{color:#0E6E7E;font-variant-numeric:tabular-nums;}
+.vx-read .concl{flex-basis:100%;color:#5A4630;}
+.vx-read .concl b{color:#B97213;}
+.vx-page .vx-cards{flex-direction:row;}
+.vx-page .vx-cards>*{flex:1 1 0;margin-top:0;}
+.vx-page .card{padding:12px 16px;}
+.vx-page .card h3{font-size:17px;margin-bottom:4px;}
+.vx-page .card p{font-size:14px;line-height:1.58;}
+.vx-page .tip{font-size:13.5px;line-height:1.55;padding:11px 14px;}
+.vx-page .steps li{padding:13px 16px;}
+.vx-page .steps em{font-size:14px;line-height:1.6;}
+</style>
+<div class="vx" id="vx-molecule"><div class="vx-ctl"><label>目标分子</label><span class="grp" data-seg="target"><button type="button" data-v="H2O" class=on>水 H₂O</button><button type="button" data-v="CO2">二氧化碳 CO₂</button></span><span class="grp"><label>添加原子</label><button type="button" data-add="H">＋ 氢 H</button><button type="button" data-add="O">＋ 氧 O</button><button type="button" data-add="C">＋ 碳 C</button></span><button type="button" class="go check">检查模型</button><button type="button" class="reset">清空</button></div><div class="vx-stage"><svg viewBox="0 0 960 400" class="stage-svg" style="touch-action:none;">
+<rect width="960" height="400" fill="#F7FAFB"/>
+<g class="bonds"></g><g class="atoms"></g>
+<text x="480" y="378" text-anchor="middle" font-size="14.5" fill="#93A5AE">点「添加原子」放入，拖动原子让它们靠拢相连；双击原子可移除。球的大小只区分种类，不代表真实比例。</text>
+</svg></div><div class="vx-read"><span>已放入：<b class="r-comp">—</b></span><span>连接：<b class="r-bond">—</b></span><span class="concl">先想一想：1 个水分子由几个什么原子构成？把它们搭出来。</span></div><script>(function(){var root=document.getElementById("vx-molecule");var $=function(s){return root.querySelector(s);};var $$=function(s){return [].slice.call(root.querySelectorAll(s));};root.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName))e.stopPropagation();});function anim(dur,fn,done){var t0=null;function fr(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);fn(p);if(p<1)requestAnimationFrame(fr);else if(done)done();}requestAnimationFrame(fr);}
+var NS='http://www.w3.org/2000/svg';
+var SPEC={H:{r:23,fill:'#F4F7F9',stroke:'#8FA9B5',txt:'#4B6472'},
+          O:{r:35,fill:'#E06A5A',stroke:'#B23A2C',txt:'#fff'},
+          C:{r:33,fill:'#4A5560',stroke:'#2B333B',txt:'#fff'}};
+var atoms=[],svg=$('.stage-svg');
+function target(){return $('[data-seg="target"] button.on').dataset.v;}
+function toSVG(e){var r=svg.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*400/r.height};}
+function bonds(){
+  var bs=[];
+  for(var i=0;i<atoms.length;i++)for(var j=i+1;j<atoms.length;j++){
+    var a=atoms[i],b=atoms[j];
+    var d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<SPEC[a.k].r+SPEC[b.k].r+26)bs.push([i,j]);
+  }
+  return bs;
+}
+function draw(){
+  var bg=$('.bonds'),ag=$('.atoms');bg.innerHTML='';ag.innerHTML='';
+  bonds().forEach(function(pr){
+    var a=atoms[pr[0]],b=atoms[pr[1]];
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);
+    l.setAttribute('x2',b.x);l.setAttribute('y2',b.y);
+    l.setAttribute('stroke','#8FA9B5');l.setAttribute('stroke-width',11);
+    l.setAttribute('stroke-linecap','round');bg.appendChild(l);
+  });
+  atoms.forEach(function(a,idx){
+    var g=document.createElementNS(NS,'g');
+    g.setAttribute('style','cursor:grab;');
+    var c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',a.x);c.setAttribute('cy',a.y);c.setAttribute('r',SPEC[a.k].r);
+    c.setAttribute('fill',SPEC[a.k].fill);c.setAttribute('stroke',SPEC[a.k].stroke);
+    c.setAttribute('stroke-width',2.4);g.appendChild(c);
+    var t=document.createElementNS(NS,'text');
+    t.setAttribute('x',a.x);t.setAttribute('y',a.y+8);t.setAttribute('text-anchor','middle');
+    t.setAttribute('font-size',24);t.setAttribute('font-weight',800);
+    t.setAttribute('fill',SPEC[a.k].txt);t.textContent=a.k;g.appendChild(t);
+    g.addEventListener('pointerdown',function(e){
+      e.preventDefault();var p=toSVG(e),dx=a.x-p.x,dy=a.y-p.y;
+      function mv(ev){var q=toSVG(ev);
+        a.x=Math.max(40,Math.min(920,q.x+dx));
+        a.y=Math.max(44,Math.min(336,q.y+dy));draw();}
+      function up(){removeEventListener('pointermove',mv);
+        removeEventListener('pointerup',up);}
+      addEventListener('pointermove',mv);addEventListener('pointerup',up);
+    });
+    g.addEventListener('dblclick',function(){atoms.splice(idx,1);draw();report();});
+    ag.appendChild(g);
+  });
+}
+function counts(){var c={H:0,O:0,C:0};atoms.forEach(function(a){c[a.k]++;});return c;}
+function report(){
+  var c=counts(),parts=[];
+  ['H','C','O'].forEach(function(k){if(c[k])parts.push(k+' × '+c[k]);});
+  $('.r-comp').textContent=parts.length?parts.join('，'):'—';
+  $('.r-bond').textContent=atoms.length?bonds().length+' 处相连':'—';
+}
+$$('[data-add]').forEach(function(b){b.onclick=function(){
+  if(atoms.length>=7){$('.concl').innerHTML='原子够多了，先检查或清空再搭。';return;}
+  var n=atoms.length;
+  atoms.push({k:b.dataset.add,x:300+(n%4)*120,y:150+Math.floor(n/4)*130});
+  draw();report();
+};});
+$$('[data-seg="target"] button').forEach(function(b){b.onclick=function(){
+  $$('[data-seg="target"] button').forEach(function(x){x.classList.toggle('on',x===b);});
+  atoms=[];draw();report();
+  $('.concl').innerHTML=target()==='H2O'
+    ?'目标：水分子。想一想它由几个什么原子构成，把它们搭出来。'
+    :'目标：二氧化碳分子。碳原子在中间，两个氧原子在两侧——是什么形状？';
+};});
+$('.reset').onclick=function(){atoms=[];draw();report();
+  $('.concl').innerHTML='已清空，重新搭一个。';};
+function angle(a,b,c){ /* ∠abc，b 为顶点 */
+  var v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y];
+  var cos=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]));
+  return Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+}
+$('.check').onclick=function(){
+  var c=counts(),t=target(),bs=bonds();
+  function say(m){$('.concl').innerHTML=m;}
+  if(t==='H2O'){
+    if(!(c.H===2&&c.O===1&&c.C===0))
+      return say('构成不对：1 个水分子由 <b>2 个氢原子和 1 个氧原子</b>构成（H₂O 的下标 2 就是氢的个数）。');
+    if(bs.length<2)return say('个数对了，但还没连上：把两个氢原子拖到氧原子旁边相连。');
+    var o=atoms.filter(function(a){return a.k==='O';})[0];
+    var hs=atoms.filter(function(a){return a.k==='H';});
+    var ang=angle(hs[0],o,hs[1]);
+    if(ang>150)return say('连上了，但水分子不是直线形：两个氢原子应在氧原子<b>同侧</b>，夹角约 104.5°（你现在约 '+ang.toFixed(0)+'°）。');
+    if(ang<70)return say('夹角太小了（约 '+ang.toFixed(0)+'°），把两个氢原子分开一些，目标约 104.5°。');
+    return say('搭对了！H₂O：2 个氢 + 1 个氧，夹角约 '+ang.toFixed(0)+'°（真实约 104.5°，弯曲形）。'
+      +'记住模型只表示<b>连接关系</b>，不表示真实大小比例。');
+  }else{
+    if(!(c.C===1&&c.O===2&&c.H===0))
+      return say('构成不对：1 个二氧化碳分子由 <b>1 个碳原子和 2 个氧原子</b>构成（CO₂）。');
+    if(bs.length<2)return say('个数对了，但还没连上：碳原子放中间，两个氧原子拖到它两侧相连。');
+    var cc=atoms.filter(function(a){return a.k==='C';})[0];
+    var os=atoms.filter(function(a){return a.k==='O';});
+    var ang2=angle(os[0],cc,os[1]);
+    if(ang2<150)return say('二氧化碳分子是<b>直线形</b>（O—C—O，夹角约 180°），你现在约 '+ang2.toFixed(0)+'°，把氧原子移到碳的两侧。');
+    return say('搭对了！CO₂：O—C—O 直线形，夹角约 '+ang2.toFixed(0)+'°。'
+      +'和水分子对比：原子个数、排列不同，分子就不同，物质的性质也不同。');
+  }
+};
+draw();report();
+})();</script></div></div><div class="cards vx-cards"><div class="card "><h3><em>规范</em>比例</h3><p>球的大小要区分原子种类，但不必按真实比例，避免误导。</p></div><div class="card blue"><h3><em>习惯</em>记录</h3><p>在模型旁贴标签，写清“颜色—原子种类—个数”。</p></div><div class="card task"><h3><em>任务</em>课堂任务</h3><p>给你一个分子模型，数出原子种类和个数，写出它的化学式。</p></div></div></div>
   </div>
   <div class="kps"><b>考 点</b><ul><li>分子的原子构成</li><li>模型与实物的区别</li><li>化学式与模型的一一对应</li></ul></div>
 </section><section class="page">
