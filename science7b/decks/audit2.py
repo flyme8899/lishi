@@ -195,8 +195,7 @@ td.pt{{white-space:nowrap}} td.wh{{color:#4A4238}} td.kw{{color:var(--faint);fon
 .nc b{{display:block;font-size:14px;font-family:var(--serif);}} .nc span{{color:var(--mut);font-size:13px;}}
 .note{{background:#FFFDF6;border:1px solid #EBD9AE;border-radius:18px;padding:14px 18px;color:#7A5E2E;font-size:13.5px;margin-top:16px;}}
 @media(max-width:820px){{.stats{{grid-template-columns:repeat(2,1fr);}}.cns,.ncs{{grid-template-columns:1fr;}}h1{{font-size:27px;}}}}
-</style></head><body><div class="wrap">
-{crumbs('知识点核查')}
+</style></head><body>{crumbs('知识点核查')}<div class="wrap">
 <div class="kick">浙教版 · 七年级下册 · 章级课件验收</div>
 <h1>章课件知识点覆盖核查表（补齐后复核）</h1>
 <p class="lead">以教材二级标题为清单，逐条在上线课件全文里检索关键术语并定位到具体屏。本轮补齐在原有 28 屏基础上新增 23 屏，五章合计 {sum(len(v[2]) for v in DOCS.values())} 屏。</p>

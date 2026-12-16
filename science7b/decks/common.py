@@ -1805,6 +1805,23 @@ body{color:var(--ink);}
 .viewer .vpanel button{min-height:44px;padding:10px 14px;}
 .q .opts button{min-height:44px;padding:11px 14px;border-radius:12px;}
 .kps{border-radius:18px;}
+
+/* 与七上课件壳对齐：44px uni-crumb 顶栏占位不遮挡 */
+:root{--uni-accent:#2563A8;--uni-paper:#F6F1E7;--uni-surface:#FFFDF8;--uni-ink:#2B2620;--uni-muted:#6B6257;--uni-line:#E3D9C8;}
+.uni-crumb{position:fixed;top:0;left:0;right:0;height:44px;z-index:70;display:flex;align-items:center;gap:8px;padding:0 20px;border-bottom:1px solid var(--uni-line);background:rgba(246,241,231,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:13px;line-height:1.4;color:var(--uni-muted);white-space:nowrap;overflow:hidden;}
+.uni-crumb a{color:var(--uni-muted);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;}
+.uni-crumb a:hover{color:var(--uni-accent);}
+.uni-crumb a.uni-brand{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:15px;font-weight:700;color:var(--uni-ink);letter-spacing:1px;margin-right:8px;gap:7px;}
+.uni-crumb a.uni-brand::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--uni-accent);flex:none;}
+.uni-crumb i{font-style:normal;color:var(--uni-line);}
+.uni-crumb .uni-cur{color:var(--uni-accent);font-weight:700;white-space:nowrap;}
+@media (min-width:821px){#viewport{inset:44px 0 0!important;}}
+@media (max-width:820px){.uni-crumb{position:sticky;top:0;padding:0 12px;font-size:12.5px;}}
+.brand .logo{background:linear-gradient(150deg,#3A7BC0,#1D4E82);box-shadow:0 3px 10px rgba(37,99,168,.3);}
+.tabs button.on{background:#2563A8;color:#FFFDF8;box-shadow:0 4px 14px rgba(37,99,168,.3);}
+.pager button{border:1px solid #D5C8B0;background:#FFFDF8;color:#2B2620;border-radius:999px;}
+.pager button:hover{background:#E3EDF7;border-color:#2563A8;color:#2563A8;}
+.nav{background:rgba(255,253,248,.92);border-bottom:1px solid #E3D9C8;}
 @media (max-width:820px){
   .nav{padding:8px 12px;}
   .brand{min-width:0;}
@@ -1828,11 +1845,11 @@ JS = r"""
   var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
   var cur=0, built={};
   function fit(){
-    var s=Math.min(innerWidth/1920,innerHeight/1080);
+    var _h=innerWidth>820?innerHeight-44:innerHeight; var s=Math.min(innerWidth/1920,_h/1080);
     var c=document.getElementById('canvas');
     c.style.transform='scale('+s+')';
     c.style.left=((innerWidth-1920*s)/2)+'px';
-    c.style.top=((innerHeight-1080*s)/2)+'px';
+    c.style.top=((_h-1080*s)/2)+'px';
     c.style.position='absolute';
   }
   addEventListener('resize',fit); fit();
@@ -2428,6 +2445,20 @@ def build(ch, out_dir, out_name, pages, models):
     if assets:
         libs = ('<script>' + THREE + '</script>\n<script>' + B3D + '</script>\n'
                 '<script>window.B3D_ASSETS=' + json.dumps(assets) + ';</script>')
+    _cn = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5}
+    _m = re.match(r'第([一二三四五])章', ch)
+    _lesson = re.match(r'(\d)\.\d+ ', ch)
+    if _m:
+        _num, _up = _cn[_m.group(1)], '../'
+    elif _lesson:
+        _num, _up = int(_lesson.group(1)), '../../'
+    else:
+        _num, _up = 1, '../'
+    crumb_html = (f'<nav class="uni-crumb" aria-label="面包屑">'
+                  f'<a class="uni-brand" href="{_up}../../">初中三年</a>'
+                  f'<a href="{_up}../../">门户</a><i>/</i>'
+                  f'<a href="{_up}index.html">科学</a><i>/</i>'
+                  f'<a class="uni-cur" href="{_up}index.html">第{_num}章</a></nav>')
     html = f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -2437,9 +2468,10 @@ def build(ch, out_dir, out_name, pages, models):
 <style>{CSS}</style>
 </head>
 <body>
+{crumb_html}
 <div id="viewport"><div id="canvas">
 <header class="nav">
-  <div class="brand"><span class="logo">科</span><div><b>{ch}</b><small>初中三年 / 科学 / 七年级下册</small></div></div>
+  <div class="brand"><span class="logo">科</span><div><b>{ch}</b><small>浙教版 · 七年级下册</small></div></div>
   <nav class="tabs" id="tabs">{tabs_html}</nav>
   <div class="pager">
     <button id="kp-toggle" title="显示/隐藏考点">考点</button>

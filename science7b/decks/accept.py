@@ -107,8 +107,7 @@ h1 em{{font-style:normal;color:var(--sci);}}
 .note b{{color:var(--ink);font-family:var(--serif);}}
 @media(max-width:720px){{h1{{font-size:36px;}}.stats{{gap:20px;}}.ls{{grid-template-columns:44px 1fr 60px;}}.chips{{display:none;}}}}
 </style></head>
-<body><div class="wrap">
-  {crumbs('验收入口')}
+<body>{crumbs('验收入口')}<div class="wrap">
   <div class="eyebrow">浙 教 版 · 2025 春 · 七 年 级 下 册</div>
   <h1>验收入口<br><em>23 份课件</em></h1>
   <p class="lead">五章章级课件 + 18 个单课时课件，全部为独立单文件 HTML，点开即用。下面按“章 → 课时”列出全部入口，直接点击验收。</p>

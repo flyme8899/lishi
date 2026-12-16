@@ -81,8 +81,7 @@ header p{{margin:0;color:var(--mut);font-size:16px;line-height:1.8;max-width:700
 @media(max-width:900px){{.grid{{grid-template-columns:1fr;}}}}
 @media(max-width:820px){{header{{flex-direction:column;align-items:flex-start;}}h1{{font-size:34px;}}.ver{{text-align:left;}}.grp{{padding:16px;}}.go{{opacity:1;}}}}
 </style></head>
-<body><div class="wrap">
-{crumbs('单课时课件')}
+<body>{crumbs('单课时课件')}<div class="wrap">
 <header>
   <div>
     <div class="kick">浙 教 版 · 科 学 · 七 年 级 下 册</div>
