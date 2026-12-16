@@ -1760,6 +1760,68 @@ CSS += """
 }
 """
 
+CSS += """
+/* ===== 统一版面（2026-12-16）：目录/章/单课/补充页同一设计系统 =====
+   纸面 #F6F1E7、白卡 #FFFDF8 圆角 18、墨色 #2B2620、衬线标题、
+   科学蓝 #2563A8、左舞台右讲解、控件 >=44px（1920 画布尺度）。 */
+:root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--sci:#2563A8;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;}
+body{color:var(--ink);}
+#canvas{background:radial-gradient(circle at 88% 0%,rgba(37,99,168,.10),transparent 42%),
+  radial-gradient(circle at 4% 96%,rgba(185,114,19,.08),transparent 40%),
+  linear-gradient(160deg,#FBF7EE,#F6F1E7 54%,#EEF2EC);}
+.nav{height:76px;padding:0 44px;background:rgba(255,253,248,.86);
+  border-bottom:1px solid #E3D9C6;}
+.brand{min-width:360px;}
+.brand .logo{background:linear-gradient(140deg,var(--sci),var(--teal2));
+  font-family:var(--serif);border-radius:10px;}
+.brand b{font-family:var(--serif);font-size:17px;}
+.brand small{letter-spacing:.5px;color:var(--faint);}
+.tabs button{min-height:44px;padding:10px 13px;border-radius:12px;font-size:13.5px;}
+.pager button{height:44px;min-width:44px;border-radius:12px;background:var(--card);}
+.page{padding:32px 54px 26px;}
+.phead{margin-bottom:16px;}
+.kick{color:var(--sci);}
+.kick i{background:var(--sci);}
+.phead h2,.cover h1,.rail-head b,.step-card h3,.card h3,.q h4{font-family:var(--serif);}
+.phead .lead{color:#5F574C;}
+.figbox,.card,.step-card,.think,.remember,.q,.steps li,.stat,.kps,.tip{border-radius:18px;}
+.figbox{background:radial-gradient(circle at 88% 0%,rgba(37,99,168,.08),transparent 46%),
+  linear-gradient(180deg,#FFFDF8,#F8F5EC);}
+.card,.step-card,.q,.steps li,.stat{background:linear-gradient(180deg,#FFFDF8,#FBF7EE);}
+.cover .art{border-radius:18px;height:600px;}
+.cover .art.lesson-art{height:520px;}
+.cover-kick{font-size:13px;letter-spacing:4px;color:var(--sci);font-weight:700;}
+.cover .no.lesson-no{font-size:104px;line-height:1;letter-spacing:-2px;
+  color:rgba(37,99,168,.16);opacity:1;margin:10px 0 -6px;}
+.cover h1.lesson-title{font-size:56px;margin:2px 0 10px;}
+.cover .sub.lesson-sub{margin:0;}
+.photo-panel{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  background:#F7F3E9;border-radius:14px;overflow:hidden;}
+.photo-panel img{width:100%;height:100%;object-fit:cover;display:block;}
+.quiz-fig{flex:none;margin-top:16px;}
+.stage-bar button{min-height:44px;padding:10px 18px;}
+.chips .chip{min-height:44px;padding:10px 15px;}
+.viewer .vpanel button{min-height:44px;padding:10px 14px;}
+.q .opts button{min-height:44px;padding:11px 14px;border-radius:12px;}
+.kps{border-radius:18px;}
+@media (max-width:820px){
+  .nav{padding:8px 12px;}
+  .brand{min-width:0;}
+  .brand small{display:none;}
+  .page{padding:18px 14px 22px;}
+  .cover .art,.cover .art.lesson-art{height:56vw!important;}
+  .cover .no.lesson-no{font-size:64px;}
+  .cover h1.lesson-title{font-size:34px;}
+  .stats{flex-wrap:wrap;}
+  .stat{min-width:calc(50% - 8px);flex:1;}
+  .kps{flex-direction:column;gap:8px;}
+  .stage-bar{flex-wrap:wrap;}
+  .stage-bar .hint2{margin-left:0;flex-basis:100%;}
+  .viewer .vpanel{left:8px;right:8px;bottom:8px;max-width:none;}
+}
+"""
+
 JS = r"""
 (function(){
   var pages=[].slice.call(document.querySelectorAll('.page'));
@@ -2212,15 +2274,15 @@ def page_viewer(kick, title, lead, cards, model_key, legend, caption, kps, fig_t
   <div class="kps"><b>记一记 · 考点</b><ul>{kp_html}</ul></div>
 </section>'''
 
-def _cover_art(img_b64, alt, tag, fit='cover', style=''):
+def _cover_art(img_b64, alt, tag, fit='cover', style='', cls=''):
     """封面图框。fit='contain' 时全景完整入画（模糊同图垫底），
     供天平双盘这类宽幅主体不被近方形框裁掉两侧。"""
     if fit == 'contain':
-        return (f'<div class="art" style="{style}">'
+        return (f'<div class="art {cls}" style="{style}">'
                 f'<img class="art-bg" src="data:image/jpeg;base64,{img_b64}" alt="" aria-hidden="true">'
                 f'<img class="art-fg" src="data:image/jpeg;base64,{img_b64}" alt="{alt}">'
                 f'<div class="tag">{tag}</div></div>')
-    return (f'<div class="art" style="{style}">'
+    return (f'<div class="art {cls}" style="{style}">'
             f'<img src="data:image/jpeg;base64,{img_b64}" alt="{alt}">'
             f'<div class="tag">{tag}</div></div>')
 
@@ -2262,8 +2324,8 @@ def page_activity(kick, title, lead, steps, cards, kps, tip=None, task=None, wid
 </section>'''
 
 def photo_panel(b64data, caption, tag=''):
-    return (f'<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#F7FBFC;border-radius:12px;overflow:hidden;">'
-            f'<img src="data:image/jpeg;base64,{b64data}" style="width:100%;height:100%;object-fit:cover;" alt="">'
+    return (f'<div class="photo-panel">'
+            f'<img src="data:image/jpeg;base64,{b64data}" alt="">'
             f'</div>')
 
 
@@ -2272,13 +2334,13 @@ def lesson_cover(no, chapter, title, sub, objectives, img_b64, tag, fit='cover')
     return f'''<section class="page">
   <div class="cover">
     <div>
-      <div class="kick" style="font-size:13px;letter-spacing:4px;color:#16909F;font-weight:600;">{chapter}</div>
-      <div style="font-size:104px;line-height:1;font-weight:800;letter-spacing:-2px;color:rgba(14,110,126,.16);margin:10px 0 -6px;">{no}</div>
-      <h1 style="font-size:56px;margin:2px 0 10px;">{title}</h1>
-      <p class="sub" style="margin:0;">{sub}</p>
+      <div class="cover-kick">{chapter}</div>
+      <div class="no lesson-no">{no}</div>
+      <h1 class="lesson-title">{title}</h1>
+      <p class="sub lesson-sub">{sub}</p>
       <ul class="objs">{objs}</ul>
     </div>
-    {_cover_art(img_b64, title, tag, fit, 'height:520px;')}
+    {_cover_art(img_b64, title, tag, fit, '', 'lesson-art')}
   </div>
 </section>'''
 
@@ -2295,7 +2357,7 @@ def page_quiz(title, lead, qs, kick='学习评价', summary=None, fig=None, fig_
         sm = '<div class="kps"><b>必 记</b><ul>' + ''.join(f'<li>{k}</li>' for k in summary) + '</ul></div>'
     fig_html = ''
     if fig:
-        fig_html = f'<div class="figbox" style="flex:none;margin-top:16px;"><div class="fig-title">{fig_title}</div>{fig}</div>'
+        fig_html = f'<div class="figbox quiz-fig"><div class="fig-title">{fig_title}</div>{fig}</div>'
     return f'''<section class="page">
   <div class="phead"><div class="kick"><i></i>{kick}</div><h2>{title}</h2><p class="lead">{lead}</p></div>
   <div class="pbody wide"><div class="quiz">{''.join(cards)}</div>{fig_html}</div>
@@ -2377,7 +2439,7 @@ def build(ch, out_dir, out_name, pages, models):
 <body>
 <div id="viewport"><div id="canvas">
 <header class="nav">
-  <div class="brand"><span class="logo">科</span><div><b>{ch}</b><small>浙教版 · 七年级下册</small></div></div>
+  <div class="brand"><span class="logo">科</span><div><b>{ch}</b><small>初中三年 / 科学 / 七年级下册</small></div></div>
   <nav class="tabs" id="tabs">{tabs_html}</nav>
   <div class="pager">
     <button id="kp-toggle" title="显示/隐藏考点">考点</button>

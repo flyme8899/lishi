@@ -88,7 +88,7 @@ VX_CSS = """
 .vx-step.done{color:#2C8355;border-color:#BFE0CC;background:#EDF7F0;}
 .vx-step.done i{background:#2C8355;}
 .vx-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;position:relative;
-  background:var(--vx-panel);border:1px solid var(--vx-line);border-radius:14px;
+  background:var(--vx-panel);border:1px solid var(--vx-line);border-radius:18px;
   padding:10px 12px;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(30,46,56,.05);}
 .vx-ctl .grp{display:flex;align-items:center;gap:8px;background:#F7FBFC;
   border:1px solid #E1EDF1;border-radius:12px;padding:4px 10px 4px 12px;min-height:52px;}
@@ -141,10 +141,10 @@ VX_CSS = """
 .vx-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;
   background:
     radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#F4FAFB 55%,#E7F1F4 100%);
-  border:1.5px solid var(--vx-line);border-radius:16px;overflow:hidden;
+  border:1.5px solid var(--vx-line);border-radius:18px;overflow:hidden;
   box-shadow:inset 0 1px 0 #fff,inset 0 -26px 44px rgba(11,100,114,.07),
     inset 0 0 0 6px rgba(255,255,255,.35),0 4px 16px rgba(30,46,56,.08);}
-.vx-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:16px;
+.vx-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;
   background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 22%);}
 .vx-stage svg{width:100%;height:100%;max-height:430px;display:block;}
 .vx-stage svg text{text-rendering:optimizeLegibility;}

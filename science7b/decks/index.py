@@ -2,6 +2,10 @@
 """七年级下册 科学 课程总目录。"""
 import base64
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import PAGE_CSS, crumbs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SHOTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'covers')
@@ -35,31 +39,25 @@ for no, title, desc, link, img, tag in CH:
 html = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>科学 七年级下册 · 课程总目录</title>
-<style>
-*{{box-sizing:border-box;}}
-body{{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#122A36;
- background:linear-gradient(160deg,#FBFDFE,#EDF6F9 60%,#E3F0F4);min-height:100vh;}}
-.wrap{{max-width:1320px;margin:0 auto;padding:56px 40px 70px;}}
-header{{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #DCE8EE;padding-bottom:22px;margin-bottom:30px;}}
-.kick{{font-size:13px;letter-spacing:5px;color:#16909F;font-weight:600;}}
-h1{{margin:10px 0 6px;font-size:46px;letter-spacing:1px;}}
-header p{{margin:0;color:#4B6472;font-size:16px;line-height:1.8;max-width:760px;}}
-.ver{{font-size:13px;color:#8397A1;letter-spacing:1px;text-align:right;line-height:1.9;}}
+<style>{PAGE_CSS}
+header{{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px;}}
+h1{{margin:10px 0 6px;font-size:46px;}}
+header p{{margin:0;color:var(--mut);font-size:16px;line-height:1.8;max-width:760px;}}
+.ver{{font-size:13px;color:var(--faint);letter-spacing:1px;text-align:right;line-height:1.9;flex:none;}}
 .list{{display:flex;flex-direction:column;gap:16px;}}
-.ch{{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center;text-decoration:none;color:inherit;
- background:#fff;border:1px solid #E1EDF1;border-radius:20px;padding:16px 22px 16px 16px;
- box-shadow:0 8px 26px rgba(18,42,54,.05);transition:.2s;}}
-.ch:hover{{transform:translateY(-3px);box-shadow:0 16px 40px rgba(14,110,126,.14);border-color:#BFDCE6;}}
-.thumb{{height:132px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#FDFEFF,#E7F2F6);display:flex;align-items:center;justify-content:center;overflow:hidden;}}
+.ch{{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:16px 22px 16px 16px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;min-height:44px;}}
+.ch:hover{{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:#B9CFE8;}}
+.thumb{{height:132px;border-radius:14px;background:#F7F3E9;display:flex;align-items:center;justify-content:center;overflow:hidden;}}
 .thumb img{{width:100%;height:100%;object-fit:cover;}}
-.meta{{position:relative;padding-right:130px;}}
-.no{{font-size:12px;letter-spacing:3px;color:#16909F;font-weight:700;}}
+.meta{{position:relative;padding-right:150px;}}
+.no{{font-size:12px;letter-spacing:3px;color:var(--sci);font-weight:700;}}
 h2{{margin:6px 0 8px;font-size:26px;letter-spacing:.5px;}}
-.meta p{{margin:0;color:#4B6472;font-size:15px;line-height:1.75;}}
-.tag{{position:absolute;right:0;top:8px;font-size:12.5px;color:#0E6E7E;background:#E4F3F6;border-radius:20px;padding:6px 12px;}}
-footer{{margin-top:34px;font-size:13px;color:#8397A1;line-height:1.9;border-top:1px dashed #CFE2E8;padding-top:18px;}}
+.meta p{{margin:0;color:var(--mut);font-size:15px;line-height:1.75;}}
+.tag{{position:absolute;right:0;top:8px;font-size:12.5px;color:var(--sci);background:#EAF1F8;border:1px solid #CFE0F0;border-radius:20px;padding:6px 12px;}}
+@media(max-width:820px){{header{{flex-direction:column;align-items:flex-start;}}h1{{font-size:34px;}}.ver{{text-align:left;}}.ch{{grid-template-columns:1fr;gap:14px;padding:14px;}}.thumb{{height:46vw;}}.meta{{padding-right:0;}}.tag{{position:static;display:inline-block;margin-top:10px;}}}}
 </style></head>
 <body><div class="wrap">
+{crumbs('课程总目录')}
 <header>
   <div><div class="kick">浙教版 · 七年级下册</div><h1>科学 · 课程总目录</h1>
   <p>五章章级课件，每章一个单文件 HTML：可整屏投屏、方向键翻页、按 F 全屏；标注“三维模型”的页面可拖动旋转、滚轮缩放。</p></div>

@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """生成《七年级下册科学 · 验收入口》单页（链接为本地构建产物相对路径）。"""
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import PAGE_CSS, crumbs
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '验收入口.html')
 
@@ -67,60 +71,50 @@ for no, name, color, url, screens, note, items in CH:
 html = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>验收入口 · 七年级下册 科学</title>
-<style>
-:root{{--paper:#F6EFE2;--ink:#211C16;--ink2:#635847;--ink3:#91836D;--line:#D8C8AE;--red:#A8402D;--bronze:#A9793F;
- --serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
- --num:"Georgia",serif;}}
-*{{box-sizing:border-box;}}
-body{{margin:0;background:radial-gradient(circle at 12% 0%,rgba(255,255,255,.7),transparent 30%),
- linear-gradient(180deg,#F7F0E3,#EDE2CE 70%,#E7D9C1);color:var(--ink);font-family:var(--sans);}}
-a{{color:inherit;text-decoration:none;}}
-.wrap{{max-width:1120px;margin:0 auto;padding:44px 32px 64px;}}
-.eyebrow{{font-size:12px;letter-spacing:3px;color:var(--red);display:flex;align-items:center;gap:12px;}}
-.eyebrow::before{{content:"";width:34px;height:1px;background:var(--red);}}
-h1{{font-family:var(--serif);font-size:52px;letter-spacing:2px;margin:16px 0 14px;line-height:1.1;}}
-h1 em{{font-style:normal;color:var(--red);}}
-.lead{{font-size:15px;line-height:1.9;color:var(--ink2);max-width:760px;margin:0;}}
-.stats{{display:flex;gap:34px;margin:26px 0 0;padding:18px 0;border-top:1px solid rgba(122,96,60,.22);border-bottom:1px solid rgba(122,96,60,.22);}}
-.stats b{{display:block;font-family:var(--num);font-size:30px;color:var(--red);line-height:1;}}
-.stats span{{display:block;font-size:11px;color:var(--ink3);margin-top:7px;letter-spacing:1px;}}
-.rule{{margin:30px 0 6px;}}
+<style>{PAGE_CSS}
+.eyebrow{{font-size:12px;letter-spacing:3px;color:var(--sci);display:flex;align-items:center;gap:12px;font-weight:700;}}
+.eyebrow::before{{content:"";width:34px;height:1px;background:var(--sci);}}
+h1{{font-size:52px;letter-spacing:2px;margin:16px 0 14px;}}
+h1 em{{font-style:normal;color:var(--sci);}}
+.lead{{font-size:15px;line-height:1.9;color:var(--mut);max-width:760px;margin:0;}}
+.stats{{display:flex;gap:34px;flex-wrap:wrap;margin:26px 0 0;padding:18px 20px;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;box-shadow:var(--shadow);}}
+.stats b{{display:block;font-family:Georgia,serif;font-size:30px;color:var(--sci);line-height:1;}}
+.stats span{{display:block;font-size:11px;color:var(--faint);margin-top:7px;letter-spacing:1px;}}
+.rule{{margin:30px 0 6px;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);}}
 .rule h3{{font-family:var(--serif);font-size:20px;margin:0 0 10px;letter-spacing:.5px;}}
-.rule ul{{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px;line-height:2;}}
-.unit{{margin-top:30px;background:rgba(255,251,242,.72);border:1px solid rgba(122,96,60,.22);border-radius:14px;padding:16px 18px 8px;box-shadow:0 10px 26px rgba(63,44,20,.07);}}
-.uhead{{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(122,96,60,.2);flex-wrap:wrap;}}
-.uno{{width:34px;height:34px;border-radius:50%;color:#F8ECD4;display:grid;place-items:center;font-family:var(--num);font-size:14px;flex:none;}}
+.rule ul{{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px;line-height:2;}}
+.unit{{margin-top:24px;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:18px 20px 8px;box-shadow:var(--shadow);}}
+.uhead{{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap;}}
+.uno{{width:38px;height:38px;border-radius:12px;color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:14px;flex:none;}}
 .ut{{flex:1;min-width:200px;}}
-.ut h2{{font-family:var(--serif);font-size:21px;margin:0;letter-spacing:.3px;}}
-.ut p{{margin:3px 0 0;font-size:11.5px;color:var(--ink3);}}
-.ucount{{font-size:11px;color:var(--ink3);font-family:var(--num);}}
-.ubtn{{font-size:11.5px;color:var(--bronze);border:1px solid rgba(169,121,63,.35);border-radius:20px;padding:6px 12px;white-space:nowrap;}}
-.ubtn:hover{{background:rgba(169,121,63,.1);color:var(--ink);}}
+.ut h2{{font-size:21px;margin:0;letter-spacing:.3px;}}
+.ut p{{margin:3px 0 0;font-size:11.5px;color:var(--faint);}}
+.ucount{{font-size:11px;color:var(--faint);font-family:Georgia,serif;}}
+.ubtn{{font-size:12.5px;color:var(--sci);border:1px solid #CFE0F0;background:#EAF1F8;border-radius:20px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;}}
+.ubtn:hover{{background:#DCEAF6;}}
 .list{{display:flex;flex-direction:column;}}
-.ls{{display:grid;grid-template-columns:54px 1fr auto 74px;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px dashed rgba(122,96,60,.2);}}
+.ls{{display:grid;grid-template-columns:54px 1fr auto 74px;gap:12px;align-items:center;padding:11px 4px;min-height:44px;border-bottom:1px dashed var(--line-soft);text-decoration:none;}}
 .ls:last-child{{border-bottom:none;}}
-.ls:hover{{background:rgba(169,121,63,.07);}}
-.code{{font-family:var(--num);font-size:15px;font-weight:700;}}
+.ls:hover{{background:#FBF7EE;}}
+.code{{font-family:Georgia,serif;font-size:15px;font-weight:700;}}
 .tt{{font-size:15px;}}
 .chips{{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}}
-.chip{{font-size:10px;color:var(--bronze);border:1px solid rgba(169,121,63,.28);border-radius:9px;padding:3px 7px;}}
-.chip.on{{color:#F8ECD4;background:var(--red);border-color:var(--red);}}
-.go{{font-size:11.5px;color:var(--ink3);text-align:right;}}
-.ls:hover .go{{color:var(--red);}}
-.note{{margin-top:30px;font-size:12px;color:var(--ink3);line-height:1.9;border-top:1px solid rgba(122,96,60,.22);padding-top:16px;}}
+.chip{{font-size:10px;color:var(--mut);border:1px solid var(--line);border-radius:9px;padding:3px 7px;}}
+.chip.on{{color:#fff;background:var(--sci);border-color:var(--sci);}}
+.go{{font-size:11.5px;color:var(--faint);text-align:right;}}
+.ls:hover .go{{color:var(--sci);}}
+.note{{margin-top:30px;font-size:12px;color:var(--faint);line-height:1.9;}}
 .note b{{color:var(--ink);font-family:var(--serif);}}
-@media(max-width:720px){{
- h1{{font-size:36px;}} .wrap{{padding:28px 18px 44px;}} .stats{{gap:20px;flex-wrap:wrap;}}
- .ls{{grid-template-columns:44px 1fr 60px;}} .chips{{display:none;}}
-}}
+@media(max-width:720px){{h1{{font-size:36px;}}.stats{{gap:20px;}}.ls{{grid-template-columns:44px 1fr 60px;}}.chips{{display:none;}}}}
 </style></head>
 <body><div class="wrap">
+  {crumbs('验收入口')}
   <div class="eyebrow">浙 教 版 · 2025 春 · 七 年 级 下 册</div>
   <h1>验收入口<br><em>23 份课件</em></h1>
   <p class="lead">五章章级课件 + 18 个单课时课件，全部为独立单文件 HTML，点开即用。下面按“章 → 课时”列出全部入口，直接点击验收。</p>
   <div class="stats">
     <div><b>5</b><span>章级课件</span></div>
-    <div><b>51</b><span>章级总屏数</span></div>
+    <div><b>63</b><span>章级总屏数</span></div>
     <div><b>18</b><span>单课时课件</span></div>
     <div><b>69</b><span>知识点全覆盖</span></div>
     <div><b>5</b><span>三维模块</span></div>
@@ -130,7 +124,7 @@ h1 em{{font-style:normal;color:var(--red);}}
   <div class="rule">
     <h3>验收口径</h3>
     <ul>
-      <li>章级课件 51 屏（13 / 12 / 8 / 10 / 8）：封面 → 各节课文页与图解页 → 学习评价，每章内嵌一个三维模型。</li>
+      <li>章级课件 63 屏（15 / 15 / 10 / 14 / 9）：封面 → 各节课文页与图解页 → 学习评价，每章内嵌一个三维模型。</li>
       <li>单课时课件 5–8 屏：课时封面（表头带本课导航）→ 情境导入 → 核心新知（1–3 屏）→ 探究活动 → 小结与检测；新增页复用章课件同源图解，章、课术语一致。</li>
       <li>三维页可拖动旋转、滚轮缩放；答题页点选即判对错并给出解析。</li>
       <li>课件内 ← → 或空格翻页，F 键全屏，右上「考点」按钮可收起考点条。</li>

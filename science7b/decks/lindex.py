@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """生成《单课时课件 七年级下册》课程总目录。"""
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import PAGE_CSS, crumbs
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), '单课时课件 七年级下册/课程总目录.html')
 
@@ -54,37 +58,31 @@ for ch, name, color, tint, items in CH:
 html = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>科学 七年级下册 · 单课时课件</title>
-<style>
-*{{box-sizing:border-box;}}
-body{{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#122A36;
- background:linear-gradient(160deg,#FBFDFE,#EDF6F9 60%,#E3F0F4);min-height:100vh;}}
-.wrap{{max-width:1180px;margin:0 auto;padding:54px 40px 70px;}}
-header{{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #DCE8EE;padding-bottom:22px;margin-bottom:34px;}}
-.kick{{font-size:13px;letter-spacing:5px;color:#16909F;font-weight:600;}}
-h1{{margin:10px 0 6px;font-size:44px;letter-spacing:1px;}}
-header p{{margin:0;color:#4B6472;font-size:16px;line-height:1.8;max-width:700px;}}
-.ver{{font-size:13px;color:#8397A1;letter-spacing:1px;text-align:right;line-height:1.9;}}
-.grp{{margin-bottom:34px;}}
-.gh{{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;}}
+<style>{PAGE_CSS}
+header{{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:34px;}}
+h1{{margin:10px 0 6px;font-size:44px;}}
+header p{{margin:0;color:var(--mut);font-size:16px;line-height:1.8;max-width:700px;}}
+.ver{{font-size:13px;color:var(--faint);letter-spacing:1px;text-align:right;line-height:1.9;flex:none;}}
+.grp{{margin-bottom:34px;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:20px;box-shadow:var(--shadow);}}
+.gh{{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap;}}
 .gno{{font-size:13px;letter-spacing:3px;font-weight:700;}}
 .gh h2{{margin:0;font-size:22px;letter-spacing:.5px;}}
-.cnt{{font-size:12.5px;color:#8397A1;background:#fff;border:1px solid #E1EDF1;border-radius:20px;padding:3px 10px;}}
+.cnt{{font-size:12.5px;color:var(--faint);background:#FBF7EE;border:1px solid var(--line-soft);border-radius:20px;padding:3px 10px;}}
 .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}}
-.ls{{position:relative;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;
- background:#fff;border:1px solid #E1EDF1;border-radius:16px;padding:16px 16px 30px;
- box-shadow:0 6px 20px rgba(18,42,54,.05);transition:.18s;}}
-.ls:hover{{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,110,126,.13);border-color:#BFDCE6;}}
+.ls{{position:relative;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;background:#FFFDF8;border:1px solid var(--line-soft);border-radius:18px;padding:16px 16px 34px;min-height:44px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s;}}
+.ls:hover{{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#B9CFE8;}}
 .no{{flex:none;font-size:13px;font-weight:700;border-radius:9px;padding:5px 8px;letter-spacing:.5px;}}
 .tt{{display:flex;flex-direction:column;gap:5px;}}
-.tt b{{font-size:16.5px;line-height:1.35;}}
-.tt i{{font-style:normal;font-size:13px;color:#5B7079;line-height:1.55;}}
-.go{{position:absolute;right:16px;top:18px;font-size:12px;color:#16909F;opacity:0;transition:.18s;}}
-.ls:hover .go{{opacity:1;}}
-.note{{position:absolute;left:16px;bottom:10px;font-size:11.5px;color:#9AAEB7;}}
-footer{{margin-top:20px;font-size:13px;color:#8397A1;line-height:1.9;border-top:1px dashed #CFE2E8;padding-top:18px;}}
-@media (max-width:900px){{.grid{{grid-template-columns:1fr;}}}}
+.tt b{{font-family:var(--serif);font-size:16.5px;line-height:1.35;}}
+.tt i{{font-style:normal;font-size:13px;color:var(--mut);line-height:1.55;}}
+.go{{position:absolute;right:16px;top:18px;font-size:12px;color:var(--sci);opacity:0;transition:.18s;}}
+.ls:hover .go,.ls:focus-visible .go{{opacity:1;}}
+.note{{position:absolute;left:16px;bottom:10px;font-size:11.5px;color:var(--faint);}}
+@media(max-width:900px){{.grid{{grid-template-columns:1fr;}}}}
+@media(max-width:820px){{header{{flex-direction:column;align-items:flex-start;}}h1{{font-size:34px;}}.ver{{text-align:left;}}.grp{{padding:16px;}}.go{{opacity:1;}}}}
 </style></head>
 <body><div class="wrap">
+{crumbs('单课时课件')}
 <header>
   <div>
     <div class="kick">浙 教 版 · 科 学 · 七 年 级 下 册</div>

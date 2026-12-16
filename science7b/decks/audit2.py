@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """重跑知识点核查：按关键词定位到具体屏，生成核查表 HTML。"""
-import re, os
+import re, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import PAGE_CSS, crumbs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, '七年级下册 章课件知识点核查.html')
@@ -168,48 +170,46 @@ chs = ''.join(f'<div class="cn" style="border-left:4px solid {c[3]}"><b>{c[1]}</
 html = f'''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>七年级下册 章课件知识点核查</title>
-<style>
-:root{{--ink:#1E2A32;--sub:#5C6B73;--line:#E3EBF0;--teal:#0C6A7A}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:#F4F7F9;color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-.wrap{{max-width:1120px;margin:0 auto;padding:44px 28px 72px}}
-.kick{{color:var(--teal);font-size:13px;letter-spacing:.18em}}
-h1{{font-size:30px;margin:8px 0 10px}}
-.lead{{color:var(--sub);margin:0 0 22px}}
-.stats{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px}}
-.st{{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}}
-.st b{{display:block;font-size:26px;color:var(--teal)}}
-.st span{{color:var(--sub);font-size:13px}}
-h2{{font-size:19px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}}
-table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}}
-th,td{{padding:9px 12px;text-align:left;border-bottom:1px solid #EEF3F6;vertical-align:top}}
-th{{background:#F7FAFB;color:var(--sub);font-weight:600;white-space:nowrap}}
-tr.grp td{{background:#FBFDFE;font-weight:700;font-size:14px;color:#22343D}}
-td.pt{{white-space:nowrap}}
-td.wh{{color:#3D4C55}}
-td.kw{{color:#93A5AE;font-size:12.5px}}
-.tag{{display:inline-block;padding:1px 9px;border:1px solid;border-radius:20px;font-size:12px;white-space:nowrap}}
-.cns{{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}}
-.cn{{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}}
-.cn b{{display:block;font-size:14px}} .cn span{{color:var(--sub);font-size:12.5px}}
-.ncs{{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}}
-.nc{{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}}
-.nc b{{display:block;font-size:14px;color:#1B3A45}} .nc span{{color:var(--sub);font-size:13px}}
-.note{{background:#FFFDF6;border:1px solid #EBD9AE;border-radius:12px;padding:14px 18px;color:#7A5E2E;font-size:13.5px;margin-top:16px}}
+<style>{PAGE_CSS}
+body{{font-size:15px;line-height:1.75;}}
+.kick{{color:var(--sci);font-size:13px;letter-spacing:.18em;font-weight:700;}}
+h1{{font-size:34px;margin:8px 0 10px;}}
+.lead{{color:var(--mut);margin:0 0 22px;}}
+.stats{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 8px;}}
+.st{{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);}}
+.st b{{display:block;font-size:26px;color:var(--sci);}}
+.st span{{color:var(--mut);font-size:13px;}}
+h2{{font-size:21px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);}}
+.tablewrap{{overflow-x:auto;border-radius:18px;}}
+table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line-soft);font-size:13.5px;}}
+th,td{{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top;}}
+th{{background:#FBF7EE;color:var(--mut);font-weight:600;white-space:nowrap;}}
+tr.grp td{{background:#F8F5EC;font-weight:700;font-size:14px;}}
+td.pt{{white-space:nowrap}} td.wh{{color:#4A4238}} td.kw{{color:var(--faint);font-size:12.5px}}
+.tag{{display:inline-block;padding:1px 9px;border:1px solid;border-radius:20px;font-size:12px;white-space:nowrap;}}
+.cns{{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px;}}
+.cn{{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow);}}
+.cn b{{display:block;font-size:14px;font-family:var(--serif);}} .cn span{{color:var(--mut);font-size:12.5px;}}
+.ncs{{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}}
+.nc{{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);}}
+.nc b{{display:block;font-size:14px;font-family:var(--serif);}} .nc span{{color:var(--mut);font-size:13px;}}
+.note{{background:#FFFDF6;border:1px solid #EBD9AE;border-radius:18px;padding:14px 18px;color:#7A5E2E;font-size:13.5px;margin-top:16px;}}
+@media(max-width:820px){{.stats{{grid-template-columns:repeat(2,1fr);}}.cns,.ncs{{grid-template-columns:1fr;}}h1{{font-size:27px;}}}}
 </style></head><body><div class="wrap">
+{crumbs('知识点核查')}
 <div class="kick">浙教版 · 七年级下册 · 章级课件验收</div>
 <h1>章课件知识点覆盖核查表（补齐后复核）</h1>
-<p class="lead">以教材二级标题为清单，逐条在上线课件全文里检索关键术语并定位到具体屏。本轮补齐在原有 28 屏基础上新增 23 屏，五章合计 51 屏。</p>
+<p class="lead">以教材二级标题为清单，逐条在上线课件全文里检索关键术语并定位到具体屏。本轮补齐在原有 28 屏基础上新增 23 屏，五章合计 {sum(len(v[2]) for v in DOCS.values())} 屏。</p>
 <div class="stats">
   <div class="st"><b>{total}</b><span>教材二级知识点</span></div>
   <div class="st"><b>{ok}</b><span>已覆盖（关键词全中）</span></div>
   <div class="st"><b>{total-ok}</b><span>待复核</span></div>
-  <div class="st"><b>51</b><span>五章课件总屏数</span></div>
+  <div class="st"><b>{sum(len(v[2]) for v in DOCS.values())}</b><span>五章课件总屏数</span></div>
 </div>
 <div class="cns">{chs}</div>
 <h2>逐条核查（按教材顺序）</h2>
-<table><thead><tr><th>知识点</th><th>所在屏</th><th>屏标题</th><th>状态</th><th>检索关键词</th></tr></thead>
-<tbody>{''.join(trs)}</tbody></table>
+<div class="tablewrap"><table><thead><tr><th>知识点</th><th>所在屏</th><th>屏标题</th><th>状态</th><th>检索关键词</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table></div>
 <div class="note">核查方法：把每章课件正文（去掉脚本与样式）按屏切分，逐条检索该知识点的必备术语；术语全部出现记为“已覆盖”，并给出所在屏，便于课堂直接跳转核对。关键词只是入口，表述是否准确仍以逐屏人工复核为准。</div>
 <h2>本轮新增的 23 屏</h2>
 <div class="ncs">{cards}</div>
