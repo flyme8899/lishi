@@ -53,6 +53,15 @@ border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.wide .thumb img{height:100%;aspect-ratio:auto}
+.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
 padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
@@ -203,7 +212,7 @@ footer{padding:22px 16px 36px}
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">第二单元 辽宋夏金元时期 · 第 13 课</div>
 <h2>辽宋夏金元时期的对外交流</h2><div class="kw"><span class="chip">海路</span><span class="chip">泉州</span><span class="chip">外传</span></div>
-<div class="qbox">陆上通道受阻之后，中国人怎样把商品与观念送向远方？</div><div class="axis"><div class="ev"><span class="yr">960</span><b>海路兴盛</b><p>广州、泉州、明州设市舶司</p></div><div class="ev"><span class="yr">1271</span><b>元朝通商</b><p>泉州、大都汇聚各国商人</p></div><div class="ev"><span class="yr">1298</span><b>《马可·波罗行纪》</b><p>欧洲人眼中的东方</p></div><div class="ev"><span class="yr">1040</span><b>活字外传</b><p>经阿拉伯人传入欧洲</p></div></div>
+<div class="qbox">陆上通道受阻之后，中国人怎样把商品与观念送向远方？</div><figure class="lesson-photo"><img src="assets/img/lesson13.jpg" alt="泉州开元寺石塔——宋元海上丝绸之路的标志" loading="lazy"><figcaption><b>泉州开元寺石塔——宋元海上丝绸之路的标志</b><span>摄影 H2v5o68z · CC0</span></figcaption></figure><div class="axis"><div class="ev"><span class="yr">960</span><b>海路兴盛</b><p>广州、泉州、明州设市舶司</p></div><div class="ev"><span class="yr">1271</span><b>元朝通商</b><p>泉州、大都汇聚各国商人</p></div><div class="ev"><span class="yr">1298</span><b>《马可·波罗行纪》</b><p>欧洲人眼中的东方</p></div><div class="ev"><span class="yr">1040</span><b>活字外传</b><p>经阿拉伯人传入欧洲</p></div></div>
 <div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
 <span class="rstep">海上丝路互动</span><span class="rarr">→</span>
 <span class="rstep">核心考点</span><span class="rarr">→</span>

@@ -53,6 +53,15 @@ border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.wide .thumb img{height:100%;aspect-ratio:auto}
+.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
 padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
@@ -203,7 +212,7 @@ footer{padding:22px 16px 36px}
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">第三单元 明清时期 · 第 21 课</div>
 <h2>明清时期的科技与文化</h2><div class="kw"><span class="chip">集大成</span><span class="chip">名著</span><span class="chip">京剧</span></div>
-<div class="qbox">传统科技集大成，为什么没有走向近代科学？</div><div class="axis"><div class="ev"><span class="yr">1578</span><b>《本草纲目》</b><p>李时珍，药物学巨著</p></div><div class="ev"><span class="yr">1637</span><b>《天工开物》</b><p>宋应星，工艺百科全书</p></div><div class="ev"><span class="yr">1640</span><b>《农政全书》</b><p>徐光启，农业水利</p></div><div class="ev"><span class="yr">1790</span><b>京剧形成</b><p>徽班进京，逐渐成为国剧</p></div></div>
+<div class="qbox">传统科技集大成，为什么没有走向近代科学？</div><figure class="lesson-photo"><img src="assets/img/lesson21.jpg" alt="北京故宫鸟瞰——中轴线对称的都城布局" loading="lazy"><figcaption><b>北京故宫鸟瞰——中轴线对称的都城布局</b><span>摄影 Güldem Üstün · CC BY 2.0</span></figcaption></figure><div class="axis"><div class="ev"><span class="yr">1578</span><b>《本草纲目》</b><p>李时珍，药物学巨著</p></div><div class="ev"><span class="yr">1637</span><b>《天工开物》</b><p>宋应星，工艺百科全书</p></div><div class="ev"><span class="yr">1640</span><b>《农政全书》</b><p>徐光启，农业水利</p></div><div class="ev"><span class="yr">1790</span><b>京剧形成</b><p>徽班进京，逐渐成为国剧</p></div></div>
 <div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
 <span class="rstep">北京城互动</span><span class="rarr">→</span>
 <span class="rstep">核心考点</span><span class="rarr">→</span>

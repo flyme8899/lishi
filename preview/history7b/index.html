@@ -53,6 +53,15 @@ border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.wide .thumb img{height:100%;aspect-ratio:auto}
+.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
 padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
@@ -204,74 +213,19 @@ footer{padding:22px 16px 36px}
 <span class="stat"><b>46</b>道检测题</span></div></section>
 <div class="sec-head"><h2>七年级下册</h2><span class="tag">验收中</span>
 <p>中国古代史 · 隋唐时期至明清时期</p></div>
-<div class="grid"><article class="card"><div class="thumb"><svg viewBox="0 0 1200 800" role="img" aria-label="赵州桥示意封面">
-<defs><linearGradient id="c1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DFC0"/><stop offset="1" stop-color="#E8C9A0"/></linearGradient><linearGradient id="c1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB3B0"/><stop offset="1" stop-color="#3E7C7B"/></linearGradient></defs><rect width="1200" height="800" fill="url(#c1s)"/>
-<circle cx="985" cy="130" r="62" fill="#E8A34C" opacity=".85"/>
-<path d="M0 430 L210 300 L390 415 L560 320 L760 430 L940 330 L1200 445 L1200 800 L0 800Z" fill="#9DB08A" opacity=".55"/>
-<path d="M0 500 L260 405 L520 495 L820 410 L1200 510 L1200 800 L0 800Z" fill="#7E9470" opacity=".6"/>
-<rect y="560" width="1200" height="240" fill="url(#c1w)"/>
-<g stroke="#DCEEEA" stroke-width="5" stroke-linecap="round" opacity=".7">
-<path d="M80 640 q60-16 120 0 t120 0"/><path d="M760 700 q60-16 120 0 t120 0"/>
-<path d="M300 740 q60-16 120 0 t120 0"/></g>
-<path d="M170 560 A430 300 0 0 1 1030 560 L1030 600 L170 600Z" fill="#D8C6A8"/>
-<path d="M270 560 A330 250 0 0 1 930 560Z" fill="url(#c1w)"/>
-<line x1="929" y1="546" x2="984" y2="543" stroke="#8A7A63" stroke-width="3"/><line x1="925" y1="518" x2="980" y2="510" stroke="#8A7A63" stroke-width="3"/><line x1="917" y1="491" x2="970" y2="477" stroke="#8A7A63" stroke-width="3"/><line x1="905" y1="464" x2="956" y2="445" stroke="#8A7A63" stroke-width="3"/><line x1="889" y1="439" x2="937" y2="415" stroke="#8A7A63" stroke-width="3"/><line x1="869" y1="415" x2="914" y2="386" stroke="#8A7A63" stroke-width="3"/><line x1="846" y1="393" x2="887" y2="360" stroke="#8A7A63" stroke-width="3"/><line x1="820" y1="374" x2="857" y2="336" stroke="#8A7A63" stroke-width="3"/><line x1="791" y1="356" x2="823" y2="315" stroke="#8A7A63" stroke-width="3"/><line x1="760" y1="341" x2="786" y2="297" stroke="#8A7A63" stroke-width="3"/><line x1="726" y1="329" x2="747" y2="283" stroke="#8A7A63" stroke-width="3"/><line x1="691" y1="320" x2="707" y2="272" stroke="#8A7A63" stroke-width="3"/><line x1="655" y1="314" x2="664" y2="264" stroke="#8A7A63" stroke-width="3"/><line x1="619" y1="310" x2="622" y2="260" stroke="#8A7A63" stroke-width="3"/><line x1="581" y1="310" x2="578" y2="260" stroke="#8A7A63" stroke-width="3"/><line x1="545" y1="314" x2="536" y2="264" stroke="#8A7A63" stroke-width="3"/><line x1="509" y1="320" x2="493" y2="272" stroke="#8A7A63" stroke-width="3"/><line x1="474" y1="329" x2="453" y2="283" stroke="#8A7A63" stroke-width="3"/><line x1="440" y1="341" x2="414" y2="297" stroke="#8A7A63" stroke-width="3"/><line x1="409" y1="356" x2="377" y2="315" stroke="#8A7A63" stroke-width="3"/><line x1="380" y1="374" x2="343" y2="336" stroke="#8A7A63" stroke-width="3"/><line x1="354" y1="393" x2="313" y2="360" stroke="#8A7A63" stroke-width="3"/><line x1="331" y1="415" x2="286" y2="386" stroke="#8A7A63" stroke-width="3"/><line x1="311" y1="439" x2="263" y2="415" stroke="#8A7A63" stroke-width="3"/><line x1="295" y1="464" x2="244" y2="445" stroke="#8A7A63" stroke-width="3"/><line x1="283" y1="491" x2="230" y2="477" stroke="#8A7A63" stroke-width="3"/><line x1="275" y1="518" x2="220" y2="510" stroke="#8A7A63" stroke-width="3"/><line x1="271" y1="546" x2="216" y2="543" stroke="#8A7A63" stroke-width="3"/>
-<circle cx="330" cy="470" r="42" fill="url(#c1w)" stroke="#B49B78" stroke-width="10"/>
-<circle cx="870" cy="470" r="42" fill="url(#c1w)" stroke="#B49B78" stroke-width="10"/>
-<circle cx="445" cy="408" r="26" fill="#F3DFC0" stroke="#B49B78" stroke-width="8"/>
-<circle cx="755" cy="408" r="26" fill="#F3DFC0" stroke="#B49B78" stroke-width="8"/>
-<path d="M180 372 Q600 268 1020 372 L1020 398 Q600 298 180 398Z" fill="#C9B28C"/>
-<rect x="215" y="266" width="10" height="34" rx="4" fill="#9A8871"/><rect x="267" y="272" width="10" height="34" rx="4" fill="#9A8871"/><rect x="319" y="280" width="10" height="34" rx="4" fill="#9A8871"/><rect x="371" y="286" width="10" height="34" rx="4" fill="#9A8871"/><rect x="423" y="294" width="10" height="34" rx="4" fill="#9A8871"/><rect x="475" y="300" width="10" height="34" rx="4" fill="#9A8871"/><rect x="527" y="308" width="10" height="34" rx="4" fill="#9A8871"/><rect x="579" y="314" width="10" height="34" rx="4" fill="#9A8871"/><rect x="631" y="314" width="10" height="34" rx="4" fill="#9A8871"/><rect x="683" y="308" width="10" height="34" rx="4" fill="#9A8871"/><rect x="735" y="300" width="10" height="34" rx="4" fill="#9A8871"/><rect x="787" y="294" width="10" height="34" rx="4" fill="#9A8871"/><rect x="839" y="286" width="10" height="34" rx="4" fill="#9A8871"/><rect x="891" y="280" width="10" height="34" rx="4" fill="#9A8871"/><rect x="943" y="272" width="10" height="34" rx="4" fill="#9A8871"/><rect x="995" y="266" width="10" height="34" rx="4" fill="#9A8871"/>
-<path d="M180 366 Q600 260 1020 366" fill="none" stroke="#8A7A63" stroke-width="9"/>
-<g fill="#5C7350"><path d="M96 560 l26-88 26 88z"/><path d="M1052 560 l26-88 26 88z"/>
-<path d="M140 560 l20-64 20 64z"/><path d="M1012 560 l20-64 20 64z"/></g>
-<text x="60" y="96" font-family="serif" font-size="54" font-weight="700" fill="#7A2A1E">隋唐</text>
-<text x="62" y="140" font-size="25" fill="#6B4A2E">繁荣与开放 · 赵州桥敞肩拱（示意）</text>
-</svg></div>
+<div class="grid"><article class="card"><div class="thumb"><img src="assets/img/unit1.jpg" alt="赵州桥——隋唐时期的科技成就" loading="lazy"></div>
 <div class="body"><span class="badge"><b>01</b>第一单元</span>
 <h2>隋唐时期：繁荣与开放的时代</h2><p class="desc">统一与运河、贞观开元、民族交往与中外交流，赵州桥敞肩拱互动。</p>
 <div class="chips"><span class="chip">大运河</span><span class="chip">长安坊市</span><span class="chip">赵州桥</span></div>
 <nav class="lessons" aria-label="第一单元课时"><a href="lesson01.html"><span class="code">01</span><span>隋朝统一与灭亡</span><span class="arr">→</span></a><a href="lesson02.html"><span class="code">02</span><span>唐朝建立与“贞观之治”</span><span class="arr">→</span></a><a href="lesson03.html"><span class="code">03</span><span>“开元盛世”</span><span class="arr">→</span></a><a href="lesson04.html"><span class="code">04</span><span>安史之乱与唐朝衰亡</span><span class="arr">→</span></a><a href="lesson05.html"><span class="code">05</span><span>隋唐时期的民族交往与交融</span><span class="arr">→</span></a><a href="lesson06.html"><span class="code">06</span><span>隋唐时期的中外文化交流</span><span class="arr">→</span></a><a href="lesson07.html"><span class="code">07</span><span>隋唐时期的科技与文化</span><span class="arr">→</span></a></nav>
 <div class="enter"><a class="btn" href="unit1.html">进入整章课件 →</a></div>
-</div></article><article class="card"><div class="thumb"><svg viewBox="0 0 1200 800" role="img" aria-label="活字与市井示意封面">
-<defs><linearGradient id="c2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E7C8"/><stop offset="1" stop-color="#EFD3A8"/></linearGradient><linearGradient id="c2w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB3B0"/><stop offset="1" stop-color="#3E7C7B"/></linearGradient></defs><rect width="1200" height="800" fill="url(#c2s)"/>
-<circle cx="1075" cy="118" r="54" fill="#E8A34C" opacity=".8"/>
-<path d="M0 470 L1200 470 L1200 800 L0 800Z" fill="#C9B28C"/>
-<path d="M0 620 Q300 580 620 620 T1200 610 L1200 800 L0 800Z" fill="url(#c2w)"/>
-<rect x="90" y="350" width="150" height="120" fill="#E4D3B2" stroke="#A98F68" stroke-width="3"/><path d="M74 350 L165.0 292 L256 350Z" fill="#5A4632"/><rect x="149.0" y="408" width="32" height="62" fill="#6B4A2E"/><rect x="270" y="375" width="120" height="95" fill="#DCC7A4" stroke="#A98F68" stroke-width="3"/><path d="M254 375 L330.0 317 L406 375Z" fill="#5A4632"/><rect x="314.0" y="408" width="32" height="62" fill="#6B4A2E"/><rect x="700" y="360" width="140" height="110" fill="#E4D3B2" stroke="#A98F68" stroke-width="3"/><path d="M684 360 L770.0 302 L856 360Z" fill="#5A4632"/><rect x="754.0" y="408" width="32" height="62" fill="#6B4A2E"/><rect x="870" y="340" width="160" height="130" fill="#D8C09A" stroke="#A98F68" stroke-width="3"/><path d="M854 340 L950.0 282 L1046 340Z" fill="#5A4632"/><rect x="934.0" y="408" width="32" height="62" fill="#6B4A2E"/>
-<path d="M400 470 Q600 385 800 470" fill="none" stroke="#8A6A44" stroke-width="20"/>
-<path d="M430 470 Q600 405 770 470" fill="none" stroke="#6B4A2E" stroke-width="7"/>
-<g stroke="#5A4632" stroke-width="6"><line x1="520" y1="428" x2="520" y2="470"/><line x1="600" y1="415" x2="600" y2="470"/><line x1="680" y1="428" x2="680" y2="470"/></g>
-<rect x="425" y="500" width="330" height="180" rx="12" fill="#8A6A44"/>
-<rect x="455" y="520" width="40" height="40" rx="5" fill="#3E2E20"/><text x="475" y="549" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">活</text><rect x="503" y="520" width="40" height="40" rx="5" fill="#3E2E20"/><text x="523" y="549" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">字</text><rect x="551" y="520" width="40" height="40" rx="5" fill="#3E2E20"/><text x="571" y="549" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">印</text><rect x="599" y="520" width="40" height="40" rx="5" fill="#3E2E20"/><text x="619" y="549" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">刷</text><rect x="647" y="520" width="40" height="40" rx="5" fill="#3E2E20"/><text x="667" y="549" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">文</text><rect x="695" y="520" width="40" height="40" rx="5" fill="#3E2E20"/><text x="715" y="549" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">明</text><rect x="455" y="568" width="40" height="40" rx="5" fill="#3E2E20"/><text x="475" y="597" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">活</text><rect x="503" y="568" width="40" height="40" rx="5" fill="#3E2E20"/><text x="523" y="597" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">字</text><rect x="551" y="568" width="40" height="40" rx="5" fill="#3E2E20"/><text x="571" y="597" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">印</text><rect x="599" y="568" width="40" height="40" rx="5" fill="#3E2E20"/><text x="619" y="597" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">刷</text><rect x="647" y="568" width="40" height="40" rx="5" fill="#3E2E20"/><text x="667" y="597" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">文</text><rect x="695" y="568" width="40" height="40" rx="5" fill="#3E2E20"/><text x="715" y="597" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">明</text><rect x="455" y="616" width="40" height="40" rx="5" fill="#3E2E20"/><text x="475" y="645" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">活</text><rect x="503" y="616" width="40" height="40" rx="5" fill="#3E2E20"/><text x="523" y="645" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">字</text><rect x="551" y="616" width="40" height="40" rx="5" fill="#3E2E20"/><text x="571" y="645" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">印</text><rect x="599" y="616" width="40" height="40" rx="5" fill="#3E2E20"/><text x="619" y="645" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">刷</text><rect x="647" y="616" width="40" height="40" rx="5" fill="#3E2E20"/><text x="667" y="645" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">文</text><rect x="695" y="616" width="40" height="40" rx="5" fill="#3E2E20"/><text x="715" y="645" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">明</text>
-<g font-size="23" fill="#7A2A1E"><circle cx="330" cy="560" r="17" fill="#E8C39A"/><path d="M312 640 q18-66 36 0z" fill="#7A4A6B"/>
-<circle cx="880" cy="560" r="17" fill="#E8C39A"/><path d="M862 640 q18-66 36 0z" fill="#2E6B6B"/></g>
-<text x="60" y="96" font-family="serif" font-size="54" font-weight="700" fill="#7A2A1E">辽宋夏金元</text>
-<text x="62" y="140" font-size="25" fill="#6B4A2E">民族交融与社会变化 · 活字版（示意）</text>
-</svg></div>
+</div></article><article class="card"><div class="thumb"><img src="assets/img/unit2.jpg" alt="北宋张择端《清明上河图》局部：汴河虹桥市井" loading="lazy"></div>
 <div class="body"><span class="badge"><b>02</b>第二单元</span>
 <h2>辽宋夏金元时期：民族关系发展和社会变化</h2><p class="desc">多政权并立、经济重心南移、海上丝路与活字印刷操作台。</p>
 <div class="chips"><span class="chip">三方并立</span><span class="chip">元行省</span><span class="chip">活字印刷</span></div>
 <nav class="lessons" aria-label="第二单元课时"><a href="lesson08.html"><span class="code">08</span><span>北宋的政治</span><span class="arr">→</span></a><a href="lesson09.html"><span class="code">09</span><span>辽、西夏与北宋并立</span><span class="arr">→</span></a><a href="lesson10.html"><span class="code">10</span><span>金与南宋对峙</span><span class="arr">→</span></a><a href="lesson11.html"><span class="code">11</span><span>元朝的建立与统一</span><span class="arr">→</span></a><a href="lesson12.html"><span class="code">12</span><span>辽宋夏金元时期经济的繁荣</span><span class="arr">→</span></a><a href="lesson13.html"><span class="code">13</span><span>辽宋夏金元时期的对外交流</span><span class="arr">→</span></a><a href="lesson14.html"><span class="code">14</span><span>辽宋夏金元时期的科技与文化</span><span class="arr">→</span></a></nav>
 <div class="enter"><a class="btn" href="unit2.html">进入整章课件 →</a></div>
-</div></article><article class="card wide"><div class="thumb"><svg viewBox="0 0 1200 800" role="img" aria-label="北京城中轴线示意封面">
-<defs><linearGradient id="c3s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DFC0"/><stop offset="1" stop-color="#EAC9A2"/></linearGradient><linearGradient id="c3w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB3B0"/><stop offset="1" stop-color="#3E7C7B"/></linearGradient></defs><rect width="1200" height="800" fill="url(#c3s)"/>
-<circle cx="1020" cy="118" r="56" fill="#E8A34C" opacity=".85"/>
-<path d="M0 520 L300 440 L520 510 L820 435 L1200 525 L1200 800 L0 800Z" fill="#93A87E" opacity=".55"/>
-<rect x="150" y="600" width="900" height="130" fill="#D8C6A8"/>
-<rect x="150" y="600" width="900" height="26" fill="#B49B78"/>
-<g fill="#8A7A63"><rect x="170" y="572" width="30" height="30"/><rect x="228" y="572" width="30" height="30"/><rect x="286" y="572" width="30" height="30"/><rect x="344" y="572" width="30" height="30"/><rect x="402" y="572" width="30" height="30"/><rect x="460" y="572" width="30" height="30"/><rect x="518" y="572" width="30" height="30"/><rect x="576" y="572" width="30" height="30"/><rect x="634" y="572" width="30" height="30"/><rect x="692" y="572" width="30" height="30"/><rect x="750" y="572" width="30" height="30"/><rect x="808" y="572" width="30" height="30"/><rect x="866" y="572" width="30" height="30"/><rect x="924" y="572" width="30" height="30"/><rect x="982" y="572" width="30" height="30"/></g>
-<rect x="255" y="505" width="690" height="100" fill="#C4AC84"/>
-<rect x="340" y="425" width="520" height="85" fill="#D0B992"/>
-<path d="M470 300 L600 236 L730 300 L696 316 L504 316Z" fill="#C9862E"/><rect x="504" y="316" width="192" height="58" fill="#A63A2C"/><g fill="#F3E5C8"><rect x="528" y="330" width="24" height="34"/><rect x="572" y="330" width="24" height="34"/><rect x="616" y="330" width="24" height="34"/></g><path d="M440 390 L600 326 L760 390 L726 406 L474 406Z" fill="#C9862E"/><rect x="474" y="406" width="252" height="58" fill="#A63A2C"/><g fill="#F3E5C8"><rect x="498" y="420" width="24" height="34"/><rect x="542" y="420" width="24" height="34"/><rect x="586" y="420" width="24" height="34"/><rect x="630" y="420" width="24" height="34"/></g><path d="M405 490 L600 426 L795 490 L761 506 L439 506Z" fill="#C9862E"/><rect x="439" y="506" width="322" height="58" fill="#A63A2C"/><g fill="#F3E5C8"><rect x="463" y="520" width="24" height="34"/><rect x="507" y="520" width="24" height="34"/><rect x="551" y="520" width="24" height="34"/><rect x="595" y="520" width="24" height="34"/><rect x="639" y="520" width="24" height="34"/><rect x="683" y="520" width="24" height="34"/></g>
-<line x1="600" y1="150" x2="600" y2="760" stroke="#B23A2E" stroke-width="5" stroke-dasharray="14 10"/>
-<circle cx="600" cy="205" r="15" fill="#B23A2E"/>
-<path d="M90 730 q40-90 84 0z" fill="#5C7350"/><path d="M1026 730 q40-90 84 0z" fill="#5C7350"/>
-<g><path d="M120 640 l90 0 l-16 34 l-58 0z" fill="#6B4A2E"/><rect x="158" y="560" width="7" height="82" fill="#5A4632"/>
-<path d="M165 562 q52 26 0 62z" fill="#F6EEDC"/></g>
-<text x="60" y="96" font-family="serif" font-size="54" font-weight="700" fill="#7A2A1E">明清</text>
-<text x="62" y="140" font-size="25" fill="#6B4A2E">统一多民族国家巩固 · 北京城中轴线（示意）</text>
-</svg></div>
+</div></article><article class="card wide"><div class="thumb"><img src="assets/img/unit3.jpg" alt="北京故宫——明清统一多民族国家的都城" loading="lazy"></div>
 <div class="body"><span class="badge"><b>03</b>第三单元</span>
 <h2>明清时期：统一多民族国家的巩固与发展</h2><p class="desc">废相与军机处、郑和航线、边疆治理与北京城中轴线剖切。</p>
 <div class="chips"><span class="chip">郑和航线</span><span class="chip">边疆治理</span><span class="chip">北京城</span></div>
@@ -290,6 +244,6 @@ footer{padding:22px 16px 36px}
 <p class="desc">新中国成立至新时代</p>
 <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
 </div></main>
-<footer><span>初中三年 · 历史七下（验收版）</span><span>配图与地图为程序化原创示意，非文物/原画复刻</span></footer>
+<footer><span>初中三年 · 历史七下（验收版）</span><span>封面与单课配图为授权实拍/公版古画（图下署名，来源见源码 assets/SOURCES.md）；互动地图为原创示意，非测绘复原</span></footer>
 
 </body></html>

@@ -53,6 +53,15 @@ border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.wide .thumb img{height:100%;aspect-ratio:auto}
+.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
 padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
@@ -203,7 +212,7 @@ footer{padding:22px 16px 36px}
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">第一单元 隋唐时期 · 第 5 课</div>
 <h2>隋唐时期的民族交往与交融</h2><div class="kw"><span class="chip">和亲</span><span class="chip">都护府</span><span class="chip">交融</span></div>
-<div class="qbox">文成公主入藏，带去的为什么不只是嫁妆？</div><div class="axis"><div class="ev"><span class="yr">641</span><b>文成公主入藏</b><p>与松赞干布联姻</p></div><div class="ev"><span class="yr">646</span><b>设安西都护府</b><p>管理西域</p></div><div class="ev"><span class="yr">702</span><b>设北庭都护府</b><p>与安西分治天山南北</p></div><div class="ev"><span class="yr">710</span><b>金城公主入藏</b><p>唐蕃和亲继续</p></div></div>
+<div class="qbox">文成公主入藏，带去的为什么不只是嫁妆？</div><figure class="lesson-photo"><img src="assets/img/lesson05.jpg" alt="拉萨布达拉宫——文成公主入藏的吐蕃故地" loading="lazy"><figcaption><b>拉萨布达拉宫——文成公主入藏的吐蕃故地</b><span>摄影 Ondřej Žváček · CC BY 2.5</span></figcaption></figure><div class="axis"><div class="ev"><span class="yr">641</span><b>文成公主入藏</b><p>与松赞干布联姻</p></div><div class="ev"><span class="yr">646</span><b>设安西都护府</b><p>管理西域</p></div><div class="ev"><span class="yr">702</span><b>设北庭都护府</b><p>与安西分治天山南北</p></div><div class="ev"><span class="yr">710</span><b>金城公主入藏</b><p>唐蕃和亲继续</p></div></div>
 <div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
 <span class="rstep">文成公主互动</span><span class="rarr">→</span>
 <span class="rstep">核心考点</span><span class="rarr">→</span>

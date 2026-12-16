@@ -53,6 +53,15 @@ border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .nowrap{white-space:nowrap}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.card.wide .thumb img{height:100%;aspect-ratio:auto}
+.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
 padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
@@ -203,7 +212,7 @@ footer{padding:22px 16px 36px}
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 <section class="screen"><div class="panel"><div class="eyebrow2">第二单元 辽宋夏金元时期 · 第 10 课</div>
 <h2>金与南宋对峙</h2><div class="kw"><span class="chip">靖康</span><span class="chip">绍兴</span><span class="chip">岳飞</span></div>
-<div class="qbox">“靖康之变”为什么会被写进宋人的集体记忆？</div><div class="axis"><div class="ev"><span class="yr">1115</span><b>完颜阿骨打建金</b><p>女真族，都会宁</p></div><div class="ev"><span class="yr">1125</span><b>金灭辽</b><p>与北宋联合灭辽</p></div><div class="ev"><span class="yr">1127</span><b>靖康之变</b><p>金军攻破开封，北宋灭亡</p></div><div class="ev"><span class="yr">1141</span><b>绍兴和议</b><p>以淮水—大散关为界</p></div></div>
+<div class="qbox">“靖康之变”为什么会被写进宋人的集体记忆？</div><figure class="lesson-photo"><img src="assets/img/lesson10.jpg" alt="杭州岳王庙——岳飞抗金的纪念地" loading="lazy"><figcaption><b>杭州岳王庙——岳飞抗金的纪念地</b><span>摄影 Yinweichen · CC BY-SA 4.0</span></figcaption></figure><div class="axis"><div class="ev"><span class="yr">1115</span><b>完颜阿骨打建金</b><p>女真族，都会宁</p></div><div class="ev"><span class="yr">1125</span><b>金灭辽</b><p>与北宋联合灭辽</p></div><div class="ev"><span class="yr">1127</span><b>靖康之变</b><p>金军攻破开封，北宋灭亡</p></div><div class="ev"><span class="yr">1141</span><b>绍兴和议</b><p>以淮水—大散关为界</p></div></div>
 <div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
 <span class="rstep">金宋对峙互动</span><span class="rarr">→</span>
 <span class="rstep">核心考点</span><span class="rarr">→</span>
