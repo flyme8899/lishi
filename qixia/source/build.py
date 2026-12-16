@@ -20,6 +20,10 @@ UNITS = [
      ["郑和航线", "边疆治理", "北京城"]),
 ]
 esc = html.escape
+TAB_SHORT = {1:"大运河",2:"三省六部",3:"长安坊市",4:"安史之乱",5:"文成公主",6:"中外交流",
+7:"赵州桥",8:"北宋政治",9:"辽夏宋并立",10:"金宋对峙",11:"元行省",12:"宋代经济",
+13:"海上丝路",14:"活字印刷",15:"废丞相",16:"郑和航线",17:"明灭清兴",18:"边疆治理",
+19:"军机处",20:"商帮作物",21:"北京城",22:"乡村年节",23:"史料互证"}
 
 def module_screen(d):
     m = MODS[d['n']]
@@ -47,7 +51,12 @@ def intro_screen(d):
     kw = "".join(f'<span class="chip">{esc(k)}</span>' for k in d['k'])
     return f'''<div class="panel"><div class="eyebrow2">{esc(d['u'])} · 第 {d['n']} 课</div>
 <h2>{esc(d['t'])}</h2><div class="kw">{kw}</div>
-<div class="qbox">{esc(d['q'])}</div><div class="axis">{axis}</div></div>'''
+<div class="qbox">{esc(d['q'])}</div><div class="axis">{axis}</div>
+<div class="route"><b>本课路线</b><span class="rstep">导入</span><span class="rarr">→</span>
+<span class="rstep">{esc(TAB_SHORT[d['n']])}互动</span><span class="rarr">→</span>
+<span class="rstep">核心考点</span><span class="rarr">→</span>
+<span class="rstep">教材要点</span><span class="rarr">→</span>
+<span class="rstep">当堂检测</span></div></div>'''
 
 def core_screen(d):
     cards = "".join(
@@ -88,14 +97,16 @@ def deck(title, subtitle, screens):
     return f'''<main class="deck">
 <div class="nav"><span class="logo">史</span>
 <div class="ttl"><b>{esc(title)}</b><small>{esc(subtitle)}</small></div>
+<div class="tabs-shell"><button type="button" class="tab-arrow" id="tabLeft" aria-label="页签向左滚动">‹</button>
 <nav class="tabs" aria-label="课件页签">{tabs}</nav>
+<button type="button" class="tab-arrow" id="tabRight" aria-label="页签向右滚动">›</button></div>
 <div class="pager"><button type="button" id="prev" aria-label="上一屏">‹</button>
 <span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
 {body}</main>'''
 
 def lesson_page(d):
     screens = [("导入", intro_screen(d)),
-               (MODS[d['n']]['title'][:8], module_screen(d)),
+               (TAB_SHORT[d['n']], module_screen(d)),
                ("核心考点", core_screen(d)),
                ("教材要点", points_screen(d)),
                ("当堂检测", quiz_screen(d))]
@@ -107,12 +118,12 @@ def unit_page(u):
     num, name, title, desc, lessons, chips = u
     cover = f'''<div class="panel"><div class="eyebrow2">{name} · 七年级下册</div>
 <h2>{esc(title)}</h2><p class="sub">{esc(desc)}</p>
-<div class="thumb" style="margin-top:20px;border-radius:14px;overflow:hidden">{COVERS[num]()}</div>
+<div class="thumb coverbox">{COVERS[num]()}</div>
 <div class="kw">{''.join(f'<span class="chip">{esc(c)}</span>' for c in chips)}
 <span class="chip">{len(lessons)} 课</span></div></div>'''
     screens = [("单元首页", cover)]
     for d in lessons:
-        screens.append((f"{d['n']} {MODS[d['n']]['title'][:6]}", module_screen(d)))
+        screens.append((f"{d['n']} {TAB_SHORT[d['n']]}", module_screen(d)))
     rows = "".join(f'<div class="row"><b>第{d["n"]}课</b><p><a href="lesson{d["n"]:02d}.html">{esc(d["t"])}</a>'
                    f'——{esc(d["p"][0][1])}</p></div>' for d in lessons)
     screens.append(("单元小结", f'''<div class="panel"><div class="eyebrow2">单元小结</div>
@@ -140,7 +151,7 @@ def index_page():
 <div class="eyebrow">中国历史 · 七年级下册 · 验收中</div>
 <h1>隋唐至明清</h1>
 <p>三个单元、23 课：大运河与长安坊市、辽宋夏金元并立、郑和航线与北京城中轴线。
-每课一个互动模块，章课件与单课套用同一模块，分步联动、动画可暂停拖动。</p>
+每课一个<span class="nowrap">互动模块</span>，章课件与单课套用<span class="nowrap">同一模块</span>，<span class="nowrap">分步联动</span>、动画可暂停拖动。</p>
 <div class="stats"><span class="stat"><b>3</b>个单元</span>
 <span class="stat"><b>23</b>课</span><span class="stat"><b>23</b>个互动模块</span>
 <span class="stat"><b>46</b>道检测题</span></div></section>

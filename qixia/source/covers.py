@@ -58,7 +58,7 @@ def cover2():
                       f'<text x="{x+20}" y="{y+29}" text-anchor="middle" font-size="24" fill="#F3E5C8" font-family="serif">{chars[(r*6+c)%6]}</text>')
     return f'''<svg viewBox="0 0 1200 800" role="img" aria-label="活字与市井示意封面">
 {_sky("c2","#F6E7C8","#EFD3A8")}
-<circle cx="140" cy="120" r="54" fill="#E8A34C" opacity=".8"/>
+<circle cx="1075" cy="118" r="54" fill="#E8A34C" opacity=".8"/>
 <path d="M0 470 L1200 470 L1200 800 L0 800Z" fill="#C9B28C"/>
 <path d="M0 620 Q300 580 620 620 T1200 610 L1200 800 L0 800Z" fill="url(#c2w)"/>
 {houses}
