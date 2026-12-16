@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第7课 隋唐时期的科技与文化 · 历史 · 初中三年</title><style>
+:root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--muted:#6B6257;--line:#E3D9C8;
+--c:#B23A2E;--c2:#D96A4A;--gold:#B8862E;
+--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
+--sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+--shadow:0 10px 30px rgba(60,45,20,.10)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+background-color:var(--paper);
+background-image:radial-gradient(rgba(120,95,55,.10) 1px,transparent 1.4px),
+linear-gradient(rgba(120,95,55,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(120,95,55,.035) 1px,transparent 1px);
+background-size:22px 22px,44px 44px,44px 44px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:30;height:44px;display:flex;align-items:center;gap:10px;
+padding:0 22px;background:rgba(246,241,231,.88);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:2px;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;min-height:44px;flex:none}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.crumb{display:flex;align-items:center;gap:8px;min-width:0}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}.crumb a:hover{color:var(--c)}
+.crumb .sep{color:#C9BBA0}.crumb .cur{color:var(--c);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 22px 20px}
+.hero{position:relative;overflow:hidden;border-radius:18px;color:#FFF6E8;
+background:linear-gradient(120deg,#8E2B20,var(--c) 55%,var(--c2));
+box-shadow:0 16px 38px rgba(150,45,30,.28);padding:44px 48px 38px}
+.hero .glyph{position:absolute;right:26px;top:50%;transform:translateY(-50%);
+font-family:var(--serif);font-size:170px;font-weight:700;line-height:1;color:rgba(255,246,232,.16)}
+.hero .eyebrow{font-size:12px;letter-spacing:4px;opacity:.88}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.12;letter-spacing:3px;margin:6px 0 0}
+.hero p{position:relative;margin:18px 0 0;font-size:15px;line-height:1.9;opacity:.94;max-width:640px}
+.stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;
+background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-size:13px}
+.stat b{font-family:Georgia,serif;font-size:19px;line-height:1}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+.sec-head h2{font-family:var(--serif);font-size:26px;letter-spacing:1px;margin:0}
+.sec-head .tag{font-size:12px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:5px 12px;color:#fff;background:var(--c)}
+.sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
+.grid.reserve{grid-template-columns:repeat(3,1fr)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.card.wide{grid-column:1/-1}
+.thumb{position:relative;flex:none;background:#EFE6D2}
+.thumb svg{display:block;width:100%;height:auto}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
+padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
+.badge b{font-family:Georgia,serif;font-size:15px}
+.body h2{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0 0 6px}
+.body .desc{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12px;border-radius:999px;padding:5px 12px;color:var(--c);
+background:rgba(178,58,46,.09);border:1px solid rgba(178,58,46,.22)}
+.lessons{margin-top:16px;border-top:1px solid var(--line)}
+.lessons a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 4px;
+border-bottom:1px solid var(--line);font-size:14.5px}
+.lessons a:hover{color:var(--c)}
+.lessons .code{font-family:Georgia,serif;font-weight:700;color:var(--c);flex:none;width:34px}
+.lessons .arr{margin-left:auto;color:#C9BBA0}
+.enter{margin-top:auto;padding-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;border-radius:999px;
+padding:11px 22px;font-size:14.5px;font-weight:700;background:var(--c);color:#fff;border:0;cursor:pointer}
+.card.soon{border-style:dashed;border-color:#CBBFA5;background:rgba(255,253,248,.55);box-shadow:none;color:var(--muted)}
+.card.soon .thumb-soon{height:120px;display:grid;place-items:center;
+background:linear-gradient(135deg,rgba(178,58,46,.10),rgba(107,98,87,.14))}
+.card.soon .glyph2{font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(107,98,87,.28);line-height:1}
+.card.soon .badge{background:#8A7E6B}
+.btn.soon{background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}
+footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
+display:flex;flex-wrap:wrap;gap:8px 18px}
+/* ===== 课件壳 ===== */
+.deck{max-width:1240px;margin:0 auto;padding:18px 22px 30px}
+.nav{height:78px;display:flex;align-items:center;gap:14px;padding:0 26px;background:var(--card);
+border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);position:sticky;top:52px;z-index:20}
+.nav .logo{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--c),var(--c2))}
+.nav .ttl{flex:none;line-height:1.25}
+.nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
+.nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;
+mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
+background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
+.tab.on{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
+.pager{display:flex;gap:8px;flex:none;align-items:center;font-size:13px;color:var(--muted)}
+.pager button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
+cursor:pointer;font-size:17px;color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+.screen{display:none;margin-top:18px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:30px 34px}
+.eyebrow2{font-size:12px;letter-spacing:3px;color:var(--c);font-weight:700}
+.panel h2{font-family:var(--serif);font-size:34px;letter-spacing:1px;margin:8px 0 6px;line-height:1.3}
+.panel .sub{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qbox{margin-top:20px;border-left:4px solid var(--c);background:rgba(178,58,46,.06);
+border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size:19px;line-height:1.8}
+.axis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.axis .ev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.axis .yr{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--c)}
+.axis b{display:block;margin:6px 0 4px;font-size:15.5px}
+.axis p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* 左舞台右讲解 */
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:18px;align-items:start}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.stage{padding:14px 14px 6px}
+.stage svg{width:100%;height:auto;display:block}
+.stage .hot{cursor:pointer}
+.stage [data-step]{transition:opacity .3s}
+.stage [data-step].dim{opacity:.22}
+.paused *{animation-play-state:paused!important}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.controls button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
+padding:8px 18px;font-size:14px;cursor:pointer;font-family:var(--sans)}
+.controls button.pri{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
+.controls input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--c)}
+.note{padding:0 16px 14px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.guide h3{font-family:var(--serif);font-size:21px;margin:0 0 4px}
+.guide .gsub{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.7}
+.step{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:13px 15px;margin-top:10px;cursor:pointer;font-family:var(--sans);min-height:48px}
+.step .no{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(178,58,46,.1);color:var(--c);
+display:grid;place-items:center;font-weight:700;font-size:14px}
+.step b{display:block;font-size:15.5px;margin-bottom:3px}
+.step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.step.on{border-color:var(--c);box-shadow:0 6px 18px rgba(150,45,30,.14)}
+.step.on .no{background:var(--c);color:#fff}
+.think{margin-top:16px;background:rgba(184,134,46,.1);border:1px solid rgba(184,134,46,.35);
+border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.8}
+.think b{color:var(--gold);letter-spacing:2px}
+.cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.kcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden}
+.kcard .wm{position:absolute;right:10px;top:2px;font-family:Georgia,serif;font-size:64px;font-weight:700;color:rgba(178,58,46,.09)}
+.kcard h3{font-family:var(--serif);font-size:20px;margin:0 0 8px;position:relative}
+.kcard p{margin:0;color:#4A4238;font-size:15px;line-height:1.9;position:relative}
+.src{margin-top:18px;background:rgba(184,134,46,.08);border:1px dashed rgba(184,134,46,.5);
+border-radius:14px;padding:18px 22px}
+.src .quote{font-family:var(--serif);font-size:19px;line-height:1.9}
+.src .from{color:var(--muted);font-size:13px;margin-top:8px}
+.rows{margin-top:18px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:16px 20px}
+.row b{font-family:var(--serif);font-size:16.5px;color:var(--c)}
+.row p{margin:0;font-size:14.5px;line-height:1.9;color:#4A4238}
+.quiz{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.quiz h3{font-size:17.5px;margin:0 0 14px;line-height:1.7}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin-top:10px;padding:12px 18px;
+border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:var(--sans)}
+.opt.right{border-color:#2E7D5B;background:rgba(46,125,91,.1);font-weight:700}
+.opt.wrong{border-color:var(--c);background:rgba(178,58,46,.08)}
+.explain{display:none;margin-top:14px;color:var(--muted);font-size:14px;line-height:1.8;
+border-top:1px dashed var(--line);padding-top:12px}
+.explain.show{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:768px){
+.wrap{padding:20px 16px 8px}.topbar{padding:0 14px}
+.hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
+.hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
+.grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
+.card.wide{grid-column:auto}
+.body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
+.deck{padding:12px 12px 24px}
+.nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
+.nav .ttl b{font-size:15px}.tab{font-size:14px;padding:8px 13px}
+.split{grid-template-columns:1fr}
+.panel{padding:22px 20px}.panel h2{font-size:27px}
+.axis{grid-template-columns:1fr 1fr}.cards4{grid-template-columns:1fr}
+.row{grid-template-columns:1fr;gap:6px}
+footer{padding:22px 16px 36px}
+}
+</style></head>
+<body><header class="topbar"><a class="brand" href="../"><i></i>初中三年</a><nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span class="sep">›</span><a href="../history/">历史</a><span class="sep">›</span><span class="cur">七下 · 第7课</span></nav></header><main class="deck">
+<div class="nav"><span class="logo">史</span>
+<div class="ttl"><b>第 7 课 · 隋唐时期的科技与文化</b><small>第一单元 隋唐时期 · 七年级下册</small></div>
+<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">导入</button><button type="button" class="tab">赵州桥敞肩拱拆解</button><button type="button" class="tab">核心考点</button><button type="button" class="tab">教材要点</button><button type="button" class="tab">当堂检测</button></nav>
+<div class="pager"><button type="button" id="prev" aria-label="上一屏">‹</button>
+<span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
+<section class="screen"><div class="panel"><div class="eyebrow2">第一单元 隋唐时期 · 第 7 课</div>
+<h2>隋唐时期的科技与文化</h2><div class="kw"><span class="chip">雕版</span><span class="chip">唐诗</span><span class="chip">书画</span></div>
+<div class="qbox">为什么说唐诗不只是文学，更是一个时代的精神档案？</div><div class="axis"><div class="ev"><span class="yr">868</span><b>《金刚经》</b><p>现存最早有明确纪年的雕版印刷品</p></div><div class="ev"><span class="yr">701</span><b>李白生</b><p>盛唐气象的代言人</p></div><div class="ev"><span class="yr">712</span><b>杜甫生</b><p>“诗史”记录乱世</p></div><div class="ev"><span class="yr">581</span><b>赵州桥</b><p>李春设计，世界上现存最古老的石拱桥</p></div></div></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="赵州桥 · 敞肩石拱桥"><defs><linearGradient id="m7-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead0"/><stop offset="1" stop-color="#e2d0a4"/></linearGradient><linearGradient id="m7-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8c9a8"/><stop offset="1" stop-color="#a8946f"/></linearGradient><linearGradient id="m7-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3d4"/><stop offset="1" stop-color="#4f8fb5"/></linearGradient></defs><style>.an{transform-box:fill-box;transform-origin:center}@keyframes m7k1{to{stroke-dashoffset:-48}}@keyframes m7k2{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}@keyframes m7k3{from{transform:translateY(-4px)}to{transform:translateY(5px)}}@keyframes m7k4{from{opacity:.35}to{opacity:1}}@keyframes m7k5{from{transform:translateX(-7px)}to{transform:translateX(9px)}}</style><rect x="4" y="4" width="952" height="592" rx="18" fill="url(#m7-bg)" stroke="#b99b6b" stroke-width="3"/><text x="36" y="48" font-size="29" text-anchor="start" fill="#43301c" font-weight="bold" >赵州桥 · 敞肩石拱桥</text><text x="36" y="78" font-size="18" text-anchor="start" fill="#7a6440" font-weight="normal" >世界上现存最古老的石拱桥：大拱之上开小拱</text><path d="M40,300 Q180,190 340,262 Q520,170 700,252 Q840,196 920,282 L920,360 L40,360 Z" fill="#c9bd8f" opacity=".65"/><path d="M40,430 L920,430 L920,560 L40,560 Z" fill="url(#m7-water)"/><text x="112" y="512" font-size="23" text-anchor="middle" fill="#eaf6fa" font-weight="bold" >洨河</text><path class="an" style="animation:m7k1 1.1s linear infinite" d="M60,462 H900" fill="none" stroke="#eaf6fa" stroke-width="4" stroke-dasharray="26 20" stroke-linecap="round" opacity=".8"/><path class="an" style="animation:m7k1 1.1s linear infinite" d="M60,492 H900" fill="none" stroke="#eaf6fa" stroke-width="4" stroke-dasharray="26 20" stroke-linecap="round" opacity=".8"/><path class="an" style="animation:m7k1 1.1s linear infinite" d="M60,524 H900" fill="none" stroke="#eaf6fa" stroke-width="4" stroke-dasharray="26 20" stroke-linecap="round" opacity=".8"/><g data-step="2"><path d="M84,330 L148,330 L160,452 L72,452 Z" fill="#9a8560" stroke="#6d5636" stroke-width="3"/><path d="M80,362 H154" stroke="#6d5636" stroke-width="2.5"/><path d="M80,392 H154" stroke="#6d5636" stroke-width="2.5"/><path d="M80,422 H154" stroke="#6d5636" stroke-width="2.5"/><path d="M812,330 L876,330 L888,452 L800,452 Z" fill="#9a8560" stroke="#6d5636" stroke-width="3"/><path d="M808,362 H882" stroke="#6d5636" stroke-width="2.5"/><path d="M808,392 H882" stroke="#6d5636" stroke-width="2.5"/><path d="M808,422 H882" stroke="#6d5636" stroke-width="2.5"/><text x="116" y="486" font-size="19" text-anchor="middle" fill="#43301c" font-weight="bold" style="paint-order:stroke" stroke="#eaf6fa" stroke-width="4">桥台</text><text x="844" y="486" font-size="19" text-anchor="middle" fill="#43301c" font-weight="bold" style="paint-order:stroke" stroke="#eaf6fa" stroke-width="4">桥台</text></g><path d="M120,318 Q480,238 840,318 L840,448 L120,448 Z M250,448 A230,148 0 0 1 710,448 Z M159,378 A27,27 0 1 0 213,378 A27,27 0 1 0 159,378 Z M250,334 A22,22 0 1 0 294,334 A22,22 0 1 0 250,334 Z M666,334 A22,22 0 1 0 710,334 A22,22 0 1 0 666,334 Z M747,378 A27,27 0 1 0 801,378 A27,27 0 1 0 747,378 Z " fill="url(#m7-stone)" fill-rule="evenodd" stroke="#6d5636" stroke-width="3.5"/><path d="M126,352 Q480,318 834,352" fill="none" stroke="#8a7550" stroke-width="2" opacity=".55"/><path d="M126,388 Q480,354 834,388" fill="none" stroke="#8a7550" stroke-width="2" opacity=".55"/><path d="M126,420 Q480,386 834,420" fill="none" stroke="#8a7550" stroke-width="2" opacity=".55"/><g data-step="0"><path d="M250,448 A230,148 0 0 1 710,448" fill="none" stroke="#6d5636" stroke-width="5"/><path d="M232,448 A248,164 0 0 1 728,448" fill="none" stroke="#6d5636" stroke-width="3.5"/><path d="M250.0,448.0 L232.0,448.0" stroke="#6d5636" stroke-width="2.5"/><path d="M251.4,431.4 L233.6,429.6" stroke="#6d5636" stroke-width="2.5"/><path d="M255.8,415.1 L238.2,411.5" stroke="#6d5636" stroke-width="2.5"/><path d="M262.9,399.1 L245.9,393.8" stroke="#6d5636" stroke-width="2.5"/><path d="M272.8,383.8 L256.6,376.8" stroke="#6d5636" stroke-width="2.5"/><path d="M285.3,369.3 L270.0,360.7" stroke="#6d5636" stroke-width="2.5"/><path d="M300.2,355.7 L286.1,345.7" stroke="#6d5636" stroke-width="2.5"/><path d="M317.4,343.3 L304.6,332.0" stroke="#6d5636" stroke-width="2.5"/><path d="M336.6,332.3 L325.4,319.8" stroke="#6d5636" stroke-width="2.5"/><path d="M357.6,322.7 L348.1,309.1" stroke="#6d5636" stroke-width="2.5"/><path d="M380.2,314.7 L372.4,300.2" stroke="#6d5636" stroke-width="2.5"/><path d="M404.0,308.3 L398.1,293.2" stroke="#6d5636" stroke-width="2.5"/><path d="M428.8,303.7 L424.8,288.1" stroke="#6d5636" stroke-width="2.5"/><path d="M454.2,300.9 L452.2,285.0" stroke="#6d5636" stroke-width="2.5"/><path d="M480.0,300.0 L480.0,284.0" stroke="#6d5636" stroke-width="2.5"/><path d="M505.8,300.9 L507.8,285.0" stroke="#6d5636" stroke-width="2.5"/><path d="M531.2,303.7 L535.2,288.1" stroke="#6d5636" stroke-width="2.5"/><path d="M556.0,308.3 L561.9,293.2" stroke="#6d5636" stroke-width="2.5"/><path d="M579.8,314.7 L587.6,300.2" stroke="#6d5636" stroke-width="2.5"/><path d="M602.4,322.7 L611.9,309.1" stroke="#6d5636" stroke-width="2.5"/><path d="M623.4,332.3 L634.6,319.8" stroke="#6d5636" stroke-width="2.5"/><path d="M642.6,343.3 L655.4,332.0" stroke="#6d5636" stroke-width="2.5"/><path d="M659.8,355.7 L673.9,345.7" stroke="#6d5636" stroke-width="2.5"/><path d="M674.7,369.3 L690.0,360.7" stroke="#6d5636" stroke-width="2.5"/><path d="M687.2,383.8 L703.4,376.8" stroke="#6d5636" stroke-width="2.5"/><path d="M697.1,399.1 L714.1,393.8" stroke="#6d5636" stroke-width="2.5"/><path d="M704.2,415.1 L721.8,411.5" stroke="#6d5636" stroke-width="2.5"/><path d="M708.6,431.4 L726.4,429.6" stroke="#6d5636" stroke-width="2.5"/><path d="M710.0,448.0 L728.0,448.0" stroke="#6d5636" stroke-width="2.5"/><text x="480" y="372" font-size="20" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke" stroke="#f4ead0" stroke-width="5">主拱 · 28 道拱券并列砌筑（示意）</text></g><g data-step="1"><circle class="an" style="animation:m7k4 1.5s ease-in-out infinite alternate" cx="186" cy="378" r="32" fill="none" stroke="#c8432b" stroke-width="4"/><path class="an" style="animation:m7k1 1s linear infinite" d="M152,378 L216,378" fill="none" stroke="#2e6ea3" stroke-width="5" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M216,378 L198.36835608243427,387.44061082579765 L198.36835608243427,368.55938917420235 Z" fill="#2e6ea3"/><circle class="an" style="animation:m7k4 1.5s ease-in-out infinite alternate" cx="272" cy="334" r="27" fill="none" stroke="#c8432b" stroke-width="4"/><path class="an" style="animation:m7k1 1s linear infinite" d="M238,334 L302,334" fill="none" stroke="#2e6ea3" stroke-width="5" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M302,334 L284.3683560824343,343.44061082579765 L284.3683560824343,324.55938917420235 Z" fill="#2e6ea3"/><circle class="an" style="animation:m7k4 1.5s ease-in-out infinite alternate" cx="688" cy="334" r="27" fill="none" stroke="#c8432b" stroke-width="4"/><path class="an" style="animation:m7k1 1s linear infinite" d="M654,334 L718,334" fill="none" stroke="#2e6ea3" stroke-width="5" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M718,334 L700.3683560824343,343.44061082579765 L700.3683560824343,324.55938917420235 Z" fill="#2e6ea3"/><circle class="an" style="animation:m7k4 1.5s ease-in-out infinite alternate" cx="774" cy="378" r="32" fill="none" stroke="#c8432b" stroke-width="4"/><path class="an" style="animation:m7k1 1s linear infinite" d="M740,378 L804,378" fill="none" stroke="#2e6ea3" stroke-width="5" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M804,378 L786.3683560824343,387.44061082579765 L786.3683560824343,368.55938917420235 Z" fill="#2e6ea3"/><text x="226" y="300" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke" stroke="#f4ead0" stroke-width="5">敞肩小拱 ×4</text><text x="734" y="300" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke" stroke="#f4ead0" stroke-width="5">洪水期泄洪 · 减重</text></g><path d="M120,318 Q480,238 840,318 L884,276 Q524,198 164,276 Z" fill="#e6d8b4" stroke="#6d5636" stroke-width="3"/><path d="M840,318 L884,276 L884,404 L840,448 Z" fill="#b3a07a" stroke="#6d5636" stroke-width="3"/><g data-step="3"><path d="M164,262 Q524,186 884,262" fill="none" stroke="#7a6440" stroke-width="5"/><path d="M120,278 L171,267 L223,258 L274,251 L326,245 L377,241 L429,239 L480,238 L531,239 L583,241 L634,245 L686,251 L737,258 L789,267 L840,278" fill="none" stroke="#6d5636" stroke-width="6" stroke-linecap="round"/><path d="M120,312 L171,301 L171,273 L120,284 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M171,301 L223,292 L223,264 L171,273 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M223,292 L274,285 L274,257 L223,264 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M274,285 L326,279 L326,251 L274,257 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M326,279 L377,275 L377,247 L326,251 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M377,275 L429,273 L429,245 L377,247 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M429,273 L480,272 L480,244 L429,245 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M480,272 L531,273 L531,245 L480,244 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M531,273 L583,275 L583,247 L531,245 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M583,275 L634,279 L634,251 L583,247 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M634,279 L686,285 L686,257 L634,251 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M686,285 L737,292 L737,264 L686,257 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M737,292 L789,301 L789,273 L737,264 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><path d="M789,301 L840,312 L840,284 L789,273 Z" fill="#d8c9a8" stroke="#8a7550" stroke-width="2" opacity=".92"/><rect x="115" y="270" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="120" cy="264" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="166" y="259" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="171" cy="253" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="218" y="250" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="223" cy="244" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="269" y="243" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="274" cy="237" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="321" y="237" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="326" cy="231" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="372" y="233" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="377" cy="227" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="424" y="231" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="429" cy="225" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="475" y="230" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="480" cy="224" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="526" y="231" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="531" cy="225" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="578" y="233" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="583" cy="227" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="629" y="237" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="634" cy="231" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="681" y="243" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="686" cy="237" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="732" y="250" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="737" cy="244" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="784" y="259" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="789" cy="253" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><rect x="835" y="270" width="10" height="48" rx="3" fill="#cbb98f" stroke="#6d5636" stroke-width="2"/><circle cx="840" cy="264" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><text x="480" y="196" font-size="20" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke" stroke="#f4ead0" stroke-width="5">栏板与望柱</text></g><g data-step="4"><path d="M250,500 H710 M250,488 V512 M710,488 V512" stroke="#43301c" stroke-width="3.5"/><text x="480" y="494" font-size="21" text-anchor="middle" fill="#43301c" font-weight="bold" style="paint-order:stroke" stroke="#eaf6fa" stroke-width="6">净跨径 37.02 米</text><path d="M480,300 V448 M466,300 H494 M466,448 H494" stroke="#8c2b1d" stroke-width="3.5" stroke-dasharray="8 6"/><text x="480" y="428" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke" stroke="#f4ead0" stroke-width="6">矢高 7.23 米</text><rect x="596" y="96" width="330" height="50" rx="13" fill="#fffaf0" opacity=".95" stroke="#8a6d45" stroke-width="3"/><text x="761" y="129" font-size="20" text-anchor="middle" fill="#5a4326" font-weight="bold" >隋 · 李春设计 · 全长 64.40 米</text></g><g><rect x="52" y="96" width="232" height="124" rx="12" fill="#fffaf0" opacity=".92" stroke="#b99b6b" stroke-width="2"/><text x="68" y="123" font-size="19" text-anchor="start" fill="#5a4326" font-weight="bold" >图例</text><path d="M68,142 H110" stroke="#6d5636" stroke-width="6" stroke-linecap="round" fill="none"/><text x="120" y="148" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >拱券券石</text><path d="M68,172 H110" stroke="#c8432b" stroke-width="6" stroke-linecap="round" fill="none"/><text x="120" y="178" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >敞肩小拱</text><path d="M68,202 H110" stroke="#2e6ea3" stroke-width="6" stroke-linecap="round" fill="none"/><text x="120" y="208" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >水流方向</text></g><text x="905" y="575" font-size="17" text-anchor="end" fill="#eaf6fa" font-weight="normal" >示意复原 · 非测绘图</text><g class="hot" data-step="0"><circle cx="480" cy="332" r="30" fill="transparent"/><circle class="an" style="animation:m7k2 1.6s ease-in-out infinite alternate" cx="480" cy="332" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="480" y="338" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >1</text></g><g class="hot" data-step="1"><circle cx="226" cy="352" r="30" fill="transparent"/><circle class="an" style="animation:m7k2 1.6s ease-in-out infinite alternate" cx="226" cy="352" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="226" y="358" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >2</text></g><g class="hot" data-step="2"><circle cx="116" cy="408" r="30" fill="transparent"/><circle class="an" style="animation:m7k2 1.6s ease-in-out infinite alternate" cx="116" cy="408" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="116" y="414" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >3</text></g><g class="hot" data-step="3"><circle cx="480" cy="228" r="30" fill="transparent"/><circle class="an" style="animation:m7k2 1.6s ease-in-out infinite alternate" cx="480" cy="228" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="480" y="234" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >4</text></g><g class="hot" data-step="4"><circle cx="761" cy="162" r="30" fill="transparent"/><circle class="an" style="animation:m7k2 1.6s ease-in-out infinite alternate" cx="761" cy="162" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="761" y="168" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >5</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">示意复原、非测绘：拱券道数、栏板纹样与比例为教学示意；净跨径 37.02 米、矢高 7.23 米、全长 64.40 米为通行数据。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>赵州桥敞肩拱拆解</h3>
+<p class="gsub">第 7 课 · 隋唐时期的科技与文化——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>主拱拱券</b><p>主拱净跨径 37.02 米、矢高 7.23 米，由 28 道拱券并列砌筑（图中为示意分格）。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>敞肩小拱</b><p>大拱两肩各开两个小拱，共四个：洪水期增加泄洪、减轻桥身自重、节省石料。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>桥台</b><p>两端桥台承托拱脚推力，与地基共同把荷载传向两岸。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>栏板望柱</b><p>桥面两侧栏板与望柱雕刻精美，兼具防护与装饰。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>李春与尺寸</b><p>隋朝工匠李春设计建造，全长 64.40 米，是世界上现存最古老的石拱桥。</p></span></button>
+<div class="think"><b>想一想</b><br>为什么说唐诗不只是文学，更是一个时代的精神档案？</div>
+<div class="think"><b>记一记</b><br>唐前期出现，868 年《金刚经》是现存最早有明确纪年的雕版印刷品。</div>
+</aside></div></section><section class="screen"><div class="panel"><div class="eyebrow2">核心考点</div>
+<h2>隋唐时期的科技与文化</h2><div class="cards4"><div class="kcard"><span class="wm">01</span><h3>雕版印刷</h3><p>唐前期出现，868 年《金刚经》是现存最早有明确纪年的雕版印刷品。</p></div><div class="kcard"><span class="wm">02</span><h3>天文与医药</h3><p>僧一行实测子午线、编《大衍历》；孙思邈《千金方》、苏敬等《唐本草》。</p></div><div class="kcard"><span class="wm">03</span><h3>思想家与唐诗</h3><p>韩愈、柳宗元倡古文、兴儒学；李白豪放、杜甫沉郁、白居易平易。</p></div><div class="kcard"><span class="wm">04</span><h3>艺术</h3><p>颜真卿、柳公权并称“颜筋柳骨”；阎立本、吴道子“吴带当风”；敦煌莫高窟壁画彩塑。</p></div></div>
+<div class="src"><div class="quote">“李杜文章在，光焰万丈长。”</div>
+<div class="from">史料研读 · 韩愈《调张籍》</div></div></div></section><section class="screen"><div class="panel"><div class="eyebrow2">教材要点</div>
+<h2>按子目逐条过</h2><div class="rows"><div class="row"><b>雕版印刷术</b><p>雕版印刷术在唐前期出现，多在民间印制佛经、历日、韵书；868 年印制的《金刚经》是现存最早有明确纪年的雕版印刷品，说明技术已相当成熟。</p></div><div class="row"><b>天文学与医药学</b><p>僧一行主持实测子午线长度、编订《大衍历》；孙思邈著《千金方》，苏敬等编《唐本草》，是世界上最早由国家颁行的药典。</p></div><div class="row"><b>唐朝的思想家</b><p>韩愈、柳宗元反对骈文只重形式的空架子，主张“文以载道”，倡导古文运动，以文章推动儒学复兴。</p></div><div class="row"><b>文学与艺术</b><p>李白、杜甫、白居易并世；颜真卿、柳公权“颜筋柳骨”，阎立本、吴道子“吴带当风”；敦煌莫高窟壁画彩塑为丝路艺术宝库。</p></div></div></div></section><section class="screen"><div class="panel"><div class="eyebrow2">当堂检测</div>
+<h2>点选项判断对错</h2><div class="quiz"><h3>1. 现存最早有明确纪年的雕版印刷品是</h3><button type="button" class="opt" data-ok="1">A. 《金刚经》</button><button type="button" class="opt" data-ok="0">B. 《大唐西域记》</button><button type="button" class="opt" data-ok="0">C. 《梦溪笔谈》</button><div class="explain">解析：868 年《金刚经》</div></div><div class="quiz"><h3>2. 赵州桥的设计者是</h3><button type="button" class="opt" data-ok="1">A. 李春</button><button type="button" class="opt" data-ok="0">B. 僧一行</button><button type="button" class="opt" data-ok="0">C. 阎立本</button><div class="explain">解析：隋朝工匠李春设计建造赵州桥。</div></div>
+<div class="think"><b>小结</b><br>颜真卿、柳公权并称“颜筋柳骨”；阎立本、吴道子“吴带当风”；敦煌莫高窟壁画彩塑。</div></div>
+<script>document.querySelectorAll('.quiz').forEach(function(q){
+q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('right','wrong')});
+b.classList.add(b.dataset.ok==='1'?'right':'wrong');
+if(b.dataset.ok!=='1')q.querySelector('[data-ok="1"]').classList.add('right');
+q.querySelector('.explain').classList.add('show');});});});</script></section></main>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+var screens=[].slice.call(document.querySelectorAll('.screen'));
+var cur=0,total=screens.length;
+var pos=document.getElementById('pos');
+function go(i){cur=Math.max(0,Math.min(total-1,i));
+ screens.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+ tabs.forEach(function(t,j){t.classList.toggle('on',j===cur);
+  if(j===cur)t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+ if(pos)pos.textContent=(cur+1)+' / '+total;
+ document.getElementById('prev').disabled=cur===0;
+ document.getElementById('next').disabled=cur===total-1;
+ window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(function(t,j){t.addEventListener('click',function(){go(j)})});
+document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+/* 互动模块：分步联动 + 播放/暂停/scrub */
+document.querySelectorAll('[data-module]').forEach(function(box){
+ var stage=box.querySelector('.stage');
+ var steps=[].slice.call(box.querySelectorAll('.step'));
+ function setStep(i){
+  steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
+  stage.querySelectorAll('[data-step]').forEach(function(g){
+   g.classList.toggle('dim',i>=0&&+g.getAttribute('data-step')!==i);});}
+ steps.forEach(function(s,j){s.addEventListener('click',function(){
+  setStep(s.classList.contains('on')?-1:j);});});
+ stage.querySelectorAll('.hot').forEach(function(h){
+  h.addEventListener('click',function(){setStep(+h.getAttribute('data-step'));});});
+ var play=box.querySelector('[data-play]'),range=box.querySelector('[data-scrub]');
+ function anims(){return stage.getAnimations?stage.getAnimations({subtree:true}):[]}
+ if(play)play.addEventListener('click',function(){
+  var paused=stage.classList.toggle('paused');
+  play.textContent=paused?'▶ 播放':'⏸ 暂停';});
+ if(range){var scrubbing=false;
+  range.addEventListener('input',function(){scrubbing=true;
+   stage.classList.add('paused');if(play)play.textContent='▶ 播放';
+   anims().forEach(function(a){try{
+    var d=a.effect.getComputedTiming().duration||6000;
+    a.currentTime=(+range.value/1000)*d;}catch(e){}});});
+  setInterval(function(){if(scrubbing||stage.classList.contains('paused'))return;
+   var a=anims()[0];if(!a)return;
+   try{var d=a.effect.getComputedTiming().duration||6000;
+    range.value=Math.round((a.currentTime%d)/d*1000);}catch(e){}},200);
+  range.addEventListener('change',function(){scrubbing=false;});}
+ var reset=box.querySelector('[data-reset]');
+ if(reset)reset.addEventListener('click',function(){setStep(-1);
+  stage.classList.remove('paused');if(play)play.textContent='⏸ 暂停';
+  anims().forEach(function(a){try{a.currentTime=0}catch(e){}});});
+});
+go(0);
+})();
+</script>
+</body></html>
