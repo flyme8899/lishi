@@ -739,16 +739,16 @@ def fig_germinate(w=1000, h=478):
         b.append(txt(gx + 22, 383, tag, fs=13.5, fill=GREEN if ok else MUT, weight=700))
         b.append(txt(gx + 42, 383, cond, fs=13, fill=INK, anchor='start'))
         # 小图：培养皿 + 种子状态
-        px, py = gx + 52, 420
+        px, py = gx + 52, 424
         b.append(f'<path d="M {px - 34} {py} L {px + 34} {py} L {px + 27} {py + 14} L {px - 27} {py + 14} Z" '
                  f'fill="#EAF3F8" stroke="{BLUE}" stroke-width="1.4"/>')
         if i == 2:
             b.append(f'<rect x="{px - 32}" y="{py - 14}" width="64" height="14" fill="#BFDDF2" opacity=".85"/>')
         if ok:
             b.append('<g class="fbio-gm-sprout">')
-            b.append(f'<path d="M {px} {py} q -2 -16 4 -24" fill="none" stroke="{GREEN}" stroke-width="3.4" stroke-linecap="round"/>')
-            b.append(_leaf(px + 4, py - 24, 24, 9, -55, 'url(#gm-leaf)', GREEN))
-            b.append(_leaf(px + 4, py - 24, 22, 8, -125, 'url(#gm-leaf)', GREEN))
+            b.append(f'<path d="M {px} {py} q -2 -11 3 -17" fill="none" stroke="{GREEN}" stroke-width="3.4" stroke-linecap="round"/>')
+            b.append(_leaf(px + 3, py - 17, 20, 8, -55, 'url(#gm-leaf)', GREEN))
+            b.append(_leaf(px + 3, py - 17, 18, 7, -125, 'url(#gm-leaf)', GREEN))
             b.append('</g>')
         else:
             b.append(_bean_seed(px, py - 4, 17, 12, -12))

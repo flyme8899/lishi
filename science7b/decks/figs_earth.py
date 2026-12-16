@@ -457,7 +457,7 @@ def fig_uptake(w=1000, h=470):
         x = px - 58 + k * 18
         b.append(f'<path d="M {x} {372 + (k % 3) * 8} q -6 10 -12 14 M {x + 8} {376 + (k % 2) * 10} q 6 10 12 14" '
                  f'stroke="#B99A66" stroke-width="1.6" fill="none"/>')
-    b.append(txt(px, 66, '叶：光合作用 · 蒸腾散水', fs=15, fill=GREEN, weight=700))
+    b.append(txt(px, 40, '叶：光合作用 · 蒸腾散水', fs=15, fill=GREEN, weight=700))
     # 蒸腾水汽
     for vk, dx in enumerate((-70, 0, 70)):
         b.append(f'<path class="fearth-up-vapor" style="animation-delay:{vk * .8}s" '

@@ -162,15 +162,15 @@ def fig_metal(w=1000, h=492):
     for i, (name, ex) in enumerate(items):
         x = 20 + (i % 3) * 166
         y = 48 + (i // 3) * 128
-        b.append(_card(x, y, 152, 116, AMBER))
-        b.append(txt(x + 76, y + 24, name, fs=15, fill=AMBER, weight=700))
-        cx, cy = x + 76, y + 62
+        b.append(_card(x, y, 152, 124, AMBER))
+        b.append(txt(x + 76, y + 21, name, fs=15, fill=AMBER, weight=700))
+        cx, cy = x + 76, y + 66
         if i == 0:  # 轧制：上下轧辊夹压，板坯由厚变薄
             b.append(f'<g class="mt-feed"><path d="M {x + 14} {cy - 4} h 34 l 66 0" stroke="url(#m-steel)" stroke-width="16"/>'
                      f'<path d="M {x + 48} {cy} h 90" stroke="url(#m-steel)" stroke-width="6"/></g>')
-            for dy in (-22, 22):
+            for dy in (-21, 21):
                 cls = 'mt-roll' if dy < 0 else 'mt-roll-r'
-                b.append(f'<g class="{cls}"><circle cx="{cx - 6}" cy="{cy + dy}" r="17" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>'
+                b.append(f'<g class="{cls}"><circle cx="{cx - 6}" cy="{cy + dy}" r="16" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/>'
                          f'<path d="M {cx - 20} {cy + dy} h 28 M {cx - 6} {cy + dy - 14} v 28" stroke="{STEEL_D}" stroke-width="2" opacity=".65"/>'
                          f'<circle cx="{cx - 6}" cy="{cy + dy}" r="4" fill="{STEEL_D}"/></g>')
             b.append(f'<g class="mt-flow">' + arrow(x + 118, cy - 16, x + 136, cy - 16, color=AMBER, w=2.2) + '</g>')
@@ -186,9 +186,9 @@ def fig_metal(w=1000, h=492):
             b.append(f'<g class="mt-feed"><path d="M {x + 72} {cy} h 62" stroke="#C97B3D" stroke-width="3.4" stroke-linecap="round"/></g>')
             b.append(f'<g class="mt-flow">' + arrow(x + 112, cy - 18, x + 134, cy - 18, color=AMBER, w=2.2) + '</g>')
         elif i == 3:  # 锻造：锻锤 + 砧座 + 红热坯料
-            b.append(f'<g class="mt-hammer"><rect x="{cx - 26}" y="{cy - 34}" width="52" height="26" rx="4" fill="url(#m-steel)" stroke="{STEEL_D}"/>'
-                     f'<rect x="{cx - 7}" y="{cy - 44}" width="14" height="12" fill="{STEEL_D}"/></g>')
-            b.append(f'<g class="mt-flow">' + arrow(cx + 42, cy - 34, cx + 42, cy - 12, color=RED, w=2.6) + '</g>')
+            b.append(f'<g class="mt-hammer"><rect x="{cx - 26}" y="{cy - 30}" width="52" height="26" rx="4" fill="url(#m-steel)" stroke="{STEEL_D}"/>'
+                     f'<rect x="{cx - 7}" y="{cy - 38}" width="14" height="10" fill="{STEEL_D}"/></g>')
+            b.append(f'<g class="mt-flow">' + arrow(cx + 42, cy - 30, cx + 42, cy - 10, color=RED, w=2.6) + '</g>')
             b.append(f'<rect x="{cx - 30}" y="{cy - 2}" width="60" height="13" rx="5" fill="url(#m-hot)" stroke="#9E3B1E"/>')
             b.append(f'<path d="M {cx - 20} {cy + 11} h 40 l 8 12 h -56 Z" fill="{STEEL_D}"/>')
             for dx, dy in ((-36, 2), (36, 2), (-28, -4), (28, -4), (-42, 8), (42, 8)):
@@ -196,11 +196,11 @@ def fig_metal(w=1000, h=492):
                          f'd="M {cx + dx} {cy + dy} l {dx // 3} {-8 if dy < 6 else -3}" '
                          f'stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round" opacity="0"/>')
         else:  # 冲压：凸模压入凹模，板料成形
-            b.append(f'<g class="mt-punch"><path d="M {cx - 18} {cy - 40} h 36 v 22 l -8 14 h -20 l -8 -14 Z" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/></g>')
-            b.append(f'<g class="mt-flow">' + arrow(cx + 44, cy - 38, cx + 44, cy - 16, color=RED, w=2.6) + '</g>')
-            b.append(f'<path d="M {x + 16} {cy + 8} h 34 l 10 16 h 32 l 10 -16 h 34" fill="none" stroke="{BLUE}" stroke-width="5"/>')
-            b.append(f'<path d="M {x + 14} {cy + 30} h 40 v -14 h 8 l 8 14 h 12 l 8 -14 h 8 v 14 h 40 v 10 h -124 Z" fill="{STEEL_D}"/>')
-        b.append(txt(cx, y + 106, ex, fs=13, fill=MUT))
+            b.append(f'<g class="mt-punch"><path d="M {cx - 18} {cy - 34} h 36 v 22 l -8 14 h -20 l -8 -14 Z" fill="url(#m-steel)" stroke="{STEEL_D}" stroke-width="1.6"/></g>')
+            b.append(f'<g class="mt-flow">' + arrow(cx + 44, cy - 32, cx + 44, cy - 12, color=RED, w=2.6) + '</g>')
+            b.append(f'<path d="M {x + 16} {cy + 2} h 34 l 10 14 h 32 l 10 -14 h 34" fill="none" stroke="{BLUE}" stroke-width="5"/>')
+            b.append(f'<path d="M {x + 14} {cy + 26} h 40 v -12 h 8 l 8 12 h 12 l 8 -12 h 8 v 12 h 40 v 8 h -124 Z" fill="{STEEL_D}"/>')
+        b.append(txt(cx, y + 117, ex, fs=13, fill=MUT))
 
     # 铸造四步（右侧下半）
     b.append(txt(540, 34, '铸造：液态金属充型凝固', fs=16, fill=INK, weight=700, anchor='start'))
