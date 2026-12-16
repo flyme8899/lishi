@@ -222,12 +222,7 @@ def portal():
         if dst.exists():
             shutil.rmtree(dst)
         shutil.copytree(BASE / "assets", dst)
-    # 章节总结页（复用已发布章节课件，图片为托管 URL，可直接并入本站）
-    src = BASE.parent / "地理七下课件" / "site"
-    for n in ["07.html", "08.html", "09.html", "10.html", "11.html"]:
-        f = src / n
-        if f.exists():
-            shutil.copyfile(f, BASE / "site" / n)
+    # 章总结由 gen_ch.py 生成到同一 site/，图片为本地 assets/
     # 按章分组
     order, groups = [], {}
     for L in LESSONS:

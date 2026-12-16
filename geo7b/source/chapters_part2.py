@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """章课件内容（第 2 部分：第九、十、十一章）。P 与 IMG 复用第 1 部分。"""
 
-from chapters_part1 import P, IMG
+from chapters_part1 import IMG
 from figs import D09A, D09B, D10, D11
 
 CHAPTERS = [

@@ -294,6 +294,12 @@ def render_lesson(L):
 def main():
     out = BASE / "site"
     out.mkdir(exist_ok=True)
+    import shutil
+    if (BASE / "assets").exists():
+        dst = out / "assets"
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(BASE / "assets", dst)
     for L in CHAPTERS:
         h = render_lesson(L).replace("__CSS__", CSS).replace("__JS__", JS)
         (out / (L["file"] + ".html")).write_text(h, encoding="utf-8")

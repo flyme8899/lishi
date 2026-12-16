@@ -1,21 +1,23 @@
 # 素材清单
 
-二进制素材（教材扫描图、实景照片、三维渲染图、glTF 模型）未随源码提交，按下列清单放入 `assets/` 即可构建。
+全部被引用素材已随源码提交（49 个文件，约 2.8MB），构建自包含、零外部热链。
 
-## 单课课件（15 课，46 个文件）
+## 来源与性质
 
-区域照片：`jp_fuji.jpg` `jp_port.jpg` `jp_school.jpg` `jp_map.jpg` `sea_map.jpg` `sea_palm.jpg` `sea_route.jpg` `sea_terrace.jpg` `in_city.jpg` `in_farm.jpg` `in_it.jpg` `in_rain.jpg` `in_rice.jpg` `ru_climate.jpg` `ru_rail.jpg` `ru_rig.jpg` `ru_wheat.jpg` `me_city.jpg` `me_desert.jpg` `me_dune.jpg` `eu_field.jpg` `eu_pasture.jpg` `eu_table.jpg` `af_village.jpg` `af_baobab.jpg` `af_falls.jpg` `au_desert.jpg` `au_mine.jpg` `au_map.jpg` `us_chinatown.jpg` `us_terrain.jpg` `br_amazon.jpg` `br_coffee.jpg` `polar_bear.jpg` `polar_penguin.jpg` `polar_north.jpg` `polar_south.jpg` `asia_city.jpg`
+- 原二进制素材（教材扫描图、实景照片、三维渲染图）未入库，章图原为外部热链，
+  已于 2026-12-16 清理：未用热链键删除，其余改本地 `assets/` 路径。
+- 现图为程序化原创补图（生成器 `../tools/make_assets.py`，可重生成）：
+  地图/剖面/scene 类为原创示意底图+标注；照片类为插画示意，图面标注「示意」。
+- 照片质感如需提升：放同名有授权原图覆盖对应文件即可，代码无需改动。
+- 7 个 GLB（asia_profile/jp/usa/rift/ant 等）与 `*_bands.json/*_anchors.json`
+  未提交、代码零引用，band 页使用剖面示意图；真 3D 交互待补交或重建后另行接入。
+- `blender/` 渲染脚本未提交，scene_*.png 现为程序化剖面示意，非三维渲染。
 
-地图与示意：`map_asia_terrain.png` `map_asia_climate.png` `map_africa_climate.jpg` `map_plates.jpg` `asia_profile.png` `scene_usa.png` `scene_rift.png` `scene_ant.png`
+## 文件（49）
 
-## 章节课件（39 个文件）
-
-封面与配图：`hero7.jpg` `hero8.jpg` `hero9.jpg` `hero10.jpg` `hero11.jpg` `amazon.jpg` `coffee.jpg` `polarbear.jpg` `forest_layer.jpg` `forest_layer.png` `forest_loss.jpg` `map_africa_climate.png` `map_usa.jpg` `map_usa.png` `map_asia_terrain.png` `map_asia_climate.png` `map_plates.png` `asia_profile.png` `scene_jp.png` `scene_usa.png` `scene_rift.png` `scene_ant.png`
-
-三维资产：`asia_profile.glb` `asia_profile2.glb` `asia_profile3.glb` `jp.glb` `usa.glb` `rift.glb` `ant.glb`，配套分层数据 `*_bands.json` `*_anchors.json`（已随源码提交）。
+`af_baobab.jpg` `af_village.jpg` `amazon.jpg` `asia_city.jpg` `asia_profile.png` `au_desert.jpg` `au_map.jpg` `au_mine.jpg` `br_amazon.jpg` `br_coffee.jpg` `coffee.jpg` `eu_field.jpg` `eu_pasture.jpg` `eu_table.jpg` `forest_loss.jpg` `hero10.jpg` `hero11.jpg` `hero7.jpg` `hero8.jpg` `hero9.jpg` `in_it.jpg` `in_rain.jpg` `in_rice.jpg` `jp_fuji.jpg` `jp_map.jpg` `jp_port.jpg` `map_africa_climate.jpg` `map_africa_climate.png` `map_asia_climate.png` `map_asia_terrain.png` `map_plates.jpg` `map_plates.png` `map_usa.jpg` `me_city.jpg` `me_dune.jpg` `polar_bear.jpg` `polar_penguin.jpg` `ru_climate.jpg` `ru_rail.jpg` `ru_rig.jpg` `scene_ant.png` `scene_rift.png` `scene_usa.png` `sea_map.jpg` `sea_palm.jpg` `sea_route.jpg` `sea_terrace.jpg` `us_chinatown.jpg` `us_terrain.jpg`
 
 ## 说明
 
-- 地图类图片按教材原图重绘或扫描件裁切，比例尺与图例随图内嵌。
-- 三维剖面图由 `blender/` 下脚本按真实高程数据建模后以 CYCLES + CPU 渲染，非手绘示意。
+- 地图为原创示意重绘，非教材扫描件；比例为示意，不作量测依据。
 - 素材命名规则：`<区域代号>_<内容>.jpg`，区域代号 jp/sea/in/ru/me/eu/af/au/us/br/polar。

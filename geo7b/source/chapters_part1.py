@@ -1,20 +1,19 @@
 # -*- coding: utf-8 -*-
 """人教版地理七年级下册 · 章课件内容（知识点完整版，页数按章需要而定）。"""
 
-P = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/"
 from figs import D07, D08, D09A, D09B, D10, D11
 
+# 章图全部本地 assets/（程序化原创补图，见 tools/make_assets.py）
 IMG = {
-    "hero7": P + "DdO8biZOgo18BaxB8GgcSlbonHg", "hero8": P + "By8kbex45oodMOxLAUScNpxkn7c",
-    "hero9": P + "D9vKb4W0FowDjExxVtlcqpRqn8Z", "hero10": P + "VVxkbgQ6uoFnzexxRImcvi6tn3b",
-    "hero11": P + "F1ozb5euDo1RO1xXbDHc7y4SnYc", "map_plates": P + "TV2fbl4hoos2JSxibDccRUwEnxg",
-    "map_usa": P + "BPvcbc7BDoWY5kxbk0qcZ4lZnKe", "af_climate": P + "Tn0Ebs8XQoeVsvxJN7scjSaTnth",
-    "amazon": P + "YSjnbs9akoe8CuxPj8LcNP2xnIe", "coffee": P + "NsXTbsZ2DoeEv6xFaqLcXgWAnJf",
-    "polarbear": P + "XcGqbhnn4om51kxhhetcG5lBnje", "forest_layer": P + "CkOXbPjkRoEEXaxCLB0cSLRknSf",
-    "forest_loss": P + "B7lybAHwBoogS8xSgGacQ6YhnNf", "asia_profile": P + "P74Wbt6AXoxYV1xlIjQcYNIwnkb",
-    "scene_usa": P + "Qc9rbDCCkohoZNxW5HNchod3nDX", "scene_rift": P + "TKcabULdHohYzjxkto2crJ1Cncc",
-    "scene_ant": P + "RmPIb5AKjomatkxyScUcjzK5nuf", "asia_terrain": P + "OU8Jb54nsoxo2mxtLJwcEzSynTg",
-    "asia_climate": P + "FCgzbXYSoouJu1xtdeDcUgZWn2Y",
+    "hero7": "assets/hero7.jpg", "hero8": "assets/hero8.jpg",
+    "hero9": "assets/hero9.jpg", "hero10": "assets/hero10.jpg",
+    "hero11": "assets/hero11.jpg", "map_plates": "assets/map_plates.png",
+    "map_usa": "assets/map_usa.jpg", "af_climate": "assets/map_africa_climate.png",
+    "amazon": "assets/amazon.jpg", "coffee": "assets/coffee.jpg",
+    "forest_loss": "assets/forest_loss.jpg", "asia_profile": "assets/asia_profile.png",
+    "scene_usa": "assets/scene_usa.png",
+    "scene_ant": "assets/scene_ant.png",
+    "asia_climate": "assets/map_asia_climate.png",
 }
 
 CHAPTERS = [
