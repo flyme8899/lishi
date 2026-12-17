@@ -9,6 +9,9 @@
 - map_asia_terrain：标题牌盖住 65°N -> 抹除原标题牌、补回 65°N，标题移入顶部安全边。
 照片类配图图内大字/署名本有内边距，不动；HTML 图注叠压由 layout.py 移出图面解决。
 
+注：hero7/8/9/10、map_asia_terrain 已于 2026-12-17 复查第二轮由生成器
+重绘（标注放大内移、不再整图内缩），hero7/8 的重构图见 fix_review2.py；
+本脚本的对应条目只对旧图有效。
 幂等：处理过的图片带 geo7b-fix1 标记（JPEG comment / PNG text），重跑自动跳过。
 原始素材由 make_real_a/b/c.py 生成；若重跑那些生成器，需再跑本脚本。
 """

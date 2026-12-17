@@ -323,18 +323,18 @@ def _style_3d(fig, ax, title, subtitle, exag_note):
         ax.set_proj_type("persp", focal_length=0.55)
     except Exception:
         pass
-    fig.text(0.022, 0.968, title, fontsize=35.6, fontweight="bold", color="#17301f", va="top", zorder=30,
+    fig.text(0.04, 0.968, title, fontsize=35.6, fontweight="bold", color="#17301f", va="top", zorder=30,
              bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="none", alpha=0.9))
-    fig.text(0.022, 0.895, subtitle, fontsize=23.2, color="#2c4634", va="top", zorder=30,
+    fig.text(0.04, 0.895, subtitle, fontsize=23.2, color="#2c4634", va="top", zorder=30,
              bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="none", alpha=0.85))
-    fig.text(0.982, 0.014, f"{CREDIT_MAP} · {exag_note}", fontsize=18.7, ha="right",
+    fig.text(0.96, 0.03, f"{CREDIT_MAP} · {exag_note}", fontsize=18.7, ha="right",
              color="#33424f", zorder=30,
              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.8))
     # north arrow (approx for oblique view: up = north)
-    _na = fig.add_axes([0.942, 0.878, 0.04, 0.07]); _na.axis("off"); _na.set_xlim(0, 1); _na.set_ylim(0, 1)
+    _na = fig.add_axes([0.925, 0.865, 0.04, 0.07]); _na.axis("off"); _na.set_xlim(0, 1); _na.set_ylim(0, 1)
     _na.annotate("", xy=(0.5, 0.95), xytext=(0.5, 0.05),
                  arrowprops=dict(arrowstyle="-|>", color="#17301f", lw=2.86))
-    fig.text(0.962, 0.952, "北", fontsize=22.5, fontweight="bold", ha="center", color="#17301f", zorder=30)
+    fig.text(0.945, 0.94, "北", fontsize=22.5, fontweight="bold", ha="center", color="#17301f", zorder=30)
 
 def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
                  view=(34, -58), nx=620, states=False, borders=True, rivers=True):
@@ -354,7 +354,7 @@ def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
     z = np.where(land, np.maximum(smooth(elev, 1), 0), np.maximum(elev, -400) * 0.15) / 1000.0 * coeff
     X = LON * cos0; Y = LAT
     fig = plt.figure(figsize=(20, 13.333), dpi=100)
-    ax = fig.add_axes([-0.30, -0.36, 1.60, 1.70], projection="3d")
+    ax = fig.add_axes([-0.32, -0.52, 1.64, 1.92], projection="3d")  # 填满画幅，消除下方白带
     ax.plot_surface(X, Y, z, facecolors=rgb, rstride=1, cstride=1, linewidth=0.00,
                     antialiased=False, shade=False)
     zmax = float(z.max()) * 1.25 + 0.4
@@ -403,16 +403,16 @@ def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
 def hero10():
     terrain3d_ll((-166, 17, -51, 71), 5, "hero10.jpg",
                  "北美洲地形", "西部高山 · 中部平原 · 东部低山（立体地势）",
-                 [(-151, 63.5, "阿拉斯加山脉", 22.5, "#1d2b1a"),
-                  (-114, 50, "落基山脉", 27, "#1d2b1a"),
-                  (-100, 42, "中央大平原", 27, "#1d2b1a"),
-                  (-79, 37.5, "阿巴拉契亚山脉", 22.5, "#1d2b1a"),
-                  (-102, 23.5, "墨西哥高原", 22.5, "#1d2b1a"),
-                  (-84, 46.8, "五大湖", 21, "#1c4e79"),
-                  (-140, 32, "太平洋", 24.1, "#1c4e79"),
-                  (-62, 30, "大西洋", 24.1, "#1c4e79"),
-                  (-138, 68.3, "北冰洋", 22.5, "#1c4e79"),
-                  (-88, 25, "墨西哥湾", 21, "#1c4e79")],
+                 [(-149, 63.5, "阿拉斯加山脉", 29, "#1d2b1a"),
+                  (-114, 50, "落基山脉", 34, "#1d2b1a"),
+                  (-100, 42, "中央大平原", 34, "#1d2b1a"),
+                  (-79, 37.5, "阿巴拉契亚山脉", 29, "#1d2b1a"),
+                  (-102, 25, "墨西哥高原", 29, "#1d2b1a"),
+                  (-84, 46.8, "五大湖", 27, "#1c4e79"),
+                  (-138, 32, "太平洋", 31, "#1c4e79"),
+                  (-67, 30, "大西洋", 31, "#1c4e79"),
+                  (-136, 67.5, "北冰洋", 29, "#1c4e79"),
+                  (-88, 26.5, "墨西哥湾", 27, "#1c4e79")],
                  coeff=1.0, view=(50, -90), nx=540)
 
 def us_terrain3d():
@@ -785,12 +785,12 @@ def make_photo(out, title, cap_t, cap_s, focal):
     bar = Image.new("RGBA", (W, 142), (12, 26, 20, 182))
     im.paste(Image.alpha_composite(im.crop((0, H - 142, W, H)).convert("RGBA"), bar).convert("RGB"), (0, H - 142))
     dr = ImageDraw.Draw(im)
-    dr.text((36, H - 126), cap_t, font=ImageFont.truetype(FONTB, 50), fill=(255, 255, 255))
-    dr.text((36, H - 60), cap_s, font=ImageFont.truetype(FONT, 34), fill=(225, 238, 228))
+    dr.text((48, H - 128), cap_t, font=ImageFont.truetype(FONTB, 54), fill=(255, 255, 255))
+    dr.text((48, H - 60), cap_s, font=ImageFont.truetype(FONT, 36), fill=(225, 238, 228))
     credit = f"照片: {info['artist'][:30]} / Wikimedia Commons · {info['license']}"
-    fnt = ImageFont.truetype(FONT, 27)
+    fnt = ImageFont.truetype(FONT, 30)
     twd = dr.textlength(credit, font=fnt)
-    dr.text((W - 48 - twd, H - 52), credit, font=fnt, fill=(205, 220, 210))
+    dr.text((W - 56 - twd, H - 54), credit, font=fnt, fill=(205, 220, 210))
     im.save(f"{OUT}/{out}", quality=86)
     print(out, im.size, os.path.getsize(f"{OUT}/{out}"), "|", info["license"], "|", info["artist"][:50])
     return info

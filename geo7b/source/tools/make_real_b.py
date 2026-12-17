@@ -194,16 +194,16 @@ def new_fig():
 
 def title_box(ax, title, sub=None):
     txt = title + (('\n' + sub) if sub else '')
-    ax.text(0.04, 0.95, txt, transform=ax.transAxes, fontsize=33, fontweight='bold',
+    ax.text(0.045, 0.95, txt, transform=ax.transAxes, fontsize=33, fontweight='bold',
             color='#1d2b33', va='top', ha='left', linespacing=1.35, zorder=60,
             bbox=dict(boxstyle='round,pad=0.45', fc='white', ec='#9db3bd', alpha=0.88))
 
 def credit(ax, text='底图: Natural Earth / 高程: Terrarium'):
-    ax.text(0.965, 0.03, text, transform=ax.transAxes, fontsize=19.6, color='#1d3542',
+    ax.text(0.955, 0.035, text, transform=ax.transAxes, fontsize=19.6, color='#1d3542',
             va='bottom', ha='right', zorder=60,
             bbox=dict(boxstyle='round,pad=0.35', fc='white', ec='none', alpha=0.78))
 
-def north_arrow(ax, x=0.962, y=0.90):
+def north_arrow(ax, x=0.94, y=0.87):
     ax.annotate('', xy=(x, y + 0.045), xytext=(x, y), xycoords='axes fraction',
                 arrowprops=dict(arrowstyle='-|>', color='#1d2b33', lw=2.86), zorder=60)
     ax.text(x, y + 0.052, '北', transform=ax.transAxes, fontsize=24, fontweight='bold',
@@ -482,16 +482,16 @@ for name, (title, caption, fy) in PHOTOS.items():
 print('hero9')
 fig, ax, proj, _ = oblique((-21, -36, 53, 37.5), exagg=90, tilt_deg=40, shade_exagg=13, nx=840, zoom=6)
 title_box(ax, '非洲地形', '撒哈拉沙漠 · 刚果盆地 · 东非高原')
-plabel(ax, proj, 8, 24, '撒哈拉沙漠', size=31.7, bold=True)
-plabel(ax, proj, 23, 0.5, '刚果盆地', size=29.8, bold=True)
-plabel(ax, proj, 38, 3.5, '东非高原', dy=26, size=29.8, bold=True)
-plabel(ax, proj, 39, 9.5, '埃塞俄比亚高原', dy=30, size=24.1)
-plabel(ax, proj, 47, -19, '马达加斯加岛', dx=8, size=24.1)
-plabel(ax, proj, 37.35, -3.07, '乞力马扎罗山', dx=86, dy=-6, size=24, dot=True)
-plabel(ax, proj, 18, 35.2, '地中海', size=24.1, color='#24506e')
-plabel(ax, proj, -11, -8, '大西洋', size=25.6, color='#24506e')
-plabel(ax, proj, 50.3, -13, '印度洋', size=25.6, color='#24506e')
-plabel(ax, proj, 22, -24, '卡拉哈里沙漠', size=24)
+plabel(ax, proj, 8, 24, '撒哈拉沙漠', size=38, bold=True)
+plabel(ax, proj, 23, 0.5, '刚果盆地', size=36, bold=True)
+plabel(ax, proj, 38, 3.5, '东非高原', dy=30, size=36, bold=True)
+plabel(ax, proj, 39, 9.5, '埃塞俄比亚高原', dy=34, size=29)
+plabel(ax, proj, 46.5, -19.5, '马达加斯加岛', size=29)
+plabel(ax, proj, 37.35, -3.07, '乞力马扎罗山', dx=96, dy=-6, size=29, dot=True)
+plabel(ax, proj, 18, 35.2, '地中海', size=29, color='#24506e')
+plabel(ax, proj, -11, -8, '大西洋', size=31, color='#24506e')
+plabel(ax, proj, 48.8, -12.5, '印度洋', size=31, color='#24506e')
+plabel(ax, proj, 22, -24, '卡拉哈里沙漠', size=29)
 save(fig, 'hero9.jpg')
 sources.append('| hero9.jpg | DEM 三维地形（斜透视，垂直夸张 ×90） | Terrarium 高程 + Natural Earth 海岸/国界/河流 | — | 公共数据 |')
 

@@ -256,4 +256,18 @@ header.nav .brand h1{overflow:hidden;text-overflow:ellipsis}
 font-size:13.5px;line-height:1.65;background:#FFFDF8;border-top:1px solid var(--line)}
 figure figcaption{margin-top:10px}
 @media (max-width:768px){header.nav .brand{max-width:100%}}
+/* ===== 2026-12-17 复查第二轮 =====
+   3 实拍/封面图白边：导入图框不再固定 3/2 把图注算进框高（contain 会留
+     两侧白带），改为图按 3/2 自然高、图注排在图下，整框垂直居中；
+     band 横图框贴合图片本身，不再整行白框居中一小图。
+   4 标题单字折行：标题均衡折行，图注 pretty 折行。 */
+.hero .right{aspect-ratio:auto;align-self:center}
+.hero .right img{flex:none;height:auto;aspect-ratio:3/2;object-fit:cover}
+figure.band{align-items:center}
+figure.band .frame{flex:1 1 auto;min-height:0;width:fit-content;max-width:100%;
+margin-inline:auto;background:transparent;border:none;box-shadow:none}
+figure.band .frame img{height:100%;width:auto;max-width:100%;object-fit:contain;
+border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero h2,.bar h2,.card h3,.node b,.think b,.remember b{text-wrap:balance}
+figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
 """

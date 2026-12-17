@@ -144,8 +144,8 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
         gy=np.arange(math.ceil(ext[2]/step)*step,ext[3],step)
         for v in gx: ax.axvline(v,color='white',lw=0.9,alpha=.42,zorder=2)
         for v in gy: ax.axhline(v,color='white',lw=0.78,alpha=.35,zorder=2)
-        for v in gx: ax.text(v,ext[2]+(ext[3]-ext[2])*.008,f'{v:g}°E',fontsize=15.3,color='#234',ha='center',va='bottom',alpha=.75,zorder=9,path_effects=HALO)
-        for v in gy: ax.text(ext[0]+(ext[1]-ext[0])*.006,v,f'{v:g}°N',fontsize=15.3,color='#234',ha='left',va='center',alpha=.75,zorder=9,path_effects=HALO)
+        for v in gx: ax.text(v,ext[2]+(ext[3]-ext[2])*.014,f'{v:g}°E',fontsize=18,color='#234',ha='center',va='bottom',alpha=.75,zorder=9,path_effects=HALO)
+        for v in gy: ax.text(ext[0]+(ext[1]-ext[0])*.014,v,f'{v:g}°N',fontsize=18,color='#234',ha='left',va='center',alpha=.9,zorder=25,path_effects=HALO)
     # lakes
     for f in LAKES:
         for r in rings(f['geometry']):
@@ -164,7 +164,7 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
                     xs,ys=zip(*r); ax.plot(xs,ys,color='#40301f',lw=1.15,alpha=.75,zorder=5)
     ax.set_axis_off()
     if title:
-        ax.text(ext[0]+(ext[1]-ext[0])*.035,ext[3]-(ext[3]-ext[2])*.04,title,fontsize=33,weight='bold',
+        ax.text(ext[0]+(ext[1]-ext[0])*.085,ext[3]-(ext[3]-ext[2])*.04,title,fontsize=33,weight='bold',
                 color='#17324a',va='top',ha='left',zorder=20,
                 bbox=dict(boxstyle='round,pad=0.45',facecolor='white',alpha=.82,edgecolor='none'))
     if scale:
@@ -178,12 +178,12 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
         ax.text(x0,y0-(ext[3]-ext[2])*.012,'0',fontsize=17,ha='center',va='top',zorder=20,path_effects=HALO)
         ax.text(x0+dlon,y0-(ext[3]-ext[2])*.012,f'{nice} km',fontsize=17,ha='center',va='top',zorder=20,path_effects=HALO)
         # north arrow
-        nx=ext[1]-(ext[1]-ext[0])*.035; ny=ext[3]-(ext[3]-ext[2])*.11
+        nx=ext[1]-(ext[1]-ext[0])*.045; ny=ext[3]-(ext[3]-ext[2])*.11
         ax.annotate('',xy=(nx,ny+(ext[3]-ext[2])*.045),xytext=(nx,ny),
                     arrowprops=dict(facecolor='#17324a',edgecolor='white',width=3,headwidth=14,headlength=16),zorder=20)
         ax.text(nx,ny+(ext[3]-ext[2])*.052,'北',fontsize=22.5,weight='bold',ha='center',va='bottom',color='#17324a',zorder=20,path_effects=HALO)
     if credit:
-        ax.text(ext[1]-(ext[1]-ext[0])*.03,ext[2]+(ext[3]-ext[2])*.075,'底图: Natural Earth / 高程: Terrarium · 晕渲垂直夸大',
+        ax.text(ext[1]-(ext[1]-ext[0])*.04,ext[2]+(ext[3]-ext[2])*.075,'底图: Natural Earth / 高程: Terrarium · 晕渲垂直夸大',
                 fontsize=17.8,color='white',ha='right',va='bottom',zorder=20,bbox=dict(boxstyle='round,pad=0.35',facecolor='black',alpha=.38,edgecolor='none'))
     return fig,ax,elev,lons,lats
 
@@ -236,13 +236,13 @@ def map_asia_terrain():
     ext=view(94,33,146); fig,ax,*_=base_map(ext,'亚洲地形图')
     for x,y,s,fs,rot in [(85,34.5,'青藏高原',29.8,0),(73.5,38.5,'帕米尔高原',22.5,0),(72,61,'西西伯利亚平原',24.1,0),
         (86,26.5,'恒河平原',22.5,0),(116,31.5,'长江中下游平原',21,0),(105,47,'蒙古高原',22.5,0),
-        (48,24,'阿拉伯高原',22.5,0),(78,41.5,'天山',21,0),(97,43,'阿尔泰山',19.5,0),(127,62,'中西伯利亚高原',21,0),
+        (47,20.6,'阿拉伯高原',22.5,0),(78,41.5,'天山',21,0),(97,43,'阿尔泰山',19.5,0),(127,62,'中西伯利亚高原',21,0),
         (140,66,'东西伯利亚山地',21,0),(102,24,'云贵高原',19.5,0),(112,37,'黄土高原',19.5,0),(122,44,'东北平原',19.5,0),
         (58,33,'伊朗高原',21,0),(77,20,'德干高原',22.5,0)]:
         label(ax,x,y,s,fs=fs,rot=rot)
-    for lat,s in [(0,'赤道 0°'),(23.5,'北回归线 23.5°N'),(66.5,'北极圈 66.5°N')]:
+    for lat,s,dx in [(0,'赤道 0°',21),(23.5,'北回归线 23.5°N',13),(66.5,'北极圈 66.5°N',52)]:
         ax.axhline(lat,color='#c0392b',lw=1.82,ls=(0,(7,4)),alpha=.85,zorder=8)
-        label(ax,ext[0]+21,lat+1.7,s,fs=21,color='#a93226')
+        label(ax,ext[0]+dx,lat+1.7,s,fs=21,color='#a93226')
     # Asia-Europe boundary approx: Ural - Caucasus - Turkey straits - Suez
     bnd=[(66,69),(60,60),(58,51),(51,47),(47,43),(41,41.5),(36,38),(30,36.5),(34,31.5),(32.5,29)]
     xs,ys=zip(*bnd); ax.plot(xs,ys,color='#7d3c98',lw=3.38,ls=(0,(6,3)),zorder=9)
@@ -512,12 +512,16 @@ def in_it_map():
 
 # ---------- DEM 3D oblique terrain renders ----------
 PHOTO_CREDITS=[]
-def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_file=None,photo_caption=None,grid=(330,220)):
+def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_file=None,photo_caption=None,grid=(330,220),water=()):
     """labels3d: (lon,lat,text,fontsize,color). Real DEM surface, vertical exaggeration noted."""
     elev,lons,lats=dem_grid(ext,z,nx=grid[0]*3,ny=grid[1]*3)
+    for wlon,wlat,rx,ry in water:  # 湖面按真实位置绘为水体（DEM 中湖面高程为正）
+        LONg,LATg=np.meshgrid(lons,lats)
+        elev=np.where(((LONg-wlon)/rx)**2+((LATg-wlat)/ry)**2<1,-30.0,elev)
     rgb=terrain_rgb(elev,ext)
     step=3
-    e2=blur(elev,12 if ext[1]-ext[0]<6 else 4)[::step,::step]; rgb2=rgb[::step,::step]
+    # 小范围少平滑，保峰顶（富士山 3776m 不被抹平）
+    e2=blur(elev,3 if ext[1]-ext[0]<6 else 4)[::step,::step]; rgb2=rgb[::step,::step]
     lo2,la2=lons[::step],lats[::step]
     midlat=(ext[2]+ext[3])/2; kx=math.cos(math.radians(midlat))
     LON,LAT=np.meshgrid(lo2*kx,la2)
@@ -571,23 +575,26 @@ def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_file=
 def hero7():
     ext=view(97,33,134)
     fig=oblique(ext,5,'亚洲地形','高原山地居中 · 平原分布四周 · 地势中部高、四周低',
-        [(85,34.5,'青藏高原',27,'#5b2c0e'),(72,61,'西西伯利亚平原',22.5,'#1e5631'),(116,32,'长江中下游平原',19.5,'#1e5631'),
-         (86,26.5,'恒河平原',19.5,'#1e5631'),(53,24,'阿拉伯高原',19.5,'#5b2c0e'),(140,20,'太平洋',24,'#0b3d66'),
-         (76,9,'印度洋',22.5,'#0b3d66')],exag=55,azim=-62,elev_view=42)
+        [(85,34.5,'青藏高原',36,'#5b2c0e'),(74,60,'西西伯利亚平原',30,'#1e5631'),(116,32,'长江中下游平原',27,'#1e5631'),
+         (86,26.5,'恒河平原',27,'#1e5631'),(57,24,'阿拉伯高原',27,'#5b2c0e'),(136,20,'太平洋',32,'#0b3d66'),
+         (74,11,'印度洋',30,'#0b3d66')],exag=55,azim=-62,elev_view=42)
     save(fig,'hero7.jpg')
 def hero8():
     ext=view(126,47,88)
     fig=oblique(ext,6,'东亚—北亚地形','俄罗斯远东 · 日本群岛 · 太平洋西岸岛弧',
-        [(112,58,'西西伯利亚平原',21,'#1e5631'),(128,64,'中西伯利亚高原',21,'#5b2c0e'),
-         (140,44,'日本群岛',22.5,'#17324a'),(116,38,'华北平原',19.5,'#1e5631'),(152,38,'太平洋',24,'#0b3d66'),
-         (103,35,'青藏高原',22.5,'#5b2c0e')],exag=45,azim=-60,elev_view=42)
+        [(112,54,'西西伯利亚平原',29,'#1e5631'),(129,63,'中西伯利亚高原',29,'#5b2c0e'),
+         (140,44,'日本群岛',30,'#17324a'),(118,37.5,'华北平原',27,'#1e5631'),(148,38,'太平洋',32,'#0b3d66'),
+         (107,36,'青藏高原',30,'#5b2c0e')],exag=45,azim=-60,elev_view=42)
     save(fig,'hero8.jpg')
 def jp_fuji_map():
-    ext=view(138.73,35.38,1.55)
+    ext=view(138.80,35.29,1.0)
     fig=oblique(ext,11,'富士山','活火山 · 海拔 3776 米 · 圆锥形山体',
-        [(138.727,35.40,'富士山 3776 米',27,'#a93226'),(138.55,35.55,'河口湖',21,'#1a5276'),
-         (139.05,35.22,'駿河湾',21,'#0b3d66')],exag=2.4,azim=-55,elev_view=38,
+        [(138.68,35.40,'富士山 3776 米',32,'#a93226'),(138.75,35.535,'河口湖',26,'#1a5276')],
+        exag=3.6,azim=-55,elev_view=48,
+        water=[(138.76,35.52,0.055,0.022)],
         photo_file='File:Lake Kawaguchiko Sakura Mount Fuji 4.JPG',photo_caption='富士山与河口湖',grid=(310,207))
+    # 骏河湾标注压在右下海水上（3D 坐标投影会落到实拍小图后）
+    fig.text(.80,.085,'骏河湾',fontsize=26,weight='bold',color='#0b3d66',ha='center',zorder=30,path_effects=HALO)
     save(fig,'jp_fuji.jpg')
 def sea_terrace_map():
     ext=view(121.05,16.92,3.0)
