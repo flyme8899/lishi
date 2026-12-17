@@ -145,7 +145,7 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
         for v in gx: ax.axvline(v,color='white',lw=0.9,alpha=.42,zorder=2)
         for v in gy: ax.axhline(v,color='white',lw=0.78,alpha=.35,zorder=2)
         for v in gx: ax.text(v,ext[2]+(ext[3]-ext[2])*.014,f'{v:g}°E',fontsize=18,color='#234',ha='center',va='bottom',alpha=.75,zorder=9,path_effects=HALO)
-        for v in gy: ax.text(ext[0]+(ext[1]-ext[0])*.014,v,f'{v:g}°N',fontsize=18,color='#234',ha='left',va='center',alpha=.9,zorder=25,path_effects=HALO)
+        for v in gy: ax.text(ext[0]+(ext[1]-ext[0])*.026,v,f'{v:g}°N',fontsize=21,color='#234',ha='left',va='center',alpha=.9,zorder=25,path_effects=HALO)
     # lakes
     for f in LAKES:
         for r in rings(f['geometry']):
@@ -184,7 +184,7 @@ def base_map(ext,title=None,z=None,credit=True,graticule=True,scale=True,borders
         ax.text(nx,ny+(ext[3]-ext[2])*.052,'北',fontsize=22.5,weight='bold',ha='center',va='bottom',color='#17324a',zorder=20,path_effects=HALO)
     if credit:
         ax.text(ext[1]-(ext[1]-ext[0])*.04,ext[2]+(ext[3]-ext[2])*.075,'底图: Natural Earth / 高程: Terrarium · 晕渲垂直夸大',
-                fontsize=17.8,color='white',ha='right',va='bottom',zorder=20,bbox=dict(boxstyle='round,pad=0.35',facecolor='black',alpha=.38,edgecolor='none'))
+                fontsize=21,color='white',ha='right',va='bottom',zorder=20,bbox=dict(boxstyle='round,pad=0.35',facecolor='black',alpha=.38,edgecolor='none'))
     return fig,ax,elev,lons,lats
 
 def save(fig,name):
@@ -427,8 +427,8 @@ def sea_route():
     ext=view(102,3.8,15); fig,ax,*_=base_map(ext,'马六甲海峡与新加坡',z=8)
     city(ax,103.85,1.29,'新加坡',fs=24,dy=-.55)
     city(ax,101.4,3.0,'吉隆坡',fs=21,dy=.5)
-    label(ax,102,5.6,'马来半岛',fs=24)
-    label(ax,99.3,2.2,'苏门答腊岛',fs=22.5,rot=-48)
+    label(ax,102,5.6,'马来半岛',fs=27)
+    label(ax,99.3,2.2,'苏门答腊岛',fs=26,rot=-48)
     label(ax,100.2,4.6,'马六甲海峡',fs=24.1,color='white',halo=HALOD,rot=-48)
     route=[(94.8,6.6),(97.6,5.4),(99.8,3.6),(101.6,2.3),(103.4,1.25),(105.0,1.55),(106.5,2.4)]
     xs,ys=zip(*route); ax.plot(xs,ys,color='#c0392b',lw=4.42,ls=(0,(7,3)),zorder=14)
