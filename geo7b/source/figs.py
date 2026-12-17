@@ -177,22 +177,22 @@ D09B = svg('''
 D10 = svg('''
 <defs>
   <pattern id="cot" width="9" height="9" patternUnits="userSpaceOnUse">
-    <circle cx="2" cy="2" r="1.3" fill="#8A7F6A" opacity=".55"/></pattern>
+    <circle cx="2" cy="2" r="1.5" fill="#6E5F45" opacity=".8"/></pattern>
 </defs>
-<polygon points="44,77 145,77 232,116 261,193 232,289 189,357 102,328 58,251 44,154" fill="#B9C2B0" fill-opacity=".30" stroke="#5F7161" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 5"/>
-<polygon points="218,39 435,39 443,106 334,116 232,87" fill="#D9A05B" fill-opacity=".52" stroke="#9C6B30" stroke-width="2.6" stroke-linejoin="round"/>
-<polygon points="334,222 450,216 457,309 406,338 341,318 327,270" fill="#D9A05B" fill-opacity=".52" stroke="#9C6B30" stroke-width="2.6" stroke-linejoin="round"/>
-<polygon points="421,145 523,139 624,164 675,193 668,241 595,255 508,247 435,222 414,183" fill="#F2C94C" fill-opacity=".52" stroke="#B8860B" stroke-width="2.6" stroke-linejoin="round"/>
-<polygon points="494,68 581,58 653,87 740,106 856,87 856,145 769,183 682,174 595,145 523,125 494,106" fill="#7FB3D5" fill-opacity=".48" stroke="#2E6DA4" stroke-width="2.6" stroke-linejoin="round"/>
-<polygon points="363,328 479,299 595,305 697,299 733,328 697,366 610,390 508,395 421,415 370,376" fill="#E8E3D8" fill-opacity=".55" stroke="#8A7F6A" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="44,77 145,77 232,116 261,193 232,289 189,357 102,328 58,251 44,154" fill="#7FA88A" fill-opacity=".55" stroke="#3E5F4A" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="218,39 435,39 443,106 334,116 232,87" fill="#D98A2B" fill-opacity=".68" stroke="#8A5410" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="334,222 450,216 457,309 406,338 341,318 327,270" fill="#D98A2B" fill-opacity=".68" stroke="#8A5410" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="421,145 523,139 624,164 675,193 668,241 595,255 508,247 435,222 414,183" fill="#F0B90B" fill-opacity=".70" stroke="#9C6E00" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="494,68 581,58 653,87 740,106 856,87 856,145 769,183 682,174 595,145 523,125 494,106" fill="#3E92CC" fill-opacity=".62" stroke="#17557F" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="363,328 479,299 595,305 697,299 733,328 697,366 610,390 508,395 421,415 370,376" fill="#D8C7A8" fill-opacity=".72" stroke="#6E5F45" stroke-width="3.4" stroke-linejoin="round"/>
 <polygon points="363,328 479,299 595,305 697,299 733,328 697,366 610,390 508,395 421,415 370,376" fill="url(#cot)" stroke="none"/>
-<text x="697" y="126" text-anchor="middle" font-size="19" fill="#174A6B" font-weight="700" ''' + FONT + '''>乳畜带</text>
-<text x="544" y="203" text-anchor="middle" font-size="19" fill="#6B5320" font-weight="700" ''' + FONT + '''>玉米带</text>
-<text x="334" y="79" text-anchor="middle" font-size="16" fill="#6E4A1E" font-weight="700" ''' + FONT + '''>小麦区</text>
-<text x="392" y="280" text-anchor="middle" font-size="16" fill="#6E4A1E" font-weight="700" ''' + FONT + '''>小麦区</text>
-<text x="566" y="361" text-anchor="middle" font-size="19" fill="#5E5546" font-weight="700" ''' + FONT + '''>棉花带</text>
-<text x="152" y="204" text-anchor="middle" font-size="14.5" fill="#3F5145" font-weight="600" ''' + FONT + '''>西部高原山地</text>
-<text x="152" y="226" text-anchor="middle" font-size="13.5" fill="#3F5145" ''' + FONT + '''>畜牧和灌溉农业</text>
+<text x="697" y="126" text-anchor="middle" font-size="21" fill="#0B3A5C" font-weight="700" ''' + FONT + '''>乳畜带</text>
+<text x="544" y="203" text-anchor="middle" font-size="21" fill="#5C4200" font-weight="700" ''' + FONT + '''>玉米带</text>
+<text x="334" y="79" text-anchor="middle" font-size="17.5" fill="#5C3A0E" font-weight="700" ''' + FONT + '''>小麦区</text>
+<text x="392" y="280" text-anchor="middle" font-size="17.5" fill="#5C3A0E" font-weight="700" ''' + FONT + '''>小麦区</text>
+<text x="566" y="361" text-anchor="middle" font-size="21" fill="#453B2A" font-weight="700" ''' + FONT + '''>棉花带</text>
+<text x="152" y="204" text-anchor="middle" font-size="15.5" fill="#26402F" font-weight="700" ''' + FONT + '''>西部高原山地</text>
+<text x="152" y="226" text-anchor="middle" font-size="14.5" fill="#26402F" font-weight="600" ''' + FONT + '''>畜牧和灌溉农业</text>
 <text x="624" y="86" text-anchor="middle" font-size="13.5" fill="#1C4E79" ''' + FONT + '''>五大湖</text>
 <text x="52" y="392" text-anchor="middle" font-size="15" fill="#1C4E79" font-style="italic" ''' + FONT + '''>太平洋</text>
 <text x="838" y="392" text-anchor="middle" font-size="15" fill="#1C4E79" font-style="italic" ''' + FONT + '''>大西洋</text>
