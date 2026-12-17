@@ -63,51 +63,29 @@ D07 = svg('''
 
 # ---------------------------------------------------------------- 08 东南亚十字路口
 D08 = svg('''
-<!-- 中南半岛 -->
-<path d="M120,104 C200,86 282,92 330,126 C366,152 380,196 372,236
-         C364,278 340,312 306,330 C276,346 246,336 226,312
-         C200,282 176,244 158,204 C142,168 128,130 120,104 Z"
-      fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
-<text x="252" y="212" text-anchor="middle" font-size="15.5" fill="#4A4437" font-weight="600" ''' + FONT + '''>中南半岛</text>
-<!-- 马来半岛 -->
-<path d="M296,330 C316,352 330,382 336,412 C340,434 332,448 320,444
-         C306,438 296,414 290,390 C284,366 284,346 296,330 Z"
-      fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
-<!-- 苏门答腊 -->
-<ellipse cx="330" cy="470" rx="78" ry="26" transform="rotate(-18 330 470)" fill="''' + LAND + '''" fill-opacity=".12" stroke="#B9AF97" stroke-width="2"/>
-<!-- 加里曼丹 -->
-<path d="M470,392 C512,372 566,376 588,402 C608,426 596,460 562,474
-         C526,488 482,482 462,458 C446,438 448,406 470,392 Z"
-      fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
-<!-- 爪哇 -->
-<ellipse cx="470" cy="500" rx="92" ry="17" fill="''' + LAND + '''" fill-opacity=".12" stroke="#B9AF97" stroke-width="2"/>
-<!-- 菲律宾 -->
-<path d="M600,140 C620,128 636,140 634,164 C632,190 620,210 606,206 C592,200 588,176 592,160 Z"
-      fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
-<path d="M636,216 C656,204 672,218 668,242 C664,266 650,282 636,276 C622,268 620,244 624,230 Z"
-      fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
-<text x="626" y="118" text-anchor="middle" font-size="14" fill="#4A4437" ''' + FONT + '''>菲律宾群岛</text>
-<text x="536" y="440" text-anchor="middle" font-size="15" fill="#4A4437" font-weight="600" ''' + FONT + '''>马来群岛</text>
-<!-- 航线 -->
-<path d="M40,292 C180,306 300,318 404,304 C520,288 660,254 852,232"
-      fill="none" stroke="#B4472F" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-<path d="M404,96 C404,158 404,240 404,304" fill="none" stroke="#B4472F" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-<path d="M404,304 C392,352 392,404 406,470" fill="none" stroke="#B4472F" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-<circle cx="404" cy="304" r="9" fill="#B4472F"/>
-<circle cx="404" cy="304" r="16" fill="none" stroke="#B4472F" stroke-width="2" opacity=".55"/>
-<text x="416" y="284" font-size="14.5" fill="#8E3220" font-weight="600" ''' + FONT + '''>马六甲海峡</text>
-<!-- 海洋 -->
-<text x="66" y="268" font-size="17" fill="#2F5D7C" font-weight="600" ''' + FONT + '''>印度洋</text>
-<text x="838" y="212" text-anchor="end" font-size="17" fill="#2F5D7C" font-weight="600" ''' + FONT + '''>太平洋</text>
-<text x="470" y="112" text-anchor="middle" font-size="15" fill="#2F5D7C" ''' + FONT + '''>南海</text>
-<text x="806" y="470" text-anchor="end" font-size="15" fill="#2F5D7C" ''' + FONT + '''>大洋洲</text>
-<!-- 航线说明 -->
-<g transform="translate(52,372)">
-  <rect x="-12" y="-24" width="228" height="104" rx="10" fill="#FFFFFF" opacity=".88" stroke="#D8D2C2"/>
+<!-- 按底图 lon90-144 lat-12-29 真实经纬度：航线沿海峡水道，不穿陆，无椭圆团块 -->
+<path d="M17,303 L67,304 L117,313 L158,332 L192,348 L230,365 L258,342 L300,303 L350,250 L400,198 L467,145 L550,92 L667,66 L833,66" fill="none" stroke="#B4472F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+<path d="M533,26 L483,92 L433,158 L367,224 L300,290 L258,342 L230,365" fill="none" stroke="#B4472F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+<path d="M230,365 L250,382 L275,408 L300,441 L333,464 L400,474 L500,487 L633,500" fill="none" stroke="#B4472F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>
+<circle cx="230" cy="365" r="9" fill="#B4472F"/><circle cx="230" cy="365" r="16" fill="none" stroke="#B4472F" stroke-width="2" opacity=".55"/>
+<text x="150" y="366" text-anchor="middle" font-size="14.5" fill="#8E3220" font-weight="600" ''' + FONT + '''>马六甲海峡</text>
+<text x="275" y="398" text-anchor="middle" font-size="13" fill="#8E3220" ''' + FONT + '''>新加坡</text>
+<text x="183" y="158" text-anchor="middle" font-size="15.5" fill="#4A4437" font-weight="600" ''' + FONT + '''>中南半岛</text>
+<text x="205" y="306" text-anchor="middle" font-size="13.5" fill="#4A4437" ''' + FONT + '''>马来半岛</text>
+<text x="175" y="406" text-anchor="middle" font-size="13.5" fill="#4A4437" ''' + FONT + '''>苏门答腊岛</text>
+<text x="400" y="362" text-anchor="middle" font-size="14" fill="#4A4437" font-weight="600" ''' + FONT + '''>加里曼丹岛</text>
+<text x="333" y="495" text-anchor="middle" font-size="13.5" fill="#4A4437" ''' + FONT + '''>爪哇岛</text>
+<text x="533" y="198" text-anchor="middle" font-size="14" fill="#4A4437" ''' + FONT + '''>菲律宾群岛</text>
+<text x="50" y="250" text-anchor="middle" font-size="17" fill="#2F5D7C" font-weight="600" ''' + FONT + '''>印度洋</text>
+<text x="800" y="198" text-anchor="middle" font-size="17" fill="#2F5D7C" font-weight="600" ''' + FONT + '''>太平洋</text>
+<text x="408" y="178" text-anchor="middle" font-size="15" fill="#2F5D7C" ''' + FONT + '''>南海</text>
+<text x="800" y="487" text-anchor="middle" font-size="15" fill="#2F5D7C" ''' + FONT + '''>大洋洲</text>
+<g transform="translate(652,442)">
+  <rect x="-12" y="-24" width="228" height="104" rx="10" fill="#FFFFFF" opacity=".9" stroke="#D8D2C2"/>
   <line x1="0" y1="-6" x2="22" y2="-6" stroke="#B4472F" stroke-width="4"/>
-  <text x="30" y="-1" font-size="13.5" fill="#6C6558" ''' + FONT + '''>东西向主航道</text>
+  <text x="30" y="-1" font-size="13.5" fill="#6C6558" ''' + FONT + '''>东西向主航道（经马六甲）</text>
   <line x1="0" y1="20" x2="22" y2="20" stroke="#B4472F" stroke-width="4"/>
-  <text x="30" y="25" font-size="13.5" fill="#6C6558" ''' + FONT + '''>南北向航道</text>
+  <text x="30" y="25" font-size="13.5" fill="#6C6558" ''' + FONT + '''>南北向航道（南海—爪哇海）</text>
   <text x="0" y="58" font-size="13.5" fill="#8E3220" ''' + FONT + '''>十字路口：两洋之间的最短航线</text>
 </g>
 ''', base='d_d08')
