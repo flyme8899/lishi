@@ -489,7 +489,7 @@ def _s23():
     g0 = R(52, 100, 856, 104, "#fdf3da", 18, "#b98d4f", 2)
     g0 += T(84, 142, "唐太宗“三镜”", 22, INK, "start") + T(84, 176, "读史先明出处", 17, "#6b5433", "start", 600)
     for i, (nm, sub, c) in enumerate(mirrors):
-        x = 330 + i * 190
+        x = 300 + i * 165
         g0 += CIRC(x, 142, 38, "#e8eef2", c, 5, extra='style="animation:m23kpulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center"')
         g0 += T(x, 138, nm, 21, INK) + T(x, 164, sub, 17, c, "middle", 600)
     g0 += T(872, 148, "问题：1127 靖康之变", 18, RED, "end") + T(872, 178, "北宋如何灭亡？", 18, RED, "end")
@@ -503,23 +503,23 @@ def _s23():
          ["后世绘画描绘", "先辨创作年代与亲历", "想象成分要剔除"]),
     ]
     for idx, (x, title, c, img, credit, lines) in enumerate(cards):
-        card = R(x, 226, 272, 232, "#fffdf4", 18, c, 3)
+        card = R(x, 226, 272, 272, "#fffdf4", 18, c, 3)
         card += R(x, 226, 272, 52, c, 18, c, 1) + T(x + 136, 261, title, 24, "#fff")
         card += PHOTO(img, x + 16, 290, 240, 86, credit)
         for j, ln in enumerate(lines):
-            card += T(x + 136, 404 + j * 26, ln, 18, INK, "middle", 650)
+            card += T(x + 136, 432 + j * 30, ln, 18, INK, "middle", 650)
         b += G(idx + 1, card + HOT(idx + 1, x + 236, 252))
-    g4 = P("M188,458 Q480,512 772,458", RED, 5, "11 8", "m23-arr", anim="m23kflow 1s linear infinite")
-    g4 += R(252, 492, 456, 58, "url(#m23-gold)", 16, "#a98a56", 2)
-    g4 += T(480, 518, "互证结论：三类史料指向一致", 22, INK)
-    g4 += T(480, 542, "1127 年金灭北宋 —— 可信", 18, "#6b5433", "middle", 600)
+    g4 = P("M188,498 Q480,548 772,498", RED, 5, "11 8", "m23-arr", anim="m23kflow 1s linear infinite")
+    g4 += R(252, 532, 456, 58, "url(#m23-gold)", 16, "#a98a56", 2)
+    g4 += T(480, 558, "互证结论：三类史料指向一致", 22, INK)
+    g4 += T(480, 582, "1127 年金灭北宋 —— 可信", 18, "#6b5433", "middle", 600)
     g4 += (f'<g style="animation:m23kdrift 2.6s ease-in-out infinite">'
-           + CIRC(806, 512, 30, "rgba(191,224,234,0.45)", INK, 5)
-           + P("M828,534 L862,568", INK, 9) + '</g>')
-    b += G(4, g4 + HOT(4, 884, 520))
-    g5 = T(52, 574, "真伪辨析：孤证不立 · 后出材料降格使用 · 与常识冲突先存疑", 18, RED, "start")
-    b += G(5, g5 + HOT(5, 884, 562))
-    return _svg(23, b)
+           + CIRC(806, 552, 30, "rgba(191,224,234,0.45)", INK, 5)
+           + P("M828,574 L862,608", INK, 9) + '</g>')
+    b += G(4, g4 + HOT(4, 884, 560))
+    g5 = T(52, 648, "真伪辨析：孤证不立 · 后出材料降格使用 · 与常识冲突先存疑", 18, RED, "start")
+    b += G(5, g5 + HOT(5, 884, 636))
+    return _svg(23, b, 700)
 
 
 # 真实地形版覆盖
