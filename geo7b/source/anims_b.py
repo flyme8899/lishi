@@ -59,19 +59,24 @@ _africa_html = _fig(
 <text x="400" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">非洲气候带：以赤道为轴，南北对称</text>
 <!-- 气候带（裁剪在大陆轮廓内）；同色南北带同相位发光 -->
 <g clip-path="url(#gb-ac-clip)">
- <rect data-part="mediterranean" class="gb-ac-pair gb-ac-p3" x="200" y="58" width="420" height="40" fill="#A8C686"/>
- <rect data-part="desert" class="gb-ac-pair gb-ac-p2" x="200" y="98" width="420" height="77" fill="#E9B872"/>
- <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="175" width="420" height="50" fill="#E9D27A"/>
- <rect data-part="rainforest" class="gb-ac-pair gb-ac-p0" x="200" y="225" width="420" height="60" fill="#2E8B5E"/>
- <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="285" width="420" height="50" fill="#E9D27A"/>
- <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="335" width="420" height="125" fill="#E9D27A"/>
- <rect data-part="desert" class="gb-ac-pair gb-ac-p2" x="315" y="335" width="165" height="62" fill="#E9B872"/>
- <rect data-part="mediterranean" class="gb-ac-pair gb-ac-p3" x="395" y="412" width="105" height="52" fill="#A8C686"/>
- <ellipse data-part="highland" cx="518" cy="262" rx="34" ry="72" fill="#9B7EBD" opacity=".82"/>
+ <rect data-part="mediterranean" class="gb-ac-pair gb-ac-p3" x="200" y="58" width="420" height="40" fill="#A8C686" opacity=".42"/>
+ <rect data-part="desert" class="gb-ac-pair gb-ac-p2" x="200" y="98" width="420" height="77" fill="#E9B872" opacity=".42"/>
+ <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="175" width="420" height="50" fill="#E9D27A" opacity=".42"/>
+ <rect data-part="rainforest" class="gb-ac-pair gb-ac-p0" x="200" y="225" width="420" height="60" fill="#2E8B5E" opacity=".42"/>
+ <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="285" width="420" height="50" fill="#E9D27A" opacity=".42"/>
+ <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="335" width="420" height="125" fill="#E9D27A" opacity=".42"/>
+ <rect data-part="desert" class="gb-ac-pair gb-ac-p2" x="315" y="335" width="165" height="62" fill="#E9B872" opacity=".42"/>
+ <rect data-part="mediterranean" class="gb-ac-pair gb-ac-p3" x="395" y="412" width="105" height="52" fill="#A8C686" opacity=".42"/>
+ <g stroke="#5A4A2A" stroke-width="2.2" stroke-dasharray="9 6" opacity=".8">
+  <line x1="200" y1="98" x2="620" y2="98"/><line x1="200" y1="175" x2="620" y2="175"/>
+  <line x1="200" y1="225" x2="620" y2="225"/><line x1="200" y1="285" x2="620" y2="285"/>
+  <line x1="200" y1="335" x2="620" y2="335"/><line x1="315" y1="397" x2="480" y2="397"/>
+ </g>
+ <ellipse data-part="highland" cx="518" cy="262" rx="34" ry="72" fill="#9B7EBD" opacity=".45" stroke="#6B4E9B" stroke-width="2.4" stroke-dasharray="7 5"/>
 </g>
 <path d="__AFRICA__" fill="none" stroke="#8A7A5C" stroke-width="2.2"/>
 <ellipse cx="582" cy="368" rx="20" ry="46" transform="rotate(18 582 368)"
- fill="#E9D27A" stroke="#8A7A5C" stroke-width="1.8"/>
+ fill="#E9D27A" opacity=".45" stroke="#8A7A5C" stroke-width="1.8"/>
 <text x="606" y="372" font-size="13" fill="#5A5344">马达加斯加岛</text>
 <!-- 纬线：回归线关于赤道对称 -->
 <line x1="120" y1="165" x2="600" y2="165" stroke="#C46A3A" stroke-width="1.4" stroke-dasharray="4 6" opacity=".75"/>
@@ -97,7 +102,7 @@ _africa_html = _fig(
  <line class="gb-ac-rain" style="animation-delay:.8s" x1="400" y1="238" x2="396" y2="250"/>
  <line class="gb-ac-rain" style="animation-delay:1.2s" x1="435" y1="238" x2="431" y2="250"/>
 </g>
-<text data-part="rainforest" x="385" y="274" text-anchor="middle" font-size="14.5" font-weight="600" fill="#FFFFFF">刚果盆地</text>
+<text data-part="rainforest" x="385" y="274" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123D28">刚果盆地</text>
 <text data-part="highland" x="518" y="258" text-anchor="middle" font-size="12.5" fill="#FFFFFF">高原</text>
 <text data-part="highland" x="518" y="275" text-anchor="middle" font-size="12.5" fill="#FFFFFF">山地</text>
 <text data-part="desert" x="400" y="382" text-anchor="middle" font-size="13.5" fill="#7A4A16">纳米布·卡拉哈里</text>
@@ -322,7 +327,7 @@ _oil_css = """
 @keyframes gb-or-flow{to{stroke-dashoffset:-50}}
 .CLS .gb-or-node{animation:gb-or-pulse 2.4s ease-in-out infinite alternate}
 @keyframes gb-or-pulse{from{opacity:.5}to{opacity:1}}
-.CLS .gb-or-ship{opacity:0}@supports (offset-path:path("M0 0")){.CLS .gb-or-ship{opacity:1;offset-rotate:auto;animation:gb-or-sail 8s linear infinite}.CLS .gb-or-ship1{offset-path:path("M252,214 C292,244 318,262 344,278 C430,312 520,336 584,344 C648,330 700,262 728,182")}.CLS .gb-or-ship2{offset-path:path("M252,214 C292,244 318,262 330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146 96,140 C74,128 62,104 58,78");animation-delay:-2.6s}.CLS .gb-or-ship3{offset-path:path("M252,214 C292,244 318,262 338,286 C330,356 282,440 196,466 C118,486 58,424 56,336 C54,256 50,170 62,104");animation-delay:-5.2s}@keyframes gb-or-sail{from{offset-distance:0%}to{offset-distance:100%}}}.CLS .gb-or-star{transform-origin:252px 214px;animation:gb-or-spin 14s linear infinite}
+.CLS .gb-or-ship{opacity:0}@supports (offset-path:path("M0 0")){.CLS .gb-or-ship{opacity:1;offset-rotate:auto;animation:gb-or-sail 8s linear infinite}.CLS .gb-or-ship1{offset-path:path("M252,214 C292,244 318,262 344,278 C430,316 520,352 592,362 C652,354 700,292 720,224 C726,206 728,194 728,182")}.CLS .gb-or-ship2{offset-path:path("M252,214 C292,244 318,262 330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146 96,140 C74,128 62,104 58,78");animation-delay:-2.6s}.CLS .gb-or-ship3{offset-path:path("M252,214 C292,244 318,262 338,286 C330,356 282,440 196,466 C118,486 58,424 56,336 C54,256 50,170 62,104");animation-delay:-5.2s}@keyframes gb-or-sail{from{offset-distance:0%}to{offset-distance:100%}}}.CLS .gb-or-star{transform-origin:252px 214px;animation:gb-or-spin 14s linear infinite}
 @keyframes gb-or-spin{to{transform:rotate(360deg)}}
 """
 _oil_html = _fig(
@@ -367,8 +372,8 @@ _oil_html = _fig(
  <text x="26" y="300">大西洋</text><text x="118" y="168">地中海</text>
 </g>
 <!-- 三条路线：均先经霍尔木兹海峡进入阿拉伯海 -->
-<path data-part="east" class="gb-or-route" d="M252,214 C292,244 318,262 344,278 C430,312 520,336
- 584,344 C648,330 700,262 728,182" fill="none" stroke="#C0392B" stroke-width="5"
+<path data-part="east" class="gb-or-route" d="M252,214 C292,244 318,262 344,278 C430,316 520,352
+ 592,362 C652,354 700,292 720,224 C726,206 728,194 728,182" fill="none" stroke="#C0392B" stroke-width="5"
  stroke-linecap="round" marker-end="url(#gb-or-ah1)"/>
 <path data-part="suez" class="gb-or-route" style="animation-delay:.35s" d="M252,214 C292,244 318,262
  330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146
@@ -386,14 +391,14 @@ _oil_html = _fig(
 <!-- 关键节点 -->
 <g class="gb-or-node" fill="#FFFFFF" stroke-width="2.4">
  <circle data-part="hormuz" cx="308" cy="250" r="5" stroke="#8A5A10"/>
- <circle data-part="east" cx="584" cy="344" r="5" stroke="#C0392B"/>
+ <circle data-part="east" cx="592" cy="362" r="5" stroke="#C0392B"/>
  <circle data-part="suez" cx="182" cy="192" r="5" stroke="#2F6FB2"/>
  <circle data-part="suez" cx="96" cy="140" r="5" stroke="#2F6FB2"/>
  <circle data-part="cape" cx="196" cy="466" r="5" stroke="#2E8B5E"/>
 </g>
 <g font-size="13" fill="#3A3A3A">
  <text data-part="hormuz" x="318" y="244">霍尔木兹海峡</text>
- <text data-part="east" x="548" y="372">马六甲海峡</text>
+ <text data-part="east" x="552" y="388">马六甲海峡</text>
  <text data-part="suez" x="192" y="186">苏伊士运河</text>
  <text data-part="suez" x="104" y="132">直布罗陀海峡</text>
  <text data-part="cape" x="206" y="462">好望角</text>

@@ -397,10 +397,6 @@ _MALACCA_HTML = r"""
 .ga-mal .ga-mal-route{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mal-flow 1.05s linear infinite}
 .ga-mal .ga-mal-r1{stroke:#d64541}.ga-mal .ga-mal-r2{stroke:#e8a13a}.ga-mal .ga-mal-r3{stroke:#0d8a68}
 @keyframes ga-mal-flow{to{stroke-dashoffset:-38}}
-.ga-mal .ga-mal-ship1{animation:ga-mal-ship1 11s ease-in-out infinite}
-@keyframes ga-mal-ship1{0%{transform:translate(0,0) rotate(24deg);opacity:0}8%{opacity:1}42%{transform:translate(230px,96px) rotate(28deg)}58%{transform:translate(384px,185px) rotate(6deg)}80%{transform:translate(535px,103px) rotate(-34deg)}92%{opacity:1}100%{transform:translate(646px,-8px) rotate(-40deg);opacity:0}}
-.ga-mal .ga-mal-ship2{animation:ga-mal-ship2 13s ease-in-out infinite}
-@keyframes ga-mal-ship2{0%{transform:translate(0,0) rotate(152deg);opacity:0}10%{opacity:1}48%{transform:translate(-250px,213px) rotate(168deg)}66%{transform:translate(-424px,116px) rotate(196deg)}92%{opacity:1}100%{transform:translate(-644px,16px) rotate(186deg);opacity:0}}
 .ga-mal .ga-mal-hub{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-mal-hub 2.4s ease-out infinite}
 @keyframes ga-mal-hub{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.8);opacity:0}}
 .ga-mal .ga-mal-wake{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-mal-wake 2.6s ease-out infinite}
@@ -430,17 +426,18 @@ _MALACCA_HTML = r"""
 <path class="ga-mal-wave" d="M56 356 q16-9 32 0 q16 9 32 0"/>
 <path class="ga-mal-wave" d="M612 396 q16-9 32 0 q16 9 32 0"/>
 
-<!-- 海峡本体高亮（沿真实海峡中线） -->
-<path data-part="strait" d="M140 123 Q240 169 320 208 Q392 246 474 297" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" opacity=".32"/>
-<text data-part="strait" x="352" y="180" text-anchor="middle" class="ga-mal-lab" style="fill:#0b4f78" font-size="18" transform="rotate(38 352 180)">马六甲海峡</text>
-
-<!-- 汇聚航线（示意走向，贴合海峡真实位置） -->
-<path data-part="west-route" class="ga-mal-route ga-mal-r1" d="M64 96 Q150 128 240 169 Q320 208 392 246 Q440 278 474 297 Q540 268 600 220 Q670 165 736 104" marker-end="url(#gaMalAhR)"/>
-<path data-part="west-route" class="ga-mal-route ga-mal-r2" d="M36 150 Q130 160 220 185 Q320 220 400 258 Q445 285 480 302 Q545 285 605 245 Q665 200 724 150" marker-end="url(#gaMalAhO)"/>
-<path data-part="pacific" class="ga-mal-route ga-mal-r3" d="M748 64 Q690 140 625 205 Q550 262 486 290 Q420 262 350 222 Q260 172 170 132 Q110 108 56 92" marker-end="url(#gaMalAhG)"/>
-<text data-part="west-route" x="40" y="104" class="ga-mal-lab" style="fill:#b2322e">中东石油 · 欧洲货物 →</text>
+<!-- 海峡本体高亮（沿真实海峡中线：西北口 95.0E,5.9N → 新加坡 103.85E,1.29N，
+     航道点均按经纬度落在水道内，不穿马来半岛/苏门答腊陆地） -->
+<path data-part="strait" d="M120 119 L192 142 L248 165 L304 196 L356 231 L400 258 L440 281 L474 297" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" opacity=".32"/>
+<text data-part="strait" x="330" y="172" text-anchor="middle" class="ga-mal-lab" style="fill:#0b4f78" font-size="18" transform="rotate(34 330 172)">马六甲海峡</text>
+<!-- 汇聚航线：三道分道航行，全部沿海峡水道中线进出，
+     东南端经新加坡海峡（马来半岛南端以南）再北上南海，不穿陆地 -->
+<path data-part="west-route" class="ga-mal-route ga-mal-r1" d="M60 115 L120 119 L192 142 L248 165 L304 196 L356 231 L400 258 L440 281 L474 297 L504 294 L536 262 L592 200 L660 123 L736 60" marker-end="url(#gaMalAhR)"/>
+<path data-part="west-route" class="ga-mal-route ga-mal-r2" d="M52 132 L116 133 L188 155 L246 178 L302 208 L354 242 L398 268 L438 290 L470 305 L502 303 L528 272 L582 212 L648 138 L722 78" marker-end="url(#gaMalAhO)"/>
+<path data-part="pacific" class="ga-mal-route ga-mal-r3" d="M748 44 L672 108 L604 188 L546 252 L514 284 L482 288 L448 272 L408 248 L364 220 L312 185 L256 154 L198 131 L128 107 L66 100" marker-end="url(#gaMalAhG)"/>
+<text data-part="west-route" x="40" y="92" class="ga-mal-lab" style="fill:#b2322e">中东石油 · 欧洲货物 →</text>
 <text x="40" y="228" class="ga-mal-sm" style="fill:#9a6414">非洲 · 南亚航线 →</text>
-<text data-part="pacific" x="760" y="44" text-anchor="end" class="ga-mal-lab" style="fill:#0a6e53">← 中国 · 日本 · 韩国</text>
+<text data-part="pacific" x="760" y="34" text-anchor="end" class="ga-mal-lab" style="fill:#0a6e53">← 中国 · 日本 · 韩国</text>
 <rect x="18" y="14" width="376" height="62" rx="12" fill="#ffffff" opacity=".9"/>
 <text x="34" y="42" class="ga-mal-t">马六甲海峡：咽喉要道</text>
 <text x="34" y="64" class="ga-mal-sub">连接印度洋与太平洋（经南海）· 欧洲—东亚最短通道</text>
@@ -452,14 +449,29 @@ _MALACCA_HTML = r"""
 <text data-part="singapore" x="570" y="336" text-anchor="middle" class="ga-mal-lab">新加坡</text>
 <text data-part="singapore" x="570" y="356" text-anchor="middle" class="ga-mal-sm">海峡东南端 · 世界大港</text>
 
-<!-- 船只 -->
-<g><circle class="ga-mal-wake" cx="220" cy="170" r="7"/><circle class="ga-mal-wake" cx="330" cy="222" r="7" style="animation-delay:.9s"/><circle class="ga-mal-wake" cx="430" cy="272" r="7" style="animation-delay:1.7s"/></g>
-<g class="ga-mal-ship1"><g transform="translate(90 112)">
-<path d="M-20 6 L20 6 L13 16 L-13 16Z" fill="#37474f"/><rect x="-12" y="-6" width="22" height="11" rx="2" fill="#d64541"/><rect x="12" y="-12" width="7" height="17" fill="#eceff1"/>
-</g></g>
-<g class="ga-mal-ship2"><g transform="translate(724 84)">
-<path d="M-20 6 L20 6 L13 16 L-13 16Z" fill="#37474f"/><rect x="-12" y="-6" width="22" height="11" rx="2" fill="#0d8a68"/><rect x="12" y="-12" width="7" height="17" fill="#eceff1"/>
-</g></g>
+<!-- 精致货轮：沿海峡航道中线 animateMotion 航行（船头朝航向），
+     一艘东行入南海、一艘西行出印度洋，均不穿陆地 -->
+<defs>
+<linearGradient id="gaMalHull" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#546e7a"/><stop offset=".55" stop-color="#37474f"/><stop offset="1" stop-color="#263238"/>
+</linearGradient>
+<g id="gaMalCargo">
+<path d="M-34 7 Q-48 10 -58 15 Q-44 15 -32 13Z" fill="#ffffff" opacity=".55"/>
+<path d="M-30 -2 L18 -2 Q30 0 34 6 Q30 12 16 13 L-24 13 Q-31 8 -30 -2Z" fill="url(#gaMalHull)" stroke="#1c262b" stroke-width="1.2"/>
+<path d="M-30 8 L31 8" stroke="#c62828" stroke-width="2.4"/>
+<g stroke="rgba(0,0,0,.28)" stroke-width=".7">
+<rect x="-14" y="-11" width="11" height="8" fill="#d64541"/><rect x="-2" y="-11" width="11" height="8" fill="#e8a13a"/><rect x="10" y="-11" width="11" height="8" fill="#2f6fb2"/>
+<rect x="-14" y="-19" width="11" height="8" fill="#0d8a68"/><rect x="-2" y="-19" width="11" height="8" fill="#7a5fb0"/><rect x="10" y="-19" width="11" height="8" fill="#d64541"/>
+<rect x="-8" y="-27" width="11" height="8" fill="#e8a13a"/><rect x="4" y="-27" width="11" height="8" fill="#0d8a68"/>
+</g>
+<rect x="-29" y="-24" width="12" height="22" rx="2" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+<rect x="-27" y="-21" width="8" height="4" fill="#173a3a"/><rect x="-27" y="-15" width="8" height="3" fill="#546e7a"/>
+<rect x="-28" y="-31" width="7" height="8" rx="1.5" fill="#c62828"/>
+<path d="M24 -2 L24 -14 M24 -14 L30 -8" stroke="#37474f" stroke-width="1.6" fill="none"/>
+</g>
+</defs>
+<g><use href="#gaMalCargo"><animateMotion dur="15s" repeatCount="indefinite" rotate="auto" path="M60 115 L120 119 L192 142 L248 165 L304 196 L356 231 L400 258 L440 281 L474 297 L504 294 L536 262 L592 200 L660 123 L736 60"/></use></g>
+<g opacity=".96"><use href="#gaMalCargo"><animateMotion dur="17s" begin="-8s" repeatCount="indefinite" rotate="auto" path="M748 44 L672 108 L604 188 L546 252 L514 284 L482 288 L448 272 L408 248 L364 220 L312 185 L256 154 L198 131 L128 107 L66 100"/></use></g>
 
 <rect x="34" y="448" width="430" height="36" rx="10" fill="#0b4f78" opacity=".9"/>
 <text x="52" y="471" font-size="14" font-weight="700" fill="#ffffff">“海上生命线”：东亚进口石油多经此运输</text>

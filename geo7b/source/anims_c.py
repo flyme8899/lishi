@@ -167,16 +167,25 @@ _AUS = _html("gc-aus", "澳大利亚年降水量半环状分布示意", """
 <text x="600" y="200" font-size="16" font-weight="700" fill="#2F5D7C">太平洋</text>
 <text x="392" y="450" text-anchor="middle" font-size="14" fill="#2F5D7C">大澳大利亚湾</text>
 <g clip-path="url(#gc-aus-clip)">
-  <rect x="160" y="50" width="450" height="400" fill="#D97B4F"/>
-  <!-- 半环：以中部干旱区为圆心，向北、东、南展开，开口朝西 -->
-  <path data-part="east" d="M258,96 A205,205 0 1 1 258,434" fill="none" stroke="#2E8B6E" stroke-width="46"/>
-  <path data-part="inland" d="M292,128 A162,162 0 1 1 292,402" fill="none" stroke="#7FB069" stroke-width="44"/>
-  <path data-part="inland" d="M326,162 A118,118 0 1 1 326,368" fill="none" stroke="#E3C878" stroke-width="42"/>
-  <path data-part="center" d="M356,196 A76,76 0 1 1 356,334" fill="none" stroke="#E8A868" stroke-width="40"/>
-  <!-- 北部季风多雨、西南角较湿润的局部修正 -->
-  <ellipse data-part="north" cx="360" cy="112" rx="86" ry="34" fill="#2E8B6E" opacity=".85"/>
-  <ellipse data-part="southwest" cx="222" cy="402" rx="52" ry="30" fill="#7FB069" opacity=".9"/>
-  <ellipse data-part="center" cx="392" cy="265" rx="66" ry="52" fill="#C95F38"/>
+  <!-- 半环降水带：半透明色带透出真实地形 + 等降水量边界线，不再一坨色块 -->
+  <path data-part="east" d="M258,96 A205,205 0 1 1 258,434" fill="none" stroke="#2E8B6E" stroke-width="46" opacity=".34"/>
+  <path data-part="inland" d="M292,128 A162,162 0 1 1 292,402" fill="none" stroke="#7FB069" stroke-width="44" opacity=".34"/>
+  <path data-part="inland" d="M326,162 A118,118 0 1 1 326,368" fill="none" stroke="#E3C878" stroke-width="42" opacity=".38"/>
+  <path data-part="center" d="M356,196 A76,76 0 1 1 356,334" fill="none" stroke="#E8A868" stroke-width="40" opacity=".38"/>
+  <ellipse data-part="north" cx="360" cy="112" rx="86" ry="34" fill="#2E8B6E" opacity=".30"/>
+  <ellipse data-part="southwest" cx="222" cy="402" rx="52" ry="30" fill="#7FB069" opacity=".32"/>
+  <ellipse data-part="center" cx="392" cy="265" rx="66" ry="52" fill="#C95F38" opacity=".34"/>
+  <!-- 等降水量线（边界） -->
+  <g fill="none" stroke-width="2.6" stroke-dasharray="8 5">
+    <path d="M275,118 A183,183 0 1 1 275,412" stroke="#1E6B4F"/>
+    <path d="M309,145 A140,140 0 1 1 309,385" stroke="#4E7D3A"/>
+    <path d="M341,179 A97,97 0 1 1 341,351" stroke="#A8842C"/>
+  </g>
+</g>
+<g font-size="13" font-weight="700" paint-order="stroke" stroke="rgba(255,255,255,.9)" stroke-width="3.5">
+  <text x="548" y="150" fill="#1E6B4F">1000mm</text>
+  <text x="516" y="196" fill="#4E7D3A">500mm</text>
+  <text x="478" y="238" fill="#8A6A1C">200mm</text>
 </g>
 <path d="M212,152 L258,122 L322,104 L352,132 L398,124 L438,152 L472,112
          L504,66 L526,104 L546,162 L576,232 L592,302 L576,362 L542,406
@@ -204,8 +213,8 @@ _AUS = _html("gc-aus", "澳大利亚年降水量半环状分布示意", """
   <circle cx="566" cy="368" r="4.5" fill="#26333D"/><text data-part="east" x="574" y="388">悉尼</text>
   <circle cx="528" cy="408" r="4.5" fill="#26333D"/><text data-part="east" x="492" y="446">墨尔本</text>
   <circle cx="208" cy="398" r="4.5" fill="#26333D"/><text data-part="southwest" x="168" y="428">珀斯</text>
-  <circle cx="392" cy="265" r="4.5" fill="#FFFFFF"/><text data-part="center" x="404" y="260" fill="#FFFFFF" font-weight="700">艾丽斯斯普林斯</text>
-  <text data-part="center" x="392" y="292" text-anchor="middle" fill="#FFFFFF" font-weight="700">中西部干旱</text>
+  <circle cx="392" cy="265" r="4.5" fill="#FFFFFF"/><text data-part="center" x="404" y="260" fill="#7A2E14" font-weight="700">艾丽斯斯普林斯</text>
+  <text data-part="center" x="392" y="292" text-anchor="middle" fill="#7A2E14" font-weight="700">中西部干旱</text>
 </g>
 <!-- 图例与成因 -->
 <g transform="translate(642,286)">
