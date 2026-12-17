@@ -344,6 +344,27 @@ figure.band .frame img{height:100%;width:auto;max-width:100%;object-fit:contain;
 border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .hero h2,.bar h2,.card h3,.node b,.think b,.remember b{text-wrap:balance}
 figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
+/* ===== 2026-12-17 剖面图放大（owner 截图：亚洲 30°N 剖面太小）=====
+   band 页（亚洲/美国/东非裂谷/南极剖面，章+单课共 7 页）原为整行
+   min-height 280–330px，3:2 图被压到约 450px 宽、标注不可读。
+   改左大图右卡片：剖面图占满左侧整高（约 930px 宽，标注放大一倍），
+   4 张卡片与因果链移入右侧栏纵排。 */
+.bandgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;flex:1;min-height:0}
+.bandgrid figure.band{align-items:stretch;justify-content:flex-start;min-height:0;margin:0}
+.bandgrid figure.band .frame{flex:1 1 auto;min-height:0;width:100%;display:flex;
+align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none}
+.bandgrid figure.band .frame img{width:100%;height:100%;max-width:100%;object-fit:contain}
+.bandgrid figure.band figcaption{flex:none;font-size:14.5px;line-height:1.6;margin-top:9px}
+.bandaside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.bandaside .cards.f4{grid-template-columns:1fr;gap:12px;flex:1 1 auto;align-content:stretch}
+.bandaside .card{padding:13px 18px;justify-content:center}
+.bandaside .card h3{font-size:19px;margin:0 0 5px}
+.bandaside .card p{font-size:15.8px;line-height:1.72}
+.bandaside .note{flex:none;font-size:15px;line-height:1.7;padding:12px 16px}
+@media (max-width:768px){
+ .bandgrid{grid-template-columns:1fr}
+ .bandgrid figure.band .frame img{height:auto}
+}
 </style>
 </head>
 <body>
@@ -368,7 +389,7 @@ figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
         </div>
         <div class="right"><img src="assets/hero10.jpg" alt="读图：西部高山、中部平原、东部低山，三列地形南北纵贯。"><div class="cap">读图：西部高山、中部平原、东部低山，三列地形南北纵贯。</div></div>
       </div>
-    </section><section class="page"><div class="bar"><span class="mark"></span><h2>美国（一）：三条纵列，南北贯通</h2><span class="tag">40°N 剖面</span></div><figure class="band" style="min-height:290px"><div class="frame"><img src="assets/scene_usa.png" alt="美国（一）：三条纵列，南北贯通"></div><figcaption>自西向东读：海岸山脉与落基山脉高耸，中部中央大平原平坦，东部阿巴拉契亚山低缓。<span class="legend" style="margin-top:5px"><span><i style="background:#4C7346"></i>平原</span><span><i style="background:#C8B85C"></i>高原盆地</span><span><i style="background:#B98F5E"></i>山地</span><span><i style="background:#2E75A0"></i>海洋</span></span></figcaption></figure><div style="margin-top:12px;flex:0 0 auto"><div class="cards f4"><div class="card"><h3>西部高山</h3><p>科迪勒拉山系，落基山为主，阻挡太平洋水汽，内陆干旱，多地震与火山。</p></div><div class="card"><h3>中部平原</h3><p>大平原广阔，密西西比河纵贯，是世界重要农业区。</p></div><div class="card"><h3>东部低山</h3><p>阿巴拉契亚山地，煤铁资源丰富，传统工业起点。</p></div><div class="card"><h3>气候与灾害</h3><p>温带大陆性气候为主；中部南北贯通，冷暖气流易交汇，多龙卷风与暴风雪。</p></div></div></div><div class="note" style="margin-top:12px"><b>地形—灾害链：</b>中部无东西向山脉阻挡 → 冷空气长驱南下、墨西哥湾暖湿气流北上 → 强对流天气频发。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>美国（二）：一地一业的专业化农业带</h2><span class="tag">农业强国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>乳畜带</h3><p>东北部与五大湖附近，靠近城市市场，饲料充足，鲜奶与乳制品为主。</p></div><div class="card"><h3>玉米带</h3><p>中西部，土壤肥沃、雨热同期，玉米与大豆轮作，是世界最大玉米产区。</p></div><div class="card"><h3>小麦区</h3><p>中部与西部平原，地势平坦、机械化程度高，分冬小麦与春小麦两区。</p></div><div class="card"><h3>棉花带与其他</h3><p>南部热量充足、灌溉改善后重新布局；西部灌溉农业、地中海气候区水果蔬菜带。</p></div></div><div class="note"><b>专业化条件：</b>平原广阔便于机械化 + 河湖铁路降低运输成本 + 靠近市场与加工中心 → 形成“一地一业”的规模经济。</div><div class="qlist"><div class="q"><button>为什么乳畜带分布在东北部？</button><div class="a">靠近东北部大城市群，鲜奶不宜长途运输；气候适宜牧草与饲料种植。</div></div></div></div><figure><div class="frame"><img src="assets/map_usa.jpg" alt="美国本土地形与农业带：西部高山、中部平原、东部低山，平原面积广大。"></div><figcaption>美国本土地形与农业带：西部高山、中部平原、东部低山，平原面积广大。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>农业带示意：一地一业是怎么形成的</h2><span class="tag">示意图 · 点编号互动</span></div><div class="hotwrap"><div class="diagram"><div class="dwrap"><svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="540" fill="#E6F0F4"/><image href="assets/base_d_d10.jpg" width="900" height="540" preserveAspectRatio="none"/><style>text{paint-order:stroke;stroke:rgba(255,255,255,.82);stroke-width:3px}path[fill="#F1EBD9"]{opacity:.12}</style>
+    </section><section class="page"><div class="bar"><span class="mark"></span><h2>美国（一）：三条纵列，南北贯通</h2><span class="tag">40°N 剖面</span></div><div class="bandgrid"><figure class="band"><div class="frame"><img src="assets/scene_usa.png" alt="美国（一）：三条纵列，南北贯通"></div><figcaption>自西向东读：海岸山脉与落基山脉高耸，中部中央大平原平坦，东部阿巴拉契亚山低缓。<span class="legend" style="margin-top:5px"><span><i style="background:#4C7346"></i>平原</span><span><i style="background:#C8B85C"></i>高原盆地</span><span><i style="background:#B98F5E"></i>山地</span><span><i style="background:#2E75A0"></i>海洋</span></span></figcaption></figure><aside class="bandaside"><div class="cards f4"><div class="card"><h3>西部高山</h3><p>科迪勒拉山系，落基山为主，阻挡太平洋水汽，内陆干旱，多地震与火山。</p></div><div class="card"><h3>中部平原</h3><p>大平原广阔，密西西比河纵贯，是世界重要农业区。</p></div><div class="card"><h3>东部低山</h3><p>阿巴拉契亚山地，煤铁资源丰富，传统工业起点。</p></div><div class="card"><h3>气候与灾害</h3><p>温带大陆性气候为主；中部南北贯通，冷暖气流易交汇，多龙卷风与暴风雪。</p></div></div><div class="note"><b>地形—灾害链：</b>中部无东西向山脉阻挡 → 冷空气长驱南下、墨西哥湾暖湿气流北上 → 强对流天气频发。</div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>美国（二）：一地一业的专业化农业带</h2><span class="tag">农业强国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>乳畜带</h3><p>东北部与五大湖附近，靠近城市市场，饲料充足，鲜奶与乳制品为主。</p></div><div class="card"><h3>玉米带</h3><p>中西部，土壤肥沃、雨热同期，玉米与大豆轮作，是世界最大玉米产区。</p></div><div class="card"><h3>小麦区</h3><p>中部与西部平原，地势平坦、机械化程度高，分冬小麦与春小麦两区。</p></div><div class="card"><h3>棉花带与其他</h3><p>南部热量充足、灌溉改善后重新布局；西部灌溉农业、地中海气候区水果蔬菜带。</p></div></div><div class="note"><b>专业化条件：</b>平原广阔便于机械化 + 河湖铁路降低运输成本 + 靠近市场与加工中心 → 形成“一地一业”的规模经济。</div><div class="qlist"><div class="q"><button>为什么乳畜带分布在东北部？</button><div class="a">靠近东北部大城市群，鲜奶不宜长途运输；气候适宜牧草与饲料种植。</div></div></div></div><figure><div class="frame"><img src="assets/map_usa.jpg" alt="美国本土地形与农业带：西部高山、中部平原、东部低山，平原面积广大。"></div><figcaption>美国本土地形与农业带：西部高山、中部平原、东部低山，平原面积广大。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>农业带示意：一地一业是怎么形成的</h2><span class="tag">示意图 · 点编号互动</span></div><div class="hotwrap"><div class="diagram"><div class="dwrap"><svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="540" fill="#E6F0F4"/><image href="assets/base_d_d10.jpg" width="900" height="540" preserveAspectRatio="none"/><style>text{paint-order:stroke;stroke:rgba(255,255,255,.82);stroke-width:3px}path[fill="#F1EBD9"]{opacity:.12}</style>
 <defs>
   <clipPath id="us"><path d="M206,178 L300,166 L382,158 L470,156 L560,160 L622,166 L642,200
     L638,252 L622,302 L600,342 L560,354 L470,358 L380,354 L302,346 L252,332
