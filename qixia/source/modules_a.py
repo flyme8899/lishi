@@ -184,7 +184,7 @@ def m2():
     depts = [("吏部","官员任免"),("户部","户籍赋税"),("礼部","礼仪科举"),
               ("兵部","军事"),("刑部","司法刑狱"),("工部","工程营造")]
     b += '<g data-step="3">'
-    b += f'<path d="M120,398 H840" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>'
+    b += f'<path d="M118,398 H858" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>'
     for i, (name, sub) in enumerate(depts):
         x = 52 + i*148
         b += f'<path d="M{x+66},398 V428" stroke="#8a5a2b" stroke-width="4"/>'
