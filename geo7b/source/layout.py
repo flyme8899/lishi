@@ -243,4 +243,17 @@ figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
  .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
  .animstage svg{height:auto}
 }
+
+/* ===== 2026-12-17 五类缺陷修复（全章扫查） =====
+   1 顶栏：品牌区不收缩，标题不再被「章首页」等页签盖住；页签区自行横滚。
+   2 图注：导入图图注移出图面、排在图下方，图内大字/署名与 HTML 图注不再叠压。 */
+header.nav .brand{flex:none;max-width:48%}
+header.nav .brand>div{min-width:0;overflow:hidden}
+header.nav .brand h1{overflow:hidden;text-overflow:ellipsis}
+.hero .right{display:flex;flex-direction:column;background:#FFFDF8}
+.hero .right img{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
+.hero .right .cap{position:static;flex:none;padding:10px 16px 12px;color:var(--dim);
+font-size:13.5px;line-height:1.65;background:#FFFDF8;border-top:1px solid var(--line)}
+figure figcaption{margin-top:10px}
+@media (max-width:768px){header.nav .brand{max-width:100%}}
 """

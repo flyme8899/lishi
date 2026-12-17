@@ -280,8 +280,8 @@ h1{font-family:var(--serif);font-size:56px;line-height:1.08;margin:0 0 12px}h1 s
 .ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .ch-card,.card-soon{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .ch-card:last-child{grid-column:1/-1}
-.thumb{aspect-ratio:3/2;max-height:340px;background:#E4F0E9;display:grid;place-items:center;position:relative;overflow:hidden;flex:none}
-.thumb img{width:100%;height:100%;object-fit:contain;display:block;padding:10px}
+.thumb{aspect-ratio:3/2;background:#E4F0E9;display:grid;place-items:center;position:relative;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .ch-badge{align-self:flex-start;margin-bottom:10px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .ch-badge.soon{background:#8A7E6B}.ch-body{padding:20px 22px;display:flex;flex-direction:column;flex:1}
 .ch-body h3{font-family:var(--serif);font-size:21px;margin:0 0 8px}.ch-body p{font-size:13.5px;line-height:1.75;color:var(--muted);margin:0 0 12px}
@@ -295,7 +295,7 @@ h1{font-family:var(--serif);font-size:56px;line-height:1.08;margin:0 0 12px}h1 s
 .grid-reserve{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .foot{margin-top:28px;font-size:12.5px;color:var(--muted);line-height:1.8}
 @media(max-width:768px){.wrap{padding:0 16px 32px}h1{font-size:38px}.hero{padding:26px 22px}
-.ch-grid,.grid-reserve{grid-template-columns:1fr}.thumb{max-height:260px}.topbar-in{padding:0 16px}}
+.ch-grid,.grid-reserve{grid-template-columns:1fr}.topbar-in{padding:0 16px}}
 </style></head><body>
 <header class="topbar"><div class="topbar-in"><a class="brand" href="../"><i></i>初中三年</a>
 <nav class="crumb"><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>七年级下册</b></nav></div></header>
