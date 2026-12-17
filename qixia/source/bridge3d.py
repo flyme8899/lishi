@@ -84,7 +84,10 @@ function setStep(i){
   btns.forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-bz-step')===step);});
   cap.innerHTML=step<0?CAP0:STEP_CAP[step];
   dimCanvas.style.display=step===4?'block':'none';
-  if(step===4){theta=0.16;phi=1.22;dist=Math.max(fitDist()*1.14,74);}
+  if(step===4){resize(false);theta=0.16;phi=1.22;
+    dist=Math.max(fitDist()*1.14,74);
+    /* 直接落位，不靠逐帧逼近，避免截图/首帧仍是旧近景、标注挤成一团 */
+    cur.theta=theta;cur.phi=phi;cur.dist=dist;}
   document.dispatchEvent(new CustomEvent('bridge-step',{detail:{step:step}}));
 }
 window.__bridgeStep=setStep;
@@ -227,16 +230,32 @@ function eyePos(){return[target[0]+cur.dist*Math.sin(cur.phi)*Math.sin(cur.theta
   target[1]+cur.dist*Math.cos(cur.phi),
   target[2]+cur.dist*Math.sin(cur.phi)*Math.cos(cur.theta)];}
 var mvp=null;
-function resize(){
+/* 关键修复：章课件里本模块初始化时所在 .screen 是 display:none，
+   clientWidth=0，旧版 resize 直接 return，画布停在默认 300x150，
+   显示时被 CSS 拉满舞台——模型发糊、尺寸标注被放大近 3 倍且裁切，
+   改字号/相机距离都无效。必须在舞台真正可见（尺寸非零）时重设画布，
+   并在每帧自检 backing 尺寸与 CSS 尺寸是否一致。 */
+var sized=false;
+function resize(keepDist){
   var dpr=Math.min(window.devicePixelRatio||1,3);
   var w=glCanvas.clientWidth,h=glCanvas.clientHeight;
-  if(!w||!h)return;
-  glCanvas.width=Math.round(w*dpr);glCanvas.height=Math.round(h*dpr);
-  dimCanvas.width=glCanvas.width;dimCanvas.height=glCanvas.height;
-  gl.viewport(0,0,glCanvas.width,glCanvas.height);
-  if(!interacted){dist=fitDist();cur.dist=dist;}
+  if(!w||!h)return false;
+  var bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+  if(glCanvas.width!==bw||glCanvas.height!==bh){
+    glCanvas.width=bw;glCanvas.height=bh;
+    dimCanvas.width=bw;dimCanvas.height=bh;
+    gl.viewport(0,0,bw,bh);
+  }
+  if(!sized){sized=true;
+    if(!interacted&&step!==4){dist=fitDist();cur.dist=dist;}}
+  else if(!keepDist&&!interacted&&step!==4){dist=fitDist();cur.dist=dist;}
+  return true;
 }
-window.addEventListener('resize',resize);
+window.addEventListener('resize',function(){resize(false);});
+if(window.ResizeObserver){
+  new ResizeObserver(function(){resize(true);})
+    .observe(wrap.querySelector('.bz-stage'));
+}
 
 /* ---------- 尺寸标注叠加 ---------- */
 var DIMS=[
@@ -255,7 +274,7 @@ function drawDims(){
   if(step!==4||!mvp)return;
   var dpr=Math.min(window.devicePixelRatio||1,3);
   ctx.strokeStyle='#B23A2E';ctx.fillStyle='#B23A2E';ctx.lineWidth=1.6*dpr;
-  ctx.font='700 '+(12*dpr)+'px sans-serif';ctx.textAlign='center';
+  ctx.font='700 '+(13*dpr)+'px sans-serif';ctx.textAlign='center';
   DIMS.forEach(function(d){
     var a=project(d.a),b=project(d.b);if(!a||!b)return;
     ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
@@ -267,11 +286,11 @@ function drawDims(){
     my=Math.max(17*dpr,Math.min(dimCanvas.height-17*dpr,my));
     ctx.fillStyle='rgba(255,253,248,0.92)';
     ctx.beginPath();
-    if(ctx.roundRect)ctx.roundRect(mx-w/2,my-11*dpr,w,22*dpr,11*dpr);
-    else ctx.rect(mx-w/2,my-11*dpr,w,22*dpr);
+    if(ctx.roundRect)ctx.roundRect(mx-w/2,my-12*dpr,w,24*dpr,12*dpr);
+    else ctx.rect(mx-w/2,my-12*dpr,w,24*dpr);
     ctx.fill();
     ctx.strokeStyle='rgba(178,58,46,0.5)';ctx.stroke();
-    ctx.fillStyle='#B23A2E';ctx.fillText(d.t,mx,my+4.5*dpr);
+    ctx.fillStyle='#B23A2E';ctx.fillText(d.t,mx,my+4.8*dpr);
     ctx.strokeStyle='#B23A2E';
   });
 }
@@ -280,6 +299,10 @@ function drawDims(){
 function draw(){
   requestAnimationFrame(draw);
   if(!ready||document.hidden)return;
+  /* 舞台由隐藏变可见时 clientWidth 才非零；backing 不一致就当帧重设 */
+  var dprNow=Math.min(window.devicePixelRatio||1,3);
+  if(glCanvas.clientWidth&&
+     Math.abs(glCanvas.width-glCanvas.clientWidth*dprNow)>2)resize(true);
   if(auto)theta+=0.0009;
   cur.theta+=(theta-cur.theta)*0.14;cur.phi+=(phi-cur.phi)*0.14;
   cur.dist+=(dist-cur.dist)*0.14;
