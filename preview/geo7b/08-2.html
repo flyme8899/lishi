@@ -462,18 +462,17 @@ align-items:center;justify-content:center;background:transparent;border:none;box
 <stop offset="0" stop-color="#546e7a"/><stop offset=".55" stop-color="#37474f"/><stop offset="1" stop-color="#263238"/>
 </linearGradient>
 <g id="gaMalCargo">
-<path d="M-34 7 Q-48 10 -58 15 Q-44 15 -32 13Z" fill="#ffffff" opacity=".55"/>
-<path d="M-30 -2 L18 -2 Q30 0 34 6 Q30 12 16 13 L-24 13 Q-31 8 -30 -2Z" fill="url(#gaMalHull)" stroke="#1c262b" stroke-width="1.2"/>
-<path d="M-30 8 L31 8" stroke="#c62828" stroke-width="2.4"/>
+<!-- 俯视船型：船头朝 +x、左右对称，rotate=auto 时任何航向船头顺航向不倒置 -->
+<path d="M-30 -4 Q-48 -9 -60 -13 M-30 4 Q-48 9 -60 13" stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>
+<path d="M36 0 L16 -10 L-26 -10 Q-32 -10 -32 -4 L-32 4 Q-32 10 -26 10 L16 10Z" fill="url(#gaMalHull)" stroke="#1c262b" stroke-width="1.2"/>
+<path d="M36 0 L16 -10 L16 10Z" fill="#455a64"/>
 <g stroke="rgba(0,0,0,.28)" stroke-width=".7">
-<rect x="-14" y="-11" width="11" height="8" fill="#d64541"/><rect x="-2" y="-11" width="11" height="8" fill="#e8a13a"/><rect x="10" y="-11" width="11" height="8" fill="#2f6fb2"/>
-<rect x="-14" y="-19" width="11" height="8" fill="#0d8a68"/><rect x="-2" y="-19" width="11" height="8" fill="#7a5fb0"/><rect x="10" y="-19" width="11" height="8" fill="#d64541"/>
-<rect x="-8" y="-27" width="11" height="8" fill="#e8a13a"/><rect x="4" y="-27" width="11" height="8" fill="#0d8a68"/>
+<rect x="-12" y="-8" width="12" height="7" fill="#d64541"/><rect x="1" y="-8" width="12" height="7" fill="#e8a13a"/>
+<rect x="-12" y="1" width="12" height="7" fill="#0d8a68"/><rect x="1" y="1" width="12" height="7" fill="#2f6fb2"/>
 </g>
-<rect x="-29" y="-24" width="12" height="22" rx="2" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
-<rect x="-27" y="-21" width="8" height="4" fill="#173a3a"/><rect x="-27" y="-15" width="8" height="3" fill="#546e7a"/>
-<rect x="-28" y="-31" width="7" height="8" rx="1.5" fill="#c62828"/>
-<path d="M24 -2 L24 -14 M24 -14 L30 -8" stroke="#37474f" stroke-width="1.6" fill="none"/>
+<rect x="-30" y="-7" width="13" height="14" rx="2" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+<rect x="-20" y="-5" width="3" height="10" fill="#173a3a"/>
+<circle cx="-26" cy="0" r="2.6" fill="#c62828"/>
 </g>
 </defs>
 <g><use href="#gaMalCargo"><animateMotion dur="22.5s" repeatCount="indefinite" rotate="auto" path="M60 115 L120 119 L192 142 L248 165 L304 196 L356 231 L400 258 L440 281 L474 297 L504 294 L536 262 L592 200 L660 123 L736 60"/></use></g>
