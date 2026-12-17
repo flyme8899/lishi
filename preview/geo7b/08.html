@@ -330,6 +330,20 @@ header.nav .brand h1{overflow:hidden;text-overflow:ellipsis}
 font-size:13.5px;line-height:1.65;background:#FFFDF8;border-top:1px solid var(--line)}
 figure figcaption{margin-top:10px}
 @media (max-width:768px){header.nav .brand{max-width:100%}}
+/* ===== 2026-12-17 复查第二轮 =====
+   3 实拍/封面图白边：导入图框不再固定 3/2 把图注算进框高（contain 会留
+     两侧白带），改为图按 3/2 自然高、图注排在图下，整框垂直居中；
+     band 横图框贴合图片本身，不再整行白框居中一小图。
+   4 标题单字折行：标题均衡折行，图注 pretty 折行。 */
+.hero .right{aspect-ratio:auto;align-self:center}
+.hero .right img{flex:none;height:auto;aspect-ratio:3/2;object-fit:cover}
+figure.band{align-items:center}
+figure.band .frame{flex:1 1 auto;min-height:0;width:fit-content;max-width:100%;
+margin-inline:auto;background:transparent;border:none;box-shadow:none}
+figure.band .frame img{height:100%;width:auto;max-width:100%;object-fit:contain;
+border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero h2,.bar h2,.card h3,.node b,.think b,.remember b{text-wrap:balance}
+figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -352,7 +366,7 @@ figure figcaption{margin-top:10px}
           <div class="nums"><div class="num"><b>4 个</b><span>国家与地区</span></div><div class="num"><b>37.8 万</b><span>日本面积（km²）</span></div><div class="num"><b>1 707 万</b><span>俄罗斯面积（km²）</span></div></div>
           <div class="goal"><b>本章要点</b><ul><li>能说明日本加工贸易型经济的形成条件与工业布局</li><li>能比较中南半岛与马来群岛的地形气候差异</li><li>能解释印度季风与农业、服务外包的关系</li><li>能说明俄罗斯资源、气候与人口分布的关系</li></ul></div>
         </div>
-        <div class="right"><img src="assets/hero8.jpg" alt="从日本到俄罗斯：东亚与北亚的自然与人文差异"><div class="cap">从日本到俄罗斯：东亚与北亚的自然与人文差异</div></div>
+        <div class="right"><img src="assets/hero8.jpg" alt="读图：从日本群岛向北，岛弧、海岸与大陆内部依次展开。"><div class="cap">读图：从日本群岛向北，岛弧、海岸与大陆内部依次展开。</div></div>
       </div>
     </section><section class="page on"><div class="bar"><span class="mark"></span><h2>日本（一）：岛国、多山、多火山地震</h2><span class="tag">东亚岛国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置与组成</h3><p>北海道、本州、四国、九州四大岛及众多小岛，国土约 37.8 万 km²，东临太平洋、西临日本海。</p></div><div class="card"><h3>地形</h3><p>约 3/4 为山地丘陵，平原狭小且集中于沿海；富士山 3 776 m 为最高峰。</p></div><div class="card"><h3>板块与灾害</h3><p>位于亚欧板块与太平洋板块交界、环太平洋火山地震带，多火山地震与海啸。</p></div><div class="card"><h3>气候与海岸</h3><p>北部温带季风、南部亚热带季风，海洋性强、年较差小、夏秋多台风；海岸线曲折多良港。</p></div></div><div class="note"><b>岛国的两面：</b>资源贫乏、市场狭小是短板；港湾优良、海运便利是长板——短板与长板共同决定经济模式。</div><div class="qlist"><div class="q"><button>日本海沟为什么深达 8 000 m 以上？</button><div class="a">太平洋板块俯冲插入亚欧板块之下，海底下被拖拽下沉，形成深海沟，并伴生岛弧与火山。</div></div></div></div><figure><div class="frame"><img src="assets/map_plates.png" alt="板块运动与火山地震带：日本正处俯冲边界，海沟、岛弧、火山成串分布。"></div><figcaption>板块运动与火山地震带：日本正处俯冲边界，海沟、岛弧、火山成串分布。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>日本（二）：进口原料、出口产品的加工贸易</h2><span class="tag">加工贸易型经济</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>经济模式</h3><p>资源贫乏、市场狭小 → 进口原料与能源，出口工业制成品，形成“加工贸易型”经济。</p></div><div class="card"><h3>工业带</h3><p>集中分布于太平洋沿岸与濑户内海沿岸：京滨、名古屋、阪神、北九州四大工业区。</p></div><div class="card"><h3>产业升级</h3><p>由钢铁、造船、汽车、电子，向精密机械、新材料、半导体设备等高附加值环节延伸。</p></div><div class="card"><h3>农业与人口</h3><p>农业以水稻、蔬菜、渔业为主，北海道渔场世界著名；人口老龄化严重，劳动力不足。</p></div></div><div class="note"><b>布局逻辑：</b>临海 → 海运成本低 → 原料进、产品出；沿海平原集中、城市密集，市场与劳动力同在。</div><div class="qlist"><div class="q"><button>日本工业为什么集中在太平洋沿岸？</button><div class="a">港湾优良、海运便利，便于进口原料与出口产品；沿海平原集中、城市密集，市场与劳动力充足。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>工业区</th><th>位置</th><th>主要部门</th></tr><tr><td>京滨工业区</td><td>东京—横滨</td><td>钢铁、机械、印刷</td></tr><tr><td>名古屋工业区</td><td>伊势湾沿岸</td><td>汽车、陶瓷</td></tr><tr><td>阪神工业区</td><td>大阪—神户</td><td>钢铁、化工、造船</td></tr><tr><td>北九州工业区</td><td>九州北部</td><td>钢铁、化工</td></tr></table><div class="mnemonic" style="margin-top:0">四大工业区都<b>贴着海</b>：原料靠船进，产品靠船出。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>东南亚（一）：两洲两洋的“十字路口”</h2><span class="tag">海上生命线</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置</h3><p>亚洲东南部，处在亚洲与大洋洲、太平洋与印度洋之间的“十字路口”。</p></div><div class="card"><h3>组成</h3><p>中南半岛（山河相间、纵列分布）+ 马来群岛（世界最大群岛，多火山）。</p></div><div class="card"><h3>马六甲海峡</h3><p>位于马来半岛与苏门答腊岛之间，是太平洋与印度洋之间最短、最繁忙的航道。</p></div><div class="card"><h3>气候</h3><p>中南半岛热带季风（旱雨两季），马来群岛热带雨林（全年高温多雨）。</p></div></div><div class="note"><b>为什么重要：</b>东亚进口石油的船只大多经马六甲海峡，一旦受阻，能源与贸易成本立刻上升，故称“海上生命线”。</div><div class="qlist"><div class="q"><button>中南半岛的城市为什么多分布在河流沿岸与河口三角洲？</button><div class="a">地势平坦、土壤肥沃、水源充足、水运便利；但需防范洪涝与海水倒灌。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>比较项</th><th>中南半岛</th><th>马来群岛</th></tr><tr><td>地形</td><td>山河相间、纵列分布</td><td>岛屿众多、多火山</td></tr><tr><td>气候</td><td>热带季风，旱雨两季</td><td>热带雨林，全年多雨</td></tr><tr><td>农业</td><td>水稻、橡胶、油棕</td><td>橡胶、油棕、椰子、蕉麻</td></tr><tr><td>人口</td><td>集中于河谷与三角洲</td><td>集中于沿海平原</td></tr></table><div class="mnemonic" style="margin-top:0">同为热带，<b>地形差异带出农业与人口差异</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>十字路口示意：两条航线怎样在马六甲交汇</h2><span class="tag">示意图 · 点编号互动</span></div><div class="hotwrap"><div class="diagram"><div class="dwrap"><svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="540" fill="#E6F0F4"/><image href="assets/base_d_d08.jpg" width="900" height="540" preserveAspectRatio="none"/><style>text{paint-order:stroke;stroke:rgba(255,255,255,.82);stroke-width:3px}path[fill="#F1EBD9"]{opacity:.12}</style>
 <!-- 中南半岛 -->

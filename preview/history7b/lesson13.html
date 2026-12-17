@@ -48,8 +48,9 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .card.wide{grid-column:1/-1;flex-direction:row}
-.card.wide .thumb-fig{flex:0 0 44%}
-.card.wide .thumb{flex:1;display:flex}
+.card.wide .thumb-fig{flex:0 0 44%;align-self:flex-start}
+.card.wide .thumb{flex:none}
+.card.wide .lessons{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .card.wide .body{min-width:0}
 .nowrap{white-space:nowrap}
 .thumb-fig{margin:0;display:flex;flex-direction:column;flex:none}
@@ -60,13 +61,14 @@ border-bottom:1px solid var(--line)}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
-.card.wide .thumb img{height:100%;aspect-ratio:auto}
+/* 宽卡封面保持 3:2 全幅取景，不拉满卡高做竖裁（竖裁只剩局部、主体不可辨） */
+.card.wide .thumb img{height:auto;aspect-ratio:3/2;object-position:50% 42%}
 .lesson-photo{max-width:960px;margin:22px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
 .lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
 .lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
 padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
 .lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
-.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover;object-position:50% 42%}
 .cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
 .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
 .badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
@@ -93,7 +95,10 @@ background:linear-gradient(135deg,rgba(178,58,46,.10),rgba(107,98,87,.14))}
 .card.soon .badge{background:#8A7E6B}
 .btn.soon{background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}
 footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
-display:flex;flex-wrap:wrap;gap:8px 18px}
+line-height:1.9;text-wrap:pretty}
+footer .fline{display:block;text-wrap:balance}
+/* 标题/图注均衡折行，避免末行单字孤行 */
+h1,h2,h3,.cover-cap b,.lesson-photo figcaption b,.nav .ttl b,.step b,.row b{text-wrap:balance}
 /* ===== 课件壳 ===== */
 .deck{max-width:1240px;margin:0 auto;padding:18px 22px 30px}
 .nav{height:78px;display:flex;align-items:center;gap:14px;padding:0 26px;background:var(--card);
@@ -210,7 +215,8 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb-fig{flex:none}.card.wide .thumb{flex:none}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb-fig{flex:none;align-self:stretch}.card.wide .thumb{flex:none}
+.card.wide .lessons{grid-template-columns:1fr}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
