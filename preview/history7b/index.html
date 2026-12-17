@@ -157,7 +157,9 @@ border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size
 .stage svg{width:100%;height:auto;display:block}
 .stage .hot{cursor:pointer}
 .stage [data-step]{transition:opacity .3s}
-.stage [data-step].dim{opacity:.22}
+.stage [data-step].dim{opacity:.16}
+.stage .banner{opacity:0;pointer-events:none;transition:opacity .3s}
+.stage.has-step [data-step]:not(.dim) .banner{opacity:1}
 .paused *{animation-play-state:paused!important}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 16px;border-top:1px solid var(--line)}
 .controls button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
