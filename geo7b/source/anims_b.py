@@ -323,102 +323,94 @@ _west_html = _fig(
 
 # ============================================================ 4 西亚石油路线
 _oil_css = """
-.CLS .gb-or-route{stroke-dasharray:14 11;animation:gb-or-flow 1.6s linear infinite}
-@keyframes gb-or-flow{to{stroke-dashoffset:-50}}
+.CLS .gb-or-route{fill:none;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:13 9;animation:gb-or-flow 1.5s linear infinite;paint-order:stroke}
+@keyframes gb-or-flow{to{stroke-dashoffset:-44}}
 .CLS .gb-or-node{animation:gb-or-pulse 2.4s ease-in-out infinite alternate}
-@keyframes gb-or-pulse{from{opacity:.5}to{opacity:1}}
-.CLS .gb-or-ship{opacity:0}@supports (offset-path:path("M0 0")){.CLS .gb-or-ship{opacity:1;offset-rotate:auto;animation:gb-or-sail 8s linear infinite}.CLS .gb-or-ship1{offset-path:path("M252,214 C292,244 318,262 344,278 C430,316 520,352 592,362 C652,354 700,292 720,224 C726,206 728,194 728,182")}.CLS .gb-or-ship2{offset-path:path("M252,214 C292,244 318,262 330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146 96,140 C74,128 62,104 58,78");animation-delay:-2.6s}.CLS .gb-or-ship3{offset-path:path("M252,214 C292,244 318,262 338,286 C330,356 282,440 196,466 C118,486 58,424 56,336 C54,256 50,170 62,104");animation-delay:-5.2s}@keyframes gb-or-sail{from{offset-distance:0%}to{offset-distance:100%}}}.CLS .gb-or-star{transform-origin:252px 214px;animation:gb-or-spin 14s linear infinite}
+@keyframes gb-or-pulse{from{opacity:.55}to{opacity:1}}
+.CLS .gb-or-lab{font-weight:700;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3.6px;stroke-linejoin:round}
+.CLS .gb-or-sea{font-weight:700;fill:#FFFFFF;paint-order:stroke;stroke:rgba(10,60,100,.6);stroke-width:3.4px;stroke-linejoin:round}
+.CLS .gb-or-star{transform-origin:406px 147px;animation:gb-or-spin 14s linear infinite}
 @keyframes gb-or-spin{to{transform:rotate(360deg)}}
 """
 _oil_html = _fig(
     "gb-oil-routes", "西亚石油三条海上运输路线示意图", _oil_css,
     """
+<!-- 真实地形底图 base_b_oil_routes.jpg 范围 lon -14..114, lat -38..54 全幅 800x500，
+     x=(lon+14)*6.25, y=(54-lat)*5.435；航线点按真实海峡/运河经纬度落水道，
+     无大陆色块覆盖，路线半透明描边透地形 -->
 <defs>
- <linearGradient id="gb-or-sea" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#DCEEF5"/><stop offset="1" stop-color="#B4D6E8"/>
- </linearGradient>
- <linearGradient id="gb-or-land" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="#F1E4C4"/><stop offset="1" stop-color="#E2CFA3"/>
- </linearGradient>
- <marker id="gb-or-ah1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-  <path d="M0,0 L9,4.5 L0,9 z" fill="#C0392B"/></marker>
- <marker id="gb-or-ah2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-  <path d="M0,0 L9,4.5 L0,9 z" fill="#2F6FB2"/></marker>
- <marker id="gb-or-ah3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
-  <path d="M0,0 L9,4.5 L0,9 z" fill="#2E8B5E"/></marker>
+ <marker id="gb-or-ah1" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C0392B"/></marker>
+ <marker id="gb-or-ah2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2F6FB2"/></marker>
+ <marker id="gb-or-ah3" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1E7A4C"/></marker>
+ <g id="gbOrTanker">
+  <path d="M-26 5 Q-38 8 -46 12 Q-34 12 -24 10Z" fill="#FFFFFF" opacity=".6"/>
+  <path d="M-24 -1 L16 -1 Q26 1 29 5 Q25 10 13 11 L-19 11 Q-25 6 -24 -1Z" fill="#37474F" stroke="#1C262B" stroke-width="1.1"/>
+  <path d="M-24 7 L27 7" stroke="#C62828" stroke-width="2.2"/>
+  <rect x="-12" y="-6" width="30" height="5" rx="2.5" fill="#8D6E63" stroke="rgba(0,0,0,.3)" stroke-width=".7"/>
+  <path d="M-6 -6 L-6 -1 M3 -6 L3 -1 M12 -6 L12 -1" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
+  <rect x="-23" y="-17" width="10" height="16" rx="1.6" fill="#ECEFF1" stroke="#90A4AE"/>
+  <rect x="-21" y="-14" width="6" height="3.4" fill="#173A3A"/>
+  <rect x="-22" y="-22" width="6" height="6" rx="1.2" fill="#C62828"/>
+ </g>
 </defs>
-<rect width="800" height="500" fill="url(#gb-or-sea)"/><image href="assets/base_b_oil_routes.jpg" width="800" height="500" preserveAspectRatio="none"/>
-<text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">西亚石油：三条海上运输路线</text>
-<!-- 陆地（示意） -->
-<g fill="url(#gb-or-land)" stroke="#B9A678" stroke-width="1.8">
- <path d="M196,96 C250,66 340,58 430,72 C540,88 650,80 730,116 C762,140 756,176
-  716,192 C660,212 590,196 540,214 C480,236 420,224 372,200 C320,176 280,196
-  240,182 C200,168 172,128 196,96 Z"/>
- <path d="M196,168 C236,152 286,160 302,190 C314,214 296,244 262,252 C226,260
-  192,240 184,208 C180,190 184,176 196,168 Z"/>
- <path d="M104,196 C150,180 198,196 208,238 C216,286 200,360 172,420 C156,448
-  128,446 114,414 C96,368 88,286 92,240 C94,218 96,204 104,196 Z"/>
- <path d="M560,252 C596,240 628,262 626,296 C624,326 600,348 574,340 C548,332
-  538,282 560,252 Z"/>
- <ellipse cx="712" cy="352" rx="42" ry="26"/>
+<image href="assets/base_b_oil_routes.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="238" y="8" width="324" height="36" rx="10" fill="#FFFFFF" opacity=".88"/>
+<text x="400" y="32" text-anchor="middle" font-size="20" font-weight="800" fill="#23405A">西亚石油：三条海上运输路线</text>
+<g font-size="14" fill="#4A3B22">
+ <text class="gb-or-lab" x="556" y="92">亚洲</text><text class="gb-or-lab" x="352" y="176">阿拉伯半岛</text>
+ <text class="gb-or-lab" x="206" y="272">非洲</text><text class="gb-or-lab" x="712" y="206">东南亚</text>
+ <text class="gb-or-lab" x="128" y="92">欧洲</text>
 </g>
-<g font-size="13.5" fill="#6B5A34">
- <text x="470" y="128">亚洲</text><text x="226" y="212">阿拉伯半岛</text>
- <text x="128" y="316">非洲</text><text x="576" y="300">东南亚</text>
- <text x="688" y="357">大洋洲</text>
+<g font-size="15">
+ <text class="gb-or-sea" x="556" y="392">印度洋</text>
+ <text class="gb-or-sea" x="66" y="330">大西洋</text>
+ <text class="gb-or-sea" x="196" y="104" font-size="13">地中海</text>
+ <text class="gb-or-sea" x="470" y="196" font-size="12.5">阿拉伯海</text>
 </g>
-<g font-size="13.5" fill="#2F5D7C">
- <text x="392" y="332">印度洋</text><text x="726" y="262">太平洋</text>
- <text x="26" y="300">大西洋</text><text x="118" y="168">地中海</text>
-</g>
-<!-- 三条路线：均先经霍尔木兹海峡进入阿拉伯海 -->
-<path data-part="east" class="gb-or-route" d="M252,214 C292,244 318,262 344,278 C430,316 520,352
- 592,362 C652,354 700,292 720,224 C726,206 728,194 728,182" fill="none" stroke="#C0392B" stroke-width="5"
- stroke-linecap="round" marker-end="url(#gb-or-ah1)"/>
-<path data-part="suez" class="gb-or-route" style="animation-delay:.35s" d="M252,214 C292,244 318,262
- 330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146
- 96,140 C74,128 62,104 58,78" fill="none" stroke="#2F6FB2" stroke-width="5"
- stroke-linecap="round" marker-end="url(#gb-or-ah2)"/>
-<path data-part="cape" class="gb-or-route" style="animation-delay:.7s" d="M252,214 C292,244 318,262
- 338,286 C330,356 282,440 196,466 C118,486 58,424 56,336 C54,256 50,170 62,104"
- fill="none" stroke="#2E8B5E" stroke-width="5" stroke-linecap="round"
- marker-end="url(#gb-or-ah3)"/>
+<!-- 1 东线：波斯湾→霍尔木兹→阿拉伯海→斯里兰卡以南→孟加拉湾→马六甲→新加坡→南海→东亚 -->
+<path data-part="east" class="gb-or-route" stroke="#C0392B" marker-end="url(#gb-or-ah1)"
+ d="M406 147 L441 149 L463 174 L494 212 L545 242 L591 264 L650 255 L681 261 L713 274 L737 286 L763 261 L788 228"/>
+<!-- 2 苏伊士线：霍尔木兹→亚丁湾→曼德海峡→红海→苏伊士运河→地中海→直布罗陀→西欧/北美 -->
+<path data-part="suez" class="gb-or-route" stroke="#2F6FB2" style="animation-delay:.35s" marker-end="url(#gb-or-ah2)"
+ d="M406 147 L441 149 L463 174 L450 205 L400 232 L358 225 L338 196 L306 163 L291 131 L275 120 L213 103 L120 100 L53 98 L34 72"/>
+<!-- 3 好望角线：霍尔木兹→印度洋→莫桑比克海峡以东→好望角以南→大西洋北上→西欧/北美 -->
+<path data-part="cape" class="gb-or-route" stroke="#1E7A4C" style="animation-delay:.7s" marker-end="url(#gb-or-ah3)"
+ d="M406 147 L441 149 L470 190 L494 240 L470 310 L420 380 L320 452 L206 488 L140 440 L96 360 L70 260 L44 160 L30 84"/>
+<!-- 油轮沿三条航线航行 -->
+<g><use href="#gbOrTanker"><animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L463 174 L494 212 L545 242 L591 264 L650 255 L681 261 L713 274 L737 286 L763 261 L788 228"/></use></g>
+<g><use href="#gbOrTanker"><animateMotion dur="16s" begin="-5.3s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L463 174 L450 205 L400 232 L358 225 L338 196 L306 163 L291 131 L275 120 L213 103 L120 100 L53 98 L34 72"/></use></g>
+<g><use href="#gbOrTanker"><animateMotion dur="18s" begin="-10.6s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L470 190 L494 240 L470 310 L420 380 L320 452 L206 488 L140 440 L96 360 L70 260 L44 160 L30 84"/></use></g>
 <!-- 波斯湾油源 -->
-<g class="gb-or-star" data-part="source"><path d="M252,196 L257,209 L270,214 L257,219 L252,232
- L247,219 L234,214 L247,209 Z" fill="#F6C453" stroke="#D98A1E" stroke-width="1.6"/></g>
-<text data-part="source" x="252" y="188" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A5A10">波斯湾沿岸</text>
-<text data-part="source" x="252" y="172" text-anchor="middle" font-size="12.5" fill="#8A5A10">“世界石油宝库”</text>
-<!-- 关键节点 -->
+<g class="gb-or-star" data-part="source"><path d="M406 129 L411 142 L424 147 L411 152 L406 165 L401 152 L388 147 L401 142 Z" fill="#F6C453" stroke="#D98A1E" stroke-width="1.6"/></g>
+<text data-part="source" class="gb-or-lab" x="406" y="120" text-anchor="middle" font-size="14.5" fill="#8A5A10">波斯湾沿岸</text>
+<text data-part="source" class="gb-or-lab" x="406" y="104" text-anchor="middle" font-size="12.5" fill="#8A5A10">“世界石油宝库”</text>
 <g class="gb-or-node" fill="#FFFFFF" stroke-width="2.4">
- <circle data-part="hormuz" cx="308" cy="250" r="5" stroke="#8A5A10"/>
- <circle data-part="east" cx="592" cy="362" r="5" stroke="#C0392B"/>
- <circle data-part="suez" cx="182" cy="192" r="5" stroke="#2F6FB2"/>
- <circle data-part="suez" cx="96" cy="140" r="5" stroke="#2F6FB2"/>
- <circle data-part="cape" cx="196" cy="466" r="5" stroke="#2E8B5E"/>
+ <circle data-part="hormuz" cx="441" cy="149" r="5" stroke="#8A5A10"/>
+ <circle data-part="east" cx="713" cy="274" r="5" stroke="#C0392B"/>
+ <circle data-part="suez" cx="291" cy="131" r="5" stroke="#2F6FB2"/>
+ <circle data-part="suez" cx="53" cy="98" r="5" stroke="#2F6FB2"/>
+ <circle data-part="cape" cx="206" cy="488" r="5" stroke="#1E7A4C"/>
 </g>
-<g font-size="13" fill="#3A3A3A">
- <text data-part="hormuz" x="318" y="244">霍尔木兹海峡</text>
- <text data-part="east" x="552" y="388">马六甲海峡</text>
- <text data-part="suez" x="192" y="186">苏伊士运河</text>
- <text data-part="suez" x="104" y="132">直布罗陀海峡</text>
- <text data-part="cape" x="206" y="462">好望角</text>
- <text x="214" y="300">红海</text>
+<g font-size="13" fill="#26333D">
+ <text data-part="hormuz" class="gb-or-lab" x="448" y="140">霍尔木兹海峡</text>
+ <text data-part="east" class="gb-or-lab" x="668" y="300">马六甲海峡</text>
+ <text data-part="suez" class="gb-or-lab" x="298" y="124">苏伊士运河</text>
+ <text data-part="suez" class="gb-or-lab" x="62" y="90">直布罗陀海峡</text>
+ <text data-part="cape" class="gb-or-lab" x="216" y="484">好望角</text>
+ <text class="gb-or-lab" x="322" y="190">红海</text>
 </g>
-<g font-size="15" font-weight="700">
- <text data-part="east" x="782" y="168" text-anchor="end" fill="#C0392B">东亚（中国、日本等）</text>
- <text x="30" y="66" fill="#2F5D7C">西欧、北美</text>
-</g>
+<text data-part="east" class="gb-or-lab" x="792" y="216" text-anchor="end" font-size="15" fill="#C0392B">东亚</text>
+<text class="gb-or-lab" x="24" y="58" font-size="15" fill="#2F5D7C">西欧、北美</text>
 <g font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">
- <circle cx="466" cy="330" r="12" fill="#C0392B"/><text x="466" y="335">1</text>
- <circle cx="238" cy="284" r="12" fill="#2F6FB2"/><text x="238" y="289">2</text>
- <circle cx="86" cy="398" r="12" fill="#2E8B5E"/><text x="86" y="403">3</text>
+ <circle cx="620" cy="252" r="12" fill="#C0392B"/><text x="620" y="257">1</text>
+ <circle cx="250" cy="112" r="12" fill="#2F6FB2"/><text x="250" y="117">2</text>
+ <circle cx="96" cy="360" r="12" fill="#1E7A4C"/><text x="96" y="365">3</text>
 </g>
-<g><circle class="gb-or-ship gb-or-ship1" r="7" fill="#FFFFFF" stroke="#C0392B" stroke-width="3"/><circle class="gb-or-ship gb-or-ship2" r="7" fill="#FFFFFF" stroke="#2F6FB2" stroke-width="3"/><circle class="gb-or-ship gb-or-ship3" r="7" fill="#FFFFFF" stroke="#2E8B5E" stroke-width="3"/></g>
-<!-- 图例 -->
- <rect x="-14" y="-24" width="386" height="100" rx="10" fill="#FFFFFF" opacity=".94" stroke="#C9D4DC"/>
+<g transform="translate(470,428)">
+ <rect x="-14" y="-24" width="330" height="76" rx="10" fill="#FFFFFF" opacity=".92" stroke="#C9D4DC"/>
  <text x="0" y="0" font-size="13" fill="#C0392B">1 波斯湾→霍尔木兹→印度洋→马六甲→东亚</text>
- <text x="0" y="26" font-size="13" fill="#2F6FB2">2 波斯湾→霍尔木兹→红海→苏伊士→地中海→西欧、北美</text>
- <text x="0" y="52" font-size="13" fill="#2E8B5E">3 波斯湾→霍尔木兹→印度洋→好望角→西欧、北美</text>
+ <text x="0" y="24" font-size="13" fill="#2F6FB2">2 波斯湾→红海→苏伊士→地中海→西欧、北美</text>
+ <text x="0" y="48" font-size="13" fill="#1E7A4C">3 波斯湾→印度洋→好望角→西欧、北美</text>
 </g>
 """,
 )

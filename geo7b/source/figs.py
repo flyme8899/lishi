@@ -229,8 +229,8 @@ D10 = svg('''
 <text x="230" y="248" text-anchor="middle" font-size="13.5" fill="#3F5145" ''' + FONT + '''>西部灌溉</text>
 <text x="230" y="266" text-anchor="middle" font-size="13.5" fill="#3F5145" ''' + FONT + '''>农业区</text>
 <line x1="200" y1="392" x2="650" y2="392" stroke="#B9AF97" stroke-width="1.6"/>
-<text x="200" y="416" font-size="13.5" fill="#6C6558" ''' + FONT + '''>大西洋 ←</text>
-<text x="650" y="416" text-anchor="end" font-size="13.5" fill="#6C6558" ''' + FONT + '''>→ 太平洋</text>
+<text x="200" y="416" font-size="13.5" fill="#6C6558" ''' + FONT + '''>← 太平洋</text>
+<text x="650" y="416" text-anchor="end" font-size="13.5" fill="#6C6558" ''' + FONT + '''>大西洋 →</text>
 <text x="426" y="452" text-anchor="middle" font-size="14" fill="#3E382E" ''' + FONT + '''>专业化地带 = 自然条件 × 市场距离 × 交通与科技</text>
 <g transform="translate(676,120)">
   <rect x="-14" y="-26" width="216" height="248" rx="12" fill="#FFFFFF" opacity=".9" stroke="#D8D2C2"/>

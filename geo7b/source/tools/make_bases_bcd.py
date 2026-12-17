@@ -13,7 +13,7 @@ EXT = {
  "b_africa_climate": ((-20,52,-37,38),6),
  "b_rift": ((27,52,-13,17),7),
  "b_europe_westerlies": ((-13,33,34,63),6),
- "b_oil_routes": ((24,82,6,44),6),
+ "b_oil_routes": ((-14,114,-38,54),5),
  "b_russia_rail": ((26,182,39,73),5),
  # C
  "c_usa_profile": ((-127,-65,23,51),6),
