@@ -313,8 +313,8 @@ go(0);setTimeout(updArrows,400);
 def topbar(cur, up="../"):
     return (f'<header class="topbar"><a class="brand" href="{up}"><i></i>初中三年</a>'
             f'<nav class="crumb" aria-label="面包屑"><a href="{up}">门户</a>'
-            f'<span class="sep">›</span><a href="{up}history/">历史</a>'
-            f'<span class="sep">›</span><span class="cur">{cur}</span></nav></header>')
+            f'<span class="sep">/</span><a href="{up}history/">历史</a>'
+            f'<span class="sep">/</span><span class="cur">{cur}</span></nav></header>')
 
 def page(title, body, cur="七年级下册", up="../", deck=False):
     return f"""<!DOCTYPE html>

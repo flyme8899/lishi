@@ -186,7 +186,7 @@ def index_page():
 <p class="desc">新中国成立至新时代</p>
 <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
 </div></main>
-<footer><span class="fline">初中三年 · <span class="nowrap">历史七下（验收版）</span></span>
+<footer><span class="fline">初中三年 · <span class="nowrap">历史七下</span></span>
 <span class="fline">封面与单课配图为<span class="nowrap">授权实拍/公版古画</span>（图下署名，来源见源码 <span class="nowrap">assets/SOURCES.md</span>）；互动地图为<span class="nowrap">真实地形底图</span>（<span class="nowrap">Natural Earth+DEM</span>），<span class="nowrap">政权范围/路线为示意</span>；<span class="nowrap">赵州桥/活字为 3D 示意复原</span></span></footer>'''
     return page("历史七下", body)
 
