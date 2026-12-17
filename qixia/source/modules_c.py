@@ -445,17 +445,22 @@ def _s22():
     g0 += R(56, 116, 230, 42, "rgba(255,253,244,.94)", 11, "#a98a56", 2) + T(171, 145, "舞龙 · 社火闹新春", 20, RED)
     b += G(0, g0 + HOT(0, 620, 124))
     # market card (step1)
-    g1 = R(36, 424, 396, 124, "#fdf3da", 16, TEAL, 2)
+    g1 = R(36, 424, 396, 212, "#fdf3da", 16, TEAL, 2)
     g1 += T(60, 464, "市集年货 · 踩高跷", 21, TEAL, "start")
     g1 += T(60, 498, "赶集置办年货，社火表演", 18, INK, "start", 650)
     g1 += T(60, 528, "儿童放爆竹，村村热闹", 18, INK, "start", 650)
     b += G(1, g1 + HOT(1, 404, 452))
-    # couplets photo (step2)
-    g2 = PHOTO("m22-chunlian", 448, 424, 200, 124, "Aaaatu · CC BY-SA 4.0")
-    g2 += R(448, 424, 200, 40, "rgba(255,253,244,.92)", 11, "#a98a56", 2) + T(548, 452, "贴春联 · 拜年", 19, RED)
+    # couplets photo (step2): 竖幅完整入画，署名在图下不遮挡
+    g2 = R(448, 416, 200, 220, "#fdf3da", 16, "#b98d4f", 2)
+    g2 += T(548, 444, "贴春联 · 拜年", 19, RED)
+    g2 += ('<clipPath id="ph-chunlian"><rect x="490" y="454" width="116" height="140" rx="10"/></clipPath>'
+           '<image href="assets/img/m22-chunlian.jpg" x="490" y="454" width="116" height="140" '
+           'preserveAspectRatio="xMidYMid meet" clip-path="url(#ph-chunlian)"/>'
+           '<rect x="490" y="454" width="116" height="140" rx="10" fill="none" stroke="#a98a56" stroke-width="2"/>')
+    g2 += T(548, 618, "Aaaatu · CC BY-SA 4.0", 17, "#6b5433", "middle", 600)
     b += G(2, g2 + HOT(2, 620, 452))
     # festival wheel right (step3)
-    wheel = R(664, 96, 260, 452, "#fdf3da", 18, "#b98d4f", 2) + T(794, 140, "节日年轮", 25, INK)
+    wheel = R(664, 96, 260, 540, "#fdf3da", 18, "#b98d4f", 2) + T(794, 140, "节日年轮", 25, INK)
     cx, cy, rr = 794, 318, 104
     segs = [("春节", "正月初一", RED, -90), ("清明", "扫墓踏青", TEAL, 0), ("端午", "龙舟粽子", BLUE, 90), ("中秋", "赏月团圆", "#8a5aa0", 180)]
     import math
@@ -469,12 +474,12 @@ def _s22():
     wheel += CIRC(cx, cy, 34, "#fff8e6", GOLD, 3) + T(cx, cy + 7, "岁时", 20, INK)
     wheel += (f'<g style="animation:m22kspin 24s linear infinite;transform-box:fill-box;transform-origin:center">'
               + CIRC(cx, cy - rr - 14, 9, GOLD, "#fff", 2) + '</g>')
-    wheel += T(794, 486, "祭祖 · 祈福 · 驱疫 · 庆丰收", 18, "#6b5433", "middle", 600)
-    wheel += T(794, 520, "傣族泼水节 · 火把节等", 17, "#6b5433", "middle", 600)
+    wheel += T(794, 560, "祭祖 · 祈福 · 驱疫 · 庆丰收", 18, "#6b5433", "middle", 600)
+    wheel += T(794, 594, "傣族泼水节 · 火把节等", 17, "#6b5433", "middle", 600)
     b += G(3, wheel + HOT(3, 884, 140))
-    g4 = T(342, 574, "几百年前的年味，今天仍在延续", 19, INK)
-    b += G(4, g4 + HOT(4, 620, 560))
-    return _svg(22, b)
+    g4 = T(342, 672, "几百年前的年味，今天仍在延续", 19, INK)
+    b += G(4, g4 + HOT(4, 620, 658))
+    return _svg(22, b, 700)
 
 
 # ---------- 23 史料互证：实物照片卡片 ----------
