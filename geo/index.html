@@ -172,6 +172,12 @@ h1.hero-title small{display:block;font-family:var(--sans);font-size:16px;font-we
 .btn-soon{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;
   padding:11px 22px;font-size:14.5px;font-weight:700;background:transparent;color:var(--muted);
   border:1.5px dashed #B9AB93;cursor:default}
+.card-soon.live{border:1.5px solid var(--accent);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.card-soon.live:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,45,20,.16)}
+.card-soon.live .glyph2{color:rgba(46,125,91,.35)}
+.card-soon.live .ch-badge{background:var(--accent)}
+.card-soon.live .btn-soon{border:0;background:var(--accent);color:#fff;cursor:pointer}
+
 
 /* ============ 册页（五章目录） ============ */
 .home{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 0 8px}
@@ -378,7 +384,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     <div class="section-head"><h2>五章 · 十五节</h2><p>点课时直接进入课件；每章另有一份章总结。</p></div>
     <div class="ch-grid" id="chCards"></div>
 
-    <div class="section-head" id="grades"><h2>选择册次</h2><p>七上已上线；七下、八上、八下的位置已经留好，暂不放入内容。</p></div>
+    <div class="section-head" id="grades"><h2>选择册次</h2><p>七上、七下已上线；八上、八下的位置已经留好，暂不放入内容。</p></div>
     <div class="grade-grid">
       <a class="gcard" href="#/qishang">
         <div class="cover"><span class="gi">七上</span><span class="tag">5 章 · 15 节</span></div>
@@ -398,13 +404,13 @@ iframe{width:100%;height:100%;border:0;display:block}
       </a>
     </div>
     <div class="grid-reserve" aria-label="预留册次">
-      <a class="card-soon" href="#/portal/grades" aria-disabled="true">
+      <a class="card-soon live" href="../geo7b/" aria-label="进入七年级下册地理课件">
         <div class="thumb-soon"><span class="glyph2" aria-hidden="true">邻</span>
-          <span class="ch-badge">七年级下册</span></div>
+          <span class="ch-badge">七年级下册 · 已上线</span></div>
         <div class="ch-body"><h3>七下 · 我们邻近的地区和国家</h3>
-          <p class="ch-sub">章与节的位置已经留出，内容暂空置。</p>
-          <div class="ch-chips"><span class="ch-chip">预留位置</span><span class="ch-chip">建设中</span></div>
-          <div class="ch-enter"><span class="btn-soon">敬请期待</span></div></div></a>
+          <p class="ch-sub">亚洲、日本、东南亚、印度、俄罗斯与极地，真实地形沙盘与地图标注。</p>
+          <div class="ch-chips"><span class="ch-chip">5 章整章课件</span><span class="ch-chip">15 节单课时</span></div>
+          <div class="ch-enter"><span class="btn-soon">进入七下课件 →</span></div></div></a>
       <a class="card-soon" href="#/portal/grades" aria-disabled="true">
         <div class="thumb-soon"><span class="glyph2" aria-hidden="true">疆</span>
           <span class="ch-badge">八年级上册</span></div>

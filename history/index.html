@@ -96,6 +96,13 @@ background:linear-gradient(135deg,rgba(178,58,46,.10),rgba(107,98,87,.14))}
 .card.soon .badge{background:#8A7E6B;box-shadow:none}
 .card.soon .chip{color:var(--muted);background:rgba(107,98,87,.08);border-color:rgba(107,98,87,.22)}
 .btn.soon{background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}
+.card.soon.live{border:1.5px solid var(--c);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.card.soon.live:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,45,20,.16)}
+.card.soon.live .thumb-soon .glyph2{color:rgba(185,60,44,.35)}
+.card.soon.live .badge{background:var(--c)}
+.card.soon.live .btn.soon{border:0;background:var(--c);color:#fff;cursor:pointer}
+.sec-head .tag.live{color:#fff;background:var(--c);border:1px solid var(--c)}
+
 footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
 display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 footer .dot{width:4px;height:4px;border-radius:50%;background:#C9BBA0}
@@ -180,15 +187,15 @@ footer{padding:22px 16px 36px}
         <div class="enter"><span class="btn">进入课件<span class="arr">→</span></span></div></div></a>
   </nav>
 
-  <div class="sec-head"><h2>后续学期</h2><span class="tag soon">预留 · 建设中</span><p>位置已预留，课件制作中，敬请期待</p></div>
+  <div class="sec-head"><h2>后续学期</h2><span class="tag live">七下已上线</span><p>七年级下册已上线，八上 / 八下位置预留</p></div>
   <div class="grid reserve" aria-label="预留学期">
-    <div class="card soon" aria-disabled="true">
+    <a class="card soon live" href="../history7b/" aria-label="进入七年级下册历史课件">
       <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">唐</span>
-        <span class="badge">七年级下册</span></div>
+        <span class="badge">七年级下册 · 已上线</span></div>
       <div class="body"><h2>七下 · 中国古代史</h2>
-        <p class="desc">隋唐时期至明清时期</p>
-        <div class="chips"><span class="chip">预留位置</span><span class="chip">建设中</span></div>
-        <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
+        <p class="desc">隋唐时期至明清时期，真实地形地图与赵州桥、活字、交子 3D</p>
+        <div class="chips"><span class="chip">3 单元整章课件</span><span class="chip">23 节单课时</span></div>
+        <div class="enter"><span class="btn soon">进入七下课件 →</span></div></div></a>
     <div class="card soon" aria-disabled="true">
       <div class="thumb thumb-soon"><span class="glyph2" aria-hidden="true">近</span>
         <span class="badge">八年级上册</span></div>

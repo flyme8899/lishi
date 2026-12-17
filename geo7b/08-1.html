@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第八章 · 第一节 · 单课课件（人教版七年级下册）</title>
+<style>:root{
+  --paper:#F4F1E6; --paper2:#FBF9F1; --ink:#23201A; --dim:#6C6558;
+  --line:rgba(35,32,26,.14); --accent:#2F5D7C; --accent2:#A9793F;
+  --shadow:0 10px 30px rgba(45,38,25,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1a16;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;transform-origin:0 0}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(800px 500px at 100% 110%,rgba(47,93,124,.06),transparent 60%);}
+header.nav{height:68px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:1px solid var(--line);position:relative;z-index:4;background:rgba(244,241,230,.86);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 420px}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:19px;box-shadow:0 4px 12px rgba(47,93,124,.28)}
+.brand h1{font-family:"Noto Serif SC",serif;font-size:18px;margin:0;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span.sub{display:block;font-size:11.5px;color:var(--dim);letter-spacing:2px;margin-top:2px}
+nav.tabs{display:flex;gap:4px;flex:1 1 auto;flex-wrap:nowrap;overflow:hidden;justify-content:center}
+nav.tabs button{border:1px solid transparent;background:transparent;color:#4A4438;font-size:13px;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
+nav.tabs button:hover{background:rgba(47,93,124,.08)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,93,124,.25)}
+.pager{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pager button{border:1px solid var(--line);background:#fff;color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.pager .pn{font-size:12.5px;color:var(--dim);min-width:52px;text-align:center}
+main.pages{position:relative;height:calc(900px - 68px)}
+.page{position:absolute;inset:0;padding:26px 40px 30px;display:none;flex-direction:column}
+.page.on{display:flex;animation:fade .26s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 首页 ---------- */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;height:100%}
+.hero .left{display:flex;flex-direction:column;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;color:var(--accent);border:1px solid rgba(47,93,124,.35);padding:5px 12px;border-radius:999px;background:rgba(47,93,124,.06);align-self:flex-start}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.hero h2{font-family:"Noto Serif SC",serif;font-size:52px;line-height:1.22;margin:20px 0 12px;letter-spacing:1px}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--dim);font-size:17px;line-height:1.8;margin:0 0 22px;max-width:600px}
+.nums{display:flex;gap:14px;margin:6px 0 24px}
+.nums .num{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.nums .num b{display:block;font-family:"Noto Serif SC",serif;font-size:30px;color:var(--accent);line-height:1.1}
+.nums .num span{font-size:12px;color:var(--dim);display:block;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;color:#3A342A;cursor:pointer;transition:.18s}
+.chips button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hero .right{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero .right{background:#EDF3F6}.hero .right img{width:100%;height:100%;object-fit:contain;display:block}
+.hero .right .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 20px 14px;color:#fff;font-size:12.5px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+
+/* ---------- 内容页 ---------- */
+.bar{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex:0 0 auto}
+.bar .mark{width:5px;height:22px;border-radius:3px;background:var(--accent);display:block}
+.bar h2{font-family:"Noto Serif SC",serif;font-size:31px;margin:0}
+.bar .tag{font-size:12px;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;flex:1;min-height:0}
+.grid2.rev{grid-template-columns:.9fr 1.1fr}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0;justify-content:center}
+.fillwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding-top:6px}
+.fillwrap .flow{flex:0 0 auto}
+.sumgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.06fr .94fr;gap:18px}
+.vflow{display:flex;flex-direction:column;gap:13px;min-height:0}
+.vflow .node{flex:1 1 0;justify-content:center;padding:16px 20px}
+.vflow .node:after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);font-size:15px;color:rgba(47,93,124,.5)}
+.vflow .node:last-child:after{content:""}
+.sumnote{display:flex;flex-direction:column;gap:14px;min-height:0;justify-content:space-between}
+.sumnote .mnemonic{margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;font-size:18px;line-height:2.2;position:relative;padding:46px 30px 34px}
+.sumnote .mnemonic:after{content:"”";position:absolute;right:24px;bottom:0;font-family:"Noto Serif SC",serif;font-size:120px;line-height:1;color:rgba(169,121,63,.10)}
+.sumnote .note{flex:0 0 auto;font-size:16px;line-height:1.9}
+.node .n{position:absolute;right:16px;top:12px;font-family:"Noto Serif SC",serif;font-size:34px;line-height:1;color:rgba(47,93,124,.16)}
+.fillwrap>.quiz{flex:0 0 auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;flex:0 1 auto;min-height:0;align-content:start}
+.cards.f4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(45,38,25,.05);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+.card h3{margin:0 0 10px;font-size:20px;font-family:"Noto Serif SC",serif;letter-spacing:.4px}
+.card p{margin:0;font-size:16.6px;line-height:1.95;color:#3E382E}
+.card .kv{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.card .kv b{color:var(--accent);font-size:16px;font-family:"Noto Serif SC",serif}
+figure{margin:0;display:flex;flex-direction:column;min-height:0}
+figure .frame{flex:1;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+figcaption{font-size:13px;color:var(--dim);margin-top:9px;line-height:1.6}
+.note{background:rgba(169,121,63,.09);border:1px dashed rgba(169,121,63,.45);border-radius:12px;padding:15px 19px;font-size:16px;line-height:1.85;color:#4A3B25}
+.note b{color:var(--accent2)}
+/* 读图任务 */
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qlist:has(.q:nth-child(2)){flex:1 1 auto;min-height:0;gap:12px}
+.qlist:has(.q:nth-child(2)) .q{flex:1 1 0;display:flex;flex-direction:column}
+.qlist:has(.q:nth-child(2)) .q>button{align-items:flex-start;padding-top:16px;font-size:13.8px}
+.lines{padding:0 16px 14px 45px;display:flex;flex-direction:column;gap:19px;margin-top:auto}
+.lines i{display:block;height:0;border-bottom:1px dashed rgba(35,32,26,.24)}
+.q.open .lines{display:none}
+.q{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.q>button{all:unset;display:flex;gap:11px;width:100%;padding:13px 16px;cursor:pointer;font-size:15.2px;color:#332E25;line-height:1.65}
+.q>button:before{content:"问";flex:0 0 20px;height:20px;border-radius:6px;background:rgba(47,93,124,.12);color:var(--accent);font-size:11px;display:grid;place-items:center}
+.q .a{display:none;padding:0 16px 13px 46px;font-size:14.4px;line-height:1.8;color:#4B4438;border-top:1px dashed var(--line);margin-top:-1px}
+.q.open .a{display:block}
+.q.open>button:before{content:"答";background:rgba(169,121,63,.18);color:#7C531F}
+/* 数据条 */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:10px;font-size:12.8px}
+.bar-row .t{color:#3E382E}
+.bar-row .track{display:block;height:12px;border-radius:7px;background:rgba(35,32,26,.08);overflow:hidden}
+.bar-row .fill{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--accent),#6E9CB8);transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.bar-row .v{text-align:right;color:var(--accent);font-weight:600}
+/* 检测 */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.qz{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.quiz .qz:last-child:nth-child(odd){grid-column:1 / -1}
+.qz p{margin:0 0 14px;font-size:15.8px;line-height:1.7}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz .opts button{border:1px solid var(--line);background:#FDFCF7;border-radius:9px;padding:9px 15px;font-size:14.4px;cursor:pointer;color:#3A342A}
+.qz .opts button:hover{border-color:var(--accent)}
+.qz .opts button.ok{background:#E6F2E8;border-color:#5E9B6B;color:#2E5E3A}
+.qz .opts button.no{background:#FBEAEA;border-color:#C47676;color:#8C3B3B}
+.qz .exp{display:none;margin-top:10px;font-size:13.4px;line-height:1.7;color:#5B5346;border-top:1px dashed var(--line);padding-top:8px}
+.qz.done .exp{display:block}
+.score{position:absolute;right:40px;bottom:18px;font-size:12.5px;color:var(--dim)}
+.score b{color:var(--accent);font-size:18px;font-family:"Noto Serif SC",serif}
+/* 小结 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;flex:1 1 auto;min-height:0}
+.node{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;font-size:17px;line-height:2;position:relative;display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;font-family:"Noto Serif SC",serif;font-size:20.5px;margin-bottom:9px;color:var(--accent)}
+.node:after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:rgba(47,93,124,.45);font-size:14px}
+.flow .node:last-child:after{content:""}
+.mnemonic{margin-top:14px;background:#fff;border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;padding:17px 22px;font-size:15.8px;line-height:1.95}
+.mnemonic b{color:var(--accent2)}
+.sumnote .mnemonic:before{content:"本课主线";position:absolute;left:26px;top:16px;font-size:12.5px;letter-spacing:3px;color:rgba(169,121,63,.75)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.2px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.cmp th,table.cmp td{vertical-align:middle}
+table.cmp th{background:rgba(47,93,124,.08);color:var(--accent);font-weight:600}
+table.cmp tr:last-child td{border-bottom:none}
+.hint{position:absolute;left:40px;bottom:10px;font-size:11.5px;color:rgba(35,32,26,.35);letter-spacing:.5px}
+/* 横向图带 */
+.band{display:flex;flex-direction:column;min-height:280px;flex:1 1 auto}
+.band .frame{flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2F5F6;display:flex;align-items:center;justify-content:center}
+.band img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.band figcaption{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.55}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px;color:#4B4438;align-items:center}
+.legend i{display:inline-block;width:22px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* 学习目标 */
+.goal{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 14px}
+.goal b{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--accent);letter-spacing:1px;display:block;margin-bottom:6px}
+.goal ul{margin:0;padding-left:18px}
+.goal li{font-size:14.2px;line-height:1.85;color:#3E382E}
+
+/* ---------- 图示热点互动 ---------- */
+.hotwrap{display:grid;grid-template-columns:1.42fr .58fr;gap:18px;flex:1 1 auto;min-height:0;align-items:start}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;height:604px}
+.dwrap{position:relative;width:990px;height:594px;max-width:100%}
+.dwrap svg{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;display:block}
+.spot{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.28);transition:transform .18s,background .18s;padding:0;line-height:1;z-index:2;font-family:"Noto Sans SC",sans-serif}
+.spot:hover{transform:translate(-50%,-50%) scale(1.12)}
+.spot.on{background:var(--accent2);box-shadow:0 0 0 7px rgba(169,121,63,.22)}
+.spotpanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;height:604px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sptip{font-size:13.5px;color:var(--dim);border-left:3px solid rgba(169,121,63,.5);padding-left:10px;line-height:1.7;margin-bottom:6px}
+.spt{display:none;border-top:1px dashed var(--line);padding-top:14px;margin-top:8px}
+.spt.show{display:block;animation:fade .2s ease both}
+.spt h4{margin:0 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--accent)}
+.spt p{margin:0;font-size:16.4px;line-height:2.02;color:#3E382E}
+.splist{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14.4px;line-height:1.5;color:#4A4437}
+.splist li{display:flex;gap:9px;align-items:flex-start}
+.splist i{font-style:normal;font-weight:700;color:var(--accent2);min-width:15px}
+/* ---------- 配对互动 ---------- */
+.matchbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1 1 auto;min-height:0;margin-top:8px}
+.mcol{display:flex;flex-direction:column;gap:11px;flex:1 1 auto;min-height:0}
+.mhead{font-size:12.5px;letter-spacing:3px;color:var(--dim);padding-left:2px}
+.mitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:16.4px;flex:1 1 0;max-height:104px;display:flex;align-items:center;text-align:left;cursor:pointer;transition:.16s;color:var(--ink);line-height:1.6;font-family:inherit}
+.mitem:hover{border-color:var(--accent);color:var(--accent)}
+.mitem.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,124,.16);background:#F4F8FA}
+.mitem.done{background:#EDF4EE;border-color:#89AE95;color:#3D5B47;cursor:default;box-shadow:none}
+.mitem.bad{animation:shake .32s;border-color:#B4472F;color:#B4472F}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
+.mstat b{color:var(--accent);font-size:17px}
+.mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+
+/* ===== 统一版面对齐 main 地理七上：纸面/白卡/墨色/地理绿 ===== */
+:root{--paper:#F6F1E7;--paper2:#FFFDF8;--ink:#2B2620;--dim:#6F6557;--line:#E3D9C8;
+--accent:#2E7D5B;--accent2:#A9793F;--shadow:0 10px 30px rgba(60,45,20,.10)}
+body{background:#EFE7D6}
+.stage{background:var(--paper);background-image:radial-gradient(rgba(60,45,20,.055) 1px,transparent 1.15px);background-size:22px 22px}
+.uni-crumb{height:44px;display:flex;align-items:center;gap:18px;padding:0 26px;border-bottom:1px solid var(--line);
+background:rgba(246,241,231,.92);font-size:13px;color:var(--dim);position:relative;z-index:5}
+.uni-crumb .uc-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:44px}
+.uni-crumb .uc-brand i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.uni-crumb nav{display:flex;gap:8px;align-items:center}
+.uni-crumb a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;height:44px}
+.uni-crumb a:hover{color:var(--accent)} .uni-crumb b{color:var(--accent)}
+/* 导航栏字体大小排列对齐 main（科学七下同值） */
+header.nav{height:78px;padding:0 26px;gap:14px;background:rgba(255,253,248,.92)}
+.brand{flex:0 1 auto;gap:11px}
+.seal{width:42px;height:42px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,#35936B,#1E5B41)}
+.brand h1{font-size:17.3px;letter-spacing:1.6px}
+.brand span.sub{font-size:11.3px;letter-spacing:1.2px}
+nav.tabs{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;padding:4px 2px;
+-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font-size:16.2px;padding:9px 16px;min-height:44px;flex:none}
+.pager{font-size:13px}.pager button{width:44px;height:44px;border-radius:999px;background:#FFFDF8}
+main.pages{height:calc(900px - 44px - 78px)}
+.card,.node,.qz,.q,.goal,.diagram,.spotpanel,.mitem{border-radius:18px;background:#FFFDF8}
+figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
+.spot{width:44px;height:44px}
+.q>button{min-height:44px}.quiz .opts button{min-height:44px;border-radius:999px}
+.animgrid{display:grid;grid-template-columns:1.55fr .75fr;gap:20px;flex:1;min-height:0}
+.animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+padding:16px;display:flex;flex-direction:column;min-height:0}
+.animstage svg{width:100%;flex:1;min-height:0}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
+.think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.remember b{color:var(--accent2)}
+.think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+/* 页签溢出：左右箭头按钮（app.js 注入），渐隐只作辅助 */
+.tabwrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.tabwrap nav.tabs{flex:1 1 auto;min-width:0}
+.tabarrow{flex:none;width:36px;height:44px;border:1px solid var(--line);background:#FFFDF8;border-radius:999px;
+cursor:pointer;font-size:18px;line-height:1;color:var(--accent);display:none;place-items:center;z-index:2}
+.tabwrap.can-left .tabarrow.left,.tabwrap.can-right .tabarrow.right{display:grid}
+.tabarrow:hover{border-color:var(--accent)}
+/* 配图等比框：素材均为 3:2，框随图走，消除上下空白带、标签放大可读 */
+.hero{align-items:center}
+.hero .right{aspect-ratio:3/2;height:auto;max-height:100%}
+figure{justify-content:center}
+figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
+figure .frame img{width:100%;height:100%;object-fit:contain}
+figure.band{justify-content:flex-start}
+figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
+/* 手机单列：舞台上讲解下，不缩放整页 */
+@media (max-width:768px){
+ #app{position:static;display:block;overflow:visible}
+ .stage{position:static;width:100%;height:auto;transform:none!important;box-shadow:none}
+ header.nav{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 14px}
+ .brand h1{font-size:15px;letter-spacing:.5px} nav.tabs button{font-size:14px;padding:8px 13px}
+ main.pages{height:auto}.page{position:static;display:none;padding:18px 16px 26px}
+ .page.on{display:flex}.hero,.grid2,.grid2.rev,.animgrid,.hotwrap,.sumgrid,.matchwrap{grid-template-columns:1fr}
+ .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
+ .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
+ .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
+}
+
+/* ===== 2026-12-17 五类缺陷修复（全章扫查） =====
+   1 顶栏：品牌区不收缩，标题不再被「章首页」等页签盖住；页签区自行横滚。
+   2 图注：导入图图注移出图面、排在图下方，图内大字/署名与 HTML 图注不再叠压。 */
+header.nav .brand{flex:none;max-width:48%}
+header.nav .brand>div{min-width:0;overflow:hidden}
+header.nav .brand h1{overflow:hidden;text-overflow:ellipsis}
+.hero .right{display:flex;flex-direction:column;background:#FFFDF8}
+.hero .right img{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
+.hero .right .cap{position:static;flex:none;padding:10px 16px 12px;color:var(--dim);
+font-size:13.5px;line-height:1.65;background:#FFFDF8;border-top:1px solid var(--line)}
+figure figcaption{margin-top:10px}
+@media (max-width:768px){header.nav .brand{max-width:100%}}
+/* ===== 2026-12-17 复查第二轮 =====
+   3 实拍/封面图白边：导入图框不再固定 3/2 把图注算进框高（contain 会留
+     两侧白带），改为图按 3/2 自然高、图注排在图下，整框垂直居中；
+     band 横图框贴合图片本身，不再整行白框居中一小图。
+   4 标题单字折行：标题均衡折行，图注 pretty 折行。 */
+.hero .right{aspect-ratio:auto;align-self:center}
+.hero .right img{flex:none;height:auto;aspect-ratio:3/2;object-fit:cover}
+figure.band{align-items:center}
+figure.band .frame{flex:1 1 auto;min-height:0;width:fit-content;max-width:100%;
+margin-inline:auto;background:transparent;border:none;box-shadow:none}
+figure.band .frame img{height:100%;width:auto;max-width:100%;object-fit:contain;
+border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero h2,.bar h2,.card h3,.node b,.think b,.remember b{text-wrap:balance}
+figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
+/* ===== 2026-12-17 剖面图放大（owner 截图：亚洲 30°N 剖面太小）=====
+   band 页（亚洲/美国/东非裂谷/南极剖面，章+单课共 7 页）原为整行
+   min-height 280–330px，3:2 图被压到约 450px 宽、标注不可读。
+   改左大图右卡片：剖面图占满左侧整高（约 930px 宽，标注放大一倍），
+   4 张卡片与因果链移入右侧栏纵排。 */
+.bandgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;flex:1;min-height:0}
+.bandgrid figure.band{align-items:stretch;justify-content:flex-start;min-height:0;margin:0}
+.bandgrid figure.band .frame{flex:1 1 auto;min-height:0;width:100%;display:flex;
+align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none}
+.bandgrid figure.band .frame img{width:100%;height:100%;max-width:100%;object-fit:contain}
+.bandgrid figure.band figcaption{flex:none;font-size:14.5px;line-height:1.6;margin-top:9px}
+.bandaside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.bandaside .cards.f4{grid-template-columns:1fr;gap:12px;flex:1 1 auto;align-content:stretch}
+.bandaside .card{padding:13px 18px;justify-content:center}
+.bandaside .card h3{font-size:19px;margin:0 0 5px}
+.bandaside .card p{font-size:15.8px;line-height:1.72}
+.bandaside .note{flex:none;font-size:15px;line-height:1.7;padding:12px 16px}
+@media (max-width:768px){
+ .bandgrid{grid-template-columns:1fr}
+ .bandgrid figure.band .frame img{height:auto}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="stage">
+  <div class="uni-crumb"><a class="uc-brand" href="../"><i></i>初中三年</a><nav><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>第八章 第一节</b></nav></div>
+  <header class="nav">
+    <div class="brand"><span class="seal">日</span>
+      <div><h1>第八章 · 第一节</h1><span class="sub">人教版 · 七年级下册 · 单课课件</span></div>
+    </div>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">导入</button><button>位置与地形</button><button>火山与地震</button><button>老龄化社会</button><button>经济</button><button>读图活动</button><button>日本板块俯冲</button><button>小结</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 9</span>
+      <button id="prev">‹</button><button id="next">›</button></div>
+  </header>
+  <main class="pages"><section class="page on">
+      <div class="hero">
+        <div class="left">
+          <span class="chip"><i></i>第八章 · 第一节</span>
+          <h2>日本：<em>岛国、火山与加工贸易</em></h2>
+          <p class="sub">37.8 万 km² 的岛国，3/4 是山地，却建成世界第三大经济体。日本的答案写在海岸线上：多良港、靠海运、进口原料、出口产品。</p>
+          <div class="nums"><div class="num"><b>37.8 万</b><span>国土面积（km²）</span></div><div class="num"><b>3 776 m</b><span>富士山，最高峰</span></div><div class="num"><b>3/4</b><span>山地丘陵占比</span></div></div>
+          <div class="goal"><b>学习目标</b><ul><li>能说出日本的位置、组成与地形特征</li><li>能用板块运动解释日本多火山地震的原因</li><li>能说明日本“加工贸易型”经济的形成条件与布局特点</li></ul></div>
+        </div>
+        <div class="right"><img src="assets/jp_fuji.jpg" alt="读图：圆锥形山体居中，北侧河口湖、南侧骏河湾，山海相邻。"><div class="cap">读图：圆锥形山体居中，北侧河口湖、南侧骏河湾，山海相邻。</div></div>
+      </div>
+    </section><section class="page on"><div class="bar"><span class="mark"></span><h2>位置与地形：岛国、多山、平原狭小</h2><span class="tag">东亚岛国</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>组成</h3><p>由北海道、本州、四国、九州四大岛及众多小岛组成，国土约 37.8 万 km²。</p></div><div class="card"><h3>海陆位置</h3><p>东临太平洋，西临日本海，与中国、朝鲜半岛、俄罗斯隔海相望。</p></div><div class="card"><h3>地形</h3><p>约 3/4 为山地丘陵，平原狭小，多分布在沿海，富士山 3 776 m 为最高峰。</p></div><div class="card"><h3>海岸线</h3><p>曲折多优良港湾，为海运与渔业提供条件。</p></div></div><div class="note"><b>岛国的两面性：</b>资源贫乏、市场狭小是短板；港湾优良、海运便利是长板——短板与长板共同决定了日本的经济模式。</div><div class="qlist"><div class="q"><button>日本为什么多良港？</button><div class="a">海岸线曲折、多海湾，且位于板块交界，海岸地形复杂，适宜建港。</div></div></div></div><figure><div class="frame"><img src="assets/jp_map.jpg" alt="日本位置与组成：四大岛自北向南排列，城市与工业带集中在太平洋沿岸。"></div><figcaption>日本位置与组成：四大岛自北向南排列，城市与工业带集中在太平洋沿岸。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>火山与地震：板块交界处的岛弧</h2><span class="tag">环太平洋火山地震带</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>板块位置</h3><p>位于亚欧板块与太平洋板块交界处，太平洋板块向西俯冲。</p></div><div class="card"><h3>海沟</h3><p>日本海沟最深超过 8 000 m，是板块俯冲形成的深海沟。</p></div><div class="card"><h3>火山地震</h3><p>火山众多、地震频繁，全国有数百座火山，温泉资源丰富。</p></div><div class="card"><h3>防灾</h3><p>建筑抗震标准高、演习常态化，是全球防灾减灾的样本。</p></div></div><div class="note"><b>因果链：</b>板块俯冲 → 海沟 + 岛弧 + 火山 → 地震与海啸频发 → 倒逼高强度防灾体系。</div><div class="qlist"><div class="q"><button>日本海沟为什么这么深？</button><div class="a">大洋板块俯冲插入大陆板块之下，海底被拖拽下沉形成深海沟。</div></div></div></div><figure><div class="frame"><img src="assets/map_plates.jpg" alt="板块运动与火山地震带：日本正处俯冲边界，火山与地震沿岛弧密集分布。"></div><figcaption>板块运动与火山地震带：日本正处俯冲边界，火山与地震沿岛弧密集分布。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>人口老龄化社会：世界上“最老”的国家之一</h2><span class="tag">人口结构</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>老龄化程度</h3><p>65 岁及以上人口比重居全球第一，2020 年已接近 29%，远超 7% 的老龄化门槛。</p></div><div class="card"><h3>成因</h3><p>20 世纪 70 年代起新生人口持续减少；医疗改善、平均寿命延长（男 81.6 岁、女 87.7 岁）。</p></div><div class="card"><h3>影响</h3><p>劳动力短缺、社会保障与养老负担加重，国内消费需求减少，经济增长动力受限。</p></div><div class="card"><h3>对策</h3><p>鼓励生育（增办托儿所、生育津贴、育儿假）、推迟退休年龄、发展无障碍设施与老年护理。</p></div></div><div class="note"><b>因果链：</b>生育率下降 + 寿命延长 → 老年人口比重上升 → 劳动力与养老金压力 → 鼓励生育与延迟退休。</div><div class="qlist"><div class="q"><button>日本为什么多次推迟退休年龄？</button><div class="a">平均寿命延长、新生人口减少，劳动力供给不足与养老金支出剧增，只能延长工作年限。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>指标</th><th>日本（2020 年）</th><th>含义</th></tr><tr><td>65 岁及以上比重</td><td>约 29%</td><td>全球最高，进入深度老龄化</td></tr><tr><td>平均寿命</td><td>男 81.6 岁 / 女 87.7 岁</td><td>寿命延长推高老年人口比重</td></tr><tr><td>老龄化门槛</td><td>65 岁及以上占 7%</td><td>日本远超门槛</td></tr><tr><td>应对措施</td><td>鼓励生育、延迟退休</td><td>缓解劳动力与养老金压力</td></tr></table><div class="mnemonic" style="margin-top:0">读法：<b>比重看程度，寿命与生育率看成因</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>经济：进口原料、出口产品的加工贸易</h2><span class="tag">世界第三大经济体</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>模式</h3><p>资源贫乏、市场狭小 → 进口原料与能源，出口工业制成品，形成“加工贸易型”经济。</p></div><div class="card"><h3>工业带</h3><p>集中在太平洋沿岸与濑户内海沿岸，便于原料输入与产品输出。</p></div><div class="card"><h3>产业升级</h3><p>由钢铁、汽车、电子向精密机械、新材料、半导体设备等高附加值环节延伸。</p></div><div class="card"><h3>海外投资</h3><p>在海外设厂，利用当地资源与市场，降低成本、规避贸易壁垒。</p></div></div><div class="note"><b>布局逻辑：</b>临海 → 海运成本低 → 原料进、产品出 → 工业带沿太平洋形成“带状集聚”。</div><div class="qlist"><div class="q"><button>日本工业为什么集中在太平洋沿岸？</button><div class="a">港湾优良、海运便利，便于进口原料与出口产品；沿海平原集中、城市密集，市场与劳动力充足。</div></div></div></div><figure><div class="frame"><img src="assets/jp_port.jpg" alt="集装箱码头：日本经济高度依赖海运，港口就是它的“原料入口”和“产品出口”。"></div><figcaption>集装箱码头：日本经济高度依赖海运，港口就是它的“原料入口”和“产品出口”。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>读图活动：把“条件”变成“产业”</h2><span class="tag">因果推理</span></div><div class="grid2"><div class="stack"><div class="qlist"><div class="q"><button>日本的自然条件中，哪些是劣势？哪些是优势？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">劣势：国土狭小、山地多、矿产与能源贫乏、市场有限；优势：海岸线曲折多良港、海运便利、水热条件较好。</div></div><div class="q"><button>如果你是企业主，会把工厂建在哪里？为什么？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">建在太平洋沿岸：靠近港口，原料与产品运输成本最低，且城市密集、劳动力与配套齐全。</div></div><div class="q"><button>日本的经验对小岛国有何启示？</button><div class="lines"><i></i><i></i><i></i></div><div class="a">发挥海运与港口优势，发展高附加值加工与贸易，同时重视教育与技术积累。</div></div></div><div class="note"><b>分析模板：</b>自然条件（位置、地形、气候、资源）→ 经济模式（贸易结构、产业布局）→ 问题与对策。</div></div><div class="stack"><table class="cmp"><tr><th>条件</th><th>日本的情况</th><th>对经济的影响</th></tr><tr><td>矿产资源</td><td>贫乏</td><td>必须进口原料与能源</td></tr><tr><td>海岸线</td><td>曲折多良港</td><td>海运便利，临海布局</td></tr><tr><td>国内市场</td><td>相对狭小</td><td>依赖出口，发展加工贸易</td></tr><tr><td>科技与教育</td><td>发达</td><td>向高附加值产业升级</td></tr></table><div class="mnemonic" style="margin-top:0">结论：<b>劣势逼出模式，优势决定布局</b>。</div></div></div></section><section class="page animpage" data-anim="japan_subduction"><div class="bar"><span class="mark"></span><h2>日本群岛与板块俯冲</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage">
+<div class="ga-wrap ga-jp" role="img" aria-label="上图为日本群岛真实地形与日本海沟、岛弧火山位置；下图剖面示意太平洋板块向西俯冲到欧亚板块之下">
+<style>
+.ga-jp{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.ga-jp svg{display:block;width:100%;height:auto;border-radius:14px}
+.ga-jp .ga-jp-t{font-size:25px;font-weight:800;fill:#173a3a;letter-spacing:1px}
+.ga-jp .ga-jp-sub{font-size:13.5px;fill:#4d6b6b}
+.ga-jp .ga-jp-lab{font-size:14.5px;font-weight:700;fill:#173a3a;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-jp .ga-jp-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-jp .ga-jp-sea{font-size:14px;font-weight:700;fill:#ffffff;letter-spacing:3px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
+.ga-jp .ga-jp-white{font-size:13px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(40,20,10,.45);stroke-width:3px;stroke-linejoin:round}
+.ga-jp .ga-jp-arrow{fill:none;stroke:#ffffff;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1.5s linear infinite}
+.ga-jp .ga-jp-arrow-d{fill:none;stroke:#173a3a;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-jp-flow 1.8s linear infinite}
+.ga-jp .ga-jp-arrow-r{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1.5s linear infinite}
+@keyframes ga-jp-flow{to{stroke-dashoffset:-38}}
+.ga-jp .ga-jp-magma{fill:#ffb03a;animation:ga-jp-rise 3.9s ease-in infinite}
+@keyframes ga-jp-rise{0%{transform:translateY(18px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.ga-jp .ga-jp-plume{fill:#8d99a6;fill-opacity:.72;transform-origin:center;transform-box:fill-box;animation:ga-jp-plume 5.4s ease-out infinite}
+@keyframes ga-jp-plume{0%{transform:translateY(8px) scale(.55);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px) scale(1.3);opacity:0}}
+.ga-jp .ga-jp-ring{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-jp-ring 3.6s ease-out infinite}
+@keyframes ga-jp-ring{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.ga-jp .ga-jp-shake{animation:ga-jp-shake 3.6s ease-in-out infinite}
+@keyframes ga-jp-shake{0%,88%,100%{transform:translateX(0)}91%{transform:translateX(-2px)}94%{transform:translateX(2px)}97%{transform:translateX(-1px)}}
+.ga-jp .ga-jp-wave{fill:none;stroke:#bfe6f5;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 9;animation:ga-jp-flow 3s linear infinite}
+.ga-jp .ga-jp-strata{fill:none;stroke:rgba(90,55,25,.35);stroke-width:2;stroke-dasharray:14 9}
+.ga-jp .ga-jp-lava{fill:none;stroke:#ff7a2f;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 6;animation:ga-jp-flow 1.35s linear infinite}
+.ga-jp .ga-jp-leader{stroke:#7a8b8d;stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+
+.ga-jp .ga-jp-slab{transform-box:view-box;transform-origin:540px 384px;transform:rotate(-28deg);animation:ga-jp-bend 20s ease-in-out infinite}
+@keyframes ga-jp-bend{0%,14%{transform:rotate(0deg)}42%,94%{transform:rotate(-28deg)}100%{transform:rotate(0deg)}}
+.ga-jp .ga-jp-tracer{animation:ga-jp-tracer 20s linear infinite}
+@keyframes ga-jp-tracer{0%{transform:translateX(150px);opacity:0}4%{opacity:1}14%{transform:translateX(0);opacity:1}18%,100%{transform:translateX(-14px);opacity:0}}
+.ga-jp .ga-jp-appear{animation:ga-jp-appear 20s ease-in-out infinite}
+@keyframes ga-jp-appear{0%,30%{opacity:0}44%,94%{opacity:1}100%{opacity:0}}
+.ga-jp .ga-jp-chamber{transform-origin:center;transform-box:fill-box;animation:ga-jp-chamber 20s ease-in-out infinite}
+@keyframes ga-jp-chamber{0%,44%{transform:scale(.35);opacity:.25}62%,94%{transform:scale(1);opacity:1}100%{transform:scale(.35);opacity:.25}}
+.ga-jp .ga-jp-channel{stroke-dasharray:80;stroke-dashoffset:0;animation:ga-jp-channel 20s ease-in-out infinite}
+@keyframes ga-jp-channel{0%,54%{stroke-dashoffset:80}70%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:80}}
+.ga-jp .ga-jp-erupt{animation:ga-jp-erupt 20s ease-in-out infinite}
+@keyframes ga-jp-erupt{0%,66%{opacity:0}76%,94%{opacity:1}100%{opacity:0}}
+.ga-jp .ga-jp-focus{transform-origin:center;transform-box:fill-box;animation:ga-jp-focus 20s ease-in-out infinite}
+@keyframes ga-jp-focus{0%,80%{opacity:0;transform:scale(.4)}88%,94%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+.ga-jp .ga-jp-trenchline{stroke-dasharray:9 6;animation:ga-jp-flow 2.4s linear infinite}
+.ga-jp .ga-jp-volc{animation:ga-jp-volc 20s ease-in-out infinite}
+@keyframes ga-jp-volc{0%,62%{opacity:.55}76%,94%{opacity:1}100%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.ga-jp *{animation:none!important}}
+</style>
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<!-- 真实地形底图 base_a_japan_subduction.jpg（Terrarium DEM + Natural Earth，
+     tools/make_bases_a.py 生成，无烘焙文字）。
+     上图范围 lon 126..149, lat 29.5..46.5，地图矩形 x238 y0 w324 h322，
+     等距圆柱线性投影：x=238+(lon-126)/23*324，y=(46.5-lat)/17*322。
+     下方 y322..500 为俯冲剖面（几何示意，底图为地层色背景）。 -->
+<defs>
+<linearGradient id="gaJpSea" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5da9d6"/><stop offset="1" stop-color="#1d5f8f"/>
+</linearGradient>
+<linearGradient id="gaJpEurasia" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#a9c98b"/><stop offset=".35" stop-color="#c9a35f"/><stop offset="1" stop-color="#8a5a2b"/>
+</linearGradient>
+<linearGradient id="gaJpPacific" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#7d8fa3"/><stop offset="1" stop-color="#3d4c5e"/>
+</linearGradient>
+<radialGradient id="gaJpMagma" cx=".5" cy=".5" r=".55">
+<stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ff8a2f"/><stop offset="1" stop-color="#d63c1e"/>
+</radialGradient>
+<marker id="gaJpAhW" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffffff"/></marker>
+<marker id="gaJpAhD" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#173a3a"/></marker>
+<marker id="gaJpAhR" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#c0392b"/></marker>
+</defs>
+<image href="assets/base_a_japan_subduction.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="238" y="0" width="324" height="322" fill="none" stroke="#5d7a7d" stroke-width="1.6"/>
+
+<!-- 左侧标题与欧亚板块 -->
+<rect x="18" y="14" width="204" height="118" rx="12" fill="#ffffff" opacity=".82"/>
+<text x="34" y="46" class="ga-jp-t">日本群岛：</text>
+<text x="34" y="76" class="ga-jp-t">板块俯冲带上</text>
+<text x="34" y="102" class="ga-jp-sub">太平洋板块向西俯冲</text>
+<text x="34" y="122" class="ga-jp-sub">海沟 + 岛弧 + 火山地震带</text>
+<text x="34" y="168" class="ga-jp-lab">欧亚板块</text>
+<text x="34" y="190" class="ga-jp-sm">日本位于其东缘</text>
+<path class="ga-jp-arrow-d" d="M34 214 H148" marker-end="url(#gaJpAhD)"/>
+<text x="34" y="256" class="ga-jp-lab">岛弧火山</text>
+<text x="34" y="278" class="ga-jp-sm">▲ 火山沿岛弧排列</text>
+<path class="ga-jp-leader" d="M118 250 L292 276"/>
+
+<!-- 右侧太平洋板块与海沟 -->
+<text data-part="pacific" x="766" y="64" text-anchor="end" class="ga-jp-lab" style="fill:#a93226">太平洋板块</text>
+<text x="766" y="88" text-anchor="end" class="ga-jp-sm">向西移动、俯冲</text>
+<path data-part="pacific" class="ga-jp-arrow-r" d="M740 122 H588" marker-end="url(#gaJpAhR)"/>
+<text data-part="trench" x="766" y="178" text-anchor="end" class="ga-jp-lab" style="fill:#123f5e">日本海沟</text>
+<text data-part="trench" x="766" y="200" text-anchor="end" class="ga-jp-sm">板块在此弯折下潜</text>
+<path class="ga-jp-leader" d="M642 172 L486 158"/>
+<text x="766" y="256" text-anchor="end" class="ga-jp-lab">多火山 · 地震频繁</text>
+<text x="766" y="278" text-anchor="end" class="ga-jp-sm">板块消亡边界</text>
+
+<!-- 上图：真实地形上的海沟线与火山点（坐标按投影公式） -->
+<text x="351" y="123" text-anchor="middle" class="ga-jp-sea">日本海</text>
+<text x="527" y="199" text-anchor="middle" class="ga-jp-sea">太平洋</text>
+<path data-part="trench" class="ga-jp-trenchline" d="M499 47 L489 95 L475 152 L463 203 L449 237 L442 265" fill="none" stroke="#0b3556" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 6"/>
+<g class="ga-jp-shake ga-jp-volc" data-part="volcano" fill="#d64541" stroke="#ffffff" stroke-width="1.2">
+<path d="M476 52 L482 64 L470 64Z"/><path d="M448 67 L454 79 L442 79Z"/>
+<path d="M445 105 L451 117 L439 117Z"/><path d="M442 133 L448 145 L436 145Z"/>
+<path d="M432 165 L438 177 L426 177Z"/><path d="M417 202 L425 217 L409 217Z"/>
+<path d="M401 194 L407 206 L395 206Z"/><path d="M344 204 L350 216 L338 216Z"/>
+<path d="M310 243 L316 255 L304 255Z"/><path d="M299 275 L305 287 L293 287Z"/>
+</g>
+<text data-part="volcano" x="417" y="234" text-anchor="middle" class="ga-jp-sm">富士山</text>
+
+<!-- 下图：俯冲剖面重做——板片以海沟铰链点 (540,384) 为轴弯折下潜：
+     0-14% 平直西移示踪点抵铰链，14-42% 深部板片段旋转 0→-28°（弯折），
+     随后脱水→岩浆房长大→通道充填→喷发→震源沿板片由浅到深点亮，
+     20 秒一循环与分步 at 对齐；无动画时呈现弯折终态。几何示意非等比例。 -->
+<line x1="0" y1="322" x2="800" y2="322" stroke="#5d7a7d" stroke-width="1.6"/>
+<!-- 地幔背景 -->
+<rect x="0" y="322" width="800" height="178" fill="#7a4a26"/>
+<rect x="0" y="322" width="800" height="178" fill="url(#gaJpEurasia)" opacity=".35"/>
+<!-- 深部俯冲板片（铰链旋转组，终态 -28°） -->
+<g class="ga-jp-slab" data-part="pacific">
+<path d="M540 384 L262 384 L262 416 L540 418Z" fill="url(#gaJpPacific)" stroke="#2c3947" stroke-width="2"/>
+<path d="M540 392 L280 392" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="12 8"/>
+<path class="ga-jp-arrow" d="M500 402 L330 402" marker-end="url(#gaJpAhW)"/>
+</g>
+<!-- 欧亚板块楔形体（界面与终态板片上表面贴合） -->
+<path d="M0 374 L512 374 Q528 384 540 384 L320 500 L0 500Z" fill="url(#gaJpEurasia)" stroke="#6e4a22" stroke-width="2"/>
+<path class="ga-jp-strata" d="M10 404 Q160 388 300 404 Q400 416 460 402"/>
+<path class="ga-jp-strata" d="M10 438 Q150 424 270 438"/>
+<text x="96" y="416" text-anchor="middle" class="ga-jp-lab">欧亚板块</text>
+<!-- 太平洋与水平板片段 -->
+<path d="M512 344 H800 V384 H540 Q524 366 512 344Z" fill="url(#gaJpSea)" opacity=".95"/>
+<path class="ga-jp-wave" d="M648 354 q14-8 28 0 q14 8 28 0 q14-8 28 0"/>
+<text x="700" y="374" text-anchor="middle" class="ga-jp-sea">太平洋</text>
+<path data-part="pacific" d="M540 384 H800 V418 H540Z" fill="url(#gaJpPacific)" stroke="#2c3947" stroke-width="2"/>
+<g fill="#ffd166" stroke="#ffffff" stroke-width="1.6">
+<circle class="ga-jp-tracer" cx="560" cy="401" r="6"/>
+<circle class="ga-jp-tracer" cx="560" cy="401" r="6" style="animation-delay:.7s"/>
+<circle class="ga-jp-tracer" cx="560" cy="401" r="6" style="animation-delay:1.4s"/>
+</g>
+<path class="ga-jp-arrow-r" d="M760 401 H640" marker-end="url(#gaJpAhR)"/>
+<!-- 海沟凹陷与弯折角 -->
+<path data-part="trench" d="M512 374 Q528 392 540 384 Q552 378 566 384" fill="none" stroke="#123f5e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="540" cy="384" r="5" fill="#123f5e" stroke="#ffffff" stroke-width="2"/>
+<text data-part="trench" x="556" y="360" class="ga-jp-lab" style="fill:#123f5e">日本海沟 · 弯折点</text>
+<g class="ga-jp-appear">
+<path d="M492 384 A48 48 0 0 0 498 407" fill="none" stroke="#ffd166" stroke-width="3"/>
+<text x="452" y="380" text-anchor="middle" class="ga-jp-sm" style="fill:#8a5a10">弯折角约 28°</text>
+<text x="470" y="466" class="ga-jp-white" transform="rotate(28 470 466)">俯冲板片</text>
+</g>
+<!-- 深度刻度（示意） -->
+<g stroke="#ffffff" stroke-width="1.6" opacity=".85">
+<line x1="784" y1="384" x2="784" y2="500"/>
+<line x1="778" y1="384" x2="790" y2="384"/><line x1="778" y1="423" x2="790" y2="423"/>
+<line x1="778" y1="462" x2="790" y2="462"/><line x1="778" y1="498" x2="790" y2="498"/>
+</g>
+<g font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">
+<text x="774" y="380">0</text><text x="774" y="419">100</text>
+<text x="774" y="458">200</text><text x="774" y="494">300 千米</text>
+</g>
+<!-- 脱水水滴：自板片界面升入地幔楔 -->
+<g class="ga-jp-appear" fill="#bfe6f7">
+<circle cx="430" cy="438" r="4.4"/><circle cx="402" cy="452" r="3.8"/><circle cx="458" cy="424" r="3.8"/>
+</g>
+<text data-part="magma" x="150" y="449" text-anchor="middle" class="ga-jp-lab" style="fill:#a83a14">岩浆房</text>
+<text data-part="magma" x="150" y="469" text-anchor="middle" class="ga-jp-sm">板片脱水 → 岩浆上升喷发</text>
+<!-- 岩浆房与通道 -->
+<path data-part="magma" class="ga-jp-channel" d="M300 424 L300 352" fill="none" stroke="#ff8a2f" stroke-width="9" stroke-linecap="round"/>
+<ellipse data-part="magma" class="ga-jp-chamber" cx="300" cy="445" rx="54" ry="25" fill="url(#gaJpMagma)"/>
+<circle class="ga-jp-magma" cx="300" cy="404" r="5.4"/>
+<circle class="ga-jp-magma" cx="295" cy="384" r="4.2" style="animation-delay:.9s"/>
+<!-- 岛弧火山与喷发 -->
+<g class="ga-jp-shake" data-part="volcano">
+<path d="M250 374 L300 336 L350 374Z" fill="#6f7f8c" stroke="#46545f" stroke-width="2"/>
+<path d="M284 348 L300 336 L316 348 L307 354 L300 346 L293 354Z" fill="#ffffff"/>
+</g>
+<g class="ga-jp-erupt" data-part="volcano">
+<path class="ga-jp-lava" d="M300 344 Q290 360 272 372"/>
+<path class="ga-jp-lava" d="M300 344 Q312 360 330 372"/>
+<circle class="ga-jp-plume" cx="300" cy="330" r="13"/>
+<circle class="ga-jp-plume" cx="318" cy="324" r="10" style="animation-delay:1.2s"/>
+<circle class="ga-jp-plume" cx="284" cy="322" r="8" style="animation-delay:2.3s"/>
+</g>
+<text data-part="volcano" x="34" y="352" class="ga-jp-lab">岛弧火山（如富士山）</text>
+<!-- 震源沿板片界面由浅到深 -->
+<g data-part="quake">
+<g class="ga-jp-focus"><circle cx="505" cy="398" r="11" class="ga-jp-ring"/><path d="M505 388 l3 6.2 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z" fill="#d64541" stroke="#fff" stroke-width="1.3"/></g>
+<g class="ga-jp-focus" style="animation-delay:.5s"><circle cx="462" cy="421" r="11" class="ga-jp-ring"/><path d="M462 411 l3 6.2 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z" fill="#d64541" stroke="#fff" stroke-width="1.3"/></g>
+<g class="ga-jp-focus" style="animation-delay:1s"><circle cx="419" cy="444" r="11" class="ga-jp-ring"/><path d="M419 434 l3 6.2 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z" fill="#d64541" stroke="#fff" stroke-width="1.3"/></g>
+<g class="ga-jp-focus" style="animation-delay:1.5s"><circle cx="376" cy="467" r="11" class="ga-jp-ring"/><path d="M376 457 l3 6.2 6.8 1-4.9 4.8 1.2 6.7-6.1-3.2-6.1 3.2 1.2-6.7-4.9-4.8 6.8-1Z" fill="#d64541" stroke="#fff" stroke-width="1.3"/></g>
+</g>
+<text data-part="quake" x="520" y="440" class="ga-jp-sm" style="fill:#a52a26">★ 震源沿俯冲带由浅到深</text>
+<text x="34" y="492" class="ga-jp-white">地幔（软流层）</text>
+<text x="700" y="492" text-anchor="end" class="ga-jp-white">多火山 · 地震频繁 · 消亡边界</text>
+</svg>
+</div>
+<div class="ac-readouts"><span class="ac-ro"><em>俯冲板片深度（示意）</em><b>—</b><small>千米</small></span><span class="ac-ro"><em>岩浆温度（示意）</em><b>—</b><small>℃</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">上图为真实地形底图（Terrarium 高程 DEM + Natural Earth 海岸线，等距圆柱投影）上的日本岛弧：虚线为日本海沟大致位置，▲ 为主要火山大致位置。下图为俯冲剖面示意（几何非等比例，地层色背景之上）：日本位于欧亚板块东缘与太平洋板块的消亡边界（教材简化口径；日本南部还受菲律宾海板块影响），太平洋板块向西俯冲，在弯折处形成海沟，板片下潜脱水促使岩浆上升，喷发形成弧形排列的岛弧火山，震源沿俯冲带分布，故日本多火山、地震频繁。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="pacific" data-i="0"><i>1</i><span>太平洋板块西移</span></button><button type="button" class="ac-step" data-part="trench" data-i="1"><i>2</i><span>弯折成日本海沟</span></button><button type="button" class="ac-step" data-part="magma" data-i="2"><i>3</i><span>脱水生岩浆</span></button><button type="button" class="ac-step" data-part="volcano" data-i="3"><i>4</i><span>岛弧火山喷发</span></button><button type="button" class="ac-step" data-part="quake" data-i="4"><i>5</i><span>震源沿俯冲带</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>从海沟到岛弧再到火山，排列顺序与俯冲方向有什么关系？若俯冲方向反过来，顺序会怎样？</p></div><div class="remember"><b>记一记</b><p>俯冲三件套：海沟—岛弧—火山地震带；日本在消亡边界上。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 20, "loop": "wrap", "steps": [{"part": "pacific", "at": 0.0, "label": "太平洋板块西移", "vals": [0, 0], "desc": "太平洋板块向西移动，逼近欧亚板块东缘——日本正位于两大板块的消亡边界上。"}, {"part": "trench", "at": 0.28, "label": "弯折成日本海沟", "vals": [50, 600], "desc": "板块在此弯折下潜，海底陷落形成深邃的日本海沟，板片开始向深部俯冲。"}, {"part": "magma", "at": 0.52, "label": "脱水生岩浆", "vals": [150, 1200], "desc": "俯冲板片脱水，促使上方地幔熔融形成岩浆，汇入岩浆房并沿通道上升。"}, {"part": "volcano", "at": 0.76, "label": "岛弧火山喷发", "vals": [220, 1200], "desc": "岩浆喷出地表，堆积成弧形排列的岛弧火山，如富士山——海沟、岛弧、火山依次排开。"}, {"part": "quake", "at": 0.92, "label": "震源沿俯冲带", "vals": [300, 1200], "desc": "板块挤压摩擦使震源沿俯冲带分布、越向内陆越深，故日本地震频繁、多火山。"}], "readouts": [["俯冲板片深度（示意）", "千米", 0], ["岩浆温度（示意）", "℃", 0]]}</script></section><section class="page"><div class="bar"><span class="mark"></span><h2>知识结构：位置—灾害—经济</h2><span class="tag">一节课串起来</span></div><div class="sumgrid"><div class="vflow"><div class="node"><span class="n">01</span><b>位置</b>东亚岛国，四大岛 + 众多小岛</div><div class="node"><span class="n">02</span><b>灾害</b>板块交界，火山地震频繁</div><div class="node"><span class="n">03</span><b>经济</b>加工贸易，临海布局</div><div class="node"><span class="n">04</span><b>启示</b>扬长避短，技术立国</div></div><div class="sumnote"><div class="mnemonic">一句话：<b>岛国缺资源，海运补短板；板块多灾害，防灾成习惯</b>。</div><div class="note">易错点：日本工业发达但矿产资源贫乏；日本位于亚欧板块与太平洋板块交界，不是“板块内部”。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 日本多火山地震的直接原因是（ ）</p><div class="opts"><button data-k="1">位于板块交界处</button><button data-k="0">国土面积狭小</button><button data-k="0">海岸线曲折</button></div><div class="exp">亚欧板块与太平洋板块碰撞俯冲。</div></div><div class="qz"><p>2. 日本地形的主要特点是（ ）</p><div class="opts"><button data-k="0">平原为主</button><button data-k="1">山地丘陵为主</button><button data-k="0">高原为主</button></div><div class="exp">约 3/4 为山地丘陵。</div></div><div class="qz"><p>3. 日本工业集中在太平洋沿岸，主要因为（ ）</p><div class="opts"><button data-k="0">矿产资源丰富</button><button data-k="1">海运便利，便于进出口</button><button data-k="0">气候温暖湿润</button></div><div class="exp">加工贸易型经济依赖海运。</div></div><div class="qz"><p>4. 日本海沟的成因是（ ）</p><div class="opts"><button data-k="1">板块俯冲</button><button data-k="0">流水侵蚀</button><button data-k="0">冰川侵蚀</button></div><div class="exp">大洋板块俯冲拖拽海底下沉。</div></div><div class="qz"><p>5. 日本经济模式被称为（ ）</p><div class="opts"><button data-k="0">资源出口型</button><button data-k="1">加工贸易型</button><button data-k="0">单一商品经济</button></div><div class="exp">进口原料、出口工业制成品。</div></div></div><div class="mnemonic" style="margin-top:16px">记住这条链：<b>岛国 → 缺资源 → 靠海运 → 加工贸易 → 临海布局</b>。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</div></div>
+<script>(function(){
+  const stage = document.querySelector('.stage');
+  const pages = [...document.querySelectorAll('.page')];
+  const tabs  = [...document.querySelectorAll('#tabs button')];
+  const pn    = document.getElementById('pn');
+  let cur = 0;
+
+  function fit(){
+    if(window.innerWidth<=768){stage.style.transform='none';return;}
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
+    stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+  window.__go = go;
+
+  function go(i){
+    i = Math.max(0, Math.min(pages.length-1, i));
+    pages.forEach((p,k)=>p.classList.toggle('on', k===i));
+    tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(tabs[i]) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
+    cur = i;
+    animate(i);
+  }
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+  document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('next').addEventListener('click',()=>go(cur+1));
+  document.addEventListener('keydown',e=>{
+    // 焦点在动画控件/进度条内时，方向键归动画外壳（分步/拖动），不翻页
+    if(e.target && e.target.closest && e.target.closest('.animctl,.animsteps,.animstage')) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+  function animate(i){
+    const page = pages[i];
+    page.querySelectorAll('.bar-row .fill').forEach((f,idx)=>{
+      f.style.width = '0%';
+      setTimeout(()=>{ f.style.width = (f.dataset.w||'50') + '%'; }, 60 + idx*90);
+    });
+  }
+
+  // 读图任务展开
+  document.querySelectorAll('.q > button').forEach(btn=>{
+    btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open'));
+  });
+
+  // 检测判分
+  document.querySelectorAll('.qz').forEach(qz=>{
+    qz.querySelectorAll('.opts button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        if(qz.classList.contains('done')) return;
+        qz.classList.add('done');
+        const right = b.dataset.k === '1';
+        b.classList.add(right ? 'ok' : 'no');
+        if(!right){
+          const ok = qz.querySelector('.opts button[data-k="1"]');
+          if(ok) ok.classList.add('ok');
+        }
+        const box = document.getElementById('score');
+        if(box){
+          box.dataset.got = (+box.dataset.got||0) + (right?1:0);
+          box.dataset.all = (+box.dataset.all||0) + 1;
+          box.innerHTML = '本题得分 <b>' + box.dataset.got + '</b> / ' + box.dataset.all;
+        }
+      });
+    });
+  });
+
+  // 图示热点：点编号展开知识点
+  document.querySelectorAll('.hotwrap').forEach(w=>{
+    const spots=[...w.querySelectorAll('.spot')], panels=[...w.querySelectorAll('.spt')];
+    spots.forEach((s,i)=>s.addEventListener('click',()=>{
+      spots.forEach(x=>x.classList.remove('on'));
+      s.classList.add('on');
+      panels.forEach((p,k)=>p.classList.toggle('show', k===i));
+    }));
+  });
+
+  // 配对互动：先点左项，再点右项
+  document.querySelectorAll('.matchwrap').forEach(w=>{
+    const cols=w.querySelectorAll('.mcol');
+    const lefts=[...cols[0].querySelectorAll('.mitem')];
+    const rights=[...cols[1].querySelectorAll('.mitem')];
+    const total=+w.dataset.n;
+    const stat=w.parentElement.querySelector('.mstat');
+    let sel=null, done=0;
+    lefts.forEach(l=>l.addEventListener('click',()=>{
+      if(l.classList.contains('done')) return;
+      lefts.forEach(x=>x.classList.remove('sel'));
+      l.classList.add('sel'); sel=l;
+    }));
+    rights.forEach(r=>r.addEventListener('click',()=>{
+      if(r.classList.contains('done')||!sel) return;
+      if(r.dataset.k===sel.dataset.k){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        r.classList.add('done'); sel=null; done++;
+        if(stat){
+          stat.querySelector('b').textContent=done;
+          if(done===total) stat.querySelector('i').innerHTML='<em>全部配对完成 ✓</em>';
+        }
+      }else{
+        const s=sel; r.classList.add('bad'); s.classList.add('bad');
+        setTimeout(()=>{r.classList.remove('bad'); s.classList.remove('bad');},420);
+      }
+    }));
+  });
+
+  // 页签溢出箭头：可横滚时显示，点击滚动一屏
+  const tabsEl = document.getElementById('tabs');
+  if(tabsEl){
+    const wrap = document.createElement('div'); wrap.className = 'tabwrap';
+    tabsEl.parentNode.insertBefore(wrap, tabsEl); wrap.appendChild(tabsEl);
+    const mk = (cls, txt, label) => { const b=document.createElement('button');
+      b.type='button'; b.className='tabarrow '+cls; b.textContent=txt; b.setAttribute('aria-label',label);
+      b.addEventListener('click',()=>tabsEl.scrollBy({left:(cls==='left'?-1:1)*tabsEl.clientWidth*.7,behavior:'smooth'}));
+      return b; };
+    wrap.insertBefore(mk('left','\u2039','页签向左滚动'), tabsEl);
+    wrap.appendChild(mk('right','\u203a','页签向右滚动'));
+    const upd = () => { wrap.classList.toggle('can-left', tabsEl.scrollLeft > 4);
+      wrap.classList.toggle('can-right', tabsEl.scrollLeft + tabsEl.clientWidth < tabsEl.scrollWidth - 4); };
+    tabsEl.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd); setTimeout(upd, 60); upd();
+  }
+
+  const q = new URLSearchParams(location.search);
+  go(q.has('p') ? +q.get('p') : 0);
+})();
+
+/* ===== 动画互动外壳（14 模块共用）=====
+   每页 .animpage 内嵌 JSON 元数据（dur/steps/readouts，layout.py 生成）。
+   进度 p∈[0,1] 经 Web Animations API 同步 scrub 舞台内全部 CSS 动画的
+   currentTime，播放/暂停/拖拽/分步/重播共用同一时间轴；当前步高亮舞台
+   [data-part] 部件与右侧分步讲解（悬停/点选/键盘双向联动），读数在各步
+   锚点间线性插值。仅当前可见页推进；减少动态时停在终帧静态呈现。 */
+(function(){
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  document.querySelectorAll('.animpage').forEach(page=>{
+    const metaEl = page.querySelector('.anim-meta');
+    const stage  = page.querySelector('.animstage');
+    if(!metaEl || !stage) return;
+    let meta; try{ meta = JSON.parse(metaEl.textContent); }catch(e){ return; }
+    const dur = (meta.dur || 10) * 1000;
+    const steps = meta.steps || [];
+    const readouts = meta.readouts || [];
+    const playBtn = page.querySelector('.ac-play');
+    const scrub   = page.querySelector('.ac-scrub');
+    const posEl   = page.querySelector('.ac-pos');
+    const descEl  = page.querySelector('.as-desc');
+    const chips   = [...page.querySelectorAll('.ac-step')];
+    const roVals  = [...page.querySelectorAll('.ac-ro b')];
+    const parts   = [...stage.querySelectorAll('[data-part]')];
+
+    let p = 0, playing = !reduceMQ.matches, tween = null, lastTs = null, curStep = -1;
+    let hoverIdx = null, scrubbing = false, dir = 1;
+    const pingpong = meta.loop === 'pingpong';
+    if(reduceMQ.matches) p = 1;               // 减少动态：终帧静态呈现
+
+    // 舞台部件可键盘聚焦（Enter/空格定位到该步）
+    parts.forEach(el=>{
+      el.setAttribute('tabindex','0');
+      const st = steps.find(s=>s.part===el.dataset.part);
+      if(st) el.setAttribute('aria-label', st.label);
+    });
+
+    function collectAnims(){
+      const svg = stage.querySelector('svg');
+      if(!svg) return [];
+      if(svg.getAnimations) return svg.getAnimations({subtree:true})
+        .filter(a=>!window.CSSAnimation || a instanceof CSSAnimation);
+      const out = [];
+      svg.querySelectorAll('*').forEach(el=>{ if(el.getAnimations) out.push(...el.getAnimations()); });
+      return out;
+    }
+    let anims = collectAnims();
+
+    function fmt(v, dec){
+      const s = Math.abs(v).toFixed(dec);
+      const parts2 = s.split('.');
+      parts2[0] = parts2[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v<0?'−':'') + parts2.join('.');
+    }
+    function readoutAt(idx, prog){
+      // 在步锚点（at, vals[idx]）之间插值；锚点外取端值
+      if(!steps.length) return null;
+      const pts = steps.map(s=>[s.at||0, (s.vals||[])[idx]]);
+      if(pts.some(pt=>pt[1]==null)) return null;
+      if(prog<=pts[0][0]) return pts[0][1];
+      for(let i=1;i<pts.length;i++){
+        if(prog<=pts[i][0]){
+          const [a,va]=pts[i-1], [b,vb]=pts[i];
+          return va + (vb-va) * (b>a ? (prog-a)/(b-a) : 1);
+        }
+      }
+      return pts[pts.length-1][1];
+    }
+    function stepAt(prog){
+      let idx = 0;
+      steps.forEach((s,i)=>{ if(prog >= (s.at||0)) idx = i; });
+      return steps.length ? idx : -1;
+    }
+    function highlight(idx){
+      if(idx===curStep) return;
+      curStep = idx;
+      const part = idx>=0 && steps[idx] ? steps[idx].part : null;
+      stage.classList.toggle('has-active', !!part);
+      parts.forEach(el=>el.classList.toggle('part-on', el.dataset.part===part));
+      chips.forEach((c,i)=>{
+        c.classList.toggle('on', i===idx);
+        if(i===idx) c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');
+      });
+      if(descEl && idx>=0 && steps[idx])
+        descEl.innerHTML = '<b>'+steps[idx].label+'：</b>'+steps[idx].desc;
+      if(posEl) posEl.textContent = steps.length
+        ? '第 '+(idx+1)+' / '+steps.length+' 步' : Math.round(p*100)+'%';
+    }
+    function apply(){
+      // p=1 取终帧前 1ms，避免无限循环动画跳回首帧
+      const t = p>=1 ? dur-1 : p*dur;
+      anims.forEach(a=>{ try{ a.pause(); a.currentTime = t; }catch(e){} });
+      if(scrub){
+        scrub.value = Math.round(p*1000);
+        scrub.style.setProperty('--fill', (p*100)+'%');
+        scrub.setAttribute('aria-valuetext',
+          steps.length ? '第 '+(stepAt(p)+1)+' 步，共 '+steps.length+' 步'
+                       : Math.round(p*100)+'%');
+      }
+      readouts.forEach((r,i)=>{
+        const v = readoutAt(i,p);
+        if(roVals[i] && v!=null) roVals[i].textContent = fmt(v, r[2]||0);
+      });
+      highlight(hoverIdx!=null ? hoverIdx : stepAt(p));
+    }
+    function setPlaying(on){
+      playing = on;
+      page.classList.toggle('is-paused', !on);
+      if(playBtn) playBtn.setAttribute('aria-label', on ? '暂停动画' : '播放动画');
+    }
+    function seekTo(target, animate){
+      dir = 1;
+      target = clamp01(target);
+      if(!animate || reduceMQ.matches){ tween=null; p=target; apply(); return; }
+      tween = {from:p, to:target, t0:performance.now(), ms:650};
+    }
+    function goStep(i){
+      if(!steps.length) return;
+      i = Math.max(0, Math.min(steps.length-1, i));
+      seekTo(steps[i].at||0, true);
+    }
+
+    if(playBtn) playBtn.addEventListener('click',()=>{
+      if(!playing && p>=1){ if(pingpong) dir = -1; else p = 0; }  // 终帧处播放：往返型倒播，其余从头
+      setPlaying(!playing); apply();
+    });
+    const prevBtn = page.querySelector('.ac-prev');
+    const nextBtn = page.querySelector('.ac-next');
+    const replayBtn = page.querySelector('.ac-replay');
+    if(prevBtn) prevBtn.addEventListener('click',()=>goStep(stepAt(p)-1));
+    if(nextBtn) nextBtn.addEventListener('click',()=>goStep(stepAt(p)+1));
+    if(replayBtn) replayBtn.addEventListener('click',()=>{ seekTo(0,false); setPlaying(true); });
+
+    if(scrub){
+      scrub.addEventListener('input',()=>{ tween=null; dir=1; p = scrub.value/1000; apply(); });
+      scrub.addEventListener('pointerdown',()=>{ scrubbing = true; });
+      window.addEventListener('pointerup',()=>{ scrubbing = false; });
+    }
+    // 双向联动：点/悬停步骤芯片 ↔ 舞台部件；点选即定位到该步
+    chips.forEach((c,i)=>{
+      c.addEventListener('click',()=>goStep(i));
+      c.addEventListener('mouseenter',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      c.addEventListener('focus',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+    });
+    parts.forEach(el=>{
+      const idx = steps.findIndex(s=>s.part===el.dataset.part);
+      if(idx<0) return;
+      el.addEventListener('click',()=>goStep(idx));
+      el.addEventListener('mouseenter',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('focus',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goStep(idx); }
+      });
+    });
+    // 控件区键盘：←/→ 分步（进度条自身方向键保留原生拖动），空格播放/暂停
+    page.addEventListener('keydown',e=>{
+      const inCtl = e.target.closest && e.target.closest('.animctl,.animsteps,.animstage');
+      if(!inCtl) return;
+      if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+        e.stopPropagation();
+        if(e.target!==scrub){
+          e.preventDefault();
+          goStep(stepAt(p) + (e.key==='ArrowRight' ? 1 : -1));
+        }
+      }
+    });
+
+    reduceMQ.addEventListener && reduceMQ.addEventListener('change',e=>{
+      if(e.matches){ setPlaying(false); p=1; apply(); }
+    });
+
+    setPlaying(playing);
+    apply();
+    // display:none 时 CSS 动画被销毁、再显示时重建，须在变为可见时重新收集，
+    // 并周期性刷新，避免对已失效的动画对象设置 currentTime。
+    let wasVisible = false, lastCollect = 0;
+    function frame(ts){
+      requestAnimationFrame(frame);
+      const visible = page.classList.contains('on');
+      if(!visible){ lastTs = null; wasVisible = false; return; }
+      if(!wasVisible || ts-lastCollect > 500){
+        wasVisible = true; lastCollect = ts;
+        const fresh = collectAnims();
+        if(fresh.length) anims = fresh;
+        apply();
+      }
+      if(lastTs==null){ lastTs = ts; return; }
+      const dt = Math.min(ts-lastTs, 100); lastTs = ts;
+      if(tween){
+        const k = Math.min(1, (ts-tween.t0)/tween.ms);
+        p = tween.from + (tween.to-tween.from)*easeInOut(k);
+        if(k>=1) tween = null;
+        apply();
+      }else if(playing && !scrubbing){
+        p += dir*dt/dur;
+        if(pingpong){                          // 往返型（裂谷张裂/列车运行）到端点反向，不跳变
+          if(p>=1){ p = 1; dir = -1; }
+          if(p<=0){ p = 0; dir = 1; }
+        }else if(p>=1) p -= 1;                 // 其余循环播放（与原 CSS infinite 一致）
+        apply();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>

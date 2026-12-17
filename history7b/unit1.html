@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隋唐时期：繁荣与开放的时代 · 历史 · 初中三年</title><style>
+:root{--paper:#F6F1E7;--card:#FFFDF8;--ink:#2B2620;--muted:#6B6257;--line:#E3D9C8;
+--c:#B23A2E;--c2:#D96A4A;--gold:#B8862E;
+--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;
+--sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+--shadow:0 10px 30px rgba(60,45,20,.10)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+background-color:var(--paper);
+background-image:radial-gradient(rgba(120,95,55,.10) 1px,transparent 1.4px),
+linear-gradient(rgba(120,95,55,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(120,95,55,.035) 1px,transparent 1px);
+background-size:22px 22px,44px 44px,44px 44px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+.topbar{position:sticky;top:0;z-index:30;height:44px;display:flex;align-items:center;gap:10px;
+padding:0 22px;background:rgba(246,241,231,.88);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.brand{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:2px;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;min-height:44px;flex:none}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.crumb{display:flex;align-items:center;gap:8px;min-width:0}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}.crumb a:hover{color:var(--c)}
+.crumb .sep{color:#C9BBA0}.crumb .cur{color:var(--c);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 22px 20px}
+.hero{position:relative;overflow:hidden;border-radius:18px;color:#FFF6E8;
+background:linear-gradient(120deg,#8E2B20,var(--c) 55%,var(--c2));
+box-shadow:0 16px 38px rgba(150,45,30,.28);padding:44px 48px 38px}
+.hero .glyph{position:absolute;right:26px;top:50%;transform:translateY(-50%);
+font-family:var(--serif);font-size:170px;font-weight:700;line-height:1;color:rgba(255,246,232,.16)}
+.hero .eyebrow{font-size:12px;letter-spacing:4px;opacity:.88}
+.hero h1{font-family:var(--serif);font-size:52px;line-height:1.12;letter-spacing:3px;margin:6px 0 0}
+.hero p{position:relative;margin:18px 0 0;font-size:15px;line-height:1.9;opacity:.94;max-width:640px}
+.stats{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 16px;
+background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-size:13px}
+.stat b{font-family:Georgia,serif;font-size:19px;line-height:1}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 0}
+.sec-head h2{font-family:var(--serif);font-size:26px;letter-spacing:1px;margin:0}
+.sec-head .tag{font-size:12px;font-weight:700;letter-spacing:1px;border-radius:999px;padding:5px 12px;color:#fff;background:var(--c)}
+.sec-head .tag.soon{color:var(--muted);background:rgba(107,98,87,.12);border:1px dashed #B9AB93}
+.sec-head p{margin:0;color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
+.grid.reserve{grid-template-columns:repeat(2,1fr)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb-fig{flex:0 0 44%;align-self:flex-start}
+.card.wide .thumb{flex:none}
+.card.wide .lessons{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.card.wide .body{min-width:0}
+.nowrap{white-space:nowrap}
+.thumb-fig{margin:0;display:flex;flex-direction:column;flex:none}
+.cover-cap{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;
+padding:8px 16px;font-size:12px;color:var(--muted);background:#fff;line-height:1.55;
+border-bottom:1px solid var(--line)}
+.cover-cap b{color:var(--ink);font-family:var(--serif);font-size:12.5px;font-weight:700}
+.thumb{position:relative;flex:none;background:#EFE6D2}
+.thumb svg{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+/* 宽卡封面保持 3:2 全幅取景，不拉满卡高做竖裁（竖裁只剩局部、主体不可辨） */
+.card.wide .thumb img{height:auto;aspect-ratio:3/2;object-position:50% 42%}
+.lesson-photo{max-width:960px;margin:22px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
+.lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
+padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
+.lesson-photo figcaption b{color:var(--ink);font-family:var(--serif);font-size:14.5px}
+.coverbox img{display:block;width:100%;aspect-ratio:3/2;max-height:min(52vh,560px);object-fit:cover;object-position:50% 42%}
+.cover-credit{max-width:840px;margin:8px auto 0;font-size:12px;color:var(--muted);text-align:right}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+.badge{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;border-radius:999px;
+padding:6px 14px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
+.badge b{font-family:Georgia,serif;font-size:15px}
+.body h2{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0 0 6px}
+.body .desc{color:var(--muted);font-size:14px;line-height:1.75;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:12px;border-radius:999px;padding:5px 12px;color:var(--c);
+background:rgba(178,58,46,.09);border:1px solid rgba(178,58,46,.22)}
+.lessons{margin-top:16px;border-top:1px solid var(--line)}
+.lessons a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 4px;
+border-bottom:1px solid var(--line);font-size:14.5px}
+.lessons a:hover{color:var(--c)}
+.lessons .code{font-family:Georgia,serif;font-weight:700;color:var(--c);flex:none;width:34px}
+.lessons .arr{margin-left:auto;color:#C9BBA0}
+.enter{margin-top:auto;padding-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;border-radius:999px;
+padding:11px 22px;font-size:14.5px;font-weight:700;background:var(--c);color:#fff;border:0;cursor:pointer}
+.card.soon{border-style:dashed;border-color:#CBBFA5;background:rgba(255,253,248,.55);box-shadow:none;color:var(--muted)}
+.card.soon .thumb-soon{height:120px;display:grid;place-items:center;
+background:linear-gradient(135deg,rgba(178,58,46,.10),rgba(107,98,87,.14))}
+.card.soon .glyph2{font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(107,98,87,.28);line-height:1}
+.card.soon .badge{background:#8A7E6B}
+.btn.soon{background:transparent;color:var(--muted);border:1.5px dashed #B9AB93;cursor:default}
+footer{max-width:1080px;margin:0 auto;padding:26px 22px 44px;color:var(--muted);font-size:12.5px;
+line-height:1.9;text-wrap:pretty}
+footer .fline{display:block;text-wrap:balance}
+/* 标题/图注均衡折行，避免末行单字孤行 */
+h1,h2,h3,.cover-cap b,.lesson-photo figcaption b,.nav .ttl b,.step b,.row b{text-wrap:balance}
+/* ===== 课件壳 ===== */
+.deck{max-width:1240px;margin:0 auto;padding:18px 22px 30px}
+.nav{height:78px;display:flex;align-items:center;gap:14px;padding:0 26px;background:var(--card);
+border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);position:sticky;top:52px;z-index:20}
+.nav .logo{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradient(135deg,var(--c),var(--c2))}
+.nav .ttl{flex:none;line-height:1.25}
+.nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
+.nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
+.tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+/* 章课件页签多：标题行 + 页签整行，避免右缘截字、箭头压字 */
+.nav-unit{height:auto;min-height:78px;flex-wrap:wrap;padding:12px 26px;row-gap:6px}
+.nav-unit .tabs-shell{order:3;flex-basis:100%}
+.nav-unit .pager{margin-left:auto}
+.nav-unit .tab{font-size:14.5px;padding:8px 11px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth;scroll-padding-inline:44px}
+/* 溢出侧渐隐：截断处读作可滚动，不读作截字 */
+.tabs-shell.can-r .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.tabs-shell.can-l .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.tabs-shell.can-l.can-r .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
+.tab-arrow.show{display:grid}
+/* 章课件箭头预留位：显隐不挤压页签、不压字 */
+.nav-unit .tab-arrow{display:grid;visibility:hidden}
+.nav-unit .tab-arrow.show{visibility:visible}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
+background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
+.tab.on{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
+.pager{display:flex;gap:8px;flex:none;align-items:center;font-size:13px;color:var(--muted)}
+.pager button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
+cursor:pointer;font-size:17px;color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+.screen{display:none;margin-top:18px}
+.screen.on{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:30px 34px}
+.eyebrow2{font-size:12px;letter-spacing:3px;color:var(--c);font-weight:700}
+.panel h2{font-family:var(--serif);font-size:34px;letter-spacing:1px;margin:8px 0 6px;line-height:1.3}
+.panel .sub{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
+.coverbox{max-width:840px;margin:20px auto 0;border-radius:14px;overflow:hidden}
+.coverbox svg{width:100%;height:min(44vh,420px);display:block}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;
+border-top:1px dashed var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+.route b{color:var(--c);letter-spacing:2px}
+.route .rstep{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink)}
+.route .rarr{color:#C9BBA0}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.qbox{margin-top:20px;border-left:4px solid var(--c);background:rgba(178,58,46,.06);
+border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size:19px;line-height:1.8}
+.axis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.axis .ev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.axis .yr{font-family:Georgia,serif;font-size:24px;font-weight:700;color:var(--c)}
+.axis b{display:block;margin:6px 0 4px;font-size:15.5px}
+.axis p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* 左舞台右讲解 */
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:18px;align-items:start}
+.stagebox{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.stage{padding:14px 14px 6px}
+.stage svg{width:100%;height:auto;display:block}
+.stage .hot{cursor:pointer}
+.stage [data-step]{transition:opacity .3s}
+.stage [data-step].dim{opacity:.16}
+.stage .banner{opacity:0;pointer-events:none;transition:opacity .3s}
+.stage.has-step [data-step]:not(.dim) .banner{opacity:1}
+.paused *{animation-play-state:paused!important}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 16px;border-top:1px solid var(--line)}
+.controls button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
+padding:8px 18px;font-size:14px;cursor:pointer;font-family:var(--sans)}
+.controls button.pri{background:var(--c);color:#fff;border-color:var(--c);font-weight:700}
+.controls input[type=range]{flex:1;min-width:120px;height:44px;accent-color:var(--c)}
+.note{padding:0 16px 14px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.guide h3{font-family:var(--serif);font-size:21px;margin:0 0 4px}
+.guide .gsub{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.7}
+.step{display:flex;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:13px 15px;margin-top:10px;cursor:pointer;font-family:var(--sans);min-height:48px}
+.step .no{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(178,58,46,.1);color:var(--c);
+display:grid;place-items:center;font-weight:700;font-size:14px}
+.step b{display:block;font-size:15.5px;margin-bottom:3px}
+.step p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.step.on{border-color:var(--c);box-shadow:0 6px 18px rgba(150,45,30,.14)}
+.step.on .no{background:var(--c);color:#fff}
+.think{margin-top:16px;background:rgba(184,134,46,.1);border:1px solid rgba(184,134,46,.35);
+border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.8}
+.think b{color:var(--gold);letter-spacing:2px}
+.cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.kcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;overflow:hidden}
+.kcard .wm{position:absolute;right:10px;top:2px;font-family:Georgia,serif;font-size:64px;font-weight:700;color:rgba(178,58,46,.09)}
+.kcard h3{font-family:var(--serif);font-size:20px;margin:0 0 8px;position:relative}
+.kcard p{margin:0;color:#4A4238;font-size:15px;line-height:1.9;position:relative}
+.src{margin-top:18px;background:rgba(184,134,46,.08);border:1px dashed rgba(184,134,46,.5);
+border-radius:14px;padding:18px 22px}
+.src .quote{font-family:var(--serif);font-size:19px;line-height:1.9}
+.src .from{color:var(--muted);font-size:13px;margin-top:8px}
+.rows{margin-top:18px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:16px;background:#fff;border:1px solid var(--line);
+border-radius:14px;padding:16px 20px}
+.row b{font-family:var(--serif);font-size:16.5px;color:var(--c)}
+.row p{margin:0;font-size:14.5px;line-height:1.9;color:#4A4238}
+.quiz{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.quiz h3{font-size:17.5px;margin:0 0 14px;line-height:1.7}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin-top:10px;padding:12px 18px;
+border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:var(--sans)}
+.opt.right{border-color:#2E7D5B;background:rgba(46,125,91,.1);font-weight:700}
+.opt.wrong{border-color:var(--c);background:rgba(178,58,46,.08)}
+.explain{display:none;margin-top:14px;color:var(--muted);font-size:14px;line-height:1.8;
+border-top:1px dashed var(--line);padding-top:12px}
+.explain.show{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:768px){
+.wrap{padding:20px 16px 8px}.topbar{padding:0 14px}
+.hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
+.hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
+.grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb-fig{flex:none;align-self:stretch}.card.wide .thumb{flex:none}
+.card.wide .lessons{grid-template-columns:1fr}
+.body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
+.deck{padding:12px 12px 24px}
+.nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
+.nav .ttl b{font-size:15px}.tab{font-size:14px;padding:8px 13px}
+.tabs-shell{order:3;flex-basis:100%}.pager{margin-left:auto}
+.nav-unit{padding:10px 14px}.nav-unit .tab{font-size:14px;padding:8px 11px}
+.split{grid-template-columns:1fr}
+.panel{padding:22px 20px}.panel h2{font-size:27px}
+.axis{grid-template-columns:1fr 1fr}.cards4{grid-template-columns:1fr}
+.row{grid-template-columns:1fr;gap:6px}
+footer{padding:22px 16px 36px}
+}
+</style></head>
+<body><header class="topbar"><a class="brand" href="../"><i></i>初中三年</a><nav class="crumb" aria-label="面包屑"><a href="../">门户</a><span class="sep">›</span><a href="../history/">历史</a><span class="sep">›</span><span class="cur">七下 · 第一单元</span></nav></header><main class="deck">
+<div class="nav nav-unit"><span class="logo">史</span>
+<div class="ttl"><b>隋唐时期：繁荣与开放的时代</b><small>第一单元 · 章课件 · 七年级下册</small></div>
+<div class="tabs-shell"><button type="button" class="tab-arrow" id="tabLeft" aria-label="页签向左滚动">‹</button>
+<nav class="tabs" aria-label="课件页签"><button type="button" class="tab">首页</button><button type="button" class="tab">1 大运河</button><button type="button" class="tab">2 三省六部</button><button type="button" class="tab">3 长安坊市</button><button type="button" class="tab">4 安史之乱</button><button type="button" class="tab">5 文成公主</button><button type="button" class="tab">6 中外交流</button><button type="button" class="tab">7 赵州桥</button><button type="button" class="tab">小结</button></nav>
+<button type="button" class="tab-arrow" id="tabRight" aria-label="页签向右滚动">›</button></div>
+<div class="pager"><button type="button" id="prev" aria-label="上一屏">‹</button>
+<span id="pos"></span><button type="button" id="next" aria-label="下一屏">›</button></div></div>
+<section class="screen"><div class="panel"><div class="eyebrow2">第一单元 · 七年级下册</div>
+<h2>隋唐时期：繁荣与开放的时代</h2><p class="sub">统一与运河、贞观开元、民族交往与中外交流，赵州桥敞肩拱互动。</p>
+<div class="thumb coverbox"><img src="assets/img/unit1.jpg" alt="赵州桥——隋唐时期的科技成就" loading="lazy"></div>
+<div class="cover-credit">赵州桥——隋唐时期的科技成就 · 摄影 Siyuwj · CC BY-SA 4.0</div>
+<div class="kw"><span class="chip">大运河</span><span class="chip">长安坊市</span><span class="chip">赵州桥</span>
+<span class="chip">7 课</span></div></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="隋朝大运河"><style>.an{transform-box:fill-box;transform-origin:center}@keyframes mkflow{to{stroke-dashoffset:-48}}@keyframes mkpulse{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.14)}}@keyframes mkfade{from{opacity:.35}to{opacity:1}}</style><defs><clipPath id="mapclip-m1"><rect x="0" y="0" width="960" height="600" rx="18"/></clipPath></defs><image href="assets/maps/canal.jpg" x="0" y="0" width="960" height="600" preserveAspectRatio="none" clip-path="url(#mapclip-m1)"/><rect x="1" y="1" width="958" height="598" rx="17" fill="none" stroke="#b99b6b" stroke-width="2"/><text x="946" y="588" font-size="13" text-anchor="end" fill="#5a4a33" stroke="#fff6df" stroke-width="3" style="paint-order:stroke">底图：Natural Earth + Terrarium DEM 地形</text><g data-step="1"><path d="M408.0,316.3 L494.0,231.4 L532.7,158.6 L546.7,90.0" fill="none" stroke="#fff8e7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M408.0,316.3 L494.0,231.4 L532.7,158.6 L546.7,90.0" fill="none" stroke="#c8432b" stroke-width="9" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="519" y="189" font-size="21" text-anchor="middle" fill="#c8432b" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">永济渠</text></g><g data-step="2"><path d="M408.0,316.3 L518.6,325.7 L599.4,347.1 L638.7,359.6" fill="none" stroke="#fff8e7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M408.0,316.3 L518.6,325.7 L599.4,347.1 L638.7,359.6" fill="none" stroke="#d97b29" stroke-width="9" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="540" y="354" font-size="21" text-anchor="middle" fill="#d97b29" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">通济渠</text></g><g data-step="3"><path d="M638.7,359.6 L652.4,411.9" fill="none" stroke="#fff8e7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M638.7,359.6 L652.4,411.9" fill="none" stroke="#2e8b6e" stroke-width="9" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="677" y="386" font-size="21" text-anchor="middle" fill="#2e8b6e" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">邗沟</text></g><g data-step="4"><path d="M652.4,411.9 L669.6,458.6 L678.7,503.6" fill="none" stroke="#fff8e7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M652.4,411.9 L669.6,458.6 L678.7,503.6" fill="none" stroke="#7a4fa3" stroke-width="9" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="708" y="467" font-size="21" text-anchor="middle" fill="#7a4fa3" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">江南河</text></g><g data-step="0"><circle class="an" style="animation:mkpulse 1.8s ease-in-out infinite alternate" cx="408.0" cy="316.3" r="36" fill="#c8432b" opacity=".22" stroke="#c8432b" stroke-width="3" stroke-dasharray="8 7"/></g><circle cx="284.8" cy="328.3" r="11" fill="#fff8e7" opacity=".85"/><circle cx="284.8" cy="328.3" r="7" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="271" y="302" font-size="20" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">长安（大兴）</text><circle cx="408.0" cy="316.3" r="14" fill="#fff8e7" opacity=".85"/><circle cx="408.0" cy="316.3" r="10" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="388" y="358" font-size="20" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">洛阳（中心）</text><circle cx="546.7" cy="90.0" r="11" fill="#fff8e7" opacity=".85"/><circle cx="546.7" cy="90.0" r="7" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="563" y="82" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">涿郡</text><circle cx="638.7" cy="359.6" r="11" fill="#fff8e7" opacity=".85"/><circle cx="638.7" cy="359.6" r="7" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="655" y="366" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">淮安</text><circle cx="652.4" cy="411.9" r="11" fill="#fff8e7" opacity=".85"/><circle cx="652.4" cy="411.9" r="7" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="668" y="418" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">江都</text><circle cx="678.7" cy="503.6" r="11" fill="#fff8e7" opacity=".85"/><circle cx="678.7" cy="503.6" r="7" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="695" y="512" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">余杭</text><text x="624" y="176" font-size="18" text-anchor="middle" fill="#245d7d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">海河</text><text x="340" y="261" font-size="18" text-anchor="middle" fill="#245d7d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">黄河</text><text x="505" y="399" font-size="18" text-anchor="middle" fill="#245d7d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">淮河</text><text x="445" y="519" font-size="18" text-anchor="middle" fill="#245d7d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">长江</text><text x="610" y="544" font-size="18" text-anchor="middle" fill="#245d7d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">钱塘江</text><g data-step="5"><g class="banner"><rect x="560" y="470" width="360" height="52" rx="13" fill="rgba(255,250,240,.97)" stroke="#b3392e" stroke-width="3"/><text x="740" y="506" font-size="19" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">贯通五大水系 · 全长两千多千米</text></g></g><g><rect x="36" y="452" width="232" height="94" rx="12" fill="rgba(255,250,240,.93)" stroke="#b99b6b" stroke-width="2"/><text x="52" y="479" font-size="18" text-anchor="start" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">图例</text><path d="M52,498 H94" stroke="#c8432b" stroke-width="6" stroke-dasharray="10 7" fill="none" stroke-linecap="round"/><text x="104" y="504" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">大运河四段</text><circle cx="73" cy="528" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2"/><text x="104" y="534" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">重要城市</text></g><g class="hot" data-step="0"><circle cx="368.0" cy="276.3" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="368.0" cy="276.3" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="368" y="282" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">1</text></g><g class="hot" data-step="1"><circle cx="580.7" cy="100.0" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="580.7" cy="100.0" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="581" y="106" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">2</text></g><g class="hot" data-step="2"><circle cx="539.7" cy="300.3" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="539.7" cy="300.3" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="540" y="306" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">3</text></g><g class="hot" data-step="3"><circle cx="689.0" cy="385.7" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="689.0" cy="385.7" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="689" y="392" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">4</text></g><g class="hot" data-step="4"><circle cx="721.1" cy="483.1" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="721.1" cy="483.1" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="721" y="489" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">5</text></g><g class="hot" data-step="5"><circle cx="567.8" cy="489.7" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="567.8" cy="489.7" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="568" y="496" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">6</text></g><rect x="18" y="16" width="522" height="76" rx="14" fill="rgba(255,250,240,.93)" stroke="#a98a56" stroke-width="2"/><text x="36" y="50" font-size="27" text-anchor="start" fill="#43301c" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">隋朝大运河</text><text x="36" y="78" font-size="17" text-anchor="start" fill="#6d5636" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">605 年起开凿 · 以洛阳为中心，北达涿郡，南至余杭</text><g><circle cx="916" cy="52" r="30" fill="rgba(255,248,231,.9)" stroke="#a98a5f" stroke-width="2"/><path d="M916,28 L923,52 L916,76 L909,52 Z" fill="#b3392e"/><text x="916" y="20" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">北</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">真实地形底图（Natural Earth+DEM）：城市按经纬度落点，河道走向为教学示意。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>大运河四段点亮</h3>
+<p class="gsub">第 1 课 · 隋朝统一与灭亡——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>洛阳为中心</b><p>605 年起，隋炀帝征发民力开凿大运河，以洛阳为中心向南北延伸。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>永济渠</b><p>北段永济渠由洛阳北达涿郡（今北京一带），连通海河水系。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>通济渠</b><p>通济渠由洛阳东南至淮安，沟通黄河与淮河。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>邗沟</b><p>邗沟由淮安南至江都（今扬州），沟通淮河与长江。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>江南河</b><p>江南河由江都渡江至余杭（今杭州），沟通长江与钱塘江。</p></span></button><button class="step" type="button"><span class="no">6</span><span><b>贯通五水系</b><p>四段连通海河、黄河、淮河、长江、钱塘江五大水系，全长两千多千米，促进南北经济文化交流。</p></span></button>
+<div class="think"><b>想一想</b><br>分裂了近三百年，隋为什么能在十年内完成统一，又为什么只维持了三十七年？</div>
+<div class="think"><b>记一记</b><br>581 杨坚建隋定都大兴；589 灭陈，结束近三百年分裂；编订户籍、统一币制与度量衡。</div>
+</aside></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="三省六部制 · 政令如何流转"><defs><linearGradient id="m2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8efdb"/><stop offset="1" stop-color="#ead9b4"/></linearGradient></defs><style>.an{transform-box:fill-box;transform-origin:center}@keyframes m2k1{to{stroke-dashoffset:-48}}@keyframes m2k2{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}@keyframes m2k3{from{transform:translateY(-4px)}to{transform:translateY(5px)}}@keyframes m2k4{from{opacity:.35}to{opacity:1}}@keyframes m2k5{from{transform:translateX(-7px)}to{transform:translateX(9px)}}</style><rect x="4" y="4" width="952" height="592" rx="18" fill="url(#m2-bg)" stroke="#b99b6b" stroke-width="3"/><text x="36" y="48" font-size="29" text-anchor="start" fill="#43301c" font-weight="bold" >三省六部制 · 政令如何流转</text><text x="36" y="78" font-size="18" text-anchor="start" fill="#7a6440" font-weight="normal" >隋确立、唐完善：草拟—审核—执行，分工而制衡</text><path d="M90,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M174,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M258,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M342,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M426,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M510,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M594,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M678,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M762,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><path d="M846,104 V556" stroke="#d9c08d" stroke-width="2" opacity=".5"/><g data-step="4"><rect x="380" y="96" width="200" height="74" rx="16" fill="#f3d9a4" stroke="#8a6d45" stroke-width="3"/><text x="480.0" y="129.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >皇帝</text><text x="480.0" y="163.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >政令源头 · 批复</text></g><path d="M452,96 L480,66 L508,96 Z" fill="#c8432b"/><circle cx="480" cy="62" r="8" fill="#d9a441"/><g data-step="0"><rect x="96" y="238" width="216" height="104" rx="16" fill="#f6e3bd" stroke="#8a6d45" stroke-width="3"/><text x="204.0" y="286.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >中书省</text><text x="204.0" y="320.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >草拟诏令</text></g><g data-step="1"><rect x="372" y="238" width="216" height="104" rx="16" fill="#e8efd2" stroke="#8a6d45" stroke-width="3"/><text x="480.0" y="286.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >门下省</text><text x="480.0" y="320.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >审核 · 封驳</text></g><g data-step="2"><rect x="648" y="238" width="216" height="104" rx="16" fill="#dbe9f2" stroke="#8a6d45" stroke-width="3"/><text x="756.0" y="286.0" font-size="25" text-anchor="middle" fill="#43301c" font-weight="bold" >尚书省</text><text x="756.0" y="320.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >执行政令</text></g><path class="an" style="animation:m2k1 1s linear infinite" d="M430,170 L300,205 L230,232" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M230,232 L243.05294087157915,216.8467582807157 L249.8477651579768,234.46296939359843 Z" fill="#8a5a2b"/><path class="an" style="animation:m2k1 1s linear infinite" d="M312,290 L366,290" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M366,290 L348.3683560824343,299.44061082579765 L348.3683560824343,280.55938917420235 Z" fill="#8a5a2b"/><path class="an" style="animation:m2k1 1s linear infinite" d="M588,290 L642,290" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M642,290 L624.3683560824343,299.44061082579765 L624.3683560824343,280.55938917420235 Z" fill="#8a5a2b"/><path class="an" style="animation:m2k1 1s linear infinite" d="M480,238 L480,178" fill="none" stroke="#7a8b4f" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M480,178 L489.44061082579765,195.63164391756573 L470.55938917420235,195.63164391756573 Z" fill="#7a8b4f"/><text x="508" y="212" font-size="18" text-anchor="start" fill="#5d6e38" font-weight="bold" >封驳回奏</text><path class="an" style="animation:m2k1 1s linear infinite" d="M756,342 L756,398" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M756,398 L746.5593891742024,380.3683560824343 L765.4406108257976,380.3683560824343 Z" fill="#8a5a2b"/><g data-step="3"><path d="M118,398 H858" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M118,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="52" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="118.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >吏部</text><text x="118.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >官员任免</text><path d="M266,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="200" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="266.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >户部</text><text x="266.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >户籍赋税</text><path d="M414,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="348" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="414.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >礼部</text><text x="414.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >礼仪科举</text><path d="M562,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="496" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="562.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >兵部</text><text x="562.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >军事</text><path d="M710,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="644" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="710.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >刑部</text><text x="710.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >司法刑狱</text><path d="M858,398 V428" stroke="#8a5a2b" stroke-width="4"/><rect x="792" y="428" width="132" height="92" rx="16" fill="#fff6df" stroke="#8a6d45" stroke-width="3"/><text x="858.0" y="470.0" font-size="24" text-anchor="middle" fill="#43301c" font-weight="bold" >工部</text><text x="858.0" y="504.0" font-size="18" text-anchor="middle" fill="#6d5636" font-weight="normal" >工程营造</text></g><text x="480" y="552" font-size="20" text-anchor="middle" fill="#5a4326" font-weight="bold" >六部分理政务 → 政令下达地方州县</text><g data-step="4"><g class="banner"><rect x="96" y="352" width="430" height="40" rx="12" fill="#fffaf0" opacity=".94" stroke="#7a8b4f" stroke-width="2.5"/><text x="311" y="379" font-size="19" text-anchor="middle" fill="#4d5e2c" font-weight="bold" >分工合作 · 相互制衡，减少决策失误</text></g></g><g class="an" style="animation:m2k3 1.7s ease-in-out infinite alternate"><rect x="168" y="196" width="54" height="30" rx="8" fill="#fffaf0" stroke="#b3392e" stroke-width="3"/><text x="195" y="219" font-size="17" text-anchor="middle" fill="#8c2b1d" font-weight="bold" >诏令</text></g><g><rect x="52" y="96" width="218" height="94" rx="12" fill="#fffaf0" opacity=".92" stroke="#b99b6b" stroke-width="2"/><text x="68" y="123" font-size="19" text-anchor="start" fill="#5a4326" font-weight="bold" >图例</text><path d="M68,142 H110" stroke="#8a5a2b" stroke-width="5" stroke-dasharray="9 7" fill="none"/><text x="120" y="148" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >政令流转</text><rect x="68" y="163" width="42" height="18" rx="4" fill="#e8efd2" stroke="#8a6d45"/><text x="120" y="178" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >审核把关</text></g><text x="905" y="575" font-size="17" text-anchor="end" fill="#7a6440" font-weight="normal" >流程示意图</text><g class="hot" data-step="0"><circle cx="204" cy="222" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="204" cy="222" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="204" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >1</text></g><g class="hot" data-step="1"><circle cx="480" cy="222" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="480" cy="222" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="480" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >2</text></g><g class="hot" data-step="2"><circle cx="756" cy="222" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="756" cy="222" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="756" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >3</text></g><g class="hot" data-step="3"><circle cx="480" cy="410" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="480" cy="410" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="480" y="416" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >4</text></g><g class="hot" data-step="4"><circle cx="640" cy="140" r="30" fill="transparent"/><circle class="an" style="animation:m2k2 1.6s ease-in-out infinite alternate" cx="640" cy="140" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="640" y="146" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >5</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">流程示意图：封驳回奏为门下省的重要职权。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>三省六部政令流转</h3>
+<p class="gsub">第 2 课 · 唐朝建立与“贞观之治”——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>中书草拟</b><p>中书省根据皇帝意旨草拟诏令，是政令的起草环节。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>门下审核</b><p>门下省审核诏令，有不当之处可以封驳、退回重议。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>尚书执行</b><p>审核通过后交尚书省执行，政令进入落实环节。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>六部分工</b><p>尚书省下设吏、户、礼、兵、刑、工六部，分理官员、赋税、礼仪、军事、司法与工程。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>分工制衡</b><p>三省分工合作、相互制衡，既提高效率，也减少决策失误，皇权在制度内运行。</p></span></button>
+<div class="think"><b>想一想</b><br>同样承接着短命的上一朝，唐太宗为什么没有重蹈隋炀帝的覆辙？</div>
+<div class="think"><b>记一记</b><br>618 李渊建唐定都长安；626 玄武门之变，李世民即位，次年改元贞观。</div>
+</aside></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="唐长安城平面"><defs><linearGradient id="m3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd4"/><stop offset="1" stop-color="#e6d3a8"/></linearGradient><linearGradient id="m3-lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8cfdd"/><stop offset="1" stop-color="#6fa8bf"/></linearGradient></defs><style>.an{transform-box:fill-box;transform-origin:center}@keyframes m3k1{to{stroke-dashoffset:-48}}@keyframes m3k2{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}@keyframes m3k3{from{transform:translateY(-4px)}to{transform:translateY(5px)}}@keyframes m3k4{from{opacity:.35}to{opacity:1}}@keyframes m3k5{from{transform:translateX(-7px)}to{transform:translateX(9px)}}</style><rect x="4" y="4" width="952" height="592" rx="18" fill="url(#m3-bg)" stroke="#b99b6b" stroke-width="3"/><text x="36" y="48" font-size="29" text-anchor="start" fill="#43301c" font-weight="bold" >唐长安城平面</text><text x="36" y="78" font-size="18" text-anchor="start" fill="#7a6440" font-weight="normal" >百万人口的国际都市：中轴对称，坊市分明</text><rect x="212" y="104" width="656" height="452" rx="10" fill="#eeddb4" stroke="#8a6d45" stroke-width="10"/><rect x="212" y="104" width="656" height="452" rx="10" fill="none" stroke="#c8a86a" stroke-width="3" stroke-dasharray="16 8"/><g data-step="1"><rect x="230" y="252" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M238,271 H290" stroke="#cbb27e" stroke-width="2"/><rect x="308" y="252" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M316,271 H368" stroke="#cbb27e" stroke-width="2"/><rect x="386" y="252" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M394,271 H446" stroke="#cbb27e" stroke-width="2"/><rect x="620" y="252" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M628,271 H680" stroke="#cbb27e" stroke-width="2"/><rect x="698" y="252" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M706,271 H758" stroke="#cbb27e" stroke-width="2"/><rect x="776" y="252" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M784,271 H836" stroke="#cbb27e" stroke-width="2"/><rect x="230" y="300" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M238,319 H290" stroke="#cbb27e" stroke-width="2"/><rect x="386" y="300" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M394,319 H446" stroke="#cbb27e" stroke-width="2"/><rect x="620" y="300" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M628,319 H680" stroke="#cbb27e" stroke-width="2"/><rect x="776" y="300" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M784,319 H836" stroke="#cbb27e" stroke-width="2"/><rect x="230" y="348" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M238,367 H290" stroke="#cbb27e" stroke-width="2"/><rect x="308" y="348" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M316,367 H368" stroke="#cbb27e" stroke-width="2"/><rect x="386" y="348" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M394,367 H446" stroke="#cbb27e" stroke-width="2"/><rect x="620" y="348" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M628,367 H680" stroke="#cbb27e" stroke-width="2"/><rect x="698" y="348" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M706,367 H758" stroke="#cbb27e" stroke-width="2"/><rect x="776" y="348" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M784,367 H836" stroke="#cbb27e" stroke-width="2"/><rect x="230" y="396" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M238,415 H290" stroke="#cbb27e" stroke-width="2"/><rect x="308" y="396" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M316,415 H368" stroke="#cbb27e" stroke-width="2"/><rect x="386" y="396" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M394,415 H446" stroke="#cbb27e" stroke-width="2"/><rect x="620" y="396" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M628,415 H680" stroke="#cbb27e" stroke-width="2"/><rect x="698" y="396" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M706,415 H758" stroke="#cbb27e" stroke-width="2"/><rect x="776" y="396" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M784,415 H836" stroke="#cbb27e" stroke-width="2"/><rect x="230" y="444" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M238,463 H290" stroke="#cbb27e" stroke-width="2"/><rect x="308" y="444" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M316,463 H368" stroke="#cbb27e" stroke-width="2"/><rect x="386" y="444" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M394,463 H446" stroke="#cbb27e" stroke-width="2"/><rect x="620" y="444" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M628,463 H680" stroke="#cbb27e" stroke-width="2"/><rect x="698" y="444" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M706,463 H758" stroke="#cbb27e" stroke-width="2"/><rect x="776" y="444" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M784,463 H836" stroke="#cbb27e" stroke-width="2"/><rect x="230" y="492" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M238,511 H290" stroke="#cbb27e" stroke-width="2"/><rect x="308" y="492" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M316,511 H368" stroke="#cbb27e" stroke-width="2"/><rect x="386" y="492" width="68" height="38" rx="5" fill="#f3e2b8" stroke="#b99b6b" stroke-width="2"/><path d="M394,511 H446" stroke="#cbb27e" stroke-width="2"/><rect x="620" y="492" width="68" height="38" rx="5" fill="#ecd9ac" stroke="#b99b6b" stroke-width="2"/><path d="M628,511 H680" stroke="#cbb27e" stroke-width="2"/><text x="300" y="486" font-size="19" text-anchor="middle" fill="#7a5c33" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">里坊（住宅区）</text></g><g data-step="0"><rect x="508" y="210" width="64" height="346" fill="#fff3d6" stroke="#c8a86a" stroke-width="3"/><path class="an" style="animation:m3k1 1.2s linear infinite" d="M540,222 V540" stroke="#c8432b" stroke-width="5" stroke-dasharray="14 11" stroke-linecap="round"/></g><text x="540" y="404" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">朱雀</text><text x="540" y="430" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">大街</text><text x="540" y="456" font-size="17" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">中轴线</text><g data-step="0"><rect x="428" y="104" width="224" height="62" fill="#e8c98f" stroke="#8a6d45" stroke-width="4"/><rect x="428" y="166" width="224" height="44" fill="#f0d9a8" stroke="#8a6d45" stroke-width="3"/><text x="540" y="144" font-size="21" text-anchor="middle" fill="#5a4326" font-weight="bold" >宫城（太极宫）</text><text x="540" y="196" font-size="19" text-anchor="middle" fill="#5a4326" font-weight="bold" >皇城（官署）</text></g><g data-step="3"><path d="M700,104 H868 V196 H748 Q700,160 700,104 Z" fill="#e2c184" stroke="#8a6d45" stroke-width="4"/><path d="M764,146 L802,114 L840,146 Z" fill="#b3392e"/><rect x="772" y="146" width="60" height="24" fill="#f6e3bd" stroke="#8a6d45" stroke-width="2"/><text x="802" y="192" font-size="21" text-anchor="middle" fill="#5a4326" font-weight="bold" >大明宫</text></g><g data-step="2"><rect x="286" y="296" width="112" height="74" rx="8" fill="#f8dcc0" stroke="#c46a3a" stroke-width="4"/><rect x="298" y="304" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="298" y="336" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="330" y="304" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="330" y="336" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="362" y="304" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="362" y="336" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><text x="342" y="392" font-size="22" text-anchor="middle" fill="#8c451f" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">西市</text></g><g data-step="2"><rect x="682" y="296" width="112" height="74" rx="8" fill="#f8dcc0" stroke="#c46a3a" stroke-width="4"/><rect x="694" y="304" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="694" y="336" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="726" y="304" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="726" y="336" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="758" y="304" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><rect x="758" y="336" width="24" height="22" rx="3" fill="#fff6df" stroke="#c46a3a" stroke-width="2"/><text x="738" y="392" font-size="22" text-anchor="middle" fill="#8c451f" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">东市</text></g><text x="300" y="240" font-size="18" text-anchor="middle" fill="#7a6440" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">坊市分明</text><text x="780" y="240" font-size="18" text-anchor="middle" fill="#7a6440" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">市设市令管理</text><g data-step="4"><path d="M706,470 Q766,440 830,466 Q852,510 802,542 Q726,554 700,522 Q686,494 706,470 Z" fill="url(#m3-lake)" stroke="#4f8fb5" stroke-width="3"/><path class="an" style="animation:m3k5 2.2s ease-in-out infinite alternate" d="M724,508 Q762,494 800,508" fill="none" stroke="#eaf6fa" stroke-width="5" stroke-linecap="round"/><text x="772" y="492" font-size="21" text-anchor="middle" fill="#245d7d" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">曲江池</text></g><rect x="318" y="544" width="48" height="24" fill="#8a6d45"/><text x="342" y="590" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" >安化门</text><rect x="516" y="544" width="48" height="24" fill="#8a6d45"/><text x="540" y="590" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" >明德门</text><rect x="714" y="544" width="48" height="24" fill="#8a6d45"/><text x="738" y="590" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" >启夏门</text><text x="232" y="132" font-size="19" text-anchor="start" fill="#7a5c33" font-weight="bold" style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5">外郭城</text><g><rect x="36" y="104" width="156" height="124" rx="12" fill="#fffaf0" opacity=".92" stroke="#b99b6b" stroke-width="2"/><text x="52" y="131" font-size="19" text-anchor="start" fill="#5a4326" font-weight="bold" >图例</text><rect x="52" y="141" width="42" height="18" rx="4" fill="#f3e2b8" stroke="#8a6d45"/><text x="104" y="156" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >里坊</text><rect x="52" y="171" width="42" height="18" rx="4" fill="#f8dcc0" stroke="#8a6d45"/><text x="104" y="186" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >市</text><rect x="52" y="201" width="42" height="18" rx="4" fill="#a8cfdd" stroke="#8a6d45"/><text x="104" y="216" font-size="18" text-anchor="start" fill="#43301c" font-weight="normal" >曲江</text></g><g><circle cx="916" cy="140" r="34" fill="#fff8e7" opacity=".88" stroke="#a98a5f" stroke-width="2"/><path d="M916,112 L924,140 L916,168 L908,140 Z" fill="#b3392e"/><path d="M888,140 L916,132 L944,140 L916,148 Z" fill="#8a6d45" opacity=".7"/><text x="916" y="100" font-size="19" text-anchor="middle" fill="#5a4326" font-weight="bold" >北</text></g><text x="36" y="590" font-size="16" text-anchor="start" fill="#7a6440" font-weight="normal" >平面示意图 · 非比例尺</text><g class="hot" data-step="0"><circle cx="540" cy="238" r="30" fill="transparent"/><circle class="an" style="animation:m3k2 1.6s ease-in-out infinite alternate" cx="540" cy="238" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="540" y="244" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >1</text></g><g class="hot" data-step="1"><circle cx="300" cy="442" r="30" fill="transparent"/><circle class="an" style="animation:m3k2 1.6s ease-in-out infinite alternate" cx="300" cy="442" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="300" y="448" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >2</text></g><g class="hot" data-step="2"><circle cx="738" cy="282" r="30" fill="transparent"/><circle class="an" style="animation:m3k2 1.6s ease-in-out infinite alternate" cx="738" cy="282" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="738" y="288" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >3</text></g><g class="hot" data-step="3"><circle cx="802" cy="214" r="30" fill="transparent"/><circle class="an" style="animation:m3k2 1.6s ease-in-out infinite alternate" cx="802" cy="214" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="802" y="220" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >4</text></g><g class="hot" data-step="4"><circle cx="772" cy="452" r="30" fill="transparent"/><circle class="an" style="animation:m3k2 1.6s ease-in-out infinite alternate" cx="772" cy="452" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="772" y="458" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" >5</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">平面示意图：坊格数量与位置经简化，非测绘复原图。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>长安坊市平面</h3>
+<p class="gsub">第 3 课 · “开元盛世”——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>中轴与宫城</b><p>宫城、皇城居北，朱雀大街纵贯南北构成中轴线，全城布局整齐对称。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>里坊</b><p>居民住宅区称“坊”，坊有坊墙、坊门，夜间关闭，便于管理。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>东西两市</b><p>商业区称“市”，东市、西市商铺林立，胡商云集，设市令管理交易。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>大明宫</b><p>城东北的大明宫是唐后期政治中心，含元殿气势恢宏。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>曲江池</b><p>城东南曲江池为游览胜地，折射盛世长安的繁华生活。</p></span></button>
+<div class="think"><b>想一想</b><br>“忆昔开元全盛日”——杜甫记忆中的盛世，究竟盛在哪里？</div>
+<div class="think"><b>记一记</b><br>713 改元开元，任用姚崇、宋璟，裁汰冗官、整顿吏治，考核地方。</div>
+</aside></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="安史之乱与藩镇割据"><style>.an{transform-box:fill-box;transform-origin:center}@keyframes mkflow{to{stroke-dashoffset:-48}}@keyframes mkpulse{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.14)}}@keyframes mkfade{from{opacity:.35}to{opacity:1}}</style><defs><clipPath id="mapclip-m4"><rect x="0" y="0" width="960" height="600" rx="18"/></clipPath></defs><image href="assets/maps/anshi.jpg" x="0" y="0" width="960" height="600" preserveAspectRatio="none" clip-path="url(#mapclip-m4)"/><rect x="1" y="1" width="958" height="598" rx="17" fill="none" stroke="#b99b6b" stroke-width="2"/><text x="946" y="588" font-size="13" text-anchor="end" fill="#5a4a33" stroke="#fff6df" stroke-width="3" style="paint-order:stroke">底图：Natural Earth + Terrarium DEM 地形</text><g data-step="0"><circle cx="605.6" cy="162.4" r="10" fill="#fff8e7" opacity=".85"/><circle cx="605.6" cy="162.4" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="592" y="148" font-size="18" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">范阳</text><circle cx="721.3" cy="103.4" r="10" fill="#fff8e7" opacity=".85"/><circle cx="721.3" cy="103.4" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="734" y="93" font-size="18" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">平卢</text><circle cx="495.7" cy="234.0" r="10" fill="#fff8e7" opacity=".85"/><circle cx="495.7" cy="234.0" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="482" y="220" font-size="18" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">河东</text><circle cx="317.2" cy="229.4" r="10" fill="#fff8e7" opacity=".85"/><circle cx="317.2" cy="229.4" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="330" y="217" font-size="18" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">朔方</text><circle cx="245.9" cy="300.0" r="10" fill="#fff8e7" opacity=".85"/><circle cx="245.9" cy="300.0" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="232" y="330" font-size="18" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">陇右</text><circle cx="211.6" cy="232.9" r="10" fill="#fff8e7" opacity=".85"/><circle cx="211.6" cy="232.9" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="198" y="219" font-size="18" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">河西</text><circle cx="253.6" cy="488.1" r="10" fill="#fff8e7" opacity=".85"/><circle cx="253.6" cy="488.1" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="240" y="520" font-size="18" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">剑南</text><g class="banner"><rect x="36" y="470" width="330" height="52" rx="13" fill="rgba(255,250,240,.97)" stroke="#5a7a3a" stroke-width="3"/><text x="201" y="506" font-size="19" text-anchor="middle" fill="#3f5c2a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">开元盛世 · 边镇节度使布防</text></g></g><circle cx="392.6" cy="358.6" r="13" fill="#fff8e7" opacity=".85"/><circle cx="392.6" cy="358.6" r="9" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="379" y="365" font-size="20" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">长安</text><circle cx="492.8" cy="348.7" r="12" fill="#fff8e7" opacity=".85"/><circle cx="492.8" cy="348.7" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="507" y="331" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">洛阳</text><g data-step="1"><path d="M605.6,162.4 L551.4,264.7 L492.8,348.7 L392.6,358.6" fill="none" stroke="#fff8e7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M605.6,162.4 L551.4,264.7 L492.8,348.7 L392.6,358.6" fill="none" stroke="#c0392b" stroke-width="9" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="668" y="286" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">755 安禄山范阳起兵</text><text x="440" y="314" font-size="19" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">两京失守</text></g><g data-step="2"><path d="M532,189 L569,167 L633,161 L698,173 L724,197 L711,226 L657,245 L592,242 L540,222 Z" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/><path d="M532,189 L569,167 L633,161 L698,173 L724,197 L711,226 L657,245 L592,242 L540,222 Z" fill="#cf6a52" fill-opacity=".58" stroke="#cf6a52" stroke-width="4" stroke-linejoin="round"/><text x="628" y="211" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">卢龙·成德·魏博</text><path d="M408,219 L441,198 L500,192 L559,204 L584,226 L571,254 L522,273 L462,270 L415,251 Z" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/><path d="M408,219 L441,198 L500,192 L559,204 L584,226 L571,254 L522,273 L462,270 L415,251 Z" fill="#7fa35c" fill-opacity=".58" stroke="#7fa35c" stroke-width="4" stroke-linejoin="round"/><text x="496" y="240" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">河东等镇</text><path d="M150,253 L186,231 L251,224 L315,237 L342,260 L328,289 L275,309 L209,306 L158,286 Z" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/><path d="M150,253 L186,231 L251,224 L315,237 L342,260 L328,289 L275,309 L209,306 L158,286 Z" fill="#5f93b8" fill-opacity=".58" stroke="#5f93b8" stroke-width="4" stroke-linejoin="round"/><text x="246" y="274" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">陇右·朔方</text><path d="M471,377 L509,356 L576,350 L643,362 L671,384 L657,412 L601,430 L533,428 L479,409 Z" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/><path d="M471,377 L509,356 L576,350 L643,362 L671,384 L657,412 L601,430 L533,428 L479,409 Z" fill="#c9a23d" fill-opacity=".58" stroke="#c9a23d" stroke-width="4" stroke-linejoin="round"/><text x="571" y="398" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">淮西·淄青等</text><path d="M162,473 L197,452 L258,446 L320,458 L346,481 L333,508 L281,527 L219,524 L169,505 Z" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/><path d="M162,473 L197,452 L258,446 L320,458 L346,481 L333,508 L281,527 L219,524 L169,505 Z" fill="#9678b8" fill-opacity=".58" stroke="#9678b8" stroke-width="4" stroke-linejoin="round"/><text x="254" y="494" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">剑南等镇</text><path d="M527,476 L563,455 L628,449 L692,460 L719,483 L705,511 L652,529 L586,526 L534,507 Z" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/><path d="M527,476 L563,455 L628,449 L692,460 L719,483 L705,511 L652,529 L586,526 L534,507 Z" fill="#4fae94" fill-opacity=".58" stroke="#4fae94" stroke-width="4" stroke-linejoin="round"/><text x="623" y="497" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">淮南等镇</text><g class="banner"><rect x="300" y="104" width="430" height="52" rx="13" fill="rgba(255,250,240,.97)" stroke="#8a5a2b" stroke-width="3"/><text x="515" y="140" font-size="19" text-anchor="middle" fill="#6d3b1f" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">763 平叛后：内地遍设藩镇，兵财之权下移</text></g></g><g data-step="3"><path d="M565.7,490.6 L525.7,420.0 L451.4,377.6 L392.6,358.6" fill="none" stroke="#fff8e7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.3s linear infinite" d="M565.7,490.6 L525.7,420.0 L451.4,377.6 L392.6,358.6" fill="none" stroke="#7a2d6e" stroke-width="8" stroke-dasharray="12 9" stroke-linecap="round" stroke-linejoin="round"/><text x="446" y="469" font-size="20" text-anchor="middle" fill="#5d2154" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">875 黄巢起义转战南北</text><g class="banner"><rect x="596" y="104" width="330" height="52" rx="13" fill="rgba(58,44,28,.94)" stroke="#3a2c1c" stroke-width="3"/><text x="761" y="140" font-size="20" text-anchor="middle" fill="#f7ecd2" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">907 朱温废唐 → 五代十国</text></g></g><g class="hot" data-step="0"><circle cx="265.8" cy="448.2" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="265.8" cy="448.2" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="266" y="454" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">1</text></g><g class="hot" data-step="1"><circle cx="645.6" cy="178.4" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="645.6" cy="178.4" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="646" y="184" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">2</text></g><g class="hot" data-step="2"><circle cx="449.7" cy="194.0" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="449.7" cy="194.0" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="450" y="200" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">3</text></g><g class="hot" data-step="3"><circle cx="567.1" cy="534.7" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="567.1" cy="534.7" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="567" y="541" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">4</text></g><rect x="18" y="16" width="432" height="76" rx="14" fill="rgba(255,250,240,.93)" stroke="#a98a56" stroke-width="2"/><text x="36" y="50" font-size="27" text-anchor="start" fill="#43301c" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">安史之乱与藩镇割据</text><text x="36" y="78" font-size="17" text-anchor="start" fill="#6d5636" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">755 → 907：由盛转衰（点选右侧步骤）</text><g><circle cx="916" cy="52" r="30" fill="rgba(255,248,231,.9)" stroke="#a98a5f" stroke-width="2"/><path d="M916,28 L923,52 L916,76 L909,52 Z" fill="#b3392e"/><text x="916" y="20" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">北</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">真实地形底图：藩镇色块为教学示意，非历史疆界测绘。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>安史之乱到唐亡</h3>
+<p class="gsub">第 4 课 · 安史之乱与唐朝衰亡——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>开元盛世</b><p>唐玄宗前期政治清明、经济繁荣，但边镇节度使拥兵自重，外重内轻。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>安史叛乱</b><p>755 年安禄山在范阳起兵，攻占洛阳、长安，战火延续八年，北方经济严重受损。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>藩镇割据</b><p>763 年平叛后内地遍设藩镇，藩镇掌握兵权、财权，中央权威大为削弱。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>黄巢与唐亡</b><p>875 年黄巢起义沉重打击唐朝统治；907 年朱温废唐建后梁，五代十国开始。</p></span></button>
+<div class="think"><b>想一想</b><br>一场持续八年的叛乱，为什么会让一个王朝再也回不到从前？</div>
+<div class="think"><b>记一记</b><br>玄宗后期怠政，节度使拥兵自重、外重内轻；755 安禄山范阳起兵，两京失守。</div>
+</aside></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="民族交往与交融"><style>.an{transform-box:fill-box;transform-origin:center}@keyframes mkflow{to{stroke-dashoffset:-48}}@keyframes mkpulse{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.14)}}@keyframes mkfade{from{opacity:.35}to{opacity:1}}</style><defs><clipPath id="mapclip-m5"><rect x="0" y="0" width="960" height="600" rx="18"/></clipPath></defs><image href="assets/maps/wencheng.jpg" x="0" y="0" width="960" height="600" preserveAspectRatio="none" clip-path="url(#mapclip-m5)"/><rect x="1" y="1" width="958" height="598" rx="17" fill="none" stroke="#b99b6b" stroke-width="2"/><text x="946" y="588" font-size="13" text-anchor="end" fill="#5a4a33" stroke="#fff6df" stroke-width="3" style="paint-order:stroke">底图：Natural Earth + Terrarium DEM 地形</text><text x="324" y="360" font-size="21" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">吐蕃（青藏高原）</text><text x="234" y="87" font-size="19" text-anchor="middle" fill="#7a5c33" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">天山</text><text x="190" y="158" font-size="17" text-anchor="middle" fill="#8a6d45" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">塔里木盆地</text><g data-step="0"><path d="M746.7,318.0 L647.6,305.5 L587.2,256.4 L488.9,261.8 L401.8,376.4 L349.1,445.9" fill="none" stroke="#fff8e7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M746.7,318.0 L647.6,305.5 L587.2,256.4 L488.9,261.8 L401.8,376.4 L349.1,445.9" fill="none" stroke="#c8432b" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="558" y="349" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">641 文成公主入藏</text></g><circle cx="746.7" cy="318.0" r="13" fill="#fff8e7" opacity=".85"/><circle cx="746.7" cy="318.0" r="9" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="762" y="308" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">长安</text><circle cx="349.1" cy="445.9" r="12" fill="#fff8e7" opacity=".85"/><circle cx="349.1" cy="445.9" r="8" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="335" y="476" font-size="20" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">逻些</text><g data-step="1"><g class="banner"><rect x="500" y="104" width="430" height="52" rx="13" fill="rgba(255,250,240,.97)" stroke="#b3392e" stroke-width="3"/><text x="715" y="140" font-size="19" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">带去技术 · 历法 · 佛教，唐蕃“和同为一家”</text></g></g><g data-step="2"><circle class="an" style="animation:mkpulse 1.8s ease-in-out infinite alternate" cx="166.3" cy="116.7" r="42" fill="#1f6b52" opacity=".22" stroke="#1f6b52" stroke-width="3" stroke-dasharray="8 7"/></g><circle cx="166.3" cy="116.7" r="12" fill="#fff8e7" opacity=".85"/><circle cx="166.3" cy="116.7" r="8" fill="#1f6b52" stroke="#fff8e7" stroke-width="2.5"/><text x="166" y="175" font-size="19" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">安西都护府（龟兹）</text><g data-step="3"><circle class="an" style="animation:mkpulse 1.8s ease-in-out infinite alternate" cx="305.3" cy="59.2" r="42" fill="#245d7d" opacity=".22" stroke="#245d7d" stroke-width="3" stroke-dasharray="8 7"/></g><circle cx="305.3" cy="59.2" r="12" fill="#fff8e7" opacity=".85"/><circle cx="305.3" cy="59.2" r="8" fill="#245d7d" stroke="#fff8e7" stroke-width="2.5"/><text x="305" y="31" font-size="19" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">北庭都护府（庭州）</text><text x="279" y="224" font-size="18" text-anchor="middle" fill="#3f5c2a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">分治天山南北 · 丝绸之路畅通</text><g data-step="4"><g class="banner"><rect x="716" y="452" width="220" height="80" rx="13" fill="rgba(255,250,240,.97)" stroke="#8a6d45" stroke-width="3"/><text x="826" y="488" font-size="18" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">823 唐蕃会盟碑</text><text x="826" y="516" font-size="18" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">互不侵犯 · 汉藏友好</text></g></g><g><rect x="36" y="470" width="226" height="94" rx="12" fill="rgba(255,250,240,.93)" stroke="#b99b6b" stroke-width="2"/><text x="52" y="497" font-size="18" text-anchor="start" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">图例</text><path d="M52,516 H94" stroke="#c8432b" stroke-width="6" stroke-dasharray="10 7" fill="none" stroke-linecap="round"/><text x="104" y="522" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">和亲路线</text><circle cx="73" cy="546" r="8" fill="#1f6b52" stroke="#fff8e7" stroke-width="2"/><text x="104" y="552" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">都护府治所</text></g><g class="hot" data-step="0"><circle cx="488.9" cy="221.8" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="488.9" cy="221.8" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="489" y="228" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">1</text></g><g class="hot" data-step="1"><circle cx="677.6" cy="259.5" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="677.6" cy="259.5" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="678" y="266" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">2</text></g><g class="hot" data-step="2"><circle cx="122.30000000000001" cy="86.7" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="122.30000000000001" cy="86.7" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="122" y="93" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">3</text></g><g class="hot" data-step="3"><circle cx="349.3" cy="43.2" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="349.3" cy="43.2" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="349" y="49" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">4</text></g><g class="hot" data-step="4"><circle cx="393.1" cy="471.9" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="393.1" cy="471.9" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="393" y="478" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">5</text></g><rect x="18" y="16" width="396" height="76" rx="14" fill="rgba(255,250,240,.93)" stroke="#a98a56" stroke-width="2"/><text x="36" y="50" font-size="27" text-anchor="start" fill="#43301c" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">民族交往与交融</text><text x="36" y="78" font-size="17" text-anchor="start" fill="#6d5636" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">和亲、册封、都护府、互市：开明的民族政策</text><g><circle cx="916" cy="52" r="30" fill="rgba(255,248,231,.9)" stroke="#a98a5f" stroke-width="2"/><path d="M916,28 L923,52 L916,76 L909,52 Z" fill="#b3392e"/><text x="916" y="20" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">北</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">真实地形底图：治所按经纬度落点，路线为教学示意。安西都护府设立年份教材作 640 年。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>文成公主与都护府</h3>
+<p class="gsub">第 5 课 · 隋唐时期的民族交往与交融——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>文成入藏</b><p>641 年文成公主入藏与松赞干布联姻，唐蕃关系日益密切。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>交融一家</b><p>文成公主带去手工技术、历法与佛教经典；710 年金城公主再嫁吐蕃，唐蕃“和同为一家”。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>安西都护府</b><p>640 年设安西都护府（治龟兹），管理西域天山以南地区。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>北庭都护府</b><p>702 年设北庭都护府（治庭州），与安西分治天山南北，丝绸之路畅通。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>唐蕃会盟碑</b><p>823 年唐蕃会盟立碑，约定互不侵犯，是汉藏友好交往的历史见证。</p></span></button>
+<div class="think"><b>想一想</b><br>文成公主入藏，带去的为什么不只是嫁妆？</div>
+<div class="think"><b>记一记</b><br>和亲、册封、设都护府、互市并用，开明平等。</div>
+</aside></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><svg viewBox="0 0 960 600" style="font-family:'Noto Serif SC','Songti SC',serif" role="img" aria-label="中外文化交流"><style>.an{transform-box:fill-box;transform-origin:center}@keyframes mkflow{to{stroke-dashoffset:-48}}@keyframes mkpulse{from{opacity:.6;transform:scale(.9)}to{opacity:1;transform:scale(1.14)}}@keyframes mkfade{from{opacity:.35}to{opacity:1}}</style><defs><clipPath id="mapclip-m6"><rect x="0" y="0" width="960" height="600" rx="18"/></clipPath></defs><image href="assets/maps/exchange.jpg" x="0" y="0" width="960" height="600" preserveAspectRatio="none" clip-path="url(#mapclip-m6)"/><rect x="1" y="1" width="958" height="598" rx="17" fill="none" stroke="#b99b6b" stroke-width="2"/><text x="946" y="588" font-size="13" text-anchor="end" fill="#5a4a33" stroke="#fff6df" stroke-width="3" style="paint-order:stroke">底图：Natural Earth + Terrarium DEM 地形</text><text x="526" y="182" font-size="34" text-anchor="middle" fill="#7a5c33" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">唐</text><text x="172" y="364" font-size="24" text-anchor="middle" fill="#7a5c33" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">天竺</text><text x="896" y="158" font-size="21" text-anchor="middle" fill="#7a5c33" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">日本</text><text x="750" y="200" font-size="19" text-anchor="middle" fill="#7a5c33" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">新罗</text><circle cx="540.8" cy="257.5" r="13" fill="#fff8e7" opacity=".85"/><circle cx="540.8" cy="257.5" r="9" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="527" y="288" font-size="20" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">长安</text><circle cx="702.2" cy="292.9" r="11" fill="#fff8e7" opacity=".85"/><circle cx="702.2" cy="292.9" r="7" fill="#b3392e" stroke="#fff8e7" stroke-width="2.5"/><text x="716" y="301" font-size="20" text-anchor="start" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">扬州</text><circle cx="236.1" cy="100.9" r="10" fill="#fff8e7" opacity=".85"/><circle cx="236.1" cy="100.9" r="6" fill="#5a7a3a" stroke="#fff8e7" stroke-width="2.5"/><text x="236" y="83" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">高昌</text><circle cx="178.4" cy="424.7" r="11" fill="#fff8e7" opacity=".85"/><circle cx="178.4" cy="424.7" r="7" fill="#7a4fa3" stroke="#fff8e7" stroke-width="2.5"/><text x="178" y="461" font-size="18" text-anchor="middle" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">那烂陀寺</text><circle cx="954.9" cy="251.3" r="11" fill="#fff8e7" opacity=".85"/><circle cx="954.9" cy="251.3" r="7" fill="#2e6ea3" stroke="#fff8e7" stroke-width="2.5"/><text x="939" y="237" font-size="18" text-anchor="end" fill="#33261a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">奈良</text><g data-step="0"><path d="M540.8,257.5 L402.9,218.2 L236.1,100.9 L125.4,127.3 L32.8,227.3 L94.5,354.5 L178.4,424.7" fill="none" stroke="#fff8e7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M540.8,257.5 L402.9,218.2 L236.1,100.9 L125.4,127.3 L32.8,227.3 L94.5,354.5 L178.4,424.7" fill="none" stroke="#c8432b" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="295" y="293" font-size="20" text-anchor="middle" fill="#8c2b1d" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">玄奘西行 627</text></g><g data-step="1"><path d="M178.4,424.7 L279.6,381.8 L372.1,345.5 L465.7,324.2 L540.8,257.5" fill="none" stroke="#fff8e7" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.3s linear infinite" d="M178.4,424.7 L279.6,381.8 L372.1,345.5 L465.7,324.2 L540.8,257.5" fill="none" stroke="#d97b29" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round" stroke-linejoin="round"/><text x="341" y="434" font-size="19" text-anchor="middle" fill="#9c5510" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">645 携经归国 · 译经 · 《大唐西域记》</text></g><g data-step="2"><path d="M702.2,292.9 L749.8,318.2 L803.8,290.9 L873.2,267.3 L954.9,251.3" fill="none" stroke="#fff8e7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M702.2,292.9 L749.8,318.2 L803.8,290.9 L873.2,267.3 L954.9,251.3" fill="none" stroke="#2e6ea3" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="812" y="347" font-size="20" text-anchor="middle" fill="#1f4f73" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">鉴真东渡 753 到达日本奈良</text></g><g data-step="3"><path d="M954.9,251.3 L865.5,230.9 L773.0,230.9 L719.0,260.0 L702.2,292.9 L603.4,272.7 L540.8,257.5" fill="none" stroke="#fff8e7" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/><path class="an" style="animation:mkflow 1.1s linear infinite" d="M954.9,251.3 L865.5,230.9 L773.0,230.9 L719.0,260.0 L702.2,292.9 L603.4,272.7 L540.8,257.5" fill="none" stroke="#2e8b6e" stroke-width="8" stroke-dasharray="14 10" stroke-linecap="round" stroke-linejoin="round"/><text x="804" y="198" font-size="20" text-anchor="middle" fill="#1f6b52" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">遣唐使来唐学习</text></g><g data-step="4"><g class="banner"><rect x="36" y="470" width="420" height="52" rx="13" fill="rgba(255,250,240,.97)" stroke="#5a7a3a" stroke-width="3"/><text x="246" y="506" font-size="20" text-anchor="middle" fill="#3f5c2a" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">制度 · 文字 · 建筑 · 佛学双向传播</text></g></g><g><rect x="700" y="436" width="224" height="124" rx="12" fill="rgba(255,250,240,.93)" stroke="#b99b6b" stroke-width="2"/><text x="716" y="463" font-size="18" text-anchor="start" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">图例</text><path d="M716,482 H758" stroke="#c8432b" stroke-width="6" stroke-dasharray="10 7" fill="none" stroke-linecap="round"/><text x="768" y="488" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">玄奘西行</text><path d="M716,512 H758" stroke="#2e6ea3" stroke-width="6" stroke-dasharray="10 7" fill="none" stroke-linecap="round"/><text x="768" y="518" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">鉴真东渡</text><path d="M716,542 H758" stroke="#2e8b6e" stroke-width="6" stroke-dasharray="10 7" fill="none" stroke-linecap="round"/><text x="768" y="548" font-size="17" text-anchor="start" fill="#33261a" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">遣唐使</text></g><g class="hot" data-step="0"><circle cx="236.1" cy="60.900000000000006" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="236.1" cy="60.900000000000006" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="236" y="67" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">1</text></g><g class="hot" data-step="1"><circle cx="372.1" cy="389.5" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="372.1" cy="389.5" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="372" y="396" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">2</text></g><g class="hot" data-step="2"><circle cx="803.8" cy="334.9" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="803.8" cy="334.9" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="804" y="341" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">3</text></g><g class="hot" data-step="3"><circle cx="721.0" cy="186.9" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="721.0" cy="186.9" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="721" y="193" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">4</text></g><g class="hot" data-step="4"><circle cx="496.79999999999995" cy="217.5" r="28" fill="transparent"/><circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="496.79999999999995" cy="217.5" r="15" fill="#c8432b" stroke="#fff8e7" stroke-width="3"/><text x="497" y="224" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold" style="paint-order:stroke;stroke:#43301c;stroke-width:5px;stroke-linejoin:round">5</text></g><rect x="18" y="16" width="432" height="76" rx="14" fill="rgba(255,250,240,.93)" stroke="#a98a56" stroke-width="2"/><text x="36" y="50" font-size="27" text-anchor="start" fill="#43301c" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">中外文化交流</text><text x="36" y="78" font-size="17" text-anchor="start" fill="#6d5636" font-weight="600" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">陆上丝路与海上航线：有人来学习，也有人去传法</text><g><circle cx="916" cy="52" r="30" fill="rgba(255,248,231,.9)" stroke="#a98a5f" stroke-width="2"/><path d="M916,28 L923,52 L916,76 L909,52 Z" fill="#b3392e"/><text x="916" y="20" font-size="17" text-anchor="middle" fill="#5a4326" font-weight="bold" style="paint-order:stroke;stroke:rgba(255,250,238,.96);stroke-width:5px;stroke-linejoin:round">北</text></g></svg></div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">真实地形底图：航线与陆路走向为教学示意，非实际航迹。鉴真到达日本年份教材有 753/754 两种表述。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>玄奘 · 鉴真 · 遣唐使</h3>
+<p class="gsub">第 6 课 · 隋唐时期的中外文化交流——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>玄奘西行</b><p>627 年玄奘出发，经高昌等地西行天竺，在那烂陀寺研习佛法。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>携经归国</b><p>645 年玄奘携大量佛经归国主持译经，口述《大唐西域记》。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>鉴真东渡</b><p>鉴真六次东渡，753 年到达日本（754 年抵奈良），传戒律与唐文化，主持唐招提寺。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>遣唐使来唐</b><p>日本先后派出十余次遣唐使，留学生、学问僧学习唐的制度、文字、建筑与艺术。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>双向交流</b><p>制度、文字、建筑、佛学在东亚与南亚之间双向传播，长安成为世界性都市。</p></span></button>
+<div class="think"><b>想一想</b><br>同一条海路，为什么既有人来学习，也有人去传法？</div>
+<div class="think"><b>记一记</b><br>遣隋使、遣唐使十余次来华，学制度、文字、建筑；阿倍仲麻吕留唐任官。</div>
+</aside></div></section><section class="screen"><div class="split" data-module>
+<div class="stagebox"><div class="stage"><style>
+.bz-wrap{max-width:960px;margin:0 auto;background:#FFFDF8;border:1px solid #E3D9C8;
+border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(60,45,20,.10);
+font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#2B2620}
+.bz-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;
+padding:14px 18px 10px}
+.bz-head b{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:19px;letter-spacing:1px}
+.bz-head b i{font-style:normal;color:#B23A2E}
+.bz-hint{font-size:12.5px;color:#6B6257}
+.bz-stage{position:relative;width:100%;aspect-ratio:8/5;max-height:600px;
+background:linear-gradient(180deg,#DCEBF2 0%,#EDF0E4 55%,#F3EAD8 100%)}
+.bz-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bz-gl{touch-action:none;cursor:grab}
+.bz-gl:active{cursor:grabbing}
+.bz-dim{pointer-events:none}
+.bz-msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+text-align:center;padding:24px;font-size:14.5px;line-height:1.9;color:#6B6257}
+.bz-msg.on{display:flex}
+.bz-msg b{color:#B23A2E}
+.bz-bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 4px}
+.bz-bar button{min-height:44px;border-radius:999px;border:1px solid #E3D9C8;background:#fff;
+padding:8px 18px;font-size:14px;cursor:pointer;font-family:inherit;color:#2B2620}
+.bz-bar button.on{background:#B23A2E;border-color:#B23A2E;color:#fff;font-weight:700}
+.bz-cap{padding:8px 18px 4px;font-size:14.5px;line-height:1.8;min-height:52px}
+.bz-cap b{color:#B23A2E}
+.bz-note{padding:0 18px 14px;font-size:12.5px;line-height:1.7;color:#6B6257}
+@media (max-width:640px){.bz-stage{aspect-ratio:4/3}.bz-head b{font-size:17px}}
+</style>
+<div class="bz-wrap" data-glb="assets/models/zhaozhou.glb">
+  <div class="bz-head"><b>赵州桥 · <i>真 3D</i></b><span class="bz-hint">隋 · 李春 · 约 605 年 ｜ 拖动旋转 · 滚轮/双指缩放 · 点击部件查看</span></div>
+  <div class="bz-stage"><canvas class="bz-gl" aria-label="赵州桥三维模型，可拖动旋转"></canvas><canvas class="bz-dim"></canvas><div class="bz-msg" role="status"></div></div>
+  <div class="bz-bar" role="group" aria-label="赵州桥部件"><button type="button" data-bz-step="-1">全览</button><button type="button" data-bz-step="0">主拱</button><button type="button" data-bz-step="1">敞肩小拱</button><button type="button" data-bz-step="2">桥台</button><button type="button" data-bz-step="3">栏板望柱</button><button type="button" data-bz-step="4">尺寸</button></div>
+  <p class="bz-cap"></p>
+  <p class="bz-note">还原边界：净跨 37.02m、矢高 7.23m、全长 64.40m、桥宽约 9m、4 个敞肩小拱、28 道拱券并列按史实尺寸建模；拱券厚度、小拱跨径、桥台轮廓与栏板望柱形制为近似示意，石纹为程序化丁顺砌纹理。</p>
+</div>
+<script>
+(function(){
+'use strict';
+var wrap=(document.currentScript&&document.currentScript.previousElementSibling)||
+         document.querySelector('.bz-wrap');
+if(!wrap)return;
+var glCanvas=wrap.querySelector('.bz-gl'),dimCanvas=wrap.querySelector('.bz-dim'),
+    msg=wrap.querySelector('.bz-msg'),cap=wrap.querySelector('.bz-cap'),
+    btns=[].slice.call(wrap.querySelectorAll('[data-bz-step]'));
+var STEP_NODE=['main_arch','small_arches','abutments','deck_railing',null];
+var STEP_CAP=[
+ '<b>主拱</b>：单孔石拱，净跨 37.02 米、矢高 7.23 米，跨度大而弧形平缓；'+
+ '拱券由 <b>28 道</b>拱券并列砌筑（放大可数券缝），一道损坏不致全桥垮塌。',
+ '<b>敞肩小拱</b>：主拱两肩各开 2 个小拱、共 <b>4 个</b>，既减轻桥身自重、节省石料，'+
+ '涨水时又能分流泄洪。这是世界桥梁史上的首创，赵州桥是现存最古老的敞肩石拱桥。',
+ '<b>桥台</b>：两端桥台承托主拱传来的推力，翼墙与两岸相接；桥全长 64.40 米。'+
+ '主拱弧形平缓，推力大，桥台与地基的稳固正是它屹立千四百年的关键。',
+ '<b>栏板望柱</b>：桥面随拱势微隆，宽约 9 米，两侧设栏板与望柱，行人车马通行其上。'+
+ '（栏杆形制为示意复原）',
+ '<b>尺寸</b>：净跨 37.02 米 · 矢高 7.23 米 · 全长 64.40 米 · 桥宽约 9 米。'+
+ '模型按真实尺寸（米）建模，标注线贴在桥身正前方平面上。'];
+var CAP0='<b>赵州桥</b>：隋朝工匠李春设计建造，约 605 年建成，横跨洨河。'+
+ '点上方按钮或直接点模型部件，逐个看它的结构。';
+var step=-1,items=[],ready=false;
+function fail(why){
+  msg.innerHTML='<div><b>3D 模型未能加载</b>（'+why+'）。<br>'+
+   '赵州桥：隋李春约 605 年建，净跨 37.02 米、矢高 7.23 米、全长 64.40 米、'+
+   '桥宽约 9 米，敞肩小拱 4 个，主拱 28 道拱券并列。<br>'+
+   '请经 http(s) 打开页面，并确认 assets/models/zhaozhou.glb 已随站点发布。</div>';
+  msg.classList.add('on');
+}
+function setStep(i){
+  step=(i===undefined||i===null)?-1:Math.max(-1,Math.min(4,i|0));
+  btns.forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-bz-step')===step);});
+  cap.innerHTML=step<0?CAP0:STEP_CAP[step];
+  dimCanvas.style.display=step===4?'block':'none';
+  if(step===4){resize(false);theta=0.16;phi=1.22;
+    dist=Math.max(fitDist()*1.14,74);
+    /* 直接落位，不靠逐帧逼近，避免截图/首帧仍是旧近景、标注挤成一团 */
+    cur.theta=theta;cur.phi=phi;cur.dist=dist;}
+  document.dispatchEvent(new CustomEvent('bridge-step',{detail:{step:step}}));
+}
+window.__bridgeStep=setStep;
+btns.forEach(function(b){b.addEventListener('click',function(){
+  var i=+b.getAttribute('data-bz-step');setStep(i===step?-1:i);stopAuto();});});
+
+/* ---------- GLB 解析（借鉴科学七下 b3d.js 的 parseGLB/accessorData） ---------- */
+function parseGLB(buf){
+  var dv=new DataView(buf);
+  if(dv.getUint32(0,true)!==0x46546C67)throw new Error('not glb');
+  var len=dv.getUint32(8,true),off=12,json=null,bin=null;
+  while(off<len){
+    var cl=dv.getUint32(off,true),ct=dv.getUint32(off+4,true);
+    var data=buf.slice(off+8,off+8+cl);
+    if(ct===0x4E4F534A)json=JSON.parse(new TextDecoder().decode(data));
+    else if(ct===0x004E4942)bin=data;
+    off+=8+cl+((cl%4)?4-cl%4:0);
+  }
+  return{json:json,bin:bin};
+}
+function accessorData(g,idx){
+  var acc=g.json.accessors[idx],bv=g.json.bufferViews[acc.bufferView];
+  var comp={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array}[acc.componentType];
+  var n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[acc.type];
+  var start=(bv.byteOffset||0)+(acc.byteOffset||0);
+  return{data:new comp(g.bin,start,acc.count*n),n:n,count:acc.count,
+         type:acc.componentType,normalized:!!acc.normalized};
+}
+
+/* ---------- 极简 WebGL1 渲染 ---------- */
+var gl=glCanvas.getContext('webgl',{alpha:true,antialias:true})||
+       glCanvas.getContext('experimental-webgl');
+if(!gl){fail('浏览器不支持 WebGL');return;}
+var VS='attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;attribute vec4 aCol;'+
+ 'uniform mat4 uMvp;varying vec3 vN;varying vec2 vUv;varying vec4 vC;varying vec3 vW;'+
+ 'void main(){vN=aNor;vUv=aUv;vC=aCol;vW=aPos;gl_Position=uMvp*vec4(aPos,1.0);}';
+var FS='precision highp float;varying vec3 vN;varying vec2 vUv;varying vec4 vC;varying vec3 vW;'+
+ 'uniform sampler2D uTex;uniform float uTexOn;uniform vec4 uBase;uniform float uDim;'+
+ 'uniform float uBoost;uniform float uShine;uniform vec3 uCam;'+
+ 'void main(){vec3 base=uBase.rgb*vC.rgb;'+
+ 'if(uTexOn>0.5)base*=texture2D(uTex,vUv).rgb;'+
+ 'vec3 N=normalize(vN);vec3 L=normalize(vec3(0.55,0.8,0.45));'+
+ 'float dif=max(dot(N,L),0.0);float hemi=0.55+0.45*N.y;'+
+ 'vec3 col=base*(0.34*hemi+1.02*dif+0.18);'+
+ 'vec3 V=normalize(uCam-vW);vec3 H=normalize(L+V);'+
+ 'col+=pow(max(dot(N,H),0.0),42.0)*uShine;'+
+ 'float lum=dot(col,vec3(0.35,0.45,0.20));'+
+ 'col=mix(col,vec3(lum)*0.55,uDim);'+
+ 'col=mix(col,col*vec3(1.28,0.94,0.64)+vec3(0.07,0.02,0.0),uBoost);'+
+ 'gl_FragColor=vec4(col,uBase.a*vC.a);}';
+function shader(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);
+  gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))
+  throw new Error(gl.getShaderInfoLog(s));return s;}
+var prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);gl.useProgram(prog);
+var A={},U={};
+['aPos','aNor','aUv','aCol'].forEach(function(k){A[k]=gl.getAttribLocation(prog,k);});
+['uMvp','uTex','uTexOn','uBase','uDim','uBoost','uShine','uCam'].forEach(
+  function(k){U[k]=gl.getUniformLocation(prog,k);});
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);
+gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+
+function buffer(data){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
+function buildItems(g){
+  var textures={};
+  (g.json.images||[]).forEach(function(img,i){
+    var bv=g.json.bufferViews[img.bufferView];
+    var bytes=new Uint8Array(g.bin,bv.byteOffset||0,bv.byteLength);
+    var tex=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,
+                  new Uint8Array([200,190,170,255]));
+    var im=new Image();
+    im.onload=function(){gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      var aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+      if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(16,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      gl.generateMipmap(gl.TEXTURE_2D);};
+    im.src=URL.createObjectURL(new Blob([bytes],{type:img.mimeType||'image/png'}));
+    textures[i]=tex;
+  });
+  g.json.nodes.forEach(function(node){
+    if(node.mesh===undefined)return;
+    g.json.meshes[node.mesh].primitives.forEach(function(p){
+      var pos=accessorData(g,p.attributes.POSITION),
+          nor=accessorData(g,p.attributes.NORMAL),
+          uv=accessorData(g,p.attributes.TEXCOORD_0),
+          col=accessorData(g,p.attributes.COLOR_0),
+          idx=accessorData(g,p.indices);
+      var md=g.json.materials[p.material]||{},pbr=md.pbrMetallicRoughness||{};
+      var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx.data,gl.STATIC_DRAW);
+      items.push({node:node.name,posBuf:buffer(pos.data),norBuf:buffer(nor.data),
+        uvBuf:buffer(uv.data),colBuf:buffer(col.data),idxBuf:ib,
+        count:idx.count,idxType:idx.type===5125?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,
+        base:pbr.baseColorFactor||[1,1,1,1],
+        tex:pbr.baseColorTexture?textures[g.json.textures[pbr.baseColorTexture.index].source]:null,
+        shine:md.name==='water'?0.55:0.05,alpha:md.alphaMode==='BLEND',
+        cpuPos:pos.data,cpuIdx:idx.data});
+    });
+  });
+}
+
+/* ---------- 相机与矩阵 ---------- */
+var target=[0,5.2,0],theta=0.62,phi=1.16,dist=84,
+    cur={theta:theta,phi:phi,dist:dist},auto=true,interacted=false;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)auto=false;
+function stopAuto(){auto=false;}
+function fitDist(){
+  var w=glCanvas.clientWidth||960,h=glCanvas.clientHeight||600,asp=w/h;
+  var hfov=2*Math.atan(Math.tan(19*Math.PI/180)*asp);
+  return Math.max(58,Math.min(150,40.5/Math.tan(hfov/2)));
+}
+function perspective(fovy,asp,near,far){
+  var f=1/Math.tan(fovy/2),m=new Float32Array(16);
+  m[0]=f/asp;m[5]=f;m[10]=(far+near)/(near-far);m[11]=-1;
+  m[14]=2*far*near/(near-far);return m;}
+function lookAt(eye,c,up){
+  var z=norm(sub(eye,c)),x=norm(cross(up,z)),y=cross(z,x),m=new Float32Array(16);
+  m[0]=x[0];m[4]=x[1];m[8]=x[2];m[1]=y[0];m[5]=y[1];m[9]=y[2];
+  m[2]=z[0];m[6]=z[1];m[10]=z[2];
+  m[12]=-dot(x,eye);m[13]=-dot(y,eye);m[14]=-dot(z,eye);m[15]=1;return m;}
+function mul(a,b){var m=new Float32Array(16);
+  for(var c=0;c<4;c++)for(var r=0;r<4;r++){var s=0;
+    for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];m[c*4+r]=s;}return m;}
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function norm(a){var l=Math.sqrt(dot(a,a))||1;return[a[0]/l,a[1]/l,a[2]/l];}
+function eyePos(){return[target[0]+cur.dist*Math.sin(cur.phi)*Math.sin(cur.theta),
+  target[1]+cur.dist*Math.cos(cur.phi),
+  target[2]+cur.dist*Math.sin(cur.phi)*Math.cos(cur.theta)];}
+var mvp=null;
+/* 关键修复：章课件里本模块初始化时所在 .screen 是 display:none，
+   clientWidth=0，旧版 resize 直接 return，画布停在默认 300x150，
+   显示时被 CSS 拉满舞台——模型发糊、尺寸标注被放大近 3 倍且裁切，
+   改字号/相机距离都无效。必须在舞台真正可见（尺寸非零）时重设画布，
+   并在每帧自检 backing 尺寸与 CSS 尺寸是否一致。 */
+var sized=false;
+function resize(keepDist){
+  var dpr=Math.min(window.devicePixelRatio||1,3);
+  var w=glCanvas.clientWidth,h=glCanvas.clientHeight;
+  if(!w||!h)return false;
+  var bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+  if(glCanvas.width!==bw||glCanvas.height!==bh){
+    glCanvas.width=bw;glCanvas.height=bh;
+    dimCanvas.width=bw;dimCanvas.height=bh;
+    gl.viewport(0,0,bw,bh);
+  }
+  if(!sized){sized=true;
+    if(!interacted&&step!==4){dist=fitDist();cur.dist=dist;}}
+  else if(!keepDist&&!interacted&&step!==4){dist=fitDist();cur.dist=dist;}
+  return true;
+}
+window.addEventListener('resize',function(){resize(false);});
+if(window.ResizeObserver){
+  new ResizeObserver(function(){resize(true);})
+    .observe(wrap.querySelector('.bz-stage'));
+}
+
+/* ---------- 尺寸标注叠加 ---------- */
+var DIMS=[
+ {a:[-18.51,2.2,5.4],b:[18.51,2.2,5.4],t:'净跨 37.02 m',dy:18},
+ {a:[0,2.2,5.4],b:[0,9.43,5.4],t:'矢高 7.23 m',dx:44},
+ {a:[-32.2,6.3,5.4],b:[32.2,6.3,5.4],t:'全长 64.40 m',dy:-14},
+ {a:[32.2,8.4,-4.65],b:[32.2,8.4,4.65],t:'桥宽约 9 m',dy:-14}];
+function project(p){
+  var v=[p[0],p[1],p[2],1],o=[0,0,0,0];
+  for(var r=0;r<4;r++){var s=0;for(var c=0;c<4;c++)s+=mvp[c*4+r]*v[c];o[r]=s;}
+  if(o[3]<=0)return null;
+  return[(o[0]/o[3]*0.5+0.5)*dimCanvas.width,(0.5-o[1]/o[3]*0.5)*dimCanvas.height];
+}
+function drawDims(){
+  var ctx=dimCanvas.getContext('2d');ctx.clearRect(0,0,dimCanvas.width,dimCanvas.height);
+  if(step!==4||!mvp)return;
+  var dpr=Math.min(window.devicePixelRatio||1,3);
+  ctx.strokeStyle='#B23A2E';ctx.fillStyle='#B23A2E';ctx.lineWidth=1.6*dpr;
+  ctx.font='700 '+(13*dpr)+'px sans-serif';ctx.textAlign='center';
+  DIMS.forEach(function(d){
+    var a=project(d.a),b=project(d.b);if(!a||!b)return;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    [a,b].forEach(function(p){ctx.beginPath();
+      ctx.arc(p[0],p[1],3*dpr,0,7);ctx.fill();});
+    var mx=(a[0]+b[0])/2+(d.dx||0)*dpr,my=(a[1]+b[1])/2+(d.dy||0)*dpr;
+    var w=ctx.measureText(d.t).width+14*dpr;
+    mx=Math.max(w/2+6*dpr,Math.min(dimCanvas.width-w/2-6*dpr,mx));
+    my=Math.max(17*dpr,Math.min(dimCanvas.height-17*dpr,my));
+    ctx.fillStyle='rgba(255,253,248,0.92)';
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(mx-w/2,my-12*dpr,w,24*dpr,12*dpr);
+    else ctx.rect(mx-w/2,my-12*dpr,w,24*dpr);
+    ctx.fill();
+    ctx.strokeStyle='rgba(178,58,46,0.5)';ctx.stroke();
+    ctx.fillStyle='#B23A2E';ctx.fillText(d.t,mx,my+4.8*dpr);
+    ctx.strokeStyle='#B23A2E';
+  });
+}
+
+/* ---------- 渲染循环 ---------- */
+function draw(){
+  requestAnimationFrame(draw);
+  if(!ready||document.hidden)return;
+  /* 舞台由隐藏变可见时 clientWidth 才非零；backing 不一致就当帧重设 */
+  var dprNow=Math.min(window.devicePixelRatio||1,3);
+  if(glCanvas.clientWidth&&
+     Math.abs(glCanvas.width-glCanvas.clientWidth*dprNow)>2)resize(true);
+  if(auto)theta+=0.0009;
+  cur.theta+=(theta-cur.theta)*0.14;cur.phi+=(phi-cur.phi)*0.14;
+  cur.dist+=(dist-cur.dist)*0.14;
+  var eye=eyePos(),asp=glCanvas.width/Math.max(glCanvas.height,1);
+  mvp=mul(perspective(38*Math.PI/180,asp,0.5,420),lookAt(eye,target,[0,1,0]));
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U.uMvp,false,mvp);
+  gl.uniform3fv(U.uCam,eye);gl.uniform1i(U.uTex,0);
+  var sel=step>=0?STEP_NODE[step]:null;
+  var ordered=items.slice().sort(function(a,b){return(a.alpha?1:0)-(b.alpha?1:0);});
+  ordered.forEach(function(it){
+    var isSel=sel&&it.node===sel;
+    var dim=0,boost=0;
+    if(step===4)dim=it.node==='river_banks'?0.35:0.08;
+    else if(sel){if(isSel)boost=0.85;else dim=it.node==='river_banks'?0.55:0.72;}
+    gl.uniform1f(U.uDim,dim);gl.uniform1f(U.uBoost,boost);
+    gl.uniform1f(U.uShine,it.shine);
+    gl.uniform4fv(U.uBase,it.base);
+    gl.uniform1f(U.uTexOn,it.tex?1:0);
+    if(it.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,it.tex);}
+    gl.depthMask(!it.alpha);
+    function attr(loc,buf,size,type,normd){
+      gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc,size,type,!!normd,0,0);}
+    attr(A.aPos,it.posBuf,3,gl.FLOAT);attr(A.aNor,it.norBuf,3,gl.FLOAT);
+    attr(A.aUv,it.uvBuf,2,gl.FLOAT);attr(A.aCol,it.colBuf,4,gl.UNSIGNED_BYTE,true);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,it.idxBuf);
+    gl.drawElements(gl.TRIANGLES,it.count,it.idxType,0);
+  });
+  gl.depthMask(true);
+  drawDims();
+}
+
+/* ---------- 交互：拖动 / 缩放 / 点选 ---------- */
+var pointers={},downAt=0,downXY=null,moved=0,pinchD=0;
+glCanvas.addEventListener('pointerdown',function(e){
+  pointers[e.pointerId]=[e.clientX,e.clientY];
+  glCanvas.setPointerCapture(e.pointerId);
+  downAt=Date.now();downXY=[e.clientX,e.clientY];moved=0;stopAuto();interacted=true;
+  var ids=Object.keys(pointers);
+  if(ids.length===2){var p=pointers[ids[0]],q=pointers[ids[1]];
+    pinchD=Math.hypot(p[0]-q[0],p[1]-q[1]);}
+});
+glCanvas.addEventListener('pointermove',function(e){
+  if(!pointers[e.pointerId])return;
+  var prev=pointers[e.pointerId];
+  pointers[e.pointerId]=[e.clientX,e.clientY];
+  var ids=Object.keys(pointers);
+  if(ids.length===2){
+    var p=pointers[ids[0]],q=pointers[ids[1]];
+    var d=Math.hypot(p[0]-q[0],p[1]-q[1]);
+    if(pinchD>0)dist=Math.max(26,Math.min(170,dist*pinchD/Math.max(d,1)));
+    pinchD=d;moved+=10;return;
+  }
+  var dx=e.clientX-prev[0],dy=e.clientY-prev[1];
+  moved+=Math.abs(dx)+Math.abs(dy);
+  theta-=dx*0.0055;
+  phi=Math.max(0.22,Math.min(1.52,phi-dy*0.0045));
+});
+function pointerUp(e){
+  var was=pointers[e.pointerId];delete pointers[e.pointerId];
+  if(was&&moved<6&&Date.now()-downAt<450)pick(e.clientX,e.clientY);
+}
+glCanvas.addEventListener('pointerup',pointerUp);
+glCanvas.addEventListener('pointercancel',function(e){delete pointers[e.pointerId];});
+glCanvas.addEventListener('wheel',function(e){
+  e.preventDefault();stopAuto();interacted=true;
+  dist=Math.max(26,Math.min(170,dist*(1+Math.sign(e.deltaY)*0.09)));
+},{passive:false});
+
+function pick(cx,cy){
+  if(!ready)return;
+  var r=glCanvas.getBoundingClientRect();
+  var nx=((cx-r.left)/r.width)*2-1,ny=1-((cy-r.top)/r.height)*2;
+  var eye=eyePos(),fwd=norm(sub(target,eye)),
+      right=norm(cross(fwd,[0,1,0])),up=cross(right,fwd);
+  var t=Math.tan(19*Math.PI/180),asp=r.width/r.height;
+  var dir=norm([fwd[0]+right[0]*nx*t*asp+up[0]*ny*t,
+                fwd[1]+right[1]*nx*t*asp+up[1]*ny*t,
+                fwd[2]+right[2]*nx*t*asp+up[2]*ny*t]);
+  var best=1e18,bestNode=null;
+  items.forEach(function(it){
+    if(it.node==='river_banks')return;
+    var P=it.cpuPos,I=it.cpuIdx;
+    for(var i=0;i<I.length;i+=3){
+      var a=[P[I[i]*3],P[I[i]*3+1],P[I[i]*3+2]],
+          b=[P[I[i+1]*3],P[I[i+1]*3+1],P[I[i+1]*3+2]],
+          c=[P[I[i+2]*3],P[I[i+2]*3+1],P[I[i+2]*3+2]];
+      var e1=sub(b,a),e2=sub(c,a),pv=cross(dir,e2),det=dot(e1,pv);
+      if(Math.abs(det)<1e-10)continue;
+      var inv=1/det,tv=sub(eye,a),u=dot(tv,pv)*inv;
+      if(u<0||u>1)continue;
+      var qv=cross(tv,e1),v=dot(dir,qv)*inv;
+      if(v<0||u+v>1)continue;
+      var tt=dot(e2,qv)*inv;
+      if(tt>0&&tt<best){best=tt;bestNode=it.node;}
+    }
+  });
+  if(bestNode){var i=STEP_NODE.indexOf(bestNode);if(i>=0)setStep(i);}
+}
+
+/* ---------- 加载 ---------- */
+msg.innerHTML='<div>正在加载赵州桥 3D 模型…</div>';msg.classList.add('on');
+setStep(-1);resize();draw();
+fetch(wrap.getAttribute('data-glb'))
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();})
+  .then(function(buf){buildItems(parseGLB(buf));ready=true;
+    msg.classList.remove('on');resize();})
+  .catch(function(err){fail(err.message||'网络错误');});
+})();
+</script>
+</div>
+<div class="controls"><button type="button" class="pri" data-play>⏸ 暂停</button>
+<input type="range" data-scrub min="0" max="1000" value="0" aria-label="动画进度">
+<button type="button" data-reset>↺ 重置</button></div>
+<p class="note">真3D示意复原、非测绘：拖动旋转、滚轮缩放、点部件按钮高亮；净跨径 37.02 米、矢高 7.23 米、全长 64.40 米为通行数据，拱券道数与栏板纹样为教学示意。 点右侧分步卡或图中热点联动高亮；地图与形制为教学示意，非测绘复原。</p></div>
+<aside class="guide"><h3>赵州桥敞肩拱拆解</h3>
+<p class="gsub">第 7 课 · 隋唐时期的科技与文化——分步看，先点一步再看舞台变化。</p>
+<button class="step" type="button"><span class="no">1</span><span><b>主拱拱券</b><p>主拱净跨径 37.02 米、矢高 7.23 米，由 28 道拱券并列砌筑（图中为示意分格）。</p></span></button><button class="step" type="button"><span class="no">2</span><span><b>敞肩小拱</b><p>大拱两肩各开两个小拱，共四个：洪水期增加泄洪、减轻桥身自重、节省石料。</p></span></button><button class="step" type="button"><span class="no">3</span><span><b>桥台</b><p>两端桥台承托拱脚推力，与地基共同把荷载传向两岸。</p></span></button><button class="step" type="button"><span class="no">4</span><span><b>栏板望柱</b><p>桥面两侧栏板与望柱雕刻精美，兼具防护与装饰。</p></span></button><button class="step" type="button"><span class="no">5</span><span><b>李春与尺寸</b><p>隋大业年间（约 605–618 年）工匠李春设计建造，全长 64.40 米，是世界上现存最古老的石拱桥。</p></span></button>
+<div class="think"><b>想一想</b><br>为什么说唐诗不只是文学，更是一个时代的精神档案？</div>
+<div class="think"><b>记一记</b><br>唐前期出现，868 年《金刚经》是现存最早有明确纪年的雕版印刷品。</div>
+</aside></div></section><section class="screen"><div class="panel"><div class="eyebrow2">单元小结</div>
+<h2>隋唐时期：繁荣与开放的时代</h2><div class="rows"><div class="row"><b>第1课</b><p><a href="lesson01.html">隋朝统一与灭亡</a>——581 杨坚建隋定都大兴；589 灭陈，结束近三百年分裂；编订户籍、统一币制与度量衡。</p></div><div class="row"><b>第2课</b><p><a href="lesson02.html">唐朝建立与“贞观之治”</a>——618 李渊建唐定都长安；626 玄武门之变，李世民即位，次年改元贞观。</p></div><div class="row"><b>第3课</b><p><a href="lesson03.html">“开元盛世”</a>——713 改元开元，任用姚崇、宋璟，裁汰冗官、整顿吏治，考核地方。</p></div><div class="row"><b>第4课</b><p><a href="lesson04.html">安史之乱与唐朝衰亡</a>——玄宗后期怠政，节度使拥兵自重、外重内轻；755 安禄山范阳起兵，两京失守。</p></div><div class="row"><b>第5课</b><p><a href="lesson05.html">隋唐时期的民族交往与交融</a>——和亲、册封、设都护府、互市并用，开明平等。</p></div><div class="row"><b>第6课</b><p><a href="lesson06.html">隋唐时期的中外文化交流</a>——遣隋使、遣唐使十余次来华，学制度、文字、建筑；阿倍仲麻吕留唐任官。</p></div><div class="row"><b>第7课</b><p><a href="lesson07.html">隋唐时期的科技与文化</a>——唐前期出现，868 年《金刚经》是现存最早有明确纪年的雕版印刷品。</p></div></div></div></section></main>
+<script>
+(function(){
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+var screens=[].slice.call(document.querySelectorAll('.screen'));
+var cur=0,total=screens.length;
+var pos=document.getElementById('pos');
+function go(i){cur=Math.max(0,Math.min(total-1,i));
+ screens.forEach(function(s,j){s.classList.toggle('on',j===cur)});
+ tabs.forEach(function(t,j){t.classList.toggle('on',j===cur);
+  if(j===cur)t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+ if(pos)pos.textContent=(cur+1)+' / '+total;
+ document.getElementById('prev').disabled=cur===0;
+ document.getElementById('next').disabled=cur===total-1;
+ window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(function(t,j){t.addEventListener('click',function(){go(j)})});
+document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+/* 互动模块：分步联动 + 播放/暂停/scrub */
+document.querySelectorAll('[data-module]').forEach(function(box){
+ var stage=box.querySelector('.stage');
+ var steps=[].slice.call(box.querySelectorAll('.step'));
+ function setStep(i){
+  stage.classList.toggle('has-step',i>=0);
+  steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
+  stage.querySelectorAll('[data-step]').forEach(function(g){
+   g.classList.toggle('dim',i>=0&&+g.getAttribute('data-step')!==i);});
+  if(stage.querySelector('.bz-wrap')&&window.__bridgeStep)window.__bridgeStep(i);
+  var hz=stage.querySelector('.hz3d');
+  if(hz){if(window.__huoziStep)window.__huoziStep(i);
+   else{var hb=hz.querySelectorAll('[data-hz-step],.hz-btn,button');
+    if(i>=0&&hb[i])hb[i].click();}}}
+ steps.forEach(function(s,j){s.addEventListener('click',function(){
+  setStep(s.classList.contains('on')?-1:j);});});
+ setStep(0);
+ stage.querySelectorAll('.hot').forEach(function(h){
+  h.addEventListener('click',function(){setStep(+h.getAttribute('data-step'));});});
+ var play=box.querySelector('[data-play]'),range=box.querySelector('[data-scrub]');
+ function anims(){return stage.getAnimations?stage.getAnimations({subtree:true}):[]}
+ if(play)play.addEventListener('click',function(){
+  var paused=stage.classList.toggle('paused');
+  play.textContent=paused?'▶ 播放':'⏸ 暂停';});
+ if(range){var scrubbing=false;
+  range.addEventListener('input',function(){scrubbing=true;
+   stage.classList.add('paused');if(play)play.textContent='▶ 播放';
+   anims().forEach(function(a){try{
+    var d=a.effect.getComputedTiming().duration||6000;
+    a.currentTime=(+range.value/1000)*d;}catch(e){}});});
+  setInterval(function(){if(scrubbing||stage.classList.contains('paused'))return;
+   var a=anims()[0];if(!a)return;
+   try{var d=a.effect.getComputedTiming().duration||6000;
+    range.value=Math.round((a.currentTime%d)/d*1000);}catch(e){}},200);
+  range.addEventListener('change',function(){scrubbing=false;});}
+ var reset=box.querySelector('[data-reset]');
+ if(reset)reset.addEventListener('click',function(){setStep(-1);
+  stage.classList.remove('paused');if(play)play.textContent='⏸ 暂停';
+  anims().forEach(function(a){try{a.currentTime=0}catch(e){}});});
+});
+var tabsBox=document.querySelector('.tabs');
+var arrL=document.getElementById('tabLeft'),arrR=document.getElementById('tabRight');
+function updArrows(){if(!tabsBox)return;
+ var max=tabsBox.scrollWidth-tabsBox.clientWidth;
+ var canL=tabsBox.scrollLeft>4,canR=max>4&&tabsBox.scrollLeft<max-4;
+ if(arrL)arrL.classList.toggle('show',canL);
+ if(arrR)arrR.classList.toggle('show',canR);
+ var shell=tabsBox.parentElement;
+ if(shell){shell.classList.toggle('can-l',canL);shell.classList.toggle('can-r',canR);}}
+if(tabsBox){tabsBox.addEventListener('scroll',updArrows);
+ window.addEventListener('resize',updArrows);
+ if(arrL)arrL.addEventListener('click',function(){tabsBox.scrollBy({left:-320,behavior:'smooth'})});
+ if(arrR)arrR.addEventListener('click',function(){tabsBox.scrollBy({left:320,behavior:'smooth'})});
+ setTimeout(updArrows,60);}
+go(0);setTimeout(updArrows,400);
+})();
+</script>
+</body></html>

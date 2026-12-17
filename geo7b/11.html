@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十一章 · 章课件（人教版七年级下册）</title>
+<style>:root{
+  --paper:#F4F1E6; --paper2:#FBF9F1; --ink:#23201A; --dim:#6C6558;
+  --line:rgba(35,32,26,.14); --accent:#2F5D7C; --accent2:#A9793F;
+  --shadow:0 10px 30px rgba(45,38,25,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1a16;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden;transform-origin:0 0}
+.stage:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(800px 500px at 100% 110%,rgba(47,93,124,.06),transparent 60%);}
+header.nav{height:68px;display:flex;align-items:center;gap:18px;padding:0 34px;border-bottom:1px solid var(--line);position:relative;z-index:4;background:rgba(244,241,230,.86);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:0 1 420px}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:19px;box-shadow:0 4px 12px rgba(47,93,124,.28)}
+.brand h1{font-family:"Noto Serif SC",serif;font-size:18px;margin:0;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span.sub{display:block;font-size:11.5px;color:var(--dim);letter-spacing:2px;margin-top:2px}
+nav.tabs{display:flex;gap:4px;flex:1 1 auto;flex-wrap:nowrap;overflow:hidden;justify-content:center}
+nav.tabs button{border:1px solid transparent;background:transparent;color:#4A4438;font-size:13px;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
+nav.tabs button:hover{background:rgba(47,93,124,.08)}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(47,93,124,.25)}
+.pager{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pager button{border:1px solid var(--line);background:#fff;color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1}
+.pager button:hover{border-color:var(--accent);color:var(--accent)}
+.pager .pn{font-size:12.5px;color:var(--dim);min-width:52px;text-align:center}
+main.pages{position:relative;height:calc(900px - 68px)}
+.page{position:absolute;inset:0;padding:26px 40px 30px;display:none;flex-direction:column}
+.page.on{display:flex;animation:fade .26s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 首页 ---------- */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;height:100%}
+.hero .left{display:flex;flex-direction:column;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.6px;color:var(--accent);border:1px solid rgba(47,93,124,.35);padding:5px 12px;border-radius:999px;background:rgba(47,93,124,.06);align-self:flex-start}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+.hero h2{font-family:"Noto Serif SC",serif;font-size:52px;line-height:1.22;margin:20px 0 12px;letter-spacing:1px}
+.hero h2 em{font-style:normal;color:var(--accent)}
+.hero p.sub{color:var(--dim);font-size:17px;line-height:1.8;margin:0 0 22px;max-width:600px}
+.nums{display:flex;gap:14px;margin:6px 0 24px}
+.nums .num{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.nums .num b{display:block;font-family:"Noto Serif SC",serif;font-size:30px;color:var(--accent);line-height:1.1}
+.nums .num span{font-size:12px;color:var(--dim);display:block;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;color:#3A342A;cursor:pointer;transition:.18s}
+.chips button:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.hero .right{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero .right{background:#EDF3F6}.hero .right img{width:100%;height:100%;object-fit:contain;display:block}
+.hero .right .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 20px 14px;color:#fff;font-size:12.5px;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+
+/* ---------- 内容页 ---------- */
+.bar{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex:0 0 auto}
+.bar .mark{width:5px;height:22px;border-radius:3px;background:var(--accent);display:block}
+.bar h2{font-family:"Noto Serif SC",serif;font-size:31px;margin:0}
+.bar .tag{font-size:12px;color:var(--dim);border-left:1px solid var(--line);padding-left:12px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;flex:1;min-height:0}
+.grid2.rev{grid-template-columns:.9fr 1.1fr}
+.stack{display:flex;flex-direction:column;gap:16px;min-height:0;justify-content:center}
+.fillwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;gap:16px;padding-top:6px}
+.fillwrap .flow{flex:0 0 auto}
+.sumgrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.06fr .94fr;gap:18px}
+.vflow{display:flex;flex-direction:column;gap:13px;min-height:0}
+.vflow .node{flex:1 1 0;justify-content:center;padding:16px 20px}
+.vflow .node:after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);font-size:15px;color:rgba(47,93,124,.5)}
+.vflow .node:last-child:after{content:""}
+.sumnote{display:flex;flex-direction:column;gap:14px;min-height:0;justify-content:space-between}
+.sumnote .mnemonic{margin:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;font-size:18px;line-height:2.2;position:relative;padding:46px 30px 34px}
+.sumnote .mnemonic:after{content:"”";position:absolute;right:24px;bottom:0;font-family:"Noto Serif SC",serif;font-size:120px;line-height:1;color:rgba(169,121,63,.10)}
+.sumnote .note{flex:0 0 auto;font-size:16px;line-height:1.9}
+.node .n{position:absolute;right:16px;top:12px;font-family:"Noto Serif SC",serif;font-size:34px;line-height:1;color:rgba(47,93,124,.16)}
+.fillwrap>.quiz{flex:0 0 auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;flex:0 1 auto;min-height:0;align-content:start}
+.cards.f4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(45,38,25,.05);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.55}
+.card h3{margin:0 0 10px;font-size:20px;font-family:"Noto Serif SC",serif;letter-spacing:.4px}
+.card p{margin:0;font-size:16.6px;line-height:1.95;color:#3E382E}
+.card .kv{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:12.5px;color:var(--dim)}
+.card .kv b{color:var(--accent);font-size:16px;font-family:"Noto Serif SC",serif}
+figure{margin:0;display:flex;flex-direction:column;min-height:0}
+figure .frame{flex:1;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center}
+figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+figcaption{font-size:13px;color:var(--dim);margin-top:9px;line-height:1.6}
+.note{background:rgba(169,121,63,.09);border:1px dashed rgba(169,121,63,.45);border-radius:12px;padding:15px 19px;font-size:16px;line-height:1.85;color:#4A3B25}
+.note b{color:var(--accent2)}
+/* 读图任务 */
+.qlist{display:flex;flex-direction:column;gap:10px}
+.qlist:has(.q:nth-child(2)){flex:1 1 auto;min-height:0;gap:12px}
+.qlist:has(.q:nth-child(2)) .q{flex:1 1 0;display:flex;flex-direction:column}
+.qlist:has(.q:nth-child(2)) .q>button{align-items:flex-start;padding-top:16px;font-size:13.8px}
+.lines{padding:0 16px 14px 45px;display:flex;flex-direction:column;gap:19px;margin-top:auto}
+.lines i{display:block;height:0;border-bottom:1px dashed rgba(35,32,26,.24)}
+.q.open .lines{display:none}
+.q{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.q>button{all:unset;display:flex;gap:11px;width:100%;padding:13px 16px;cursor:pointer;font-size:15.2px;color:#332E25;line-height:1.65}
+.q>button:before{content:"问";flex:0 0 20px;height:20px;border-radius:6px;background:rgba(47,93,124,.12);color:var(--accent);font-size:11px;display:grid;place-items:center}
+.q .a{display:none;padding:0 16px 13px 46px;font-size:14.4px;line-height:1.8;color:#4B4438;border-top:1px dashed var(--line);margin-top:-1px}
+.q.open .a{display:block}
+.q.open>button:before{content:"答";background:rgba(169,121,63,.18);color:#7C531F}
+/* 数据条 */
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:10px;font-size:12.8px}
+.bar-row .t{color:#3E382E}
+.bar-row .track{display:block;height:12px;border-radius:7px;background:rgba(35,32,26,.08);overflow:hidden}
+.bar-row .fill{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--accent),#6E9CB8);transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.bar-row .v{text-align:right;color:var(--accent);font-weight:600}
+/* 检测 */
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.qz{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.quiz .qz:last-child:nth-child(odd){grid-column:1 / -1}
+.qz p{margin:0 0 14px;font-size:15.8px;line-height:1.7}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz .opts button{border:1px solid var(--line);background:#FDFCF7;border-radius:9px;padding:9px 15px;font-size:14.4px;cursor:pointer;color:#3A342A}
+.qz .opts button:hover{border-color:var(--accent)}
+.qz .opts button.ok{background:#E6F2E8;border-color:#5E9B6B;color:#2E5E3A}
+.qz .opts button.no{background:#FBEAEA;border-color:#C47676;color:#8C3B3B}
+.qz .exp{display:none;margin-top:10px;font-size:13.4px;line-height:1.7;color:#5B5346;border-top:1px dashed var(--line);padding-top:8px}
+.qz.done .exp{display:block}
+.score{position:absolute;right:40px;bottom:18px;font-size:12.5px;color:var(--dim)}
+.score b{color:var(--accent);font-size:18px;font-family:"Noto Serif SC",serif}
+/* 小结 */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px;flex:1 1 auto;min-height:0}
+.node{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;font-size:17px;line-height:2;position:relative;display:flex;flex-direction:column;justify-content:center}
+.node b{display:block;font-family:"Noto Serif SC",serif;font-size:20.5px;margin-bottom:9px;color:var(--accent)}
+.node:after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:rgba(47,93,124,.45);font-size:14px}
+.flow .node:last-child:after{content:""}
+.mnemonic{margin-top:14px;background:#fff;border-left:4px solid var(--accent2);border-radius:0 12px 12px 0;padding:17px 22px;font-size:15.8px;line-height:1.95}
+.mnemonic b{color:var(--accent2)}
+.sumnote .mnemonic:before{content:"本课主线";position:absolute;left:26px;top:16px;font-size:12.5px;letter-spacing:3px;color:rgba(169,121,63,.75)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.2px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.cmp th,table.cmp td{vertical-align:middle}
+table.cmp th{background:rgba(47,93,124,.08);color:var(--accent);font-weight:600}
+table.cmp tr:last-child td{border-bottom:none}
+.hint{position:absolute;left:40px;bottom:10px;font-size:11.5px;color:rgba(35,32,26,.35);letter-spacing:.5px}
+/* 横向图带 */
+.band{display:flex;flex-direction:column;min-height:280px;flex:1 1 auto}
+.band .frame{flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#F2F5F6;display:flex;align-items:center;justify-content:center}
+.band img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.band figcaption{font-size:13px;color:var(--dim);margin-top:7px;line-height:1.55}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.8px;color:#4B4438;align-items:center}
+.legend i{display:inline-block;width:22px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* 学习目标 */
+.goal{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 14px}
+.goal b{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--accent);letter-spacing:1px;display:block;margin-bottom:6px}
+.goal ul{margin:0;padding-left:18px}
+.goal li{font-size:14.2px;line-height:1.85;color:#3E382E}
+
+/* ---------- 图示热点互动 ---------- */
+.hotwrap{display:grid;grid-template-columns:1.42fr .58fr;gap:18px;flex:1 1 auto;min-height:0;align-items:start}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;height:604px}
+.dwrap{position:relative;width:990px;height:594px;max-width:100%}
+.dwrap svg{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;display:block}
+.spot{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2.5px solid #fff;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.28);transition:transform .18s,background .18s;padding:0;line-height:1;z-index:2;font-family:"Noto Sans SC",sans-serif}
+.spot:hover{transform:translate(-50%,-50%) scale(1.12)}
+.spot.on{background:var(--accent2);box-shadow:0 0 0 7px rgba(169,121,63,.22)}
+.spotpanel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;height:604px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.sptip{font-size:13.5px;color:var(--dim);border-left:3px solid rgba(169,121,63,.5);padding-left:10px;line-height:1.7;margin-bottom:6px}
+.spt{display:none;border-top:1px dashed var(--line);padding-top:14px;margin-top:8px}
+.spt.show{display:block;animation:fade .2s ease both}
+.spt h4{margin:0 0 8px;font-family:"Noto Serif SC",serif;font-size:19px;color:var(--accent)}
+.spt p{margin:0;font-size:16.4px;line-height:2.02;color:#3E382E}
+.splist{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14.4px;line-height:1.5;color:#4A4437}
+.splist li{display:flex;gap:9px;align-items:flex-start}
+.splist i{font-style:normal;font-weight:700;color:var(--accent2);min-width:15px}
+/* ---------- 配对互动 ---------- */
+.matchbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1 1 auto;min-height:0;margin-top:8px}
+.mcol{display:flex;flex-direction:column;gap:11px;flex:1 1 auto;min-height:0}
+.mhead{font-size:12.5px;letter-spacing:3px;color:var(--dim);padding-left:2px}
+.mitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:16.4px;flex:1 1 0;max-height:104px;display:flex;align-items:center;text-align:left;cursor:pointer;transition:.16s;color:var(--ink);line-height:1.6;font-family:inherit}
+.mitem:hover{border-color:var(--accent);color:var(--accent)}
+.mitem.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,93,124,.16);background:#F4F8FA}
+.mitem.done{background:#EDF4EE;border-color:#89AE95;color:#3D5B47;cursor:default;box-shadow:none}
+.mitem.bad{animation:shake .32s;border-color:#B4472F;color:#B4472F}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mstat{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:14px;color:var(--dim)}
+.mstat b{color:var(--accent);font-size:17px}
+.mstat em{font-style:normal;color:#3D5B47;font-weight:600}
+
+/* ===== 统一版面对齐 main 地理七上：纸面/白卡/墨色/地理绿 ===== */
+:root{--paper:#F6F1E7;--paper2:#FFFDF8;--ink:#2B2620;--dim:#6F6557;--line:#E3D9C8;
+--accent:#2E7D5B;--accent2:#A9793F;--shadow:0 10px 30px rgba(60,45,20,.10)}
+body{background:#EFE7D6}
+.stage{background:var(--paper);background-image:radial-gradient(rgba(60,45,20,.055) 1px,transparent 1.15px);background-size:22px 22px}
+.uni-crumb{height:44px;display:flex;align-items:center;gap:18px;padding:0 26px;border-bottom:1px solid var(--line);
+background:rgba(246,241,231,.92);font-size:13px;color:var(--dim);position:relative;z-index:5}
+.uni-crumb .uc-brand{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+display:inline-flex;align-items:center;gap:8px;text-decoration:none;height:44px}
+.uni-crumb .uc-brand i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.uni-crumb nav{display:flex;gap:8px;align-items:center}
+.uni-crumb a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;height:44px}
+.uni-crumb a:hover{color:var(--accent)} .uni-crumb b{color:var(--accent)}
+/* 导航栏字体大小排列对齐 main（科学七下同值） */
+header.nav{height:78px;padding:0 26px;gap:14px;background:rgba(255,253,248,.92)}
+.brand{flex:0 1 auto;gap:11px}
+.seal{width:42px;height:42px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,#35936B,#1E5B41)}
+.brand h1{font-size:17.3px;letter-spacing:1.6px}
+.brand span.sub{font-size:11.3px;letter-spacing:1.2px}
+nav.tabs{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:6px;scrollbar-width:none;padding:4px 2px;
+-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{font-size:16.2px;padding:9px 16px;min-height:44px;flex:none}
+.pager{font-size:13px}.pager button{width:44px;height:44px;border-radius:999px;background:#FFFDF8}
+main.pages{height:calc(900px - 44px - 78px)}
+.card,.node,.qz,.q,.goal,.diagram,.spotpanel,.mitem{border-radius:18px;background:#FFFDF8}
+figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
+.spot{width:44px;height:44px}
+.q>button{min-height:44px}.quiz .opts button{min-height:44px;border-radius:999px}
+.animgrid{display:grid;grid-template-columns:1.55fr .75fr;gap:20px;flex:1;min-height:0}
+.animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+padding:16px;display:flex;flex-direction:column;min-height:0}
+.animstage svg{width:100%;flex:1;min-height:0}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
+.think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
+.think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.remember b{color:var(--accent2)}
+.think p,.remember p{font-size:16.5px;line-height:1.95;margin:10px 0 0;color:#3E382E}
+/* 页签溢出：左右箭头按钮（app.js 注入），渐隐只作辅助 */
+.tabwrap{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.tabwrap nav.tabs{flex:1 1 auto;min-width:0}
+.tabarrow{flex:none;width:36px;height:44px;border:1px solid var(--line);background:#FFFDF8;border-radius:999px;
+cursor:pointer;font-size:18px;line-height:1;color:var(--accent);display:none;place-items:center;z-index:2}
+.tabwrap.can-left .tabarrow.left,.tabwrap.can-right .tabarrow.right{display:grid}
+.tabarrow:hover{border-color:var(--accent)}
+/* 配图等比框：素材均为 3:2，框随图走，消除上下空白带、标签放大可读 */
+.hero{align-items:center}
+.hero .right{aspect-ratio:3/2;height:auto;max-height:100%}
+figure{justify-content:center}
+figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
+figure .frame img{width:100%;height:100%;object-fit:contain}
+figure.band{justify-content:flex-start}
+figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
+/* 手机单列：舞台上讲解下，不缩放整页 */
+@media (max-width:768px){
+ #app{position:static;display:block;overflow:visible}
+ .stage{position:static;width:100%;height:auto;transform:none!important;box-shadow:none}
+ header.nav{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 14px}
+ .brand h1{font-size:15px;letter-spacing:.5px} nav.tabs button{font-size:14px;padding:8px 13px}
+ main.pages{height:auto}.page{position:static;display:none;padding:18px 16px 26px}
+ .page.on{display:flex}.hero,.grid2,.grid2.rev,.animgrid,.hotwrap,.sumgrid,.matchwrap{grid-template-columns:1fr}
+ .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
+ .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
+ .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
+}
+
+/* ===== 2026-12-17 五类缺陷修复（全章扫查） =====
+   1 顶栏：品牌区不收缩，标题不再被「章首页」等页签盖住；页签区自行横滚。
+   2 图注：导入图图注移出图面、排在图下方，图内大字/署名与 HTML 图注不再叠压。 */
+header.nav .brand{flex:none;max-width:48%}
+header.nav .brand>div{min-width:0;overflow:hidden}
+header.nav .brand h1{overflow:hidden;text-overflow:ellipsis}
+.hero .right{display:flex;flex-direction:column;background:#FFFDF8}
+.hero .right img{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
+.hero .right .cap{position:static;flex:none;padding:10px 16px 12px;color:var(--dim);
+font-size:13.5px;line-height:1.65;background:#FFFDF8;border-top:1px solid var(--line)}
+figure figcaption{margin-top:10px}
+@media (max-width:768px){header.nav .brand{max-width:100%}}
+/* ===== 2026-12-17 复查第二轮 =====
+   3 实拍/封面图白边：导入图框不再固定 3/2 把图注算进框高（contain 会留
+     两侧白带），改为图按 3/2 自然高、图注排在图下，整框垂直居中；
+     band 横图框贴合图片本身，不再整行白框居中一小图。
+   4 标题单字折行：标题均衡折行，图注 pretty 折行。 */
+.hero .right{aspect-ratio:auto;align-self:center}
+.hero .right img{flex:none;height:auto;aspect-ratio:3/2;object-fit:cover}
+figure.band{align-items:center}
+figure.band .frame{flex:1 1 auto;min-height:0;width:fit-content;max-width:100%;
+margin-inline:auto;background:transparent;border:none;box-shadow:none}
+figure.band .frame img{height:100%;width:auto;max-width:100%;object-fit:contain;
+border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero h2,.bar h2,.card h3,.node b,.think b,.remember b{text-wrap:balance}
+figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
+/* ===== 2026-12-17 剖面图放大（owner 截图：亚洲 30°N 剖面太小）=====
+   band 页（亚洲/美国/东非裂谷/南极剖面，章+单课共 7 页）原为整行
+   min-height 280–330px，3:2 图被压到约 450px 宽、标注不可读。
+   改左大图右卡片：剖面图占满左侧整高（约 930px 宽，标注放大一倍），
+   4 张卡片与因果链移入右侧栏纵排。 */
+.bandgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;flex:1;min-height:0}
+.bandgrid figure.band{align-items:stretch;justify-content:flex-start;min-height:0;margin:0}
+.bandgrid figure.band .frame{flex:1 1 auto;min-height:0;width:100%;display:flex;
+align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none}
+.bandgrid figure.band .frame img{width:100%;height:100%;max-width:100%;object-fit:contain}
+.bandgrid figure.band figcaption{flex:none;font-size:14.5px;line-height:1.6;margin-top:9px}
+.bandaside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.bandaside .cards.f4{grid-template-columns:1fr;gap:12px;flex:1 1 auto;align-content:stretch}
+.bandaside .card{padding:13px 18px;justify-content:center}
+.bandaside .card h3{font-size:19px;margin:0 0 5px}
+.bandaside .card p{font-size:15.8px;line-height:1.72}
+.bandaside .note{flex:none;font-size:15px;line-height:1.7;padding:12px 16px}
+@media (max-width:768px){
+ .bandgrid{grid-template-columns:1fr}
+ .bandgrid figure.band .frame img{height:auto}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="stage">
+  <div class="uni-crumb"><a class="uc-brand" href="../"><i></i>初中三年</a><nav><a href="../">门户</a><span>/</span><a href="../geo/">地理</a><span>/</span><b>第十一章</b></nav></div>
+  <header class="nav">
+    <div class="brand"><span class="seal">极</span>
+      <div><h1>第十一章 极地地区</h1><span class="sub">人教版 · 七年级下册 · 章课件</span></div>
+    </div>
+    <nav class="tabs" id="tabs"><button data-i="0" aria-selected="true">章首页</button><button>南极·自然</button><button>北极与比较</button><button>科考价值</button><button>科考站</button><button>极地保护</button><button>南极冰盖科考</button><button>两极对比</button><button>南北极配对</button><button>检测</button></nav>
+    <div class="pager"><span class="pn" id="pn">1 / 10</span>
+      <button id="prev">‹</button><button id="next">›</button></div>
+  </header>
+  <main class="pages"><section class="page on">
+      <div class="hero">
+        <div class="left">
+          <span class="chip"><i></i>第十一章 · 地球最后的空白</span>
+          <h2>极地：<em>最严酷的课堂</em></h2>
+          <p class="sub">南极是盖着冰的大陆，北极是浮着冰的海洋。一南一北，气候、生物、居民与治理方式全都不同，却共同牵动全球气候。</p>
+          <div class="nums"><div class="num"><b>−89.2 ℃</b><span>南极最低气温记录</span></div><div class="num"><b>2 350 m</b><span>南极平均海拔</span></div><div class="num"><b>5 个</b><span>我国南极科考站</span></div></div>
+          <div class="goal"><b>本章要点</b><ul><li>能说出南极与北极的位置、范围与环境差异</li><li>能解释南极比北极更冷的原因</li><li>能说明极地科考的价值与我国科考站布局</li><li>能说出极地保护的国际机制与主要环境问题</li></ul></div>
+        </div>
+        <div class="right"><img src="assets/hero11.jpg" alt="南极冰原：冰盖与海冰覆盖的白色大陆，气候变化最敏感。"><div class="cap">南极冰原：冰盖与海冰覆盖的白色大陆，气候变化最敏感。</div></div>
+      </div>
+    </section><section class="page"><div class="bar"><span class="mark"></span><h2>南极地区：冰雪高原，地球最冷的地方</h2><span class="tag">南极大陆</span></div><div class="bandgrid"><figure class="band"><div class="frame"><img src="assets/scene_ant.png" alt="南极地区：冰雪高原，地球最冷的地方"></div><figcaption>大陆几乎全被冰盖覆盖（平均厚约 2 000 m），横贯南极山脉横亘其间，科考站多分布在沿岸。<span class="legend" style="margin-top:5px"><span><i style="background:#D6E4EF"></i>冰盖</span><span><i style="background:#4E5560"></i>基岩</span><span><i style="background:#2E75A0"></i>海洋</span></span></figcaption></figure><aside class="bandaside"><div class="cards f4"><div class="card"><h3>范围与地形</h3><p>南极洲及周围海域，98% 被冰雪覆盖，平均海拔 2 350 m，是平均海拔最高的大洲。</p></div><div class="card"><h3>酷寒·干燥·烈风</h3><p>年均气温约 −50 ℃，降水极少称“白色荒漠”；冰盖高、四周低，下降风常达 10 级以上。</p></div><div class="card"><h3>生物</h3><p>企鹅、海豹、磷虾、鲸；磷虾是南大洋食物链的关键环节。</p></div><div class="card"><h3>资源</h3><p>淡水资源占全球约 70%，煤、铁等矿产丰富，但依条约禁止商业开采。</p></div></div><div class="note"><b>为什么南极比北极冷？</b>南极是大陆，冰雪覆盖、海拔高，反射强、散热快；北极是海洋，海水热容量大，冬季放热使气温相对较高。</div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>北极地区与两极比较：一个以大陆为骨，一个以海洋为心</h2><span class="tag">对照分析</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>北极范围</h3><p>北极圈以北，包括北冰洋及亚、欧、北美三洲的北部边缘，主体是海洋。</p></div><div class="card"><h3>气候与生物</h3><p>相对温和，冬季海冰覆盖；北极熊、海豹、驯鹿、北极狐适应严寒。</p></div><div class="card"><h3>居民</h3><p>因纽特人等原住居民世代居住，以渔猎为生；南极无常住居民。</p></div><div class="card"><h3>关键差异</h3><p>南极是“盖着冰的大陆”，北极是“浮着冰的海洋”——这一句能解释两极九成的差异。</p></div></div><div class="note"><b>比较方法：</b>从“主体、纬度、气候、生物、居民、科考”六个维度列表对照，差异一目了然。</div><div class="qlist"><div class="q"><button>为什么南极没有常住居民？</button><div class="a">气候极端严寒、缺乏食物与淡水补给条件，不具备长期定居的环境承载力。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>比较项</th><th>南极地区</th><th>北极地区</th></tr><tr><td>主体</td><td>南极大陆及周围海域</td><td>北冰洋及周围陆地</td></tr><tr><td>纬度</td><td>南纬 66.5°以南</td><td>北纬 66.5°以北</td></tr><tr><td>气候</td><td>更冷、更干、风更大</td><td>相对温和，冬季海冰覆盖</td></tr><tr><td>生物</td><td>企鹅、海豹、磷虾</td><td>北极熊、海豹、驯鹿</td></tr><tr><td>居民</td><td>无常住居民</td><td>因纽特人等原住居民</td></tr></table><div class="mnemonic" style="margin-top:0">极地差异的根子在<b>海陆性质</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>极地科考：为什么各国都要去最冷的地方</h2><span class="tag">科学价值</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>冰芯档案</h3><p>冰层逐年堆积，气泡封存古大气，可重建几十万年气候与环境变化。</p></div><div class="card"><h3>气候变化前哨</h3><p>极地对升温最敏感，冰盖消融直接影响海平面与全球环流。</p></div><div class="card"><h3>天文与空间物理</h3><p>极夜长、大气稳定、电磁干扰少，冰穹 A 是极佳天文台址。</p></div><div class="card"><h3>生物与资源</h3><p>磷虾生态与生物适应机制研究，支撑渔业管理与生物资源保护。</p></div></div><div class="note"><b>科考的共性：</b>站位越靠内陆、海拔越高，观测条件越好，后勤难度也越大——建站位置本身就是科学、成本与补给的平衡。</div><div class="qlist"><div class="q"><button>为什么我国昆仑站建在内陆冰穹 A，而不选沿海？</button><div class="a">冰穹 A 海拔高、空气干燥稳定、人类干扰少，是天文观测与深冰芯钻探的最佳台址，代价是后勤保障极难。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>科考站</th><th>建站</th><th>位置与意义</th></tr><tr><td>长城站</td><td>1985</td><td>乔治王岛（西南极）</td></tr><tr><td>中山站</td><td>1989</td><td>拉斯曼丘陵（东南极）</td></tr><tr><td>昆仑站</td><td>2009</td><td>冰穹 A，内陆最高点</td></tr><tr><td>泰山站</td><td>2014</td><td>中山站—昆仑站中转</td></tr><tr><td>秦岭站</td><td>2024</td><td>罗斯海沿岸，常年站</td></tr><tr><td>黄河站</td><td>2004</td><td>北极·斯瓦尔巴群岛</td></tr></table><div class="mnemonic" style="margin-top:0">布局逻辑：<b>沿海—内陆—极点通道 + 南北极兼顾</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>科考站示意：五个站为什么这样布点</h2><span class="tag">示意图 · 点编号互动</span></div><div class="hotwrap"><div class="diagram"><div class="dwrap"><svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="540" fill="#E6F0F4"/><image href="assets/base_d_d11.jpg" width="900" height="540" preserveAspectRatio="none"/><style>text{paint-order:stroke;stroke:rgba(255,255,255,.82);stroke-width:3px}path[fill="#F1EBD9"]{opacity:.12}</style>
+<text x="120" y="80" font-size="16" font-weight="700" fill="#FFFFFF" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">南冰洋</text>
+<text x="740" y="480" font-size="16" font-weight="700" fill="#FFFFFF" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">南冰洋</text>
+<text x="215" y="205" font-size="14" font-weight="700" fill="#16303F" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">南极半岛</text>
+<text x="450" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#16303F" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">南极点</text>
+<text x="450" y="292" text-anchor="middle" font-size="13" fill="#3E5A6B" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">南极洲 · 98%冰雪覆盖</text>
+<text x="330" y="150" font-size="13.5" font-weight="700" fill="#FFFFFF" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">威德尔海</text>
+<text x="500" y="430" font-size="13.5" font-weight="700" fill="#FFFFFF" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">罗斯海</text>
+<text x="450" y="42" text-anchor="middle" font-size="13" fill="#FFFFFF" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">0°经线</text>
+<text x="716" y="274" font-size="13" fill="#FFFFFF" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">90°E</text>
+<g font-size="14" font-weight="700" fill="#7A1F10">
+  <circle cx="252" cy="151" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="196" y="140" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">长城站</text>
+  <circle cx="617" cy="229" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="632" y="224" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">中山站</text>
+  <circle cx="528" cy="252" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="540" y="268" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">昆仑站·冰穹A</text>
+  <circle cx="581" cy="240" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="560" y="222" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">泰山站</text>
+  <circle cx="485" cy="391" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="500" y="396" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">秦岭站</text>
+</g>
+<g transform="translate(24,486)"><rect width="852" height="40" rx="10" fill="#FFFFFF" opacity=".92"/>
+<text x="426" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#16303F" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">南极等距方位投影 · 真实海岸线 · 五站按真实经纬度落点（沿海4站+内陆1站）</text></g>
+</svg><button class="spot on" style="left:28.0%;top:27.9%" data-i="0" aria-label="长城站（1985）">1</button><button class="spot" style="left:68.6%;top:42.5%" data-i="1" aria-label="中山站（1989）">2</button><button class="spot" style="left:58.6%;top:46.7%" data-i="2" aria-label="昆仑站（2009）">3</button><button class="spot" style="left:64.6%;top:44.4%" data-i="3" aria-label="泰山站（2014）">4</button><button class="spot" style="left:53.9%;top:72.3%" data-i="4" aria-label="秦岭站（2024）">5</button></div></div><aside class="spotpanel"><div class="sptip">点击图中编号，或从下面挑一条看</div><ul class="splist"><li><i>1</i>长城站（1985）</li><li><i>2</i>中山站（1989）</li><li><i>3</i>昆仑站（2009）</li><li><i>4</i>泰山站（2014）</li><li><i>5</i>秦岭站（2024）</li></ul><div class="spt show" data-i="0"><h4>长城站（1985）</h4><p>西南极乔治王岛，纬度较低、海运方便，是我国南极考察的起步站与补给中转站。</p></div><div class="spt" data-i="1"><h4>中山站（1989）</h4><p>东南极拉斯曼丘陵，可停靠破冰船，是内陆考察队（赴昆仑站）的重要出发基地。</p></div><div class="spt" data-i="2"><h4>昆仑站（2009）</h4><p>南极内陆冰穹 A，海拔 4 000 m 以上，空气干燥稳定，是天文观测与深冰芯钻探的极佳台址。</p></div><div class="spt" data-i="3"><h4>泰山站（2014）</h4><p>位于中山站与昆仑站之间，承担内陆队的中继补给与应急救援。</p></div><div class="spt" data-i="4"><h4>秦岭站（2024）</h4><p>罗斯海沿岸，面向太平洋扇区，填补我国在该区域的常年考察空白。</p></div></aside></div><div class="note" style="margin-top:14px"><b>布局逻辑：</b>沿海（保后勤）— 内陆（做科学）— 不同扇区（求代表），再向北设黄河站，实现南北极兼顾。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>极地保护：先立规矩，再谈利用</h2><span class="tag">全球治理</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>《南极条约》</h3><p>1959 年签订：南极只用于和平目的与科学考察，冻结领土要求，禁止军事活动与核试验。</p></div><div class="card"><h3>环境保护议定书</h3><p>将南极定为自然保护区，禁止商业开采矿产，严格限制废弃物与外来物种。</p></div><div class="card"><h3>北极治理</h3><p>以《联合国海洋法公约》与北极理事会为核心，围绕航道、资源与生态合作与博弈。</p></div><div class="card"><h3>气候变化压力</h3><p>海冰减少、冰盖消融、冻土解冻，既改变极地生态，也通过海平面上升影响全球。</p></div></div><div class="note"><b>中国立场：</b>坚持和平利用、科学考察与环境优先，秦岭站的建成提升了我国参与南极治理的能力。</div><div class="qlist"><div class="q"><button>为什么禁止在南极商业开采矿产？</button><div class="a">生态系统极脆弱、恢复极慢，开发代价远超经济收益，且与条约的和平科学宗旨冲突。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>机制</th><th>核心内容</th></tr><tr><td>《南极条约》</td><td>和平利用、科学考察、冻结领土要求</td></tr><tr><td>环境保护议定书</td><td>设为自然保护区，禁止商业采矿</td></tr><tr><td>北极理事会</td><td>北极合作与生态保护</td></tr><tr><td>《联合国海洋法公约》</td><td>北极航道与资源治理框架</td></tr></table><div class="mnemonic" style="margin-top:0">极地治理：<b>科学优先、保护优先</b>。</div></div></div></section><section class="page animpage" data-anim="antarctic_ice"><div class="bar"><span class="mark"></span><h2>南极：冰盖剖面与中国科考站</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-ant"><style>
+.gc-wrap{width:100%;max-width:800px;margin:0 auto}
+.gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
+.gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:3px}
+.gc-wrap path[fill*="-land"]{opacity:.14}.gc-wrap g[clip-path]{opacity:.62}
+.gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.65s linear infinite}
+@keyframes gc-dash{to{stroke-dashoffset:-28}}
+.gc-fall{animation:gc-fall 2.85s ease-in infinite}
+@keyframes gc-fall{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+.gc-rise{animation:gc-rise 3.9s ease-out infinite}
+@keyframes gc-rise{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.gc-pulse{transform-box:fill-box;transform-origin:center;animation:gc-pulse 3.9s ease-in-out infinite}
+@keyframes gc-pulse{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.09);opacity:1}}
+.gc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gc-sway 4.8s ease-in-out infinite}
+@keyframes gc-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.gc-drift{animation:gc-drift 9s ease-in-out infinite alternate}
+@keyframes gc-drift{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
+.gc-spin{transform-box:fill-box;transform-origin:center;animation:gc-spin 24s linear infinite}
+@keyframes gc-spin{to{transform:rotate(360deg)}}
+.gc-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:gc-flicker 1.5s ease-in-out infinite alternate}
+@keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
+.gc-wave{animation:gc-wave 5.1s ease-in-out infinite alternate}
+@keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.gc-mote{animation:gc-mote 5.1s ease-out infinite}
+@keyframes gc-mote{0%{transform:translateY(8px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
+.gc-twinkle{transform-box:fill-box;transform-origin:center;animation:gc-twinkle 3.6s ease-in-out infinite}
+@keyframes gc-twinkle{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+.gc-leaf{transform-box:fill-box;transform-origin:center;animation:gc-leaf 6.3s ease-in-out infinite}
+@keyframes gc-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(34px,42px) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
+    animation-play-state:paused!important}
+}
+</style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="南极冰盖沙盘立体地形与中国科考站">
+<image href="assets/base_c_antarctic_ice.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="18" y="14" width="430" height="58" rx="12" fill="#FFFFFF" opacity=".92"/>
+<text x="36" y="42" font-size="19" font-weight="700" fill="#16303F">南极冰盖沙盘（DEM 立体地形）</text>
+<text x="36" y="64" font-size="13" fill="#3E5A6B">真实海岸线 · 冰面高程渲染 · 垂直夸大 · 站址按真实经纬度</text>
+<text x="96" y="392" font-size="15" font-weight="700" fill="#FFFFFF">南冰洋</text>
+<g data-part="dome">
+  <path d="M497,196 C470,238 440,268 404,292" fill="none" stroke="#2F7C8C" stroke-width="3.5" class="gc-flow"/>
+  <path d="M540,220 C580,240 606,262 628,292" fill="none" stroke="#2F7C8C" stroke-width="3.5" class="gc-flow"/>
+  <text x="430" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#16303F">冰流自冰穹向沿海移动</text>
+  <circle cx="400" cy="240" r="5" fill="#16303F"/>
+  <text x="400" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#16303F">南极点</text>
+</g>
+<g font-size="14" font-weight="700" fill="#7A1F10" text-anchor="middle">
+  <g data-part="changcheng"><circle cx="250" cy="410" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="250" y="436">长城站 1985</text></g>
+  <g data-part="zhongshan"><circle cx="610" cy="252" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="642" y="246">中山站 1989</text></g>
+  <g data-part="kunlun"><circle cx="497" cy="208" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="497" y="188">昆仑站·冰穹A 2009</text></g>
+  <g data-part="taishan"><circle cx="564" cy="219" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="592" y="212">泰山站 2014</text></g>
+  <g data-part="qinling"><circle cx="368" cy="199" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="340" y="182">秦岭站 2024</text></g>
+</g>
+<g>
+  <rect x="512" y="322" width="272" height="132" rx="12" fill="#FFFFFF" opacity=".94" stroke="#B9D2E2"/>
+  <text x="648" y="346" text-anchor="middle" font-size="14" font-weight="700" fill="#16303F">冰盖剖面小窗（纵向夸大）</text>
+  <path d="M528,420 C570,372 612,352 648,352 C686,352 724,374 768,420 L768,434 L528,434 Z" fill="#D8EBF5" stroke="#7FB3D5" stroke-width="2"/>
+  <path d="M528,434 C590,424 706,424 768,434 L768,444 L528,444 Z" fill="#6B5A44"/>
+  <line x1="648" y1="352" x2="648" y2="432" stroke="#B4472F" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="658" y="398" font-size="12.5" font-weight="700" fill="#B4472F">平均厚约2000多米</text>
+  <text x="648" y="426" text-anchor="middle" font-size="12" fill="#2F5D7C">冰盖 · 淡水宝库</text>
+</g>
+<rect x="0" y="470" width="800" height="30" fill="#16222B"/>
+<text x="400" y="491" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">世界的寒极（极端低温 −89.2℃）· 风库 · 白色沙漠（降水稀少）</text>
+</svg></div><div class="ac-readouts"><span class="ac-ro"><em>科考站建成年份</em><b>—</b><small>年</small></span><span class="ac-ro"><em>冰层厚度约</em><b>—</b><small>米</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">南极洲98%的面积被冰雪覆盖，冰层平均厚度约2000多米，是地球上淡水资源最丰富的地区，冰流自内陆冰穹向沿海移动，边缘形成冰架并崩解为冰山。中国已建成长城站（1985）、中山站（1989）、昆仑站（2009，冰穹A）、泰山站（2014）和秦岭站（2024）。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="dome" data-i="0"><i>1</i><span>巨厚冰盖·淡水宝库</span></button><button type="button" class="ac-step" data-part="changcheng" data-i="1"><i>2</i><span>长城站（1985）</span></button><button type="button" class="ac-step" data-part="zhongshan" data-i="2"><i>3</i><span>中山站（1989）</span></button><button type="button" class="ac-step" data-part="kunlun" data-i="3"><i>4</i><span>昆仑站·冰穹A（2009）</span></button><button type="button" class="ac-step" data-part="taishan" data-i="4"><i>5</i><span>泰山站（2014）</span></button><button type="button" class="ac-step" data-part="qinling" data-i="5"><i>6</i><span>秦岭站（2024）</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>南极降水稀少被称为“白色沙漠”，为什么却拥有世界最丰富的淡水资源？冰盖融化又会对海平面产生什么影响？</p></div><div class="remember"><b>记一记</b><p>寒极风库白色漠，冰盖两千米厚；长城中山昆仑泰山秦岭，科考向内陆走。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 14, "loop": "wrap", "steps": [{"part": "dome", "at": 0.0, "label": "巨厚冰盖·淡水宝库", "vals": [1985, 2000], "desc": "南极洲 98% 被冰雪覆盖，冰层平均厚约 2 000 多米，冰流自冰穹向沿海移动，是淡水资源宝库。"}, {"part": "changcheng", "at": 0.2, "label": "长城站（1985）", "vals": [1985, 100], "desc": "1985 年建成的长城站是中国第一个南极科考站，位于南极半岛附近的沿海地区。"}, {"part": "zhongshan", "at": 0.4, "label": "中山站（1989）", "vals": [1989, 800], "desc": "1989 年建成的中山站位于东南极沿海，是深入内陆考察的重要基地。"}, {"part": "kunlun", "at": 0.6, "label": "昆仑站·冰穹A（2009）", "vals": [2009, 3000], "desc": "2009 年建成的昆仑站位于南极内陆冰盖最高点冰穹 A 附近，冰层厚达约 3 000 米。"}, {"part": "taishan", "at": 0.8, "label": "泰山站（2014）", "vals": [2014, 2000], "desc": "2014 年建成的泰山站位于中山站与昆仑站之间，是内陆考察的中继站。"}, {"part": "qinling", "at": 0.94, "label": "秦岭站（2024）", "vals": [2024, 500], "desc": "2024 年开站的秦岭站位于罗斯海沿岸，中国南极科考站已达五座，布局不断完善。"}], "readouts": [["科考站建成年份", "年", 0], ["冰层厚度约", "米", 0]]}</script></section><section class="page animpage" data-anim="polar_compare"><div class="bar"><span class="mark"></span><h2>两极对比：北极与南极</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><div class="gc-wrap gc-pol"><style>
+.gc-wrap{width:100%;max-width:800px;margin:0 auto}
+.gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
+.gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:3px}
+.gc-wrap path[fill*="-land"]{opacity:.14}.gc-wrap g[clip-path]{opacity:.62}
+.gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.65s linear infinite}
+@keyframes gc-dash{to{stroke-dashoffset:-28}}
+.gc-fall{animation:gc-fall 2.85s ease-in infinite}
+@keyframes gc-fall{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+.gc-rise{animation:gc-rise 3.9s ease-out infinite}
+@keyframes gc-rise{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.gc-pulse{transform-box:fill-box;transform-origin:center;animation:gc-pulse 3.9s ease-in-out infinite}
+@keyframes gc-pulse{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.09);opacity:1}}
+.gc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gc-sway 4.8s ease-in-out infinite}
+@keyframes gc-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.gc-drift{animation:gc-drift 9s ease-in-out infinite alternate}
+@keyframes gc-drift{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
+.gc-spin{transform-box:fill-box;transform-origin:center;animation:gc-spin 24s linear infinite}
+@keyframes gc-spin{to{transform:rotate(360deg)}}
+.gc-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:gc-flicker 1.5s ease-in-out infinite alternate}
+@keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
+.gc-wave{animation:gc-wave 5.1s ease-in-out infinite alternate}
+@keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.gc-mote{animation:gc-mote 5.1s ease-out infinite}
+@keyframes gc-mote{0%{transform:translateY(8px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
+.gc-twinkle{transform-box:fill-box;transform-origin:center;animation:gc-twinkle 3.6s ease-in-out infinite}
+@keyframes gc-twinkle{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+.gc-leaf{transform-box:fill-box;transform-origin:center;animation:gc-leaf 6.3s ease-in-out infinite}
+@keyframes gc-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(34px,42px) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
+    animation-play-state:paused!important}
+}
+</style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="北极地区与南极地区对比：方位投影地图与对比表">
+<image href="assets/base_c_polar_compare.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<line x1="400" y1="0" x2="400" y2="470" stroke="#FFFFFF" stroke-width="3"/>
+<g text-anchor="middle">
+  <rect x="96" y="12" width="208" height="52" rx="12" fill="#FFFFFF" opacity=".92"/>
+  <text x="200" y="38" font-size="19" font-weight="700" fill="#1E4A66">北极地区</text>
+  <text x="200" y="58" font-size="12.5" fill="#3E5A6B">北极圈 66.5°N 以北 · 陆包洋</text>
+  <rect x="496" y="12" width="208" height="52" rx="12" fill="#FFFFFF" opacity=".92"/>
+  <text x="600" y="38" font-size="19" font-weight="700" fill="#3A2E5E">南极地区</text>
+  <text x="600" y="58" font-size="12.5" fill="#3E5A6B">南极圈 66.5°S 以南 · 洋包陆</text>
+</g>
+<g data-part="north-sea" font-size="14" font-weight="700" fill="#16303F">
+  <text x="200" y="239" text-anchor="middle" fill="#FFFFFF">北冰洋·海冰</text>
+  <text x="86" y="150">格陵兰岛</text><text x="268" y="330">亚洲</text>
+  <text x="70" y="330">北美洲</text><text x="292" y="140">欧洲</text>
+</g>
+<g data-part="south-land" font-size="14" font-weight="700" fill="#16303F">
+  <text x="600" y="239" text-anchor="middle">南极洲·冰盖</text>
+  <text x="452" y="150" fill="#FFFFFF">南极半岛</text>
+  <text x="688" y="330" fill="#FFFFFF">南冰洋</text>
+</g>
+<circle data-part="compare" cx="400" cy="235" r="27" fill="#F6C453" stroke="#FFFFFF" stroke-width="4" class="gc-pulse"/>
+<text x="400" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#6B4A00">VS</text>
+<g font-size="13.5">
+  <rect x="16" y="356" width="368" height="108" rx="12" fill="#FFFFFF" opacity=".94"/>
+  <rect x="416" y="356" width="368" height="108" rx="12" fill="#FFFFFF" opacity=".94"/>
+  <g fill="#16303F">
+    <text data-part="north-sea" x="32" y="382">气温：严寒，相对较暖（约 −40℃）</text>
+    <text data-part="north-sea" x="32" y="406">冰层：海冰，厚约数米</text>
+    <text data-part="north-life" x="32" y="430">动物：北极熊、海豹</text>
+    <text data-part="north-life" x="32" y="454">居民：周边原住民定居</text>
+    <text data-part="south-land" x="432" y="382">气温：更冷干燥多狂风（最低 −89.2℃）</text>
+    <text data-part="south-land" x="432" y="406">冰层：大陆冰盖，平均厚约2000多米</text>
+    <text data-part="south-life" x="432" y="430">动物：企鹅、海豹、磷虾</text>
+    <text data-part="south-life" x="432" y="454">居民：无定居人口，仅科考人员</text>
+  </g>
+</g>
+<rect x="0" y="470" width="800" height="30" fill="#1E2E3A"/>
+<text x="400" y="491" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">相同点：都有极昼、极夜现象（半年白天、半年黑夜）· 海陆分布正好相反</text>
+</svg></div><div class="ac-readouts"><span class="ac-ro"><em>最低气温（示意）</em><b>—</b><small>℃</small></span><span class="ac-ro"><em>冰层厚度约</em><b>—</b><small>米</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">北极地区以北冰洋为中心、周围是大陆，表面多海冰，代表动物是北极熊，周边有原住民定居；南极地区以南极洲大陆为中心、周围是海洋，覆盖巨厚冰盖，代表动物是企鹅，无定居人口、只有科考人员，气候比北极更寒冷、干燥、多狂风。两地都有极昼、极夜现象。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="north-sea" data-i="0"><i>1</i><span>北极：陆包洋</span></button><button type="button" class="ac-step" data-part="north-life" data-i="1"><i>2</i><span>北极熊与原住民</span></button><button type="button" class="ac-step" data-part="south-land" data-i="2"><i>3</i><span>南极：洋包陆</span></button><button type="button" class="ac-step" data-part="south-life" data-i="3"><i>4</i><span>企鹅与科考人员</span></button><button type="button" class="ac-step" data-part="compare" data-i="4"><i>5</i><span>相同点：极昼极夜</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>为什么南极比北极更冷？从海陆分布（冰盖大陆与海洋）和海拔两个角度想一想。</p></div><div class="remember"><b>记一记</b><p>北陆包洋熊海冰，南洋包陆鹅冰盖；极昼极夜两地有，南极更冷无人住。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 14, "loop": "wrap", "steps": [{"part": "north-sea", "at": 0.0, "label": "北极：陆包洋", "vals": [-40, 3], "desc": "北极地区以北冰洋为中心，周围是亚洲、欧洲、北美洲大陆，表面覆盖着海冰。"}, {"part": "north-life", "at": 0.26, "label": "北极熊与原住民", "vals": [-45, 3], "desc": "代表动物是北极熊；周边陆地有原住民定居，气候严寒但相对南极较暖。"}, {"part": "south-land", "at": 0.5, "label": "南极：洋包陆", "vals": [-70, 2000], "desc": "南极地区以南极洲大陆为中心，周围是太平洋、大西洋、印度洋，覆盖巨厚冰盖。"}, {"part": "south-life", "at": 0.74, "label": "企鹅与科考人员", "vals": [-65, 2000], "desc": "代表动物是企鹅；南极无定居人口，只有各国科考人员，气候更寒冷、干燥、多狂风。"}, {"part": "compare", "at": 0.92, "label": "相同点：极昼极夜", "vals": [-70, 2000], "desc": "两地海陆分布正好相反，但都有极昼、极夜现象——记住“北陆包洋熊海冰，南洋包陆鹅冰盖”。"}], "readouts": [["最低气温（示意）", "℃", 0], ["冰层厚度约", "米", 0]]}</script></section><section class="page"><div class="bar"><span class="mark"></span><h2>配对练习：南极与北极的六组关键区别</h2><span class="tag">点选配对</span></div><div class="matchbox"><div class="matchwrap" data-n="6"><div class="mcol"><div class="mhead">项目</div><button class="mitem" data-k="0">南极地区</button><button class="mitem" data-k="1">北极地区</button><button class="mitem" data-k="2">南极代表动物</button><button class="mitem" data-k="3">北极代表动物</button><button class="mitem" data-k="4">南极平均海拔</button><button class="mitem" data-k="5">北极平均海拔</button></div><div class="mcol"><div class="mhead">对应内容</div><button class="mitem" data-k="1">以海洋为主体，浮冰之下是北冰洋</button><button class="mitem" data-k="4">约 2 350 m，世界最高的大洲</button><button class="mitem" data-k="3">北极熊、海豹、海象</button><button class="mitem" data-k="0">以大陆为主体，冰雪覆盖，比北极更冷</button><button class="mitem" data-k="5">接近海平面，以海洋为主</button><button class="mitem" data-k="2">企鹅、磷虾</button></div></div><div class="mstat"><span>已配对 <b>0</b> / 6</span><i>点左边一项，再点右边对应项</i></div></div><div class="note" style="margin-top:14px">判别口诀：<b>南极是“陆包海”，北极是“海包陆”</b>。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 南极地区比北极地区更冷，主要原因是（ ）</p><div class="opts"><button data-k="1">南极以大陆为主、海拔高、反射强</button><button data-k="0">南极纬度更高</button><button data-k="0">南极距太阳更远</button></div><div class="exp">海陆性质与海拔差异是主因。</div></div><div class="qz"><p>2. 被称为“白色荒漠”的地区是（ ）</p><div class="opts"><button data-k="1">南极地区</button><button data-k="0">撒哈拉沙漠</button><button data-k="0">塔克拉玛干沙漠</button></div><div class="exp">降水极少，但以冰雪形式存在。</div></div><div class="qz"><p>3. 北极地区的代表性动物是（ ）</p><div class="opts"><button data-k="0">企鹅</button><button data-k="1">北极熊</button><button data-k="0">袋鼠</button></div><div class="exp">北极熊依赖海冰捕猎。</div></div><div class="qz"><p>4. 《南极条约》的核心规定是（ ）</p><div class="opts"><button data-k="1">只用于和平与科学目的</button><button data-k="0">允许商业开采矿产</button><button data-k="0">允许各国提出领土要求</button></div><div class="exp">1959 年签订，冻结领土要求。</div></div><div class="qz"><p>5. 我国最新的南极科考站是（ ）</p><div class="opts"><button data-k="0">昆仑站</button><button data-k="0">泰山站</button><button data-k="1">秦岭站</button></div><div class="exp">2024 年在罗斯海沿岸建成。</div></div><div class="qz"><p>6. 南极洲是（ ）</p><div class="opts"><button data-k="1">跨经度最广、平均海拔最高的大洲</button><button data-k="0">面积最小的大洲</button><button data-k="0">人口最少但有人定居的大洲</button></div><div class="exp">所有经线在此汇聚，冰盖平均厚约 2 000 m。</div></div></div><div class="mnemonic" style="margin-top:16px">全册收束：从亚洲到极地，地理始终在回答同一个问题——<b>人在什么样的自然里，选择了什么样的生活</b>。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</div></div>
+<script>(function(){
+  const stage = document.querySelector('.stage');
+  const pages = [...document.querySelectorAll('.page')];
+  const tabs  = [...document.querySelectorAll('#tabs button')];
+  const pn    = document.getElementById('pn');
+  let cur = 0;
+
+  function fit(){
+    if(window.innerWidth<=768){stage.style.transform='none';return;}
+    const s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    const dx = (window.innerWidth - 1600*s)/2, dy = (window.innerHeight - 900*s)/2;
+    stage.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+  window.__go = go;
+
+  function go(i){
+    i = Math.max(0, Math.min(pages.length-1, i));
+    pages.forEach((p,k)=>p.classList.toggle('on', k===i));
+    tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i ? 'true':'false'));
+    if(tabs[i]) tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    if(pn) pn.textContent = (i+1) + ' / ' + pages.length;
+    cur = i;
+    animate(i);
+  }
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+  document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('next').addEventListener('click',()=>go(cur+1));
+  document.addEventListener('keydown',e=>{
+    // 焦点在动画控件/进度条内时，方向键归动画外壳（分步/拖动），不翻页
+    if(e.target && e.target.closest && e.target.closest('.animctl,.animsteps,.animstage')) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
+    if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+  function animate(i){
+    const page = pages[i];
+    page.querySelectorAll('.bar-row .fill').forEach((f,idx)=>{
+      f.style.width = '0%';
+      setTimeout(()=>{ f.style.width = (f.dataset.w||'50') + '%'; }, 60 + idx*90);
+    });
+  }
+
+  // 读图任务展开
+  document.querySelectorAll('.q > button').forEach(btn=>{
+    btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open'));
+  });
+
+  // 检测判分
+  document.querySelectorAll('.qz').forEach(qz=>{
+    qz.querySelectorAll('.opts button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        if(qz.classList.contains('done')) return;
+        qz.classList.add('done');
+        const right = b.dataset.k === '1';
+        b.classList.add(right ? 'ok' : 'no');
+        if(!right){
+          const ok = qz.querySelector('.opts button[data-k="1"]');
+          if(ok) ok.classList.add('ok');
+        }
+        const box = document.getElementById('score');
+        if(box){
+          box.dataset.got = (+box.dataset.got||0) + (right?1:0);
+          box.dataset.all = (+box.dataset.all||0) + 1;
+          box.innerHTML = '本题得分 <b>' + box.dataset.got + '</b> / ' + box.dataset.all;
+        }
+      });
+    });
+  });
+
+  // 图示热点：点编号展开知识点
+  document.querySelectorAll('.hotwrap').forEach(w=>{
+    const spots=[...w.querySelectorAll('.spot')], panels=[...w.querySelectorAll('.spt')];
+    spots.forEach((s,i)=>s.addEventListener('click',()=>{
+      spots.forEach(x=>x.classList.remove('on'));
+      s.classList.add('on');
+      panels.forEach((p,k)=>p.classList.toggle('show', k===i));
+    }));
+  });
+
+  // 配对互动：先点左项，再点右项
+  document.querySelectorAll('.matchwrap').forEach(w=>{
+    const cols=w.querySelectorAll('.mcol');
+    const lefts=[...cols[0].querySelectorAll('.mitem')];
+    const rights=[...cols[1].querySelectorAll('.mitem')];
+    const total=+w.dataset.n;
+    const stat=w.parentElement.querySelector('.mstat');
+    let sel=null, done=0;
+    lefts.forEach(l=>l.addEventListener('click',()=>{
+      if(l.classList.contains('done')) return;
+      lefts.forEach(x=>x.classList.remove('sel'));
+      l.classList.add('sel'); sel=l;
+    }));
+    rights.forEach(r=>r.addEventListener('click',()=>{
+      if(r.classList.contains('done')||!sel) return;
+      if(r.dataset.k===sel.dataset.k){
+        sel.classList.remove('sel'); sel.classList.add('done');
+        r.classList.add('done'); sel=null; done++;
+        if(stat){
+          stat.querySelector('b').textContent=done;
+          if(done===total) stat.querySelector('i').innerHTML='<em>全部配对完成 ✓</em>';
+        }
+      }else{
+        const s=sel; r.classList.add('bad'); s.classList.add('bad');
+        setTimeout(()=>{r.classList.remove('bad'); s.classList.remove('bad');},420);
+      }
+    }));
+  });
+
+  // 页签溢出箭头：可横滚时显示，点击滚动一屏
+  const tabsEl = document.getElementById('tabs');
+  if(tabsEl){
+    const wrap = document.createElement('div'); wrap.className = 'tabwrap';
+    tabsEl.parentNode.insertBefore(wrap, tabsEl); wrap.appendChild(tabsEl);
+    const mk = (cls, txt, label) => { const b=document.createElement('button');
+      b.type='button'; b.className='tabarrow '+cls; b.textContent=txt; b.setAttribute('aria-label',label);
+      b.addEventListener('click',()=>tabsEl.scrollBy({left:(cls==='left'?-1:1)*tabsEl.clientWidth*.7,behavior:'smooth'}));
+      return b; };
+    wrap.insertBefore(mk('left','\u2039','页签向左滚动'), tabsEl);
+    wrap.appendChild(mk('right','\u203a','页签向右滚动'));
+    const upd = () => { wrap.classList.toggle('can-left', tabsEl.scrollLeft > 4);
+      wrap.classList.toggle('can-right', tabsEl.scrollLeft + tabsEl.clientWidth < tabsEl.scrollWidth - 4); };
+    tabsEl.addEventListener('scroll', upd, {passive:true});
+    window.addEventListener('resize', upd); setTimeout(upd, 60); upd();
+  }
+
+  const q = new URLSearchParams(location.search);
+  go(q.has('p') ? +q.get('p') : 0);
+})();
+
+/* ===== 动画互动外壳（14 模块共用）=====
+   每页 .animpage 内嵌 JSON 元数据（dur/steps/readouts，layout.py 生成）。
+   进度 p∈[0,1] 经 Web Animations API 同步 scrub 舞台内全部 CSS 动画的
+   currentTime，播放/暂停/拖拽/分步/重播共用同一时间轴；当前步高亮舞台
+   [data-part] 部件与右侧分步讲解（悬停/点选/键盘双向联动），读数在各步
+   锚点间线性插值。仅当前可见页推进；减少动态时停在终帧静态呈现。 */
+(function(){
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  document.querySelectorAll('.animpage').forEach(page=>{
+    const metaEl = page.querySelector('.anim-meta');
+    const stage  = page.querySelector('.animstage');
+    if(!metaEl || !stage) return;
+    let meta; try{ meta = JSON.parse(metaEl.textContent); }catch(e){ return; }
+    const dur = (meta.dur || 10) * 1000;
+    const steps = meta.steps || [];
+    const readouts = meta.readouts || [];
+    const playBtn = page.querySelector('.ac-play');
+    const scrub   = page.querySelector('.ac-scrub');
+    const posEl   = page.querySelector('.ac-pos');
+    const descEl  = page.querySelector('.as-desc');
+    const chips   = [...page.querySelectorAll('.ac-step')];
+    const roVals  = [...page.querySelectorAll('.ac-ro b')];
+    const parts   = [...stage.querySelectorAll('[data-part]')];
+
+    let p = 0, playing = !reduceMQ.matches, tween = null, lastTs = null, curStep = -1;
+    let hoverIdx = null, scrubbing = false, dir = 1;
+    const pingpong = meta.loop === 'pingpong';
+    if(reduceMQ.matches) p = 1;               // 减少动态：终帧静态呈现
+
+    // 舞台部件可键盘聚焦（Enter/空格定位到该步）
+    parts.forEach(el=>{
+      el.setAttribute('tabindex','0');
+      const st = steps.find(s=>s.part===el.dataset.part);
+      if(st) el.setAttribute('aria-label', st.label);
+    });
+
+    function collectAnims(){
+      const svg = stage.querySelector('svg');
+      if(!svg) return [];
+      if(svg.getAnimations) return svg.getAnimations({subtree:true})
+        .filter(a=>!window.CSSAnimation || a instanceof CSSAnimation);
+      const out = [];
+      svg.querySelectorAll('*').forEach(el=>{ if(el.getAnimations) out.push(...el.getAnimations()); });
+      return out;
+    }
+    let anims = collectAnims();
+
+    function fmt(v, dec){
+      const s = Math.abs(v).toFixed(dec);
+      const parts2 = s.split('.');
+      parts2[0] = parts2[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v<0?'−':'') + parts2.join('.');
+    }
+    function readoutAt(idx, prog){
+      // 在步锚点（at, vals[idx]）之间插值；锚点外取端值
+      if(!steps.length) return null;
+      const pts = steps.map(s=>[s.at||0, (s.vals||[])[idx]]);
+      if(pts.some(pt=>pt[1]==null)) return null;
+      if(prog<=pts[0][0]) return pts[0][1];
+      for(let i=1;i<pts.length;i++){
+        if(prog<=pts[i][0]){
+          const [a,va]=pts[i-1], [b,vb]=pts[i];
+          return va + (vb-va) * (b>a ? (prog-a)/(b-a) : 1);
+        }
+      }
+      return pts[pts.length-1][1];
+    }
+    function stepAt(prog){
+      let idx = 0;
+      steps.forEach((s,i)=>{ if(prog >= (s.at||0)) idx = i; });
+      return steps.length ? idx : -1;
+    }
+    function highlight(idx){
+      if(idx===curStep) return;
+      curStep = idx;
+      const part = idx>=0 && steps[idx] ? steps[idx].part : null;
+      stage.classList.toggle('has-active', !!part);
+      parts.forEach(el=>el.classList.toggle('part-on', el.dataset.part===part));
+      chips.forEach((c,i)=>{
+        c.classList.toggle('on', i===idx);
+        if(i===idx) c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');
+      });
+      if(descEl && idx>=0 && steps[idx])
+        descEl.innerHTML = '<b>'+steps[idx].label+'：</b>'+steps[idx].desc;
+      if(posEl) posEl.textContent = steps.length
+        ? '第 '+(idx+1)+' / '+steps.length+' 步' : Math.round(p*100)+'%';
+    }
+    function apply(){
+      // p=1 取终帧前 1ms，避免无限循环动画跳回首帧
+      const t = p>=1 ? dur-1 : p*dur;
+      anims.forEach(a=>{ try{ a.pause(); a.currentTime = t; }catch(e){} });
+      if(scrub){
+        scrub.value = Math.round(p*1000);
+        scrub.style.setProperty('--fill', (p*100)+'%');
+        scrub.setAttribute('aria-valuetext',
+          steps.length ? '第 '+(stepAt(p)+1)+' 步，共 '+steps.length+' 步'
+                       : Math.round(p*100)+'%');
+      }
+      readouts.forEach((r,i)=>{
+        const v = readoutAt(i,p);
+        if(roVals[i] && v!=null) roVals[i].textContent = fmt(v, r[2]||0);
+      });
+      highlight(hoverIdx!=null ? hoverIdx : stepAt(p));
+    }
+    function setPlaying(on){
+      playing = on;
+      page.classList.toggle('is-paused', !on);
+      if(playBtn) playBtn.setAttribute('aria-label', on ? '暂停动画' : '播放动画');
+    }
+    function seekTo(target, animate){
+      dir = 1;
+      target = clamp01(target);
+      if(!animate || reduceMQ.matches){ tween=null; p=target; apply(); return; }
+      tween = {from:p, to:target, t0:performance.now(), ms:650};
+    }
+    function goStep(i){
+      if(!steps.length) return;
+      i = Math.max(0, Math.min(steps.length-1, i));
+      seekTo(steps[i].at||0, true);
+    }
+
+    if(playBtn) playBtn.addEventListener('click',()=>{
+      if(!playing && p>=1){ if(pingpong) dir = -1; else p = 0; }  // 终帧处播放：往返型倒播，其余从头
+      setPlaying(!playing); apply();
+    });
+    const prevBtn = page.querySelector('.ac-prev');
+    const nextBtn = page.querySelector('.ac-next');
+    const replayBtn = page.querySelector('.ac-replay');
+    if(prevBtn) prevBtn.addEventListener('click',()=>goStep(stepAt(p)-1));
+    if(nextBtn) nextBtn.addEventListener('click',()=>goStep(stepAt(p)+1));
+    if(replayBtn) replayBtn.addEventListener('click',()=>{ seekTo(0,false); setPlaying(true); });
+
+    if(scrub){
+      scrub.addEventListener('input',()=>{ tween=null; dir=1; p = scrub.value/1000; apply(); });
+      scrub.addEventListener('pointerdown',()=>{ scrubbing = true; });
+      window.addEventListener('pointerup',()=>{ scrubbing = false; });
+    }
+    // 双向联动：点/悬停步骤芯片 ↔ 舞台部件；点选即定位到该步
+    chips.forEach((c,i)=>{
+      c.addEventListener('click',()=>goStep(i));
+      c.addEventListener('mouseenter',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      c.addEventListener('focus',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+    });
+    parts.forEach(el=>{
+      const idx = steps.findIndex(s=>s.part===el.dataset.part);
+      if(idx<0) return;
+      el.addEventListener('click',()=>goStep(idx));
+      el.addEventListener('mouseenter',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('focus',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goStep(idx); }
+      });
+    });
+    // 控件区键盘：←/→ 分步（进度条自身方向键保留原生拖动），空格播放/暂停
+    page.addEventListener('keydown',e=>{
+      const inCtl = e.target.closest && e.target.closest('.animctl,.animsteps,.animstage');
+      if(!inCtl) return;
+      if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+        e.stopPropagation();
+        if(e.target!==scrub){
+          e.preventDefault();
+          goStep(stepAt(p) + (e.key==='ArrowRight' ? 1 : -1));
+        }
+      }
+    });
+
+    reduceMQ.addEventListener && reduceMQ.addEventListener('change',e=>{
+      if(e.matches){ setPlaying(false); p=1; apply(); }
+    });
+
+    setPlaying(playing);
+    apply();
+    // display:none 时 CSS 动画被销毁、再显示时重建，须在变为可见时重新收集，
+    // 并周期性刷新，避免对已失效的动画对象设置 currentTime。
+    let wasVisible = false, lastCollect = 0;
+    function frame(ts){
+      requestAnimationFrame(frame);
+      const visible = page.classList.contains('on');
+      if(!visible){ lastTs = null; wasVisible = false; return; }
+      if(!wasVisible || ts-lastCollect > 500){
+        wasVisible = true; lastCollect = ts;
+        const fresh = collectAnims();
+        if(fresh.length) anims = fresh;
+        apply();
+      }
+      if(lastTs==null){ lastTs = ts; return; }
+      const dt = Math.min(ts-lastTs, 100); lastTs = ts;
+      if(tween){
+        const k = Math.min(1, (ts-tween.t0)/tween.ms);
+        p = tween.from + (tween.to-tween.from)*easeInOut(k);
+        if(k>=1) tween = null;
+        apply();
+      }else if(playing && !scrubbing){
+        p += dir*dt/dur;
+        if(pingpong){                          // 往返型（裂谷张裂/列车运行）到端点反向，不跳变
+          if(p>=1){ p = 1; dir = -1; }
+          if(p<=0){ p = 0; dir = 1; }
+        }else if(p>=1) p -= 1;                 // 其余循环播放（与原 CSS infinite 一致）
+        apply();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
+</script>
+</body>
+</html>
