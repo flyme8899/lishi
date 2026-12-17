@@ -197,27 +197,12 @@ def _s12():
         return (f'<g><rect x="{x-w/2:.0f}" y="{y-size-8:.0f}" width="{w:.0f}" height="{size+20}" rx="{(size+20)//2}" '
                 f'fill="rgba(255,250,240,.95)" stroke="{stroke}" stroke-width="2.5"/>'
                 + _t(x, y, s, size, weight="700", fill=fill) + '</g>')
-    return f'''<svg viewBox="0 0 960 600" role="img" aria-label="交子票面与经济重心南移示意图">{_defs(n)}{_style(n)}{_frame(n,"交子与经济重心南移","交子原件未见存世 · 左为宋代纸币印版实拍")}
+    from jiaozi3d import note_html as _jz_html
+    map_svg = f'''<svg viewBox="490 90 470 480" role="img" aria-label="经济重心南移真实地形图" style="width:100%;height:auto;display:block">{_defs(n)}{_style(n)}
+<rect x="490" y="90" width="470" height="480" rx="16" fill="#f7efdc" stroke="#c9b183" stroke-width="2"/>
 {_nested("merchants",MX,MY,MW,MH,VB,"","m12map")}
 {_t(720,132,"经济重心南移（真实地形）",22,weight="700")}
-<g data-step="0">
-<image href="assets/img/m12-jiaozi-plate.jpg" x="92" y="140" width="212" height="265" preserveAspectRatio="xMidYMid slice"/>
-<rect x="92" y="140" width="212" height="265" fill="none" stroke="#8a5a1d" stroke-width="3.5"/>
-{_t(198,432,"宋代纸币印版实拍",19,weight="700")}
-{_t(198,458,"中国印刷博物馆展品",16,fill="#5a4326")}
-{_t(198,482,"Popolon 摄 · CC BY-SA 4.0",15,fill="#8a6d3b")}
-<path d="M304 178 L336 178" stroke="#b03a2e" stroke-width="3"/>
-{_t(344,186,"上：十枚铜钱纹",19,"start",weight="700")}
-<path d="M304 252 L336 252" stroke="#b03a2e" stroke-width="3"/>
-{_t(344,260,"中：行用文字",19,"start",weight="700")}
-<path d="M304 340 L336 340" stroke="#b03a2e" stroke-width="3"/>
-{_t(344,348,"下：屋木人物",19,"start",weight="700")}
-{_t(344,392,"“千斯仓”版印版",18,"start",fill="#8c2b1d",weight="700")}
-{_t(344,420,"学界多断为南宋会子版",17,"start",fill="#5a4326")}
-{_t(344,446,"不是北宋交子原件",17,"start",fill="#5a4326")}
-{_t(344,486,"交子：世界最早纸币",20,"start",weight="700")}
-{_t(344,514,"北宋四川商人首创",17,"start",fill="#5a4326")}
-{_t(344,540,"1024 年官府发行",17,"start",fill="#5a4326")}</g>
+<g data-step="0">{pill(720,196,"北宋四川首创交子",25,"#8c2b1d","#b03a2e")}</g>
 <g data-step="1">{ov(
   _mcity("merchants",114.31,34.8,"开封（北宋都城）",0,-26,"middle",9,"#8a6d3b",25)
   + '<path d="M539 232 L585 300" stroke="#fff8e7" stroke-width="17" stroke-linecap="round" opacity=".85"/>'
@@ -237,8 +222,12 @@ def _s12():
   + _mroute("merchants",[(118.68,24.87),(121.5,23.2),(124,22.2)],"#b03a2e",8)
   + pill(618,470,"市舶司 · 海贸出海",25,"#8c2b1d","#b03a2e"))}</g>
 <defs><marker id="m12arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b03a2e"/></marker></defs>
-{_hot(0,120,180)}{_hot(1,628,238)}{_hot(2,760,300)}{_hot(3,560,420)}{_hot(4,905,520)}
+{_hot(0,535,180)}{_hot(1,628,238)}{_hot(2,760,300)}{_hot(3,560,420)}{_hot(4,905,520)}
 </svg>'''
+    return ('<div class="m12wrap"><style>'
+            '.m12wrap{display:grid;grid-template-columns:minmax(300px,46%) 1fr;gap:14px;align-items:start}'
+            '@media (max-width:760px){.m12wrap{grid-template-columns:1fr}}'
+            '</style><div>' + _jz_html() + '</div><div>' + map_svg + '</div></div>')
 
 
 # ---------------- 13 海上丝路 ----------------
@@ -368,7 +357,7 @@ MODULES = {
                     ("苏湖熟天下足", "太湖流域稻米高产，“苏湖熟，天下足”，江南成为全国粮仓。"),
                     ("景德镇瓷都", "景德镇青白瓷名扬天下，宋代五大名窑各具特色，瓷器远销海外。"),
                     ("泉州海贸", "泉州港商船云集，市舶司管理海外贸易，关税成为重要财源。")],
-             note="北宋交子原件未见存世；左图为中国印刷博物馆宋代纸币印版实拍（Popolon，CC BY-SA 4.0），即“千斯仓”版，学界多断为南宋会子印版，并非北宋交子原件，借它看宋代纸币版式（铜钱纹、行用文字、屋木人物）；地图位置约略。"),
+             note="交子为 3D 复原模型：北宋交子原件未见存世，模型按中国印刷博物馆宋代纸币印版（Popolon 摄，CC BY-SA 4.0；“千斯仓”版，学界多断为南宋会子印版）版式复原，票面为原创示意、非原件；拖动可旋转看正背面。地图位置约略。"),
     13: dict(title="宋元时期的中外交通：海上丝绸之路",
              stage=_s13(),
              steps=[("三大港口", "泉州、广州、明州（宁波）是宋元最重要的对外贸易港口。"),
