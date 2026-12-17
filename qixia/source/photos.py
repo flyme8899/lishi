@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+"""配图图注与署名。全部为 Wikimedia Commons 授权实拍/公版古画，
+许可逐张核验（PD/CC0/CC BY/CC BY-SA），来源 URL 见 assets/SOURCES.md。"""
+PHOTOS = {
+ "unit1": ("赵州桥——隋唐时期的科技成就", "摄影 Siyuwj · CC BY-SA 4.0"),
+ "lesson01": ("大运河苏州段——隋唐大运河贯通南北", "摄影 BabelStone · CC BY-SA 4.0"),
+ "lesson02": ("西安大明宫含元殿遗址——唐长安城的政治中心", "摄影 xiquinhosilva · CC BY 2.0"),
+ "lesson03": ("唐三彩骆驼——开元盛世的丝路商队", "摄影 Gary Todd · CC0"),
+ "lesson04": ("洛阳龙门石窟——安史之乱波及的东都洛阳", "摄影 xiquinhosilva · CC BY 2.0"),
+ "lesson05": ("拉萨布达拉宫——文成公主入藏的吐蕃故地", "摄影 Ondřej Žváček · CC BY 2.5"),
+ "lesson06": ("西安大雁塔——玄奘译经藏经之处", "摄影 Alexey Komarov · CC BY-SA 4.0"),
+ "lesson07": ("赵州桥——隋代李春设计建造的敞肩石拱桥", "摄影 Siyuwj · CC BY-SA 4.0"),
+ "unit2": ("北宋张择端《清明上河图》局部：汴河虹桥市井", "张择端原作 · 公版"),
+ "lesson08": ("开封铁塔（1049年建）——北宋东京开封的标志", "摄影 Gary Todd · CC0"),
+ "lesson09": ("应县木塔（辽，1056年建）——辽代木构建筑杰作", "摄影 Charlie fong · CC BY-SA 4.0"),
+ "lesson10": ("杭州岳王庙——岳飞抗金的纪念地", "摄影 Yinweichen · CC BY-SA 4.0"),
+ "lesson11": ("北京妙应寺白塔——元大都遗存，阿尼哥设计", "摄影 EditQ · CC0"),
+ "lesson12": ("苏州同里水乡——江南市镇与水运商贸", "摄影 Jakub Hałun · CC BY-SA 4.0"),
+ "lesson13": ("泉州开元寺石塔——宋元海上丝绸之路的标志", "摄影 H2v5o68z · CC0"),
+ "lesson14": ("民国木罗盘（博物馆展品）——指南针的后世形制，宋元时已用于航海", "摄影 Gary Todd · CC0"),
+ "unit3": ("北京故宫鸟瞰——明清统一多民族国家的都城", "摄影 Güldem Üstün · CC BY 2.0"),
+ "lesson15": ("南京明孝陵——明太祖朱元璋陵寝", "摄影 xiquinhosilva · CC BY 2.0"),
+ "lesson16": ("南京宝船（仿制）——郑和下西洋的远洋船队", "摄影 Vmenkov · CC BY-SA 3.0"),
+ "lesson17": ("山海关——明清易代的关键关隘", "摄影 颐园新居 · CC BY-SA 3.0"),
+ "lesson18": ("台南安平古堡——郑成功收复台湾之地", "摄影 CEphoto, Uwe Aranas · CC BY-SA 3.0"),
+ "lesson19": ("故宫太和殿——清代君主专制的权力中心", "摄影 Marcin Białek · CC BY-SA 4.0"),
+ "lesson20": ("安徽宏村月沼——明清徽商故里的水乡市镇", "摄影 Tom Thai · CC BY 2.0"),
+ "lesson21": ("北京故宫鸟瞰——中轴线对称的都城布局", "摄影 Güldem Üstün · CC BY 2.0"),
+ "lesson22": ("端午龙舟竞渡——传统节日的传承", "摄影 Peter Olshevsky · CC BY-SA 4.0"),
+ "lesson23": ("西安碑林——碑刻史料的宝库", "摄影 Gary Todd · CC0"),
+}
