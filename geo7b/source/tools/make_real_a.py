@@ -512,7 +512,7 @@ def in_it_map():
 
 # ---------- DEM 3D oblique terrain renders ----------
 PHOTO_CREDITS=[]
-def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_file=None,photo_caption=None,grid=(330,220),water=()):
+def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_file=None,photo_caption=None,grid=(330,220),water=(),show_credit=True):
     """labels3d: (lon,lat,text,fontsize,color). Real DEM surface, vertical exaggeration noted."""
     elev,lons,lats=dem_grid(ext,z,nx=grid[0]*3,ny=grid[1]*3)
     for wlon,wlat,rx,ry in water:  # 湖面按真实位置绘为水体（DEM 中湖面高程为正）
@@ -550,8 +550,9 @@ def oblique(ext,z,title,subtitle,labels3d,exag,azim=-58,elev_view=40,photo_file=
     if subtitle:
         fig.text(.04,.87,subtitle,fontsize=23.4,color='#23455f',va='top',ha='left',
                  bbox=dict(boxstyle='round,pad=0.4',facecolor='white',alpha=.75,edgecolor='none'))
-    fig.text(.965,.03,f'真实高程 DEM 立体渲染 · 垂直夸大 ×{exag} · 底图: Natural Earth / 高程: Terrarium',
-             fontsize=18.7,ha='right',color='#17324a',path_effects=HALO)
+    if show_credit:  # 首页封面不带参数条（owner 2026-12-17），来源见 SOURCES.md
+        fig.text(.965,.03,f'真实高程 DEM 立体渲染 · 垂直夸大 ×{exag} · 底图: Natural Earth / 高程: Terrarium',
+                 fontsize=18.7,ha='right',color='#17324a',path_effects=HALO)
     if photo_file:
         for c in [commons_info(photo_file)]:
             try:
@@ -577,14 +578,14 @@ def hero7():
     fig=oblique(ext,5,'亚洲地形','高原山地居中 · 平原分布四周 · 地势中部高、四周低',
         [(85,34.5,'青藏高原',36,'#5b2c0e'),(74,60,'西西伯利亚平原',30,'#1e5631'),(116,32,'长江中下游平原',27,'#1e5631'),
          (86,26.5,'恒河平原',27,'#1e5631'),(57,24,'阿拉伯高原',27,'#5b2c0e'),(136,20,'太平洋',32,'#0b3d66'),
-         (74,11,'印度洋',30,'#0b3d66')],exag=55,azim=-62,elev_view=42)
+         (74,11,'印度洋',30,'#0b3d66')],exag=55,azim=-62,elev_view=42,show_credit=False)
     save(fig,'hero7.jpg')
 def hero8():
     ext=view(126,47,88)
     fig=oblique(ext,6,'东亚—北亚地形','俄罗斯远东 · 日本群岛 · 太平洋西岸岛弧',
         [(112,54,'西西伯利亚平原',29,'#1e5631'),(129,63,'中西伯利亚高原',29,'#5b2c0e'),
          (140,44,'日本群岛',30,'#17324a'),(118,37.5,'华北平原',27,'#1e5631'),(148,38,'太平洋',32,'#0b3d66'),
-         (107,36,'青藏高原',30,'#5b2c0e')],exag=45,azim=-60,elev_view=42)
+         (107,36,'青藏高原',30,'#5b2c0e')],exag=45,azim=-60,elev_view=42,show_credit=False)
     save(fig,'hero8.jpg')
 def jp_fuji_map():
     ext=view(138.80,35.29,1.0)

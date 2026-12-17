@@ -327,9 +327,10 @@ def _style_3d(fig, ax, title, subtitle, exag_note):
              bbox=dict(boxstyle="round,pad=0.42", fc="white", ec="none", alpha=0.9))
     fig.text(0.04, 0.895, subtitle, fontsize=23.2, color="#2c4634", va="top", zorder=30,
              bbox=dict(boxstyle="round,pad=0.35", fc="white", ec="none", alpha=0.85))
-    fig.text(0.96, 0.03, f"{CREDIT_MAP} · {exag_note}", fontsize=18.7, ha="right",
-             color="#33424f", zorder=30,
-             bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.8))
+    if exag_note:  # 首页封面不带参数条（owner 2026-12-17），来源见 SOURCES.md
+        fig.text(0.96, 0.03, f"{CREDIT_MAP} · {exag_note}", fontsize=18.7, ha="right",
+                 color="#33424f", zorder=30,
+                 bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.8))
     # north arrow (approx for oblique view: up = north)
     _na = fig.add_axes([0.925, 0.865, 0.04, 0.07]); _na.axis("off"); _na.set_xlim(0, 1); _na.set_ylim(0, 1)
     _na.annotate("", xy=(0.5, 0.95), xytext=(0.5, 0.05),
@@ -337,7 +338,7 @@ def _style_3d(fig, ax, title, subtitle, exag_note):
     fig.text(0.945, 0.94, "北", fontsize=22.5, fontweight="bold", ha="center", color="#17301f", zorder=30)
 
 def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
-                 view=(34, -58), nx=620, states=False, borders=True, rivers=True):
+                 view=(34, -58), nx=620, states=False, borders=True, rivers=True, show_credit=True):
     """labels: (lon, lat, text, size, color). coeff = z-degrees per km elevation."""
     lon0, lat0, lon1, lat1 = box
     cos0 = math.cos(math.radians((lat0 + lat1) / 2))
@@ -395,7 +396,8 @@ def terrain3d_ll(box, zoom, out, title, subtitle, labels, coeff=0.85,
                 color=color, ha="center", va="center", zorder=20,
                 path_effects=[pe.withStroke(linewidth=4.55, foreground="white", alpha=0.9)])
     exag = int(round(coeff * 111 / 10.0)) * 10
-    _style_3d(fig, ax, title, subtitle, f"立体地势图，垂直夸大约{exag}倍")
+    _style_3d(fig, ax, title, subtitle,
+              f"立体地势图，垂直夸大约{exag}倍" if show_credit else None)
     fig.savefig(f"{OUT}/{out}", dpi=100)
     plt.close(fig)
     print(out, os.path.getsize(f"{OUT}/{out}"), f"grid {nx}x{ny} zmax {z.max():.2f}")
@@ -413,7 +415,7 @@ def hero10():
                   (-67, 30, "大西洋", 31, "#1c4e79"),
                   (-136, 67.5, "北冰洋", 29, "#1c4e79"),
                   (-88, 26.5, "墨西哥湾", 27, "#1c4e79")],
-                 coeff=1.0, view=(50, -90), nx=540)
+                 coeff=1.0, view=(50, -90), nx=540, show_credit=False)
 
 def us_terrain3d():
     terrain3d_ll((-126, 23, -65, 51.5), 6, "us_terrain.jpg",

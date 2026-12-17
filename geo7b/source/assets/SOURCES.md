@@ -1,6 +1,6 @@
 # geo7b subset A — 图片来源
 
-地图/示意图（2000×1333）：Natural Earth 50m（公有领域）国界/河流/湖泊 + Terrarium 高程瓦片（AWS Open Data）真实地形晕渲；hero7/hero8/jp_fuji/sea_terrace 为真实 DEM 立体渲染（图内注明垂直夸大倍数）。
+地图/示意图（2000×1333）：Natural Earth 50m（公有领域）国界/河流/湖泊 + Terrarium 高程瓦片（AWS Open Data）真实地形晕渲；hero7/hero8 为真实 DEM 立体渲染（垂直夸大 ×55/×45，封面不带参数条，参数记于此）；jp_fuji/sea_terrace 图内注明垂直夸大倍数。
 气候/降水/种植区为教材示意分级（图内已标注“示意”），剖面为沿 30°N 真实高程采样。
 
 ## 实物照片（Wikimedia Commons）
@@ -52,6 +52,6 @@
 
 ## Real-data maps / profile
 
-- hero10.jpg, us_terrain.jpg, scene_ant.png (DEM 3D oblique terrain, vertical exaggeration noted on image), map_usa.jpg, scene_usa.png (profile + oblique inset): coastlines/borders/rivers/lakes from Natural Earth 50m GeoJSON (nvkelso/natural-earth-vector, public domain); elevation/bathymetry from Terrarium tiles (s3.amazonaws.com/elevation-tiles-prod, elev=(R*256+G+B/256)-32768), hillshade + hypsometric tint rendered locally.
+- hero10.jpg (DEM 3D oblique terrain, vertical exaggeration ~110x, noted here; cover carries no parameter strip), us_terrain.jpg, scene_ant.png (DEM 3D oblique terrain, vertical exaggeration noted on image), map_usa.jpg, scene_usa.png (profile + oblique inset): coastlines/borders/rivers/lakes from Natural Earth 50m GeoJSON (nvkelso/natural-earth-vector, public domain); elevation/bathymetry from Terrarium tiles (s3.amazonaws.com/elevation-tiles-prod, elev=(R*256+G+B/256)-32768), hillshade + hypsometric tint rendered locally.
 - Schematic overlays (labelled 示意 on the image): US agriculture belts (map_usa), Antarctic sea-ice ring (scene_ant). Research-station positions approximate. Antarctic interior (>82S) plateau heights approximated where Mercator DEM ends.
 - scene_usa.png: elevation sampled along 39N from Terrarium DEM, smoothed; vertical exaggeration noted on image.

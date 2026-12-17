@@ -321,7 +321,7 @@ def zone_poly(ax, pts, color, alpha, clip):
     return p
 
 # ---------------- oblique DEM 3D ----------------
-def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=760, contours=None, smooth=1, zoom=None):
+def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=760, contours=None, smooth=1, zoom=None, show_credit=True):
     lon0, lat0, lon1, lat1 = bbox
     latc = (lat0 + lat1) / 2; lonc = (lon0 + lon1) / 2
     w_km = (lon1 - lon0) * 111.32 * math.cos(math.radians(latc))
@@ -400,7 +400,8 @@ def oblique(bbox, exagg, tilt_deg=42, shade_exagg=5.0, nx=760, contours=None, sm
         ax.contour(SX, SY, e, levels=contours, colors='#7a5a35', linewidths=0.95,
                    alpha=0.75, zorder=13)
     north_arrow(ax)
-    credit(ax, f'高程: Terrarium DEM · 斜透视 · 垂直夸张 ×{exagg:g}')
+    if show_credit:  # 首页封面不带参数条（owner 2026-12-17）
+        credit(ax, f'高程: Terrarium DEM · 斜透视 · 垂直夸张 ×{exagg:g}')
     return fig, ax, project, (elev, lons, lats)
 
 def plabel(ax, project, lon, lat, s, dx=0, dy=0, size=25.6, bold=False, dot=False, color='#1d2b33', ha='center'):
@@ -480,7 +481,7 @@ for name, (title, caption, fy) in PHOTOS.items():
 
 # ---------------- hero9: Africa DEM oblique ----------------
 print('hero9')
-fig, ax, proj, _ = oblique((-21, -36, 53, 37.5), exagg=90, tilt_deg=40, shade_exagg=13, nx=840, zoom=6)
+fig, ax, proj, _ = oblique((-21, -36, 53, 37.5), exagg=90, tilt_deg=40, shade_exagg=13, nx=840, zoom=6, show_credit=False)
 title_box(ax, '非洲地形', '撒哈拉沙漠 · 刚果盆地 · 东非高原')
 plabel(ax, proj, 8, 24, '撒哈拉沙漠', size=38, bold=True)
 plabel(ax, proj, 23, 0.5, '刚果盆地', size=36, bold=True)
