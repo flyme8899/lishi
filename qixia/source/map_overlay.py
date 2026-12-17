@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+"""真实地形底图 SVG 叠加层：标题牌/城市/路线/热点/图例，坐标用经纬度。"""
+from maps_real import P, base
+
+F = "font-family:'Noto Serif SC','Songti SC',serif"
+INK = "#33261a"
+
+def T(x, y, s, size=20, anchor="middle", fill=INK, weight="bold"):
+    halo = "#43301c" if fill in ("#fff", "#ffffff") else "rgba(255,248,230,.92)"
+    return (f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" '
+            f'font-weight="{weight}" style="paint-order:stroke;stroke:{halo};stroke-width:4px;stroke-linejoin:round">{s}</text>')
+
+def frame(key, title, sub, body, uid=None):
+    plate_w = max(len(title) * 29 + 36, len(sub) * 18 + 36)
+    plate = (f'<rect x="18" y="16" width="{plate_w}" height="76" rx="14" fill="rgba(255,250,240,.93)" stroke="#a98a56" stroke-width="2"/>'
+             + T(36, 50, title, 27, "start", "#43301c")
+             + T(36, 78, sub, 17, "start", "#6d5636", "600"))
+    compass = ('<g><circle cx="916" cy="52" r="30" fill="rgba(255,248,231,.9)" stroke="#a98a5f" stroke-width="2"/>'
+               '<path d="M916,28 L923,52 L916,76 L909,52 Z" fill="#b3392e"/>'
+               + T(916, 20, "北", 17, "middle", "#5a4326") + '</g>')
+    return (f'<svg viewBox="0 0 960 600" style="{F}" role="img" aria-label="{title}">'
+            f'<style>.an{{transform-box:fill-box;transform-origin:center}}'
+            f'@keyframes mkflow{{to{{stroke-dashoffset:-48}}}}'
+            f'@keyframes mkpulse{{from{{opacity:.6;transform:scale(.9)}}to{{opacity:1;transform:scale(1.14)}}}}'
+            f'@keyframes mkfade{{from{{opacity:.35}}to{{opacity:1}}}}</style>'
+            + base(key, uid) + body + plate + compass + '</svg>')
+
+def city(key, lon, lat, name, dx=14, dy=-10, anchor="start", r=7, fill="#b3392e", size=20):
+    x, y = P(key, lon, lat)
+    return (f'<circle cx="{x}" cy="{y}" r="{r+4}" fill="#fff8e7" opacity=".85"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="#fff8e7" stroke-width="2.5"/>'
+            + T(x + dx, y + dy, name, size, anchor))
+
+def route(key, pts, color, w=8, dash="14 10", dur=1.1):
+    xy = [P(key, lon, lat) for lon, lat in pts]
+    d = "M" + " L".join(f"{x},{y}" for x, y in xy)
+    return (f'<path d="{d}" fill="none" stroke="#fff8e7" stroke-width="{w+6}" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>'
+            f'<path class="an" style="animation:mkflow {dur}s linear infinite" d="{d}" fill="none" stroke="{color}" '
+            f'stroke-width="{w}" stroke-dasharray="{dash}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+def hot(i, x, y):
+    return (f'<g class="hot" data-step="{i}"><circle cx="{x}" cy="{y}" r="28" fill="transparent"/>'
+            f'<circle class="an" style="animation:mkpulse 1.6s ease-in-out infinite alternate" cx="{x}" cy="{y}" r="15" '
+            f'fill="#c8432b" stroke="#fff8e7" stroke-width="3"/>' + T(x, y + 6, str(i + 1), 17, "middle", "#ffffff") + '</g>')
+
+def hot_ll(key, i, lon, lat, dx=26, dy=-26):
+    x, y = P(key, lon, lat)
+    return hot(i, x + dx, y + dy)
+
+def label(key, lon, lat, s, size=20, fill=INK, anchor="middle"):
+    x, y = P(key, lon, lat)
+    return T(x, y, s, size, anchor, fill)
+
+def region(key, pts, fill, opacity=.34, stroke=None):
+    xy = [P(key, lon, lat) for lon, lat in pts]
+    d = "M" + " L".join(f"{x},{y}" for x, y in xy) + " Z"
+    return (f'<path d="{d}" fill="{fill}" opacity="{opacity}" stroke="{stroke or fill}" '
+            f'stroke-width="3" stroke-linejoin="round"/>')
+
+def blob(key, lon, lat, rx, ry, fill, name, size=18):
+    x, y = P(key, lon, lat)
+    return (f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{fill}" opacity=".62" stroke="#fff8e7" stroke-width="3"/>'
+            + T(x, y + 6, name, size))
+
+def callout(x, y, w, lines, stroke="#b3392e", fill="rgba(255,250,240,.95)", size=19, color="#8c2b1d"):
+    h = 24 + 28 * len(lines)
+    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="13" fill="{fill}" stroke="{stroke}" stroke-width="3"/>'
+    for i, ln in enumerate(lines):
+        s += T(x + w / 2, y + 36 + i * 28, ln, size, "middle", color)
+    return s
+
+def legend(x, y, items, w=250):
+    h = 34 + 30 * len(items)
+    s = (f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="rgba(255,250,240,.93)" stroke="#b99b6b" stroke-width="2"/>'
+         + T(x + 16, y + 27, "图例", 18, "start", "#5a4326"))
+    for i, (kind, color, lab) in enumerate(items):
+        yy = y + 52 + 30 * i
+        if kind == "dot":
+            s += f'<circle cx="{x+37}" cy="{yy-6}" r="8" fill="{color}" stroke="#fff8e7" stroke-width="2"/>'
+        elif kind == "box":
+            s += f'<rect x="{x+16}" y="{yy-15}" width="42" height="18" rx="4" fill="{color}" opacity=".6" stroke="#8a6d45"/>'
+        else:
+            s += f'<path d="M{x+16},{yy-6} H{x+58}" stroke="{color}" stroke-width="6" stroke-dasharray="10 7" fill="none" stroke-linecap="round"/>'
+        s += T(x + 68, yy, lab, 17, "start", INK, "600")
+    return s + '</g>'
+
+def ring(key, lon, lat, r=40, color="#c8432b"):
+    x, y = P(key, lon, lat)
+    return (f'<circle class="an" style="animation:mkpulse 1.8s ease-in-out infinite alternate" cx="{x}" cy="{y}" r="{r}" '
+            f'fill="{color}" opacity=".22" stroke="{color}" stroke-width="3" stroke-dasharray="8 7"/>')
+
+def nested(key, x, y, w, h, vb, inner, uid):
+    """把真实地形图嵌进面板：vb=(vx,vy,vw,vh) 为 960x600 投影坐标裁剪窗。"""
+    vx, vy, vw, vh = vb
+    return (f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{vx} {vy} {vw} {vh}" '
+            f'preserveAspectRatio="xMidYMid slice"><image href="assets/maps/{key}.jpg" x="0" y="0" '
+            f'width="960" height="600" preserveAspectRatio="none"/>{inner}</svg>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="none" stroke="#a98a56" stroke-width="2"/>')

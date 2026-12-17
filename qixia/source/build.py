@@ -186,7 +186,7 @@ def index_page():
 <p class="desc">新中国成立至新时代</p>
 <div class="enter"><span class="btn soon">敬请期待</span></div></div></div>
 </div></main>
-<footer><span>初中三年 · 历史七下（验收版）</span><span>封面与单课配图为授权实拍/公版古画（图下署名，来源见源码 assets/SOURCES.md）；互动地图为原创示意，非测绘复原</span></footer>'''
+<footer><span>初中三年 · 历史七下（验收版）</span><span>封面与单课配图为授权实拍/公版古画（图下署名，来源见源码 assets/SOURCES.md）；互动地图为真实地形底图（Natural Earth+DEM），政权范围/路线为示意；赵州桥/活字为3D示意复原</span></footer>'''
     return page("历史七下", body)
 
 def main():
@@ -204,14 +204,16 @@ def main():
         assert "doubao" not in content, name
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(content)
-    src_img = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "img")
-    dst_img = os.path.join(out, "assets", "img")
-    os.makedirs(dst_img)
-    imgs = sorted(os.listdir(src_img))
-    assert len(imgs) == 26, imgs
-    for im in imgs:
-        shutil.copy2(os.path.join(src_img, im), os.path.join(dst_img, im))
-    print(f"copied {len(imgs)} photos")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    for sub, expect in (("img", 26), ("maps", 13), ("models", 2)):
+        src_d = os.path.join(base_dir, "assets", sub)
+        dst_d = os.path.join(out, "assets", sub)
+        os.makedirs(dst_d)
+        files_d = sorted(os.listdir(src_d))
+        assert len(files_d) == expect, (sub, files_d)
+        for fn in files_d:
+            shutil.copy2(os.path.join(src_d, fn), os.path.join(dst_d, fn))
+        print(f"copied {len(files_d)} {sub}")
     print(f"built {len(files)} pages -> {out}")
     for n in sorted(files):
         print(n, len(files[n]))

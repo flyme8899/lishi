@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
 """历史七年级下册第15—23课互动模块（原创示意图，无外部素材）。"""
 
+from map_overlay import nested as _nested, city as _mcity, route as _mroute, label as _mlabel
 INK = "#33261a"; RED = "#b03a2e"; GOLD = "#c9971c"; TEAL = "#1f7a6d"; BLUE = "#2e5f8a"; PAPER = "#fff8e6"
 
 
 def T(x, y, s, sz=20, c=INK, a="middle", w=700, extra=""):
     sz = max(17, sz)
+    halo = "#43301c" if c in ("#fff", "#ffffff") else "rgba(255,248,230,.9)"
+    extra = (extra + f' style="paint-order:stroke;stroke:{halo};stroke-width:3.5px;stroke-linejoin:round"')
     lines = str(s).split("\n")
     if len(lines) == 1:
         return f'<text x="{x}" y="{y}" font-size="{sz}" fill="{c}" text-anchor="{a}" font-weight="{w}" {extra}>{s}</text>'
@@ -161,39 +164,8 @@ def _s15():
 # ---------- 16 郑和航线 + 宝船剖面 ----------
 def _s16():
     b = HEAD(16, "郑和下西洋 · 航线与宝船", "1405—1433 · 七次")
-    b += R(36, 96, 888, 300, "url(#m16-sea)", 18, "#7aa7ba", 2)
-    # stylised land masses
-    b += P("M610,110 L900,110 L900,190 Q800,230 730,205 Q660,185 640,150 Z", "#8aa86b", 2, fill="#cfe0ae")
-    b += T(790, 150, "中国", 23, "#4d6b35")
-    b += P("M560,215 Q610,200 625,245 Q635,300 600,330 Q565,300 555,255 Z", "#8aa86b", 2, fill="#cfe0ae")
-    b += T(592, 272, "东南亚", 18, "#4d6b35")
-    b += P("M330,150 Q430,130 455,190 Q440,275 385,320 Q340,260 330,200 Z", "#8aa86b", 2, fill="#e3d9a8")
-    b += T(392, 205, "印度", 21, "#6b5c2e")
-    b += P("M60,120 Q190,100 215,180 Q225,300 150,375 Q70,330 55,220 Z", "#a98a56", 2, fill="#ecd9a8")
-    b += T(140, 205, "非洲", 22, "#7a5c2e")
-    for wx, wy in [(250, 350), (480, 345), (700, 340), (300, 150)]:
-        b += P(f"M{wx},{wy} q18,-12 36,0 q18,12 36,0", "#ffffff", 3, op=0.8, anim="m16kdrift 3s ease-in-out infinite")
-    route = "M812,196 Q720,250 640,262 Q560,300 505,300 Q440,300 408,282 Q300,300 232,300"
-    b += P(route, RED, 5, "12 9", "m16-arr", anim="m16kflow 1.1s linear infinite")
-    nodes = [(812, 196, "南京"), (640, 262, "占城"), (560, 302, "爪哇"), (505, 300, "锡兰"), (408, 282, "印度古里"), (232, 300, "非洲东海岸")]
-    # step0 departure, step1 SE Asia, step2 Indian ocean, step3 Africa
-    b += G(0, CIRC(812, 196, 13, RED, "#fff", 3) + T(812, 176, "南京出发", 20, RED) + FLAG(836, 252, RED, "明", 18) + HOT(0, 884, 150))
-    g1 = ""
-    for x, y, nm in nodes[1:3]:
-        g1 += CIRC(x, y, 11, GOLD, "#fff", 3) + T(x, y + 36, nm, 19, INK)
-    b += G(1, g1 + HOT(1, 596, 222))
-    g2 = ""
-    for x, y, nm in nodes[3:5]:
-        g2 += CIRC(x, y, 11, GOLD, "#fff", 3) + T(x, y + 36, nm, 19, INK)
-    b += G(2, g2 + HOT(2, 452, 240))
-    g3 = CIRC(232, 300, 13, TEAL, "#fff", 3) + T(232, 340, "非洲东海岸", 20, TEAL)
-    g3 += T(140, 368, "最远抵此与红海沿岸", 17, "#6b5433", "middle", 600)
-    # little treasure ship on route
-    g3 += (f'<g transform="translate(700,300)" style="animation:m16kbob 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center">'
-           f'<path d="M-42,18 L42,18 L28,38 L-28,38 Z" fill="#7a4b2f" stroke="#5d3a22" stroke-width="2"/>'
-           f'<path d="M0,18 L0,-44 M-24,18 L-24,-28 M24,18 L24,-28" stroke="#5d3a22" stroke-width="4"/>'
-           f'<path d="M2,-42 L34,-30 L2,-16 Z M-22,-26 L4,-16 L-22,-4 Z" fill="#f6e3bd" stroke="#a98a56" stroke-width="2"/></g>')
-    b += G(3, g3 + HOT(3, 232, 252))
+    from map_overrides import m16_map
+    b += _nested("zhenghe", 36, 96, 888, 300, (0, 20, 960, 520), m16_map(), "m16")
     # treasure ship cutaway bottom
     ship = R(36, 412, 888, 164, "#fdf3da", 18, "#b98d4f", 2) + T(66, 448, "宝船剖面（结构示意）", 22, INK, "start")
     ship += P("M150,540 Q480,584 820,520 L780,478 L210,478 Q165,505 150,540 Z", "#7a4b2f", 3, fill="#a9744f")
@@ -359,22 +331,19 @@ def _s20():
     left += MTN(66, 532, 110, 56) + MTN(196, 532, 110, 56)
     left += T(182, 522, "山地丘陵也能种 · 养活更多人口", 17, "#4d6b35", "middle", 600)
     b += G(0, left + HOT(0, 84, 140))
-    # middle merchant routes
+    # middle merchant routes（真实地形嵌图）
     mid = R(344, 100, 300, 448, "#fdf3da", 18, "#b98d4f", 2)
     mid += T(494, 140, "商帮走天下", 24, RED)
-    mid += P("M420,470 Q400,340 452,240 Q480,190 540,158", RED, 5, "11 8", "m20-arr", anim="m20kflow 1s linear infinite")
-    mid += CIRC(452, 252, 12, RED, "#fff", 3) + T(452, 228, "山西", 20, RED)
-    mid += CIRC(540, 158, 12, RED, "#fff", 3) + T(560, 150, "恰克图", 18, RED, "start")
-    mid += T(398, 330, "晋商", 23, RED) + T(398, 360, "茶路 · 票号", 17, "#6b5433", "middle", 600)
-    mid += P("M470,486 Q540,430 586,356 Q606,316 560,282", BLUE, 5, "11 8", "m20-arrb", anim="m20kflow 1s linear infinite")
-    mid += CIRC(470, 486, 12, BLUE, "#fff", 3) + T(470, 522, "徽州", 20, BLUE)
-    mid += CIRC(586, 356, 12, BLUE, "#fff", 3) + T(596, 348, "扬州", 18, BLUE, "start")
-    mid += T(560, 452, "徽商", 23, BLUE) + T(560, 482, "盐粮 · 江南市镇", 17, "#6b5433", "middle", 600)
-    # camel / boat icons
-    mid += (f'<g transform="translate(500,300)"><ellipse cx="0" cy="0" rx="34" ry="17" fill="#c9a86a" stroke="#8a6d3b" stroke-width="2"/>'
-            f'<path d="M28,-8 Q46,-30 58,-24 M-22,14 L-26,36 M20,14 L24,36" stroke="#8a6d3b" stroke-width="6" fill="none" stroke-linecap="round"/>'
-            f'<path d="M-16,-14 Q0,-32 16,-14 Z" fill="#a98a56"/></g>')
-    mid += T(494, 196, "白银成主要货币", 18, "#6b5433", "middle", 600)
+    _inner = (_mroute("frontier", [(112.55,37.87),(109,43),(106.45,50.35)], "#b03a2e", 9)
+              + _mcity("frontier", 112.55, 37.87, "山西", -16, -14, "end", 9)
+              + _mcity("frontier", 106.45, 50.35, "恰克图", 16, -10, "start", 9)
+              + _mlabel("frontier", 104.5, 44.5, "晋商茶路·票号", 24, "#8c2b1d")
+              + _mroute("frontier", [(118.43,29.87),(119.41,32.39)], "#2e5f8a", 9)
+              + _mcity("frontier", 118.43, 29.87, "徽州", -16, 30, "end", 9, "#2e5f8a")
+              + _mcity("frontier", 119.41, 32.39, "扬州", 16, -12, "start", 9, "#2e5f8a")
+              + _mlabel("frontier", 114.5, 31.0, "徽商盐粮", 24, "#1d4066")
+              + _mlabel("frontier", 112, 52.5, "白银成主要货币", 22, "#5a4326"))
+    mid += _nested("frontier", 356, 152, 276, 384, (420, 30, 330, 460), _inner, "m20")
     b += G(1, mid + HOT(1, 596, 140))
     # right workshop
     right = R(660, 100, 264, 448, "#f7ead9", 18, "#b98d4f", 2)
@@ -562,6 +531,9 @@ def _s23():
     return _svg(23, b)
 
 
+# 真实地形版覆盖
+from map_overrides import m17 as _rm17, m18 as _rm18
+_s17, _s18 = _rm17, _rm18
 MODULES = {
     15: dict(title="废丞相：权力流向对比",
              stage=_s15(),

@@ -3,18 +3,20 @@
 API: MODULES = {n: dict(title, stage, steps=[(label,text)...], note)}
 共享 JS/CSS 约定: .stage svg 全宽; .hot 指针; [data-step].dim 透明度 .25; .paused 暂停动画。
 """
+from map_overlay import nested as _nested, city as _mcity, route as _mroute, label as _mlabel, hot as _mhot
 
 def _hot(i, x, y):
     return (f'<g class="hot" data-step="{i}" transform="translate({x},{y})">'
-            f'<circle r="28" fill="#b03a2e" fill-opacity=".92" stroke="#fff8e7" stroke-width="4"/>'
+            f'<circle r="23" fill="#b03a2e" fill-opacity=".92" stroke="#fff8e7" stroke-width="4"/>'
             f'<circle r="28" fill="none" stroke="#b03a2e" stroke-width="3" opacity=".55">'
-            f'<animate attributeName="r" values="28;36;28" dur="2.4s" repeatCount="indefinite"/>'
+            f'<animate attributeName="r" values="23;30;23" dur="2.4s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values=".55;0;.55" dur="2.4s" repeatCount="indefinite"/></circle>'
-            f'<text y="8" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{i+1}</text></g>')
+            f'<text y="7" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">{i+1}</text></g>')
 
 def _t(x, y, s, size=20, anchor="middle", fill="#3a2c1c", weight="400", extra=""):
+    halo = "#43301c" if fill in ("#fff", "#ffffff") else "#fff8e7"
     return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" font-weight="{weight}" '
-            f'fill="{fill}" style="paint-order:stroke;stroke:#fff8e7;stroke-width:4px;stroke-linejoin:round" {extra}>{s}</text>')
+            f'fill="{fill}" style="paint-order:stroke;stroke:{halo};stroke-width:4px;stroke-linejoin:round" {extra}>{s}</text>')
 
 def _city(x, y, name, sub="", fill="#8c4a2f", scale=1.0):
     s = scale
@@ -77,8 +79,8 @@ def _s8():
     n = 8
     box = lambda x,y,w,h,fill,title,lines: (
         f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="#6b4a26" stroke-width="3"/>'
-        f'<rect x="{x}" y="{y}" width="{w}" height="44" rx="14" fill="#000" opacity=".14"/>'
-        + _t(x+w/2, y+31, title, 23, weight="700", fill="#fff")
+        f'<rect x="{x}" y="{y}" width="{w}" height="44" rx="14" fill="#000" opacity=".16"/>'
+        + _t(x+w/2, y+31, title, 23, weight="700", fill="#43301c")
         + "".join(_t(x+w/2, y+76+i*28, ln, 19) for i, ln in enumerate(lines)) + '</g>')
     return f'''<svg viewBox="0 0 960 600" role="img" aria-label="北宋分化事权拆分图">{_defs(n)}{_style(n)}{_frame(n,"北宋：分化事权，互相牵制","示意图 · 一权拆给多衙门，皇帝居中裁决")}
 <g data-step="0"><circle cx="480" cy="170" r="58" fill="url(#m8-sun)" stroke="#8a5a1d" stroke-width="4" class="m8-glow"/>
@@ -97,7 +99,7 @@ def _s8():
 <g data-step="5"><path d="M310 360 L356 360 M604 360 L646 360" stroke="#6b4a26" stroke-width="5" stroke-dasharray="4 7"/>
 {_t(480,140,"",17)}<rect x="596" y="112" width="300" height="86" rx="12" fill="#fff8e7" stroke="#b03a2e" stroke-width="3"/>
 {_t(746,146,"利：防割据、防专权",20,weight="700",fill="#b03a2e")}{_t(746,178,"弊：机构臃肿、效率低下",20)}</g>
-{_hot(0,480,112)}{_hot(1,100,300)}{_hot(2,390,300)}{_hot(3,680,300)}{_hot(4,360,472)}{_hot(5,620,112)}
+{_hot(0,404,140)}{_hot(1,100,300)}{_hot(2,390,300)}{_hot(3,680,300)}{_hot(4,360,472)}{_hot(5,620,140)}
 </svg>'''
 
 # ---------------- 9 辽夏宋 ----------------
@@ -147,7 +149,7 @@ def _s10():
 {_t(214,152,"“直捣黄龙”未成",22,weight="700",fill="#b03a2e")}{_t(214,184,"十二道金牌召回",20)}{_t(214,210,"风波亭遇害 1142",19,fill="#6b5636")}
 <path d="M520 330 C580 375 630 405 668 432" fill="none" stroke="#6b5636" stroke-width="5" stroke-dasharray="6 9" marker-end="url(#m10-arr2)"/></g>
 {_compass(878,150)}{_legend([("#b03a2e","岳飞北伐路线"),("#2e6b7a","淮水—大散关界线")],60,520)}
-{_hot(0,740,185)}{_hot(1,700,400)}{_hot(2,150,282)}{_hot(3,548,300)}{_hot(4,330,118)}
+{_hot(0,740,185)}{_hot(1,700,400)}{_hot(2,150,282)}{_hot(3,548,300)}{_hot(4,330,140)}
 </svg>'''
 
 # ---------------- 11 元行省 ----------------
@@ -171,12 +173,12 @@ def _s11():
 <path d="M240 405 C380 340 520 300 600 272" fill="none" stroke="#6a549a" stroke-width="5" class="m11-flow" marker-end="url(#m11-arr2)"/></g>
 <g data-step="4"><path d="M700 545 Q800 520 900 545 L900 575 L700 575Z" fill="url(#m11-sea)" opacity=".85"/>
 <g transform="translate(822,500)"><path d="M-38 18 Q0-16 42 14 Q20 34-20 32Z" fill="#7ab08a" stroke="#3f6b4a" stroke-width="3"/></g>
-{_t(822,472,"台湾岛",20,weight="700")}{_t(822,560,"澎湖巡检司",20,weight="700",fill="#fff")}
+{_t(822,472,"台湾岛",20,weight="700")}{_t(822,560,"澎湖巡检司",20,weight="700",fill="#1d4a5c")}
 <circle cx="778" cy="512" r="11" fill="#b03a2e" stroke="#fff" stroke-width="3" class="m11-glow"/></g>
 <g data-step="5"><rect x="64" y="108" width="292" height="96" rx="12" fill="#fff8e7" stroke="#8a6d3b" stroke-width="3"/>
 {_t(210,142,"行省：中央派出机构",21,weight="700")}{_t(210,172,"省制沿用至今",20,fill="#b03a2e")}</g>
 {_compass(880,150)}
-{_hot(0,120,180)}{_hot(1,700,205)}{_hot(2,480,168)}{_hot(3,175,378)}{_hot(4,862,500)}{_hot(5,330,108)}
+{_hot(0,120,180)}{_hot(1,700,205)}{_hot(2,480,168)}{_hot(3,175,378)}{_hot(4,862,500)}{_hot(5,330,140)}
 </svg>'''
 
 # ---------------- 12 交子与经济重心 ----------------
@@ -193,20 +195,15 @@ def _s12():
 {_t(335,315,"房屋图案",18)}
 <rect x="282" y="345" width="150" height="44" fill="#fff8e7" stroke="#6b4a26" stroke-width="3"/>{_t(357,374,"面额 · 印章防伪",19,weight="700")}
 <circle cx="448" cy="392" r="24" fill="#b03a2e" opacity=".85"/>{_t(448,400,"印",20,weight="700",fill="#fff")}</g></g>
-<g data-step="1"><path d="M520 230 Q720 180 890 240 L890 520 Q700 555 540 500 Q500 360 520 230Z" fill="#e6d3a8" stroke="#8a6d3b" stroke-width="3"/>
-<path d="M545 400 Q700 365 875 405" fill="none" stroke="#5f97a8" stroke-width="10" stroke-linecap="round" opacity=".75"/>{_t(800,388,"长江",20,fill="#2e6b7a")}
-{_t(705,215,"江南富庶",24,weight="700")}</g>
-<g data-step="2">{_city(640,320,"苏州·湖州","","#5a7a3a",.9)}
-<path d="M590 350 q14-40 30 0 M625 350 q14-40 30 0" fill="none" stroke="#c9a227" stroke-width="6" stroke-linecap="round"/>
-{_t(640,425,"“苏湖熟，天下足”",21,weight="700",fill="#3f5c2a")}
-<path d="M500 300 C550 305 590 312 618 322" fill="none" stroke="#5a7a3a" stroke-width="6" class="m12-flow" marker-end="url(#m12-arr2)"/></g>
-<g data-step="3">{_city(745,455,"景德镇","","#2e6b7a",.9)}
-<g transform="translate(820,440)"><path d="M-16-34 h32 l6 22 q14 30-10 52 h-24 q-24-22-10-52z" fill="#dceef2" stroke="#2e6b7a" stroke-width="3"/><path d="M-20-6 q20 12 40 0" fill="none" stroke="#2e6b7a" stroke-width="3"/></g>
-{_t(745,528,"瓷都 · 青白瓷",19)}
-<path d="M680 380 C700 410 720 430 738 442" fill="none" stroke="#2e6b7a" stroke-width="5" class="m12-flow" marker-end="url(#m12-arr2)"/></g>
-<g data-step="4">{_city(590,490,"泉州","","#b03a2e",.9)}
-<path d="M620 505 Q720 530 830 505" fill="none" stroke="#b03a2e" stroke-width="6" class="m12-flow" marker-end="url(#m12-arr)"/>
-{_t(725,492,"海贸出海 →",20,weight="700",fill="#b03a2e")}
+<g data-step="1">{_nested("merchants",520,140,400,400,(430,180,430,430),
+ _mlabel("merchants",114,34.5,"江南富庶",26,"#3f5c2a")+_mlabel("merchants",112,29.8,"长江",20,"#245d7d"),"m12")}
+{_t(720,132,"经济重心南移（真实地形）",21,weight="700")}</g>
+<g data-step="2">{_nested("merchants",520,140,400,400,(430,180,430,430),
+ _mcity("merchants",120.58,31.3,"苏州·湖州",0,-20,"middle",8,"#5a7a3a")+_mlabel("merchants",120.58,29.9,"“苏湖熟，天下足”",21,"#33511f"),"m12b")}</g>
+<g data-step="3">{_nested("merchants",520,140,400,400,(430,180,430,430),
+ _mcity("merchants",117.18,29.27,"景德镇",0,-20,"middle",8,"#2e6b7a")+_mlabel("merchants",117.18,27.9,"瓷都 · 青白瓷",20,"#1d4a5c"),"m12c")}</g>
+<g data-step="4">{_nested("merchants",520,140,400,400,(430,180,430,430),
+ _mcity("merchants",118.68,24.87,"泉州",0,-20,"middle",8)+_mroute("merchants",[(118.68,24.87),(121,23.5),(123,22.5)],"#b03a2e",7)+_mlabel("merchants",120.5,26.2,"海贸出海 →",20,"#8c2b1d"),"m12d")}
 <rect x="96" y="462" width="360" height="84" rx="12" fill="#fff8e7" stroke="#8a5a1d" stroke-width="3"/>
 {_t(276,496,"交子：世界最早纸币",22,weight="700")}{_t(276,526,"北宋四川 · 商人首创，官府发行",19)}</g>
 {_hot(0,130,180)}{_hot(1,860,240)}{_hot(2,640,282)}{_hot(3,820,398)}{_hot(4,545,462)}
@@ -247,7 +244,7 @@ def _s13():
 {_t(460,175,"冬季风南下出海",20,fill="#2e6b7a")}</g>
 {_ship(565,455,1.05)}{_ship(285,478,.85,-1)}
 {_compass(880,150)}{_legend([("#b03a2e","出海航线"),("#2e6b7a","回程航线（图中浅色）")],60,520)}
-{_hot(0,760,228)}{_hot(1,430,420)}{_hot(2,168,292)}{_hot(3,160,112)}{_hot(4,480,500)}
+{_hot(0,760,228)}{_hot(1,430,420)}{_hot(2,168,292)}{_hot(3,160,140)}{_hot(4,480,500)}
 </svg>'''
 
 # ---------------- 14 活字印刷 ----------------
@@ -257,7 +254,7 @@ def _s14():
     chars = "天地人和山水风月日星春夏秋冬文武"
     for i, ch in enumerate(chars):
         x = 110 + (i % 4) * 62; y = 215 + (i // 4) * 62
-        cells += (f'<g><rect x="{x}" y="{y}" width="52" height="52" rx="7" fill="#c98a5a" stroke="#6b3d1c" stroke-width="3"/>'
+        cells += (f'<g><rect x="{x}" y="{y}" width="52" height="52" rx="7" fill="#9c5a2e" stroke="#6b3d1c" stroke-width="3"/>'
                   + _t(x+26, y+37, ch, 26, weight="700", fill="#fff") + '</g>')
     return f'''<svg viewBox="0 0 960 600" role="img" aria-label="泥活字印刷操作台示意图">{_defs(n)}{_style(n)}{_frame(n,"毕昇泥活字：印刷操作台","原创示意 · 非原物、非《清明上河图》原图")}
 <g data-step="0"><rect x="78" y="150" width="330" height="330" rx="14" fill="#8a5a33" stroke="#4a2c14" stroke-width="4"/>
@@ -284,13 +281,19 @@ def _s14():
 <g data-step="5"><rect x="78" y="118" width="0" height="0" fill="none"/>
 <g><rect x="690" y="108" width="215" height="62" rx="10" fill="#e9dcc0" stroke="#8a6d3b" stroke-width="3"/>
 <path d="M700 152 q22-26 44 0 q22-26 44 0 q22-26 44 0 q22-26 44 0" fill="none" stroke="#5a7a3a" stroke-width="4"/>
-<path d="M712 152 v-18 h26 v18 M782 152 v-24 h30 v24 M845 152 v-16 h24 v16" fill="#c98a5a" stroke="#6b3d1c" stroke-width="2"/>
+<path d="M712 152 v-18 h26 v18 M782 152 v-24 h30 v24 M845 152 v-16 h24 v16" fill="#9c5a2e" stroke="#6b3d1c" stroke-width="2"/>
 {_t(797,132,"汴河市井（示意小图）",18,weight="700")}</g>
 <rect x="430" y="105" width="235" height="42" rx="10" fill="#fff8e7" stroke="#b03a2e" stroke-width="3"/>
 {_t(547,133,"宋朝：四大发明走向成熟",19,weight="700",fill="#b03a2e")}</g>
-{_hot(0,100,150)}{_hot(1,470,165)}{_hot(2,825,205)}{_hot(3,680,398)}{_hot(4,470,445)}{_hot(5,705,108)}
+{_hot(0,100,150)}{_hot(1,470,165)}{_hot(2,825,205)}{_hot(3,680,398)}{_hot(4,470,445)}{_hot(5,705,140)}
 </svg>'''
 
+# 真实地形版覆盖
+from map_overrides import m9 as _rm9, m10 as _rm10, m11 as _rm11, m13 as _rm13
+_s9, _s10, _s11, _s13 = _rm9, _rm10, _rm11, _rm13
+from huozi3d import stage_html as _huozi_html
+def _s14():
+    return _huozi_html()
 MODULES = {
     8: dict(title="北宋的政治：分化事权",
             stage=_s8(),
@@ -308,7 +311,7 @@ MODULES = {
                    ("北宋都开封", "北宋都城开封，经济繁荣却军事积弱，燕云未复、西北受扰。"),
                    ("澶渊之盟", "1005年宋辽订澶渊之盟：宋每年送辽岁币，换取百余年和平。"),
                    ("榷场互市", "边境设榷场贸易：中原茶、丝绸换北方马匹、毛皮，和平往来成主流。")],
-            note="地图为示意图，疆域色块与都城位置为约略标示，非精确历史边界。"),
+            note="真实地形底图：都城按经纬度落点，政权范围为约略示意，非精确历史边界。"),
     10: dict(title="金与南宋的对峙",
              stage=_s10(),
              steps=[("金灭北宋", "女真族建金，1127年攻破开封，北宋灭亡；金都城会宁（上京）。"),
@@ -316,7 +319,7 @@ MODULES = {
                     ("淮水—大散关", "绍兴和议划定界线：东起淮水、西至大散关，南宋向金称臣纳贡。"),
                     ("岳飞北伐", "岳飞率岳家军北伐，1140年郾城大捷，金军感叹“撼山易，撼岳家军难”。"),
                     ("功败垂成", "宋高宗与秦桧主和，十二道金牌召回岳飞，1142年岳飞在风波亭遇害。")],
-             note="地图为示意图，界线与北伐路线为约略走向，非精确行军路线。"),
+             note="真实地形底图：界线与北伐路线为约略走向，非精确行军路线。"),
     11: dict(title="元朝的统治：行省制",
              stage=_s11(),
              steps=[("疆域空前", "元朝疆域空前辽阔，版图远超汉唐，统一多民族国家进一步发展。"),
@@ -325,7 +328,7 @@ MODULES = {
                     ("宣政院辖吐蕃", "设宣政院管理吐蕃地区军政事务，西藏正式纳入中央行政管辖。"),
                     ("澎湖巡检司", "在澎湖设巡检司，负责巡逻、缉私，管辖澎湖与台湾地区。"),
                     ("制度影响", "行省制加强了中央对地方的管理，成为后世省级行政区划的开端。")],
-             note="地图为示意图，行省色块为约略分区，非元代精确政区边界。"),
+             note="真实地形底图：行省色块为约略分区，非元代精确政区边界。"),
     12: dict(title="宋代经济的发展：交子与重心南移",
              stage=_s12(),
              steps=[("交子诞生", "北宋四川商人首创交子，后由官府发行，是世界上最早的纸币。"),
@@ -341,7 +344,7 @@ MODULES = {
                     ("远抵印度", "航线西行至印度，棉布、香料、宝石随船东来。"),
                     ("阿拉伯与欧洲", "最远抵达阿拉伯半岛，乳香、玻璃器输入，再转运欧洲。"),
                     ("季风往返", "冬季风出海、夏季风北归，季风规律决定了帆船的往返节奏。")],
-             note="航线图为示意图，走向与停靠点为约略标示，非实际航海图。"),
+             note="真实地形底图：航线走向与停靠点为约略标示，非实际航海图。"),
     14: dict(title="宋元时期的科技与文化：活字印刷",
              stage=_s14(),
              steps=[("泥活字", "北宋毕昇用胶泥刻字，火烧变硬，制成一个个可移动的单字。"),
@@ -350,5 +353,5 @@ MODULES = {
                     ("覆纸", "把纸覆在版面上轻压，使字迹转印到纸面。"),
                     ("揭印再用", "揭下印好的纸；印完拆版，活字可重新排版、反复使用。"),
                     ("市井繁华", "印刷术推动书籍普及；张择端《清明上河图》描绘了汴京市井繁华。")],
-             note="操作台与市井小图均为原创示意，非毕昇原物、非《清明上河图》原图。"),
+             note="真3D示意复原：拖动旋转、点步骤按钮看排版刷墨覆纸揭印；活字字形为示意，非毕昇原物。"),
 }
