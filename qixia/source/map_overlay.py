@@ -108,9 +108,10 @@ def ship(key, pts, dur=14, sail="#fff3d6", hull="#7a4a26", begin=0):
     """帆船沿航线航行（SMIL animateMotion，路线为经纬度点列）。"""
     xy = [P(key, lon, lat) for lon, lat in pts]
     d = "M" + " L".join(f"{x},{y}" for x, y in xy)
-    return (f'<g><path d="{d}" fill="none" stroke="none"/>'
-            f'<g><path d="M-16,6 Q0,13 18,4 L13,12 Q0,17 -12,12 Z" fill="{hull}" stroke="#4a2c14" stroke-width="2"/>'
-            f'<path d="M0,5 L0,-20" stroke="#4a2c14" stroke-width="3"/>'
-            f'<path d="M2,-19 L17,-4 L2,-4 Z" fill="{sail}" stroke="#b03a2e" stroke-width="2"/>'
-            f'<path d="M-2,-16 L-13,-5 L-2,-5 Z" fill="#f2dfae" stroke="#8a6d3b" stroke-width="2"/>'
-            f'<animateMotion dur="{dur}s" repeatCount="indefinite" rotate="auto" path="{d}"/></g></g>')
+    # 俯视船型：船头朝 +x、左右对称，rotate=auto 时任何航向船头顺航向、不倒置
+    return (f'<g><g>'
+            f'<path d="M20,0 Q10,-7 -14,-6 L-18,0 L-14,6 Q10,7 20,0 Z" fill="{hull}" stroke="#4a2c14" stroke-width="2"/>'
+            f'<path d="M6,-5 L6,5 M-4,-5.5 L-4,5.5" stroke="{sail}" stroke-width="3.5"/>'
+            f'<circle cx="-10" cy="0" r="2.6" fill="{sail}" stroke="#4a2c14" stroke-width="1.4"/>'
+            f'<path d="M-18,-3 L-27,-7 M-18,3 L-27,7" stroke="#7fb3c8" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'
+            f'<animateMotion dur="{dur}s" begin="-{begin}s" calcMode="paced" repeatCount="indefinite" rotate="auto" path="{d}"/></g></g>')
