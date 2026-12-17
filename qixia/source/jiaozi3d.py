@@ -98,10 +98,23 @@ _FRAGMENT = r"""
       ry += d * 0.08; rx += (6 - rx) * 0.08;
       if (Math.abs(d) < 0.4) { ry = target; target = null; }
     } else if (!dragging && !interacted && !reduced) {
-      ry = Math.sin((performance.now() - t0) / 1400) * 38;
-      rx = 8 + Math.cos((performance.now() - t0) / 1400) * 3;
+      ry = Math.sin((performance.now() - t0) / 1250) * 44;
+      rx = 8 + Math.cos((performance.now() - t0) / 1250) * 3;
     }
     render(); requestAnimationFrame(tick);
+  /* 章课件里本屏初始 display:none: 切到该屏可见时重启摆动,
+     从 -44° 起摆, 一进来就看得出是 3D, 不停在正对平直相位 */
+  if (window.IntersectionObserver) {
+    var wasVisible = false;
+    new IntersectionObserver(function (es) {
+      var vis = es[0].isIntersecting;
+      if (vis && !wasVisible && !reduced) {
+        interacted = false; target = null;
+        t0 = performance.now() + 1250 * Math.PI / 2;  // sin 相位 -1 起
+      }
+      wasVisible = vis;
+    }, {threshold: 0.15}).observe(stage);
+  }
   }
   render(); requestAnimationFrame(tick);
   stage.addEventListener('pointerdown', function (e) {
