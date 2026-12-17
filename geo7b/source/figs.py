@@ -204,27 +204,26 @@ D10 = svg('''
 ''', base='d_d10')
 
 # ---------------------------------------------------------------- 11 南极科考站
-D11 = svg('''
-<circle cx="430" cy="290" r="238" fill="none" stroke="#CFE0E8" stroke-width="26" opacity=".75"/>
-<text x="150" y="72" font-size="15" fill="#2F5D7C" ''' + FONT + '''>南 大 洋</text>
-<text x="700" y="500" font-size="15" fill="#2F5D7C" ''' + FONT + '''>南 大 洋</text>
-<path d="M300,186 C356,156 424,146 492,158 C552,168 596,200 602,244
-  C608,290 590,332 556,362 C520,394 470,410 420,404 C366,398 320,370 296,332
-  C274,296 274,250 284,220 C290,204 294,194 300,186 Z"
-  fill="#F4F7F8" stroke="#AEBCC6" stroke-width="2.2"/>
-<path d="M300,186 C276,172 250,154 228,142 C210,133 200,142 206,155
-  C216,174 242,190 266,202 Z" fill="#F4F7F8" stroke="#AEBCC6" stroke-width="2.2"/>
-<text x="150" y="130" font-size="13.5" fill="#5A5344" ''' + FONT + '''>南极半岛</text>
-<text x="444" y="286" text-anchor="middle" font-size="15" fill="#3E382E" font-weight="600" ''' + FONT + '''>南极洲</text>
-<text x="444" y="308" text-anchor="middle" font-size="13" fill="#6C6558" ''' + FONT + '''>98% 冰雪覆盖</text>
-<text x="500" y="240" font-size="13.5" fill="#6C6558" ''' + FONT + '''>冰穹 A</text>
-<text x="556" y="398" font-size="13.5" fill="#6C6558" ''' + FONT + '''>罗斯海</text>
-<text x="264" y="336" font-size="13.5" fill="#6C6558" ''' + FONT + '''>威德尔海</text>
-<g fill="#B4472F">
-  <circle cx="214" cy="150" r="7"/><circle cx="560" cy="300" r="7"/>
-  <circle cx="430" cy="238" r="7"/><circle cx="470" cy="278" r="7"/>
-  <circle cx="522" cy="352" r="7"/>
+# 底图 base_d_d11.jpg = 南极等距方位投影真实海岸线（tools/make_polar_d11.py，
+# 中心南极点 SVG(450,270)，r=(90+lat)*250/30，0°经线向上、90°E向右）。
+# 站址真实坐标投影：长城(252,151) 中山(617,229) 昆仑(528,252) 泰山(581,240) 秦岭(485,391)
+D11 = svg("""
+<text x="120" y="80" font-size="16" font-weight="700" fill="#FFFFFF" FONTATTR>南冰洋</text>
+<text x="740" y="480" font-size="16" font-weight="700" fill="#FFFFFF" FONTATTR>南冰洋</text>
+<text x="215" y="205" font-size="14" font-weight="700" fill="#16303F" FONTATTR>南极半岛</text>
+<text x="450" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#16303F" FONTATTR>南极点</text>
+<text x="450" y="292" text-anchor="middle" font-size="13" fill="#3E5A6B" FONTATTR>南极洲 · 98%冰雪覆盖</text>
+<text x="330" y="150" font-size="13.5" font-weight="700" fill="#FFFFFF" FONTATTR>威德尔海</text>
+<text x="500" y="430" font-size="13.5" font-weight="700" fill="#FFFFFF" FONTATTR>罗斯海</text>
+<text x="450" y="42" text-anchor="middle" font-size="13" fill="#FFFFFF" FONTATTR>0°经线</text>
+<text x="716" y="274" font-size="13" fill="#FFFFFF" FONTATTR>90°E</text>
+<g font-size="14" font-weight="700" fill="#7A1F10">
+  <circle cx="252" cy="151" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="196" y="140" FONTATTR>长城站</text>
+  <circle cx="617" cy="229" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="632" y="224" FONTATTR>中山站</text>
+  <circle cx="528" cy="252" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="540" y="268" FONTATTR>昆仑站·冰穹A</text>
+  <circle cx="581" cy="240" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="560" y="222" FONTATTR>泰山站</text>
+  <circle cx="485" cy="391" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="500" y="396" FONTATTR>秦岭站</text>
 </g>
-<text x="654" y="196" font-size="13.5" fill="#6C6558" ''' + FONT + '''>五个考察站</text>
-<text x="654" y="218" font-size="13.5" fill="#8E3220" ''' + FONT + '''>沿海 4 站 + 内陆 1 站</text>
-''', base='d_d11')
+<g transform="translate(24,486)"><rect width="852" height="40" rx="10" fill="#FFFFFF" opacity=".92"/>
+<text x="426" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#16303F" FONTATTR>南极等距方位投影 · 真实海岸线 · 五站按真实经纬度落点（沿海4站+内陆1站）</text></g>
+""".replace("FONTATTR", FONT), base='d_d11')

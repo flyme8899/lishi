@@ -284,11 +284,11 @@ _BRA = _html("gc-bra", "亚马孙热带雨林碳循环与破坏的影响示意",
     <circle cx="104" cy="244" r="20"/><circle cx="372" cy="250" r="20"/>
   </g>
 </g>
-<rect data-part="store" x="0" y="400" width="508" height="34" fill="#4A3A22"/>
-<text data-part="store" x="250" y="422" text-anchor="middle" font-size="14" fill="#F3E9CF">碳库：树木 + 土壤中储存大量碳</text>
+<rect x="0" y="398" width="508" height="38" fill="#3A2A14"/>
+<text x="254" y="423" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF3D6">碳库：树木 + 土壤中储存大量碳</text>
 <path d="M0,446 C120,432 240,458 360,446 C430,440 478,448 508,444 L508,470 L0,470 Z"
       fill="url(#gc-bra-river)" class="gc-wave"/>
-<text data-part="rain" x="150" y="462" font-size="14" font-weight="700" fill="#FFFFFF">亚马孙河</text>
+<text x="150" y="463" font-size="16" font-weight="700" fill="#FFFFFF" stroke="#14486B" stroke-width="4" paint-order="stroke">亚马孙河</text>
 <!-- CO2 吸收 / O2 释放 / 蒸腾降雨 -->
 <path data-part="absorb" d="M96,120 C96,158 100,182 112,206" fill="none" stroke="#1E7A5A" stroke-width="4"
       class="gc-flow" marker-end="url(#gc-bra-ar)"/>
@@ -310,12 +310,12 @@ _BRA = _html("gc-bra", "亚马孙热带雨林碳循环与破坏的影响示意",
 <g fill="#1E7A5A"><circle cx="96" cy="150" r="5" class="gc-fall"/>
   <circle cx="404" cy="180" r="5" fill="#2F7C8C" class="gc-rise"/></g>
 <!-- 右：破坏 -->
-<rect x="508" y="400" width="292" height="70" fill="#B98A5A"/>
+<rect x="508" y="398" width="292" height="72" fill="#A8743C"/>
 <g fill="#8A6A42">
   <path d="M556,400 L562,362 L578,362 L584,400 Z"/><path d="M648,400 L654,368 L668,368 L674,400 Z"/>
   <path d="M728,400 L734,358 L750,358 L756,400 Z"/>
 </g>
-<text data-part="cut" x="654" y="426" text-anchor="middle" font-size="14" fill="#4A3A22">树桩 · 牧场 · 耕地</text>
+<text x="654" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#2E1F0A">树桩 · 牧场 · 耕地</text>
 <g class="gc-flicker" data-part="cut">
   <path d="M606,402 C590,368 606,344 618,316 C632,346 646,368 634,402 Z" fill="#E8762D"/>
   <path d="M612,402 C604,380 614,364 620,348 C628,366 632,382 626,402 Z" fill="#F6C453"/>
@@ -328,188 +328,94 @@ _BRA = _html("gc-bra", "亚马孙热带雨林碳循环与破坏的影响示意",
 <path data-part="release" d="M700,330 C706,282 712,232 714,182" fill="none" stroke="#B4472F" stroke-width="4"
       class="gc-flow" marker-end="url(#gc-bra-arr)"/>
 <text data-part="release" x="690" y="162" font-size="15" font-weight="700" fill="#B4472F">CO₂ 大量释放</text>
-<text data-part="release" x="640" y="470" text-anchor="middle" font-size="13.5" fill="#8E3220">碳汇减弱 → 温室气体增多</text>
+<text x="654" y="458" text-anchor="middle" font-size="15.5" font-weight="700" fill="#5E1A0C">碳汇减弱 → 温室气体增多</text>
 <g fill="#7FB069"><ellipse class="gc-leaf" cx="180" cy="240" rx="9" ry="5"/><ellipse class="gc-leaf" cx="300" cy="210" rx="8" ry="4.6" style="animation-delay:1.4s"/><ellipse class="gc-leaf" cx="120" cy="300" rx="8" ry="4.6" style="animation-delay:2.6s"/></g>
 <g fill="#F0A83A"><circle class="gc-mote" cx="600" cy="380" r="4"/><circle class="gc-mote" cx="648" cy="372" r="3.4" style="animation-delay:1s"/></g>
 <!-- 底部功能条 -->
-<rect x="0" y="470" width="800" height="30" fill="#1E5B33"/>
-<text x="400" y="490" text-anchor="middle" font-size="14.5" fill="#FFFFFF">
+<rect x="0" y="470" width="800" height="30" fill="#14401F"/>
+<text x="400" y="491" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">
   “地球之肺” · 调节全球气候 · 涵养水源 · 保护土壤 · 生物基因宝库</text>
 """)
 
-# ---------------------------------------------------------------- 4 南极冰盖剖面
-_ANT = _html("gc-ant", "南极冰盖剖面与中国南极科考站示意", """
-<defs>
-  <linearGradient id="gc-ant-sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#BFD9EA"/><stop offset="1" stop-color="#EEF5F9"/>
-  </linearGradient>
-  <linearGradient id="gc-ant-ice" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#D8EBF5"/>
-    <stop offset="1" stop-color="#9CC4DC"/>
-  </linearGradient>
-  <marker id="gc-ant-ar" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
-    <path d="M0,0 L9,4.5 L0,9 z" fill="#2F7C8C"/></marker>
-</defs>
-<rect width="800" height="500" fill="url(#gc-ant-sky)"/><image href="assets/base_c_antarctic_ice.jpg" width="800" height="500" preserveAspectRatio="none"/>
-<text x="28" y="36" font-size="18" font-weight="700" fill="#26333D">南极冰盖剖面（纵向夸大）与中国科考站（位置示意）</text>
-<path class="gc-wave" d="M60,86 C220,40 380,96 540,58 C640,36 720,64 770,48 L770,86 C640,116 480,70 330,104 C220,128 120,112 60,118 Z" fill="#7FD8B4" opacity=".28"/>
-<g fill="#FFFFFF"><circle class="gc-twinkle" cx="120" cy="60" r="3.4"/><circle class="gc-twinkle" cx="560" cy="44" r="3" style="animation-delay:.8s"/><circle class="gc-twinkle" cx="690" cy="110" r="3.4" style="animation-delay:1.6s"/></g>
-<!-- 降雪 -->
-<g fill="#FFFFFF" stroke="#B9D2E2">
-  <circle cx="150" cy="90" r="4" class="gc-fall"/><circle cx="300" cy="70" r="4" class="gc-fall" style="animation-delay:-.5s"/>
-  <circle cx="470" cy="80" r="4" class="gc-fall" style="animation-delay:-1s"/>
-  <circle cx="620" cy="96" r="4" class="gc-fall" style="animation-delay:-1.5s"/>
+# ---------------------------------------------------------------- 4 南极冰盖沙盘
+# 底图 base_c_antarctic_ice.jpg = DEM 方位网格斜透视沙盘（tools/make_polar_maps.py，
+# 垂直夸大）；站址按真实经纬度投影：长城(250,410) 中山(610,252) 昆仑(497,208)
+# 泰山(564,219) 秦岭(368,199)。右下剖面小窗为冰盖厚度示意剖面。
+_ANT = _html("gc-ant", "南极冰盖沙盘立体地形与中国科考站", """
+<image href="assets/base_c_antarctic_ice.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="18" y="14" width="430" height="58" rx="12" fill="#FFFFFF" opacity=".92"/>
+<text x="36" y="42" font-size="19" font-weight="700" fill="#16303F">南极冰盖沙盘（DEM 立体地形）</text>
+<text x="36" y="64" font-size="13" fill="#3E5A6B">真实海岸线 · 冰面高程渲染 · 垂直夸大 · 站址按真实经纬度</text>
+<text x="96" y="392" font-size="15" font-weight="700" fill="#FFFFFF">南冰洋</text>
+<g data-part="dome">
+  <path d="M497,196 C470,238 440,268 404,292" fill="none" stroke="#2F7C8C" stroke-width="3.5" class="gc-flow"/>
+  <path d="M540,220 C580,240 606,262 628,292" fill="none" stroke="#2F7C8C" stroke-width="3.5" class="gc-flow"/>
+  <text x="430" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#16303F">冰流自冰穹向沿海移动</text>
+  <circle cx="400" cy="240" r="5" fill="#16303F"/>
+  <text x="400" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#16303F">南极点</text>
 </g>
-<!-- 海洋 -->
-<rect x="0" y="330" width="800" height="140" fill="#7FB3D5"/>
-<text x="46" y="396" font-size="15" font-weight="700" fill="#FFFFFF">南冰洋</text>
-<text x="716" y="396" font-size="15" font-weight="700" fill="#FFFFFF">南冰洋</text>
-<!-- 基岩 -->
-<path d="M70,470 L70,392 C160,368 240,398 330,382 C430,364 520,396 610,380
-         C670,370 714,388 736,398 L736,470 Z" fill="#5A5348"/>
-<text x="404" y="448" text-anchor="middle" font-size="14" fill="#E8E2D2">冰下基岩（多处低于海平面）</text>
-<!-- 冰盖穹顶 -->
-<path d="M64,330 C150,268 250,196 344,158 C384,142 420,142 458,158
-         C552,196 652,268 738,330 L738,392 C650,372 540,398 440,384
-         C340,370 220,396 132,384 C100,380 78,384 64,390 Z"
-      fill="url(#gc-ant-ice)" stroke="#9CC4DC" stroke-width="2.5"/>
-<!-- 冰层年积层 -->
-<g data-part="dome" fill="none" stroke="#B9D8EA" stroke-width="2">
-  <path d="M110,322 C210,244 320,190 404,182 C492,190 600,246 696,322"/>
-  <path d="M140,344 C240,272 336,222 406,216 C482,222 576,274 668,344"/>
-  <path d="M196,362 C280,304 352,262 408,258 C468,262 540,306 616,362"/>
+<g font-size="14" font-weight="700" fill="#7A1F10" text-anchor="middle">
+  <g data-part="changcheng"><circle cx="250" cy="410" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="250" y="436">长城站 1985</text></g>
+  <g data-part="zhongshan"><circle cx="610" cy="252" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="642" y="246">中山站 1989</text></g>
+  <g data-part="kunlun"><circle cx="497" cy="208" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="497" y="188">昆仑站·冰穹A 2009</text></g>
+  <g data-part="taishan"><circle cx="564" cy="219" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="592" y="212">泰山站 2014</text></g>
+  <g data-part="qinling"><circle cx="368" cy="199" r="7" fill="#D63A2F" stroke="#FFFFFF" stroke-width="2.5"/><text x="340" y="182">秦岭站 2024</text></g>
 </g>
-<text data-part="dome" x="404" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#2F5D7C">冰 盖</text>
-<text data-part="dome" x="404" y="274" text-anchor="middle" font-size="13" fill="#2F5D7C">98% 被冰雪覆盖 · 淡水资源宝库</text>
-<!-- 厚度 -->
-<line data-part="dome" x1="404" y1="150" x2="404" y2="380" stroke="#B4472F" stroke-width="2.5" stroke-dasharray="6 5"/>
-<text data-part="dome" x="416" y="318" font-size="13.5" font-weight="700" fill="#B4472F">平均厚约 2000 多米</text>
-<!-- 海平面 -->
-<line x1="0" y1="330" x2="800" y2="330" stroke="#2F5D7C" stroke-width="2" stroke-dasharray="9 6"/>
-<text x="700" y="322" font-size="13" fill="#2F5D7C">海平面</text>
-<!-- 冰流与下降风 -->
-<path d="M356,196 C280,232 196,282 128,322" fill="none" stroke="#2F7C8C" stroke-width="3.5"
-      class="gc-flow" marker-end="url(#gc-ant-ar)"/>
-<path d="M452,196 C528,232 612,282 680,322" fill="none" stroke="#2F7C8C" stroke-width="3.5"
-      class="gc-flow" marker-end="url(#gc-ant-ar)"/>
-<text data-part="dome" x="168" y="238" font-size="13" fill="#2F5D7C">冰流向沿海</text>
-<text data-part="dome" x="586" y="238" font-size="13" fill="#2F5D7C">下降风 · 多狂风</text>
-<!-- 冰架与冰山 -->
-<path d="M64,330 L14,338 L14,362 L64,362 Z" fill="#EAF4FA" stroke="#9CC4DC" stroke-width="2"/>
-<text x="40" y="326" text-anchor="middle" font-size="13" fill="#2F5D7C">冰架</text>
-<g class="gc-drift">
-  <path d="M742,352 L776,340 L790,362 L786,386 L750,386 Z" fill="#FFFFFF" stroke="#9CC4DC" stroke-width="2"/>
+<g>
+  <rect x="512" y="322" width="272" height="132" rx="12" fill="#FFFFFF" opacity=".94" stroke="#B9D2E2"/>
+  <text x="648" y="346" text-anchor="middle" font-size="14" font-weight="700" fill="#16303F">冰盖剖面小窗（纵向夸大）</text>
+  <path d="M528,420 C570,372 612,352 648,352 C686,352 724,374 768,420 L768,434 L528,434 Z" fill="#D8EBF5" stroke="#7FB3D5" stroke-width="2"/>
+  <path d="M528,434 C590,424 706,424 768,434 L768,444 L528,444 Z" fill="#6B5A44"/>
+  <line x1="648" y1="352" x2="648" y2="432" stroke="#B4472F" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="658" y="398" font-size="12.5" font-weight="700" fill="#B4472F">平均厚约2000多米</text>
+  <text x="648" y="426" text-anchor="middle" font-size="12" fill="#2F5D7C">冰盖 · 淡水宝库</text>
 </g>
-<text x="766" y="414" text-anchor="middle" font-size="13" fill="#FFFFFF" font-weight="700">冰山</text>
-<!-- 科考站：旗+小屋 -->
-<g font-size="13.5" font-weight="700" fill="#26333D" text-anchor="middle">
-  <g data-part="changcheng"><rect x="92" y="296" width="26" height="14" fill="#B4472F"/><line x1="105" y1="296" x2="105" y2="272" stroke="#26333D" stroke-width="2.5"/><path d="M105,272 L124,278 L105,284 Z" fill="#D63A2F"/>
-     <text x="105" y="262">长城站</text><text x="105" y="326" font-size="11.5" font-weight="400" fill="#4A5A66">1985·首站</text></g>
-  <g data-part="kunlun"><rect x="388" y="128" width="30" height="15" fill="#B4472F"/><line x1="403" y1="128" x2="403" y2="100" stroke="#26333D" stroke-width="2.5"/><path d="M403,100 L424,107 L403,114 Z" fill="#D63A2F"/>
-     <text x="403" y="90">昆仑站</text><text x="403" y="72" font-size="11.5" font-weight="400" fill="#4A5A66">2009·冰穹A最高点</text></g>
-  <g data-part="taishan"><rect x="512" y="196" width="26" height="14" fill="#B4472F"/><line x1="525" y1="196" x2="525" y2="172" stroke="#26333D" stroke-width="2.5"/><path d="M525,172 L544,178 L525,184 Z" fill="#D63A2F"/>
-     <text x="528" y="162">泰山站</text><text x="528" y="226" font-size="11.5" font-weight="400" fill="#4A5A66">2014·内陆</text></g>
-  <g data-part="zhongshan"><rect x="618" y="262" width="26" height="14" fill="#B4472F"/><line x1="631" y1="262" x2="631" y2="238" stroke="#26333D" stroke-width="2.5"/><path d="M631,238 L650,244 L631,250 Z" fill="#D63A2F"/>
-     <text x="634" y="228">中山站</text><text x="634" y="292" font-size="11.5" font-weight="400" fill="#4A5A66">1989·沿海</text></g>
-  <g data-part="qinling"><rect x="696" y="304" width="26" height="14" fill="#B4472F"/><line x1="709" y1="304" x2="709" y2="280" stroke="#26333D" stroke-width="2.5"/><path d="M709,280 L728,286 L709,292 Z" fill="#D63A2F"/>
-     <text x="706" y="270">秦岭站</text><text x="700" y="352" font-size="11.5" font-weight="400" fill="#FFFFFF">2024·罗斯海</text></g>
-</g>
-<rect x="0" y="470" width="800" height="30" fill="#26333D"/>
-<text x="400" y="490" text-anchor="middle" font-size="14.5" fill="#FFFFFF">
-  世界的寒极（极端低温 −89.2℃）· 风库 · 白色沙漠（降水稀少）</text>
+<rect x="0" y="470" width="800" height="30" fill="#16222B"/>
+<text x="400" y="491" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">世界的寒极（极端低温 −89.2℃）· 风库 · 白色沙漠（降水稀少）</text>
 """)
 
 # ---------------------------------------------------------------- 5 两极对比
-_POL = _html("gc-pol", "北极地区与南极地区对比示意", """
-<defs>
-  <linearGradient id="gc-pol-n" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#DCEEF7"/><stop offset="1" stop-color="#F2F8FB"/>
-  </linearGradient>
-  <linearGradient id="gc-pol-s" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#E9E4F4"/><stop offset="1" stop-color="#F7F5FB"/>
-  </linearGradient>
-  <radialGradient id="gc-pol-ocean" cx=".5" cy=".5" r=".55">
-    <stop offset="0" stop-color="#A9CFE6"/><stop offset="1" stop-color="#4A90C4"/>
-  </radialGradient>
-</defs>
-<rect x="0" y="0" width="400" height="500" fill="url(#gc-pol-n)"/>
-<rect x="400" y="0" width="400" height="500" fill="url(#gc-pol-s)"/>
-<line x1="400" y1="0" x2="400" y2="500" stroke="#FFFFFF" stroke-width="4"/>
-<text x="200" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#2F5D7C">北极地区</text>
-<text x="200" y="64" text-anchor="middle" font-size="13.5" fill="#4A5A66">北极圈 66.5°N 以北</text>
-<text x="600" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#4A3A6B">南极地区</text>
-<text x="600" y="64" text-anchor="middle" font-size="13.5" fill="#4A5A66">南极圈 66.5°S 以南</text>
-<circle data-part="compare" cx="400" cy="216" r="30" fill="#F6C453" stroke="#FFFFFF" stroke-width="4" class="gc-pulse"/>
-<text x="400" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#6B4A00">VS</text>
-<!-- 北极：陆包洋 -->
-<circle cx="200" cy="196" r="112" fill="#C9B98A"/>
-<circle data-part="north-sea" cx="200" cy="196" r="76" fill="url(#gc-pol-ocean)"/>
-<g class="gc-spin" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="8 8" opacity=".8">
-  <circle cx="200" cy="196" r="60"/>
+# 底图 base_c_polar_compare.jpg = 北/南极等距方位投影真实海岸线并排
+# （tools/make_polar_maps.py）；左中心 SVG(200,235) 右中心(600,235)。
+_POL = _html("gc-pol", "北极地区与南极地区对比：方位投影地图与对比表", """
+<image href="assets/base_c_polar_compare.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<line x1="400" y1="0" x2="400" y2="470" stroke="#FFFFFF" stroke-width="3"/>
+<g text-anchor="middle">
+  <rect x="96" y="12" width="208" height="52" rx="12" fill="#FFFFFF" opacity=".92"/>
+  <text x="200" y="38" font-size="19" font-weight="700" fill="#1E4A66">北极地区</text>
+  <text x="200" y="58" font-size="12.5" fill="#3E5A6B">北极圈 66.5°N 以北 · 陆包洋</text>
+  <rect x="496" y="12" width="208" height="52" rx="12" fill="#FFFFFF" opacity=".92"/>
+  <text x="600" y="38" font-size="19" font-weight="700" fill="#3A2E5E">南极地区</text>
+  <text x="600" y="58" font-size="12.5" fill="#3E5A6B">南极圈 66.5°S 以南 · 洋包陆</text>
 </g>
-<g fill="#FFFFFF" opacity=".92">
-  <path d="M158,168 L188,156 L202,176 L182,194 L158,188 Z" class="gc-drift"/>
-  <path d="M214,206 L244,198 L254,220 L228,234 L212,224 Z" class="gc-drift" style="animation-delay:-3s"/>
-  <path d="M176,228 L198,222 L206,240 L184,248 Z"/>
+<g data-part="north-sea" font-size="14" font-weight="700" fill="#16303F">
+  <text x="200" y="239" text-anchor="middle" fill="#FFFFFF">北冰洋·海冰</text>
+  <text x="86" y="150">格陵兰岛</text><text x="268" y="330">亚洲</text>
+  <text x="70" y="330">北美洲</text><text x="292" y="140">欧洲</text>
 </g>
-<text data-part="north-sea" x="200" y="202" text-anchor="middle" font-size="17" font-weight="700" fill="#FFFFFF">北冰洋</text>
-<g font-size="13.5" fill="#5A4A22" font-weight="700">
-  <text data-part="north-sea" x="112" y="140">北美洲</text><text data-part="north-sea" x="262" y="140">欧洲</text>
-  <text data-part="north-sea" x="262" y="272">亚洲</text><text data-part="north-sea" x="104" y="272">格陵兰岛</text>
+<g data-part="south-land" font-size="14" font-weight="700" fill="#16303F">
+  <text x="600" y="239" text-anchor="middle">南极洲·冰盖</text>
+  <text x="452" y="150" fill="#FFFFFF">南极半岛</text>
+  <text x="688" y="330" fill="#FFFFFF">南冰洋</text>
 </g>
-<!-- 北极熊简形 -->
-<g data-part="north-life">
-  <ellipse cx="128" cy="342" rx="34" ry="20" fill="#FFFFFF" stroke="#C9D4DA" stroke-width="2"/>
-  <circle cx="162" cy="328" r="14" fill="#FFFFFF" stroke="#C9D4DA" stroke-width="2"/>
-  <circle cx="156" cy="316" r="5" fill="#FFFFFF" stroke="#C9D4DA"/>
-  <circle cx="166" cy="326" r="2.4" fill="#26333D"/>
-  <rect x="104" y="356" width="10" height="20" fill="#FFFFFF" stroke="#C9D4DA"/>
-  <rect x="140" y="356" width="10" height="20" fill="#FFFFFF" stroke="#C9D4DA"/>
+<circle data-part="compare" cx="400" cy="235" r="27" fill="#F6C453" stroke="#FFFFFF" stroke-width="4" class="gc-pulse"/>
+<text x="400" y="243" text-anchor="middle" font-size="16" font-weight="700" fill="#6B4A00">VS</text>
+<g font-size="13.5">
+  <rect x="16" y="356" width="368" height="108" rx="12" fill="#FFFFFF" opacity=".94"/>
+  <rect x="416" y="356" width="368" height="108" rx="12" fill="#FFFFFF" opacity=".94"/>
+  <g fill="#16303F">
+    <text data-part="north-sea" x="32" y="382">气温：严寒，相对较暖（约 −40℃）</text>
+    <text data-part="north-sea" x="32" y="406">冰层：海冰，厚约数米</text>
+    <text data-part="north-life" x="32" y="430">动物：北极熊、海豹</text>
+    <text data-part="north-life" x="32" y="454">居民：周边原住民定居</text>
+    <text data-part="south-land" x="432" y="382">气温：更冷干燥多狂风（最低 −89.2℃）</text>
+    <text data-part="south-land" x="432" y="406">冰层：大陆冰盖，平均厚约2000多米</text>
+    <text data-part="south-life" x="432" y="430">动物：企鹅、海豹、磷虾</text>
+    <text data-part="south-life" x="432" y="454">居民：无定居人口，仅科考人员</text>
+  </g>
 </g>
-<text data-part="north-life" x="128" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#2F5D7C">北极熊</text>
-<g font-size="15" fill="#26333D">
-  <text data-part="north-sea" x="196" y="338">海陆：以海洋为主，</text>
-  <text data-part="north-sea" x="196" y="362">周围是大陆（陆包洋）</text>
-  <text data-part="north-sea" x="196" y="392">表面：海冰</text>
-  <text data-part="north-life" x="52" y="430">人口：周边有原住民定居</text>
-  <text data-part="north-life" x="52" y="456">气候：严寒，但相对南极较暖</text>
-</g>
-<!-- 南极：洋包陆 -->
-<circle cx="600" cy="196" r="112" fill="url(#gc-pol-ocean)"/>
-<path data-part="south-land" d="M600,116 C646,116 678,148 676,192 C674,232 650,262 618,274
-         C640,292 632,314 606,306 C576,296 548,272 536,240
-         C520,200 536,150 568,128 C578,120 588,116 600,116 Z"
-      fill="#FFFFFF" stroke="#B9D2E2" stroke-width="2.5"/>
-<g class="gc-spin" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="8 8" opacity=".7">
-  <circle cx="600" cy="196" r="98"/>
-</g>
-<text data-part="south-land" x="604" y="202" text-anchor="middle" font-size="17" font-weight="700" fill="#2F5D7C">南极洲</text>
-<text data-part="south-land" x="604" y="224" text-anchor="middle" font-size="12.5" fill="#4A7C9C">冰盖大陆</text>
-<g font-size="13.5" fill="#FFFFFF" font-weight="700">
-  <text data-part="south-land" x="506" y="128">太平洋</text><text data-part="south-land" x="656" y="128">大西洋</text>
-  <text data-part="south-land" x="600" y="326" text-anchor="middle" fill="#2F5D7C">印度洋 · 南冰洋</text>
-</g>
-<!-- 企鹅简形 -->
-<g class="gc-sway" data-part="south-life">
-  <ellipse cx="524" cy="344" rx="20" ry="30" fill="#26333D"/>
-  <ellipse cx="524" cy="352" rx="12" ry="20" fill="#FFFFFF"/>
-  <circle cx="517" cy="326" r="2.6" fill="#FFFFFF"/><circle cx="531" cy="326" r="2.6" fill="#FFFFFF"/>
-  <path d="M518,334 L530,334 L524,342 Z" fill="#E8762D"/>
-  <ellipse cx="512" cy="376" rx="9" ry="4" fill="#E8762D"/>
-  <ellipse cx="536" cy="376" rx="9" ry="4" fill="#E8762D"/>
-</g>
-<text data-part="south-life" x="524" y="398" text-anchor="middle" font-size="14" font-weight="700" fill="#4A3A6B">企鹅</text>
-<g font-size="15" fill="#26333D">
-  <text data-part="south-land" x="566" y="338">海陆：以大陆为主，</text>
-  <text data-part="south-land" x="566" y="362">周围是海洋（洋包陆）</text>
-  <text data-part="south-land" x="566" y="392">表面：巨厚冰盖</text>
-  <text data-part="south-life" x="452" y="430">人口：无定居人口，仅科考人员</text>
-  <text data-part="south-life" x="452" y="456">气候：更寒冷、干燥、多狂风</text>
-</g>
-<g fill="#FFFFFF"><circle class="gc-twinkle" cx="86" cy="110" r="3.4"/><circle class="gc-twinkle" cx="330" cy="92" r="3" style="animation-delay:.9s"/><circle class="gc-twinkle" cx="486" cy="104" r="3.4" style="animation-delay:1.5s"/><circle class="gc-twinkle" cx="724" cy="88" r="3" style="animation-delay:2.1s"/></g>
-<rect data-part="compare" x="0" y="470" width="800" height="30" fill="#33424E"/><image href="assets/base_c_polar_arctic.jpg" width="800" height="500" preserveAspectRatio="none"/><image href="assets/base_c_antarctic_ice.jpg" y="250" width="800" height="250" preserveAspectRatio="none"/>
-<text data-part="compare" x="400" y="490" text-anchor="middle" font-size="14.5" fill="#FFFFFF">
-  相同点：都有极昼、极夜现象 · 海陆分布正好相反</text>
+<rect x="0" y="470" width="800" height="30" fill="#1E2E3A"/>
+<text x="400" y="491" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">相同点：都有极昼、极夜现象（半年白天、半年黑夜）· 海陆分布正好相反</text>
 """)
 
 ANIMS_C = {

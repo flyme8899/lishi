@@ -118,7 +118,7 @@ _africa_html = _fig(
  <rect data-part="highland" x="0" y="112" width="18" height="13" fill="#9B7EBD"/><text data-part="highland" x="26" y="123" font-size="13.5" fill="#3A3A3A">高原山地气候</text>
  <text x="0" y="150" font-size="12.5" fill="#8A6329">南北同色带同时发光</text>
 </g>
-<text x="400" y="488" text-anchor="middle" font-size="13.5" fill="#5A5344">赤道横贯中部 → 气候带大致南北对称；南部陆地变窄，沙漠带面积较小</text>
+<rect x="0" y="466" width="800" height="34" fill="#FFF8E8" opacity=".94"/><text x="400" y="489" text-anchor="middle" font-size="15" font-weight="700" fill="#3A3226">赤道横贯中部 → 气候带大致南北对称；南部陆地变窄，沙漠带面积较小</text>
 """.replace("__AFRICA__", _AFRICA),
 )
 
@@ -219,7 +219,7 @@ _rift_html = _fig(
  <text data-part="fault" x="566" y="238" font-weight="600" fill="#FFF3E0">断层陡崖</text>
  <text data-part="magma" x="400" y="404" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">岩浆上涌 · 火山活动</text>
 </g>
-<text x="400" y="478" text-anchor="middle" font-size="13.5" fill="#6B4A30">示意未按比例：真实张裂每年仅数毫米，裂谷形成需数百万年以上</text>
+<rect x="0" y="456" width="800" height="34" fill="#FFF3E0" opacity=".95"/><text x="400" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#4A2C14">示意未按比例：真实张裂每年仅数毫米，裂谷形成需数百万年以上</text>
 """,
 )
 
