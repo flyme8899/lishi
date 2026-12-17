@@ -105,7 +105,7 @@ def SCROLL(x, y, w, h, lines, fill="#fff6dc"):
     return body
 
 
-def _svg(n, body):
+def _svg(n, body, h=600):
     css = (f".m{n}s text{{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}}"
            f"@keyframes m{n}kflow{{to{{stroke-dashoffset:-30}}}}"
            f"@keyframes m{n}kbob{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-9px)}}}}"
@@ -124,9 +124,9 @@ def _svg(n, body):
             f'<marker id="m{n}-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="{RED}"/></marker>'
             f'<marker id="m{n}-arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="{BLUE}"/></marker>'
             f'</defs>')
-    frame = (f'<rect x="4" y="4" width="952" height="592" rx="22" fill="url(#m{n}-bg)" stroke="#a98a56" stroke-width="3"/>'
-             f'<rect x="18" y="18" width="924" height="564" rx="16" fill="none" stroke="#d8bd8a" stroke-width="2" stroke-dasharray="3 7"/>')
-    return f'<svg class="m{n}s" viewBox="0 0 960 600" role="img" aria-label="第{n}课互动示意图"><style>{css}</style>{defs}{frame}{body}</svg>'
+    frame = (f'<rect x="4" y="4" width="952" height="{h-8}" rx="22" fill="url(#m{n}-bg)" stroke="#a98a56" stroke-width="3"/>'
+             f'<rect x="18" y="18" width="924" height="{h-36}" rx="16" fill="none" stroke="#d8bd8a" stroke-width="2" stroke-dasharray="3 7"/>')
+    return f'<svg class="m{n}s" viewBox="0 0 960 {h}" role="img" aria-label="第{n}课互动示意图"><style>{css}</style>{defs}{frame}{body}</svg>'
 
 
 def _box(x, y, w, h, title, sub, fill, tc="#fff", sz=23):
@@ -174,21 +174,21 @@ def _s15():
 def _s16():
     b = HEAD(16, "郑和下西洋 · 航线与宝船", "1405—1433 · 七次")
     from map_overrides import m16_map
-    # 裁剪窗贴合航线范围：南京至非洲东海岸完整入画
-    b += _nested("zhenghe", 36, 96, 888, 370, (0, 52, 960, 400), m16_map(), "m16")
-    # treasure ship cutaway bottom (compact)
-    ship = R(36, 474, 888, 102, "#fdf3da", 18, "#b98d4f", 2) + T(66, 502, "宝船剖面（结构示意）", 21, INK, "start")
-    ship += T(66, 528, "船队二百余艘", 17, "#6b5433", "start", 600) + T(66, 550, "两万余人", 17, "#6b5433", "start", 600)
-    ship += P("M250,552 Q540,578 820,532 L786,508 L300,508 Q262,526 250,552 Z", "#7a4b2f", 3, fill="#a9744f")
-    ship += P("M360,508 L360,556 M480,508 L480,562 M600,508 L600,556 M705,508 L705,544", "#5d3a22", 3)
-    ship += T(420, 540, "货舱", 17, "#fff") + T(540, 542, "粮食淡水", 17, "#fff") + T(652, 540, "水密隔舱", 17, "#fff") + T(752, 534, "货舱", 17, "#fff")
+    # 整块加长：地图纵向放大，南京至非洲东海岸/红海沿岸完整入画
+    b += _nested("zhenghe", 36, 96, 888, 520, (20, 15, 920, 515), m16_map(), "m16")
+    # treasure ship cutaway bottom
+    ship = R(36, 632, 888, 118, "#fdf3da", 18, "#b98d4f", 2) + T(66, 664, "宝船剖面（结构示意）", 21, INK, "start")
+    ship += T(66, 692, "船队二百余艘", 17, "#6b5433", "start", 600) + T(66, 716, "两万余人", 17, "#6b5433", "start", 600)
+    ship += P("M250,718 Q540,744 820,698 L786,674 L300,674 Q262,692 250,718 Z", "#7a4b2f", 3, fill="#a9744f")
+    ship += P("M360,674 L360,722 M480,674 L480,728 M600,674 L600,722 M705,674 L705,710", "#5d3a22", 3)
+    ship += T(420, 706, "货舱", 17, "#fff") + T(540, 708, "粮食淡水", 17, "#fff") + T(652, 706, "水密隔舱", 17, "#fff") + T(752, 700, "货舱", 17, "#fff")
     for mx, mh in [(400, 34), (560, 42), (700, 34)]:
-        ship += P(f"M{mx},508 L{mx},{508-mh}", "#5d3a22", 5)
-        ship += P(f"M{mx+4},{508-mh+4} L{mx+52},{508-mh+20} L{mx+4},{508-mh+34} Z", "#f6e3bd", 2, fill="#fff3d6")
-    ship += T(800, 502, "多桅风帆", 17, "#6b5433", "middle", 600)
-    ship += P("M812,526 L842,560", "#5d3a22", 6) + T(856, 548, "舵", 18, INK)
-    b += G(4, ship + HOT(4, 884, 486))
-    return _svg(16, b)
+        ship += P(f"M{mx},674 L{mx},{674-mh}", "#5d3a22", 5)
+        ship += P(f"M{mx+4},{674-mh+4} L{mx+52},{674-mh+20} L{mx+4},{674-mh+34} Z", "#f6e3bd", 2, fill="#fff3d6")
+    ship += T(800, 664, "多桅风帆", 17, "#6b5433", "middle", 600)
+    ship += P("M812,692 L842,726", "#5d3a22", 6) + T(856, 714, "舵", 18, INK)
+    b += G(4, ship + HOT(4, 884, 650))
+    return _svg(16, b, 780)
 
 
 # ---------- 17 明灭清兴双线地图 ----------
@@ -289,11 +289,14 @@ def _s19():
         b += P(f"M{x},196 L{x+62},196", RED, 6, "11 8", "m19-arr", anim="m19kflow 0.9s linear infinite")
     b += P("M832,242 Q832,330 150,330 Q96,330 96,248", RED, 4, "10 8", "m19-arr", op=0.75, anim="m19kflow 1.2s linear infinite")
     b += T(480, 362, "执行结果再上奏 —— 循环往复，事事经皇帝之手", 19, "#6b5433", "middle", 600)
-    # animated memorial envelope
-    env = (f'<g style="animation:m19kdrift 2.6s ease-in-out infinite">'
-           + R(238, 104, 76, 42, "#fff6dc", 6, RED, 3) + P("M240,108 L276,132 L312,108", RED, 3)
-           + T(276, 98, "奏折", 18, RED) + '</g>')
-    g0 = env + PERSON(150, 292, TEAL, 0.95) + T(150, 132, "① 上奏", 19, TEAL)
+    # 奏折沿箭头循环流动：上奏→军机处→皇帝朱批→廷寄→执行再上奏
+    def _doc(begin):
+        path = "M150,118 L380,118 L610,118 L832,118 L832,330 L150,330 Z"
+        return (f'<g><g>' + R(-38, -21, 76, 42, "#fff6dc", 6, RED, 3)
+                + P("M-36,-17 L0,7 L36,-17", RED, 3) + T(0, -28, "奏折", 18, RED)
+                + f'<animateMotion dur="14s" begin="-{begin}s" calcMode="paced" repeatCount="indefinite" path="{path}"/></g></g>')
+    b += _doc(0) + _doc(7)
+    g0 = PERSON(150, 292, TEAL, 0.95) + T(150, 132, "① 上奏", 19, TEAL)
     b += G(0, g0 + HOT(0, 84, 128))
     g1 = PERSON(380, 292, BLUE, 0.95) + SCROLL(316, 252, 128, 54, ["承旨办事"]) + T(380, 132, "② 军机大臣无决策权", 19, BLUE)
     b += G(1, g1 + HOT(1, 380, 104))
