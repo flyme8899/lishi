@@ -172,43 +172,34 @@ D09B = svg('''
 ''', base='d_d09b')
 
 # ---------------------------------------------------------------- 10 美国农业带
+# 参考单课图 map_usa 做法：按底图 lon-127..-65 lat23..51 真实经纬度落点，
+# 半透明多边形+深色边界，地形透出；无不透明矩形团块，农业带为示意范围。
 D10 = svg('''
 <defs>
-  <clipPath id="us"><path d="M206,178 L300,166 L382,158 L470,156 L560,160 L622,166 L642,200
-    L638,252 L622,302 L600,342 L560,354 L470,358 L380,354 L302,346 L252,332
-    L220,302 L204,252 Z"/></clipPath>
+  <pattern id="cot" width="9" height="9" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.3" fill="#8A7F6A" opacity=".55"/></pattern>
 </defs>
-<g clip-path="url(#us)">
-  <rect x="190" y="140" width="470" height="240" fill="#F1EBD9"/>
-  <path d="M466,150 L646,158 L644,228 L466,224 Z" fill="#8FB08A" opacity=".48" stroke="#5A4A2A" stroke-width="2" stroke-dasharray="8 5"/>
-  <path d="M378,224 L562,224 L558,278 L378,278 Z" fill="#E0C070" opacity=".48" stroke="#5A4A2A" stroke-width="2" stroke-dasharray="8 5"/>
-  <path d="M262,224 L378,224 L374,314 L262,308 Z" fill="#D8C59A" opacity=".48" stroke="#5A4A2A" stroke-width="2" stroke-dasharray="8 5"/>
-  <path d="M378,278 L590,280 L578,336 L378,334 Z" fill="#C9A9A0" opacity=".48" stroke="#5A4A2A" stroke-width="2" stroke-dasharray="8 5"/>
-  <path d="M200,170 L262,170 L262,330 L226,318 L206,268 Z" fill="#B9C2B0" opacity=".48" stroke="#5A4A2A" stroke-width="2" stroke-dasharray="8 5"/>
-</g>
-<path d="M206,178 L300,166 L382,158 L470,156 L560,160 L622,166 L642,200 L638,252
-  L622,302 L600,342 L560,354 L470,358 L380,354 L302,346 L252,332 L220,302 L204,252 Z"
-  fill="none" stroke="#8C8069" stroke-width="2.5"/>
-<text x="548" y="196" text-anchor="middle" font-size="15" fill="#2F4C36" font-weight="600" ''' + FONT + '''>乳畜带</text>
-<text x="468" y="256" text-anchor="middle" font-size="15" fill="#6B5320" font-weight="600" ''' + FONT + '''>玉米带</text>
-<text x="318" y="272" text-anchor="middle" font-size="15" fill="#5E4A22" font-weight="600" ''' + FONT + '''>小麦区</text>
-<text x="482" y="312" text-anchor="middle" font-size="15" fill="#6E3A33" font-weight="600" ''' + FONT + '''>棉花带</text>
-<text x="230" y="248" text-anchor="middle" font-size="13.5" fill="#3F5145" ''' + FONT + '''>西部灌溉</text>
-<text x="230" y="266" text-anchor="middle" font-size="13.5" fill="#3F5145" ''' + FONT + '''>农业区</text>
-<line x1="200" y1="392" x2="650" y2="392" stroke="#B9AF97" stroke-width="1.6"/>
-<text x="200" y="416" font-size="13.5" fill="#6C6558" ''' + FONT + '''>← 太平洋</text>
-<text x="650" y="416" text-anchor="end" font-size="13.5" fill="#6C6558" ''' + FONT + '''>大西洋 →</text>
-<text x="426" y="452" text-anchor="middle" font-size="14" fill="#3E382E" ''' + FONT + '''>专业化地带 = 自然条件 × 市场距离 × 交通与科技</text>
-<g transform="translate(676,120)">
-  <rect x="-14" y="-26" width="216" height="248" rx="12" fill="#FFFFFF" opacity=".9" stroke="#D8D2C2"/>
-  <text x="0" y="-4" font-size="15" fill="#2F5D7C" font-weight="600" ''' + FONT + '''>五个农业带</text>
-  <rect x="0" y="12" width="18" height="13" fill="#8FB08A"/><text x="26" y="23" font-size="13.5" ''' + FONT + ''' fill="#3E382E">乳畜带（东北部）</text>
-  <rect x="0" y="44" width="18" height="13" fill="#E0C070"/><text x="26" y="55" font-size="13.5" ''' + FONT + ''' fill="#3E382E">玉米带（中北部）</text>
-  <rect x="0" y="76" width="18" height="13" fill="#D8C59A"/><text x="26" y="87" font-size="13.5" ''' + FONT + ''' fill="#3E382E">小麦区（中西部）</text>
-  <rect x="0" y="108" width="18" height="13" fill="#C9A9A0"/><text x="26" y="119" font-size="13.5" ''' + FONT + ''' fill="#3E382E">棉花带（南部）</text>
-  <rect x="0" y="140" width="18" height="13" fill="#B9C2B0"/><text x="26" y="151" font-size="13.5" ''' + FONT + ''' fill="#3E382E">灌溉农业（西部）</text>
-  <text x="0" y="188" font-size="13" fill="#8E3220" ''' + FONT + '''>乳畜带靠市场，玉米带</text>
-  <text x="0" y="206" font-size="13" fill="#8E3220" ''' + FONT + '''>靠土壤气候</text>
+<polygon points="44,77 145,77 232,116 261,193 232,289 189,357 102,328 58,251 44,154" fill="#B9C2B0" fill-opacity=".30" stroke="#5F7161" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="218,39 435,39 443,106 334,116 232,87" fill="#D9A05B" fill-opacity=".52" stroke="#9C6B30" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="334,222 450,216 457,309 406,338 341,318 327,270" fill="#D9A05B" fill-opacity=".52" stroke="#9C6B30" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="421,145 523,139 624,164 675,193 668,241 595,255 508,247 435,222 414,183" fill="#F2C94C" fill-opacity=".52" stroke="#B8860B" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="494,68 581,58 653,87 740,106 856,87 856,145 769,183 682,174 595,145 523,125 494,106" fill="#7FB3D5" fill-opacity=".48" stroke="#2E6DA4" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="363,328 479,299 595,305 697,299 733,328 697,366 610,390 508,395 421,415 370,376" fill="#E8E3D8" fill-opacity=".55" stroke="#8A7F6A" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="363,328 479,299 595,305 697,299 733,328 697,366 610,390 508,395 421,415 370,376" fill="url(#cot)" stroke="none"/>
+<text x="697" y="126" text-anchor="middle" font-size="19" fill="#174A6B" font-weight="700" ''' + FONT + '''>乳畜带</text>
+<text x="544" y="203" text-anchor="middle" font-size="19" fill="#6B5320" font-weight="700" ''' + FONT + '''>玉米带</text>
+<text x="334" y="79" text-anchor="middle" font-size="16" fill="#6E4A1E" font-weight="700" ''' + FONT + '''>小麦区</text>
+<text x="392" y="280" text-anchor="middle" font-size="16" fill="#6E4A1E" font-weight="700" ''' + FONT + '''>小麦区</text>
+<text x="566" y="361" text-anchor="middle" font-size="19" fill="#5E5546" font-weight="700" ''' + FONT + '''>棉花带</text>
+<text x="152" y="204" text-anchor="middle" font-size="14.5" fill="#3F5145" font-weight="600" ''' + FONT + '''>西部高原山地</text>
+<text x="152" y="226" text-anchor="middle" font-size="13.5" fill="#3F5145" ''' + FONT + '''>畜牧和灌溉农业</text>
+<text x="624" y="86" text-anchor="middle" font-size="13.5" fill="#1C4E79" ''' + FONT + '''>五大湖</text>
+<text x="52" y="392" text-anchor="middle" font-size="15" fill="#1C4E79" font-style="italic" ''' + FONT + '''>太平洋</text>
+<text x="838" y="392" text-anchor="middle" font-size="15" fill="#1C4E79" font-style="italic" ''' + FONT + '''>大西洋</text>
+<text x="537" y="478" text-anchor="middle" font-size="14" fill="#1C4E79" font-style="italic" ''' + FONT + '''>墨西哥湾</text>
+<g transform="translate(24,486)">
+  <rect x="0" y="0" width="852" height="40" rx="10" fill="#FFFFFF" opacity=".88" stroke="#D8D2C2"/>
+  <text x="426" y="26" text-anchor="middle" font-size="14.5" fill="#3E382E" ''' + FONT + '''>农业带为示意范围 · 专业化地带 = 自然条件 × 市场距离 × 交通与科技</text>
 </g>
 ''', base='d_d10')
 
