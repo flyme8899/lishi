@@ -184,30 +184,62 @@ def _s11():
 # ---------------- 12 交子与经济重心 ----------------
 def _s12():
     n = 12
-    return f'''<svg viewBox="0 0 960 600" role="img" aria-label="交子票面与经济重心南移示意图">{_defs(n)}{_style(n)}{_frame(n,"交子与经济重心南移","交子原件未见存世 · 票面为原创示意")}
-<g data-step="0"><g transform="rotate(-3 300 300)"><rect x="110" y="175" width="380" height="250" rx="10" fill="#f3e2b8" stroke="#8a5a1d" stroke-width="5"/>
-<rect x="128" y="193" width="344" height="214" rx="6" fill="none" stroke="#b03a2e" stroke-width="3"/>
-<rect x="128" y="193" width="344" height="52" fill="#b03a2e" opacity=".88"/>
-{_t(300,230,"交 子",34,weight="700",fill="#fff")}
-<circle cx="205" cy="320" r="42" fill="none" stroke="#8a5a1d" stroke-width="4"/><path d="M178 320 h54 M205 293 v54" stroke="#8a5a1d" stroke-width="4"/>
-{_t(205,388,"铜钱图案",18)}
-<path d="M290 285 q45-28 90 0 q-10 38-45 38 q-35 0-45-38Z" fill="#cfe0c5" stroke="#5a7a3a" stroke-width="3"/>
-{_t(335,315,"房屋图案",18)}
-<rect x="282" y="345" width="150" height="44" fill="#fff8e7" stroke="#6b4a26" stroke-width="3"/>{_t(357,374,"面额 · 印章防伪",19,weight="700")}
-<circle cx="448" cy="392" r="24" fill="#b03a2e" opacity=".85"/>{_t(448,400,"印",20,weight="700",fill="#fff")}</g></g>
-<g data-step="1">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mlabel("merchants",114,34.5,"江南富庶",26,"#3f5c2a")+_mlabel("merchants",112,29.8,"长江",20,"#245d7d"),"m12")}
-{_t(720,132,"经济重心南移（真实地形）",21,weight="700")}</g>
-<g data-step="2">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mcity("merchants",120.58,31.3,"苏州·湖州",-16,-16,"end",8,"#5a7a3a")+_mlabel("merchants",119.2,29.7,"“苏湖熟，天下足”",21,"#33511f"),"m12b")}</g>
-<g data-step="3">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mcity("merchants",117.18,29.27,"景德镇",-16,-16,"end",8,"#2e6b7a")+_mlabel("merchants",116.2,27.7,"瓷都 · 青白瓷",20,"#1d4a5c"),"m12c")}</g>
-<g data-step="4">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mcity("merchants",118.68,24.87,"泉州",-16,6,"end",8)+_mroute("merchants",[(118.68,24.87),(121,23.5),(123,22.5)],"#b03a2e",7)+_mlabel("merchants",120.8,26.4,"海贸出海 →",20,"#8c2b1d"),"m12d")}
-<rect x="96" y="462" width="360" height="84" rx="12" fill="#fff8e7" stroke="#8a5a1d" stroke-width="3"/>
-{_t(276,496,"交子：世界最早纸币",22,weight="700")}{_t(276,526,"北宋四川 · 商人首创，官府发行",19)}</g>
-{_hot(0,130,180)}{_hot(1,860,240)}{_hot(2,640,282)}{_hot(3,820,398)}{_hot(4,545,462)}
+    # 地图底图常亮（不进 data-step 组）：旧版每步各嵌一张底图，非当前步
+    # 被 layout 的 .dim 压到 16% 不透明度，整图发灰、标注看不清。
+    # 现在底图只嵌一次，分步组只叠城市/路线/标签。
+    MX, MY, MW, MH, VB = 505, 148, 430, 400, (235, 150, 500, 465)
+    def ov(inner):
+        vx, vy, vw, vh = VB
+        return (f'<svg x="{MX}" y="{MY}" width="{MW}" height="{MH}" '
+                f'viewBox="{vx} {vy} {vw} {vh}" preserveAspectRatio="xMidYMid slice">{inner}</svg>')
+    def pill(x, y, s, size=25, fill="#33261a", stroke="#8a6d3b"):
+        w = len(s) * size + 26
+        return (f'<g><rect x="{x-w/2:.0f}" y="{y-size-8:.0f}" width="{w:.0f}" height="{size+20}" rx="{(size+20)//2}" '
+                f'fill="rgba(255,250,240,.95)" stroke="{stroke}" stroke-width="2.5"/>'
+                + _t(x, y, s, size, weight="700", fill=fill) + '</g>')
+    return f'''<svg viewBox="0 0 960 600" role="img" aria-label="交子票面与经济重心南移示意图">{_defs(n)}{_style(n)}{_frame(n,"交子与经济重心南移","交子原件未见存世 · 左为宋代纸币印版实拍")}
+{_nested("merchants",MX,MY,MW,MH,VB,"","m12map")}
+{_t(720,132,"经济重心南移（真实地形）",22,weight="700")}
+<g data-step="0">
+<image href="assets/img/m12-jiaozi-plate.jpg" x="92" y="140" width="212" height="265" preserveAspectRatio="xMidYMid slice"/>
+<rect x="92" y="140" width="212" height="265" fill="none" stroke="#8a5a1d" stroke-width="3.5"/>
+{_t(198,432,"宋代纸币印版实拍",19,weight="700")}
+{_t(198,458,"中国印刷博物馆展品",16,fill="#5a4326")}
+{_t(198,482,"Popolon 摄 · CC BY-SA 4.0",15,fill="#8a6d3b")}
+<path d="M304 178 L336 178" stroke="#b03a2e" stroke-width="3"/>
+{_t(344,186,"上：十枚铜钱纹",19,"start",weight="700")}
+<path d="M304 252 L336 252" stroke="#b03a2e" stroke-width="3"/>
+{_t(344,260,"中：行用文字",19,"start",weight="700")}
+<path d="M304 340 L336 340" stroke="#b03a2e" stroke-width="3"/>
+{_t(344,348,"下：屋木人物",19,"start",weight="700")}
+{_t(344,392,"“千斯仓”版印版",18,"start",fill="#8c2b1d",weight="700")}
+{_t(344,420,"学界多断为南宋会子版",17,"start",fill="#5a4326")}
+{_t(344,446,"不是北宋交子原件",17,"start",fill="#5a4326")}
+{_t(344,486,"交子：世界最早纸币",20,"start",weight="700")}
+{_t(344,514,"北宋四川商人首创",17,"start",fill="#5a4326")}
+{_t(344,540,"1024 年官府发行",17,"start",fill="#5a4326")}</g>
+<g data-step="1">{ov(
+  _mcity("merchants",114.31,34.8,"开封（北宋都城）",0,-26,"middle",9,"#8a6d3b",25)
+  + '<path d="M539 232 L585 300" stroke="#fff8e7" stroke-width="17" stroke-linecap="round" opacity=".85"/>'
+  + '<path d="M539 232 L585 300" stroke="#b03a2e" stroke-width="9" stroke-linecap="round" marker-end="url(#m12arr)"/>'
+  + pill(628,282,"经济重心南移",26,"#8c2b1d","#b03a2e")
+  + pill(585,368,"江南富庶",26,"#33511f","#5a7a3a")
+  + _mlabel("merchants",110,29.6,"长江",23,"#1d4a6e"))}</g>
+<g data-step="2">{ov(
+  _mcity("merchants",120.58,31.3,"苏州·湖州",-18,-20,"end",9,"#5a7a3a",25)
+  + pill(600,300,"“苏湖熟，天下足”",25,"#33511f","#5a7a3a")
+  + _mlabel("merchants",119.6,30.2,"太湖流域稻米产区",22,"#33511f"))}</g>
+<g data-step="3">{ov(
+  _mcity("merchants",117.18,29.27,"景德镇",-18,-18,"end",9,"#2e6b7a",25)
+  + pill(612,452,"瓷都 · 青白瓷",25,"#1d4a5c","#2e6b7a"))}</g>
+<g data-step="4">{ov(
+  _mcity("merchants",118.68,24.87,"泉州港",-18,8,"end",9,"#b03a2e",25)
+  + _mroute("merchants",[(118.68,24.87),(121.5,23.2),(124,22.2)],"#b03a2e",8)
+  + pill(618,470,"市舶司 · 海贸出海",25,"#8c2b1d","#b03a2e"))}</g>
+<defs><marker id="m12arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b03a2e"/></marker></defs>
+{_hot(0,120,180)}{_hot(1,628,238)}{_hot(2,760,300)}{_hot(3,560,420)}{_hot(4,905,520)}
 </svg>'''
+
 
 # ---------------- 13 海上丝路 ----------------
 def _ship(x, y, s=1.0, flip=1):
@@ -336,7 +368,7 @@ MODULES = {
                     ("苏湖熟天下足", "太湖流域稻米高产，“苏湖熟，天下足”，江南成为全国粮仓。"),
                     ("景德镇瓷都", "景德镇青白瓷名扬天下，宋代五大名窑各具特色，瓷器远销海外。"),
                     ("泉州海贸", "泉州港商船云集，市舶司管理海外贸易，关税成为重要财源。")],
-             note="北宋交子原件未见存世，网上所谓交子图多为后世钞票或印版；本页票面为原创示意（图案、面额、印章均为示意），非原物复刻；地图位置约略。"),
+             note="北宋交子原件未见存世；左图为中国印刷博物馆宋代纸币印版实拍（Popolon，CC BY-SA 4.0），即“千斯仓”版，学界多断为南宋会子印版，并非北宋交子原件，借它看宋代纸币版式（铜钱纹、行用文字、屋木人物）；地图位置约略。"),
     13: dict(title="宋元时期的中外交通：海上丝绸之路",
              stage=_s13(),
              steps=[("三大港口", "泉州、广州、明州（宁波）是宋元最重要的对外贸易港口。"),
