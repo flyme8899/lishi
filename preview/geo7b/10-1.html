@@ -437,13 +437,18 @@ align-items:center;justify-content:center;background:transparent;border:none;box
   <marker id="gc-usa-ar" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
     <path d="M0,0 L9,4.5 L0,9 z" fill="#2F7C8C"/></marker>
   <clipPath id="gc-usa-clip">
-    <path d="M92,352 L214,342 L336,348 L472,338 L578,334 L638,348 L700,382
+    <g stroke="#5A4A2A" stroke-width="2.4" stroke-dasharray="8 5" opacity=".85">
+  <line x1="260" y1="338" x2="260" y2="460"/><line x1="410" y1="336" x2="410" y2="462"/>
+  <line x1="560" y1="334" x2="560" y2="424"/><line x1="410" y1="424" x2="700" y2="424"/>
+</g>
+<path d="M92,352 L214,342 L336,348 L472,338 L578,334 L638,348 L700,382
              L692,424 L648,448 L612,436 L596,462 L574,440 L470,462 L318,460
              L186,452 L104,424 L88,386 Z"/>
   </clipPath>
 </defs>
 <rect width="800" height="500" fill="url(#gc-usa-sky)"/><image href="assets/base_c_usa_profile.jpg" width="800" height="500" preserveAspectRatio="none"/>
-<text x="28" y="34" font-size="18" font-weight="700" fill="#33424E">上：沿 40°N 地形剖面（西 → 东，高度夸大示意）</text>
+<rect x="10" y="44" width="780" height="288" rx="14" fill="#FFFFFF" opacity=".78" stroke="#B9C4CE" stroke-width="1.6"/>
+<text x="28" y="34" font-size="19" font-weight="800" fill="#1E2E3A">上：沿 40°N 地形剖面（西 → 东，高度夸大示意）</text>
 <g class="gc-spin" stroke="#F0A83A" stroke-width="4" stroke-linecap="round"><line x1="742" y1="14" x2="742" y2="24"/><line x1="742" y1="80" x2="742" y2="90"/><line x1="704" y1="52" x2="714" y2="52"/><line x1="770" y1="52" x2="780" y2="52"/><line x1="715" y1="25" x2="722" y2="32"/><line x1="762" y1="72" x2="769" y2="79"/><line x1="769" y1="25" x2="762" y2="32"/><line x1="722" y1="72" x2="715" y2="79"/></g>
 <circle cx="742" cy="52" r="22" fill="#F6C453" class="gc-pulse"/>
 <!-- 海洋 -->
@@ -462,7 +467,7 @@ align-items:center;justify-content:center;background:transparent;border:none;box
 <path data-part="central" d="M586,238 C582,258 590,278 584,300" fill="none" stroke="#2F7C8C" stroke-width="4" stroke-linecap="round"/>
 <text data-part="central" x="596" y="282" font-size="13" fill="#2F5D7C">密西西比河</text>
 <!-- 标注 -->
-<g font-size="14" fill="#33424E" text-anchor="middle">
+<g font-size="16.5" font-weight="700" fill="#1E2E3A" text-anchor="middle" style="paint-order:stroke;stroke:rgba(255,255,255,.95);stroke-width:4.5px;stroke-linejoin:round">
   <text data-part="west" x="128" y="168" font-weight="700">海岸山脉</text>
   <text data-part="west" x="216" y="112" font-weight="700">内华达山脉</text>
   <text data-part="west" x="272" y="188">大盆地</text>
@@ -470,7 +475,7 @@ align-items:center;justify-content:center;background:transparent;border:none;box
   <text data-part="plains" x="478" y="196" font-weight="700">大平原</text>
   <text data-part="central" x="560" y="218">中央平原</text>
   <text data-part="east" x="652" y="162" font-weight="700">阿巴拉契亚山脉</text>
-  <text data-part="east" x="652" y="182" font-size="12.5" fill="#6C6558">低缓</text>
+  <text data-part="east" x="652" y="182" font-size="14" fill="#4A4234">低缓</text>
   <text data-part="west" x="376" y="52" font-size="13" fill="#8A6329">西部高山（科迪勒拉山系）</text>
   <text data-part="central" x="516" y="150" font-size="13" fill="#4A6B3A">中部平原广阔</text>
 </g>
@@ -485,16 +490,20 @@ align-items:center;justify-content:center;background:transparent;border:none;box
   <line x1="664" y1="196" x2="658" y2="212" class="gc-fall" style="animation-delay:-.3s"/>
 </g>
 <line x1="92" y1="252" x2="716" y2="252" stroke="#8A97A3" stroke-dasharray="5 5"/>
-<text x="404" y="326" text-anchor="middle" font-size="13" fill="#6C6558">地势：西高、东低，中部低平——呈南北纵列的三大地形区</text>
+<text x="404" y="326" text-anchor="middle" font-size="14.5" font-weight="700" fill="#33424E">地势：西高、东低，中部低平——呈南北纵列的三大地形区</text>
 <!-- 下：农业带示意 -->
 <text x="28" y="352" font-size="0" fill="none">.</text>
 <g clip-path="url(#gc-usa-clip)">
-  <rect data-part="west" x="80" y="330" width="180" height="140" fill="#D9B380"/>
-  <rect data-part="plains" x="260" y="330" width="150" height="140" fill="#EFD27A"/>
-  <rect data-part="central" x="410" y="330" width="150" height="140" fill="#8FBC6B"/>
-  <rect data-part="east" x="560" y="330" width="150" height="72" fill="#8FC1D9"/>
-  <rect data-part="south" x="410" y="424" width="300" height="46" fill="#E8A0A8"/>
-  <rect data-part="west" x="80" y="424" width="330" height="46" fill="#C9A46A"/>
+  <rect data-part="west" x="80" y="330" width="180" height="140" fill="#D9B380" opacity=".52"/>
+  <rect data-part="plains" x="260" y="330" width="150" height="140" fill="#EFD27A" opacity=".52"/>
+  <rect data-part="central" x="410" y="330" width="150" height="140" fill="#8FBC6B" opacity=".52"/>
+  <rect data-part="east" x="560" y="330" width="150" height="72" fill="#8FC1D9" opacity=".52"/>
+  <rect data-part="south" x="410" y="424" width="300" height="46" fill="#E8A0A8" opacity=".52"/>
+  <rect data-part="west" x="80" y="424" width="330" height="46" fill="#C9A46A" opacity=".52"/>
+</g>
+<g stroke="#5A4A2A" stroke-width="2.4" stroke-dasharray="8 5" opacity=".85">
+  <line x1="260" y1="338" x2="260" y2="460"/><line x1="410" y1="336" x2="410" y2="462"/>
+  <line x1="560" y1="334" x2="560" y2="424"/><line x1="410" y1="424" x2="700" y2="424"/>
 </g>
 <path d="M92,352 L214,342 L336,348 L472,338 L578,334 L638,348 L700,382
          L692,424 L648,448 L612,436 L596,462 L574,440 L470,462 L318,460
