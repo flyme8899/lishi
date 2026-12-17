@@ -93,26 +93,29 @@ h1.hero-title small{display:block;font-family:var(--sans);font-size:16px;font-we
 .section-head h2{font-size:22px;margin:0}
 .section-head p{font-size:12.5px;color:var(--muted);margin:0}
 
-/* ============ 章节卡 ============ */
-.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.ch-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px 12px;box-shadow:var(--shadow);
+/* ============ 章节卡（与历史同款封面卡：1200×480 封面 + badge + chips + 进入课件） ============ */
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ch-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
   transition:transform .18s,box-shadow .18s,border-color .18s}
-.ch-head{display:flex;align-items:flex-start;gap:14px}
-.ch-no{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1;
-  color:var(--accent-dark);background:var(--accent-soft);border:1px solid #C4DCCF;
-  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
-.ch-head h3{font-size:19px;margin:2px 0 0}
-.ch-head h3 a:hover{color:var(--accent)}
-.ch-sub{font-size:12.5px;color:var(--muted);margin:4px 0 0;line-height:1.7}
-.ch-sum{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;
-  border:1px solid var(--accent);color:var(--accent-dark);background:var(--accent-soft);
-  border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;white-space:nowrap;
-  transition:background .15s,color .15s,transform .15s}
-.ch-sum:hover{background:var(--accent);color:#FFFDF8}
+.ch-thumb{position:relative;flex:none}
+.ch-thumb img{width:100%;height:196px;object-fit:cover;object-position:center 42%;display:block}
+.ch-thumb::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(20,43,32,.38))}
+.ch-badge{position:absolute;z-index:1;left:16px;top:16px;display:inline-flex;align-items:center;gap:7px;
+  border-radius:999px;padding:6px 14px;background:var(--accent);color:#fff;font-size:12.5px;
+  font-weight:700;letter-spacing:1px;box-shadow:0 6px 16px rgba(30,91,65,.35)}
+.ch-badge b{font-family:Georgia,"Times New Roman",serif;font-size:15px}
+.ch-body{display:flex;flex-direction:column;flex:1;padding:20px 24px 22px}
+.ch-body h3{font-size:24px;line-height:1.35;letter-spacing:.5px;margin:0 0 6px}
+.ch-body h3 a:hover{color:var(--accent)}
+.ch-sub{font-size:14px;color:var(--muted);margin:0;line-height:1.75}
+.ch-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ch-chip{font-size:12px;border-radius:999px;padding:5px 12px;color:var(--accent-dark);
+  background:rgba(46,125,91,.09);border:1px solid rgba(46,125,91,.22)}
 .ch-lessons{list-style:none;margin:14px 0 0;padding:0;border-top:1px dashed var(--line)}
 .ch-lessons a{display:flex;align-items:center;gap:10px;padding:10px 8px;margin:0 -8px;
-  border-bottom:1px dashed var(--line);border-radius:12px;font-size:14px;
+  border-bottom:1px dashed var(--line);border-radius:12px;font-size:14px;min-height:44px;
   transition:background .15s,color .15s}
 .ch-lessons li:last-child a{border-bottom:0}
 .ch-lessons a:hover{background:var(--accent-soft);color:var(--accent-dark)}
@@ -122,9 +125,19 @@ h1.hero-title small{display:block;font-family:var(--sans);font-size:16px;font-we
 .ch-lessons .ar{margin-left:auto;color:var(--muted);font-size:17px;line-height:1;
   transition:transform .15s,color .15s}
 .ch-lessons a:hover .ar{color:var(--accent);transform:translateX(2px)}
+.ch-enter{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-enter{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;
+  padding:11px 22px;font-size:14.5px;font-weight:700;background:var(--accent);color:#fff;
+  transition:transform .18s,box-shadow .18s}
+.btn-enter .arr{transition:transform .18s}
+.ch-sum{display:inline-flex;align-items:center;gap:4px;min-height:44px;
+  border:1px solid var(--accent);color:var(--accent-dark);background:var(--accent-soft);
+  border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap;
+  transition:background .15s,color .15s,transform .15s}
+.ch-sum:hover{background:var(--accent);color:#FFFDF8}
 
 /* ============ 册次 ============ */
-.grade-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grade-grid{display:grid;grid-template-columns:1fr;gap:18px}
 .gcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;display:grid;grid-template-columns:120px 1fr;min-height:150px;
   box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -146,6 +159,25 @@ h1.hero-title small{display:block;font-family:var(--sans);font-size:16px;font-we
 .gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;
   font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
 .gfoot b{color:var(--accent)}
+/* 预留册次：与历史/科学 .card.soon 同款（虚线 + 字形 + 建设中） */
+.grid-reserve{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}
+.card-soon{display:flex;flex-direction:column;border:1px dashed #CBBFA5;border-radius:var(--radius);
+  background:rgba(255,253,248,.55);color:var(--muted);overflow:hidden}
+.card-soon .thumb-soon{height:120px;display:grid;place-items:center;position:relative;overflow:hidden;flex:none;
+  background:linear-gradient(135deg,rgba(46,125,91,.10),rgba(107,98,87,.14))}
+.card-soon .glyph2{font-family:var(--serif);font-size:64px;font-weight:700;color:rgba(107,98,87,.28);line-height:1}
+.card-soon .ch-badge{background:#8A7E6B;box-shadow:none}
+.card-soon .ch-body h3{font-size:20px}
+.card-soon .ch-chip{color:var(--muted);background:rgba(107,98,87,.08);border-color:rgba(107,98,87,.22)}
+.btn-soon{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;
+  padding:11px 22px;font-size:14.5px;font-weight:700;background:transparent;color:var(--muted);
+  border:1.5px dashed #B9AB93;cursor:default}
+.card-soon.live{border:1.5px solid var(--accent);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.card-soon.live:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(60,45,20,.16)}
+.card-soon.live .glyph2{color:rgba(46,125,91,.35)}
+.card-soon.live .ch-badge{background:var(--accent)}
+.card-soon.live .btn-soon{border:0;background:var(--accent);color:#fff;cursor:pointer}
+
 
 /* ============ 册页（五章目录） ============ */
 .home{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 0 8px}
@@ -232,6 +264,8 @@ iframe{width:100%;height:100%;border:0;display:block}
     transform:translateY(-2px);box-shadow:0 10px 22px rgba(60,45,20,.16)}
   .ch-card:hover,.gcard:hover,.lcard:hover,.uj a:hover{
     transform:translateY(-3px);box-shadow:0 16px 36px rgba(60,45,20,.14)}
+  .ch-card:hover .btn-enter{box-shadow:0 8px 20px rgba(30,91,65,.30)}
+  .ch-card:hover .btn-enter .arr{transform:translateX(3px)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -266,8 +300,12 @@ iframe{width:100%;height:100%;border:0;display:block}
   .btn-primary,.btn-ghost{min-height:48px;padding:12px 20px;font-size:15px}
   .stat-chip{min-height:36px;padding:7px 14px;font-size:13px}
   .ch-grid,.grade-grid,.grid,.uj{grid-template-columns:1fr}
-  .ch-card{padding:18px 18px 10px}
-  .ch-sum{min-height:44px;padding:10px 16px;font-size:13px}
+  .ch-thumb img{height:176px}
+  .ch-body{padding:18px 20px 20px}
+  .grid-reserve{grid-template-columns:1fr;gap:16px}
+  .btn-enter{flex:1;justify-content:center;min-height:48px}
+  .btn-soon{width:100%;min-height:48px}
+  .ch-sum{min-height:48px;padding:10px 16px;font-size:13px}
   .ch-lessons a{min-height:48px;padding:12px 8px;font-size:15px}
   .gcard{grid-template-columns:84px 1fr;min-height:0}
   .gbody{padding:14px}
@@ -346,7 +384,7 @@ iframe{width:100%;height:100%;border:0;display:block}
     <div class="section-head"><h2>五章 · 十五节</h2><p>点课时直接进入课件；每章另有一份章总结。</p></div>
     <div class="ch-grid" id="chCards"></div>
 
-    <div class="section-head" id="grades"><h2>选择册次</h2><p>七上已上线；七下、八上、八下的位置已经留好，暂不放入内容。</p></div>
+    <div class="section-head" id="grades"><h2>选择册次</h2><p>七上、七下已上线；八上、八下的位置已经留好，暂不放入内容。</p></div>
     <div class="grade-grid">
       <a class="gcard" href="#/qishang">
         <div class="cover"><span class="gi">七上</span><span class="tag">5 章 · 15 节</span></div>
@@ -364,33 +402,29 @@ iframe{width:100%;height:100%;border:0;display:block}
           <div class="gfoot"><span>5 份章总结 · 15 节课件</span><b>进入目录 →</b></div>
         </div>
       </a>
-      <a class="gcard ph" href="#/portal/grades">
-        <div class="cover">七下</div>
-        <div class="gbody">
-          <div class="gk">七年级下册 · 待建设</div>
-          <h3>我们邻近的地区和国家</h3>
-          <p>章与节的位置已经留出，内容暂空置。</p>
-          <div class="gfoot"><span>待编排</span><b>查看空位 →</b></div>
-        </div>
-      </a>
-      <a class="gcard ph" href="#/portal/grades">
-        <div class="cover">八上</div>
-        <div class="gbody">
-          <div class="gk">八年级上册 · 待建设</div>
-          <h3>中国的疆域与人口</h3>
-          <p>章与节的位置已经留出，内容暂空置。</p>
-          <div class="gfoot"><span>待编排</span><b>查看空位 →</b></div>
-        </div>
-      </a>
-      <a class="gcard ph" href="#/portal/grades">
-        <div class="cover">八下</div>
-        <div class="gbody">
-          <div class="gk">八年级下册 · 待建设</div>
-          <h3>中国的地理差异</h3>
-          <p>章与节的位置已经留出，内容暂空置。</p>
-          <div class="gfoot"><span>待编排</span><b>查看空位 →</b></div>
-        </div>
-      </a>
+    </div>
+    <div class="grid-reserve" aria-label="预留册次">
+      <a class="card-soon live" href="../geo7b/" aria-label="进入七年级下册地理课件">
+        <div class="thumb-soon"><span class="glyph2" aria-hidden="true">邻</span>
+          <span class="ch-badge">七年级下册 · 已上线</span></div>
+        <div class="ch-body"><h3>七下 · 我们邻近的地区和国家</h3>
+          <p class="ch-sub">亚洲、日本、东南亚、印度、俄罗斯与极地，真实地形沙盘与地图标注。</p>
+          <div class="ch-chips"><span class="ch-chip">5 章整章课件</span><span class="ch-chip">15 节单课时</span></div>
+          <div class="ch-enter"><span class="btn-soon">进入七下课件 →</span></div></div></a>
+      <a class="card-soon" href="#/portal/grades" aria-disabled="true">
+        <div class="thumb-soon"><span class="glyph2" aria-hidden="true">疆</span>
+          <span class="ch-badge">八年级上册</span></div>
+        <div class="ch-body"><h3>八上 · 中国的疆域与人口</h3>
+          <p class="ch-sub">章与节的位置已经留出，内容暂空置。</p>
+          <div class="ch-chips"><span class="ch-chip">预留位置</span><span class="ch-chip">建设中</span></div>
+          <div class="ch-enter"><span class="btn-soon">敬请期待</span></div></div></a>
+      <a class="card-soon" href="#/portal/grades" aria-disabled="true">
+        <div class="thumb-soon"><span class="glyph2" aria-hidden="true">异</span>
+          <span class="ch-badge">八年级下册</span></div>
+        <div class="ch-body"><h3>八下 · 中国的地理差异</h3>
+          <p class="ch-sub">章与节的位置已经留出，内容暂空置。</p>
+          <div class="ch-chips"><span class="ch-chip">预留位置</span><span class="ch-chip">建设中</span></div>
+          <div class="ch-enter"><span class="btn-soon">敬请期待</span></div></div></a>
     </div>
     <p class="foot">教材知识、示意图与数据依据人教版《地理》七年级上册整理，仅供教学交流与备课参考；如教材版本或学校要求不同，请以本校教材为准。</p>
   </section>
@@ -466,20 +500,28 @@ function setCrumb(chapter) {
   document.getElementById('crumb').innerHTML = h;
 }
 
-/* 首页章节卡（含课时链接与章总结） */
+/* 首页章节卡（历史同款封面卡：封面图 + badge + 课时行 + 进入课件/章总结） */
 (function () {
   var h = '';
   UNITS.forEach(function (u, ui) {
-    h += '<article class="ch-card"><div class="ch-head"><div class="ch-no">' + u.no + '</div>';
-    h += '<div><h3><a href="#/qishang/unit-' + (ui + 1) + '">' + u.title + '</a></h3>';
-    h += '<p class="ch-sub">' + u.sub + '</p></div>';
-    h += '<a class="ch-sum" href="#/chap/' + (ui + 1) + '">第' + CNUM[ui] + '章总结 →</a></div>';
+    var name = u.title.replace(/第[一二三四五]章\s*/, '');
+    h += '<article class="ch-card"><div class="ch-thumb">' +
+      '<img src="ch' + (ui + 1) + '.jpg" alt="第' + CNUM[ui] + '章 ' + name + '封面" loading="lazy">' +
+      '<span class="ch-badge"><b>' + u.no + '</b>第' + CNUM[ui] + '章</span></div>';
+    h += '<div class="ch-body"><h3><a href="#/qishang/unit-' + (ui + 1) + '">' + name + '</a></h3>';
+    h += '<p class="ch-sub">' + u.sub + '</p>';
+    h += '<div class="ch-chips"><span class="ch-chip">' + u.lessons.length + ' 节课时</span>' +
+      '<span class="ch-chip">6 页 / 课</span><span class="ch-chip">章总结</span></div>';
     h += '<ul class="ch-lessons">';
     u.lessons.forEach(function (l, li) {
       h += '<li><a href="#/lesson/' + l.id + '"><span class="lid">' + (ui + 1) + '.' + (li + 1) +
         '</span><span>' + l.t + '</span><span class="ar" aria-hidden="true">›</span></a></li>';
     });
-    h += '</ul></article>';
+    h += '</ul>';
+    h += '<div class="ch-enter"><a class="btn-enter" href="#/qishang/unit-' + (ui + 1) +
+      '">进入课件<span class="arr">→</span></a>' +
+      '<a class="ch-sum" href="#/chap/' + (ui + 1) + '">第' + CNUM[ui] + '章总结 →</a></div>';
+    h += '</div></article>';
   });
   document.getElementById('chCards').innerHTML = h;
 })();
