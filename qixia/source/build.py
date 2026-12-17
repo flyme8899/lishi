@@ -206,7 +206,7 @@ def main():
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             f.write(content)
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    for sub, expect in (("img", 36), ("maps", 13), ("models", 2)):
+    for sub, expect in (("img", 37), ("maps", 13), ("models", 2)):
         src_d = os.path.join(base_dir, "assets", sub)
         dst_d = os.path.join(out, "assets", sub)
         os.makedirs(dst_d)

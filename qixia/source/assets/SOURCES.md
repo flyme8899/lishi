@@ -46,3 +46,4 @@
 | m23-compass.jpg | 木罗盘（同 lesson14） | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Republic_of_China_Wood_Compass_(9974235483).jpg |
 | m23-qingming.jpg | 《清明上河图》局部（同 unit2） | 张择端 | Public domain | https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg |
 | m12-jiaozi-plate.jpg | 宋代纸币印版（中国印刷博物馆展品；“千斯仓”版，学界多断为南宋会子印版，非北宋交子原件） | Popolon | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Beijing.China_printing_museum.Plate_of_Paper_money.Northern_Song_Dynasty.jpg |
+| m21-aerial.jpg | 北京市中心航拍（约1958–1959，中轴线南→北：正阳门—天安门广场—紫禁城） | Unknown photographer | Public domain | https://commons.wikimedia.org/wiki/File:Aerial_View_of_Historic_Center,_Beijing.jpg |
