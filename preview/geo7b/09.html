@@ -217,10 +217,69 @@ figure .frame,.band .frame{border-radius:18px;background:#FFFDF8}
 .animstage{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
 padding:16px;display:flex;flex-direction:column;min-height:0}
 .animstage svg{width:100%;flex:1;min-height:0}
-.animctl{display:flex;align-items:center;gap:14px;padding-top:10px;font-size:13px;color:var(--dim)}
-.animctl button{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);
-background:#FFFDF8;cursor:pointer;font-size:14px;color:var(--accent)}
-.animside{display:flex;flex-direction:column;gap:16px;justify-content:center}
+/* ===== 动画共享控制外壳：播放/分步/重播/进度/读数（触控 ≥44px） ===== */
+.animstage{position:relative}
+.ac-readouts{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:44px;align-items:stretch}
+.ac-ro{display:inline-flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#FFFDF8,#F7EFE0);
+border:1px solid var(--line);border-radius:12px;padding:7px 14px;box-shadow:0 3px 10px rgba(60,45,20,.06)}
+.ac-ro em{font-style:normal;font-size:12.5px;color:var(--dim);letter-spacing:.5px}
+.ac-ro b{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1;color:var(--accent);
+font-variant-numeric:tabular-nums;min-width:2.2ch;text-align:right}
+.ac-ro small{font-size:12px;color:var(--accent2);font-weight:700}
+.animctl{display:flex;align-items:center;gap:8px;padding-top:8px}
+.ac-btn{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+background:#FFFDF8;cursor:pointer;display:grid;place-items:center;color:var(--accent);
+transition:border-color .18s,background .18s,transform .12s}
+.ac-btn svg{width:20px;height:20px;fill:currentColor;display:block}
+.ac-btn:hover{border-color:var(--accent);background:#F1F7F2}
+.ac-btn:active{transform:scale(.94)}
+.ac-btn:focus-visible,.ac-step:focus-visible,.ac-scrub:focus-visible{
+outline:3px solid rgba(46,125,91,.45);outline-offset:2px}
+.ac-play{background:var(--accent);border-color:var(--accent);color:#fff;width:52px}
+.ac-play:hover{background:#256B4D;color:#fff}
+.ac-play .ico-play{display:none}
+.animpage.is-paused .ac-play .ico-play{display:block}
+.animpage.is-paused .ac-play .ico-pause{display:none}
+.ac-scrub{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:var(--accent);cursor:pointer;
+background:transparent;-webkit-appearance:none;appearance:none}
+.ac-scrub::-webkit-slider-runnable-track{height:8px;border-radius:99px;
+background:linear-gradient(90deg,var(--accent) var(--fill,0%),#E7DCC6 var(--fill,0%))}
+.ac-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;
+border-radius:50%;background:#FFFDF8;border:3px solid var(--accent);
+box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-scrub::-moz-range-track{height:8px;border-radius:99px;background:#E7DCC6}
+.ac-scrub::-moz-range-progress{height:8px;border-radius:99px;background:var(--accent)}
+.ac-scrub::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFFDF8;
+border:3px solid var(--accent);box-shadow:0 2px 8px rgba(60,45,20,.25);cursor:grab}
+.ac-pos{flex:none;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.animcap{margin:6px 2px 0;font-size:12.8px;line-height:1.65;color:var(--dim)}
+/* 舞台部件联动高亮：当前步部件浮起发光，其余部件退淡（背景/标题不受影响） */
+.animstage [data-part]{transition:opacity .35s ease,filter .35s ease;cursor:pointer}
+.animstage.has-active [data-part]:not(.part-on):not(:has(.part-on)){opacity:.45}
+.animstage.has-active [data-part].part-on{opacity:1;
+filter:drop-shadow(0 0 5px rgba(46,125,91,.75)) drop-shadow(0 3px 7px rgba(60,45,20,.35))}
+.animstage [data-part]:focus{outline:none}
+.animstage [data-part]:focus-visible{opacity:1;
+filter:drop-shadow(0 0 6px rgba(169,121,63,.95))}
+/* 右侧分步讲解 */
+.animside{display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:0}
+.animsteps{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;
+box-shadow:var(--shadow)}
+.as-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.as-head b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
+.as-head span{font-size:12px;color:var(--dim)}
+.as-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-step{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 11px;text-align:left;
+border:1px solid var(--line);border-radius:12px;background:#FBF7EC;cursor:pointer;
+font-size:13.8px;line-height:1.35;color:#3E382E;transition:border-color .18s,background .18s,box-shadow .18s}
+.ac-step i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+font-style:normal;font-size:12px;font-weight:700;background:#E7DCC6;color:var(--dim);transition:.18s}
+.ac-step:hover{border-color:var(--accent)}
+.ac-step.on{border-color:var(--accent);background:#EAF3ED;box-shadow:0 0 0 3px rgba(46,125,91,.16);
+color:var(--ink);font-weight:700}
+.ac-step.on i{background:var(--accent);color:#fff}
+.as-desc{margin:11px 2px 0;font-size:14.6px;line-height:1.8;color:#3E382E;min-height:3.6em}
+.as-desc b{color:var(--accent)}
 .think,.remember{background:#FFFDF8;border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow)}
 .think b,.remember b{font-family:"Noto Serif SC",serif;color:var(--accent);font-size:17px;letter-spacing:2px}
 .remember b{color:var(--accent2)}
@@ -240,8 +299,9 @@ figure .frame{flex:0 1 auto;width:100%;aspect-ratio:3/2;max-height:100%}
 figure .frame img{width:100%;height:100%;object-fit:contain}
 figure.band{justify-content:flex-start}
 figure.band .frame{flex:1 1 auto;width:auto;aspect-ratio:auto}
-body.anim-paused .animstage *{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.animstage *{animation:none!important}}
+/* 减少动态：先冻结（JS 随即把时间轴停到终帧静态呈现，手动播放/分步仍可用） */
+@media (prefers-reduced-motion:reduce){.animstage *{animation-play-state:paused!important}
+.ac-btn,.ac-step,.animstage [data-part]{transition:none!important}}
 /* 手机单列：舞台上讲解下，不缩放整页 */
 @media (max-width:768px){
  #app{position:static;display:block;overflow:visible}
@@ -253,7 +313,23 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  .cards,.cards.f4,.quiz{grid-template-columns:1fr}.hero h2{font-size:34px}
  .diagram,.spotpanel{height:auto}.dwrap{width:100%;height:auto;aspect-ratio:5/3}
  .flow{grid-template-columns:1fr}.uni-crumb{padding:0 14px;overflow-x:auto;white-space:nowrap}
+ .animctl{flex-wrap:wrap}.ac-scrub{flex:1 1 100%;order:5}.ac-pos{margin-left:auto}
+ .as-chips{grid-template-columns:1fr 1fr}.as-desc{min-height:0}
+ .animstage svg{height:auto}
 }
+
+/* ===== 2026-12-17 五类缺陷修复（全章扫查） =====
+   1 顶栏：品牌区不收缩，标题不再被「章首页」等页签盖住；页签区自行横滚。
+   2 图注：导入图图注移出图面、排在图下方，图内大字/署名与 HTML 图注不再叠压。 */
+header.nav .brand{flex:none;max-width:48%}
+header.nav .brand>div{min-width:0;overflow:hidden}
+header.nav .brand h1{overflow:hidden;text-overflow:ellipsis}
+.hero .right{display:flex;flex-direction:column;background:#FFFDF8}
+.hero .right img{flex:1 1 auto;min-height:0;width:100%;height:auto;object-fit:contain}
+.hero .right .cap{position:static;flex:none;padding:10px 16px 12px;color:var(--dim);
+font-size:13.5px;line-height:1.65;background:#FFFDF8;border-top:1px solid var(--line)}
+figure figcaption{margin-top:10px}
+@media (max-width:768px){header.nav .brand{max-width:100%}}
 </style>
 </head>
 <body>
@@ -276,7 +352,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
           <div class="nums"><div class="num"><b>4 个</b><span>地区与国家</span></div><div class="num"><b>1/2</b><span>西亚石油储量占世界比重</span></div><div class="num"><b>6 000 km</b><span>东非大裂谷长度</span></div></div>
           <div class="goal"><b>本章要点</b><ul><li>能说明西亚石油分布、出口路线与水资源的矛盾</li><li>能解释欧洲西部温带海洋性气候的成因及对农业的影响</li><li>能分析撒哈拉以南非洲的地形、气候与单一经济问题</li><li>能说明澳大利亚地形、生物与农牧矿业的对应关系</li></ul></div>
         </div>
-        <div class="right"><img src="assets/hero9.jpg" alt="撒哈拉以南非洲的传统村落：茅草屋就地取材，通风遮阳"><div class="cap">撒哈拉以南非洲的传统村落：茅草屋就地取材，通风遮阳</div></div>
+        <div class="right"><img src="assets/hero9.jpg" alt="非洲地形：北部撒哈拉沙漠、中部刚果盆地、东部东非高原"><div class="cap">非洲地形：北部撒哈拉沙漠、中部刚果盆地、东部东非高原</div></div>
       </div>
     </section><section class="page on"><div class="bar"><span class="mark"></span><h2>西亚（一）：五海三洲，世界的油箱</h2><span class="tag">石油宝库</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置</h3><p>亚、非、欧三洲交界，介于里海、黑海、地中海、红海、阿拉伯海之间，称“五海三洲之地”。</p></div><div class="card"><h3>石油分布</h3><p>波斯湾及其沿岸，储量约占世界一半，油质好、埋藏浅、开采成本低。</p></div><div class="card"><h3>出口路线</h3><p>经霍尔木兹海峡出海；或经红海—苏伊士运河往欧洲；或绕好望角往北美。</p></div><div class="card"><h3>经济影响</h3><p>石油出口带来巨额收入，也使产业结构高度单一，油价波动直接冲击财政。</p></div></div><div class="note"><b>“资源诅咒”：</b>油价高时财政宽裕，油价下跌立刻吃紧，因此多国推动旅游、金融、物流与新能源等多元化转型。</div><div class="qlist"><div class="q"><button>为什么霍尔木兹海峡被称为“世界油阀”？</button><div class="a">波斯湾石油出口几乎全部经此海峡，最窄处仅约 50 km，一旦受阻全球油价立刻波动。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>出口方向</th><th>主要路线</th><th>关键通道</th></tr><tr><td>东亚</td><td>波斯湾→印度洋→马六甲海峡</td><td>霍尔木兹海峡</td></tr><tr><td>欧洲</td><td>波斯湾→红海→苏伊士运河</td><td>苏伊士运河</td></tr><tr><td>北美</td><td>波斯湾→好望角→大西洋</td><td>好望角</td></tr></table><div class="mnemonic" style="margin-top:0">一条海峡，牵动全球油价。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>西亚（二）：比石油更贵的是水</h2><span class="tag">热带沙漠气候</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>气候</h3><p>热带沙漠气候广布，常年受副热带高气压带控制，盛行下沉气流，降水稀少、蒸发强烈。</p></div><div class="card"><h3>河流</h3><p>幼发拉底河与底格里斯河形成两河平原，是主要水源与农业区；约旦河跨境争水突出。</p></div><div class="card"><h3>农业</h3><p>以畜牧业（游牧）与绿洲灌溉农业为主，以色列滴灌技术世界领先。</p></div><div class="card"><h3>应对与冲突</h3><p>海水淡化、滴灌节水、开采地下水；上游建坝与跨境分水常引发国家间矛盾。</p></div></div><div class="note"><b>因果链：</b>降水少 → 河流少、水量小 → 农业依赖灌溉 → 水权成为地缘政治焦点。</div><div class="qlist"><div class="q"><button>西亚为什么“富油缺水”？</button><div class="a">石油富集于波斯湾沉积盆地；而常年受副高控制、地形以高原为主，降水稀少、河流发育差。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>要素</th><th>特征</th><th>影响</th></tr><tr><td>位置</td><td>五海三洲之地</td><td>交通与战略地位重要</td></tr><tr><td>石油</td><td>波斯湾沿岸富集</td><td>出口收入高、结构单一</td></tr><tr><td>水</td><td>极度短缺</td><td>海水淡化、滴灌节水</td></tr><tr><td>宗教</td><td>三教发源地</td><td>文化景观独特、矛盾复杂</td></tr></table><div class="mnemonic" style="margin-top:0">一句话：<b>油多、水少、位置险</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>欧洲西部（一）：西风与暖流打造的温和西海岸</h2><span class="tag">发达国家集中</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>位置与范围</h3><p>欧洲西半部，濒临大西洋、北海与地中海；国家密集、面积小，多为发达国家。</p></div><div class="card"><h3>地形</h3><p>以平原为主（西欧平原、波德平原），南部阿尔卑斯山、北部斯堪的纳维亚山。</p></div><div class="card"><h3>温带海洋性气候</h3><p>全年温和湿润、降水均匀，冬无严寒、夏无酷暑；成因是西风 + 北大西洋暖流 + 海洋调节。</p></div><div class="card"><h3>其他气候</h3><p>南部地中海气候（夏干冬雨），内陆为温带大陆性气候。</p></div></div><div class="note"><b>比较：</b>同纬度的我国东北冬季寒冷干燥，欧洲西部却温和湿润——差别就在西风与暖流。</div><div class="qlist"><div class="q"><button>为什么欧洲西部冬季比同纬度亚洲东部温暖？</button><div class="a">北大西洋暖流增温增湿，盛行西风把海洋暖湿气流带入内陆，海洋调节作用强。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>国家</th><th>首都</th><th>主要特色</th></tr><tr><td>英国</td><td>伦敦</td><td>岛国，金融与旅游</td></tr><tr><td>法国</td><td>巴黎</td><td>工农业发达，核电比重大</td></tr><tr><td>德国</td><td>柏林</td><td>制造业强国，鲁尔区</td></tr><tr><td>意大利</td><td>罗马</td><td>地中海农业与旅游业</td></tr></table><div class="mnemonic" style="margin-top:0">共同点：<b>面积小、人口密、发达国家集中、欧盟一体化程度高</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>欧洲西部（二）：乳畜业、旅游业与欧盟</h2><span class="tag">区域一体化</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>乳畜业</h3><p>气候湿润、牧草优质、城市密集，牛奶与乳制品大量出口；谷物因光照热量不足需进口。</p></div><div class="card"><h3>地中海园艺业</h3><p>南部夏季炎热干燥、光照强，盛产柑橘、葡萄、油橄榄。</p></div><div class="card"><h3>旅游业</h3><p>阿尔卑斯山、地中海海滨、古堡博物馆与美食；交通便捷、服务完善，旅游收入占比高。</p></div><div class="card"><h3>欧盟</h3><p>统一市场、统一货币（欧元）、人员自由流动；问题是老龄化、能源依赖与债务压力。</p></div></div><div class="note"><b>因果链：</b>西风 + 暖流 → 温和湿润、光照少 → 牧草好、谷物差 → 乳畜业发达 → 需进口饲料与粮食。</div><div class="qlist"><div class="q"><button>为什么欧洲西部奶牛特别多？</button><div class="a">气候适宜多汁牧草，城市密集、市场需求大，乳制品加工与冷链体系完善。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>气候类型</th><th>分布</th><th>农业类型</th></tr><tr><td>温带海洋性气候</td><td>西部沿海</td><td>乳畜业、园艺</td></tr><tr><td>地中海气候</td><td>南部沿海</td><td>柑橘、葡萄、油橄榄</td></tr><tr><td>温带大陆性气候</td><td>内陆</td><td>谷物、甜菜</td></tr></table><div class="mnemonic" style="margin-top:0">规律：<b>气候决定农业类型</b>。</div></div></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>撒哈拉以南非洲（一）：高原、裂谷与热带草原</h2><span class="tag">高原大陆</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>地形</h3><p>以高原为主，海拔多在 1 000 m 以上；东非高原、南非高原连片，称“高原大陆”。</p></div><div class="card"><h3>东非大裂谷</h3><p>非洲板块内部张裂拉伸，两侧断块抬升、中间陷落，全长约 6 000 km，多火山、温泉与串珠状湖泊。</p></div><div class="card"><h3>气候</h3><p>以赤道为中心南北对称：热带雨林（刚果盆地）、热带草原（面积最大）、热带沙漠（纳米布、卡拉哈里）。</p></div><div class="card"><h3>河流与生物</h3><p>刚果河水力资源丰富，尼罗河上游白尼罗河发源于东非高原；角马、斑马随雨季迁徙。</p></div></div><div class="note"><b>板块视角：</b>裂谷是板块张裂的“现场”，若持续拉伸，未来可能形成新的海洋——红海就是正在扩张的例子。</div><div class="qlist"><div class="q"><button>乞力马扎罗山在赤道附近，为什么山顶终年积雪？</button><div class="a">海拔 5 895 m，气温随海拔升高而降低（约每升高 100 m 降 0.6 ℃），山顶常年低于 0 ℃。</div></div></div></div><figure><div class="frame"><img src="assets/map_africa_climate.png" alt="非洲气候类型分布：以赤道为中心南北对称，热带草原面积最大。"></div><figcaption>非洲气候类型分布：以赤道为中心南北对称，热带草原面积最大。</figcaption></figure></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>气候带示意：为什么非洲气候南北对称</h2><span class="tag">示意图 · 点编号互动</span></div><div class="hotwrap"><div class="diagram"><div class="dwrap"><svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="540" fill="#E6F0F4"/>
 <defs>
@@ -353,7 +429,7 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   <text x="0" y="218" font-size="13.5" fill="#8E3220" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">人口与农业随之“半环”</text>
   <text x="0" y="238" font-size="13.5" fill="#8E3220" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif">状”分布在东南沿海</text>
 </g>
-</svg><button class="spot on" style="left:62.0%;top:35.0%" data-i="0" aria-label="东北部热带雨林">1</button><button class="spot" style="left:69.0%;top:55.6%" data-i="1" aria-label="东部沿海湿润区">2</button><button class="spot" style="left:52.2%;top:46.3%" data-i="2" aria-label="中部干旱区">3</button><button class="spot" style="left:34.0%;top:67.8%" data-i="3" aria-label="西南、东南地中海气候">4</button><button class="spot" style="left:44.4%;top:35.2%" data-i="4" aria-label="半环规律">5</button></div></div><aside class="spotpanel"><div class="sptip">点击图中编号，或从下面挑一条看</div><ul class="splist"><li><i>1</i>东北部热带雨林</li><li><i>2</i>东部沿海湿润区</li><li><i>3</i>中部干旱区</li><li><i>4</i>西南、东南地中海气候</li><li><i>5</i>半环规律</li></ul><div class="spt show" data-i="0"><h4>东北部热带雨林</h4><p>东澳大利亚暖流增温增湿，东南信风迎风坡降水丰沛，全年高温多雨。</p></div><div class="spt" data-i="1"><h4>东部沿海湿润区</h4><p>大分水岭抬升东南信风，迎风坡多雨，是人口、城市与农业最集中的地带。</p></div><div class="spt" data-i="2"><h4>中部干旱区</h4><p>越过山脉后气流下沉，加上副热带高压控制，形成广阔沙漠与半沙漠。</p></div><div class="spt" data-i="3"><h4>西南、东南地中海气候</h4><p>30°—40° 大陆西岸与东南角：夏季受副高控制干燥，冬季西风带来降水。</p></div><div class="spt" data-i="4"><h4>半环规律</h4><p>北、东、南三面降水多、向内陆递减，等降水量线呈半环状，人口与农业也随之呈半环分布。</p></div></aside></div><div class="note" style="margin-top:14px"><b>一句话：</b>三面环海 + 大分水岭 + 副热带高压 → 降水半环状 → 人口与农业挤在东南沿海。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>澳大利亚（二）：骑在羊背上、坐在矿车上</h2><span class="tag">农牧与矿产</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>养羊业</h3><p>草原广阔、地下水丰富、缺少大型食肉动物，羊毛产量与出口量居世界前列。</p></div><div class="card"><h3>种植业</h3><p>东南部与西南部地中海气候区种小麦，与养羊形成“小麦—牧羊带”。</p></div><div class="card"><h3>采矿业</h3><p>铁、煤、铝土、金、锰储量丰富、品位高，大量出口到中国、日本、韩国。</p></div><div class="card"><h3>人口分布</h3><p>约 2 600 万人集中于东南沿海，气候温和、港口便利、开发历史早。</p></div></div><div class="note"><b>人地关系：</b>“地广人稀”不等于“处处宜居”，气候与水源把人口锁在沿海。</div><div class="qlist"><div class="q"><button>澳大利亚为什么被称为“坐在矿车上的国家”？</button><div class="a">矿产资源丰富、产量大、出口比例高，采矿业是经济支柱之一。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>产业</th><th>条件</th><th>地位</th></tr><tr><td>养羊业</td><td>草原广、地下水多、天敌少</td><td>羊毛出口世界前列</td></tr><tr><td>小麦种植</td><td>东南部与西南部地中海气候</td><td>重要出口农产品</td></tr><tr><td>采矿业</td><td>铁、煤、铝土丰富</td><td>矿产品出口大国</td></tr></table><div class="mnemonic" style="margin-top:0">两大标签：<b>骑在羊背上、坐在矿车上</b>。</div></div></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>非洲气候带：以赤道为轴南北对称</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-africa-climate"><style>.gb-africa-climate{margin:0}.gb-africa-climate svg{display:block;width:100%;height:auto;border-radius:12px}.gb-africa-climate text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@media (prefers-reduced-motion:reduce){.gb-africa-climate *{animation:none!important}}
+</svg><button class="spot on" style="left:62.0%;top:35.0%" data-i="0" aria-label="东北部热带雨林">1</button><button class="spot" style="left:69.0%;top:55.6%" data-i="1" aria-label="东部沿海湿润区">2</button><button class="spot" style="left:52.2%;top:46.3%" data-i="2" aria-label="中部干旱区">3</button><button class="spot" style="left:34.0%;top:67.8%" data-i="3" aria-label="西南、东南地中海气候">4</button><button class="spot" style="left:44.4%;top:35.2%" data-i="4" aria-label="半环规律">5</button></div></div><aside class="spotpanel"><div class="sptip">点击图中编号，或从下面挑一条看</div><ul class="splist"><li><i>1</i>东北部热带雨林</li><li><i>2</i>东部沿海湿润区</li><li><i>3</i>中部干旱区</li><li><i>4</i>西南、东南地中海气候</li><li><i>5</i>半环规律</li></ul><div class="spt show" data-i="0"><h4>东北部热带雨林</h4><p>东澳大利亚暖流增温增湿，东南信风迎风坡降水丰沛，全年高温多雨。</p></div><div class="spt" data-i="1"><h4>东部沿海湿润区</h4><p>大分水岭抬升东南信风，迎风坡多雨，是人口、城市与农业最集中的地带。</p></div><div class="spt" data-i="2"><h4>中部干旱区</h4><p>越过山脉后气流下沉，加上副热带高压控制，形成广阔沙漠与半沙漠。</p></div><div class="spt" data-i="3"><h4>西南、东南地中海气候</h4><p>30°—40° 大陆西岸与东南角：夏季受副高控制干燥，冬季西风带来降水。</p></div><div class="spt" data-i="4"><h4>半环规律</h4><p>北、东、南三面降水多、向内陆递减，等降水量线呈半环状，人口与农业也随之呈半环分布。</p></div></aside></div><div class="note" style="margin-top:14px"><b>一句话：</b>三面环海 + 大分水岭 + 副热带高压 → 降水半环状 → 人口与农业挤在东南沿海。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>澳大利亚（二）：骑在羊背上、坐在矿车上</h2><span class="tag">农牧与矿产</span></div><div class="grid2"><div class="stack"><div class="cards"><div class="card"><h3>养羊业</h3><p>草原广阔、地下水丰富、缺少大型食肉动物，羊毛产量与出口量居世界前列。</p></div><div class="card"><h3>种植业</h3><p>东南部与西南部地中海气候区种小麦，与养羊形成“小麦—牧羊带”。</p></div><div class="card"><h3>采矿业</h3><p>铁、煤、铝土、金、锰储量丰富、品位高，大量出口到中国、日本、韩国。</p></div><div class="card"><h3>人口分布</h3><p>约 2 600 万人集中于东南沿海，气候温和、港口便利、开发历史早。</p></div></div><div class="note"><b>人地关系：</b>“地广人稀”不等于“处处宜居”，气候与水源把人口锁在沿海。</div><div class="qlist"><div class="q"><button>澳大利亚为什么被称为“坐在矿车上的国家”？</button><div class="a">矿产资源丰富、产量大、出口比例高，采矿业是经济支柱之一。</div></div></div></div><div class="stack"><table class="cmp"><tr><th>产业</th><th>条件</th><th>地位</th></tr><tr><td>养羊业</td><td>草原广、地下水多、天敌少</td><td>羊毛出口世界前列</td></tr><tr><td>小麦种植</td><td>东南部与西南部地中海气候</td><td>重要出口农产品</td></tr><tr><td>采矿业</td><td>铁、煤、铝土丰富</td><td>矿产品出口大国</td></tr></table><div class="mnemonic" style="margin-top:0">两大标签：<b>骑在羊背上、坐在矿车上</b>。</div></div></div></section><section class="page animpage" data-anim="africa_climate"><div class="bar"><span class="mark"></span><h2>非洲气候带：以赤道为轴南北对称</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-africa-climate"><style>.gb-africa-climate{margin:0}.gb-africa-climate svg{display:block;width:100%;height:auto;border-radius:12px}.gb-africa-climate text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}.gb-africa-climate .gb-dust{animation:gb-dust 3.4s ease-out infinite}@keyframes gb-dust{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px);opacity:0}}@media (prefers-reduced-motion:reduce){.gb-africa-climate *{animation-play-state:paused!important}}
 .gb-africa-climate .gb-ac-pair{animation:gb-ac-glow 6s ease-in-out infinite}
 .gb-africa-climate .gb-ac-p0{animation-delay:0s}.gb-africa-climate .gb-ac-p1{animation-delay:1.5s}
 .gb-africa-climate .gb-ac-p2{animation-delay:3s}.gb-africa-climate .gb-ac-p3{animation-delay:4.5s}
@@ -376,15 +452,15 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <text x="400" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">非洲气候带：以赤道为轴，南北对称</text>
 <!-- 气候带（裁剪在大陆轮廓内）；同色南北带同相位发光 -->
 <g clip-path="url(#gb-ac-clip)">
- <rect class="gb-ac-pair gb-ac-p3" x="200" y="58" width="420" height="40" fill="#A8C686"/>
- <rect class="gb-ac-pair gb-ac-p2" x="200" y="98" width="420" height="77" fill="#E9B872"/>
- <rect class="gb-ac-pair gb-ac-p1" x="200" y="175" width="420" height="50" fill="#E9D27A"/>
- <rect class="gb-ac-pair gb-ac-p0" x="200" y="225" width="420" height="60" fill="#2E8B5E"/>
- <rect class="gb-ac-pair gb-ac-p1" x="200" y="285" width="420" height="50" fill="#E9D27A"/>
- <rect class="gb-ac-pair gb-ac-p1" x="200" y="335" width="420" height="125" fill="#E9D27A"/>
- <rect class="gb-ac-pair gb-ac-p2" x="315" y="335" width="165" height="62" fill="#E9B872"/>
- <rect class="gb-ac-pair gb-ac-p3" x="395" y="412" width="105" height="52" fill="#A8C686"/>
- <ellipse cx="518" cy="262" rx="34" ry="72" fill="#9B7EBD" opacity=".82"/>
+ <rect data-part="mediterranean" class="gb-ac-pair gb-ac-p3" x="200" y="58" width="420" height="40" fill="#A8C686"/>
+ <rect data-part="desert" class="gb-ac-pair gb-ac-p2" x="200" y="98" width="420" height="77" fill="#E9B872"/>
+ <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="175" width="420" height="50" fill="#E9D27A"/>
+ <rect data-part="rainforest" class="gb-ac-pair gb-ac-p0" x="200" y="225" width="420" height="60" fill="#2E8B5E"/>
+ <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="285" width="420" height="50" fill="#E9D27A"/>
+ <rect data-part="savanna" class="gb-ac-pair gb-ac-p1" x="200" y="335" width="420" height="125" fill="#E9D27A"/>
+ <rect data-part="desert" class="gb-ac-pair gb-ac-p2" x="315" y="335" width="165" height="62" fill="#E9B872"/>
+ <rect data-part="mediterranean" class="gb-ac-pair gb-ac-p3" x="395" y="412" width="105" height="52" fill="#A8C686"/>
+ <ellipse data-part="highland" cx="518" cy="262" rx="34" ry="72" fill="#9B7EBD" opacity=".82"/>
 </g>
 <path d="M270,90 C320,70 430,66 500,90 C545,105 575,140 590,180 L560,205 C545,230 540,260 535,300 C528,360 505,420 465,455 C445,440 430,400 415,355 C400,315 375,292 340,278 C315,268 300,250 285,235 C250,215 225,190 222,155 C224,120 240,100 270,90 Z" fill="none" stroke="#8A7A5C" stroke-width="2.2"/>
 <ellipse cx="582" cy="368" rx="20" ry="46" transform="rotate(18 582 368)"
@@ -405,7 +481,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  <line x1="420" y1="112" x2="413" y2="119"/><line x1="387" y1="145" x2="380" y2="152"/>
 </g>
 <circle cx="400" cy="132" r="15" fill="#F6C453" stroke="#E08A2E" stroke-width="2"/>
-<text x="400" y="190" text-anchor="middle" font-size="15" font-weight="600" fill="#7A4A16">撒哈拉沙漠</text>
+<text data-part="desert" x="400" y="190" text-anchor="middle" font-size="15" font-weight="600" fill="#7A4A16">撒哈拉沙漠</text>
+<g fill="#E8A13A"><circle class="gb-dust" cx="330" cy="168" r="4"/><circle class="gb-dust" cx="452" cy="160" r="3.4" style="animation-delay:1.1s"/><circle class="gb-dust" cx="392" cy="176" r="3" style="animation-delay:2s"/></g>
 <!-- 赤道雨林降雨 -->
 <g stroke="#2F6FB2" stroke-width="2.6" stroke-linecap="round">
  <line class="gb-ac-rain" x1="330" y1="238" x2="326" y2="250"/>
@@ -413,25 +490,25 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  <line class="gb-ac-rain" style="animation-delay:.8s" x1="400" y1="238" x2="396" y2="250"/>
  <line class="gb-ac-rain" style="animation-delay:1.2s" x1="435" y1="238" x2="431" y2="250"/>
 </g>
-<text x="385" y="274" text-anchor="middle" font-size="14.5" font-weight="600" fill="#FFFFFF">刚果盆地</text>
-<text x="518" y="258" text-anchor="middle" font-size="12.5" fill="#FFFFFF">高原</text>
-<text x="518" y="275" text-anchor="middle" font-size="12.5" fill="#FFFFFF">山地</text>
-<text x="400" y="382" text-anchor="middle" font-size="13.5" fill="#7A4A16">纳米布·卡拉哈里</text>
+<text data-part="rainforest" x="385" y="274" text-anchor="middle" font-size="14.5" font-weight="600" fill="#FFFFFF">刚果盆地</text>
+<text data-part="highland" x="518" y="258" text-anchor="middle" font-size="12.5" fill="#FFFFFF">高原</text>
+<text data-part="highland" x="518" y="275" text-anchor="middle" font-size="12.5" fill="#FFFFFF">山地</text>
+<text data-part="desert" x="400" y="382" text-anchor="middle" font-size="13.5" fill="#7A4A16">纳米布·卡拉哈里</text>
 <text x="150" y="300" font-size="14" fill="#2F5D7C">大西洋</text>
 <text x="628" y="300" font-size="14" fill="#2F5D7C">印度洋</text>
 <!-- 图例 -->
 <g transform="translate(632,64)">
  <rect x="-12" y="-26" width="168" height="196" rx="10" fill="#FFFFFF" opacity=".92" stroke="#C9D4DC"/>
  <text x="0" y="-4" font-size="14.5" font-weight="700" fill="#23405A">气候类型</text>
- <rect x="0" y="8" width="18" height="13" fill="#2E8B5E"/><text x="26" y="19" font-size="13.5" fill="#3A3A3A">热带雨林气候</text>
- <rect x="0" y="34" width="18" height="13" fill="#E9D27A"/><text x="26" y="45" font-size="13.5" fill="#3A3A3A">热带草原气候</text>
- <rect x="0" y="60" width="18" height="13" fill="#E9B872"/><text x="26" y="71" font-size="13.5" fill="#3A3A3A">热带沙漠气候</text>
- <rect x="0" y="86" width="18" height="13" fill="#A8C686"/><text x="26" y="97" font-size="13.5" fill="#3A3A3A">地中海气候</text>
- <rect x="0" y="112" width="18" height="13" fill="#9B7EBD"/><text x="26" y="123" font-size="13.5" fill="#3A3A3A">高原山地气候</text>
+ <rect data-part="rainforest" x="0" y="8" width="18" height="13" fill="#2E8B5E"/><text data-part="rainforest" x="26" y="19" font-size="13.5" fill="#3A3A3A">热带雨林气候</text>
+ <rect data-part="savanna" x="0" y="34" width="18" height="13" fill="#E9D27A"/><text data-part="savanna" x="26" y="45" font-size="13.5" fill="#3A3A3A">热带草原气候</text>
+ <rect data-part="desert" x="0" y="60" width="18" height="13" fill="#E9B872"/><text data-part="desert" x="26" y="71" font-size="13.5" fill="#3A3A3A">热带沙漠气候</text>
+ <rect data-part="mediterranean" x="0" y="86" width="18" height="13" fill="#A8C686"/><text data-part="mediterranean" x="26" y="97" font-size="13.5" fill="#3A3A3A">地中海气候</text>
+ <rect data-part="highland" x="0" y="112" width="18" height="13" fill="#9B7EBD"/><text data-part="highland" x="26" y="123" font-size="13.5" fill="#3A3A3A">高原山地气候</text>
  <text x="0" y="150" font-size="12.5" fill="#8A6329">南北同色带同时发光</text>
 </g>
 <text x="400" y="488" text-anchor="middle" font-size="13.5" fill="#5A5344">赤道横贯中部 → 气候带大致南北对称；南部陆地变窄，沙漠带面积较小</text>
-</svg></figure><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>赤道横贯非洲中部，气候带自赤道向南北依次为热带雨林、热带草原、热带沙漠和地中海气候，大致南北对称；东部高原为高原山地气候。动画中南北同色带同时发光，便于对照。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>为什么非洲南部的热带沙漠带比北部的撒哈拉面积小得多？</p></div><div class="remember"><b>记一记</b><p>赤道为轴南北对称：雨林居中，草原、沙漠、地中海依次向外排。</p></div></aside></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>东非大裂谷：板块张裂</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-rift"><style>.gb-rift{margin:0}.gb-rift svg{display:block;width:100%;height:auto;border-radius:12px}.gb-rift text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@media (prefers-reduced-motion:reduce){.gb-rift *{animation:none!important}}
+</svg></figure><div class="ac-readouts"><span class="ac-ro"><em>年降水量约</em><b>—</b><small>毫米</small></span><span class="ac-ro"><em>年均温约</em><b>—</b><small>℃</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">赤道横贯非洲中部，气候带自赤道向南北依次为热带雨林、热带草原、热带沙漠和地中海气候，大致南北对称；东部高原为高原山地气候。动画中南北同色带同时发光，便于对照。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="rainforest" data-i="0"><i>1</i><span>赤道雨林带</span></button><button type="button" class="ac-step" data-part="savanna" data-i="1"><i>2</i><span>南北草原带</span></button><button type="button" class="ac-step" data-part="desert" data-i="2"><i>3</i><span>沙漠带（撒哈拉）</span></button><button type="button" class="ac-step" data-part="mediterranean" data-i="3"><i>4</i><span>两端地中海气候</span></button><button type="button" class="ac-step" data-part="highland" data-i="4"><i>5</i><span>东部高原山地</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>为什么非洲南部的热带沙漠带比北部的撒哈拉面积小得多？</p></div><div class="remember"><b>记一记</b><p>赤道为轴南北对称：雨林居中，草原、沙漠、地中海依次向外排。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 6, "loop": "wrap", "steps": [{"part": "rainforest", "at": 0.0, "label": "赤道雨林带", "vals": [2000, 26], "desc": "赤道横贯中部，刚果盆地终年高温多雨，是热带雨林气候，年降水量 2 000 毫米以上。"}, {"part": "savanna", "at": 0.25, "label": "南北草原带", "vals": [1000, 26], "desc": "雨林南北两侧是热带草原气候，干湿季分明——南北同色带同时发光，正是对称的证据。"}, {"part": "desert", "at": 0.5, "label": "沙漠带（撒哈拉）", "vals": [100, 30], "desc": "回归线附近受副热带高压控制，北部形成世界最大的撒哈拉沙漠；南部陆地变窄，沙漠面积较小。"}, {"part": "mediterranean", "at": 0.75, "label": "两端地中海气候", "vals": [600, 18], "desc": "大陆南北两端纬度较高，为地中海气候，夏季炎热干燥、冬季温和多雨。"}, {"part": "highland", "at": 0.92, "label": "东部高原山地", "vals": [1200, 15], "desc": "东部高原海拔高、气温低，形成高原山地气候，是对称格局中的例外——地形打破了纬度规律。"}], "readouts": [["年降水量约", "毫米", 0], ["年均温约", "℃", 0]]}</script></section><section class="page animpage" data-anim="rift"><div class="bar"><span class="mark"></span><h2>东非大裂谷：板块张裂</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-rift"><style>.gb-rift{margin:0}.gb-rift svg{display:block;width:100%;height:auto;border-radius:12px}.gb-rift text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}.gb-rift .gb-dust{animation:gb-dust 3.4s ease-out infinite}@keyframes gb-dust{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px);opacity:0}}@media (prefers-reduced-motion:reduce){.gb-rift *{animation-play-state:paused!important}}
 .gb-rift .gb-rf-left{animation:gb-rf-out-l 5s ease-in-out infinite alternate}
 .gb-rift .gb-rf-right{animation:gb-rf-out-r 5s ease-in-out infinite alternate}
 @keyframes gb-rf-out-l{from{transform:translateX(6px)}to{transform:translateX(-12px)}}
@@ -469,42 +546,43 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <rect width="800" height="500" fill="url(#gb-rf-sky)"/>
 <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#5A3421">东非大裂谷：板块张裂，谷底下降</text>
 <!-- 岩浆房与通道（在地块之后绘制，谷底露出） -->
-<ellipse class="gb-rf-glow" cx="400" cy="432" rx="118" ry="46" fill="url(#gb-rf-magma)"/>
-<polygon points="384,330 416,330 434,420 366,420" fill="url(#gb-rf-magma)"/>
+<ellipse data-part="magma" class="gb-rf-glow" cx="400" cy="432" rx="118" ry="46" fill="url(#gb-rf-magma)"/>
+<polygon data-part="magma" points="384,330 416,330 434,420 366,420" fill="url(#gb-rf-magma)"/>
 <g fill="#FFE8A3">
  <circle class="gb-rf-bubble" cx="392" cy="372" r="5"/>
  <circle class="gb-rf-bubble" style="animation-delay:1s" cx="406" cy="380" r="4"/>
  <circle class="gb-rf-bubble" style="animation-delay:2s" cx="399" cy="364" r="3.4"/>
 </g>
 <!-- 左地块：努比亚板块（顶面 + 正面，伪3D） -->
-<g class="gb-rf-left">
+<g class="gb-rf-left" data-part="plates">
  <polygon points="56,214 302,214 352,152 106,152" fill="url(#gb-rf-top)" stroke="#7A8A4E" stroke-width="1.6"/>
  <rect x="56" y="214" width="246" height="218" fill="url(#gb-rf-rock)"/>
  <g stroke="#5E3F2C" stroke-width="2" opacity=".55">
   <line x1="56" y1="262" x2="302" y2="262"/><line x1="56" y1="314" x2="302" y2="314"/>
   <line x1="56" y1="368" x2="302" y2="368"/>
  </g>
- <polygon points="302,214 346,322 346,432 302,432" fill="#7C563E"/>
+ <polygon data-part="fault" points="302,214 346,322 346,432 302,432" fill="#7C563E"/>
  <g fill="#5E7A3A"><path d="M120,196 l7,-18 l7,18 z"/><path d="M196,182 l7,-18 l7,18 z"/>
  <path d="M262,196 l7,-18 l7,18 z"/></g>
  <text x="180" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#3F5226">努比亚板块</text>
 </g>
 <!-- 右地块：索马里板块 + 乞力马扎罗山 -->
-<g class="gb-rf-right">
+<g class="gb-rf-right" data-part="plates">
  <polygon points="498,214 744,214 694,152 448,152" fill="url(#gb-rf-top)" stroke="#7A8A4E" stroke-width="1.6"/>
  <rect x="498" y="214" width="246" height="218" fill="url(#gb-rf-rock)"/>
  <g stroke="#5E3F2C" stroke-width="2" opacity=".55">
   <line x1="498" y1="262" x2="744" y2="262"/><line x1="498" y1="314" x2="744" y2="314"/>
   <line x1="498" y1="368" x2="744" y2="368"/>
  </g>
- <polygon points="498,214 454,322 454,432 498,432" fill="#7C563E"/>
- <polygon points="566,156 626,72 686,156" fill="#8A7A68" stroke="#6E5F4E" stroke-width="1.6"/>
+ <polygon data-part="fault" points="498,214 454,322 454,432 498,432" fill="#7C563E"/>
+ <polygon data-part="volcano" points="566,156 626,72 686,156" fill="#8A7A68" stroke="#6E5F4E" stroke-width="1.6"/>
  <polygon points="606,100 626,72 646,100 636,108 626,100 616,108" fill="#FFFFFF"/>
- <text x="626" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#5A4632">乞力马扎罗山</text>
+ <text data-part="volcano" x="626" y="60" text-anchor="middle" font-size="13" font-weight="600" fill="#5A4632">乞力马扎罗山</text>
  <text x="620" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#3F5226">索马里板块</text>
 </g>
+<g fill="#D9B380"><circle class="gb-dust" cx="368" cy="300" r="3.6"/><circle class="gb-dust" cx="428" cy="292" r="3" style="animation-delay:1.2s"/><circle class="gb-dust" cx="400" cy="278" r="2.6" style="animation-delay:2.1s"/></g>
 <!-- 谷底与湖泊 -->
-<g class="gb-rf-sink">
+<g class="gb-rf-sink" data-part="lake">
  <polygon points="346,322 454,322 470,348 330,348" fill="#5E4A38"/>
  <ellipse cx="400" cy="320" rx="56" ry="10" fill="#4E9BC4"/>
  <text x="400" y="306" text-anchor="middle" font-size="13.5" font-weight="600" fill="#2F5D7C">谷底湖泊（如坦噶尼喀湖）</text>
@@ -518,18 +596,18 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
 <!-- 标注 -->
 <g font-size="13.5" fill="#4A3423">
  <line x1="322" y1="262" x2="238" y2="238" stroke="#4A3423" stroke-width="1.4"/>
- <text x="150" y="232" font-weight="600" fill="#FFF3E0">断层陡崖</text>
+ <text data-part="fault" x="150" y="232" font-weight="600" fill="#FFF3E0">断层陡崖</text>
  <line x1="472" y1="268" x2="560" y2="242" stroke="#4A3423" stroke-width="1.4"/>
- <text x="566" y="238" font-weight="600" fill="#FFF3E0">断层陡崖</text>
- <text x="400" y="404" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">岩浆上涌 · 火山活动</text>
+ <text data-part="fault" x="566" y="238" font-weight="600" fill="#FFF3E0">断层陡崖</text>
+ <text data-part="magma" x="400" y="404" text-anchor="middle" font-size="14.5" font-weight="700" fill="#FFFFFF">岩浆上涌 · 火山活动</text>
 </g>
 <text x="400" y="478" text-anchor="middle" font-size="13.5" fill="#6B4A30">示意未按比例：真实张裂每年仅数毫米，裂谷形成需数百万年以上</text>
-</svg></figure><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>东非大裂谷是努比亚板块与索马里板块张裂拉伸形成的断裂带：两侧地块分离、谷底下降成湖，岩浆沿裂缝上涌，形成火山活动。真实张裂每年仅数毫米，动画为夸张示意。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>裂谷继续张裂下去，未来东非的地理面貌可能发生什么变化？</p></div><div class="remember"><b>记一记</b><p>张裂拉伸 → 谷底下降、岩浆上涌，裂谷、湖泊、火山相伴生。</p></div></aside></div></section><section class="page animpage"><div class="bar"><span class="mark"></span><h2>西亚石油三条海上运输路线</h2><span class="tag">动画演示 · 左舞台右讲解</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-oil-routes"><style>.gb-oil-routes{margin:0}.gb-oil-routes svg{display:block;width:100%;height:auto;border-radius:12px}.gb-oil-routes text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}@media (prefers-reduced-motion:reduce){.gb-oil-routes *{animation:none!important}}
+</svg></figure><div class="ac-readouts"><span class="ac-ro"><em>裂谷宽度约</em><b>—</b><small>千米</small></span><span class="ac-ro"><em>谷底海拔（示意）</em><b>—</b><small>米</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">东非大裂谷是努比亚板块与索马里板块张裂拉伸形成的断裂带：两侧地块分离、谷底下降成湖，岩浆沿裂缝上涌，形成火山活动。真实张裂每年仅数毫米，动画为夸张示意。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="plates" data-i="0"><i>1</i><span>两板块张裂拉伸</span></button><button type="button" class="ac-step" data-part="fault" data-i="1"><i>2</i><span>断层陡崖形成</span></button><button type="button" class="ac-step" data-part="lake" data-i="2"><i>3</i><span>谷底下降成湖</span></button><button type="button" class="ac-step" data-part="magma" data-i="3"><i>4</i><span>岩浆沿裂缝上涌</span></button><button type="button" class="ac-step" data-part="volcano" data-i="4"><i>5</i><span>乞力马扎罗山</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>裂谷继续张裂下去，未来东非的地理面貌可能发生什么变化？</p></div><div class="remember"><b>记一记</b><p>张裂拉伸 → 谷底下降、岩浆上涌，裂谷、湖泊、火山相伴生。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 5, "loop": "pingpong", "steps": [{"part": "plates", "at": 0.0, "label": "两板块张裂拉伸", "vals": [30, 1800], "desc": "努比亚板块与索马里板块相背运动、张裂拉伸——拖动进度，看两侧地块如何缓缓分离。"}, {"part": "fault", "at": 0.3, "label": "断层陡崖形成", "vals": [45, 1400], "desc": "岩层被拉断错动，两侧形成陡峭的断层崖，中间地块相对下降。"}, {"part": "lake", "at": 0.58, "label": "谷底下降成湖", "vals": [60, 1100], "desc": "谷底下降积水成湖，如坦噶尼喀湖——裂谷、陡崖、湖泊相伴出现。"}, {"part": "magma", "at": 0.8, "label": "岩浆沿裂缝上涌", "vals": [80, 900], "desc": "地壳变薄处岩浆上涌，火山活动频繁，裂谷带也是火山带。"}, {"part": "volcano", "at": 0.95, "label": "乞力马扎罗山", "vals": [90, 900], "desc": "裂谷旁的乞力马扎罗山是非洲最高峰，山顶终年积雪——真实张裂每年仅数毫米，需数百万年。"}], "readouts": [["裂谷宽度约", "千米", 0], ["谷底海拔（示意）", "米", 0]]}</script></section><section class="page animpage" data-anim="oil_routes"><div class="bar"><span class="mark"></span><h2>西亚石油三条海上运输路线</h2><span class="tag">动画演示 · 可播放 / 分步 / 拖动进度</span></div><div class="animgrid"><div class="animstage"><figure class="gb-anim gb-oil-routes"><style>.gb-oil-routes{margin:0}.gb-oil-routes svg{display:block;width:100%;height:auto;border-radius:12px}.gb-oil-routes text{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}.gb-oil-routes .gb-dust{animation:gb-dust 3.4s ease-out infinite}@keyframes gb-dust{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px);opacity:0}}@media (prefers-reduced-motion:reduce){.gb-oil-routes *{animation-play-state:paused!important}}
 .gb-oil-routes .gb-or-route{stroke-dasharray:14 11;animation:gb-or-flow 1.6s linear infinite}
 @keyframes gb-or-flow{to{stroke-dashoffset:-50}}
 .gb-oil-routes .gb-or-node{animation:gb-or-pulse 2.4s ease-in-out infinite alternate}
 @keyframes gb-or-pulse{from{opacity:.5}to{opacity:1}}
-.gb-oil-routes .gb-or-star{transform-origin:252px 214px;animation:gb-or-spin 14s linear infinite}
+.gb-oil-routes .gb-or-ship{opacity:0}@supports (offset-path:path("M0 0")){.gb-oil-routes .gb-or-ship{opacity:1;offset-rotate:auto;animation:gb-or-sail 8s linear infinite}.gb-oil-routes .gb-or-ship1{offset-path:path("M252,214 C292,244 318,262 344,278 C430,312 520,336 584,344 C648,330 700,262 728,182")}.gb-oil-routes .gb-or-ship2{offset-path:path("M252,214 C292,244 318,262 330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146 96,140 C74,128 62,104 58,78");animation-delay:-2.6s}.gb-oil-routes .gb-or-ship3{offset-path:path("M252,214 C292,244 318,262 338,286 C330,356 282,440 196,466 C118,486 58,424 56,336 C54,256 50,170 62,104");animation-delay:-5.2s}@keyframes gb-or-sail{from{offset-distance:0%}to{offset-distance:100%}}}.gb-oil-routes .gb-or-star{transform-origin:252px 214px;animation:gb-or-spin 14s linear infinite}
 @keyframes gb-or-spin{to{transform:rotate(360deg)}}
 </style><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="西亚石油三条海上运输路线示意图">
 <defs>
@@ -571,40 +649,40 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  <text x="26" y="300">大西洋</text><text x="118" y="168">地中海</text>
 </g>
 <!-- 三条路线：均先经霍尔木兹海峡进入阿拉伯海 -->
-<path class="gb-or-route" d="M252,214 C292,244 318,262 344,278 C430,312 520,336
+<path data-part="east" class="gb-or-route" d="M252,214 C292,244 318,262 344,278 C430,312 520,336
  584,344 C648,330 700,262 728,182" fill="none" stroke="#C0392B" stroke-width="5"
  stroke-linecap="round" marker-end="url(#gb-or-ah1)"/>
-<path class="gb-or-route" style="animation-delay:.35s" d="M252,214 C292,244 318,262
+<path data-part="suez" class="gb-or-route" style="animation-delay:.35s" d="M252,214 C292,244 318,262
  330,282 C292,300 248,292 222,262 C204,240 196,214 182,192 C162,162 128,146
  96,140 C74,128 62,104 58,78" fill="none" stroke="#2F6FB2" stroke-width="5"
  stroke-linecap="round" marker-end="url(#gb-or-ah2)"/>
-<path class="gb-or-route" style="animation-delay:.7s" d="M252,214 C292,244 318,262
+<path data-part="cape" class="gb-or-route" style="animation-delay:.7s" d="M252,214 C292,244 318,262
  338,286 C330,356 282,440 196,466 C118,486 58,424 56,336 C54,256 50,170 62,104"
  fill="none" stroke="#2E8B5E" stroke-width="5" stroke-linecap="round"
  marker-end="url(#gb-or-ah3)"/>
 <!-- 波斯湾油源 -->
-<g class="gb-or-star"><path d="M252,196 L257,209 L270,214 L257,219 L252,232
+<g class="gb-or-star" data-part="source"><path d="M252,196 L257,209 L270,214 L257,219 L252,232
  L247,219 L234,214 L247,209 Z" fill="#F6C453" stroke="#D98A1E" stroke-width="1.6"/></g>
-<text x="252" y="188" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A5A10">波斯湾沿岸</text>
-<text x="252" y="172" text-anchor="middle" font-size="12.5" fill="#8A5A10">“世界石油宝库”</text>
+<text data-part="source" x="252" y="188" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A5A10">波斯湾沿岸</text>
+<text data-part="source" x="252" y="172" text-anchor="middle" font-size="12.5" fill="#8A5A10">“世界石油宝库”</text>
 <!-- 关键节点 -->
 <g class="gb-or-node" fill="#FFFFFF" stroke-width="2.4">
- <circle cx="308" cy="250" r="5" stroke="#8A5A10"/>
- <circle cx="584" cy="344" r="5" stroke="#C0392B"/>
- <circle cx="182" cy="192" r="5" stroke="#2F6FB2"/>
- <circle cx="96" cy="140" r="5" stroke="#2F6FB2"/>
- <circle cx="196" cy="466" r="5" stroke="#2E8B5E"/>
+ <circle data-part="hormuz" cx="308" cy="250" r="5" stroke="#8A5A10"/>
+ <circle data-part="east" cx="584" cy="344" r="5" stroke="#C0392B"/>
+ <circle data-part="suez" cx="182" cy="192" r="5" stroke="#2F6FB2"/>
+ <circle data-part="suez" cx="96" cy="140" r="5" stroke="#2F6FB2"/>
+ <circle data-part="cape" cx="196" cy="466" r="5" stroke="#2E8B5E"/>
 </g>
 <g font-size="13" fill="#3A3A3A">
- <text x="318" y="244">霍尔木兹海峡</text>
- <text x="548" y="372">马六甲海峡</text>
- <text x="192" y="186">苏伊士运河</text>
- <text x="104" y="132">直布罗陀海峡</text>
- <text x="206" y="462">好望角</text>
+ <text data-part="hormuz" x="318" y="244">霍尔木兹海峡</text>
+ <text data-part="east" x="548" y="372">马六甲海峡</text>
+ <text data-part="suez" x="192" y="186">苏伊士运河</text>
+ <text data-part="suez" x="104" y="132">直布罗陀海峡</text>
+ <text data-part="cape" x="206" y="462">好望角</text>
  <text x="214" y="300">红海</text>
 </g>
 <g font-size="15" font-weight="700">
- <text x="782" y="168" text-anchor="end" fill="#C0392B">东亚（中国、日本等）</text>
+ <text data-part="east" x="782" y="168" text-anchor="end" fill="#C0392B">东亚（中国、日本等）</text>
  <text x="30" y="66" fill="#2F5D7C">西欧、北美</text>
 </g>
 <g font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">
@@ -612,14 +690,14 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
  <circle cx="238" cy="284" r="12" fill="#2F6FB2"/><text x="238" y="289">2</text>
  <circle cx="86" cy="398" r="12" fill="#2E8B5E"/><text x="86" y="403">3</text>
 </g>
+<g><circle class="gb-or-ship gb-or-ship1" r="7" fill="#FFFFFF" stroke="#C0392B" stroke-width="3"/><circle class="gb-or-ship gb-or-ship2" r="7" fill="#FFFFFF" stroke="#2F6FB2" stroke-width="3"/><circle class="gb-or-ship gb-or-ship3" r="7" fill="#FFFFFF" stroke="#2E8B5E" stroke-width="3"/></g>
 <!-- 图例 -->
-<g transform="translate(414,404)">
  <rect x="-14" y="-24" width="386" height="100" rx="10" fill="#FFFFFF" opacity=".94" stroke="#C9D4DC"/>
  <text x="0" y="0" font-size="13" fill="#C0392B">1 波斯湾→霍尔木兹→印度洋→马六甲→东亚</text>
  <text x="0" y="26" font-size="13" fill="#2F6FB2">2 波斯湾→霍尔木兹→红海→苏伊士→地中海→西欧、北美</text>
  <text x="0" y="52" font-size="13" fill="#2E8B5E">3 波斯湾→霍尔木兹→印度洋→好望角→西欧、北美</text>
 </g>
-</svg></figure><div class="animctl"><button class="anim-pause" type="button">暂停动画</button><span>西亚石油主要产自波斯湾沿岸，海运出口均先经霍尔木兹海峡进入阿拉伯海，再分三路：经马六甲海峡到东亚；经红海、苏伊士运河、地中海到西欧和北美；绕道好望角到西欧和北美。</span></div></div><aside class="animside"><div class="think"><b>想一想</b><p>苏伊士运河通航受阻时，西亚石油运往西欧可改走哪条路线？运距有何变化？</p></div><div class="remember"><b>记一记</b><p>先出霍尔木兹，再分三路：马六甲向东、苏伊士向西、好望角绕行。</p></div></aside></div></section><section class="page"><div class="bar"><span class="mark"></span><h2>配对练习：六个地区（事物）的人地关系</h2><span class="tag">点选配对</span></div><div class="matchbox"><div class="matchwrap" data-n="6"><div class="mcol"><div class="mhead">地区</div><button class="mitem" data-k="0">西亚</button><button class="mitem" data-k="1">欧洲西部</button><button class="mitem" data-k="2">撒哈拉以南非洲</button><button class="mitem" data-k="3">澳大利亚</button><button class="mitem" data-k="4">东非大裂谷</button><button class="mitem" data-k="5">欧洲西部的地形</button></div><div class="mcol"><div class="mhead">突出的人地关系</div><button class="mitem" data-k="3">骑在羊背上、坐在矿车上，人口集中东南沿海</button><button class="mitem" data-k="0">石油经济与水资源短缺并存</button><button class="mitem" data-k="5">以平原为主，山地分布在北部和南部</button><button class="mitem" data-k="2">单一商品经济，人口—粮食—环境循环</button><button class="mitem" data-k="4">板块张裂形成，未来可能发育成新海洋</button><button class="mitem" data-k="1">乳畜业与园艺业发达，欧盟一体化程度高</button></div></div><div class="mstat"><span>已配对 <b>0</b> / 6</span><i>点左边一项，再点右边对应项</i></div></div><div class="note" style="margin-top:14px">共同规律：<b>自然条件决定产业底色，人地矛盾决定发展方向</b>。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 西亚石油主要分布在（ ）</p><div class="opts"><button data-k="0">地中海沿岸</button><button data-k="1">波斯湾及其沿岸</button><button data-k="0">红海沿岸</button></div><div class="exp">波斯湾是世界石油最富集地区。</div></div><div class="qz"><p>2. 西亚水资源短缺的主要原因是（ ）</p><div class="opts"><button data-k="1">降水稀少</button><button data-k="0">河流太多</button><button data-k="0">人口太少</button></div><div class="exp">热带沙漠气候，降水极少。</div></div><div class="qz"><p>3. 欧洲西部乳畜业发达的主要原因是（ ）</p><div class="opts"><button data-k="0">地形以山地为主</button><button data-k="1">温带海洋性气候利于牧草生长</button><button data-k="0">劳动力价格低</button></div><div class="exp">全年温和湿润，适宜多汁牧草。</div></div><div class="qz"><p>4. 欧盟的统一货币是（ ）</p><div class="opts"><button data-k="0">英镑</button><button data-k="1">欧元</button><button data-k="0">法郎</button></div><div class="exp">欧元区统一货币。</div></div><div class="qz"><p>5. 东非大裂谷的成因是（ ）</p><div class="opts"><button data-k="0">板块碰撞挤压</button><button data-k="1">板块张裂拉伸</button><button data-k="0">流水侵蚀</button></div><div class="exp">板块内部张裂，断块陷落成谷。</div></div><div class="qz"><p>6. 撒哈拉以南非洲许多国家经济脆弱，根源是（ ）</p><div class="opts"><button data-k="1">单一商品经济</button><button data-k="0">人口太少</button><button data-k="0">矿产资源缺乏</button></div><div class="exp">出口初级产品，受价格波动影响。</div></div><div class="qz"><p>7. 澳大利亚特有生物多的原因是（ ）</p><div class="opts"><button data-k="1">长期与其他大陆分离</button><button data-k="0">气候类型多样</button><button data-k="0">河流众多</button></div><div class="exp">孤立演化，古老物种得以保存。</div></div><div class="qz"><p>8. 澳大利亚人口主要集中在（ ）</p><div class="opts"><button data-k="0">中部平原</button><button data-k="0">西部高原</button><button data-k="1">东南沿海</button></div><div class="exp">气候温和、港口便利、开发早。</div></div></div><div class="mnemonic" style="margin-top:16px">四地对比：<b>西亚靠油与水博弈，欧洲西部靠气候与一体化，非洲要破单一经济，澳大利亚靠羊与矿</b>。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
+</svg></figure><div class="ac-readouts"><span class="ac-ro"><em>已认识的咽喉节点</em><b>—</b><small>个</small></span><span class="ac-ro"><em>已展开的出口航线</em><b>—</b><small>条</small></span></div><div class="animctl"><button type="button" class="ac-btn ac-play" aria-label="暂停动画"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button><button type="button" class="ac-btn ac-prev" aria-label="上一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.6v14H6zM19 5v14L9.5 12z"/></svg></button><button type="button" class="ac-btn ac-next" aria-label="下一步"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5H18v14h-2.6zM5 5v14l9.5-7z"/></svg></button><button type="button" class="ac-btn ac-replay" aria-label="重播动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.32 4.05L3.5 6.6 4.9 4.4l2.3 3.5A8.6 8.6 0 1 0 12 3.4z" transform="translate(0 .6)"/></svg></button><input type="range" class="ac-scrub" min="0" max="1000" step="1" value="0" aria-label="动画进度（可拖动或用方向键）"><span class="ac-pos" aria-hidden="true"></span></div><p class="animcap">西亚石油主要产自波斯湾沿岸，海运出口均先经霍尔木兹海峡进入阿拉伯海，再分三路：经马六甲海峡到东亚；经红海、苏伊士运河、地中海到西欧和北美；绕道好望角到西欧和北美。</p></div><aside class="animside"><div class="animsteps"><div class="as-head"><b>分步看</b><span>点步骤或图中部件定位</span></div><div class="as-chips"><button type="button" class="ac-step" data-part="source" data-i="0"><i>1</i><span>波斯湾油源</span></button><button type="button" class="ac-step" data-part="hormuz" data-i="1"><i>2</i><span>先出霍尔木兹海峡</span></button><button type="button" class="ac-step" data-part="east" data-i="2"><i>3</i><span>路线1：东行东亚</span></button><button type="button" class="ac-step" data-part="suez" data-i="3"><i>4</i><span>路线2：苏伊士西行</span></button><button type="button" class="ac-step" data-part="cape" data-i="4"><i>5</i><span>路线3：绕好望角</span></button></div><p class="as-desc"></p></div><div class="think"><b>想一想</b><p>苏伊士运河通航受阻时，西亚石油运往西欧可改走哪条路线？运距有何变化？</p></div><div class="remember"><b>记一记</b><p>先出霍尔木兹，再分三路：马六甲向东、苏伊士向西、好望角绕行。</p></div></aside></div><script type="application/json" class="anim-meta">{"dur": 8, "loop": "wrap", "steps": [{"part": "source", "at": 0.0, "label": "波斯湾油源", "vals": [0, 0], "desc": "西亚石油主要产自波斯湾沿岸，这里被称为“世界石油宝库”，油轮在此装载出发。"}, {"part": "hormuz", "at": 0.25, "label": "先出霍尔木兹海峡", "vals": [1, 0], "desc": "三条海运路线都要先经霍尔木兹海峡进入阿拉伯海——这是共同的咽喉。"}, {"part": "east", "at": 0.5, "label": "路线1：东行东亚", "vals": [2, 1], "desc": "向东经印度洋、马六甲海峡，抵达中国、日本等东亚国家，运量最大。"}, {"part": "suez", "at": 0.72, "label": "路线2：苏伊士西行", "vals": [4, 2], "desc": "向西经红海、苏伊士运河、地中海，再出直布罗陀海峡，抵达西欧和北美。"}, {"part": "cape", "at": 0.92, "label": "路线3：绕好望角", "vals": [5, 3], "desc": "巨型油轮无法通过苏伊士运河时，绕道非洲南端好望角前往西欧和北美，航程最长。"}], "readouts": [["已认识的咽喉节点", "个", 0], ["已展开的出口航线", "条", 0]]}</script></section><section class="page"><div class="bar"><span class="mark"></span><h2>配对练习：六个地区（事物）的人地关系</h2><span class="tag">点选配对</span></div><div class="matchbox"><div class="matchwrap" data-n="6"><div class="mcol"><div class="mhead">地区</div><button class="mitem" data-k="0">西亚</button><button class="mitem" data-k="1">欧洲西部</button><button class="mitem" data-k="2">撒哈拉以南非洲</button><button class="mitem" data-k="3">澳大利亚</button><button class="mitem" data-k="4">东非大裂谷</button><button class="mitem" data-k="5">欧洲西部的地形</button></div><div class="mcol"><div class="mhead">突出的人地关系</div><button class="mitem" data-k="3">骑在羊背上、坐在矿车上，人口集中东南沿海</button><button class="mitem" data-k="0">石油经济与水资源短缺并存</button><button class="mitem" data-k="5">以平原为主，山地分布在北部和南部</button><button class="mitem" data-k="2">单一商品经济，人口—粮食—环境循环</button><button class="mitem" data-k="4">板块张裂形成，未来可能发育成新海洋</button><button class="mitem" data-k="1">乳畜业与园艺业发达，欧盟一体化程度高</button></div></div><div class="mstat"><span>已配对 <b>0</b> / 6</span><i>点左边一项，再点右边对应项</i></div></div><div class="note" style="margin-top:14px">共同规律：<b>自然条件决定产业底色，人地矛盾决定发展方向</b>。</div></section><section class="page"><div class="bar"><span class="mark"></span><h2>当堂检测：5 题，点选项即判</h2><span class="tag">做完看解析</span></div><div class="fillwrap"><div class="quiz"><div class="qz"><p>1. 西亚石油主要分布在（ ）</p><div class="opts"><button data-k="0">地中海沿岸</button><button data-k="1">波斯湾及其沿岸</button><button data-k="0">红海沿岸</button></div><div class="exp">波斯湾是世界石油最富集地区。</div></div><div class="qz"><p>2. 西亚水资源短缺的主要原因是（ ）</p><div class="opts"><button data-k="1">降水稀少</button><button data-k="0">河流太多</button><button data-k="0">人口太少</button></div><div class="exp">热带沙漠气候，降水极少。</div></div><div class="qz"><p>3. 欧洲西部乳畜业发达的主要原因是（ ）</p><div class="opts"><button data-k="0">地形以山地为主</button><button data-k="1">温带海洋性气候利于牧草生长</button><button data-k="0">劳动力价格低</button></div><div class="exp">全年温和湿润，适宜多汁牧草。</div></div><div class="qz"><p>4. 欧盟的统一货币是（ ）</p><div class="opts"><button data-k="0">英镑</button><button data-k="1">欧元</button><button data-k="0">法郎</button></div><div class="exp">欧元区统一货币。</div></div><div class="qz"><p>5. 东非大裂谷的成因是（ ）</p><div class="opts"><button data-k="0">板块碰撞挤压</button><button data-k="1">板块张裂拉伸</button><button data-k="0">流水侵蚀</button></div><div class="exp">板块内部张裂，断块陷落成谷。</div></div><div class="qz"><p>6. 撒哈拉以南非洲许多国家经济脆弱，根源是（ ）</p><div class="opts"><button data-k="1">单一商品经济</button><button data-k="0">人口太少</button><button data-k="0">矿产资源缺乏</button></div><div class="exp">出口初级产品，受价格波动影响。</div></div><div class="qz"><p>7. 澳大利亚特有生物多的原因是（ ）</p><div class="opts"><button data-k="1">长期与其他大陆分离</button><button data-k="0">气候类型多样</button><button data-k="0">河流众多</button></div><div class="exp">孤立演化，古老物种得以保存。</div></div><div class="qz"><p>8. 澳大利亚人口主要集中在（ ）</p><div class="opts"><button data-k="0">中部平原</button><button data-k="0">西部高原</button><button data-k="1">东南沿海</button></div><div class="exp">气候温和、港口便利、开发早。</div></div></div><div class="mnemonic" style="margin-top:16px">四地对比：<b>西亚靠油与水博弈，欧洲西部靠气候与一体化，非洲要破单一经济，澳大利亚靠羊与矿</b>。</div></div><div class="score" id="score" data-got="0" data-all="0">本题得分 <b>0</b> / 0</div><div class="hint">键盘 ← → 可翻页</div></section></main>
 </div></div>
 <script>(function(){
   const stage = document.querySelector('.stage');
@@ -650,6 +728,8 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   document.getElementById('prev').addEventListener('click',()=>go(cur-1));
   document.getElementById('next').addEventListener('click',()=>go(cur+1));
   document.addEventListener('keydown',e=>{
+    // 焦点在动画控件/进度条内时，方向键归动画外壳（分步/拖动），不翻页
+    if(e.target && e.target.closest && e.target.closest('.animctl,.animsteps,.animstage')) return;
     if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1);
     if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1);
   });
@@ -750,7 +830,217 @@ body.anim-paused .animstage *{animation-play-state:paused!important}
   go(q.has('p') ? +q.get('p') : 0);
 })();
 
-document.querySelectorAll('.anim-pause').forEach(b=>b.addEventListener('click',()=>{document.body.classList.toggle('anim-paused');b.textContent=document.body.classList.contains('anim-paused')?'继续动画':'暂停动画';}));
+/* ===== 动画互动外壳（14 模块共用）=====
+   每页 .animpage 内嵌 JSON 元数据（dur/steps/readouts，layout.py 生成）。
+   进度 p∈[0,1] 经 Web Animations API 同步 scrub 舞台内全部 CSS 动画的
+   currentTime，播放/暂停/拖拽/分步/重播共用同一时间轴；当前步高亮舞台
+   [data-part] 部件与右侧分步讲解（悬停/点选/键盘双向联动），读数在各步
+   锚点间线性插值。仅当前可见页推进；减少动态时停在终帧静态呈现。 */
+(function(){
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+
+  document.querySelectorAll('.animpage').forEach(page=>{
+    const metaEl = page.querySelector('.anim-meta');
+    const stage  = page.querySelector('.animstage');
+    if(!metaEl || !stage) return;
+    let meta; try{ meta = JSON.parse(metaEl.textContent); }catch(e){ return; }
+    const dur = (meta.dur || 10) * 1000;
+    const steps = meta.steps || [];
+    const readouts = meta.readouts || [];
+    const playBtn = page.querySelector('.ac-play');
+    const scrub   = page.querySelector('.ac-scrub');
+    const posEl   = page.querySelector('.ac-pos');
+    const descEl  = page.querySelector('.as-desc');
+    const chips   = [...page.querySelectorAll('.ac-step')];
+    const roVals  = [...page.querySelectorAll('.ac-ro b')];
+    const parts   = [...stage.querySelectorAll('[data-part]')];
+
+    let p = 0, playing = !reduceMQ.matches, tween = null, lastTs = null, curStep = -1;
+    let hoverIdx = null, scrubbing = false, dir = 1;
+    const pingpong = meta.loop === 'pingpong';
+    if(reduceMQ.matches) p = 1;               // 减少动态：终帧静态呈现
+
+    // 舞台部件可键盘聚焦（Enter/空格定位到该步）
+    parts.forEach(el=>{
+      el.setAttribute('tabindex','0');
+      const st = steps.find(s=>s.part===el.dataset.part);
+      if(st) el.setAttribute('aria-label', st.label);
+    });
+
+    function collectAnims(){
+      const svg = stage.querySelector('svg');
+      if(!svg) return [];
+      if(svg.getAnimations) return svg.getAnimations({subtree:true})
+        .filter(a=>!window.CSSAnimation || a instanceof CSSAnimation);
+      const out = [];
+      svg.querySelectorAll('*').forEach(el=>{ if(el.getAnimations) out.push(...el.getAnimations()); });
+      return out;
+    }
+    let anims = collectAnims();
+
+    function fmt(v, dec){
+      const s = Math.abs(v).toFixed(dec);
+      const parts2 = s.split('.');
+      parts2[0] = parts2[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      return (v<0?'−':'') + parts2.join('.');
+    }
+    function readoutAt(idx, prog){
+      // 在步锚点（at, vals[idx]）之间插值；锚点外取端值
+      if(!steps.length) return null;
+      const pts = steps.map(s=>[s.at||0, (s.vals||[])[idx]]);
+      if(pts.some(pt=>pt[1]==null)) return null;
+      if(prog<=pts[0][0]) return pts[0][1];
+      for(let i=1;i<pts.length;i++){
+        if(prog<=pts[i][0]){
+          const [a,va]=pts[i-1], [b,vb]=pts[i];
+          return va + (vb-va) * (b>a ? (prog-a)/(b-a) : 1);
+        }
+      }
+      return pts[pts.length-1][1];
+    }
+    function stepAt(prog){
+      let idx = 0;
+      steps.forEach((s,i)=>{ if(prog >= (s.at||0)) idx = i; });
+      return steps.length ? idx : -1;
+    }
+    function highlight(idx){
+      if(idx===curStep) return;
+      curStep = idx;
+      const part = idx>=0 && steps[idx] ? steps[idx].part : null;
+      stage.classList.toggle('has-active', !!part);
+      parts.forEach(el=>el.classList.toggle('part-on', el.dataset.part===part));
+      chips.forEach((c,i)=>{
+        c.classList.toggle('on', i===idx);
+        if(i===idx) c.setAttribute('aria-current','step'); else c.removeAttribute('aria-current');
+      });
+      if(descEl && idx>=0 && steps[idx])
+        descEl.innerHTML = '<b>'+steps[idx].label+'：</b>'+steps[idx].desc;
+      if(posEl) posEl.textContent = steps.length
+        ? '第 '+(idx+1)+' / '+steps.length+' 步' : Math.round(p*100)+'%';
+    }
+    function apply(){
+      // p=1 取终帧前 1ms，避免无限循环动画跳回首帧
+      const t = p>=1 ? dur-1 : p*dur;
+      anims.forEach(a=>{ try{ a.pause(); a.currentTime = t; }catch(e){} });
+      if(scrub){
+        scrub.value = Math.round(p*1000);
+        scrub.style.setProperty('--fill', (p*100)+'%');
+        scrub.setAttribute('aria-valuetext',
+          steps.length ? '第 '+(stepAt(p)+1)+' 步，共 '+steps.length+' 步'
+                       : Math.round(p*100)+'%');
+      }
+      readouts.forEach((r,i)=>{
+        const v = readoutAt(i,p);
+        if(roVals[i] && v!=null) roVals[i].textContent = fmt(v, r[2]||0);
+      });
+      highlight(hoverIdx!=null ? hoverIdx : stepAt(p));
+    }
+    function setPlaying(on){
+      playing = on;
+      page.classList.toggle('is-paused', !on);
+      if(playBtn) playBtn.setAttribute('aria-label', on ? '暂停动画' : '播放动画');
+    }
+    function seekTo(target, animate){
+      dir = 1;
+      target = clamp01(target);
+      if(!animate || reduceMQ.matches){ tween=null; p=target; apply(); return; }
+      tween = {from:p, to:target, t0:performance.now(), ms:650};
+    }
+    function goStep(i){
+      if(!steps.length) return;
+      i = Math.max(0, Math.min(steps.length-1, i));
+      seekTo(steps[i].at||0, true);
+    }
+
+    if(playBtn) playBtn.addEventListener('click',()=>{
+      if(!playing && p>=1){ if(pingpong) dir = -1; else p = 0; }  // 终帧处播放：往返型倒播，其余从头
+      setPlaying(!playing); apply();
+    });
+    const prevBtn = page.querySelector('.ac-prev');
+    const nextBtn = page.querySelector('.ac-next');
+    const replayBtn = page.querySelector('.ac-replay');
+    if(prevBtn) prevBtn.addEventListener('click',()=>goStep(stepAt(p)-1));
+    if(nextBtn) nextBtn.addEventListener('click',()=>goStep(stepAt(p)+1));
+    if(replayBtn) replayBtn.addEventListener('click',()=>{ seekTo(0,false); setPlaying(true); });
+
+    if(scrub){
+      scrub.addEventListener('input',()=>{ tween=null; dir=1; p = scrub.value/1000; apply(); });
+      scrub.addEventListener('pointerdown',()=>{ scrubbing = true; });
+      window.addEventListener('pointerup',()=>{ scrubbing = false; });
+    }
+    // 双向联动：点/悬停步骤芯片 ↔ 舞台部件；点选即定位到该步
+    chips.forEach((c,i)=>{
+      c.addEventListener('click',()=>goStep(i));
+      c.addEventListener('mouseenter',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      c.addEventListener('focus',()=>{ hoverIdx=i; highlight(i); });
+      c.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+    });
+    parts.forEach(el=>{
+      const idx = steps.findIndex(s=>s.part===el.dataset.part);
+      if(idx<0) return;
+      el.addEventListener('click',()=>goStep(idx));
+      el.addEventListener('mouseenter',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('mouseleave',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('focus',()=>{ hoverIdx=idx; highlight(idx); });
+      el.addEventListener('blur',()=>{ hoverIdx=null; curStep=-2; apply(); });
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); goStep(idx); }
+      });
+    });
+    // 控件区键盘：←/→ 分步（进度条自身方向键保留原生拖动），空格播放/暂停
+    page.addEventListener('keydown',e=>{
+      const inCtl = e.target.closest && e.target.closest('.animctl,.animsteps,.animstage');
+      if(!inCtl) return;
+      if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+        e.stopPropagation();
+        if(e.target!==scrub){
+          e.preventDefault();
+          goStep(stepAt(p) + (e.key==='ArrowRight' ? 1 : -1));
+        }
+      }
+    });
+
+    reduceMQ.addEventListener && reduceMQ.addEventListener('change',e=>{
+      if(e.matches){ setPlaying(false); p=1; apply(); }
+    });
+
+    setPlaying(playing);
+    apply();
+    // display:none 时 CSS 动画被销毁、再显示时重建，须在变为可见时重新收集，
+    // 并周期性刷新，避免对已失效的动画对象设置 currentTime。
+    let wasVisible = false, lastCollect = 0;
+    function frame(ts){
+      requestAnimationFrame(frame);
+      const visible = page.classList.contains('on');
+      if(!visible){ lastTs = null; wasVisible = false; return; }
+      if(!wasVisible || ts-lastCollect > 500){
+        wasVisible = true; lastCollect = ts;
+        const fresh = collectAnims();
+        if(fresh.length) anims = fresh;
+        apply();
+      }
+      if(lastTs==null){ lastTs = ts; return; }
+      const dt = Math.min(ts-lastTs, 100); lastTs = ts;
+      if(tween){
+        const k = Math.min(1, (ts-tween.t0)/tween.ms);
+        p = tween.from + (tween.to-tween.from)*easeInOut(k);
+        if(k>=1) tween = null;
+        apply();
+      }else if(playing && !scrubbing){
+        p += dir*dt/dur;
+        if(pingpong){                          // 往返型（裂谷张裂/列车运行）到端点反向，不跳变
+          if(p>=1){ p = 1; dir = -1; }
+          if(p<=0){ p = 0; dir = 1; }
+        }else if(p>=1) p -= 1;                 // 其余循环播放（与原 CSS infinite 一致）
+        apply();
+      }
+    }
+    requestAnimationFrame(frame);
+  });
+})();
 </script>
 </body>
 </html>

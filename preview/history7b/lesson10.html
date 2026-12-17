@@ -48,14 +48,20 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .card.wide{grid-column:1/-1;flex-direction:row}
-.card.wide .thumb{flex:0 0 44%;display:flex;align-items:center}
+.card.wide .thumb-fig{flex:0 0 44%}
+.card.wide .thumb{flex:1;display:flex}
 .card.wide .body{min-width:0}
 .nowrap{white-space:nowrap}
+.thumb-fig{margin:0;display:flex;flex-direction:column;flex:none}
+.cover-cap{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;
+padding:8px 16px;font-size:12px;color:var(--muted);background:#fff;line-height:1.55;
+border-bottom:1px solid var(--line)}
+.cover-cap b{color:var(--ink);font-family:var(--serif);font-size:12.5px;font-weight:700}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .card.wide .thumb img{height:100%;aspect-ratio:auto}
-.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo{max-width:960px;margin:22px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
 .lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
 .lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
 padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
@@ -98,10 +104,22 @@ font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradie
 .nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
 .nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
 .tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth}
+/* 章课件页签多：标题行 + 页签整行，避免右缘截字、箭头压字 */
+.nav-unit{height:auto;min-height:78px;flex-wrap:wrap;padding:12px 26px;row-gap:6px}
+.nav-unit .tabs-shell{order:3;flex-basis:100%}
+.nav-unit .pager{margin-left:auto}
+.nav-unit .tab{font-size:14.5px;padding:8px 11px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth;scroll-padding-inline:44px}
+/* 溢出侧渐隐：截断处读作可滚动，不读作截字 */
+.tabs-shell.can-r .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.tabs-shell.can-l .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.tabs-shell.can-l.can-r .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
 background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
 .tab-arrow.show{display:grid}
+/* 章课件箭头预留位：显隐不挤压页签、不压字 */
+.nav-unit .tab-arrow{display:grid;visibility:hidden}
+.nav-unit .tab-arrow.show{visibility:visible}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
 background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
@@ -190,11 +208,13 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{flex:none}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb-fig{flex:none}.card.wide .thumb{flex:none}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
 .nav .ttl b{font-size:15px}.tab{font-size:14px;padding:8px 13px}
+.tabs-shell{order:3;flex-basis:100%}.pager{margin-left:auto}
+.nav-unit{padding:10px 14px}.nav-unit .tab{font-size:14px;padding:8px 11px}
 .split{grid-template-columns:1fr}
 .panel{padding:22px 20px}.panel h2{font-size:27px}
 .axis{grid-template-columns:1fr 1fr}.cards4{grid-template-columns:1fr}
@@ -317,8 +337,11 @@ var tabsBox=document.querySelector('.tabs');
 var arrL=document.getElementById('tabLeft'),arrR=document.getElementById('tabRight');
 function updArrows(){if(!tabsBox)return;
  var max=tabsBox.scrollWidth-tabsBox.clientWidth;
- if(arrL)arrL.classList.toggle('show',tabsBox.scrollLeft>4);
- if(arrR)arrR.classList.toggle('show',max>4&&tabsBox.scrollLeft<max-4);}
+ var canL=tabsBox.scrollLeft>4,canR=max>4&&tabsBox.scrollLeft<max-4;
+ if(arrL)arrL.classList.toggle('show',canL);
+ if(arrR)arrR.classList.toggle('show',canR);
+ var shell=tabsBox.parentElement;
+ if(shell){shell.classList.toggle('can-l',canL);shell.classList.toggle('can-r',canR);}}
 if(tabsBox){tabsBox.addEventListener('scroll',updArrows);
  window.addEventListener('resize',updArrows);
  if(arrL)arrL.addEventListener('click',function(){tabsBox.scrollBy({left:-320,behavior:'smooth'})});

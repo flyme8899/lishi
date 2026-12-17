@@ -48,14 +48,20 @@ background:rgba(255,246,232,.14);border:1px solid rgba(255,246,232,.35);font-siz
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
 border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .card.wide{grid-column:1/-1;flex-direction:row}
-.card.wide .thumb{flex:0 0 44%;display:flex;align-items:center}
+.card.wide .thumb-fig{flex:0 0 44%}
+.card.wide .thumb{flex:1;display:flex}
 .card.wide .body{min-width:0}
 .nowrap{white-space:nowrap}
+.thumb-fig{margin:0;display:flex;flex-direction:column;flex:none}
+.cover-cap{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;
+padding:8px 16px;font-size:12px;color:var(--muted);background:#fff;line-height:1.55;
+border-bottom:1px solid var(--line)}
+.cover-cap b{color:var(--ink);font-family:var(--serif);font-size:12.5px;font-weight:700}
 .thumb{position:relative;flex:none;background:#EFE6D2}
 .thumb svg{display:block;width:100%;height:auto}
 .thumb img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
 .card.wide .thumb img{height:100%;aspect-ratio:auto}
-.lesson-photo{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
+.lesson-photo{max-width:960px;margin:22px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE6D2}
 .lesson-photo img{display:block;width:100%;aspect-ratio:3/2;max-height:52vh;object-fit:cover}
 .lesson-photo figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;
 padding:10px 16px;font-size:13px;color:var(--muted);background:#fff;line-height:1.6}
@@ -98,10 +104,22 @@ font-family:var(--serif);font-weight:700;font-size:19px;background:linear-gradie
 .nav .ttl b{font-family:var(--serif);font-size:17.3px;letter-spacing:1.6px;display:block}
 .nav .ttl small{font-size:11.3px;color:var(--muted);letter-spacing:1px}
 .tabs-shell{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
-.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth}
+/* 章课件页签多：标题行 + 页签整行，避免右缘截字、箭头压字 */
+.nav-unit{height:auto;min-height:78px;flex-wrap:wrap;padding:12px 26px;row-gap:6px}
+.nav-unit .tabs-shell{order:3;flex-basis:100%}
+.nav-unit .pager{margin-left:auto}
+.nav-unit .tab{font-size:14.5px;padding:8px 11px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:4px 2px;scroll-behavior:smooth;scroll-padding-inline:44px}
+/* 溢出侧渐隐：截断处读作可滚动，不读作截字 */
+.tabs-shell.can-r .tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.tabs-shell.can-l .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.tabs-shell.can-l.can-r .tabs{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .tab-arrow{flex:none;width:36px;height:44px;border-radius:999px;border:1px solid var(--line);
 background:#fff;cursor:pointer;font-size:16px;color:var(--c);font-weight:700;display:none;place-items:center}
 .tab-arrow.show{display:grid}
+/* 章课件箭头预留位：显隐不挤压页签、不压字 */
+.nav-unit .tab-arrow{display:grid;visibility:hidden}
+.nav-unit .tab-arrow.show{visibility:visible}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);
 background:#fff;border-radius:999px;padding:9px 16px;font-size:16.2px;cursor:pointer;color:var(--ink);font-family:var(--sans)}
@@ -190,11 +208,13 @@ border-top:1px dashed var(--line);padding-top:12px}
 .hero{padding:30px 22px 28px}.hero .glyph{font-size:110px;right:8px}
 .hero h1{font-size:36px;letter-spacing:2px}.hero p{font-size:14.5px}
 .grid,.grid.reserve{grid-template-columns:1fr;gap:16px;margin-top:18px}
-.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{flex:none}
+.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb-fig{flex:none}.card.wide .thumb{flex:none}
 .body{padding:18px 20px 20px}.btn{width:100%;justify-content:center;min-height:48px}
 .deck{padding:12px 12px 24px}
 .nav{height:auto;min-height:64px;padding:10px 14px;flex-wrap:wrap;top:44px}
 .nav .ttl b{font-size:15px}.tab{font-size:14px;padding:8px 13px}
+.tabs-shell{order:3;flex-basis:100%}.pager{margin-left:auto}
+.nav-unit{padding:10px 14px}.nav-unit .tab{font-size:14px;padding:8px 11px}
 .split{grid-template-columns:1fr}
 .panel{padding:22px 20px}.panel h2{font-size:27px}
 .axis{grid-template-columns:1fr 1fr}.cards4{grid-template-columns:1fr}
@@ -213,19 +233,22 @@ footer{padding:22px 16px 36px}
 <span class="stat"><b>46</b>道检测题</span></div></section>
 <div class="sec-head"><h2>七年级下册</h2><span class="tag">验收中</span>
 <p>中国古代史 · 隋唐时期至明清时期</p></div>
-<div class="grid"><article class="card"><div class="thumb"><img src="assets/img/unit1.jpg" alt="赵州桥——隋唐时期的科技成就" loading="lazy"></div>
+<div class="grid"><article class="card"><figure class="thumb-fig"><div class="thumb"><img src="assets/img/unit1.jpg" alt="赵州桥——隋唐时期的科技成就" loading="lazy"></div>
+<figcaption class="cover-cap"><b>赵州桥——隋唐时期的科技成就</b><span>摄影 Siyuwj · CC BY-SA 4.0</span></figcaption></figure>
 <div class="body"><span class="badge"><b>01</b>第一单元</span>
 <h2>隋唐时期：繁荣与开放的时代</h2><p class="desc">统一与运河、贞观开元、民族交往与中外交流，赵州桥敞肩拱互动。</p>
 <div class="chips"><span class="chip">大运河</span><span class="chip">长安坊市</span><span class="chip">赵州桥</span></div>
 <nav class="lessons" aria-label="第一单元课时"><a href="lesson01.html"><span class="code">01</span><span>隋朝统一与灭亡</span><span class="arr">→</span></a><a href="lesson02.html"><span class="code">02</span><span>唐朝建立与“贞观之治”</span><span class="arr">→</span></a><a href="lesson03.html"><span class="code">03</span><span>“开元盛世”</span><span class="arr">→</span></a><a href="lesson04.html"><span class="code">04</span><span>安史之乱与唐朝衰亡</span><span class="arr">→</span></a><a href="lesson05.html"><span class="code">05</span><span>隋唐时期的民族交往与交融</span><span class="arr">→</span></a><a href="lesson06.html"><span class="code">06</span><span>隋唐时期的中外文化交流</span><span class="arr">→</span></a><a href="lesson07.html"><span class="code">07</span><span>隋唐时期的科技与文化</span><span class="arr">→</span></a></nav>
 <div class="enter"><a class="btn" href="unit1.html">进入整章课件 →</a></div>
-</div></article><article class="card"><div class="thumb"><img src="assets/img/unit2.jpg" alt="北宋张择端《清明上河图》局部：汴河虹桥市井" loading="lazy"></div>
+</div></article><article class="card"><figure class="thumb-fig"><div class="thumb"><img src="assets/img/unit2.jpg" alt="北宋张择端《清明上河图》局部：汴河虹桥市井" loading="lazy"></div>
+<figcaption class="cover-cap"><b>北宋张择端《清明上河图》局部：汴河虹桥市井</b><span>张择端原作 · 公版</span></figcaption></figure>
 <div class="body"><span class="badge"><b>02</b>第二单元</span>
 <h2>辽宋夏金元时期：民族关系发展和社会变化</h2><p class="desc">多政权并立、经济重心南移、海上丝路与活字印刷操作台。</p>
 <div class="chips"><span class="chip">三方并立</span><span class="chip">元行省</span><span class="chip">活字印刷</span></div>
 <nav class="lessons" aria-label="第二单元课时"><a href="lesson08.html"><span class="code">08</span><span>北宋的政治</span><span class="arr">→</span></a><a href="lesson09.html"><span class="code">09</span><span>辽、西夏与北宋并立</span><span class="arr">→</span></a><a href="lesson10.html"><span class="code">10</span><span>金与南宋对峙</span><span class="arr">→</span></a><a href="lesson11.html"><span class="code">11</span><span>元朝的建立与统一</span><span class="arr">→</span></a><a href="lesson12.html"><span class="code">12</span><span>辽宋夏金元时期经济的繁荣</span><span class="arr">→</span></a><a href="lesson13.html"><span class="code">13</span><span>辽宋夏金元时期的对外交流</span><span class="arr">→</span></a><a href="lesson14.html"><span class="code">14</span><span>辽宋夏金元时期的科技与文化</span><span class="arr">→</span></a></nav>
 <div class="enter"><a class="btn" href="unit2.html">进入整章课件 →</a></div>
-</div></article><article class="card wide"><div class="thumb"><img src="assets/img/unit3.jpg" alt="北京故宫——明清统一多民族国家的都城" loading="lazy"></div>
+</div></article><article class="card wide"><figure class="thumb-fig"><div class="thumb"><img src="assets/img/unit3.jpg" alt="北京故宫——明清统一多民族国家的都城" loading="lazy"></div>
+<figcaption class="cover-cap"><b>北京故宫——明清统一多民族国家的都城</b><span>摄影 Petr Kraumann · CC BY 3.0</span></figcaption></figure>
 <div class="body"><span class="badge"><b>03</b>第三单元</span>
 <h2>明清时期：统一多民族国家的巩固与发展</h2><p class="desc">废相与军机处、郑和航线、边疆治理与北京城中轴线剖切。</p>
 <div class="chips"><span class="chip">郑和航线</span><span class="chip">边疆治理</span><span class="chip">北京城</span></div>
