@@ -16,7 +16,7 @@ def _fig(cls, label, css, inner):
         ".CLS{margin:0}"
         ".CLS svg{display:block;width:100%;height:auto;border-radius:12px}"
         ".CLS text{" + _FONT + ";paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:3px}"".CLS path[fill*=\"-land\"]{opacity:.14}.CLS g[clip-path]{opacity:.62}"
-        ".CLS .gb-dust{animation:gb-dust 3.4s ease-out infinite}@keyframes gb-dust{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px);opacity:0}}@media (prefers-reduced-motion:reduce){.CLS *{animation-play-state:paused!important}}"
+        ".CLS .gb-dust{animation:gb-dust 5.1s ease-out infinite}@keyframes gb-dust{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px);opacity:0}}@media (prefers-reduced-motion:reduce){.CLS *{animation-play-state:paused!important}}"
     )
     style = (base + css).replace("CLS", cls)
     return (
@@ -34,16 +34,16 @@ _AFRICA = (
     "C250,215 225,190 222,155 C224,120 240,100 270,90 Z"
 )
 _africa_css = """
-.CLS .gb-ac-pair{animation:gb-ac-glow 6s ease-in-out infinite}
+.CLS .gb-ac-pair{animation:gb-ac-glow 9s ease-in-out infinite}
 .CLS .gb-ac-p0{animation-delay:0s}.CLS .gb-ac-p1{animation-delay:1.5s}
 .CLS .gb-ac-p2{animation-delay:3s}.CLS .gb-ac-p3{animation-delay:4.5s}
 @keyframes gb-ac-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
-.CLS .gb-ac-rain{animation:gb-ac-fall 1.6s linear infinite}
+.CLS .gb-ac-rain{animation:gb-ac-fall 2.4s linear infinite}
 @keyframes gb-ac-fall{0%{transform:translateY(-6px);opacity:0}30%{opacity:.9}
 100%{transform:translateY(16px);opacity:0}}
-.CLS .gb-ac-sun{transform-origin:400px 132px;animation:gb-ac-spin 24s linear infinite}
+.CLS .gb-ac-sun{transform-origin:400px 132px;animation:gb-ac-spin 36s linear infinite}
 @keyframes gb-ac-spin{to{transform:rotate(360deg)}}
-.CLS .gb-ac-eq{stroke-dasharray:10 6;animation:gb-ac-dash 2.4s linear infinite}
+.CLS .gb-ac-eq{stroke-dasharray:10 6;animation:gb-ac-dash 3.6s linear infinite}
 @keyframes gb-ac-dash{to{stroke-dashoffset:-32}}
 """
 _africa_html = _fig(
@@ -72,11 +72,10 @@ _africa_html = _fig(
   <line x1="200" y1="225" x2="620" y2="225"/><line x1="200" y1="285" x2="620" y2="285"/>
   <line x1="200" y1="335" x2="620" y2="335"/><line x1="315" y1="397" x2="480" y2="397"/>
  </g>
- <ellipse data-part="highland" cx="518" cy="262" rx="34" ry="72" fill="#9B7EBD" opacity=".45" stroke="#6B4E9B" stroke-width="2.4" stroke-dasharray="7 5"/>
+ <polygon data-part="highland" points="500,196 532,188 550,228 546,282 530,332 506,338 488,292 490,232" fill="#9B7EBD" opacity=".38" stroke="#6B4E9B" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
 </g>
 <path d="__AFRICA__" fill="none" stroke="#8A7A5C" stroke-width="2.2"/>
-<ellipse cx="582" cy="368" rx="20" ry="46" transform="rotate(18 582 368)"
- fill="#E9D27A" opacity=".45" stroke="#8A7A5C" stroke-width="1.8"/>
+<polygon points="566,330 590,322 602,352 596,398 580,414 564,388 560,356" fill="#E9D27A" opacity=".38" stroke="#8A7A5C" stroke-width="1.8" stroke-linejoin="round"/>
 <text x="606" y="372" font-size="13" fill="#5A5344">马达加斯加岛</text>
 <!-- 纬线：回归线关于赤道对称 -->
 <line x1="120" y1="165" x2="600" y2="165" stroke="#C46A3A" stroke-width="1.4" stroke-dasharray="4 6" opacity=".75"/>
@@ -125,20 +124,20 @@ _africa_html = _fig(
 
 # ============================================================ 2 东非大裂谷
 _rift_css = """
-.CLS .gb-rf-left{animation:gb-rf-out-l 5s ease-in-out infinite alternate}
-.CLS .gb-rf-right{animation:gb-rf-out-r 5s ease-in-out infinite alternate}
+.CLS .gb-rf-left{animation:gb-rf-out-l 7.5s ease-in-out infinite alternate}
+.CLS .gb-rf-right{animation:gb-rf-out-r 7.5s ease-in-out infinite alternate}
 @keyframes gb-rf-out-l{from{transform:translateX(6px)}to{transform:translateX(-12px)}}
 @keyframes gb-rf-out-r{from{transform:translateX(-6px)}to{transform:translateX(12px)}}
-.CLS .gb-rf-arrow-l{animation:gb-rf-push-l 5s ease-in-out infinite alternate}
-.CLS .gb-rf-arrow-r{animation:gb-rf-push-r 5s ease-in-out infinite alternate}
+.CLS .gb-rf-arrow-l{animation:gb-rf-push-l 7.5s ease-in-out infinite alternate}
+.CLS .gb-rf-arrow-r{animation:gb-rf-push-r 7.5s ease-in-out infinite alternate}
 @keyframes gb-rf-push-l{from{transform:translateX(10px);opacity:.55}to{transform:translateX(-14px);opacity:1}}
 @keyframes gb-rf-push-r{from{transform:translateX(-10px);opacity:.55}to{transform:translateX(14px);opacity:1}}
-.CLS .gb-rf-bubble{animation:gb-rf-rise 3s ease-in infinite}
+.CLS .gb-rf-bubble{animation:gb-rf-rise 4.5s ease-in infinite}
 @keyframes gb-rf-rise{0%{transform:translateY(26px);opacity:0}35%{opacity:1}
 100%{transform:translateY(-34px);opacity:0}}
-.CLS .gb-rf-glow{animation:gb-rf-pulse 2.6s ease-in-out infinite alternate}
+.CLS .gb-rf-glow{animation:gb-rf-pulse 3.9s ease-in-out infinite alternate}
 @keyframes gb-rf-pulse{from{opacity:.55}to{opacity:.95}}
-.CLS .gb-rf-sink{animation:gb-rf-sink 5s ease-in-out infinite alternate}
+.CLS .gb-rf-sink{animation:gb-rf-sink 7.5s ease-in-out infinite alternate}
 @keyframes gb-rf-sink{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
 """
 _rift_html = _fig(
@@ -226,16 +225,16 @@ _rift_html = _fig(
 
 # ============================================================ 3 欧洲西风与暖流
 _west_css = """
-.CLS .gb-ew-wind{stroke-dasharray:16 12;animation:gb-ew-flow 1.5s linear infinite}
-.CLS .gb-ew-current{stroke-dasharray:18 13;animation:gb-ew-flow 1.9s linear infinite}
+.CLS .gb-ew-wind{stroke-dasharray:16 12;animation:gb-ew-flow 2.25s linear infinite}
+.CLS .gb-ew-current{stroke-dasharray:18 13;animation:gb-ew-flow 2.85s linear infinite}
 @keyframes gb-ew-flow{to{stroke-dashoffset:-56}}
-.CLS .gb-ew-cloud{animation:gb-ew-drift 7s ease-in-out infinite alternate}
+.CLS .gb-ew-cloud{animation:gb-ew-drift 10.5s ease-in-out infinite alternate}
 @keyframes gb-ew-drift{from{transform:translateX(-26px);opacity:.75}
 to{transform:translateX(64px);opacity:1}}
-.CLS .gb-ew-rain{animation:gb-ew-fall 1.4s linear infinite}
+.CLS .gb-ew-rain{animation:gb-ew-fall 2.1s linear infinite}
 @keyframes gb-ew-fall{0%{transform:translateY(-4px);opacity:0}35%{opacity:.9}
 100%{transform:translateY(14px);opacity:0}}
-.CLS .gb-ew-mote{animation:gb-ew-mote 3.2s ease-in-out infinite}@keyframes gb-ew-mote{0%{transform:translateX(-16px);opacity:0}30%{opacity:.95}100%{transform:translateX(74px);opacity:0}}.CLS .gb-ew-pulse{animation:gb-ew-pulse 2.8s ease-in-out infinite alternate}
+.CLS .gb-ew-mote{animation:gb-ew-mote 4.8s ease-in-out infinite}@keyframes gb-ew-mote{0%{transform:translateX(-16px);opacity:0}30%{opacity:.95}100%{transform:translateX(74px);opacity:0}}.CLS .gb-ew-pulse{animation:gb-ew-pulse 4.2s ease-in-out infinite alternate}
 @keyframes gb-ew-pulse{from{opacity:.45}to{opacity:.9}}
 """
 _west_html = _fig(
@@ -323,13 +322,13 @@ _west_html = _fig(
 
 # ============================================================ 4 西亚石油路线
 _oil_css = """
-.CLS .gb-or-route{fill:none;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:13 9;animation:gb-or-flow 1.5s linear infinite;paint-order:stroke}
+.CLS .gb-or-route{fill:none;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:13 9;animation:gb-or-flow 2.25s linear infinite;paint-order:stroke}
 @keyframes gb-or-flow{to{stroke-dashoffset:-44}}
-.CLS .gb-or-node{animation:gb-or-pulse 2.4s ease-in-out infinite alternate}
+.CLS .gb-or-node{animation:gb-or-pulse 3.6s ease-in-out infinite alternate}
 @keyframes gb-or-pulse{from{opacity:.55}to{opacity:1}}
 .CLS .gb-or-lab{font-weight:700;paint-order:stroke;stroke:rgba(255,255,255,.92);stroke-width:3.6px;stroke-linejoin:round}
 .CLS .gb-or-sea{font-weight:700;fill:#FFFFFF;paint-order:stroke;stroke:rgba(10,60,100,.6);stroke-width:3.4px;stroke-linejoin:round}
-.CLS .gb-or-star{transform-origin:406px 147px;animation:gb-or-spin 14s linear infinite}
+.CLS .gb-or-star{transform-origin:406px 147px;animation:gb-or-spin 21s linear infinite}
 @keyframes gb-or-spin{to{transform:rotate(360deg)}}
 """
 _oil_html = _fig(
@@ -377,9 +376,9 @@ _oil_html = _fig(
 <path data-part="cape" class="gb-or-route" stroke="#1E7A4C" style="animation-delay:.7s" marker-end="url(#gb-or-ah3)"
  d="M406 147 L441 149 L470 190 L494 240 L470 310 L420 380 L320 452 L206 488 L140 440 L96 360 L70 260 L44 160 L30 84"/>
 <!-- 油轮沿三条航线航行 -->
-<g><use href="#gbOrTanker"><animateMotion dur="16s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L463 174 L494 212 L545 242 L591 264 L650 255 L681 261 L713 274 L737 286 L763 261 L788 228"/></use></g>
-<g><use href="#gbOrTanker"><animateMotion dur="16s" begin="-5.3s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L463 174 L450 205 L400 232 L358 225 L338 196 L306 163 L291 131 L275 120 L213 103 L120 100 L53 98 L34 72"/></use></g>
-<g><use href="#gbOrTanker"><animateMotion dur="18s" begin="-10.6s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L470 190 L494 240 L470 310 L420 380 L320 452 L206 488 L140 440 L96 360 L70 260 L44 160 L30 84"/></use></g>
+<g><use href="#gbOrTanker"><animateMotion dur="24s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L463 174 L494 212 L545 242 L591 264 L650 255 L681 261 L713 274 L737 286 L763 261 L788 228"/></use></g>
+<g><use href="#gbOrTanker"><animateMotion dur="24s" begin="-7.95s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L463 174 L450 205 L400 232 L358 225 L338 196 L306 163 L291 131 L275 120 L213 103 L120 100 L53 98 L34 72"/></use></g>
+<g><use href="#gbOrTanker"><animateMotion dur="27s" begin="-15.9s" repeatCount="indefinite" rotate="auto" path="M406 147 L441 149 L470 190 L494 240 L470 310 L420 380 L320 452 L206 488 L140 440 L96 360 L70 260 L44 160 L30 84"/></use></g>
 <!-- 波斯湾油源 -->
 <g class="gb-or-star" data-part="source"><path d="M406 129 L411 142 L424 147 L411 152 L406 165 L401 152 L388 147 L401 142 Z" fill="#F6C453" stroke="#D98A1E" stroke-width="1.6"/></g>
 <text data-part="source" class="gb-or-lab" x="406" y="120" text-anchor="middle" font-size="14.5" fill="#8A5A10">波斯湾沿岸</text>
@@ -417,17 +416,17 @@ _oil_html = _fig(
 
 # ============================================================ 5 俄罗斯铁路
 _rail_css = """
-.CLS .gb-rr-flow{stroke-dasharray:12 10;animation:gb-rr-flow 1.4s linear infinite}
+.CLS .gb-rr-flow{stroke-dasharray:12 10;animation:gb-rr-flow 2.1s linear infinite}
 @keyframes gb-rr-flow{to{stroke-dashoffset:-44}}
-.CLS .gb-rr-train{animation:gb-rr-run 14s ease-in-out infinite alternate}
+.CLS .gb-rr-train{animation:gb-rr-run 21s ease-in-out infinite alternate}
 @keyframes gb-rr-run{
  0%{transform:translate(0,0)}18%{transform:translate(122px,30px)}
  38%{transform:translate(247px,60px)}55%{transform:translate(337px,65px)}
  72%{transform:translate(427px,80px)}88%{transform:translate(557px,80px)}
  100%{transform:translate(602px,110px)}}
-.CLS .gb-rr-station{animation:gb-rr-pulse 2.6s ease-in-out infinite alternate}
+.CLS .gb-rr-station{animation:gb-rr-pulse 3.9s ease-in-out infinite alternate}
 @keyframes gb-rr-pulse{from{opacity:.45}to{opacity:1}}
-.CLS .gb-rr-snow{animation:gb-rr-snow 3s linear infinite}@keyframes gb-rr-snow{0%{transform:translateY(-8px);opacity:0}35%{opacity:.95}100%{transform:translateY(30px);opacity:0}}.CLS .gb-rr-steam{animation:gb-dust 1.8s ease-out infinite}.CLS .gb-rr-pop{animation:gb-rr-pulse 3.2s ease-in-out infinite alternate}
+.CLS .gb-rr-snow{animation:gb-rr-snow 4.5s linear infinite}@keyframes gb-rr-snow{0%{transform:translateY(-8px);opacity:0}35%{opacity:.95}100%{transform:translateY(30px);opacity:0}}.CLS .gb-rr-steam{animation:gb-dust 2.7s ease-out infinite}.CLS .gb-rr-pop{animation:gb-rr-pulse 4.8s ease-in-out infinite alternate}
 """
 _rail_html = _fig(
     "gb-russia-rail", "俄罗斯人口、资源与西伯利亚大铁路示意图", _rail_css,

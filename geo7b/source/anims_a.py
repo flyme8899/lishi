@@ -29,21 +29,21 @@ _ASIA_HTML = r"""
 .ga-asia .ga-asia-lab{font-size:14px;font-weight:700;fill:#173a3a;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
 .ga-asia .ga-asia-sm{font-size:12px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
 .ga-asia .ga-asia-sea{font-size:15px;font-weight:700;fill:#0f5e8c;letter-spacing:3px;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3.5px;stroke-linejoin:round}
-.ga-asia .ga-asia-river{fill:none;stroke:#0b6fb8;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:9 7;animation:ga-asia-flow 1.1s linear infinite}
-.ga-asia .ga-asia-river2{fill:none;stroke:#2f9bd8;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:7 6;animation:ga-asia-flow 1.4s linear infinite}
+.ga-asia .ga-asia-river{fill:none;stroke:#0b6fb8;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:9 7;animation:ga-asia-flow 1.65s linear infinite}
+.ga-asia .ga-asia-river2{fill:none;stroke:#2f9bd8;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:7 6;animation:ga-asia-flow 2.1s linear infinite}
 @keyframes ga-asia-flow{to{stroke-dashoffset:-32}}
-.ga-asia .ga-asia-ring{fill:none;stroke:#e8a13a;stroke-width:2.5;transform-origin:340px 198px;animation:ga-asia-ring 3.2s ease-out infinite}
+.ga-asia .ga-asia-ring{fill:none;stroke:#e8a13a;stroke-width:2.5;transform-origin:340px 198px;animation:ga-asia-ring 4.8s ease-out infinite}
 .ga-asia .ga-asia-ring2{animation-delay:1.6s}
 @keyframes ga-asia-ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.55);opacity:0}}
-.ga-asia .ga-asia-cloud{animation:ga-asia-drift 9s ease-in-out infinite alternate}
+.ga-asia .ga-asia-cloud{animation:ga-asia-drift 13.5s ease-in-out infinite alternate}
 @keyframes ga-asia-drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
-.ga-asia .ga-asia-dot{animation:ga-asia-trek 10s ease-in-out infinite}
+.ga-asia .ga-asia-dot{animation:ga-asia-trek 15s ease-in-out infinite}
 @keyframes ga-asia-trek{0%,100%{transform:translate(0,0)}20%{transform:translate(170px,25px)}42%{transform:translate(286px,-43px)}56%{transform:translate(357px,-37px)}70%{transform:translate(464px,22px)}88%{transform:translate(563px,25px)}92%{transform:translate(620px,27px)}}
-.ga-asia .ga-asia-vapor{fill:#bfe6f7;animation:ga-asia-vapor 3.6s ease-out infinite}
+.ga-asia .ga-asia-vapor{fill:#bfe6f7;animation:ga-asia-vapor 5.4s ease-out infinite}
 @keyframes ga-asia-vapor{0%{transform:translateY(10px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
-.ga-asia .ga-asia-spark{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-asia-spark 2.2s ease-in-out infinite}
+.ga-asia .ga-asia-spark{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-asia-spark 3.3s ease-in-out infinite}
 @keyframes ga-asia-spark{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1.25);opacity:1}}
-.ga-asia .ga-asia-wave{fill:none;stroke:#5aa7d4;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-asia-flow 2.2s linear infinite}
+.ga-asia .ga-asia-wave{fill:none;stroke:#5aa7d4;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-asia-flow 3.3s linear infinite}
 .ga-asia .ga-asia-leader{stroke:#7a8b8d;stroke-width:1.4;stroke-dasharray:4 4;fill:none}
 @media (prefers-reduced-motion:reduce){.ga-asia *{animation-play-state:paused!important}}
 </style>
@@ -82,9 +82,9 @@ _ASIA_HTML = r"""
 <g><circle class="ga-asia-vapor" cx="712" cy="262" r="5"/><circle class="ga-asia-vapor" cx="736" cy="274" r="4" style="animation-delay:1.2s"/><circle class="ga-asia-vapor" cx="62" cy="296" r="4.6" style="animation-delay:.6s"/></g>
 
 <!-- 中部高原高亮（真实地形之上） -->
-<ellipse data-part="highland" cx="340" cy="198" rx="74" ry="41" fill="rgba(255,190,80,.16)" stroke="#a96f2e" stroke-width="2.2" stroke-dasharray="7 5"/>
-<ellipse class="ga-asia-ring" cx="340" cy="198" rx="74" ry="41"/>
-<ellipse class="ga-asia-ring ga-asia-ring2" cx="340" cy="198" rx="74" ry="41"/>
+<polygon data-part="highland" points="272,190 300,164 348,156 396,168 416,196 400,226 352,240 302,232 274,214" fill="rgba(255,190,80,.20)" stroke="#a96f2e" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<polygon class="ga-asia-ring" points="272,190 300,164 348,156 396,168 416,196 400,226 352,240 302,232 274,214"/>
+<polygon class="ga-asia-ring ga-asia-ring2" points="272,190 300,164 348,156 396,168 416,196 400,226 352,240 302,232 274,214"/>
 <g><circle class="ga-asia-spark" cx="322" cy="188" r="3.4"/><circle class="ga-asia-spark" cx="362" cy="180" r="2.8" style="animation-delay:.7s"/><circle class="ga-asia-spark" cx="398" cy="192" r="3" style="animation-delay:1.4s"/></g>
 <rect data-part="highland" x="8" y="166" width="142" height="54" rx="10" fill="#ffffff" opacity=".9"/>
 <text data-part="highland" x="79" y="190" text-anchor="middle" class="ga-asia-lab">青藏高原</text>
@@ -143,23 +143,23 @@ _MONSOON_HTML = r"""
 .ga-mon .ga-mon-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
 .ga-mon .ga-mon-sea{font-size:15px;font-weight:700;fill:#ffffff;letter-spacing:4px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
 .ga-mon .ga-mon-seasm{font-size:12.5px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
-.ga-mon .ga-mon-winter{animation:ga-mon-win 12s ease-in-out infinite}
-.ga-mon .ga-mon-summer{animation:ga-mon-sum 12s ease-in-out infinite}
+.ga-mon .ga-mon-winter{animation:ga-mon-win 18s ease-in-out infinite}
+.ga-mon .ga-mon-summer{animation:ga-mon-sum 18s ease-in-out infinite}
 @keyframes ga-mon-win{0%,42%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
 @keyframes ga-mon-sum{0%,42%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
-.ga-mon .ga-mon-cold{fill:none;stroke:#1d5fd6;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
-.ga-mon .ga-mon-warm{fill:none;stroke:#e0532f;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
-.ga-mon .ga-mon-wet{fill:none;stroke:#0d8a68;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
+.ga-mon .ga-mon-cold{fill:none;stroke:#1d5fd6;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1.5s linear infinite}
+.ga-mon .ga-mon-warm{fill:none;stroke:#e0532f;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1.5s linear infinite}
+.ga-mon .ga-mon-wet{fill:none;stroke:#0d8a68;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1.5s linear infinite}
 @keyframes ga-mon-flow{to{stroke-dashoffset:-38}}
-.ga-mon .ga-mon-rain{stroke:#2b8fd6;stroke-width:3;stroke-linecap:round;animation:ga-mon-rain 1.1s linear infinite}
+.ga-mon .ga-mon-rain{stroke:#2b8fd6;stroke-width:3;stroke-linecap:round;animation:ga-mon-rain 1.65s linear infinite}
 @keyframes ga-mon-rain{0%{transform:translateY(-6px);opacity:0}35%{opacity:1}100%{transform:translateY(16px);opacity:0}}
-.ga-mon .ga-mon-snow{fill:#ffffff;animation:ga-mon-snow 3.4s linear infinite}
+.ga-mon .ga-mon-snow{fill:#ffffff;animation:ga-mon-snow 5.1s linear infinite}
 @keyframes ga-mon-snow{0%{transform:translateY(-8px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
-.ga-mon .ga-mon-pulse{transform-origin:center;transform-box:fill-box;animation:ga-mon-pulse 2.6s ease-in-out infinite}
+.ga-mon .ga-mon-pulse{transform-origin:center;transform-box:fill-box;animation:ga-mon-pulse 3.9s ease-in-out infinite}
 @keyframes ga-mon-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-.ga-mon .ga-mon-mote{animation:ga-mon-mote 2.8s ease-in-out infinite}
+.ga-mon .ga-mon-mote{animation:ga-mon-mote 4.2s ease-in-out infinite}
 @keyframes ga-mon-mote{0%{transform:translate(0,0);opacity:0}30%{opacity:.95}100%{transform:translate(46px,30px);opacity:0}}
-.ga-mon .ga-mon-hand{animation:ga-mon-hand 12s ease-in-out infinite}
+.ga-mon .ga-mon-hand{animation:ga-mon-hand 18s ease-in-out infinite}
 @keyframes ga-mon-hand{0%,42%{transform:translateX(0)}52%,92%{transform:translateX(300px)}100%{transform:translateX(0)}}
 @media (prefers-reduced-motion:reduce){.ga-mon *{animation-play-state:paused!important}}
 </style>
@@ -249,21 +249,21 @@ _JAPAN_HTML = r"""
 .ga-jp .ga-jp-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
 .ga-jp .ga-jp-sea{font-size:14px;font-weight:700;fill:#ffffff;letter-spacing:3px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
 .ga-jp .ga-jp-white{font-size:13px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(40,20,10,.45);stroke-width:3px;stroke-linejoin:round}
-.ga-jp .ga-jp-arrow{fill:none;stroke:#ffffff;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1s linear infinite}
-.ga-jp .ga-jp-arrow-d{fill:none;stroke:#173a3a;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-jp-flow 1.2s linear infinite}
-.ga-jp .ga-jp-arrow-r{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1s linear infinite}
+.ga-jp .ga-jp-arrow{fill:none;stroke:#ffffff;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1.5s linear infinite}
+.ga-jp .ga-jp-arrow-d{fill:none;stroke:#173a3a;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-jp-flow 1.8s linear infinite}
+.ga-jp .ga-jp-arrow-r{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1.5s linear infinite}
 @keyframes ga-jp-flow{to{stroke-dashoffset:-38}}
-.ga-jp .ga-jp-magma{fill:#ffb03a;animation:ga-jp-rise 2.6s ease-in infinite}
+.ga-jp .ga-jp-magma{fill:#ffb03a;animation:ga-jp-rise 3.9s ease-in infinite}
 @keyframes ga-jp-rise{0%{transform:translateY(18px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
-.ga-jp .ga-jp-plume{fill:#8d99a6;fill-opacity:.72;transform-origin:center;transform-box:fill-box;animation:ga-jp-plume 3.6s ease-out infinite}
+.ga-jp .ga-jp-plume{fill:#8d99a6;fill-opacity:.72;transform-origin:center;transform-box:fill-box;animation:ga-jp-plume 5.4s ease-out infinite}
 @keyframes ga-jp-plume{0%{transform:translateY(8px) scale(.55);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px) scale(1.3);opacity:0}}
-.ga-jp .ga-jp-ring{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-jp-ring 2.4s ease-out infinite}
+.ga-jp .ga-jp-ring{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-jp-ring 3.6s ease-out infinite}
 @keyframes ga-jp-ring{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
-.ga-jp .ga-jp-shake{animation:ga-jp-shake 2.4s ease-in-out infinite}
+.ga-jp .ga-jp-shake{animation:ga-jp-shake 3.6s ease-in-out infinite}
 @keyframes ga-jp-shake{0%,88%,100%{transform:translateX(0)}91%{transform:translateX(-2px)}94%{transform:translateX(2px)}97%{transform:translateX(-1px)}}
-.ga-jp .ga-jp-wave{fill:none;stroke:#bfe6f5;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 9;animation:ga-jp-flow 2s linear infinite}
+.ga-jp .ga-jp-wave{fill:none;stroke:#bfe6f5;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 9;animation:ga-jp-flow 3s linear infinite}
 .ga-jp .ga-jp-strata{fill:none;stroke:rgba(90,55,25,.35);stroke-width:2;stroke-dasharray:14 9}
-.ga-jp .ga-jp-lava{fill:none;stroke:#ff7a2f;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 6;animation:ga-jp-flow .9s linear infinite}
+.ga-jp .ga-jp-lava{fill:none;stroke:#ff7a2f;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 6;animation:ga-jp-flow .13.5s linear infinite}
 .ga-jp .ga-jp-leader{stroke:#7a8b8d;stroke-width:1.4;stroke-dasharray:4 4;fill:none}
 @media (prefers-reduced-motion:reduce){.ga-jp *{animation-play-state:paused!important}}
 </style>
@@ -394,14 +394,14 @@ _MALACCA_HTML = r"""
 .ga-mal .ga-mal-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
 .ga-mal .ga-mal-sea{font-size:16px;font-weight:700;fill:#ffffff;letter-spacing:4px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
 .ga-mal .ga-mal-seasm{font-size:12.5px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
-.ga-mal .ga-mal-route{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mal-flow 1.05s linear infinite}
+.ga-mal .ga-mal-route{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mal-flow 1.58s linear infinite}
 .ga-mal .ga-mal-r1{stroke:#d64541}.ga-mal .ga-mal-r2{stroke:#e8a13a}.ga-mal .ga-mal-r3{stroke:#0d8a68}
 @keyframes ga-mal-flow{to{stroke-dashoffset:-38}}
-.ga-mal .ga-mal-hub{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-mal-hub 2.4s ease-out infinite}
+.ga-mal .ga-mal-hub{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-mal-hub 3.6s ease-out infinite}
 @keyframes ga-mal-hub{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.8);opacity:0}}
-.ga-mal .ga-mal-wake{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-mal-wake 2.6s ease-out infinite}
+.ga-mal .ga-mal-wake{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-mal-wake 3.9s ease-out infinite}
 @keyframes ga-mal-wake{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-.ga-mal .ga-mal-wave{fill:none;stroke:#cfeaf8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:11 9;animation:ga-mal-flow 2.4s linear infinite}
+.ga-mal .ga-mal-wave{fill:none;stroke:#cfeaf8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:11 9;animation:ga-mal-flow 3.6s linear infinite}
 @media (prefers-reduced-motion:reduce){.ga-mal *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
@@ -470,8 +470,8 @@ _MALACCA_HTML = r"""
 <path d="M24 -2 L24 -14 M24 -14 L30 -8" stroke="#37474f" stroke-width="1.6" fill="none"/>
 </g>
 </defs>
-<g><use href="#gaMalCargo"><animateMotion dur="15s" repeatCount="indefinite" rotate="auto" path="M60 115 L120 119 L192 142 L248 165 L304 196 L356 231 L400 258 L440 281 L474 297 L504 294 L536 262 L592 200 L660 123 L736 60"/></use></g>
-<g opacity=".96"><use href="#gaMalCargo"><animateMotion dur="17s" begin="-8s" repeatCount="indefinite" rotate="auto" path="M748 44 L672 108 L604 188 L546 252 L514 284 L482 288 L448 272 L408 248 L364 220 L312 185 L256 154 L198 131 L128 107 L66 100"/></use></g>
+<g><use href="#gaMalCargo"><animateMotion dur="22.5s" repeatCount="indefinite" rotate="auto" path="M60 115 L120 119 L192 142 L248 165 L304 196 L356 231 L400 258 L440 281 L474 297 L504 294 L536 262 L592 200 L660 123 L736 60"/></use></g>
+<g opacity=".96"><use href="#gaMalCargo"><animateMotion dur="25.5s" begin="-12s" repeatCount="indefinite" rotate="auto" path="M748 44 L672 108 L604 188 L546 252 L514 284 L482 288 L448 272 L408 248 L364 220 L312 185 L256 154 L198 131 L128 107 L66 100"/></use></g>
 
 <rect x="34" y="448" width="430" height="36" rx="10" fill="#0b4f78" opacity=".9"/>
 <text x="52" y="471" font-size="14" font-weight="700" fill="#ffffff">“海上生命线”：东亚进口石油多经此运输</text>
@@ -483,7 +483,7 @@ _MALACCA_HTML = r"""
 ANIMS_A = {
     "asia_profile": {
         "title": "亚洲地势与放射状水系",
-        "dur": 10,
+        "dur": 18,
         "readouts": [["剖面海拔（示意）", "米", 0], ["距东海（示意）", "千米", 0]],
         "steps": [
             {"part": "west", "at": 0.0, "label": "西部：伊朗高原", "vals": [1500, 5200],
@@ -506,7 +506,7 @@ ANIMS_A = {
     },
     "monsoon": {
         "title": "亚洲季风：冬夏风向相反",
-        "dur": 12,
+        "dur": 22,
         "readouts": [["海陆温差（陆−海，示意）", "℃", 0], ["陆地月降水（示意）", "毫米", 0]],
         "steps": [
             {"part": "winter", "at": 0.02, "label": "冬季风：陆→海", "vals": [-20, 10],
@@ -525,7 +525,7 @@ ANIMS_A = {
     },
     "japan_subduction": {
         "title": "日本群岛与板块俯冲",
-        "dur": 8,
+        "dur": 14,
         "readouts": [["俯冲板片深度（示意）", "千米", 0], ["岩浆温度（示意）", "℃", 0]],
         "steps": [
             {"part": "pacific", "at": 0.0, "label": "太平洋板块西移", "vals": [0, 0],
@@ -546,7 +546,7 @@ ANIMS_A = {
     },
     "malacca": {
         "title": "马六甲海峡：咽喉要道",
-        "dur": 11,
+        "dur": 20,
         "readouts": [["航程进度", "%", 0], ["距新加坡（示意）", "千米", 0]],
         "steps": [
             {"part": "indian", "at": 0.0, "label": "自印度洋驶入", "vals": [0, 850],

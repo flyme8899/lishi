@@ -24,50 +24,39 @@ D07 = svg('''
   <marker id="ar2" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
     <path d="M0,0 L9,4.5 L0,9 z" fill="#A9793F"/></marker>
 </defs>
-<path d="M118,118 C198,84 320,72 432,78 C544,84 646,94 726,120 C796,142 830,192 822,252
-         C814,314 778,364 716,396 C644,434 534,452 424,446 C314,440 214,414 154,374
-         C98,336 80,280 90,220 C98,170 104,136 118,118 Z"
-      fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
-<!-- 四周平原 -->
-<ellipse cx="268" cy="164" rx="74" ry="26" fill="#C3D6B8" opacity=".85"/>
-<ellipse cx="636" cy="172" rx="66" ry="24" fill="#C3D6B8" opacity=".85"/>
-<ellipse cx="446" cy="404" rx="78" ry="22" fill="#C3D6B8" opacity=".85"/>
-<ellipse cx="248" cy="330" rx="42" ry="22" fill="#C3D6B8" opacity=".85"/>
-<text x="268" y="169" text-anchor="middle" font-size="14.5" fill="#3F5842" ''' + FONT + '''>西西伯利亚平原</text>
-<text x="636" y="177" text-anchor="middle" font-size="14.5" fill="#3F5842" ''' + FONT + '''>东北平原</text>
-<text x="446" y="409" text-anchor="middle" font-size="14.5" fill="#3F5842" ''' + FONT + '''>恒河—印度河平原</text>
-<text x="248" y="335" text-anchor="middle" font-size="14" fill="#3F5842" ''' + FONT + '''>美索不达米亚</text>
-<!-- 中部高原 -->
-<path d="M356,198 C398,172 460,164 510,180 C556,194 578,226 568,258
-         C558,290 522,312 476,318 C428,324 388,306 368,278 C348,250 340,218 356,198 Z"
-      fill="#C9A46A" stroke="#9C7840" stroke-width="2"/>
-<text x="466" y="244" text-anchor="middle" font-size="17" fill="#4A3A22" font-weight="600" ''' + FONT + '''>青藏高原·帕米尔高原</text>
-<text x="466" y="270" text-anchor="middle" font-size="14.5" fill="#6B5636" ''' + FONT + '''>亚洲地势中心，“世界屋脊”</text>
-<!-- 放射状河流 -->
-<path d="M470,196 C472,158 480,128 492,102" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
-<path d="M516,192 C572,166 630,140 686,120" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
-<path d="M562,236 C640,236 702,242 764,250" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
-<path d="M470,318 C470,354 464,392 456,424" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
-<path d="M392,306 C346,330 306,354 274,378" fill="none" stroke="#2F5D7C" stroke-width="3" marker-end="url(#ar)"/>
-<path d="M356,242 C312,246 262,250 216,256" fill="none" stroke="#A9793F" stroke-width="2.6" stroke-dasharray="9 7" marker-end="url(#ar2)"/>
-<!-- 海洋标注 -->
-<text x="452" y="42" text-anchor="middle" font-size="17" fill="#2F5D7C" ''' + FONT + '''>北 冰 洋</text>
-<text x="836" y="286" text-anchor="end" font-size="17" fill="#2F5D7C" ''' + FONT + '''>太 平 洋</text>
-<text x="470" y="512" text-anchor="middle" font-size="17" fill="#2F5D7C" ''' + FONT + '''>印 度 洋</text>
-<text x="62" y="252" font-size="16" fill="#2F5D7C" ''' + FONT + '''>地中海</text>
-<!-- 内流区 -->
-<ellipse cx="298" cy="270" rx="60" ry="34" fill="none" stroke="#A9793F" stroke-width="2" stroke-dasharray="7 6"/>
-<text x="298" y="266" text-anchor="middle" font-size="14.5" fill="#8A6329" ''' + FONT + '''>内流区</text>
-<text x="298" y="286" text-anchor="middle" font-size="13" fill="#8A6329" ''' + FONT + '''>塔里木河·阿姆河</text>
-<!-- 三大半岛 -->
-<text x="560" y="404" text-anchor="middle" font-size="14" fill="#5A5344" ''' + FONT + '''>中南半岛</text>
-<text x="668" y="368" text-anchor="middle" font-size="14" fill="#5A5344" ''' + FONT + '''>印度半岛</text>
-<text x="470" y="452" text-anchor="middle" font-size="13.5" fill="#5A5344" ''' + FONT + '''>阿拉伯半岛</text>
-<!-- 图例 -->
+<!-- 按底图范围 lon38-152 lat4-73 真实经纬度落点：半透明多边形+边界线，无椭圆团块 -->
+<polygon points="134,55 237,39 347,55 379,102 347,149 237,164 142,141 111,102" fill="#7FB069" fill-opacity="0.34" stroke="#4E7D3A" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="655,188 711,180 750,196 734,227 695,243 655,227" fill="#7FB069" fill-opacity="0.34" stroke="#4E7D3A" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="237,360 276,337 332,352 395,368 426,391 395,403 332,391 268,391" fill="#7FB069" fill-opacity="0.34" stroke="#4E7D3A" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="39,305 79,313 79,344 47,340 32,321" fill="#7FB069" fill-opacity="0.34" stroke="#4E7D3A" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="245" y="102" text-anchor="middle" font-size="14.5" fill="#3F5842" ''' + FONT + '''>西西伯利亚平原</text>
+<text x="703" y="207" text-anchor="middle" font-size="14.5" fill="#3F5842" ''' + FONT + '''>东北平原</text>
+<text x="332" y="373" text-anchor="middle" font-size="14.5" fill="#3F5842" ''' + FONT + '''>恒河—印度河平原</text>
+<text x="59" y="322" text-anchor="middle" font-size="13.5" fill="#3F5842" ''' + FONT + '''>美索不达米亚</text>
+<polygon points="237,266 276,262 316,290 347,317 395,352 450,344 466,321 450,297 411,274 363,266 316,254 268,250" fill="#C98A3D" fill-opacity="0.38" stroke="#9C5A1E" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="363" y="299" text-anchor="middle" font-size="17" fill="#4A3A22" font-weight="600" ''' + FONT + '''>青藏高原·帕米尔高原</text>
+<text x="363" y="319" text-anchor="middle" font-size="14" fill="#6B5636" ''' + FONT + '''>亚洲地势中心，“世界屋脊”</text>
+<polygon points="111,243 189,219 292,227 395,235 411,254 347,252 268,243 174,258 118,262" fill="#E0B96A" fill-opacity="0.22" stroke="#A9793F" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="205" y="230" text-anchor="middle" font-size="14.5" fill="#8A6329" ''' + FONT + '''>内流区</text>
+<text x="205" y="248" text-anchor="middle" font-size="12.5" fill="#8A6329" ''' + FONT + '''>塔里木河·阿姆河</text>
+<path d="M395,203 L371,141 L332,86 L268,39" fill="none" stroke="#2F5D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M553,157 L608,102 L663,55 L703,16" fill="none" stroke="#2F5D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M450,321 L529,313 L608,321 L663,329" fill="none" stroke="#2F5D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M466,344 L489,399 L513,454 L529,501" fill="none" stroke="#2F5D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M347,337 L379,368 L403,399" fill="none" stroke="#2F5D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M292,297 L261,337 L229,380" fill="none" stroke="#2F5D7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M347,250 L292,247 L221,258" fill="none" stroke="#A9793F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#ar2)"/>
+<text x="489" y="20" text-anchor="middle" font-size="17" fill="#2F5D7C" ''' + FONT + '''>北 冰 洋</text>
+<text x="837" y="297" text-anchor="middle" font-size="17" fill="#2F5D7C" ''' + FONT + '''>太 平 洋</text>
+<text x="332" y="513" text-anchor="middle" font-size="17" fill="#2F5D7C" ''' + FONT + '''>印 度 洋</text>
+<text x="52" y="293" text-anchor="middle" font-size="14" fill="#2F5D7C" ''' + FONT + '''>地中海</text>
+<text x="55" y="391" text-anchor="middle" font-size="14" fill="#5A5344" ''' + FONT + '''>阿拉伯半岛</text>
+<text x="316" y="423" text-anchor="middle" font-size="14" fill="#5A5344" ''' + FONT + '''>印度半岛</text>
+<text x="497" y="442" text-anchor="middle" font-size="14" fill="#5A5344" ''' + FONT + '''>中南半岛</text>
 <g transform="translate(704,432)">
-  <rect x="-10" y="-20" width="196" height="92" rx="10" fill="#FFFFFF" opacity=".86" stroke="#D8D2C2"/>
-  <rect x="0" y="-8" width="16" height="12" fill="#C9A46A"/><text x="24" y="3" font-size="13.5" fill="#4A3A22" ''' + FONT + '''>高原、山地</text>
-  <rect x="0" y="14" width="16" height="12" fill="#C3D6B8"/><text x="24" y="25" font-size="13.5" fill="#3F5842" ''' + FONT + '''>平原</text>
+  <rect x="-10" y="-20" width="196" height="92" rx="10" fill="#FFFFFF" opacity=".88" stroke="#D8D2C2"/>
+  <rect x="0" y="-8" width="16" height="12" fill="#C98A3D" fill-opacity=".38" stroke="#9C5A1E"/><text x="24" y="3" font-size="13.5" fill="#4A3A22" ''' + FONT + '''>高原、山地</text>
+  <rect x="0" y="14" width="16" height="12" fill="#7FB069" fill-opacity=".34" stroke="#4E7D3A"/><text x="24" y="25" font-size="13.5" fill="#3F5842" ''' + FONT + '''>平原</text>
   <line x1="0" y1="44" x2="16" y2="44" stroke="#2F5D7C" stroke-width="3"/><text x="24" y="49" font-size="13.5" fill="#2F5D7C" ''' + FONT + '''>外流河（放射状）</text>
 </g>
 ''', base='d_d07')
@@ -85,13 +74,13 @@ D08 = svg('''
          C306,438 296,414 290,390 C284,366 284,346 296,330 Z"
       fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
 <!-- 苏门答腊 -->
-<ellipse cx="330" cy="470" rx="78" ry="26" transform="rotate(-18 330 470)" fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
+<ellipse cx="330" cy="470" rx="78" ry="26" transform="rotate(-18 330 470)" fill="''' + LAND + '''" fill-opacity=".12" stroke="#B9AF97" stroke-width="2"/>
 <!-- 加里曼丹 -->
 <path d="M470,392 C512,372 566,376 588,402 C608,426 596,460 562,474
          C526,488 482,482 462,458 C446,438 448,406 470,392 Z"
       fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
 <!-- 爪哇 -->
-<ellipse cx="470" cy="500" rx="92" ry="17" fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
+<ellipse cx="470" cy="500" rx="92" ry="17" fill="''' + LAND + '''" fill-opacity=".12" stroke="#B9AF97" stroke-width="2"/>
 <!-- 菲律宾 -->
 <path d="M600,140 C620,128 636,140 634,164 C632,190 620,210 606,206 C592,200 588,176 592,160 Z"
       fill="''' + LAND + '''" stroke="#B9AF97" stroke-width="2"/>
@@ -184,7 +173,7 @@ D09B = svg('''
   C646,310 630,350 600,380 C570,410 520,424 470,420 C420,416 370,400 330,376
   C290,352 262,318 250,280 C240,246 236,206 250,180 Z"
   fill="none" stroke="#8C8069" stroke-width="2.5"/>
-<ellipse cx="540" cy="462" rx="24" ry="14" fill="#D9C79B" stroke="#8C8069" stroke-width="2"/>
+<polygon points="518,456 540,448 562,456 558,472 536,478 520,470" fill="#D9C79B" fill-opacity=".4" stroke="#8C8069" stroke-width="2" stroke-linejoin="round"/>
 <text x="540" y="492" text-anchor="middle" font-size="13" fill="#6C6558" ''' + FONT + '''>塔斯马尼亚岛</text>
 <text x="470" y="292" text-anchor="middle" font-size="15" fill="#6B5636" ''' + FONT + '''>中部干旱区</text>
 <text x="470" y="314" text-anchor="middle" font-size="13.5" fill="#6B5636" ''' + FONT + '''>沙漠·半沙漠</text>

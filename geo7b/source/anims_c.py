@@ -11,29 +11,29 @@ _CSS = """
 .gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
 .gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:3px}
 .gc-wrap path[fill*="-land"]{opacity:.14}.gc-wrap g[clip-path]{opacity:.62}
-.gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.1s linear infinite}
+.gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.65s linear infinite}
 @keyframes gc-dash{to{stroke-dashoffset:-28}}
-.gc-fall{animation:gc-fall 1.9s ease-in infinite}
+.gc-fall{animation:gc-fall 2.85s ease-in infinite}
 @keyframes gc-fall{0%{transform:translateY(-10px);opacity:0}25%{opacity:1}100%{transform:translateY(30px);opacity:0}}
-.gc-rise{animation:gc-rise 2.6s ease-out infinite}
+.gc-rise{animation:gc-rise 3.9s ease-out infinite}
 @keyframes gc-rise{0%{transform:translateY(10px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
-.gc-pulse{transform-box:fill-box;transform-origin:center;animation:gc-pulse 2.6s ease-in-out infinite}
+.gc-pulse{transform-box:fill-box;transform-origin:center;animation:gc-pulse 3.9s ease-in-out infinite}
 @keyframes gc-pulse{0%,100%{transform:scale(1);opacity:.88}50%{transform:scale(1.09);opacity:1}}
-.gc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gc-sway 3.2s ease-in-out infinite}
+.gc-sway{transform-box:fill-box;transform-origin:50% 100%;animation:gc-sway 4.8s ease-in-out infinite}
 @keyframes gc-sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
-.gc-drift{animation:gc-drift 6s ease-in-out infinite alternate}
+.gc-drift{animation:gc-drift 9s ease-in-out infinite alternate}
 @keyframes gc-drift{from{transform:translateX(-9px)}to{transform:translateX(13px)}}
-.gc-spin{transform-box:fill-box;transform-origin:center;animation:gc-spin 16s linear infinite}
+.gc-spin{transform-box:fill-box;transform-origin:center;animation:gc-spin 24s linear infinite}
 @keyframes gc-spin{to{transform:rotate(360deg)}}
-.gc-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:gc-flicker 1s ease-in-out infinite alternate}
+.gc-flicker{transform-box:fill-box;transform-origin:50% 100%;animation:gc-flicker 1.5s ease-in-out infinite alternate}
 @keyframes gc-flicker{from{transform:scaleY(.86) scaleX(1)}to{transform:scaleY(1.14) scaleX(.94)}}
-.gc-wave{animation:gc-wave 3.4s ease-in-out infinite alternate}
+.gc-wave{animation:gc-wave 5.1s ease-in-out infinite alternate}
 @keyframes gc-wave{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
-.gc-mote{animation:gc-mote 3.4s ease-out infinite}
+.gc-mote{animation:gc-mote 5.1s ease-out infinite}
 @keyframes gc-mote{0%{transform:translateY(8px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
-.gc-twinkle{transform-box:fill-box;transform-origin:center;animation:gc-twinkle 2.4s ease-in-out infinite}
+.gc-twinkle{transform-box:fill-box;transform-origin:center;animation:gc-twinkle 3.6s ease-in-out infinite}
 @keyframes gc-twinkle{0%,100%{transform:scale(.55);opacity:.4}50%{transform:scale(1.2);opacity:1}}
-.gc-leaf{transform-box:fill-box;transform-origin:center;animation:gc-leaf 4.2s ease-in-out infinite}
+.gc-leaf{transform-box:fill-box;transform-origin:center;animation:gc-leaf 6.3s ease-in-out infinite}
 @keyframes gc-leaf{0%{transform:translate(0,0) rotate(0deg);opacity:0}25%{opacity:1}100%{transform:translate(34px,42px) rotate(160deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){
   .gc-wrap *,.gc-wrap *::before,.gc-wrap *::after{
@@ -181,9 +181,9 @@ _AUS = _html("gc-aus", "澳大利亚年降水量半环状分布示意", """
   <path data-part="inland" d="M292,128 A162,162 0 1 1 292,402" fill="none" stroke="#7FB069" stroke-width="44" opacity=".34"/>
   <path data-part="inland" d="M326,162 A118,118 0 1 1 326,368" fill="none" stroke="#E3C878" stroke-width="42" opacity=".38"/>
   <path data-part="center" d="M356,196 A76,76 0 1 1 356,334" fill="none" stroke="#E8A868" stroke-width="40" opacity=".38"/>
-  <ellipse data-part="north" cx="360" cy="112" rx="86" ry="34" fill="#2E8B6E" opacity=".30"/>
-  <ellipse data-part="southwest" cx="222" cy="402" rx="52" ry="30" fill="#7FB069" opacity=".32"/>
-  <ellipse data-part="center" cx="392" cy="265" rx="66" ry="52" fill="#C95F38" opacity=".34"/>
+  <polygon data-part="north" points="282,104 330,82 404,80 446,102 430,132 366,144 300,130" fill="#2E8B6E" opacity=".28" stroke="#1E6B4F" stroke-width="2.2" stroke-dasharray="8 5" stroke-linejoin="round"/>
+  <polygon data-part="southwest" points="176,392 214,374 262,384 272,414 236,432 188,424" fill="#7FB069" opacity=".30" stroke="#4E7D3A" stroke-width="2.2" stroke-dasharray="8 5" stroke-linejoin="round"/>
+  <polygon data-part="center" points="336,238 386,216 444,232 458,278 424,316 362,312 330,278" fill="#C95F38" opacity=".30" stroke="#A8842C" stroke-width="2.2" stroke-dasharray="8 5" stroke-linejoin="round"/>
   <!-- 等降水量线（边界） -->
   <g fill="none" stroke-width="2.6" stroke-dasharray="8 5">
     <path d="M275,118 A183,183 0 1 1 275,412" stroke="#1E6B4F"/>
@@ -515,7 +515,7 @@ _POL = _html("gc-pol", "北极地区与南极地区对比示意", """
 ANIMS_C = {
     "usa_profile": {
         "title": "美国：40°N 剖面与农业带",
-        "dur": 8,
+        "dur": 14,
         "readouts": [["地势海拔（示意）", "米", 0], ["年降水量约", "毫米", 0]],
         "steps": [
             {"part": "west", "at": 0.0, "label": "西部高山·畜牧灌溉", "vals": [4000, 400],
@@ -536,7 +536,7 @@ ANIMS_C = {
     },
     "australia_rain": {
         "title": "澳大利亚：降水半环状分布",
-        "dur": 8,
+        "dur": 14,
         "readouts": [["年降水量约", "毫米", 0], ["距海岸（示意）", "千米", 0]],
         "steps": [
             {"part": "east", "at": 0.0, "label": "东部沿海多雨", "vals": [1200, 0],
@@ -559,7 +559,7 @@ ANIMS_C = {
     },
     "brazil_carbon": {
         "title": "巴西：亚马孙雨林的碳循环",
-        "dur": 8,
+        "dur": 14,
         "readouts": [["碳储量（示意指数）", "", 0], ["净吸碳（示意指数）", "", 0]],
         "steps": [
             {"part": "absorb", "at": 0.0, "label": "光合作用吸碳放氧", "vals": [100, 100],
@@ -580,7 +580,7 @@ ANIMS_C = {
     },
     "antarctic_ice": {
         "title": "南极：冰盖剖面与中国科考站",
-        "dur": 8,
+        "dur": 14,
         "readouts": [["科考站建成年份", "年", 0], ["冰层厚度约", "米", 0]],
         "steps": [
             {"part": "dome", "at": 0.0, "label": "巨厚冰盖·淡水宝库", "vals": [1985, 2000],
@@ -603,7 +603,7 @@ ANIMS_C = {
     },
     "polar_compare": {
         "title": "两极对比：北极与南极",
-        "dur": 8,
+        "dur": 14,
         "readouts": [["最低气温（示意）", "℃", 0], ["冰层厚度约", "米", 0]],
         "steps": [
             {"part": "north-sea", "at": 0.0, "label": "北极：陆包洋", "vals": [-40, 3],
