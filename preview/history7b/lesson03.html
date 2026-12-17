@@ -287,7 +287,12 @@ document.querySelectorAll('[data-module]').forEach(function(box){
  function setStep(i){
   steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
   stage.querySelectorAll('[data-step]').forEach(function(g){
-   g.classList.toggle('dim',i>=0&&+g.getAttribute('data-step')!==i);});}
+   g.classList.toggle('dim',i>=0&&+g.getAttribute('data-step')!==i);});
+  if(stage.querySelector('.bz-wrap')&&window.__bridgeStep)window.__bridgeStep(i);
+  var hz=stage.querySelector('.hz3d');
+  if(hz){if(window.__huoziStep)window.__huoziStep(i);
+   else{var hb=hz.querySelectorAll('[data-hz-step],.hz-btn,button');
+    if(i>=0&&hb[i])hb[i].click();}}}
  steps.forEach(function(s,j){s.addEventListener('click',function(){
   setStep(s.classList.contains('on')?-1:j);});});
  stage.querySelectorAll('.hot').forEach(function(h){
