@@ -270,4 +270,25 @@ figure.band .frame img{height:100%;width:auto;max-width:100%;object-fit:contain;
 border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .hero h2,.bar h2,.card h3,.node b,.think b,.remember b{text-wrap:balance}
 figcaption,.hero .right .cap,.animcap{text-wrap:pretty}
+/* ===== 2026-12-17 剖面图放大（owner 截图：亚洲 30°N 剖面太小）=====
+   band 页（亚洲/美国/东非裂谷/南极剖面，章+单课共 7 页）原为整行
+   min-height 280–330px，3:2 图被压到约 450px 宽、标注不可读。
+   改左大图右卡片：剖面图占满左侧整高（约 930px 宽，标注放大一倍），
+   4 张卡片与因果链移入右侧栏纵排。 */
+.bandgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:22px;flex:1;min-height:0}
+.bandgrid figure.band{align-items:stretch;justify-content:flex-start;min-height:0;margin:0}
+.bandgrid figure.band .frame{flex:1 1 auto;min-height:0;width:100%;display:flex;
+align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none}
+.bandgrid figure.band .frame img{width:100%;height:100%;max-width:100%;object-fit:contain}
+.bandgrid figure.band figcaption{flex:none;font-size:14.5px;line-height:1.6;margin-top:9px}
+.bandaside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.bandaside .cards.f4{grid-template-columns:1fr;gap:12px;flex:1 1 auto;align-content:stretch}
+.bandaside .card{padding:13px 18px;justify-content:center}
+.bandaside .card h3{font-size:19px;margin:0 0 5px}
+.bandaside .card p{font-size:15.8px;line-height:1.72}
+.bandaside .note{flex:none;font-size:15px;line-height:1.7;padding:12px 16px}
+@media (max-width:768px){
+ .bandgrid{grid-template-columns:1fr}
+ .bandgrid figure.band .frame img{height:auto}
+}
 """

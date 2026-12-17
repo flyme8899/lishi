@@ -109,13 +109,13 @@ def render_page(p, idx):
         legend = "".join('<span><i style="background:%s"></i>%s</span>' % (c, n) for c, n in p.get("legend", []))
         return ('<section class="page"><div class="bar"><span class="mark"></span><h2>%s</h2>'
                 '<span class="tag">%s</span></div>'
-                '<figure class="band" style="min-height:%dpx"><div class="frame"><img src="%s" alt="%s"></div>'
+                '<div class="bandgrid"><figure class="band"><div class="frame"><img src="%s" alt="%s"></div>'
                 '<figcaption>%s%s</figcaption></figure>'
-                '%s%s</section>'
-                % (p["h"], p.get("tag", ""), p.get("height", 330), p["src"], p["h"], p["cap"],
+                '<aside class="bandaside">%s%s</aside></div></section>'
+                % (p["h"], p.get("tag", ""), p["src"], p["h"], p["cap"],
                    ('<span class="legend" style="margin-top:5px">%s</span>' % legend) if legend else "",
-                   '<div style="margin-top:12px;flex:0 0 auto">%s</div>' % cards4_html(p["cards"]),
-                   '<div class="note" style="margin-top:12px">%s</div>' % p["note"] if p.get("note") else ""))
+                   cards4_html(p["cards"]),
+                   '<div class="note">%s</div>' % p["note"] if p.get("note") else ""))
     if t == "activity":
         qs = "".join('<div class="q"><button>%s</button><div class="lines"><i></i><i></i><i></i></div>'
                      '<div class="a">%s</div></div>' % (q, a) for q, a in p["qs"])
