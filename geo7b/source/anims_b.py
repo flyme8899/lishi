@@ -342,14 +342,15 @@ _oil_html = _fig(
  <marker id="gb-or-ah2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2F6FB2"/></marker>
  <marker id="gb-or-ah3" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1E7A4C"/></marker>
  <g id="gbOrTanker">
-  <path d="M-26 5 Q-38 8 -46 12 Q-34 12 -24 10Z" fill="#FFFFFF" opacity=".6"/>
-  <path d="M-24 -1 L16 -1 Q26 1 29 5 Q25 10 13 11 L-19 11 Q-25 6 -24 -1Z" fill="#37474F" stroke="#1C262B" stroke-width="1.1"/>
-  <path d="M-24 7 L27 7" stroke="#C62828" stroke-width="2.2"/>
-  <rect x="-12" y="-6" width="30" height="5" rx="2.5" fill="#8D6E63" stroke="rgba(0,0,0,.3)" stroke-width=".7"/>
-  <path d="M-6 -6 L-6 -1 M3 -6 L3 -1 M12 -6 L12 -1" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
-  <rect x="-23" y="-17" width="10" height="16" rx="1.6" fill="#ECEFF1" stroke="#90A4AE"/>
-  <rect x="-21" y="-14" width="6" height="3.4" fill="#173A3A"/>
-  <rect x="-22" y="-22" width="6" height="6" rx="1.2" fill="#C62828"/>
+  <!-- 俯视油轮：船头朝 +x、左右对称，rotate=auto 时任何航向船头顺航向不倒置 -->
+  <path d="M-28 -3 Q-44 -8 -54 -12 M-28 3 Q-44 8 -54 12" stroke="#FFFFFF" stroke-width="2.2" fill="none" opacity=".55" stroke-linecap="round"/>
+  <path d="M34 0 L14 -8 L-24 -8 Q-30 -8 -30 -3 L-30 3 Q-30 8 -24 8 L14 8Z" fill="#37474F" stroke="#1C262B" stroke-width="1.1"/>
+  <path d="M34 0 L14 -8 L14 8Z" fill="#546E7A"/>
+  <rect x="-12" y="-4.5" width="24" height="9" rx="4" fill="#8D6E63" stroke="rgba(0,0,0,.3)" stroke-width=".7"/>
+  <path d="M-4 -4.5 L-4 4.5 M4 -4.5 L4 4.5" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
+  <rect x="-29" y="-6" width="12" height="12" rx="2" fill="#ECEFF1" stroke="#90A4AE"/>
+  <rect x="-20" y="-4" width="3" height="8" fill="#173A3A"/>
+  <circle cx="-25" cy="0" r="2.4" fill="#C62828"/>
  </g>
 </defs>
 <image href="assets/base_b_oil_routes.jpg" width="800" height="500" preserveAspectRatio="none"/>
