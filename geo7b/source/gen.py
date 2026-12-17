@@ -302,8 +302,8 @@ h1{font-family:var(--serif);font-size:56px;line-height:1.08;margin:0 0 12px}h1 s
 <main class="wrap"><section class="hero"><span class="kicker">地理 · 人教版七年级下册</span>
 <h1>我们生活的世界<small>亚洲 · 邻近地区 · 其他地区 · 西半球 · 极地</small></h1>
 <p>五章整章课件与十五节单课同源套用：真实地图与 DEM 地形配图、过程动画演示、热点读图与点选配对，左舞台右讲解。</p>
-<div class="stats"><span class="stat"><b>5</b> 章</span><span class="stat"><b>15</b> 节单课</span><span class="stat"><b>14</b> 个动画模块</span><span class="stat">验收中</span></div></section>
-<div class="section-head"><h2>七年级下册 · 验收中</h2><p>进入整章课件，或从课时行直达单课。</p></div>
+<div class="stats"><span class="stat"><b>5</b> 章</span><span class="stat"><b>15</b> 节单课</span><span class="stat"><b>14</b> 个动画模块</span><span class="stat">已上线</span></div></section>
+<div class="section-head"><h2>七年级下册 · 已上线</h2><p>进入整章课件，或从课时行直达单课。</p></div>
 <div class="ch-grid">""" + "".join(cards) + """</div>
 <div class="section-head"><h2>后续学期</h2><p>位置已经留好，暂不放入内容。</p></div>
 <div class="grid-reserve">""" + soon + """</div>
