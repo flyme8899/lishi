@@ -376,7 +376,11 @@ footer{padding:22px 16px 36px}
       var f = document.createElement('div');
       f.className = 'jz-face ' + cls;
       f.style.backgroundImage = 'url(assets/img/m12-jiaozi-' + (k ? 'back' : 'front') + '.jpg)';
-      f.style.backgroundPosition = (-i * sw) + 'px 0';
+      /* 背面切片必须取镜像条带: 整张 rotateY(180) 后条带 i 出现在
+         屏幕右侧 (左右互换), 若背面仍取第 i 段, 段序整体镜像、
+         字形被 10px 切片打乱 (背面乱码)。取第 N-1-i 段后,
+         屏幕左→右正好读背面图左→右; 段内方向经两次翻转已正。 */
+      f.style.backgroundPosition = (-(k ? (N - 1 - i) : i) * sw) + 'px 0';
       strip.appendChild(f);
     });
     note.appendChild(strip);
