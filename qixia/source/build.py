@@ -164,14 +164,14 @@ def index_page():
 </div></article>'''
     body = f'''<main class="wrap">
 <section class="hero"><span class="glyph" aria-hidden="true">唐</span>
-<div class="eyebrow">中国历史 · 七年级下册 · 验收中</div>
+<div class="eyebrow">中国历史 · 七年级下册 · 已上线</div>
 <h1>隋唐至明清</h1>
 <p>三个单元、23 课：大运河与长安坊市、辽宋夏金元并立、郑和航线与北京城中轴线。
 每课一个<span class="nowrap">互动模块</span>，章课件与单课套用<span class="nowrap">同一模块</span>，<span class="nowrap">分步联动</span>、动画可暂停拖动。</p>
 <div class="stats"><span class="stat"><b>3</b>个单元</span>
 <span class="stat"><b>23</b>课</span><span class="stat"><b>23</b>个互动模块</span>
 <span class="stat"><b>46</b>道检测题</span></div></section>
-<div class="sec-head"><h2>七年级下册</h2><span class="tag">验收中</span>
+<div class="sec-head"><h2>七年级下册</h2><span class="tag">已上线</span>
 <p>中国古代史 · 隋唐时期至明清时期</p></div>
 <div class="grid">{cards}</div>
 <div class="sec-head"><h2>后续学期</h2><span class="tag soon">预留 · 建设中</span>
