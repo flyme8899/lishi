@@ -327,9 +327,9 @@ def _s20():
     left = R(36, 100, 292, 448, "#eef3da", 18, "#8aa86b", 2)
     left += T(182, 138, "玉米 · 甘薯传入", 24, "#4d6b35")
     left += T(182, 166, "美洲 → 中国 · 高产耐旱", 18, TEAL, "middle", 600)
-    left += PHOTO("m20-corn", 52, 180, 260, 150, "玉米 Asbestos CC BY-SA 2.0")
+    left += PHOTO("m20-corn", 52, 180, 260, 150, "Asbestos · CC BY-SA 2.0")
     left += T(182, 358, "玉米", 21, INK)
-    left += PHOTO("m20-sweet", 52, 370, 260, 118, "甘薯 Llez CC BY-SA 3.0")
+    left += PHOTO("m20-sweet", 52, 370, 260, 118, "Llez · CC BY-SA 3.0")
     left += T(182, 516, "甘薯 · 山地丘陵也能种", 19, INK)
     left += T(182, 540, "养活更多人口", 17, "#4d6b35", "middle", 600)
     b += G(0, left + HOT(0, 84, 140))
@@ -350,7 +350,7 @@ def _s20():
     # right workshop
     right = R(660, 100, 264, 448, "#f7ead9", 18, "#b98d4f", 2)
     right += T(792, 140, "手工工场", 24, "#8a4b2f")
-    right += PHOTO("m20-hongcun", 676, 156, 232, 140, "徽州宏村 Tom Thai CC BY 2.0")
+    right += PHOTO("m20-hongcun", 676, 156, 232, 140, "Tom Thai · CC BY 2.0")
     right += T(792, 322, "徽商故里 · 宏村", 18, "#6b5433", "middle", 600)
     # loom
     right += R(716, 356, 152, 96, "#e8d5ae", 8, "#8a6d3b", 3)
@@ -412,7 +412,7 @@ def _s21():
 def _s22():
     b = HEAD(22, "乡村年节 · 实景与节日年轮", "照片为今日年俗")
     # dragon dance photo (step0)
-    g0 = PHOTO("m22-dragon", 36, 96, 612, 316, "舞龙 龙女 CC BY 2.5 cn")
+    g0 = PHOTO("m22-dragon", 36, 96, 612, 316, "龙女 · CC BY 2.5 cn")
     g0 += R(56, 116, 230, 42, "rgba(255,253,244,.94)", 11, "#a98a56", 2) + T(171, 145, "舞龙 · 社火闹新春", 20, RED)
     b += G(0, g0 + HOT(0, 620, 124))
     # market card (step1)
@@ -422,7 +422,7 @@ def _s22():
     g1 += T(60, 528, "儿童放爆竹，村村热闹", 18, INK, "start", 650)
     b += G(1, g1 + HOT(1, 404, 452))
     # couplets photo (step2)
-    g2 = PHOTO("m22-chunlian", 448, 424, 200, 124, "春联 Aaaatu CC BY-SA 4.0")
+    g2 = PHOTO("m22-chunlian", 448, 424, 200, 124, "Aaaatu · CC BY-SA 4.0")
     g2 += R(448, 424, 200, 40, "rgba(255,253,244,.92)", 11, "#a98a56", 2) + T(548, 452, "贴春联 · 拜年", 19, RED)
     b += G(2, g2 + HOT(2, 620, 452))
     # festival wheel right (step3)
