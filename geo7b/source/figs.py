@@ -6,9 +6,14 @@ OCEAN = "#E6F0F4"
 LAND = "#F1EBD9"
 
 
-def svg(inner, bg=OCEAN):
+def svg(inner, bg=OCEAN, base=None):
+    img = ('<image href="assets/base_%s.jpg" width="900" height="540" '
+           'preserveAspectRatio="none"/>' % base) if base else ''
+    style = ('<style>text{paint-order:stroke;stroke:rgba(255,255,255,.82);'
+             'stroke-width:3px}path[fill="#F1EBD9"]{opacity:.12}</style>')
     return ('<svg viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg">'
-            '<rect width="900" height="540" fill="%s"/>%s</svg>' % (bg, inner))
+            '<rect width="900" height="540" fill="%s"/>%s%s%s</svg>'
+            % (bg, img, style, inner))
 
 
 # ---------------------------------------------------------------- 07 亚洲地势
@@ -65,7 +70,7 @@ D07 = svg('''
   <rect x="0" y="14" width="16" height="12" fill="#C3D6B8"/><text x="24" y="25" font-size="13.5" fill="#3F5842" ''' + FONT + '''>平原</text>
   <line x1="0" y1="44" x2="16" y2="44" stroke="#2F5D7C" stroke-width="3"/><text x="24" y="49" font-size="13.5" fill="#2F5D7C" ''' + FONT + '''>外流河（放射状）</text>
 </g>
-''')
+''', base='d_d07')
 
 # ---------------------------------------------------------------- 08 东南亚十字路口
 D08 = svg('''
@@ -116,7 +121,7 @@ D08 = svg('''
   <text x="30" y="25" font-size="13.5" fill="#6C6558" ''' + FONT + '''>南北向航道</text>
   <text x="0" y="58" font-size="13.5" fill="#8E3220" ''' + FONT + '''>十字路口：两洋之间的最短航线</text>
 </g>
-''')
+''', base='d_d08')
 
 # ---------------------------------------------------------------- 09 非洲气候带
 D09A = svg('''
@@ -158,7 +163,7 @@ D09A = svg('''
   <text x="0" y="230" font-size="13.5" fill="#8E3220" ''' + FONT + '''>赤道穿中部 → 热</text>
   <text x="0" y="250" font-size="13.5" fill="#8E3220" ''' + FONT + '''>带面积最大</text>
 </g>
-''')
+''', base='d_d09a')
 
 # ---------------------------------------------------------------- 09 澳大利亚半环状
 D09B = svg('''
@@ -197,7 +202,7 @@ D09B = svg('''
   <text x="0" y="218" font-size="13.5" fill="#8E3220" ''' + FONT + '''>人口与农业随之“半环”</text>
   <text x="0" y="238" font-size="13.5" fill="#8E3220" ''' + FONT + '''>状”分布在东南沿海</text>
 </g>
-''')
+''', base='d_d09b')
 
 # ---------------------------------------------------------------- 10 美国农业带
 D10 = svg('''
@@ -238,7 +243,7 @@ D10 = svg('''
   <text x="0" y="188" font-size="13" fill="#8E3220" ''' + FONT + '''>乳畜带靠市场，玉米带</text>
   <text x="0" y="206" font-size="13" fill="#8E3220" ''' + FONT + '''>靠土壤气候</text>
 </g>
-''')
+''', base='d_d10')
 
 # ---------------------------------------------------------------- 11 南极科考站
 D11 = svg('''
@@ -264,4 +269,4 @@ D11 = svg('''
 </g>
 <text x="654" y="196" font-size="13.5" fill="#6C6558" ''' + FONT + '''>五个考察站</text>
 <text x="654" y="218" font-size="13.5" fill="#8E3220" ''' + FONT + '''>沿海 4 站 + 内陆 1 站</text>
-''')
+''', base='d_d11')

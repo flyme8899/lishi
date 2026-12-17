@@ -2,14 +2,15 @@
 """地理七下动画模块 C：内联 SVG + CSS 动画（800×500，类名 gc- 前缀隔离）。
 
 ANIMS_C: name -> dict(title, html, caption, think, remember)
-所有图形均为教学示意图（非比例尺地图），图内已注明示意性质。
+底图为真实地形（Natural Earth 海岸线/水系 + Terrarium DEM 山体阴影分层设色），标注覆盖其上；剖面为示意。
 动画尊重 prefers-reduced-motion：用户要求减少动态时全部暂停。
 """
 
 _CSS = """
 .gc-wrap{width:100%;max-width:800px;margin:0 auto}
 .gc-wrap svg{display:block;width:100%;height:auto;border-radius:12px}
-.gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.gc-wrap text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:3px}
+.gc-wrap path[fill*="-land"]{opacity:.14}.gc-wrap g[clip-path]{opacity:.62}
 .gc-flow{stroke-dasharray:7 7;animation:gc-dash 1.1s linear infinite}
 @keyframes gc-dash{to{stroke-dashoffset:-28}}
 .gc-fall{animation:gc-fall 1.9s ease-in infinite}
@@ -68,7 +69,7 @@ _USA = _html("gc-usa", "美国沿北纬40度地形剖面与农业带示意", """
              L186,452 L104,424 L88,386 Z"/>
   </clipPath>
 </defs>
-<rect width="800" height="500" fill="url(#gc-usa-sky)"/>
+<rect width="800" height="500" fill="url(#gc-usa-sky)"/><image href="assets/base_c_usa_profile.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="28" y="34" font-size="18" font-weight="700" fill="#33424E">上：沿 40°N 地形剖面（西 → 东，高度夸大示意）</text>
 <g class="gc-spin" stroke="#F0A83A" stroke-width="4" stroke-linecap="round"><line x1="742" y1="14" x2="742" y2="24"/><line x1="742" y1="80" x2="742" y2="90"/><line x1="704" y1="52" x2="714" y2="52"/><line x1="770" y1="52" x2="780" y2="52"/><line x1="715" y1="25" x2="722" y2="32"/><line x1="762" y1="72" x2="769" y2="79"/><line x1="769" y1="25" x2="762" y2="32"/><line x1="722" y1="72" x2="715" y2="79"/></g>
 <circle cx="742" cy="52" r="22" fill="#F6C453" class="gc-pulse"/>
@@ -160,7 +161,7 @@ _AUS = _html("gc-aus", "澳大利亚年降水量半环状分布示意", """
              L472,428 L392,412 L302,428 L216,406 L186,342 L176,262 L192,192 Z"/>
   </clipPath>
 </defs>
-<rect width="800" height="500" fill="url(#gc-aus-sea)"/>
+<rect width="800" height="500" fill="url(#gc-aus-sea)"/><image href="assets/base_c_australia_rain.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="28" y="36" font-size="18" font-weight="700" fill="#33424E">澳大利亚年降水量：半环状分布（等降水量线示意）</text>
 <text x="104" y="270" font-size="16" font-weight="700" fill="#2F5D7C">印度洋</text>
 <text x="600" y="200" font-size="16" font-weight="700" fill="#2F5D7C">太平洋</text>
@@ -242,7 +243,7 @@ _BRA = _html("gc-bra", "亚马孙热带雨林碳循环与破坏的影响示意",
   <marker id="gc-bra-arr" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
     <path d="M0,0 L9,4.5 L0,9 z" fill="#B4472F"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gc-bra-sky)"/>
+<rect width="800" height="500" fill="url(#gc-bra-sky)"/><image href="assets/base_c_brazil_carbon.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <circle cx="70" cy="58" r="26" fill="#F6C453" class="gc-pulse"/>
 <g class="gc-drift" data-part="rain" fill="#FFFFFF" opacity=".95">
   <ellipse cx="300" cy="64" rx="66" ry="22"/><ellipse cx="348" cy="52" rx="46" ry="20"/>
@@ -331,7 +332,7 @@ _ANT = _html("gc-ant", "南极冰盖剖面与中国南极科考站示意", """
   <marker id="gc-ant-ar" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
     <path d="M0,0 L9,4.5 L0,9 z" fill="#2F7C8C"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gc-ant-sky)"/>
+<rect width="800" height="500" fill="url(#gc-ant-sky)"/><image href="assets/base_c_antarctic_ice.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="28" y="36" font-size="18" font-weight="700" fill="#26333D">南极冰盖剖面（纵向夸大）与中国科考站（位置示意）</text>
 <path class="gc-wave" d="M60,86 C220,40 380,96 540,58 C640,36 720,64 770,48 L770,86 C640,116 480,70 330,104 C220,128 120,112 60,118 Z" fill="#7FD8B4" opacity=".28"/>
 <g fill="#FFFFFF"><circle class="gc-twinkle" cx="120" cy="60" r="3.4"/><circle class="gc-twinkle" cx="560" cy="44" r="3" style="animation-delay:.8s"/><circle class="gc-twinkle" cx="690" cy="110" r="3.4" style="animation-delay:1.6s"/></g>
@@ -488,7 +489,7 @@ _POL = _html("gc-pol", "北极地区与南极地区对比示意", """
   <text data-part="south-life" x="452" y="456">气候：更寒冷、干燥、多狂风</text>
 </g>
 <g fill="#FFFFFF"><circle class="gc-twinkle" cx="86" cy="110" r="3.4"/><circle class="gc-twinkle" cx="330" cy="92" r="3" style="animation-delay:.9s"/><circle class="gc-twinkle" cx="486" cy="104" r="3.4" style="animation-delay:1.5s"/><circle class="gc-twinkle" cx="724" cy="88" r="3" style="animation-delay:2.1s"/></g>
-<rect data-part="compare" x="0" y="470" width="800" height="30" fill="#33424E"/>
+<rect data-part="compare" x="0" y="470" width="800" height="30" fill="#33424E"/><image href="assets/base_c_polar_arctic.jpg" width="800" height="500" preserveAspectRatio="none"/><image href="assets/base_c_antarctic_ice.jpg" y="250" width="800" height="250" preserveAspectRatio="none"/>
 <text data-part="compare" x="400" y="490" text-anchor="middle" font-size="14.5" fill="#FFFFFF">
   相同点：都有极昼、极夜现象 · 海陆分布正好相反</text>
 """)

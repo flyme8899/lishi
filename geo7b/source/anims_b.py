@@ -15,7 +15,7 @@ def _fig(cls, label, css, inner):
     base = (
         ".CLS{margin:0}"
         ".CLS svg{display:block;width:100%;height:auto;border-radius:12px}"
-        ".CLS text{" + _FONT + "}"
+        ".CLS text{" + _FONT + ";paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:3px}"".CLS path[fill*=\"-land\"]{opacity:.14}.CLS g[clip-path]{opacity:.62}"
         ".CLS .gb-dust{animation:gb-dust 3.4s ease-out infinite}@keyframes gb-dust{0%{transform:translateY(8px);opacity:0}35%{opacity:.9}100%{transform:translateY(-30px);opacity:0}}@media (prefers-reduced-motion:reduce){.CLS *{animation-play-state:paused!important}}"
     )
     style = (base + css).replace("CLS", cls)
@@ -55,7 +55,7 @@ _africa_html = _fig(
  </linearGradient>
  <clipPath id="gb-ac-clip"><path d="__AFRICA__"/></clipPath>
 </defs>
-<rect width="800" height="500" fill="url(#gb-ac-sea)"/>
+<rect width="800" height="500" fill="url(#gb-ac-sea)"/><image href="assets/base_b_africa_climate.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="400" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">非洲气候带：以赤道为轴，南北对称</text>
 <!-- 气候带（裁剪在大陆轮廓内）；同色南北带同相位发光 -->
 <g clip-path="url(#gb-ac-clip)">
@@ -157,7 +157,7 @@ _rift_html = _fig(
  <marker id="gb-rf-ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
   <path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gb-rf-sky)"/>
+<rect width="800" height="500" fill="url(#gb-rf-sky)"/><image href="assets/base_b_rift.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#5A3421">东非大裂谷：板块张裂，谷底下降</text>
 <!-- 岩浆房与通道（在地块之后绘制，谷底露出） -->
 <ellipse data-part="magma" class="gb-rf-glow" cx="400" cy="432" rx="118" ry="46" fill="url(#gb-rf-magma)"/>
@@ -248,7 +248,7 @@ _west_html = _fig(
  <marker id="gb-ew-ah2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
   <path d="M0,0 L10,5 L0,10 z" fill="#D95F2E"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gb-ew-sea)"/>
+<rect width="800" height="500" fill="url(#gb-ew-sea)"/><image href="assets/base_b_europe_westerlies.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="520" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">欧洲西部：西风 + 暖流 = 温和湿润</text>
 <!-- 欧洲大陆（西部海岸） -->
 <path d="M360,44 C440,32 540,48 630,74 L800,96 L800,500 L438,500 C408,452 366,432
@@ -342,7 +342,7 @@ _oil_html = _fig(
  <marker id="gb-or-ah3" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
   <path d="M0,0 L9,4.5 L0,9 z" fill="#2E8B5E"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gb-or-sea)"/>
+<rect width="800" height="500" fill="url(#gb-or-sea)"/><image href="assets/base_b_oil_routes.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">西亚石油：三条海上运输路线</text>
 <!-- 陆地（示意） -->
 <g fill="url(#gb-or-land)" stroke="#B9A678" stroke-width="1.8">
@@ -444,7 +444,7 @@ _rail_html = _fig(
   <stop offset="1" stop-color="#CFE0D2"/>
  </linearGradient>
 </defs>
-<rect width="800" height="500" fill="url(#gb-rr-sea)"/>
+<rect width="800" height="500" fill="url(#gb-rr-sea)"/><image href="assets/base_b_russia_rail.jpg" width="800" height="500" preserveAspectRatio="none"/>
 <text x="400" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#23405A">俄罗斯：人口在西，资源在东，铁路相连</text>
 <text x="400" y="62" text-anchor="middle" font-size="14" fill="#2F5D7C">北 冰 洋</text>
 <text x="794" y="360" text-anchor="end" font-size="13" fill="#2F5D7C">太平洋</text>

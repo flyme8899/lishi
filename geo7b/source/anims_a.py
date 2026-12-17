@@ -5,10 +5,14 @@ ANIMS_A: dict[str, dict]，每项含 title / html / caption / think / remember�
 html 为自包含片段：<div class="ga-wrap ..."><style>…</style><svg …></svg></div>
 - viewBox 统一 800×500，类名与 @keyframes 均以 ga- 为前缀并按模块再分段，
   多个模块同页共存不串样式；渐变 id 同样按模块唯一命名。
-- 播放方式：纯 CSS infinite 循环，无 JS、无外链资源。
-- 无障碍：prefers-reduced-motion 时暂停全部动画；svg 带 role/aria-label。
-- 图形为教学示意图（轮廓与高程非等比例），科学关系按教材口径绘制，
+- 播放方式：纯 CSS infinite 循环，无 JS。底图为同目录 assets/ 下的
+  真实地形图 base_a_<module>.jpg（Terrarium 高程 DEM 山体阴影 +
+  Natural Earth 海岸线/国界/河流，tools/make_bases_a.py 生成，
+  无烘焙文字），页面与 assets/ 同级故以相对路径引用。
+- 标注覆盖层按等距圆柱线性投影定位，与底图同一 extent/地图矩形，
+  公式写在各模块 SVG 注释里；箭头/航线/剖面几何为教学示意走向，
   简化之处在 caption 中注明。
+- 无障碍：prefers-reduced-motion 时暂停全部动画；svg 带 role/aria-label。
 """
 
 __all__ = ["ANIMS_A"]
@@ -16,108 +20,112 @@ __all__ = ["ANIMS_A"]
 
 # ---------------------------------------------------------------- asia_profile
 _ASIA_HTML = r"""
-<div class="ga-wrap ga-asia" role="img" aria-label="亚洲地势中部高四周低，河流呈放射状流向四周海洋；下方为北纬30度地势剖面">
+<div class="ga-wrap ga-asia" role="img" aria-label="亚洲真实地形图上标注放射状水系：中部青藏高原高、四周低，河流流向四周海洋；下方为北纬30度真实高程剖面">
 <style>
 .ga-asia{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .ga-asia svg{display:block;width:100%;height:auto;border-radius:14px}
 .ga-asia .ga-asia-t{font-size:25px;font-weight:800;fill:#173a3a;letter-spacing:1px}
 .ga-asia .ga-asia-sub{font-size:13.5px;fill:#4d6b6b}
-.ga-asia .ga-asia-lab{font-size:14px;font-weight:700;fill:#173a3a}
-.ga-asia .ga-asia-sm{font-size:12px;fill:#33565a}
-.ga-asia .ga-asia-sea{font-size:14px;font-weight:700;fill:#0f5e8c;letter-spacing:3px}
-.ga-asia .ga-asia-river{fill:none;stroke:#1b8fd6;stroke-width:4;stroke-linecap:round;stroke-dasharray:9 7;animation:ga-asia-flow 1.1s linear infinite}
-.ga-asia .ga-asia-river2{fill:none;stroke:#57b6e8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 6;animation:ga-asia-flow 1.4s linear infinite}
+.ga-asia .ga-asia-lab{font-size:14px;font-weight:700;fill:#173a3a;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-asia .ga-asia-sm{font-size:12px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-asia .ga-asia-sea{font-size:15px;font-weight:700;fill:#0f5e8c;letter-spacing:3px;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-width:3.5px;stroke-linejoin:round}
+.ga-asia .ga-asia-river{fill:none;stroke:#0b6fb8;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:9 7;animation:ga-asia-flow 1.1s linear infinite}
+.ga-asia .ga-asia-river2{fill:none;stroke:#2f9bd8;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:7 6;animation:ga-asia-flow 1.4s linear infinite}
 @keyframes ga-asia-flow{to{stroke-dashoffset:-32}}
-.ga-asia .ga-asia-ring{fill:none;stroke:#e8a13a;stroke-width:2.5;transform-origin:400px 150px;animation:ga-asia-ring 3.2s ease-out infinite}
+.ga-asia .ga-asia-ring{fill:none;stroke:#e8a13a;stroke-width:2.5;transform-origin:340px 198px;animation:ga-asia-ring 3.2s ease-out infinite}
 .ga-asia .ga-asia-ring2{animation-delay:1.6s}
 @keyframes ga-asia-ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.55);opacity:0}}
 .ga-asia .ga-asia-cloud{animation:ga-asia-drift 9s ease-in-out infinite alternate}
-@keyframes ga-asia-drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+@keyframes ga-asia-drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
 .ga-asia .ga-asia-dot{animation:ga-asia-trek 10s ease-in-out infinite}
-@keyframes ga-asia-trek{0%,100%{transform:translate(0,0)}20%{transform:translate(118px,28px)}42%{transform:translate(230px,-68px)}64%{transform:translate(364px,34px)}82%{transform:translate(504px,38px)}92%{transform:translate(620px,42px)}}
+@keyframes ga-asia-trek{0%,100%{transform:translate(0,0)}20%{transform:translate(170px,25px)}42%{transform:translate(286px,-43px)}56%{transform:translate(357px,-37px)}70%{transform:translate(464px,22px)}88%{transform:translate(563px,25px)}92%{transform:translate(620px,27px)}}
 .ga-asia .ga-asia-vapor{fill:#bfe6f7;animation:ga-asia-vapor 3.6s ease-out infinite}
 @keyframes ga-asia-vapor{0%{transform:translateY(10px);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px);opacity:0}}
 .ga-asia .ga-asia-spark{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-asia-spark 2.2s ease-in-out infinite}
 @keyframes ga-asia-spark{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1.25);opacity:1}}
-.ga-asia .ga-asia-wave{fill:none;stroke:#7cc4ea;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-asia-flow 2.2s linear infinite}
+.ga-asia .ga-asia-wave{fill:none;stroke:#5aa7d4;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-asia-flow 2.2s linear infinite}
+.ga-asia .ga-asia-leader{stroke:#7a8b8d;stroke-width:1.4;stroke-dasharray:4 4;fill:none}
 @media (prefers-reduced-motion:reduce){.ga-asia *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<!-- 真实地形底图 base_a_asia_profile.jpg（Terrarium DEM + Natural Earth，
+     tools/make_bases_a.py 生成，无烘焙文字）。
+     地图范围 lon 40..150, lat 7..70，地图矩形 x158 y0 w484 h352，
+     等距圆柱线性投影：x=158+(lon-40)/110*484，y=(70-lat)/63*352。
+     下方 y352..500 为 30N 剖面区，剖面折线为 DEM 真实高程采样。 -->
 <defs>
-<linearGradient id="gaAsiaBg" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#eaf6fb"/><stop offset=".58" stop-color="#fdf6e3"/><stop offset="1" stop-color="#f7ecd2"/>
-</linearGradient>
-<radialGradient id="gaAsiaHigh" cx=".5" cy=".45" r=".65">
-<stop offset="0" stop-color="#fff7e0"/><stop offset=".45" stop-color="#f3cf8a"/><stop offset=".8" stop-color="#d99a4e"/><stop offset="1" stop-color="#b97a35"/>
-</radialGradient>
-<linearGradient id="gaAsiaLand" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#cfe3b8"/><stop offset="1" stop-color="#9dbf7e"/>
-</linearGradient>
 <linearGradient id="gaAsiaProf" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#e9b96e"/><stop offset=".55" stop-color="#c98d4b"/><stop offset="1" stop-color="#8a5a2b"/>
 </linearGradient>
 <linearGradient id="gaAsiaSea" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#a8dcf2"/><stop offset="1" stop-color="#4d9fd0"/>
 </linearGradient>
+<marker id="gaAsiaAh" markerWidth="5.5" markerHeight="5.5" refX="4" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#0b6fb8"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gaAsiaBg)"/>
-<text x="34" y="42" class="ga-asia-t">亚洲：中部高，四周低</text>
-<text x="34" y="66" class="ga-asia-sub">上 · 河流呈放射状流向四周海洋　　下 · 沿 30°N 的地势剖面（示意）</text>
+<image href="assets/base_a_asia_profile.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="158" y="0" width="484" height="352" fill="none" stroke="#5d7a7d" stroke-width="1.6"/>
 
-<!-- 上：放射状水系示意 -->
-<path d="M96 150 Q120 84 250 78 Q400 62 548 82 Q690 96 700 156 Q706 218 612 240 Q520 262 400 258 Q250 262 158 238 Q84 216 96 150Z" fill="url(#gaAsiaLand)" stroke="#7ba05c" stroke-width="2"/>
-<ellipse data-part="highland" cx="400" cy="150" rx="128" ry="56" fill="url(#gaAsiaHigh)" stroke="#a96f2e" stroke-width="2"/>
-<ellipse class="ga-asia-ring" cx="400" cy="150" rx="128" ry="56"/>
-<ellipse class="ga-asia-ring ga-asia-ring2" cx="400" cy="150" rx="128" ry="56"/>
-<path data-part="highland" d="M330 150 l26-34 20 24 18-30 26 32 18-22 24 30z" fill="#fffdf4" stroke="#c9a35f" stroke-width="1.6"/>
-<text data-part="highland" x="400" y="196" text-anchor="middle" class="ga-asia-lab">青藏高原 · 帕米尔高原</text>
-<text data-part="highland" x="400" y="214" text-anchor="middle" class="ga-asia-sm">“世界屋脊”——亚洲地势的最高处</text>
-
-<!-- 放射状河流：北/东/南/西南 -->
-<path class="ga-asia-river2" data-part="rivers" d="M368 104 Q350 84 338 66"/>
-<path class="ga-asia-river2" data-part="rivers" d="M432 104 Q452 84 466 66"/>
-<text data-part="rivers" x="300" y="60" class="ga-asia-sm">鄂毕河 · 叶尼塞河 → 北冰洋</text>
-<path class="ga-asia-river" data-part="rivers" d="M512 128 Q590 116 652 132"/>
-<path class="ga-asia-river" data-part="rivers" d="M516 158 Q600 166 660 196"/>
-<text data-part="rivers" x="596" y="112" class="ga-asia-sm">黄河</text>
-<text data-part="rivers" x="612" y="192" class="ga-asia-sm">长江</text>
-<path class="ga-asia-river" data-part="rivers" d="M452 202 Q478 232 474 256"/>
-<path class="ga-asia-river2" data-part="rivers" d="M392 206 Q392 234 378 258"/>
-<text data-part="rivers" x="486" y="244" class="ga-asia-sm">湄公河</text>
-<path class="ga-asia-river" data-part="rivers" d="M330 188 Q272 214 228 244"/>
-<path class="ga-asia-river2" data-part="rivers" d="M292 162 Q226 176 176 210"/>
-<text data-part="rivers" x="196" y="262" class="ga-asia-sm">恒河 · 印度河</text>
-
-<text x="30" y="128" class="ga-asia-sm">← 欧洲方向</text>
-<text x="716" y="150" class="ga-asia-sea">太平洋</text>
-<text x="640" y="272" class="ga-asia-sea">印度洋</text>
+<!-- 两侧海洋/方向标注（引线指向地图内真实位置） -->
+<text x="79" y="122" text-anchor="middle" class="ga-asia-sm">← 欧洲方向</text>
+<text x="79" y="320" text-anchor="middle" class="ga-asia-sea">印度洋</text>
+<path class="ga-asia-leader" d="M112 314 L196 320"/>
+<text x="721" y="54" text-anchor="middle" class="ga-asia-sea">北冰洋</text>
+<path class="ga-asia-leader" d="M682 48 L630 20"/>
+<text x="721" y="198" text-anchor="middle" class="ga-asia-sea">太平洋</text>
+<path class="ga-asia-leader" d="M676 192 L646 192"/>
+<path class="ga-asia-wave" d="M688 228 q14-8 28 0 q14 8 28 0"/>
+<path class="ga-asia-wave" d="M44 282 q14-8 28 0 q14 8 28 0"/>
 <g class="ga-asia-cloud" fill="#ffffff" opacity=".92">
-<ellipse cx="170" cy="98" rx="34" ry="13"/><ellipse cx="196" cy="90" rx="24" ry="12"/>
-<ellipse cx="618" cy="84" rx="30" ry="12"/><ellipse cx="640" cy="77" rx="20" ry="10"/>
+<ellipse cx="706" cy="118" rx="32" ry="12"/><ellipse cx="730" cy="110" rx="22" ry="11"/>
+<ellipse cx="76" cy="212" rx="28" ry="11"/><ellipse cx="98" cy="205" rx="19" ry="9"/>
 </g>
-<path class="ga-asia-wave" d="M700 196 q14-8 28 0 q14 8 28 0"/>
-<path class="ga-asia-wave" d="M560 282 q14-8 28 0 q14 8 28 0"/>
-<g><circle class="ga-asia-vapor" cx="726" cy="232" r="5"/><circle class="ga-asia-vapor" cx="748" cy="244" r="4" style="animation-delay:1.2s"/><circle class="ga-asia-vapor" cx="606" cy="292" r="4.6" style="animation-delay:.6s"/><circle class="ga-asia-vapor" cx="632" cy="300" r="3.6" style="animation-delay:1.8s"/><circle class="ga-asia-spark" cx="356" cy="122" r="3.4"/><circle class="ga-asia-spark" cx="420" cy="112" r="2.8" style="animation-delay:.7s"/><circle class="ga-asia-spark" cx="448" cy="128" r="3" style="animation-delay:1.4s"/></g>
+<g><circle class="ga-asia-vapor" cx="712" cy="262" r="5"/><circle class="ga-asia-vapor" cx="736" cy="274" r="4" style="animation-delay:1.2s"/><circle class="ga-asia-vapor" cx="62" cy="296" r="4.6" style="animation-delay:.6s"/></g>
 
-<!-- 分隔与剖面 -->
-<line x1="34" y1="296" x2="766" y2="296" stroke="#cbb98d" stroke-width="1.6" stroke-dasharray="6 6"/>
-<text x="34" y="322" class="ga-asia-lab">30°N 剖面：西 → 东</text>
-<text x="766" y="322" text-anchor="end" class="ga-asia-sm">高程示意，非等比例</text>
-<rect x="34" y="436" width="732" height="34" fill="url(#gaAsiaSea)" opacity=".85"/>
-<text data-part="plain" x="716" y="458" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">东海</text>
-<path d="M34 436 L96 402 L150 418 L214 430 L292 344 L326 330 L352 352 L420 452 L486 428 L560 436 L646 438 L700 440 L700 470 L34 470Z" fill="url(#gaAsiaProf)" stroke="#7c4f22" stroke-width="2"/>
-<path d="M292 344 L326 330 L352 352 L338 356 L326 344 L312 358Z" fill="#fffdf4"/>
-<line x1="34" y1="436" x2="766" y2="436" stroke="#0f5e8c" stroke-width="1.6" stroke-dasharray="5 5"/>
-<text x="40" y="430" class="ga-asia-sm">海平面</text>
-<g class="ga-asia-dot"><circle cx="96" cy="398" r="7" fill="#d64541" stroke="#fff" stroke-width="2.5"/></g>
-<text data-part="west" x="96" y="388" text-anchor="middle" class="ga-asia-sm">伊朗高原</text>
-<text data-part="indus" x="214" y="416" text-anchor="middle" class="ga-asia-sm">印度河平原</text>
-<text data-part="highland" x="326" y="316" text-anchor="middle" class="ga-asia-lab">青藏高原</text>
-<text data-part="basin" x="460" y="412" text-anchor="middle" class="ga-asia-sm">四川盆地</text>
-<text data-part="plain" x="600" y="416" text-anchor="middle" class="ga-asia-sm">长江中下游平原</text>
-<path d="M34 486 H766" stroke="#b7a678" stroke-width="1.4"/>
-<text x="34" y="498" class="ga-asia-sm" font-size="11">西 → 东</text>
-<text x="766" y="498" text-anchor="end" class="ga-asia-sm" font-size="11">地势起伏大 · 长河多发源于中部山地高原</text>
+<!-- 中部高原高亮（真实地形之上） -->
+<ellipse data-part="highland" cx="340" cy="198" rx="74" ry="41" fill="rgba(255,190,80,.16)" stroke="#a96f2e" stroke-width="2.2" stroke-dasharray="7 5"/>
+<ellipse class="ga-asia-ring" cx="340" cy="198" rx="74" ry="41"/>
+<ellipse class="ga-asia-ring ga-asia-ring2" cx="340" cy="198" rx="74" ry="41"/>
+<g><circle class="ga-asia-spark" cx="322" cy="188" r="3.4"/><circle class="ga-asia-spark" cx="362" cy="180" r="2.8" style="animation-delay:.7s"/><circle class="ga-asia-spark" cx="398" cy="192" r="3" style="animation-delay:1.4s"/></g>
+<rect data-part="highland" x="8" y="166" width="142" height="54" rx="10" fill="#ffffff" opacity=".9"/>
+<text data-part="highland" x="79" y="190" text-anchor="middle" class="ga-asia-lab">青藏高原</text>
+<text data-part="highland" x="79" y="210" text-anchor="middle" class="ga-asia-sm">帕米尔 · “世界屋脊”</text>
+<path class="ga-asia-leader" d="M150 193 L264 197"/>
+
+<!-- 放射状河流：沿真实河道走向的流向箭头（坐标按投影公式） -->
+<path class="ga-asia-river2" data-part="rivers" d="M360 117 Q330 88 303 50 Q292 32 286 20" marker-end="url(#gaAsiaAh)"/>
+<path class="ga-asia-river2" data-part="rivers" d="M400 103 Q392 78 378 56 Q360 28 347 9" marker-end="url(#gaAsiaAh)"/>
+<text data-part="rivers" x="478" y="36" text-anchor="middle" class="ga-asia-sm">鄂毕河 · 叶尼塞河 → 北冰洋</text>
+<path class="ga-asia-leader" d="M402 42 L384 52"/>
+<path class="ga-asia-river" data-part="rivers" d="M404 196 Q439 189 473 163 Q488 182 482 197 Q495 188 506 180" marker-end="url(#gaAsiaAh)"/>
+<path class="ga-asia-river" data-part="rivers" d="M385 204 Q415 222 442 230 Q465 224 485 220 Q502 218 517 217" marker-end="url(#gaAsiaAh)"/>
+<text data-part="rivers" x="516" y="160" class="ga-asia-sm">黄河</text>
+<text data-part="rivers" x="528" y="238" class="ga-asia-sm">长江</text>
+<path class="ga-asia-river" data-part="rivers" d="M396 204 Q420 245 433 291 Q440 315 444 336" marker-end="url(#gaAsiaAh)"/>
+<text data-part="rivers" x="462" y="302" class="ga-asia-sm">湄公河</text>
+<path class="ga-asia-river" data-part="rivers" d="M330 219 Q345 235 356 248 Q368 260 376 268" marker-end="url(#gaAsiaAh)"/>
+<path class="ga-asia-river2" data-part="rivers" d="M338 212 Q312 222 290 229 Q284 245 281 258" marker-end="url(#gaAsiaAh)"/>
+<text data-part="rivers" x="302" y="290" text-anchor="middle" class="ga-asia-sm">恒河 · 印度河</text>
+<rect x="18" y="14" width="330" height="62" rx="12" fill="#ffffff" opacity=".9"/>
+<text x="34" y="42" class="ga-asia-t">亚洲：中部高，四周低</text>
+<text x="34" y="64" class="ga-asia-sub">上 · 真实地形图上看放射状水系　下 · 30°N 剖面</text>
+
+<!-- 30N 剖面：DEM 沿 30N 真实高程采样（29.5..30.5N 平均并平滑，
+     x=34+(lon-42)/82*732，y=470-elev/6500*84，纵轴夸大） -->
+<line x1="34" y1="360" x2="766" y2="360" stroke="#cbb98d" stroke-width="1.6" stroke-dasharray="6 6"/>
+<text x="34" y="382" class="ga-asia-lab">30°N 地势剖面：西 → 东</text>
+<text x="766" y="382" text-anchor="end" class="ga-asia-sm">DEM 真实高程采样 · 纵轴夸大</text>
+<rect x="738" y="440" width="28" height="30" fill="url(#gaAsiaSea)" opacity=".85"/>
+<text data-part="plain" x="752" y="459" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">东海</text>
+<path d="M34.0 463.7 L42.9 464.7 L51.9 465.0 L60.8 466.4 L69.7 467.6 L78.6 468.5 L87.6 469.8 L96.5 470.0 L105.4 469.5 L114.3 461.0 L123.3 443.7 L132.2 444.9 L141.1 444.8 L150.0 445.2 L159.0 442.4 L167.9 441.2 L176.8 459.1 L185.8 464.4 L194.7 452.4 L203.6 459.2 L212.5 463.2 L221.5 460.0 L230.4 456.2 L239.3 457.5 L248.2 454.6 L257.2 446.7 L266.1 455.5 L275.0 455.2 L284.0 458.3 L292.9 468.4 L301.8 468.3 L310.7 468.0 L319.7 467.7 L328.6 467.3 L337.5 467.0 L346.4 466.5 L355.4 463.1 L364.3 451.2 L373.2 435.6 L382.1 418.6 L391.1 414.9 L400.0 406.6 L408.9 404.7 L417.9 400.3 L426.8 401.4 L435.7 402.0 L444.6 403.1 L453.6 404.6 L462.5 403.1 L471.4 409.6 L480.3 406.8 L489.3 406.1 L498.2 412.1 L507.1 419.6 L516.0 412.9 L525.0 408.7 L533.9 413.1 L542.8 416.5 L551.8 412.5 L560.7 419.1 L569.6 423.5 L578.5 453.1 L587.5 464.0 L596.4 464.9 L605.3 465.8 L614.2 464.3 L623.2 459.6 L632.1 456.2 L641.0 456.3 L650.0 462.3 L658.9 469.4 L667.8 469.6 L676.7 469.1 L685.7 468.6 L694.6 468.5 L703.5 468.0 L712.4 465.0 L721.4 464.7 L730.3 467.9 L739.2 468.5 L748.1 469.8 L757.1 470.0 L766.0 470.0 L766 470 L34 470Z" fill="url(#gaAsiaProf)" stroke="#7c4f22" stroke-width="2"/>
+<line x1="34" y1="470" x2="766" y2="470" stroke="#0f5e8c" stroke-width="1.6" stroke-dasharray="5 5"/>
+<g class="ga-asia-dot"><circle cx="132" cy="436" r="7" fill="#d64541" stroke="#fff" stroke-width="2.5"/></g>
+<text data-part="west" x="132" y="428" text-anchor="middle" class="ga-asia-sm">伊朗高原</text>
+<text data-part="indus" x="302" y="452" text-anchor="middle" class="ga-asia-sm">印度河平原</text>
+<text data-part="highland" x="440" y="392" text-anchor="middle" class="ga-asia-lab">青藏高原</text>
+<text data-part="basin" x="596" y="448" text-anchor="middle" class="ga-asia-sm">四川盆地</text>
+<text data-part="plain" x="688" y="448" text-anchor="middle" class="ga-asia-sm">长江中下游平原</text>
+<text x="34" y="494" class="ga-asia-sm">西 → 东 · 海平面为基准</text>
+<text x="766" y="494" text-anchor="end" class="ga-asia-sm">地势起伏大 · 长河多发源于中部山地高原</text>
 </svg>
 </div>
 """
@@ -125,22 +133,23 @@ _ASIA_HTML = r"""
 
 # --------------------------------------------------------------------- monsoon
 _MONSOON_HTML = r"""
-<div class="ga-wrap ga-mon" role="img" aria-label="亚洲季风冬夏风向相反：冬季风从陆地吹向海洋寒冷干燥，夏季风从海洋吹向陆地温暖湿润">
+<div class="ga-wrap ga-mon" role="img" aria-label="亚洲真实地形图上标注季风：冬季风从陆地吹向海洋寒冷干燥，夏季风从海洋吹向陆地温暖湿润">
 <style>
 .ga-mon{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .ga-mon svg{display:block;width:100%;height:auto;border-radius:14px}
 .ga-mon .ga-mon-t{font-size:25px;font-weight:800;fill:#173a3a;letter-spacing:1px}
 .ga-mon .ga-mon-sub{font-size:13.5px;fill:#4d6b6b}
-.ga-mon .ga-mon-lab{font-size:15px;font-weight:700;fill:#173a3a}
-.ga-mon .ga-mon-sm{font-size:12.5px;fill:#33565a}
-.ga-mon .ga-mon-sea{font-size:15px;font-weight:700;fill:#0f5e8c;letter-spacing:4px}
+.ga-mon .ga-mon-lab{font-size:15px;font-weight:700;fill:#173a3a;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-mon .ga-mon-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-mon .ga-mon-sea{font-size:15px;font-weight:700;fill:#ffffff;letter-spacing:4px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
+.ga-mon .ga-mon-seasm{font-size:12.5px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
 .ga-mon .ga-mon-winter{animation:ga-mon-win 12s ease-in-out infinite}
 .ga-mon .ga-mon-summer{animation:ga-mon-sum 12s ease-in-out infinite}
 @keyframes ga-mon-win{0%,42%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
 @keyframes ga-mon-sum{0%,42%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
-.ga-mon .ga-mon-cold{fill:none;stroke:#2b6fd6;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
-.ga-mon .ga-mon-warm{fill:none;stroke:#e86a4e;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
-.ga-mon .ga-mon-wet{fill:none;stroke:#159a7c;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
+.ga-mon .ga-mon-cold{fill:none;stroke:#1d5fd6;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
+.ga-mon .ga-mon-warm{fill:none;stroke:#e0532f;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
+.ga-mon .ga-mon-wet{fill:none;stroke:#0d8a68;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mon-flow 1s linear infinite}
 @keyframes ga-mon-flow{to{stroke-dashoffset:-38}}
 .ga-mon .ga-mon-rain{stroke:#2b8fd6;stroke-width:3;stroke-linecap:round;animation:ga-mon-rain 1.1s linear infinite}
 @keyframes ga-mon-rain{0%{transform:translateY(-6px);opacity:0}35%{opacity:1}100%{transform:translateY(16px);opacity:0}}
@@ -155,78 +164,70 @@ _MONSOON_HTML = r"""
 @media (prefers-reduced-motion:reduce){.ga-mon *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<!-- 真实地形底图 base_a_monsoon.jpg（Terrarium DEM + Natural Earth，
+     tools/make_bases_a.py 生成，无烘焙文字）。
+     地图范围 lon 58..150, lat -6..54，全幅 800x500，
+     等距圆柱线性投影：x=(lon-58)/92*800，y=(54-lat)/60*500。 -->
 <defs>
-<linearGradient id="gaMonBg" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#eaf6fb"/><stop offset="1" stop-color="#fdf3dd"/>
-</linearGradient>
-<linearGradient id="gaMonLand" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#e7dfc2"/><stop offset=".6" stop-color="#cfe0ae"/><stop offset="1" stop-color="#a9c98b"/>
-</linearGradient>
-<linearGradient id="gaMonSea" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#bfe6f5"/><stop offset="1" stop-color="#5da9d6"/>
-</linearGradient>
-<marker id="gaMonAhB" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#2b6fd6"/></marker>
-<marker id="gaMonAhR" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#e86a4e"/></marker>
-<marker id="gaMonAhG" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#159a7c"/></marker>
+<marker id="gaMonAhB" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#1d5fd6"/></marker>
+<marker id="gaMonAhR" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#e0532f"/></marker>
+<marker id="gaMonAhG" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#0d8a68"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gaMonBg)"/>
-<rect x="0" y="330" width="800" height="170" fill="url(#gaMonSea)"/>
+<image href="assets/base_a_monsoon.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="18" y="14" width="392" height="62" rx="12" fill="#ffffff" opacity=".9"/>
 <text x="34" y="42" class="ga-mon-t">亚洲季风：冬夏风向相反</text>
-<text x="34" y="66" class="ga-mon-sub">成因：海陆热力性质差异 —— 陆地升温、降温都比海洋快</text>
+<text x="34" y="64" class="ga-mon-sub">成因：海陆热力性质差异（陆地快、海洋慢）</text>
 
-<!-- 亚洲大陆示意：印度半岛 + 东亚 -->
-<path d="M70 330 L96 168 Q130 92 300 80 Q520 66 648 118 Q726 150 716 232 Q710 292 640 318 L596 330 Q560 286 512 300 Q462 314 430 344 L392 392 L352 330 Q300 318 252 330Z" fill="url(#gaMonLand)" stroke="#7ba05c" stroke-width="2.2"/>
-<path d="M252 330 L392 392 L430 344 Q390 316 330 318 Q282 320 252 330Z" fill="#b9d29a" stroke="#7ba05c" stroke-width="1.6"/>
-<text data-part="land" x="352" y="150" class="ga-mon-lab">亚洲大陆</text>
-<text data-part="land" x="338" y="336" class="ga-mon-sm">印度半岛</text>
-<text data-part="land" x="592" y="252" class="ga-mon-sm">东亚</text>
-<text x="120" y="420" class="ga-mon-sea">印度洋</text>
-<text x="620" y="420" class="ga-mon-sea">太平洋</text>
-<text x="452" y="448" class="ga-mon-sm">南海</text>
+<text data-part="land" x="496" y="36" text-anchor="middle" class="ga-mon-lab">亚洲大陆</text>
+<text data-part="land" x="174" y="284" text-anchor="middle" class="ga-mon-sm">印度半岛</text>
+<text data-part="land" x="548" y="118" text-anchor="middle" class="ga-mon-sm">东亚</text>
+<text x="104" y="442" text-anchor="middle" class="ga-mon-sea">印度洋</text>
+<text x="724" y="252" text-anchor="middle" class="ga-mon-sea">太平洋</text>
+<text x="487" y="342" text-anchor="middle" class="ga-mon-seasm">南海</text>
 
-<!-- 冬季 -->
+<!-- 冬季：气压中心在蒙古高原一带（100E,42N -> 365,100） -->
 <g class="ga-mon-winter" data-part="winter">
-<circle cx="330" cy="168" r="42" fill="#dceeff" stroke="#2b6fd6" stroke-width="2.5"/>
-<g class="ga-mon-pulse"><text x="330" y="162" text-anchor="middle" font-size="30" font-weight="800" fill="#2b6fd6">高</text></g>
-<text x="330" y="190" text-anchor="middle" class="ga-mon-sm">亚洲高压</text>
-<text x="330" y="228" text-anchor="middle" class="ga-mon-sm">陆地冷 · 气压高</text>
-<path class="ga-mon-cold" d="M470 196 Q540 252 612 322" marker-end="url(#gaMonAhB)"/>
-<path class="ga-mon-cold" d="M420 240 Q486 300 540 356" marker-end="url(#gaMonAhB)"/>
-<path class="ga-mon-cold" d="M300 252 Q330 312 322 372" marker-end="url(#gaMonAhB)"/>
-<text x="556" y="238" class="ga-mon-lab" fill="#2b6fd6">西北风</text>
-<text x="238" y="316" class="ga-mon-lab" fill="#2b6fd6">东北风</text>
-<g><circle class="ga-mon-snow" cx="520" cy="150" r="4"/><circle class="ga-mon-snow" cx="556" cy="168" r="3.4" style="animation-delay:.8s"/><circle class="ga-mon-snow" cx="486" cy="176" r="3" style="animation-delay:1.6s"/></g>
-<g fill="#ffffff"><circle class="ga-mon-mote" cx="452" cy="214" r="4"/><circle class="ga-mon-mote" cx="492" cy="246" r="3.4" style="animation-delay:.9s"/><circle class="ga-mon-mote" cx="318" cy="282" r="3.6" style="animation-delay:1.7s"/></g>
-<rect x="34" y="84" width="150" height="64" rx="12" fill="#2b6fd6"/>
-<text x="109" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">❄ 冬季风</text>
-<text x="109" y="136" text-anchor="middle" font-size="13" fill="#dceeff">陆 → 海 · 寒冷干燥</text>
+<circle cx="365" cy="112" r="38" fill="#dceeff" fill-opacity=".92" stroke="#1d5fd6" stroke-width="2.5"/>
+<g class="ga-mon-pulse"><text x="365" y="108" text-anchor="middle" font-size="28" font-weight="800" fill="#1d5fd6">高</text></g>
+<text x="365" y="132" text-anchor="middle" class="ga-mon-sm">亚洲高压</text>
+<text x="365" y="170" text-anchor="middle" class="ga-mon-sm">陆地冷 · 气压高</text>
+<path class="ga-mon-cold" d="M435 108 Q540 140 643 200" marker-end="url(#gaMonAhB)"/>
+<path class="ga-mon-cold" d="M400 158 Q490 205 574 250" marker-end="url(#gaMonAhB)"/>
+<path class="ga-mon-cold" d="M278 225 Q200 285 122 333" marker-end="url(#gaMonAhB)"/>
+<text x="562" y="126" class="ga-mon-lab" style="fill:#1d5fd6">西北风</text>
+<text x="196" y="262" class="ga-mon-lab" style="fill:#1d5fd6">东北风</text>
+<g><circle class="ga-mon-snow" cx="520" cy="82" r="4"/><circle class="ga-mon-snow" cx="556" cy="100" r="3.4" style="animation-delay:.8s"/><circle class="ga-mon-snow" cx="486" cy="104" r="3" style="animation-delay:1.6s"/></g>
+<g fill="#ffffff"><circle class="ga-mon-mote" cx="470" cy="126" r="4"/><circle class="ga-mon-mote" cx="500" cy="196" r="3.4" style="animation-delay:.9s"/><circle class="ga-mon-mote" cx="228" cy="262" r="3.6" style="animation-delay:1.7s"/></g>
+<rect x="34" y="92" width="150" height="64" rx="12" fill="#1d5fd6"/>
+<text x="109" y="120" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">❄ 冬季风</text>
+<text x="109" y="144" text-anchor="middle" font-size="13" fill="#dceeff">陆 → 海 · 寒冷干燥</text>
 </g>
 
 <!-- 夏季 -->
 <g class="ga-mon-summer" data-part="summer">
-<circle cx="330" cy="168" r="42" fill="#ffe3d9" stroke="#e86a4e" stroke-width="2.5"/>
-<g class="ga-mon-pulse"><text x="330" y="162" text-anchor="middle" font-size="30" font-weight="800" fill="#d64f35">低</text></g>
-<text x="330" y="190" text-anchor="middle" class="ga-mon-sm">亚洲低压</text>
-<text x="330" y="228" text-anchor="middle" class="ga-mon-sm">陆地热 · 气压低</text>
-<path class="ga-mon-warm" d="M612 322 Q540 252 472 198" marker-end="url(#gaMonAhR)"/>
-<path class="ga-mon-warm" d="M540 356 Q486 300 424 242" marker-end="url(#gaMonAhR)"/>
-<path class="ga-mon-wet" data-part="sw" d="M196 428 Q272 368 330 300" marker-end="url(#gaMonAhG)"/>
-<text x="556" y="238" class="ga-mon-lab" fill="#d64f35">东南风</text>
-<text data-part="sw" x="176" y="384" class="ga-mon-lab" fill="#0f7a60">西南风（最强盛）</text>
-<g fill="#ffffff" opacity=".95"><ellipse cx="508" cy="158" rx="42" ry="17"/><ellipse cx="538" cy="148" rx="28" ry="15"/></g>
-<g><line class="ga-mon-rain" x1="486" y1="182" x2="480" y2="198"/><line class="ga-mon-rain" x1="512" y1="182" x2="506" y2="198" style="animation-delay:.35s"/><line class="ga-mon-rain" x1="538" y1="182" x2="532" y2="198" style="animation-delay:.7s"/></g>
-<g fill="#ffffff" opacity=".95"><ellipse cx="356" cy="272" rx="36" ry="15"/><ellipse cx="382" cy="263" rx="24" ry="13"/></g>
-<g><line class="ga-mon-rain" x1="338" y1="294" x2="332" y2="310"/><line class="ga-mon-rain" x1="362" y1="294" x2="356" y2="310" style="animation-delay:.4s"/></g>
-<g fill="#bfe6f7"><circle class="ga-mon-mote" cx="560" cy="330" r="4.2"/><circle class="ga-mon-mote" cx="500" cy="292" r="3.6" style="animation-delay:.8s"/><circle class="ga-mon-mote" cx="252" cy="392" r="4" style="animation-delay:1.6s"/></g>
-<rect x="34" y="84" width="150" height="64" rx="12" fill="#e86a4e"/>
-<text x="109" y="112" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">☀ 夏季风</text>
-<text x="109" y="136" text-anchor="middle" font-size="13" fill="#ffe9e2">海 → 陆 · 温暖湿润</text>
+<circle cx="365" cy="112" r="38" fill="#ffe3d9" fill-opacity=".92" stroke="#e0532f" stroke-width="2.5"/>
+<g class="ga-mon-pulse"><text x="365" y="108" text-anchor="middle" font-size="28" font-weight="800" fill="#c7431f">低</text></g>
+<text x="365" y="132" text-anchor="middle" class="ga-mon-sm">亚洲低压</text>
+<text x="365" y="170" text-anchor="middle" class="ga-mon-sm">陆地热 · 气压低</text>
+<path class="ga-mon-warm" d="M696 283 Q610 220 513 167" marker-end="url(#gaMonAhR)"/>
+<path class="ga-mon-warm" d="M626 325 Q550 275 470 225" marker-end="url(#gaMonAhR)"/>
+<path class="ga-mon-wet" data-part="sw" d="M70 417 Q115 365 157 325 Q205 275 261 233" marker-end="url(#gaMonAhG)"/>
+<text x="612" y="208" class="ga-mon-lab" style="fill:#c7431f">东南风</text>
+<text data-part="sw" x="128" y="378" class="ga-mon-lab" style="fill:#0a6e53">西南风（最强盛）</text>
+<g fill="#ffffff" opacity=".95"><ellipse cx="545" cy="152" rx="40" ry="16"/><ellipse cx="574" cy="143" rx="26" ry="14"/></g>
+<g><line class="ga-mon-rain" x1="522" y1="176" x2="516" y2="192"/><line class="ga-mon-rain" x1="548" y1="176" x2="542" y2="192" style="animation-delay:.35s"/><line class="ga-mon-rain" x1="574" y1="176" x2="568" y2="192" style="animation-delay:.7s"/></g>
+<g fill="#ffffff" opacity=".95"><ellipse cx="252" cy="252" rx="34" ry="14"/><ellipse cx="278" cy="244" rx="22" ry="12"/></g>
+<g><line class="ga-mon-rain" x1="236" y1="274" x2="230" y2="290"/><line class="ga-mon-rain" x1="260" y1="274" x2="254" y2="290" style="animation-delay:.4s"/></g>
+<g fill="#bfe6f7"><circle class="ga-mon-mote" cx="620" cy="262" r="4.2"/><circle class="ga-mon-mote" cx="545" cy="292" r="3.6" style="animation-delay:.8s"/><circle class="ga-mon-mote" cx="110" cy="372" r="4" style="animation-delay:1.6s"/></g>
+<rect x="34" y="92" width="150" height="64" rx="12" fill="#e0532f"/>
+<text x="109" y="120" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">☀ 夏季风</text>
+<text x="109" y="144" text-anchor="middle" font-size="13" fill="#ffe9e2">海 → 陆 · 温暖湿润</text>
 </g>
 
 <!-- 底部季节切换条 -->
-<rect x="196" y="462" width="408" height="22" rx="11" fill="#ffffff" opacity=".85"/>
-<rect x="204" y="467" width="92" height="12" rx="6" fill="#2b6fd6"/>
-<rect x="504" y="467" width="92" height="12" rx="6" fill="#e86a4e"/>
+<rect x="196" y="462" width="408" height="22" rx="11" fill="#ffffff" opacity=".9"/>
+<rect x="204" y="467" width="92" height="12" rx="6" fill="#1d5fd6"/>
+<rect x="504" y="467" width="92" height="12" rx="6" fill="#e0532f"/>
 <g class="ga-mon-hand"><circle cx="250" cy="473" r="13" fill="#173a3a" stroke="#fff" stroke-width="3"/></g>
 <text x="250" y="497" text-anchor="middle" class="ga-mon-sm">冬</text>
 <text x="550" y="497" text-anchor="middle" class="ga-mon-sm">夏</text>
@@ -238,36 +239,41 @@ _MONSOON_HTML = r"""
 
 # ------------------------------------------------------------- japan_subduction
 _JAPAN_HTML = r"""
-<div class="ga-wrap ga-jp" role="img" aria-label="太平洋板块向西俯冲到欧亚板块之下，形成日本海沟、岛弧火山和地震带">
+<div class="ga-wrap ga-jp" role="img" aria-label="上图为日本群岛真实地形与日本海沟、岛弧火山位置；下图剖面示意太平洋板块向西俯冲到欧亚板块之下">
 <style>
 .ga-jp{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .ga-jp svg{display:block;width:100%;height:auto;border-radius:14px}
 .ga-jp .ga-jp-t{font-size:25px;font-weight:800;fill:#173a3a;letter-spacing:1px}
 .ga-jp .ga-jp-sub{font-size:13.5px;fill:#4d6b6b}
-.ga-jp .ga-jp-lab{font-size:14.5px;font-weight:700;fill:#173a3a}
-.ga-jp .ga-jp-sm{font-size:12.5px;fill:#33565a}
-.ga-jp .ga-jp-white{font-size:13px;font-weight:700;fill:#ffffff}
+.ga-jp .ga-jp-lab{font-size:14.5px;font-weight:700;fill:#173a3a;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-jp .ga-jp-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-jp .ga-jp-sea{font-size:14px;font-weight:700;fill:#ffffff;letter-spacing:3px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
+.ga-jp .ga-jp-white{font-size:13px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(40,20,10,.45);stroke-width:3px;stroke-linejoin:round}
 .ga-jp .ga-jp-arrow{fill:none;stroke:#ffffff;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1s linear infinite}
 .ga-jp .ga-jp-arrow-d{fill:none;stroke:#173a3a;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 8;animation:ga-jp-flow 1.2s linear infinite}
+.ga-jp .ga-jp-arrow-r{fill:none;stroke:#c0392b;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-jp-flow 1s linear infinite}
 @keyframes ga-jp-flow{to{stroke-dashoffset:-38}}
 .ga-jp .ga-jp-magma{fill:#ffb03a;animation:ga-jp-rise 2.6s ease-in infinite}
-@keyframes ga-jp-rise{0%{transform:translateY(26px);opacity:0}30%{opacity:1}100%{transform:translateY(-52px);opacity:0}}
-.ga-jp .ga-jp-plume{fill:#8d99a6;transform-origin:center;transform-box:fill-box;animation:ga-jp-plume 3.6s ease-out infinite}
-@keyframes ga-jp-plume{0%{transform:translateY(10px) scale(.55);opacity:0}35%{opacity:.85}100%{transform:translateY(-46px) scale(1.35);opacity:0}}
+@keyframes ga-jp-rise{0%{transform:translateY(18px);opacity:0}30%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.ga-jp .ga-jp-plume{fill:#8d99a6;fill-opacity:.72;transform-origin:center;transform-box:fill-box;animation:ga-jp-plume 3.6s ease-out infinite}
+@keyframes ga-jp-plume{0%{transform:translateY(8px) scale(.55);opacity:0}35%{opacity:.85}100%{transform:translateY(-26px) scale(1.3);opacity:0}}
 .ga-jp .ga-jp-ring{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-jp-ring 2.4s ease-out infinite}
 @keyframes ga-jp-ring{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.6);opacity:0}}
 .ga-jp .ga-jp-shake{animation:ga-jp-shake 2.4s ease-in-out infinite}
-@keyframes ga-jp-shake{0%,88%,100%{transform:translateX(0)}91%{transform:translateX(-3px)}94%{transform:translateX(3px)}97%{transform:translateX(-2px)}}
+@keyframes ga-jp-shake{0%,88%,100%{transform:translateX(0)}91%{transform:translateX(-2px)}94%{transform:translateX(2px)}97%{transform:translateX(-1px)}}
 .ga-jp .ga-jp-wave{fill:none;stroke:#bfe6f5;stroke-width:3;stroke-linecap:round;stroke-dasharray:12 9;animation:ga-jp-flow 2s linear infinite}
 .ga-jp .ga-jp-strata{fill:none;stroke:rgba(90,55,25,.35);stroke-width:2;stroke-dasharray:14 9}
 .ga-jp .ga-jp-lava{fill:none;stroke:#ff7a2f;stroke-width:4;stroke-linecap:round;stroke-dasharray:8 6;animation:ga-jp-flow .9s linear infinite}
+.ga-jp .ga-jp-leader{stroke:#7a8b8d;stroke-width:1.4;stroke-dasharray:4 4;fill:none}
 @media (prefers-reduced-motion:reduce){.ga-jp *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<!-- 真实地形底图 base_a_japan_subduction.jpg（Terrarium DEM + Natural Earth，
+     tools/make_bases_a.py 生成，无烘焙文字）。
+     上图范围 lon 126..149, lat 29.5..46.5，地图矩形 x238 y0 w324 h322，
+     等距圆柱线性投影：x=238+(lon-126)/23*324，y=(46.5-lat)/17*322。
+     下方 y322..500 为俯冲剖面（几何示意，底图为地层色背景）。 -->
 <defs>
-<linearGradient id="gaJpSky" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#dff2fb"/><stop offset="1" stop-color="#fdf3dd"/>
-</linearGradient>
 <linearGradient id="gaJpSea" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#5da9d6"/><stop offset="1" stop-color="#1d5f8f"/>
 </linearGradient>
@@ -280,79 +286,97 @@ _JAPAN_HTML = r"""
 <radialGradient id="gaJpMagma" cx=".5" cy=".5" r=".55">
 <stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ff8a2f"/><stop offset="1" stop-color="#d63c1e"/>
 </radialGradient>
-<marker id="gaJpAhW" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#ffffff"/></marker>
-<marker id="gaJpAhD" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#173a3a"/></marker>
+<marker id="gaJpAhW" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#ffffff"/></marker>
+<marker id="gaJpAhD" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#173a3a"/></marker>
+<marker id="gaJpAhR" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#c0392b"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gaJpSky)"/>
-<text x="34" y="42" class="ga-jp-t">日本群岛：板块俯冲带上</text>
-<text x="34" y="66" class="ga-jp-sub">太平洋板块向西俯冲 → 海沟 + 岛弧 + 火山地震带（剖面示意）</text>
+<image href="assets/base_a_japan_subduction.jpg" width="800" height="500" preserveAspectRatio="none"/>
+<rect x="238" y="0" width="324" height="322" fill="none" stroke="#5d7a7d" stroke-width="1.6"/>
 
-<!-- 海洋 -->
-<path d="M470 196 H800 V500 H560 Q520 360 470 196Z" fill="url(#gaJpSea)"/>
-<path class="ga-jp-wave" d="M620 224 q16-9 32 0 q16 9 32 0 q16-9 32 0"/>
-<text x="688" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="4">太平洋</text>
+<!-- 左侧标题与欧亚板块 -->
+<rect x="18" y="14" width="204" height="118" rx="12" fill="#ffffff" opacity=".82"/>
+<text x="34" y="46" class="ga-jp-t">日本群岛：</text>
+<text x="34" y="76" class="ga-jp-t">板块俯冲带上</text>
+<text x="34" y="102" class="ga-jp-sub">太平洋板块向西俯冲</text>
+<text x="34" y="122" class="ga-jp-sub">海沟 + 岛弧 + 火山地震带</text>
+<text x="34" y="168" class="ga-jp-lab">欧亚板块</text>
+<text x="34" y="190" class="ga-jp-sm">日本位于其东缘</text>
+<path class="ga-jp-arrow-d" d="M34 214 H148" marker-end="url(#gaJpAhD)"/>
+<text x="34" y="256" class="ga-jp-lab">岛弧火山</text>
+<text x="34" y="278" class="ga-jp-sm">▲ 火山沿岛弧排列</text>
+<path class="ga-jp-leader" d="M118 250 L292 276"/>
 
-<!-- 地幔背景 -->
-<path d="M0 300 H560 Q520 400 560 500 H0Z" fill="#5b3a24"/>
-<path d="M0 368 Q200 344 400 368 Q520 382 560 420 L560 500 H0Z" fill="#7a2e1a" opacity=".75"/>
-<text x="84" y="452" class="ga-jp-white" opacity=".9">地幔（软流层）</text>
+<!-- 右侧太平洋板块与海沟 -->
+<text data-part="pacific" x="766" y="64" text-anchor="end" class="ga-jp-lab" style="fill:#a93226">太平洋板块</text>
+<text x="766" y="88" text-anchor="end" class="ga-jp-sm">向西移动、俯冲</text>
+<path data-part="pacific" class="ga-jp-arrow-r" d="M740 122 H588" marker-end="url(#gaJpAhR)"/>
+<text data-part="trench" x="766" y="178" text-anchor="end" class="ga-jp-lab" style="fill:#123f5e">日本海沟</text>
+<text data-part="trench" x="766" y="200" text-anchor="end" class="ga-jp-sm">板块在此弯折下潜</text>
+<path class="ga-jp-leader" d="M642 172 L486 158"/>
+<text x="766" y="256" text-anchor="end" class="ga-jp-lab">多火山 · 地震频繁</text>
+<text x="766" y="278" text-anchor="end" class="ga-jp-sm">板块消亡边界</text>
 
-<!-- 欧亚板块 -->
-<path d="M0 216 L250 216 L330 196 L420 216 L486 252 L430 330 L300 386 L120 392 L0 372Z" fill="url(#gaJpEurasia)" stroke="#6e4a22" stroke-width="2"/>
-<text x="128" y="282" class="ga-jp-lab">欧亚板块</text>
-<text x="128" y="302" class="ga-jp-sm">日本位于其东缘</text>
-<path class="ga-jp-arrow-d" d="M84 240 H196" marker-end="url(#gaJpAhD)"/>
+<!-- 上图：真实地形上的海沟线与火山点（坐标按投影公式） -->
+<text x="351" y="123" text-anchor="middle" class="ga-jp-sea">日本海</text>
+<text x="527" y="199" text-anchor="middle" class="ga-jp-sea">太平洋</text>
+<path data-part="trench" d="M499 47 L489 95 L475 152 L463 203 L449 237 L442 265" fill="none" stroke="#0b3556" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 6"/>
+<g class="ga-jp-shake" data-part="volcano" fill="#d64541" stroke="#ffffff" stroke-width="1.2">
+<path d="M476 52 L482 64 L470 64Z"/><path d="M448 67 L454 79 L442 79Z"/>
+<path d="M445 105 L451 117 L439 117Z"/><path d="M442 133 L448 145 L436 145Z"/>
+<path d="M432 165 L438 177 L426 177Z"/><path d="M417 202 L425 217 L409 217Z"/>
+<path d="M401 194 L407 206 L395 206Z"/><path d="M344 204 L350 216 L338 216Z"/>
+<path d="M310 243 L316 255 L304 255Z"/><path d="M299 275 L305 287 L293 287Z"/>
+</g>
+<text data-part="volcano" x="417" y="234" text-anchor="middle" class="ga-jp-sm">富士山</text>
 
-<!-- 太平洋板块（俯冲板片） -->
-<path data-part="pacific" d="M800 300 L560 300 L486 252 L430 330 L300 452 L356 486 L486 372 L580 344 L800 344Z" fill="url(#gaJpPacific)" stroke="#2c3947" stroke-width="2"/>
-<text data-part="pacific" x="676" y="330" text-anchor="middle" class="ga-jp-white">太平洋板块</text>
-<path data-part="pacific" class="ga-jp-arrow" d="M742 316 H612" marker-end="url(#gaJpAhW)"/>
-<path class="ga-jp-arrow" d="M520 330 Q452 386 392 438" marker-end="url(#gaJpAhW)"/>
-<text x="470" y="420" class="ga-jp-white" transform="rotate(38 470 420)">俯冲板片</text>
+<!-- 下图：俯冲剖面（示意几何，地层色背景之上） -->
+<line x1="0" y1="322" x2="800" y2="322" stroke="#5d7a7d" stroke-width="1.6"/>
+<path d="M512 344 H800 V392 H548 Q528 368 512 344Z" fill="url(#gaJpSea)" opacity=".92"/>
+<path class="ga-jp-wave" d="M648 350 q14-8 28 0 q14 8 28 0 q14-8 28 0"/>
+<text x="700" y="376" text-anchor="middle" class="ga-jp-sea">太平洋</text>
 
-<path class="ga-jp-strata" d="M10 300 Q160 282 300 300 Q400 314 452 292"/>
-<path class="ga-jp-strata" d="M10 340 Q150 324 280 340 Q380 352 430 330"/>
-<!-- 日本海沟 -->
-<path data-part="trench" d="M452 216 Q486 252 512 300" fill="none" stroke="#123f5e" stroke-width="5" stroke-linecap="round"/>
-<text data-part="trench" x="528" y="238" class="ga-jp-lab" fill="#123f5e">日本海沟</text>
-<text data-part="trench" x="528" y="258" class="ga-jp-sm">板块在此弯折下潜</text>
+<path d="M0 374 L250 374 L500 374 Q512 392 548 392 L470 438 L340 482 L120 488 L0 472Z" fill="url(#gaJpEurasia)" stroke="#6e4a22" stroke-width="2"/>
+<path class="ga-jp-strata" d="M10 404 Q160 388 300 404 Q400 416 452 398"/>
+<path class="ga-jp-strata" d="M10 438 Q150 424 280 438 Q380 450 430 430"/>
+<text x="96" y="416" text-anchor="middle" class="ga-jp-lab">欧亚板块</text>
 
-<!-- 岛弧与火山 -->
+<path data-part="pacific" d="M800 384 L540 384 Q515 384 505 398 L430 448 L335 500 L425 500 L525 452 L610 418 L800 418Z" fill="url(#gaJpPacific)" stroke="#2c3947" stroke-width="2"/>
+<path class="ga-jp-arrow" d="M540 420 Q470 458 408 486" marker-end="url(#gaJpAhW)"/>
+<text x="496" y="474" class="ga-jp-white" transform="rotate(36 496 474)">俯冲板片</text>
+
+<path data-part="trench" d="M500 374 Q512 392 540 384" fill="none" stroke="#123f5e" stroke-width="5" stroke-linecap="round"/>
+<text data-part="trench" x="556" y="362" class="ga-jp-lab" style="fill:#123f5e">日本海沟</text>
+
 <g class="ga-jp-shake" data-part="volcano">
-<path d="M214 216 L300 118 L386 216Z" fill="#6f7f8c" stroke="#46545f" stroke-width="2"/>
-<path d="M272 150 L300 118 L328 150 L314 158 L300 146 L286 158Z" fill="#ffffff"/>
-<path class="ga-jp-lava" d="M300 132 Q288 168 262 202"/>
-<path class="ga-jp-lava" d="M300 132 Q316 170 344 204"/>
-<path d="M120 216 Q170 178 226 216Z" fill="#8fbf7a" stroke="#5d8a4a" stroke-width="1.8"/>
-<path d="M374 216 Q414 186 452 216Z" fill="#8fbf7a" stroke="#5d8a4a" stroke-width="1.8"/>
+<path d="M250 374 L300 336 L350 374Z" fill="#6f7f8c" stroke="#46545f" stroke-width="2"/>
+<path d="M284 348 L300 336 L316 348 L307 354 L300 346 L293 354Z" fill="#ffffff"/>
+<path class="ga-jp-lava" d="M300 344 Q290 360 272 372"/>
+<path class="ga-jp-lava" d="M300 344 Q312 360 330 372"/>
 </g>
-<text data-part="volcano" x="300" y="104" text-anchor="middle" class="ga-jp-lab">岛弧火山（如富士山）</text>
+<text data-part="volcano" x="34" y="352" class="ga-jp-lab">岛弧火山（如富士山）</text>
 <g>
-<circle class="ga-jp-plume" cx="300" cy="96" r="17"/>
-<circle class="ga-jp-plume" cx="322" cy="88" r="13" style="animation-delay:1.2s"/>
-<circle class="ga-jp-plume" cx="282" cy="84" r="11" style="animation-delay:2.3s"/>
+<circle class="ga-jp-plume" cx="300" cy="330" r="13"/>
+<circle class="ga-jp-plume" cx="318" cy="324" r="10" style="animation-delay:1.2s"/>
+<circle class="ga-jp-plume" cx="284" cy="322" r="8" style="animation-delay:2.3s"/>
 </g>
 
-<!-- 岩浆房与上升通道 -->
-<ellipse data-part="magma" cx="300" cy="330" rx="58" ry="30" fill="url(#gaJpMagma)"/>
-<path data-part="magma" d="M288 306 L296 150 L306 150 L314 306Z" fill="#ff8a2f" opacity=".9"/>
-<circle class="ga-jp-magma" cx="300" cy="286" r="6"/>
-<circle class="ga-jp-magma" cx="294" cy="262" r="4.6" style="animation-delay:.9s"/>
-<circle class="ga-jp-magma" cx="306" cy="240" r="3.8" style="animation-delay:1.7s"/>
-<circle class="ga-jp-magma" cx="298" cy="206" r="3.2" style="animation-delay:.4s"/>
-<circle class="ga-jp-magma" cx="303" cy="176" r="2.6" style="animation-delay:1.3s"/>
-<text data-part="magma" x="178" y="336" class="ga-jp-lab" fill="#a83a14">岩浆房</text>
-<text data-part="magma" x="178" y="356" class="ga-jp-sm">板片脱水 → 岩浆上升喷发</text>
+<ellipse data-part="magma" cx="300" cy="442" rx="54" ry="26" fill="url(#gaJpMagma)"/>
+<path data-part="magma" d="M291 420 L297 352 L303 352 L309 420Z" fill="#ff8a2f" opacity=".9"/>
+<circle class="ga-jp-magma" cx="300" cy="404" r="5.4"/>
+<circle class="ga-jp-magma" cx="295" cy="384" r="4.2" style="animation-delay:.9s"/>
+<circle class="ga-jp-magma" cx="305" cy="366" r="3.4" style="animation-delay:1.7s"/>
+<text data-part="magma" x="34" y="446" class="ga-jp-lab" style="fill:#a83a14">岩浆房</text>
+<text data-part="magma" x="34" y="466" class="ga-jp-sm">板片脱水 → 岩浆上升喷发</text>
 
-<!-- 震源带 -->
 <g data-part="quake">
-<circle cx="452" cy="316" r="13" class="ga-jp-ring"/>
-<path d="M452 304 l3.6 7.4 8.2 1.2-5.9 5.8 1.4 8.1-7.3-3.9-7.3 3.9 1.4-8.1-5.9-5.8 8.2-1.2Z" fill="#d64541" stroke="#fff" stroke-width="1.4"/>
-<circle cx="402" cy="380" r="11" class="ga-jp-ring" style="animation-delay:1.1s"/>
-<path d="M402 370 l3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1Z" fill="#d64541" stroke="#fff" stroke-width="1.2"/>
+<circle cx="452" cy="430" r="12" class="ga-jp-ring"/>
+<path d="M452 419 l3.4 7 7.7 1.1-5.6 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.6-5.4 7.7-1.1Z" fill="#d64541" stroke="#fff" stroke-width="1.4"/>
+<circle cx="402" cy="462" r="10" class="ga-jp-ring" style="animation-delay:1.1s"/>
+<path d="M402 453 l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" fill="#d64541" stroke="#fff" stroke-width="1.2"/>
 </g>
-<text data-part="quake" x="470" y="300" class="ga-jp-sm" fill="#a52a26">★ 震源沿俯冲带分布</text>
-<text x="34" y="486" class="ga-jp-sm">多火山、地震频繁 · 岛弧呈弧形排列 · 板块边界为消亡边界</text>
+<text data-part="quake" x="476" y="414" class="ga-jp-sm" style="fill:#a52a26">★ 震源沿俯冲带分布</text>
+<text x="34" y="492" class="ga-jp-white">地幔（软流层）</text>
+<text x="766" y="492" text-anchor="end" class="ga-jp-white">多火山 · 地震频繁 · 消亡边界</text>
 </svg>
 </div>
 """
@@ -360,94 +384,84 @@ _JAPAN_HTML = r"""
 
 # --------------------------------------------------------------------- malacca
 _MALACCA_HTML = r"""
-<div class="ga-wrap ga-mal" role="img" aria-label="马六甲海峡连接印度洋与太平洋，是欧洲东亚航线和中东石油运输的咽喉要道">
+<div class="ga-wrap ga-mal" role="img" aria-label="马六甲海峡真实地形图：海峡夹在马来半岛与苏门答腊岛之间，连接印度洋与太平洋，是咽喉要道">
 <style>
 .ga-mal{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 .ga-mal svg{display:block;width:100%;height:auto;border-radius:14px}
 .ga-mal .ga-mal-t{font-size:25px;font-weight:800;fill:#173a3a;letter-spacing:1px}
 .ga-mal .ga-mal-sub{font-size:13.5px;fill:#4d6b6b}
-.ga-mal .ga-mal-lab{font-size:15px;font-weight:700;fill:#173a3a}
-.ga-mal .ga-mal-sm{font-size:12.5px;fill:#33565a}
-.ga-mal .ga-mal-sea{font-size:16px;font-weight:700;fill:#0f5e8c;letter-spacing:4px}
+.ga-mal .ga-mal-lab{font-size:15px;font-weight:700;fill:#173a3a;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-mal .ga-mal-sm{font-size:12.5px;fill:#26474b;paint-order:stroke;stroke:rgba(255,255,255,.88);stroke-width:3.5px;stroke-linejoin:round}
+.ga-mal .ga-mal-sea{font-size:16px;font-weight:700;fill:#ffffff;letter-spacing:4px;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
+.ga-mal .ga-mal-seasm{font-size:12.5px;font-weight:700;fill:#ffffff;paint-order:stroke;stroke:rgba(10,60,100,.55);stroke-width:3.5px;stroke-linejoin:round}
 .ga-mal .ga-mal-route{fill:none;stroke-width:4.2;stroke-linecap:round;stroke-dasharray:11 8;animation:ga-mal-flow 1.05s linear infinite}
-.ga-mal .ga-mal-r1{stroke:#d64541}.ga-mal .ga-mal-r2{stroke:#e8a13a}.ga-mal .ga-mal-r3{stroke:#159a7c}
+.ga-mal .ga-mal-r1{stroke:#d64541}.ga-mal .ga-mal-r2{stroke:#e8a13a}.ga-mal .ga-mal-r3{stroke:#0d8a68}
 @keyframes ga-mal-flow{to{stroke-dashoffset:-38}}
 .ga-mal .ga-mal-ship1{animation:ga-mal-ship1 11s ease-in-out infinite}
-@keyframes ga-mal-ship1{0%{transform:translate(0,0) rotate(18deg);opacity:0}8%{opacity:1}46%{transform:translate(330px,118px) rotate(38deg)}58%{transform:translate(438px,196px) rotate(-24deg)}92%{opacity:1}100%{transform:translate(646px,86px) rotate(-32deg);opacity:0}}
+@keyframes ga-mal-ship1{0%{transform:translate(0,0) rotate(24deg);opacity:0}8%{opacity:1}42%{transform:translate(230px,96px) rotate(28deg)}58%{transform:translate(384px,185px) rotate(6deg)}80%{transform:translate(535px,103px) rotate(-34deg)}92%{opacity:1}100%{transform:translate(646px,-8px) rotate(-40deg);opacity:0}}
 .ga-mal .ga-mal-ship2{animation:ga-mal-ship2 13s ease-in-out infinite}
-@keyframes ga-mal-ship2{0%{transform:translate(0,0) rotate(160deg);opacity:0}10%{opacity:1}48%{transform:translate(-268px,118px) rotate(150deg)}62%{transform:translate(-384px,42px) rotate(196deg)}92%{opacity:1}100%{transform:translate(-612px,-34px) rotate(178deg);opacity:0}}
+@keyframes ga-mal-ship2{0%{transform:translate(0,0) rotate(152deg);opacity:0}10%{opacity:1}48%{transform:translate(-250px,213px) rotate(168deg)}66%{transform:translate(-424px,116px) rotate(196deg)}92%{opacity:1}100%{transform:translate(-644px,16px) rotate(186deg);opacity:0}}
 .ga-mal .ga-mal-hub{fill:none;stroke:#d64541;stroke-width:2.6;transform-origin:center;transform-box:fill-box;animation:ga-mal-hub 2.4s ease-out infinite}
 @keyframes ga-mal-hub{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.8);opacity:0}}
 .ga-mal .ga-mal-wake{fill:#ffffff;transform-origin:center;transform-box:fill-box;animation:ga-mal-wake 2.6s ease-out infinite}
 @keyframes ga-mal-wake{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-.ga-mal .ga-mal-depth{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:10 8}
-.ga-mal .ga-mal-wave{fill:none;stroke:#8ecfec;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:11 9;animation:ga-mal-flow 2.4s linear infinite}
+.ga-mal .ga-mal-wave{fill:none;stroke:#cfeaf8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:11 9;animation:ga-mal-flow 2.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.ga-mal *{animation-play-state:paused!important}}
 </style>
 <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<!-- 真实地形/海底地形底图 base_a_malacca.jpg（Terrarium DEM + Natural Earth，
+     tools/make_bases_a.py 生成，无烘焙文字）。
+     地图范围 lon 92..112, lat -4..9，全幅 800x500，
+     等距圆柱线性投影：x=(lon-92)/20*800，y=(9-lat)/13*500。
+     新加坡 103.85E,1.29N -> (474,297)。 -->
 <defs>
-<linearGradient id="gaMalSea" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#c9ecf8"/><stop offset=".55" stop-color="#7cc0e2"/><stop offset="1" stop-color="#3f8fc4"/>
-</linearGradient>
-<linearGradient id="gaMalLand" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#d8e6b2"/><stop offset="1" stop-color="#8fb96e"/>
-</linearGradient>
-<linearGradient id="gaMalLand2" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#cfe0a4"/><stop offset="1" stop-color="#7aa85c"/>
-</linearGradient>
-<marker id="gaMalAhR" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#d64541"/></marker>
-<marker id="gaMalAhO" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#e8a13a"/></marker>
-<marker id="gaMalAhG" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#159a7c"/></marker>
+<marker id="gaMalAhR" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#d64541"/></marker>
+<marker id="gaMalAhO" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#e8a13a"/></marker>
+<marker id="gaMalAhG" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#0d8a68"/></marker>
 </defs>
-<rect width="800" height="500" fill="url(#gaMalSea)"/>
+<image href="assets/base_a_malacca.jpg" width="800" height="500" preserveAspectRatio="none"/>
+
+<text x="400" y="84" text-anchor="middle" class="ga-mal-lab" transform="rotate(42 400 84)">马来半岛</text>
+<text x="320" y="404" text-anchor="middle" class="ga-mal-lab" transform="rotate(38 320 404)">苏门答腊岛</text>
+<text x="604" y="452" text-anchor="middle" class="ga-mal-sm">印度尼西亚</text>
+<text data-part="indian" x="120" y="308" text-anchor="middle" class="ga-mal-sea">印度洋</text>
+<text data-part="pacific" x="640" y="108" text-anchor="middle" class="ga-mal-sea">南海</text>
+<text data-part="pacific" x="640" y="134" text-anchor="middle" class="ga-mal-seasm">→ 太平洋</text>
+<path class="ga-mal-wave" d="M56 356 q16-9 32 0 q16 9 32 0"/>
+<path class="ga-mal-wave" d="M612 396 q16-9 32 0 q16 9 32 0"/>
+
+<!-- 海峡本体高亮（沿真实海峡中线） -->
+<path data-part="strait" d="M140 123 Q240 169 320 208 Q392 246 474 297" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" opacity=".32"/>
+<text data-part="strait" x="352" y="180" text-anchor="middle" class="ga-mal-lab" style="fill:#0b4f78" font-size="18" transform="rotate(38 352 180)">马六甲海峡</text>
+
+<!-- 汇聚航线（示意走向，贴合海峡真实位置） -->
+<path data-part="west-route" class="ga-mal-route ga-mal-r1" d="M64 96 Q150 128 240 169 Q320 208 392 246 Q440 278 474 297 Q540 268 600 220 Q670 165 736 104" marker-end="url(#gaMalAhR)"/>
+<path data-part="west-route" class="ga-mal-route ga-mal-r2" d="M36 150 Q130 160 220 185 Q320 220 400 258 Q445 285 480 302 Q545 285 605 245 Q665 200 724 150" marker-end="url(#gaMalAhO)"/>
+<path data-part="pacific" class="ga-mal-route ga-mal-r3" d="M748 64 Q690 140 625 205 Q550 262 486 290 Q420 262 350 222 Q260 172 170 132 Q110 108 56 92" marker-end="url(#gaMalAhG)"/>
+<text data-part="west-route" x="40" y="104" class="ga-mal-lab" style="fill:#b2322e">中东石油 · 欧洲货物 →</text>
+<text x="40" y="228" class="ga-mal-sm" style="fill:#9a6414">非洲 · 南亚航线 →</text>
+<text data-part="pacific" x="760" y="44" text-anchor="end" class="ga-mal-lab" style="fill:#0a6e53">← 中国 · 日本 · 韩国</text>
+<rect x="18" y="14" width="376" height="62" rx="12" fill="#ffffff" opacity=".9"/>
 <text x="34" y="42" class="ga-mal-t">马六甲海峡：咽喉要道</text>
-<text x="34" y="66" class="ga-mal-sub">连接印度洋与太平洋（经南海）· 欧洲—东亚航线的最短通道</text>
-
-<!-- 马来半岛（东北侧）与苏门答腊岛（西南侧），海峡夹于其间 -->
-<path d="M800 0 H470 Q520 92 560 168 Q596 236 612 300 Q618 332 596 344 Q566 356 528 318 Q452 240 402 150 Q366 84 380 0Z" fill="url(#gaMalLand)" stroke="#5d8a4a" stroke-width="2.2"/>
-<text x="612" y="150" class="ga-mal-lab" transform="rotate(52 612 150)">马来半岛</text>
-<path d="M0 500 V392 Q120 372 238 398 Q386 430 478 500Z" fill="url(#gaMalLand2)" stroke="#5d8a4a" stroke-width="2.2"/>
-<path d="M238 398 Q330 352 430 356 Q520 360 560 402 Q500 438 396 434 Q292 430 238 398Z" fill="url(#gaMalLand2)" stroke="#5d8a4a" stroke-width="2"/>
-<text x="356" y="402" class="ga-mal-lab" transform="rotate(-4 356 402)">苏门答腊岛</text>
-<text x="120" y="462" class="ga-mal-sm">印度尼西亚</text>
-
-<text data-part="indian" x="96" y="210" class="ga-mal-sea">印度洋</text>
-<text data-part="pacific" x="676" y="420" class="ga-mal-sea">南海</text>
-<text data-part="pacific" x="676" y="446" class="ga-mal-sm">→ 太平洋</text>
-<path class="ga-mal-wave" d="M60 252 q16-9 32 0 q16 9 32 0"/>
-<path class="ga-mal-wave" d="M636 330 q16-9 32 0 q16 9 32 0"/>
-
-<!-- 海峡本体高亮 -->
-<path data-part="strait" d="M300 168 Q420 252 540 330 Q576 352 606 344" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" opacity=".45"/>
-<text data-part="strait" x="392" y="252" class="ga-mal-lab" fill="#0b4f78" transform="rotate(34 392 252)" font-size="18">马六甲海峡</text>
-
-<path class="ga-mal-depth" d="M270 140 Q410 232 552 318"/>
-<path class="ga-mal-depth" d="M330 196 Q452 278 574 352"/>
-<!-- 汇聚航线 -->
-<path data-part="west-route" class="ga-mal-route ga-mal-r1" d="M52 128 Q240 176 430 268 Q540 322 604 340 Q680 306 744 196" marker-end="url(#gaMalAhR)"/>
-<path data-part="west-route" class="ga-mal-route ga-mal-r2" d="M44 300 Q220 318 420 326 Q540 330 604 340 Q676 330 748 268" marker-end="url(#gaMalAhO)"/>
-<path data-part="pacific" class="ga-mal-route ga-mal-r3" d="M748 128 Q690 240 624 322 Q604 342 560 352 Q380 386 150 420" marker-end="url(#gaMalAhG)"/>
-<text data-part="west-route" x="52" y="112" class="ga-mal-lab" fill="#b2322e">中东石油 · 欧洲货物 →</text>
-<text x="44" y="284" class="ga-mal-sm" fill="#9a6414">非洲 · 南亚航线 →</text>
-<text data-part="pacific" x="748" y="112" text-anchor="end" class="ga-mal-lab" fill="#0f7a60">← 中国 · 日本 · 韩国</text>
+<text x="34" y="64" class="ga-mal-sub">连接印度洋与太平洋（经南海）· 欧洲—东亚最短通道</text>
 
 <!-- 新加坡枢纽 -->
-<circle cx="606" cy="340" r="15" class="ga-mal-hub"/>
-<circle data-part="singapore" cx="606" cy="340" r="8" fill="#d64541" stroke="#ffffff" stroke-width="3"/>
-<rect data-part="singapore" x="622" y="306" width="142" height="52" rx="10" fill="#ffffff" opacity=".94"/>
-<text data-part="singapore" x="693" y="330" text-anchor="middle" class="ga-mal-lab">新加坡</text>
-<text data-part="singapore" x="693" y="350" text-anchor="middle" class="ga-mal-sm">海峡东南端 · 世界大港</text>
+<circle cx="474" cy="297" r="15" class="ga-mal-hub"/>
+<circle data-part="singapore" cx="474" cy="297" r="8" fill="#d64541" stroke="#ffffff" stroke-width="3"/>
+<rect data-part="singapore" x="488" y="312" width="164" height="52" rx="10" fill="#ffffff" opacity=".94"/>
+<text data-part="singapore" x="570" y="336" text-anchor="middle" class="ga-mal-lab">新加坡</text>
+<text data-part="singapore" x="570" y="356" text-anchor="middle" class="ga-mal-sm">海峡东南端 · 世界大港</text>
 
 <!-- 船只 -->
-<g><circle class="ga-mal-wake" cx="150" cy="176" r="7"/><circle class="ga-mal-wake" cx="300" cy="232" r="7" style="animation-delay:.9s"/><circle class="ga-mal-wake" cx="470" cy="300" r="7" style="animation-delay:1.7s"/></g>
-<g class="ga-mal-ship1"><g transform="translate(70 138)">
+<g><circle class="ga-mal-wake" cx="220" cy="170" r="7"/><circle class="ga-mal-wake" cx="330" cy="222" r="7" style="animation-delay:.9s"/><circle class="ga-mal-wake" cx="430" cy="272" r="7" style="animation-delay:1.7s"/></g>
+<g class="ga-mal-ship1"><g transform="translate(90 112)">
 <path d="M-20 6 L20 6 L13 16 L-13 16Z" fill="#37474f"/><rect x="-12" y="-6" width="22" height="11" rx="2" fill="#d64541"/><rect x="12" y="-12" width="7" height="17" fill="#eceff1"/>
 </g></g>
-<g class="ga-mal-ship2"><g transform="translate(724 146)">
-<path d="M-20 6 L20 6 L13 16 L-13 16Z" fill="#37474f"/><rect x="-12" y="-6" width="22" height="11" rx="2" fill="#159a7c"/><rect x="12" y="-12" width="7" height="17" fill="#eceff1"/>
+<g class="ga-mal-ship2"><g transform="translate(724 84)">
+<path d="M-20 6 L20 6 L13 16 L-13 16Z" fill="#37474f"/><rect x="-12" y="-6" width="22" height="11" rx="2" fill="#0d8a68"/><rect x="12" y="-12" width="7" height="17" fill="#eceff1"/>
 </g></g>
 
-<rect x="34" y="448" width="430" height="36" rx="10" fill="#0b4f78" opacity=".88"/>
+<rect x="34" y="448" width="430" height="36" rx="10" fill="#0b4f78" opacity=".9"/>
 <text x="52" y="471" font-size="14" font-weight="700" fill="#ffffff">“海上生命线”：东亚进口石油多经此运输</text>
 </svg>
 </div>
@@ -474,7 +488,7 @@ ANIMS_A = {
              "desc": "长江中下游平原海拔几十米，一路向东汇入东海——记住“高原—盆地—平原—海洋”。"},
         ],
         "html": _ASIA_HTML,
-        "caption": "上图为水系示意：亚洲中部高、四周低，长河多发源于中部山地高原，呈放射状流向北冰洋、太平洋与印度洋；下图沿 30°N 自西向东剖开，青藏高原隆起最高，向东经四川盆地降至长江中下游平原与东海。轮廓与高程均为示意，非等比例。",
+        "caption": "上图为真实地形底图（Terrarium 高程 DEM 山体阴影 + Natural Earth 海岸线、国界与河流，等距圆柱投影）上标注的放射状水系：亚洲中部高、四周低，长河多发源于中部山地高原，呈放射状流向北冰洋、太平洋与印度洋，箭头沿真实河道走向示意。下图剖面由 DEM 沿 30°N 真实高程采样（29.5°–30.5°N 纬度带平均并平滑，纵轴夸大），自西向东经伊朗高原、印度河平原、青藏高原、四川盆地、长江中下游平原直抵东海。",
         "think": "如果亚洲地势改成四周高、中部低，河流流向和内流区范围会怎样变化？",
         "remember": "中部高、四周低 → 河流放射状；30°N 剖面记住“高原—盆地—平原—海洋”的起伏顺序。",
     },
@@ -493,7 +507,7 @@ ANIMS_A = {
              "desc": "南亚夏季吹西南风，来自印度洋，水汽最充沛，是世界上最强盛的季风，带来丰沛雨季降水。"},
         ],
         "html": _MONSOON_HTML,
-        "caption": "亚洲东部和南部季风最显著。冬季陆地降温快、形成亚洲高压，风从陆地吹向海洋，寒冷干燥（东亚西北风、南亚东北风）；夏季陆地升温快、形成亚洲低压，风从海洋吹向陆地，温暖湿润（东亚东南风、南亚西南风，南亚西南季风最强盛）。动画自动在冬、夏之间切换。",
+        "caption": "底图为真实地形（Terrarium 高程 DEM + Natural Earth 海岸线、国界与河流，等距圆柱投影），风向箭头为教材示意走向。亚洲东部和南部季风最显著：冬季陆地降温快、形成亚洲高压，风从陆地吹向海洋，寒冷干燥（东亚西北风、南亚东北风）；夏季陆地升温快、形成亚洲低压，风从海洋吹向陆地，温暖湿润（东亚东南风、南亚西南风，南亚西南季风最强盛）。动画自动在冬、夏之间切换。",
         "think": "同样是夏季风，为什么南亚吹西南风、东亚吹东南风？提示：看风分别从哪片海洋吹来。",
         "remember": "海陆热力差异定方向：冬陆→海干冷，夏海→陆湿热；南亚西南、东亚东南。",
     },
@@ -514,7 +528,7 @@ ANIMS_A = {
              "desc": "板块挤压摩擦使震源沿俯冲带分布、越向内陆越深，故日本地震频繁、多火山。"},
         ],
         "html": _JAPAN_HTML,
-        "caption": "日本位于欧亚板块东缘与太平洋板块的消亡边界（教材简化口径；日本南部还受菲律宾海板块影响）。太平洋板块向西俯冲，在弯折处形成日本海沟，板片下潜脱水促使岩浆上升，喷发形成弧形排列的岛弧火山，震源沿俯冲带分布，故日本多火山、地震频繁。",
+        "caption": "上图为真实地形底图（Terrarium 高程 DEM + Natural Earth 海岸线，等距圆柱投影）上的日本岛弧：虚线为日本海沟大致位置，▲ 为主要火山大致位置。下图为俯冲剖面示意（几何非等比例，地层色背景之上）：日本位于欧亚板块东缘与太平洋板块的消亡边界（教材简化口径；日本南部还受菲律宾海板块影响），太平洋板块向西俯冲，在弯折处形成海沟，板片下潜脱水促使岩浆上升，喷发形成弧形排列的岛弧火山，震源沿俯冲带分布，故日本多火山、地震频繁。",
         "think": "从海沟到岛弧再到火山，排列顺序与俯冲方向有什么关系？若俯冲方向反过来，顺序会怎样？",
         "remember": "俯冲三件套：海沟—岛弧—火山地震带；日本在消亡边界上。",
     },
@@ -535,7 +549,7 @@ ANIMS_A = {
              "desc": "驶出海峡进入南海、通向太平洋，抵达中国、日本、韩国——东亚“海上生命线”全程贯通。"},
         ],
         "html": _MALACCA_HTML,
-        "caption": "马六甲海峡位于马来半岛与苏门答腊岛之间，东南端是新加坡，连接印度洋与太平洋（经南海），是欧洲、非洲、南亚与东亚之间航线的最短通道。东亚进口的中东石油多经此运输，故被称为东亚的“海上生命线”。图中航线为示意走向。",
+        "caption": "底图为真实地形与海底地形（Terrarium 高程 DEM + Natural Earth 海岸线，等距圆柱投影），航线为示意走向。马六甲海峡位于马来半岛与苏门答腊岛之间，东南端是新加坡，连接印度洋与太平洋（经南海），是欧洲、非洲、南亚与东亚之间航线的最短通道。东亚进口的中东石油多经此运输，故被称为东亚的“海上生命线”。",
         "think": "若马六甲海峡临时关闭，中东石油运往东亚要绕行哪里？航程和成本会怎样变化？",
         "remember": "两洋一峡：印度洋—马六甲海峡—南海—太平洋；记住新加坡守在东南端。",
     },
