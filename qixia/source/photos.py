@@ -17,7 +17,7 @@ PHOTOS = {
  "lesson11": ("北京妙应寺白塔——元大都遗存，阿尼哥设计", "摄影 EditQ · CC0"),
  "lesson12": ("苏州同里水乡——江南市镇与水运商贸", "摄影 Jakub Hałun · CC BY-SA 4.0"),
  "lesson13": ("泉州开元寺石塔——宋元海上丝绸之路的标志", "摄影 H2v5o68z · CC0"),
- "lesson14": ("博物馆展出的泥活字版与印页——毕昇的发明", "摄影 Gary Todd · CC0"),
+ "lesson14": ("民国木罗盘（博物馆展品）——指南针的后世形制，宋元时已用于航海", "摄影 Gary Todd · CC0"),
  "unit3": ("北京故宫——明清统一多民族国家的都城", "摄影 Petr Kraumann · CC BY 3.0"),
  "lesson15": ("南京明孝陵——明太祖朱元璋陵寝", "摄影 xiquinhosilva · CC BY 2.0"),
  "lesson16": ("南京宝船（仿制）——郑和下西洋的远洋船队", "摄影 Vmenkov · CC BY-SA 3.0"),

@@ -103,12 +103,12 @@ b.classList.add(b.dataset.ok==='1'?'right':'wrong');
 if(b.dataset.ok!=='1')q.querySelector('[data-ok="1"]').classList.add('right');
 q.querySelector('.explain').classList.add('show');}});}});}});</script>'''
 
-def deck(title, subtitle, screens):
-    """screens: [(tab_label, html)]"""
+def deck(title, subtitle, screens, unit=False):
+    """screens: [(tab_label, html)]；unit 章课件页签多，导航双行整行排页签防截字。"""
     tabs = "".join(f'<button type="button" class="tab">{esc(t)}</button>' for t, _ in screens)
     body = "".join(f'<section class="screen">{h}</section>' for _, h in screens)
     return f'''<main class="deck">
-<div class="nav"><span class="logo">史</span>
+<div class="nav{' nav-unit' if unit else ''}"><span class="logo">史</span>
 <div class="ttl"><b>{esc(title)}</b><small>{esc(subtitle)}</small></div>
 <div class="tabs-shell"><button type="button" class="tab-arrow" id="tabLeft" aria-label="页签向左滚动">‹</button>
 <nav class="tabs" aria-label="课件页签">{tabs}</nav>
@@ -135,14 +135,14 @@ def unit_page(u):
 <div class="cover-credit">{esc(PHOTOS.get(f'unit{num}',('',''))[0])} · {esc(PHOTOS.get(f'unit{num}',('',''))[1])}</div>
 <div class="kw">{''.join(f'<span class="chip">{esc(c)}</span>' for c in chips)}
 <span class="chip">{len(lessons)} 课</span></div></div>'''
-    screens = [("单元首页", cover)]
+    screens = [("首页", cover)]
     for d in lessons:
         screens.append((f"{d['n']} {TAB_SHORT[d['n']]}", module_screen(d)))
     rows = "".join(f'<div class="row"><b>第{d["n"]}课</b><p><a href="lesson{d["n"]:02d}.html">{esc(d["t"])}</a>'
                    f'——{esc(d["p"][0][1])}</p></div>' for d in lessons)
-    screens.append(("单元小结", f'''<div class="panel"><div class="eyebrow2">单元小结</div>
+    screens.append(("小结", f'''<div class="panel"><div class="eyebrow2">单元小结</div>
 <h2>{esc(title)}</h2><div class="rows">{rows}</div></div>'''))
-    return page(title, deck(title, f"{name} · 章课件 · 七年级下册", screens),
+    return page(title, deck(title, f"{name} · 章课件 · 七年级下册", screens, unit=True),
                 cur=f"七下 · {name}", deck=True)
 
 def index_page():
@@ -153,7 +153,9 @@ def index_page():
             f'<a href="lesson{d["n"]:02d}.html"><span class="code">{d["n"]:02d}</span>'
             f'<span>{esc(d["t"])}</span><span class="arr">→</span></a>' for d in lessons)
         wide = " wide" if num == 3 else ""
-        cards += f'''<article class="card{wide}"><div class="thumb">{cover_img(num)}</div>
+        cap, credit = PHOTOS.get(f"unit{num}", ("", ""))
+        cards += f'''<article class="card{wide}"><figure class="thumb-fig"><div class="thumb">{cover_img(num)}</div>
+<figcaption class="cover-cap"><b>{esc(cap)}</b><span>{esc(credit)}</span></figcaption></figure>
 <div class="body"><span class="badge"><b>0{num}</b>{name}</span>
 <h2>{esc(title)}</h2><p class="desc">{esc(desc)}</p>
 <div class="chips">{''.join(f'<span class="chip">{esc(c)}</span>' for c in chips)}</div>
