@@ -159,7 +159,9 @@ border-radius:0 14px 14px 0;padding:16px 20px;font-family:var(--serif);font-size
 .stage svg{width:100%;height:auto;display:block}
 .stage .hot{cursor:pointer}
 .stage [data-step]{transition:opacity .3s}
-.stage [data-step].dim{opacity:.22}
+.stage [data-step].dim{opacity:.16}
+.stage .banner{opacity:0;pointer-events:none;transition:opacity .3s}
+.stage.has-step [data-step]:not(.dim) .banner{opacity:1}
 .paused *{animation-play-state:paused!important}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 16px;border-top:1px solid var(--line)}
 .controls button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;
@@ -249,6 +251,7 @@ document.querySelectorAll('[data-module]').forEach(function(box){
  var stage=box.querySelector('.stage');
  var steps=[].slice.call(box.querySelectorAll('.step'));
  function setStep(i){
+  stage.classList.toggle('has-step',i>=0);
   steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
   stage.querySelectorAll('[data-step]').forEach(function(g){
    g.classList.toggle('dim',i>=0&&+g.getAttribute('data-step')!==i);});
@@ -259,6 +262,7 @@ document.querySelectorAll('[data-module]').forEach(function(box){
     if(i>=0&&hb[i])hb[i].click();}}}
  steps.forEach(function(s,j){s.addEventListener('click',function(){
   setStep(s.classList.contains('on')?-1:j);});});
+ setStep(0);
  stage.querySelectorAll('.hot').forEach(function(h){
   h.addEventListener('click',function(){setStep(+h.getAttribute('data-step'));});});
  var play=box.querySelector('[data-play]'),range=box.querySelector('[data-scrub]');

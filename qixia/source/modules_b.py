@@ -85,7 +85,7 @@ def _s8():
     return f'''<svg viewBox="0 0 960 600" role="img" aria-label="北宋分化事权拆分图">{_defs(n)}{_style(n)}{_frame(n,"北宋：分化事权，互相牵制","示意图 · 一权拆给多衙门，皇帝居中裁决")}
 <g data-step="0"><circle cx="480" cy="170" r="58" fill="url(#m8-sun)" stroke="#8a5a1d" stroke-width="4" class="m8-glow"/>
 <path d="M448 150 l10-26 12 18 10-30 10 30 12-18 10 26 z" fill="#c98a1d" stroke="#7a4d10" stroke-width="2"/>
-{_t(480,196,"皇帝",26,weight="700")}{_t(480,252,"最终裁决权",19,fill="#7a5c33")}</g>
+{_t(480,196,"皇帝",26,weight="700")}{_t(392,262,"最终裁决权",19,fill="#7a5c33",anchor="end")}</g>
 <g data-step="1">{box(70,300,240,150,"#d9e4c5","中书门下",["行政：宰相议政","但无兵权、无财权"])}
 <path d="M390 190 C300 230 240 260 205 296" fill="none" stroke="#5a7a3a" stroke-width="6" class="m8-flow" marker-end="url(#m8-arr2)"/></g>
 <g data-step="2">{box(360,300,240,150,"#e8c9b8","枢密院",["军政：调兵遣将","但不统兵作战"])}
@@ -96,9 +96,9 @@ def _s8():
 <g data-step="4"><path d="M190 452 C190 500 300 512 390 505 M770 452 C770 500 660 512 570 505" fill="none" stroke="#2e6b7a" stroke-width="5" class="m8-flow" marker-end="url(#m8-arr2)"/>
 <rect x="330" y="472" width="300" height="72" rx="12" fill="#cfe0e2" stroke="#2e6b7a" stroke-width="3"/>
 {_t(480,502,"地方：通判监督知州",21,weight="700")}{_t(480,530,"转运使掌一路财赋，收归中央",19)}</g>
-<g data-step="5"><path d="M310 360 L356 360 M604 360 L646 360" stroke="#6b4a26" stroke-width="5" stroke-dasharray="4 7"/>
+<g data-step="5"><g class="banner"><path d="M310 360 L356 360 M604 360 L646 360" stroke="#6b4a26" stroke-width="5" stroke-dasharray="4 7"/>
 {_t(480,140,"",17)}<rect x="596" y="112" width="300" height="86" rx="12" fill="#fff8e7" stroke="#b03a2e" stroke-width="3"/>
-{_t(746,146,"利：防割据、防专权",20,weight="700",fill="#b03a2e")}{_t(746,178,"弊：机构臃肿、效率低下",20)}</g>
+{_t(746,146,"利：防割据、防专权",20,weight="700",fill="#b03a2e")}{_t(746,178,"弊：机构臃肿、效率低下",20)}</g></g>
 {_hot(0,404,140)}{_hot(1,100,300)}{_hot(2,390,300)}{_hot(3,680,300)}{_hot(4,360,472)}{_hot(5,620,140)}
 </svg>'''
 
@@ -199,11 +199,11 @@ def _s12():
  _mlabel("merchants",114,34.5,"江南富庶",26,"#3f5c2a")+_mlabel("merchants",112,29.8,"长江",20,"#245d7d"),"m12")}
 {_t(720,132,"经济重心南移（真实地形）",21,weight="700")}</g>
 <g data-step="2">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mcity("merchants",120.58,31.3,"苏州·湖州",0,-20,"middle",8,"#5a7a3a")+_mlabel("merchants",120.58,29.9,"“苏湖熟，天下足”",21,"#33511f"),"m12b")}</g>
+ _mcity("merchants",120.58,31.3,"苏州·湖州",-16,-16,"end",8,"#5a7a3a")+_mlabel("merchants",119.2,29.7,"“苏湖熟，天下足”",21,"#33511f"),"m12b")}</g>
 <g data-step="3">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mcity("merchants",117.18,29.27,"景德镇",0,-20,"middle",8,"#2e6b7a")+_mlabel("merchants",117.18,27.9,"瓷都 · 青白瓷",20,"#1d4a5c"),"m12c")}</g>
+ _mcity("merchants",117.18,29.27,"景德镇",-16,-16,"end",8,"#2e6b7a")+_mlabel("merchants",116.2,27.7,"瓷都 · 青白瓷",20,"#1d4a5c"),"m12c")}</g>
 <g data-step="4">{_nested("merchants",520,140,400,400,(430,180,430,430),
- _mcity("merchants",118.68,24.87,"泉州",0,-20,"middle",8)+_mroute("merchants",[(118.68,24.87),(121,23.5),(123,22.5)],"#b03a2e",7)+_mlabel("merchants",120.5,26.2,"海贸出海 →",20,"#8c2b1d"),"m12d")}
+ _mcity("merchants",118.68,24.87,"泉州",-16,6,"end",8)+_mroute("merchants",[(118.68,24.87),(121,23.5),(123,22.5)],"#b03a2e",7)+_mlabel("merchants",120.8,26.4,"海贸出海 →",20,"#8c2b1d"),"m12d")}
 <rect x="96" y="462" width="360" height="84" rx="12" fill="#fff8e7" stroke="#8a5a1d" stroke-width="3"/>
 {_t(276,496,"交子：世界最早纸币",22,weight="700")}{_t(276,526,"北宋四川 · 商人首创，官府发行",19)}</g>
 {_hot(0,130,180)}{_hot(1,860,240)}{_hot(2,640,282)}{_hot(3,820,398)}{_hot(4,545,462)}

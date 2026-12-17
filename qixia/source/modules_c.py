@@ -3,6 +3,15 @@
 
 from map_overlay import nested as _nested, city as _mcity, route as _mroute, label as _mlabel
 INK = "#33261a"; RED = "#b03a2e"; GOLD = "#c9971c"; TEAL = "#1f7a6d"; BLUE = "#2e5f8a"; PAPER = "#fff8e6"
+_uid = [0]
+def PHOTO(name, x, y, w, h, credit):
+    _uid[0] += 1; cid = f"ph{_uid[0]}"
+    return (f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14"/></clipPath>'
+            f'<image href="assets/img/{name}.jpg" x="{x}" y="{y}" width="{w}" height="{h}" '
+            f'preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="none" stroke="#a98a56" stroke-width="2"/>'
+            f'<rect x="{x+8}" y="{y+h-30}" width="{min(w-16, len(credit)*11+16)}" height="22" rx="7" fill="rgba(40,28,16,.72)"/>'
+            f'<text x="{x+16}" y="{y+h-14}" font-size="13" fill="#fff8e6">{credit}</text>')
 
 
 def T(x, y, s, sz=20, c=INK, a="middle", w=700, extra=""):
@@ -148,15 +157,15 @@ def _s15():
     right = _box(624, 252, 180, 64, "皇帝", "亲自裁决", "url(#m15-gold)", INK, 26)
     names = ["吏", "户", "礼", "兵", "刑", "工"]
     for i, nm in enumerate(names):
-        x = 536 + i * 62
+        x = 530 + i * 60
         right += P(f"M714,316 L{x+27},392", RED, 3.5, "8 6", "m15-arr", anim="m15kflow 1s linear infinite")
-        right += _box(x, 398, 54, 62, nm + "部", "", "#fbe3d5", INK, 20)
+        right += _box(x, 398, 52, 62, nm + "部", "", "#fbe3d5", INK, 20)
     right += T(714, 492, "六部直接对皇帝负责", 21, RED)
     b += G(2, right + HOT(2, 872, 430))
     tail = R(560, 500, 308, 24, "none", 8, "none", 0)
     tail += T(714, 522, "后设内阁：票拟顾问，无决策权", 18, "#6b5433", "middle", 600)
     tail += PERSON(84, 560, BLUE, 0.72) + T(150, 568, "皇权集中，皇帝负担大增", 19, INK, "start")
-    tail += T(620, 568, "地方三司分权 · 厂卫监察 · 八股取士", 19, INK, "start", 600)
+    tail += T(600, 568, "地方三司分权 · 厂卫监察 · 八股取士", 18, INK, "start", 600)
     b += G(3, tail + HOT(3, 884, 560))
     return _svg(15, b)
 
@@ -165,19 +174,20 @@ def _s15():
 def _s16():
     b = HEAD(16, "郑和下西洋 · 航线与宝船", "1405—1433 · 七次")
     from map_overrides import m16_map
-    b += _nested("zhenghe", 36, 96, 888, 300, (0, 20, 960, 520), m16_map(), "m16")
-    # treasure ship cutaway bottom
-    ship = R(36, 412, 888, 164, "#fdf3da", 18, "#b98d4f", 2) + T(66, 448, "宝船剖面（结构示意）", 22, INK, "start")
-    ship += P("M150,540 Q480,584 820,520 L780,478 L210,478 Q165,505 150,540 Z", "#7a4b2f", 3, fill="#a9744f")
-    ship += P("M215,478 L215,540 M330,478 L330,552 M460,478 L460,556 M590,478 L590,548 M705,478 L705,532", "#5d3a22", 3)
-    ship += T(272, 518, "货舱", 18, "#fff") + T(395, 520, "粮食淡水", 18, "#fff") + T(525, 520, "水密隔舱", 18, "#fff") + T(648, 514, "货舱", 18, "#fff")
-    for mx, mh in [(300, 86), (480, 104), (650, 86)]:
-        ship += P(f"M{mx},478 L{mx},{478-mh}", "#5d3a22", 5)
-        ship += P(f"M{mx+4},{478-mh+6} L{mx+64},{478-mh+30} L{mx+4},{478-mh+52} Z", "#f6e3bd", 2, fill="#fff3d6")
-    ship += T(480, 452, "多桅风帆", 18, "#6b5433", "middle", 600)
-    ship += P("M812,512 L848,556", "#5d3a22", 6) + T(858, 540, "舵", 19, INK)
-    ship += PERSON(240, 462, RED, 0.8) + T(240, 430, "船队二百余艘 · 两万余人", 18, "#6b5433", "middle", 600)
-    b += G(4, ship + HOT(4, 884, 448))
+    # 裁剪窗贴合航线范围：南京至非洲东海岸完整入画
+    b += _nested("zhenghe", 36, 96, 888, 370, (0, 52, 960, 400), m16_map(), "m16")
+    # treasure ship cutaway bottom (compact)
+    ship = R(36, 474, 888, 102, "#fdf3da", 18, "#b98d4f", 2) + T(66, 502, "宝船剖面（结构示意）", 21, INK, "start")
+    ship += T(66, 528, "船队二百余艘", 17, "#6b5433", "start", 600) + T(66, 550, "两万余人", 17, "#6b5433", "start", 600)
+    ship += P("M250,552 Q540,578 820,532 L786,508 L300,508 Q262,526 250,552 Z", "#7a4b2f", 3, fill="#a9744f")
+    ship += P("M360,508 L360,556 M480,508 L480,562 M600,508 L600,556 M705,508 L705,544", "#5d3a22", 3)
+    ship += T(420, 540, "货舱", 17, "#fff") + T(540, 542, "粮食淡水", 17, "#fff") + T(652, 540, "水密隔舱", 17, "#fff") + T(752, 534, "货舱", 17, "#fff")
+    for mx, mh in [(400, 34), (560, 42), (700, 34)]:
+        ship += P(f"M{mx},508 L{mx},{508-mh}", "#5d3a22", 5)
+        ship += P(f"M{mx+4},{508-mh+4} L{mx+52},{508-mh+20} L{mx+4},{508-mh+34} Z", "#f6e3bd", 2, fill="#fff3d6")
+    ship += T(800, 502, "多桅风帆", 17, "#6b5433", "middle", 600)
+    ship += P("M812,526 L842,560", "#5d3a22", 6) + T(856, 548, "舵", 18, INK)
+    b += G(4, ship + HOT(4, 884, 486))
     return _svg(16, b)
 
 
@@ -283,12 +293,12 @@ def _s19():
     env = (f'<g style="animation:m19kdrift 2.6s ease-in-out infinite">'
            + R(238, 104, 76, 42, "#fff6dc", 6, RED, 3) + P("M240,108 L276,132 L312,108", RED, 3)
            + T(276, 98, "奏折", 18, RED) + '</g>')
-    g0 = env + PERSON(150, 292, TEAL, 0.95) + T(150, 128, "① 上奏", 19, TEAL)
+    g0 = env + PERSON(150, 292, TEAL, 0.95) + T(150, 132, "① 上奏", 19, TEAL)
     b += G(0, g0 + HOT(0, 84, 128))
-    g1 = PERSON(380, 292, BLUE, 0.95) + SCROLL(316, 252, 128, 54, ["承旨办事"]) + T(380, 128, "② 军机大臣无决策权", 19, BLUE)
+    g1 = PERSON(380, 292, BLUE, 0.95) + SCROLL(316, 252, 128, 54, ["承旨办事"]) + T(380, 132, "② 军机大臣无决策权", 19, BLUE)
     b += G(1, g1 + HOT(1, 380, 104))
     g2 = PERSON(610, 292, RED, 1.05, GOLD) + T(610, 128, "③ 皇帝一人决断", 19, RED)
-    g2 += CIRC(668, 262, 24, "none", RED, 4) + T(668, 270, "朱批", 17, RED)
+    g2 += CIRC(682, 262, 24, "none", RED, 4) + T(682, 270, "朱批", 17, RED)
     b += G(2, g2 + HOT(2, 610, 104))
     g3 = PERSON(832, 292, "#8a5aa0", 0.95) + T(832, 128, "④ 廷寄不经内阁", 19, "#8a5aa0")
     b += G(3, g3 + HOT(3, 884, 104))
@@ -302,7 +312,7 @@ def _s19():
     bot += HOUSE(540, 468, 130, 74, BLUE, "#eef5fa") + T(605, 462, "广州十三行", 18, BLUE)
     bot += P("M720,540 L872,540 L842,568 L748,568 Z", "#7a4b2f", 2, fill="#a9744f")
     bot += P("M796,540 L796,478", "#5d3a22", 5) + P("M800,482 L846,502 L800,522 Z", "#f6e3bd", 2, fill="#fff3d6")
-    bot += T(796, 462, "外商只准在广州", 18, BLUE, "middle", 600)
+    bot += T(800, 462, "外商只准在广州", 18, BLUE, "middle", 600)
     for px in (716, 884):
         bot += P(f"M{px},452 L{px},540", "#8a7a62", 6) + CIRC(px, 446, 10, RED, "#fff", 2)
     bot += T(800, 556, "其余口岸关闭", 17, "#6b5433", "middle", 600)
@@ -313,23 +323,15 @@ def _s19():
 # ---------- 20 作物 · 商帮 · 手工工场 ----------
 def _s20():
     b = HEAD(20, "高产作物 · 商帮 · 手工工场", "明清社会经济")
-    # left crops
+    # left crops: real photos
     left = R(36, 100, 292, 448, "#eef3da", 18, "#8aa86b", 2)
-    left += T(182, 140, "玉米 · 甘薯传入", 24, "#4d6b35")
-    left += P("M84,196 Q182,168 280,196", TEAL, 5, "10 8", "m20-arr", anim="m20kflow 1.1s linear infinite")
-    left += T(182, 182, "美洲 → 中国", 18, TEAL, "middle", 600)
-    # corn
-    left += (f'<g transform="translate(128,300)" style="animation:m20ksway 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center">'
-             f'<ellipse cx="0" cy="0" rx="30" ry="74" fill="#f2c14e" stroke="#c9971c" stroke-width="3"/>'
-             + "".join(f'<circle cx="{cx}" cy="{cy}" r="7" fill="#f8dc8a" stroke="#c9971c"/>' for cy in (-48, -24, 0, 24, 48) for cx in (-14, 0, 14))
-             + f'<path d="M-28,60 Q-64,10 -44,-52 Q-16,6 -8,66 Z M28,60 Q64,10 44,-52 Q16,6 8,66 Z" fill="#5d9a52" stroke="#3f7038" stroke-width="2"/></g>')
-    left += T(128, 408, "玉米", 21, INK)
-    # sweet potato
-    left += P("M206,330 Q262,292 292,332 Q282,392 226,398 Q192,372 206,330 Z", "#b56545", 3, fill="#d98a63")
-    left += P("M248,306 Q236,262 268,238 Q286,276 262,308 Q300,292 316,262 Q322,308 272,326", "#5d9a52", 5, fill="#7fb069", op=0.95)
-    left += T(248, 430, "甘薯", 21, INK)
-    left += MTN(66, 532, 110, 56) + MTN(196, 532, 110, 56)
-    left += T(182, 522, "山地丘陵也能种 · 养活更多人口", 17, "#4d6b35", "middle", 600)
+    left += T(182, 138, "玉米 · 甘薯传入", 24, "#4d6b35")
+    left += T(182, 166, "美洲 → 中国 · 高产耐旱", 18, TEAL, "middle", 600)
+    left += PHOTO("m20-corn", 52, 180, 260, 150, "玉米 Asbestos CC BY-SA 2.0")
+    left += T(182, 358, "玉米", 21, INK)
+    left += PHOTO("m20-sweet", 52, 370, 260, 118, "甘薯 Llez CC BY-SA 3.0")
+    left += T(182, 516, "甘薯 · 山地丘陵也能种", 19, INK)
+    left += T(182, 540, "养活更多人口", 17, "#4d6b35", "middle", 600)
     b += G(0, left + HOT(0, 84, 140))
     # middle merchant routes（真实地形嵌图）
     mid = R(344, 100, 300, 448, "#fdf3da", 18, "#b98d4f", 2)
@@ -337,18 +339,19 @@ def _s20():
     _inner = (_mroute("frontier", [(112.55,37.87),(109,43),(106.45,50.35)], "#b03a2e", 9)
               + _mcity("frontier", 112.55, 37.87, "山西", -16, -14, "end", 9)
               + _mcity("frontier", 106.45, 50.35, "恰克图", 16, -10, "start", 9)
-              + _mlabel("frontier", 104.5, 44.5, "晋商茶路·票号", 24, "#8c2b1d")
+              + _mlabel("frontier", 105.5, 44.5, "晋商茶路·票号", 24, "#8c2b1d")
               + _mroute("frontier", [(118.43,29.87),(119.41,32.39)], "#2e5f8a", 9)
               + _mcity("frontier", 118.43, 29.87, "徽州", -16, 30, "end", 9, "#2e5f8a")
               + _mcity("frontier", 119.41, 32.39, "扬州", 16, -12, "start", 9, "#2e5f8a")
-              + _mlabel("frontier", 114.5, 31.0, "徽商盐粮", 24, "#1d4066")
+              + _mlabel("frontier", 113.5, 30.2, "徽商盐粮", 24, "#1d4066")
               + _mlabel("frontier", 112, 52.5, "白银成主要货币", 22, "#5a4326"))
     mid += _nested("frontier", 356, 152, 276, 384, (420, 30, 330, 460), _inner, "m20")
     b += G(1, mid + HOT(1, 596, 140))
     # right workshop
     right = R(660, 100, 264, 448, "#f7ead9", 18, "#b98d4f", 2)
     right += T(792, 140, "手工工场", 24, "#8a4b2f")
-    right += HOUSE(692, 196, 200, 120, "#8a4b2f", "#fff3d6")
+    right += PHOTO("m20-hongcun", 676, 156, 232, 140, "徽州宏村 Tom Thai CC BY 2.0")
+    right += T(792, 322, "徽商故里 · 宏村", 18, "#6b5433", "middle", 600)
     # loom
     right += R(716, 356, 152, 96, "#e8d5ae", 8, "#8a6d3b", 3)
     for lx in range(732, 860, 16):
@@ -357,8 +360,8 @@ def _s20():
     right += T(792, 482, "苏州丝织 · 景德镇瓷", 18, "#6b5433", "middle", 600)
     b += G(2, right + HOT(2, 884, 140))
     # employment relation + population
-    g3 = PERSON(700, 548, RED, 0.72) + T(728, 556, "机户出资", 19, RED, "start")
-    g3 += PERSON(826, 548, BLUE, 0.72) + T(852, 556, "机工出力", 19, BLUE, "start")
+    g3 = PERSON(692, 548, RED, 0.72) + T(716, 556, "机户出资", 19, RED, "start")
+    g3 += PERSON(806, 548, BLUE, 0.72) + T(830, 556, "机工出力", 19, BLUE, "start")
     b += G(3, g3 + HOT(3, 792, 548))
     g4 = R(52, 552, 560, 30, "none", 8, "none", 0)
     g4 += T(64, 574, "人口增长 ↔ 人地矛盾：盛世之下，压力渐生", 19, INK, "start")
@@ -366,101 +369,63 @@ def _s20():
     return _svg(20, b)
 
 
-# ---------- 21 北京城中轴线伪3D剖切 ----------
-def _iso(cx, cy, w, d, h, top, side, label="", lc=INK):
-    """Isometric-ish layered slab: diamond top + extruded sides."""
-    pts_top = f"{cx},{cy-d} {cx+w},{cy} {cx},{cy+d} {cx-w},{cy}"
-    left = f"{cx-w},{cy} {cx},{cy+d} {cx},{cy+d+h} {cx-w},{cy+h}"
-    right = f"{cx},{cy+d} {cx+w},{cy} {cx+w},{cy+h} {cx},{cy+d+h}"
-    s = (f'<polygon points="{left}" fill="{side}" stroke="#7a5c2e" stroke-width="2"/>'
-         f'<polygon points="{right}" fill="{side}" stroke="#7a5c2e" stroke-width="2" opacity="0.82"/>'
-         f'<polygon points="{pts_top}" fill="{top}" stroke="#7a5c2e" stroke-width="2.5"/>')
-    if label:
-        s += T(cx - w + 58, cy + 6, label, 20, lc, "middle")
-    return s
-
-
-def _roof(x, y, w, c="#c9971c"):
-    return (f'<path d="M{x-w/2-10},{y} Q{x},{y-26} {x+w/2+10},{y} L{x+w/2-8},{y+8} L{x-w/2+8},{y+8} Z" fill="{c}" stroke="#8a6d1c" stroke-width="2"/>'
-            + R(x - w/2 + 8, y + 8, w - 16, 30, "#b03a2e", 3, "#7a2a20", 2))
-
-
+# ---------- 21 北京城：实景照片 + 平面层层相套 ----------
 def _s21():
-    b = HEAD(21, "北京城 · 层层相套与中轴线", "剖切示意 · 非比例")
-    b += R(36, 96, 888, 452, "#eef3da", 18, "#8aa86b", 2)
-    for tx, ty in [(96, 180), (864, 180), (96, 500), (864, 500), (150, 330), (810, 330)]:
-        b += TREE(tx, ty, 0.8)
-    cx = 480
-    # step0 outer city (south bulge)
-    g0 = _iso(cx, 330, 330, 150, 34, "#e6ddba", "#c9bd92", "外城")
-    g0 += P("M330,452 Q480,512 630,452", "#8a7a62", 9, op=0.8)
-    g0 += T(480, 540, "外城（明嘉靖时加筑南部）", 18, "#6b5433", "middle", 600)
-    b += G(0, g0 + HOT(0, 150, 452))
-    # step1 inner city
-    g1 = _iso(cx, 312, 268, 122, 40, "#dfe6bd", "#b3c48f", "内城")
-    for wx, wy in [(268, 312), (692, 312), (380, 238), (580, 238)]:
-        g1 += R(wx - 15, wy - 30, 30, 34, "#a98a56", 3, "#7a5c2e", 2) + P(f"M{wx-20},{wy-30} L{wx},{wy-48} L{wx+20},{wy-30} Z", "#8a4b2f", 2, fill="#a9744f")
-    b += G(1, g1 + HOT(1, 212, 312))
-    # step2 imperial city
-    g2 = _iso(cx, 296, 198, 92, 46, "#f6e3bd", "#d8bd8a", "皇城")
-    g2 += P("M330,330 Q480,392 630,330", BLUE, 7, op=0.5) + T(630, 372, "护城河", 17, BLUE, "start", 600)
-    b += G(2, g2 + HOT(2, 282, 296))
-    # step3 palace city
-    g3 = _iso(cx, 282, 128, 62, 52, "#fbe3d5", "#e0a184", "宫城")
-    g3 += _roof(480, 252, 120) + T(480, 232, "紫禁城 · 太和殿", 20, RED)
-    g3 += R(404, 292, 30, 34, "#b03a2e", 3, "#7a2a20", 2) + R(526, 292, 30, 34, "#b03a2e", 3, "#7a2a20", 2)
-    b += G(3, g3 + HOT(3, 352, 282))
-    # step4 axis
-    g4 = P("M480,548 L480,128", RED, 5, "12 9", anim="m21kflow 1s linear infinite")
-    axis = [(548, "永定门"), (438, "天安门"), (300, "太和殿"), (196, "景山"), (128, "钟鼓楼")]
-    for y, nm in axis:
-        g4 += CIRC(480, y, 11, RED, "#fff", 3)
-        g4 += R(502, y - 20, 104, 38, "#fffdf4", 10, "#a98a56", 2) + T(554, y + 6, nm, 19, INK)
-    g4 += P("M452,196 Q480,168 508,196 Z", "#5d9a52", 2, fill="#7fb069")
-    g4 += R(462, 104, 36, 30, "#8a4b2f", 3, "#5d3a22", 2)
-    g4 += T(480, 574, "中轴线：南 → 北，贯穿全城", 19, RED)
-    b += G(4, g4 + HOT(4, 640, 150))
+    b = HEAD(21, "北京城 · 层层相套与中轴线", "实景 + 平面示意")
+    # top: real aerial photo with annotations
+    b += PHOTO("m21-beijing", 36, 96, 888, 272, "故宫鸟瞰 Güldem Üstün CC BY 2.0")
+    b += R(560, 150, 150, 40, "rgba(255,253,244,.94)", 10, "#a98a56", 2) + T(635, 177, "紫禁城", 20, RED)
+    b += P("M635,190 L760,250", RED, 3)
+    b += R(120, 268, 170, 40, "rgba(255,253,244,.94)", 10, "#a98a56", 2) + T(205, 295, "宫墙 · 护城河", 19, INK)
+    b += P("M290,292 L420,322", BLUE, 3)
+    # bottom: plan, nested walls + axis
+    b += R(36, 380, 888, 196, "#fdf6e0", 18, "#b98d4f", 2)
+    # base faint layers (plan view, north up): outer(south bulge)/inner/imperial/palace
+    base = R(150, 404, 430, 150, "#f3ecd2", 10, "#c9bd92", 3)          # 内城
+    base += R(150, 512, 430, 42, "#efe6c4", 10, "#c9bd92", 3)          # 外城南部
+    base += R(232, 420, 266, 104, "#f8ecc9", 8, "#d8bd8a", 3)          # 皇城
+    base += R(300, 432, 130, 72, "#fbe3d5", 6, "#e0a184", 3)           # 紫禁城
+    base += R(340, 448, 50, 22, "#c94f3d", 3, "#8c2b1d", 2)            # 太和殿
+    b += base
+    layers = [
+        (0, R(150, 512, 430, 42, "none", 10, RED, 5) + T(196, 539, "外城", 19, RED, "start"), 120, 533),
+        (1, R(150, 404, 430, 150, "none", 10, "#7a9a3e", 5) + T(196, 430, "内城", 19, "#4d6b35", "start"), 120, 440),
+        (2, R(232, 420, 266, 104, "none", 8, "#b8860b", 5) + T(252, 446, "皇城", 19, "#8a6508", "start"), 206, 470),
+        (3, R(300, 432, 130, 72, "none", 6, RED, 5) + T(365, 492, "紫禁城", 19, RED), 452, 468),
+    ]
+    for i, g, hx, hy in layers:
+        b += G(i, g + HOT(i, hx, hy))
+    # axis right side list
+    g4 = P("M365,556 L365,398", RED, 5, "12 9", anim="m21kflow 1s linear infinite")
+    for y in (548, 516, 459, 420, 400):
+        g4 += CIRC(365, y, 8, RED, "#fff", 3)
+    g4 += T(640, 416, "中轴线（南 → 北）", 21, RED)
+    g4 += T(640, 452, "永定门 → 天安门 → 太和殿", 19, INK, "middle", 650)
+    g4 += T(640, 484, "→ 景山 → 钟鼓楼", 19, INK, "middle", 650)
+    g4 += T(640, 522, "贯穿全城 · 左右对称", 18, "#6b5433", "middle", 600)
+    g4 += T(596, 404, "北 ↑", 17, "#6b5433", "start", 600)
+    b += G(4, g4 + HOT(4, 884, 416))
     return _svg(21, b)
 
 
-# ---------- 22 岁朝村庆热点 + 节日年轮 ----------
+# ---------- 22 乡村年节：实景照片 + 节日年轮 ----------
 def _s22():
-    b = HEAD(22, "乡村年节 · 村庆场景与节日年轮", "原创示意 · 非原画")
-    b += R(36, 96, 612, 452, "#fdeee4", 18, "#b98d4f", 2)
-    b += CIRC(570, 150, 34, "#f6d67c", GOLD, 3)
-    b += HOUSE(70, 210, 170, 128, "#8a4b2f", "#fff3d6") + HOUSE(430, 200, 180, 138, "#7a3b2e", "#fdf3da")
-    # couplets on door
-    g2 = R(138, 268, 22, 66, RED, 3, "#7a2a20", 2) + R(172, 268, 22, 66, RED, 3, "#7a2a20", 2)
-    g2 += T(149, 292, "春", 17, "#f6d67c") + T(183, 292, "联", 17, "#f6d67c")
-    g2 += PERSON(250, 322, RED, 0.95) + PERSON(300, 322, TEAL, 0.9)
-    g2 += T(275, 382, "贴春联 · 拜年", 19, RED)
-    g2 += LANTERN(96, 196, RED, 0.9, "m22ksway 2.6s ease-in-out infinite") + LANTERN(590, 190, GOLD, 0.9, "m22ksway 2.2s ease-in-out infinite")
-    # dragon dance
-    g0 = P("M120,452 Q210,392 300,442 Q390,492 480,428 Q540,388 596,420", RED, 26, op=0.95,
-           anim="m22kdrift 2.8s ease-in-out infinite")
-    g0 += P("M120,452 Q210,392 300,442 Q390,492 480,428 Q540,388 596,420", GOLD, 8, "4 26", op=0.95)
-    g0 += CIRC(606, 418, 30, "url(#m22-red)", "#7a2a20", 3)
-    g0 += CIRC(596, 408, 7, "#fff", RED, 2) + CIRC(618, 408, 7, "#fff", RED, 2)
-    g0 += P("M588,392 L576,366 M624,392 L638,368", GOLD, 6)
-    g0 += T(606, 432, "龙", 20, "#fff")
-    for px in (170, 300, 430, 540):
-        g0 += PERSON(px, 512, BLUE, 0.82)
-    g0 += T(330, 548, "舞龙 · 社火闹新春", 20, RED)
-    # stilt / shehuo performer
-    g0 += PERSON(392, 300, "#8a5aa0", 0.9) + P("M382,326 L376,382 M402,326 L410,382", "#8a6d3b", 6)
-    g0 += T(392, 412, "踩高跷", 17, "#8a5aa0", "middle", 600)
-    b += G(0, g0 + HOT(0, 606, 366))
-    # market stalls
-    g1 = R(452, 356, 168, 78, "#fff3d6", 8, "#a98a56", 2)
-    g1 += P("M442,358 L536,318 L630,358 Z", TEAL, 2, fill="url(#m22-teal)")
-    for i, c in enumerate([RED, GOLD, TEAL, "#8a5aa0"]):
-        g1 += CIRC(482 + i * 36, 398, 15, c, "#fff", 2)
-    g1 += T(536, 462, "市集年货", 19, TEAL)
-    g1 += PERSON(120, 470, GOLD, 0.7) + CIRC(150, 448, 12, "#f6d67c", GOLD, 3, extra='style="animation:m22kflicker 0.9s ease-in-out infinite"')
-    g1 += T(120, 522, "儿童放爆竹", 17, "#6b5433", "middle", 600)
-    b += G(1, g1 + HOT(1, 536, 318))
-    b += G(2, g2 + HOT(2, 84, 262))
-    # festival wheel right
+    b = HEAD(22, "乡村年节 · 实景与节日年轮", "照片为今日年俗")
+    # dragon dance photo (step0)
+    g0 = PHOTO("m22-dragon", 36, 96, 612, 316, "舞龙 龙女 CC BY 2.5 cn")
+    g0 += R(56, 116, 230, 42, "rgba(255,253,244,.94)", 11, "#a98a56", 2) + T(171, 145, "舞龙 · 社火闹新春", 20, RED)
+    b += G(0, g0 + HOT(0, 620, 124))
+    # market card (step1)
+    g1 = R(36, 424, 396, 124, "#fdf3da", 16, TEAL, 2)
+    g1 += T(60, 464, "市集年货 · 踩高跷", 21, TEAL, "start")
+    g1 += T(60, 498, "赶集置办年货，社火表演", 18, INK, "start", 650)
+    g1 += T(60, 528, "儿童放爆竹，村村热闹", 18, INK, "start", 650)
+    b += G(1, g1 + HOT(1, 404, 452))
+    # couplets photo (step2)
+    g2 = PHOTO("m22-chunlian", 448, 424, 200, 124, "春联 Aaaatu CC BY-SA 4.0")
+    g2 += R(448, 424, 200, 40, "rgba(255,253,244,.92)", 11, "#a98a56", 2) + T(548, 452, "贴春联 · 拜年", 19, RED)
+    b += G(2, g2 + HOT(2, 620, 452))
+    # festival wheel right (step3)
     wheel = R(664, 96, 260, 452, "#fdf3da", 18, "#b98d4f", 2) + T(794, 140, "节日年轮", 25, INK)
     cx, cy, rr = 794, 318, 104
     segs = [("春节", "正月初一", RED, -90), ("清明", "扫墓踏青", TEAL, 0), ("端午", "龙舟粽子", BLUE, 90), ("中秋", "赏月团圆", "#8a5aa0", 180)]
@@ -483,10 +448,9 @@ def _s22():
     return _svg(22, b)
 
 
-# ---------- 23 史料互证操作台 ----------
+# ---------- 23 史料互证：实物照片卡片 ----------
 def _s23():
     b = HEAD(23, "史料互证操作台 · 三镜与靖康之变", "文献 · 实物 · 图像")
-    # three mirrors top
     mirrors = [("铜镜", "正衣冠", GOLD), ("史镜", "知兴替", TEAL), ("人镜", "明得失", RED)]
     g0 = R(52, 100, 856, 104, "#fdf3da", 18, "#b98d4f", 2)
     g0 += T(84, 142, "唐太宗“三镜”", 22, INK, "start") + T(84, 176, "读史先明出处", 17, "#6b5433", "start", 600)
@@ -494,39 +458,32 @@ def _s23():
         x = 330 + i * 190
         g0 += CIRC(x, 142, 38, "#e8eef2", c, 5, extra='style="animation:m23kpulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center"')
         g0 += T(x, 138, nm, 21, INK) + T(x, 164, sub, 17, c, "middle", 600)
-    g0 += T(872, 176, "问题：1127 靖康之变\n北宋如何灭亡？", 18, RED, "end")
+    g0 += T(872, 148, "问题：1127 靖康之变", 18, RED, "end") + T(872, 178, "北宋如何灭亡？", 18, RED, "end")
     b += G(0, g0 + HOT(0, 884, 122))
-    # three source cards
     cards = [
-        (52, "文献史料", BLUE, ["《宋史》《金史》记载", "看出处 · 作者 · 年代", "金军攻破开封", "徽钦二帝被俘"]),
-        (344, "实物史料", TEAL, ["城墙遗址 · 兵器钱币", "（示意，非原件）", "年代测定 · 出土地点", "印证战争与生活"]),
-        (636, "图像史料", "#8a5aa0", ["后世绘画描绘", "先辨创作年代", "画家是否亲历？", "想象成分要剔除"]),
+        (52, "文献史料", BLUE, "m23-beilin", "碑林石碑 Gary Todd CC0",
+         ["《宋史》《金史》记载", "看出处 · 作者 · 年代", "金军攻破开封，徽钦被俘"]),
+        (344, "实物史料", TEAL, "m23-compass", "木罗盘 Gary Todd CC0",
+         ["遗址 · 兵器 · 钱币器物", "年代测定 · 出土地点", "印证战争与生活"]),
+        (636, "图像史料", "#8a5aa0", "m23-qingming", "《清明上河图》公版",
+         ["后世绘画描绘", "先辨创作年代与亲历", "想象成分要剔除"]),
     ]
-    for idx, (x, title, c, lines) in enumerate(cards):
+    for idx, (x, title, c, img, credit, lines) in enumerate(cards):
         card = R(x, 226, 272, 232, "#fffdf4", 18, c, 3)
         card += R(x, 226, 272, 52, c, 18, c, 1) + T(x + 136, 261, title, 24, "#fff")
-        if idx == 0:
-            card += SCROLL(x + 36, 292, 200, 62, ["靖康二年……"])
-        elif idx == 1:
-            card += P(f"M{x+40},354 L{x+86},300 L{x+132},354 L{x+178},300 L{x+224},354", "#8a7a62", 10)
-            card += CIRC(x + 200, 330, 22, "url(#m23-gold)", "#8a6d1c", 3) + T(x + 200, 337, "钱", 17, INK)
-        else:
-            card += R(x + 36, 292, 200, 62, "#e8d5f2", 8, c, 2)
-            card += MTN(x + 52, 350, 80, 42, "#b5a8d8") + CIRC(x + 196, 314, 15, "#f6d67c", GOLD, 2)
+        card += PHOTO(img, x + 16, 290, 240, 86, credit)
         for j, ln in enumerate(lines):
-            card += T(x + 136, 386 + j * 27, ln, 18, INK, "middle", 650)
+            card += T(x + 136, 404 + j * 26, ln, 18, INK, "middle", 650)
         b += G(idx + 1, card + HOT(idx + 1, x + 236, 252))
-    # cross-check arrows + conclusion
     g4 = P("M188,458 Q480,512 772,458", RED, 5, "11 8", "m23-arr", anim="m23kflow 1s linear infinite")
     g4 += R(252, 492, 456, 58, "url(#m23-gold)", 16, "#a98a56", 2)
     g4 += T(480, 518, "互证结论：三类史料指向一致", 22, INK)
     g4 += T(480, 542, "1127 年金灭北宋 —— 可信", 18, "#6b5433", "middle", 600)
-    # magnifier
     g4 += (f'<g style="animation:m23kdrift 2.6s ease-in-out infinite">'
            + CIRC(806, 512, 30, "rgba(191,224,234,0.45)", INK, 5)
            + P("M828,534 L862,568", INK, 9) + '</g>')
     b += G(4, g4 + HOT(4, 884, 520))
-    g5 = T(64, 574, "真伪辨析：孤证不立 · 后出材料要降格使用 · 与常识冲突先存疑", 19, RED, "start")
+    g5 = T(52, 574, "真伪辨析：孤证不立 · 后出材料降格使用 · 与常识冲突先存疑", 18, RED, "start")
     b += G(5, g5 + HOT(5, 884, 562))
     return _svg(23, b)
 

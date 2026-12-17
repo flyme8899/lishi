@@ -438,7 +438,7 @@ _FRAGMENT = r"""
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; })
       .observe(root);
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
     var w = Math.round(canvas.clientWidth * dpr),
         h = Math.round(canvas.clientHeight * dpr);
     if (w && h && (canvas.width !== w || canvas.height !== h)) {

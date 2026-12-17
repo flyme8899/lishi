@@ -162,7 +162,7 @@ def extrude_profile(mesh, poly, z0, z1, color_cap, color_side):
                   (q[0], q[1], z1), (p[0], p[1], z1), col)
 
 # ---------------- 石材贴图（程序化丁顺砌） ----------------
-def stone_png(w=512, h=256):
+def stone_png(w=2048, h=1024):
     """贴图块代表 4m x 2m：5 层石、层高 0.4m、石长 1.0m 错缝"""
     rng = random.Random(605)
     rows, row_h = 5, h // 5
@@ -178,8 +178,8 @@ def stone_png(w=512, h=256):
             key = (r, bx)
             if key not in tints:
                 tints[key] = 0.88 + rng.random() * 0.20
-            joint = (y % row_h < 3) or ((x + off) % block_w < 3)
-            t = tints[key] * (0.94 + rng.random() * 0.12)
+            joint = (y % row_h < 10) or ((x + off) % block_w < 10)
+            t = tints[key] * (0.94 + ((x//6)*7+(y//6)*13) % 10 * 0.012)
             if joint:
                 rgb = (96, 88, 74)
             else:

@@ -192,8 +192,8 @@ def m2():
     b += '</g>'
     b += T(480, 552, "六部分理政务 → 政令下达地方州县", 20, "middle", "#5a4326", "bold")
     # 制衡标注
-    b += ('<g data-step="4"><rect x="96" y="352" width="430" height="40" rx="12" fill="#fffaf0" opacity=".94" stroke="#7a8b4f" stroke-width="2.5"/>'
-          + T(311, 379, "分工合作 · 相互制衡，减少决策失误", 19, "middle", "#4d5e2c", "bold") + '</g>')
+    b += ('<g data-step="4"><g class="banner"><rect x="96" y="352" width="430" height="40" rx="12" fill="#fffaf0" opacity=".94" stroke="#7a8b4f" stroke-width="2.5"/>'
+          + T(311, 379, "分工合作 · 相互制衡，减少决策失误", 19, "middle", "#4d5e2c", "bold") + '</g></g>')
     # 政令卷轴动画
     b += ('<g class="an" style="animation:m2k3 1.7s ease-in-out infinite alternate">'
           '<rect x="168" y="196" width="54" height="30" rx="8" fill="#fffaf0" stroke="#b3392e" stroke-width="3"/>'
@@ -208,67 +208,69 @@ def m3():
     n = 3
     defs = bgdef(n, "#f6ecd4", "#e6d3a8") + ('<linearGradient id="m3-lake" x1="0" y1="0" x2="0" y2="1">'
           '<stop offset="0" stop-color="#a8cfdd"/><stop offset="1" stop-color="#6fa8bf"/></linearGradient>')
+    halo = 'style="paint-order:stroke" stroke="#f7ecd2" stroke-width="5"'
     b = ""
-    # 城墙
-    b += '<rect x="120" y="104" width="720" height="452" rx="10" fill="#eeddB4" stroke="#8a6d45" stroke-width="10"/>'
-    b += '<rect x="120" y="104" width="720" height="452" rx="10" fill="none" stroke="#c8a86a" stroke-width="3" stroke-dasharray="16 8"/>'
-    # 里坊网格（step1）
+    # 城墙（右移，图例在墙外左栏，不压城墙）
+    b += '<rect x="212" y="104" width="656" height="452" rx="10" fill="#eeddb4" stroke="#8a6d45" stroke-width="10"/>'
+    b += '<rect x="212" y="104" width="656" height="452" rx="10" fill="none" stroke="#c8a86a" stroke-width="3" stroke-dasharray="16 8"/>'
+    # 里坊网格（step1）：8 列，中间两列为朱雀大街
     b += '<g data-step="1">'
     for row in range(6):
         for col in range(8):
-            x = 142 + col*86; y = 252 + row*48
-            if col in (3, 4):  # 朱雀大街留空
+            x = 230 + col*78; y = 252 + row*48
+            if col in (3, 4):
                 continue
-            if (row, col) in [(1,1),(1,6)]:  # 东西市位置
+            if (row, col) in [(1,1),(1,6)]:
                 continue
-            if row == 5 and col >= 6:  # 曲江
+            if row == 5 and col >= 6:
                 continue
             fill = "#f3e2b8" if (row+col) % 2 else "#ecd9ac"
-            b += f'<rect x="{x}" y="{y}" width="76" height="38" rx="5" fill="{fill}" stroke="#b99b6b" stroke-width="2"/>'
-            b += f'<path d="M{x+8},{y+19} H{x+68}" stroke="#cbb27e" stroke-width="2"/>'
-    b += T(232, 486, "里坊（住宅区）", 19, "middle", "#7a5c33", "bold")
+            b += f'<rect x="{x}" y="{y}" width="68" height="38" rx="5" fill="{fill}" stroke="#b99b6b" stroke-width="2"/>'
+            b += f'<path d="M{x+8},{y+19} H{x+60}" stroke="#cbb27e" stroke-width="2"/>'
+    b += T(300, 486, "里坊（住宅区）", 19, "middle", "#7a5c33", "bold", halo)
     b += '</g>'
     # 朱雀大街（step0）
-    b += ('<g data-step="0"><rect x="448" y="196" width="64" height="360" fill="#fff3d6" stroke="#c8a86a" stroke-width="3"/>'
-          '<path class="an" style="animation:m3k1 1.2s linear infinite" d="M480,210 V540" stroke="#c8432b" '
+    b += ('<g data-step="0"><rect x="508" y="210" width="64" height="346" fill="#fff3d6" stroke="#c8a86a" stroke-width="3"/>'
+          '<path class="an" style="animation:m3k1 1.2s linear infinite" d="M540,222 V540" stroke="#c8432b" '
           'stroke-width="5" stroke-dasharray="14 11" stroke-linecap="round"/></g>')
-    b += ('<text x="480" y="392" font-size="21" text-anchor="middle" fill="#8c2b1d" font-weight="bold" '
-          'transform="rotate(-90 480 392)">朱雀大街（中轴线）</text>')
+    b += T(540, 404, "朱雀", 20, "middle", "#8c2b1d", "bold", halo)
+    b += T(540, 430, "大街", 20, "middle", "#8c2b1d", "bold", halo)
+    b += T(540, 456, "中轴线", 17, "middle", "#8c2b1d", "bold", halo)
     # 宫城皇城
-    b += ('<g data-step="0"><rect x="368" y="104" width="224" height="62" fill="#e8c98f" stroke="#8a6d45" stroke-width="4"/>'
-          '<rect x="368" y="166" width="224" height="44" fill="#f0d9a8" stroke="#8a6d45" stroke-width="3"/>'
-          + T(480, 144, "宫城（太极宫）", 21, "middle", "#5a4326", "bold")
-          + T(480, 196, "皇城（官署）", 19, "middle", "#5a4326", "bold") + '</g>')
+    b += ('<g data-step="0"><rect x="428" y="104" width="224" height="62" fill="#e8c98f" stroke="#8a6d45" stroke-width="4"/>'
+          '<rect x="428" y="166" width="224" height="44" fill="#f0d9a8" stroke="#8a6d45" stroke-width="3"/>'
+          + T(540, 144, "宫城（太极宫）", 21, "middle", "#5a4326", "bold")
+          + T(540, 196, "皇城（官署）", 19, "middle", "#5a4326", "bold") + '</g>')
     # 大明宫（step3）东北
-    b += ('<g data-step="3"><path d="M648,104 H840 V196 H700 Q648,160 648,104 Z" fill="#e2c184" stroke="#8a6d45" stroke-width="4"/>'
-          '<path d="M716,150 L756,116 L796,150 Z" fill="#b3392e"/>'
-          '<rect x="726" y="150" width="60" height="26" fill="#f6e3bd" stroke="#8a6d45" stroke-width="2"/>'
-          + T(756, 196, "大明宫", 21, "middle", "#5a4326", "bold") + '</g>')
-    # 东西市（step2）
-    for cx, name in [(266, "西市"), (694, "东市")]:
-        b += f'<g data-step="2"><rect x="{cx-58}" y="296" width="116" height="82" rx="8" fill="#f8dcc0" stroke="#c46a3a" stroke-width="4"/>'
+    b += ('<g data-step="3"><path d="M700,104 H868 V196 H748 Q700,160 700,104 Z" fill="#e2c184" stroke="#8a6d45" stroke-width="4"/>'
+          '<path d="M764,146 L802,114 L840,146 Z" fill="#b3392e"/>'
+          '<rect x="772" y="146" width="60" height="24" fill="#f6e3bd" stroke="#8a6d45" stroke-width="2"/>'
+          + T(802, 192, "大明宫", 21, "middle", "#5a4326", "bold") + '</g>')
+    # 东西市（step2）：字在框下空行，不压格子
+    for cx, name in [(342, "西市"), (738, "东市")]:
+        b += f'<g data-step="2"><rect x="{cx-56}" y="296" width="112" height="74" rx="8" fill="#f8dcc0" stroke="#c46a3a" stroke-width="4"/>'
         for i in range(3):
             for j in range(2):
-                b += (f'<rect x="{cx-46+i*34}" y="{306+j*34}" width="26" height="24" rx="3" '
+                b += (f'<rect x="{cx-44+i*32}" y="{304+j*32}" width="24" height="22" rx="3" '
                       f'fill="#fff6df" stroke="#c46a3a" stroke-width="2"/>')
-        b += T(cx, 368, name, 22, "middle", "#8c451f", "bold") + '</g>'
-    b += T(480, 292, "坊市分明 · 市设市令管理", 18, "middle", "#7a6440")
+        b += T(cx, 392, name, 22, "middle", "#8c451f", "bold", halo) + '</g>'
+    b += T(300, 240, "坊市分明", 18, "middle", "#7a6440", "bold", halo)
+    b += T(780, 240, "市设市令管理", 18, "middle", "#7a6440", "bold", halo)
     # 曲江（step4）东南
-    b += ('<g data-step="4"><path d="M676,470 Q740,438 812,466 Q838,512 786,544 Q706,556 678,522 Q660,494 676,470 Z" '
+    b += ('<g data-step="4"><path d="M706,470 Q766,440 830,466 Q852,510 802,542 Q726,554 700,522 Q686,494 706,470 Z" '
           'fill="url(#m3-lake)" stroke="#4f8fb5" stroke-width="3"/>'
-          '<path class="an" style="animation:m3k5 2.2s ease-in-out infinite alternate" d="M700,500 Q740,486 782,500" '
+          '<path class="an" style="animation:m3k5 2.2s ease-in-out infinite alternate" d="M724,508 Q762,494 800,508" '
           'fill="none" stroke="#eaf6fa" stroke-width="5" stroke-linecap="round"/>'
-          + T(748, 494, "曲江池", 21, "middle", "#245d7d", "bold") + '</g>')
-    # 城门
-    for x, name in [(268,"安化门"),(480,"明德门"),(694,"启夏门")]:
+          + T(772, 492, "曲江池", 21, "middle", "#245d7d", "bold", halo) + '</g>')
+    # 城门（字在墙下，图注移左下不相压）
+    for x, name in [(342,"安化门"),(540,"明德门"),(738,"启夏门")]:
         b += f'<rect x="{x-24}" y="544" width="48" height="24" fill="#8a6d45"/>'
-        b += T(x, 590, name, 17, "middle", "#5a4326")
-    b += T(132, 242, "外郭城", 19, "start", "#7a5c33", "bold")
-    b += legend(52, 96, [("box", "#f3e2b8", "里坊"), ("box", "#f8dcc0", "市（商业区）"), ("box", "#a8cfdd", "曲江水面")], 248)
-    # legend 可能遮城墙西北，移到左上外侧已足够（x52 起）
-    b += compass(892, 140, n)
-    b += T(905, 575, "平面示意图 · 非比例尺", 17, "end", "#7a6440")
-    b += hot(n,0,480,238)+hot(n,1,232,442)+hot(n,2,694,282)+hot(n,3,756,214)+hot(n,4,748,452)
+        b += T(x, 590, name, 17, "middle", "#5a4326", "bold")
+    b += T(232, 132, "外郭城", 19, "start", "#7a5c33", "bold", halo)
+    b += legend(36, 104, [("box", "#f3e2b8", "里坊"), ("box", "#f8dcc0", "市"), ("box", "#a8cfdd", "曲江")], 156)
+    b += compass(916, 140, n)
+    b += T(36, 590, "平面示意图 · 非比例尺", 16, "start", "#7a6440")
+    b += hot(n,0,540,238)+hot(n,1,300,442)+hot(n,2,738,282)+hot(n,3,802,214)+hot(n,4,772,452)
     return frame(n, "唐长安城平面", "百万人口的国际都市：中轴对称，坊市分明", b, defs)
 
 # ---------------- 4 安史藩镇 ----------------

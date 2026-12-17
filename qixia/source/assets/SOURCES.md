@@ -31,3 +31,17 @@
 | lesson21.jpg | 故宫鸟瞰 | Güldem Üstün | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:China_(Beijing)_Aerial_view_of_Forbidden_City_(38884882275).jpg |
 | lesson22.jpg | 端午龙舟 | Peter Olshevsky | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dragon_Boat_race,_China.jpg |
 | lesson23.jpg | 西安碑林石碑 | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Beilin_Stone_Museum_(9913820966).jpg |
+
+## 模块内嵌照片（2026-12-17 重排新增）
+
+| 文件 | 内容 | 作者 | 许可 | Commons 来源 |
+|---|---|---|---|---|
+| m20-corn.jpg | 玉米棒 | Asbestos | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Corncobs.jpg |
+| m20-sweet.jpg | 甘薯 | Llez | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG |
+| m20-hongcun.jpg | 宏村月沼（同 lesson20） | Tom Thai | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Hongcun_village_in_China.jpg |
+| m21-beijing.jpg | 故宫鸟瞰裁切（同 lesson21） | Güldem Üstün | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:China_(Beijing)_Aerial_view_of_Forbidden_City_(38884882275).jpg |
+| m22-dragon.jpg | 舞龙 | 龙女 | CC BY 2.5 cn | https://commons.wikimedia.org/wiki/File:Dragon_dance_at_China_1.jpg |
+| m22-chunlian.jpg | 春联裁切 | Aaaatu | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Chunlian.jpg |
+| m23-beilin.jpg | 碑林石碑（同 lesson23） | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Beilin_Stone_Museum_(9913820966).jpg |
+| m23-compass.jpg | 木罗盘（同 lesson14） | Gary Todd | CC0 | https://commons.wikimedia.org/wiki/File:Republic_of_China_Wood_Compass_(9974235483).jpg |
+| m23-qingming.jpg | 《清明上河图》局部（同 unit2） | 张择端 | Public domain | https://commons.wikimedia.org/wiki/File:Along_the_River_During_the_Qingming_Festival_(detail_of_original).jpg |

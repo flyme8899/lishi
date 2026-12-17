@@ -6,9 +6,9 @@ F = "font-family:'Noto Serif SC','Songti SC',serif"
 INK = "#33261a"
 
 def T(x, y, s, size=20, anchor="middle", fill=INK, weight="bold"):
-    halo = "#43301c" if fill in ("#fff", "#ffffff") else "rgba(255,248,230,.92)"
+    halo = "#43301c" if fill in ("#fff", "#ffffff") else "rgba(255,250,238,.96)"
     return (f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" '
-            f'font-weight="{weight}" style="paint-order:stroke;stroke:{halo};stroke-width:4px;stroke-linejoin:round">{s}</text>')
+            f'font-weight="{weight}" style="paint-order:stroke;stroke:{halo};stroke-width:5px;stroke-linejoin:round">{s}</text>')
 
 def frame(key, title, sub, body, uid=None):
     plate_w = max(len(title) * 29 + 36, len(sub) * 18 + 36)
@@ -51,23 +51,29 @@ def label(key, lon, lat, s, size=20, fill=INK, anchor="middle"):
     x, y = P(key, lon, lat)
     return T(x, y, s, size, anchor, fill)
 
-def region(key, pts, fill, opacity=.34, stroke=None):
+def region(key, pts, fill, opacity=.5, stroke=None):
     xy = [P(key, lon, lat) for lon, lat in pts]
     d = "M" + " L".join(f"{x},{y}" for x, y in xy) + " Z"
-    return (f'<path d="{d}" fill="{fill}" opacity="{opacity}" stroke="{stroke or fill}" '
-            f'stroke-width="3" stroke-linejoin="round"/>')
+    return (f'<path d="{d}" fill="none" stroke="rgba(255,250,238,.75)" stroke-width="9" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="{fill}" fill-opacity="{opacity}" stroke="{stroke or fill}" '
+            f'stroke-width="4.5" stroke-linejoin="round"/>')
 
 def blob(key, lon, lat, rx, ry, fill, name, size=18):
+    """势力范围：不规则多边形色块 + 深色边界线（不用椭圆）。"""
     x, y = P(key, lon, lat)
-    return (f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{fill}" opacity=".62" stroke="#fff8e7" stroke-width="3"/>'
-            + T(x, y + 6, name, size))
+    pts = [(-1,-.35),(-.62,-.85),(.05,-1),(.72,-.72),(1,-.18),(.86,.48),(.3,.92),(-.38,.85),(-.92,.4)]
+    d = "M" + " L".join(f"{x+dx*rx:.0f},{y+dy*ry:.0f}" for dx, dy in pts) + " Z"
+    edge = {"#e8d9ae": "#8a6d3b", "#d8c4e8": "#7a5aa0", "#a8d8c8": "#1f7a6d"}.get(fill, fill)
+    return (f'<path d="{d}" fill="none" stroke="rgba(255,250,238,.8)" stroke-width="8" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="{fill}" fill-opacity=".58" stroke="{edge}" stroke-width="4" stroke-linejoin="round"/>'
+            + (T(x, y + 6, name, size) if name else ""))
 
-def callout(x, y, w, lines, stroke="#b3392e", fill="rgba(255,250,240,.95)", size=19, color="#8c2b1d"):
+def callout(x, y, w, lines, stroke="#b3392e", fill="rgba(255,250,240,.97)", size=19, color="#8c2b1d"):
     h = 24 + 28 * len(lines)
-    s = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="13" fill="{fill}" stroke="{stroke}" stroke-width="3"/>'
+    s = f'<g class="banner"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="13" fill="{fill}" stroke="{stroke}" stroke-width="3"/>'
     for i, ln in enumerate(lines):
         s += T(x + w / 2, y + 36 + i * 28, ln, size, "middle", color)
-    return s
+    return s + '</g>'
 
 def legend(x, y, items, w=250):
     h = 34 + 30 * len(items)
@@ -96,3 +102,15 @@ def nested(key, x, y, w, h, vb, inner, uid):
             f'preserveAspectRatio="xMidYMid slice"><image href="assets/maps/{key}.jpg" x="0" y="0" '
             f'width="960" height="600" preserveAspectRatio="none"/>{inner}</svg>'
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="none" stroke="#a98a56" stroke-width="2"/>')
+
+
+def ship(key, pts, dur=14, sail="#fff3d6", hull="#7a4a26", begin=0):
+    """帆船沿航线航行（SMIL animateMotion，路线为经纬度点列）。"""
+    xy = [P(key, lon, lat) for lon, lat in pts]
+    d = "M" + " L".join(f"{x},{y}" for x, y in xy)
+    return (f'<g><path d="{d}" fill="none" stroke="none"/>'
+            f'<g><path d="M-16,6 Q0,13 18,4 L13,12 Q0,17 -12,12 Z" fill="{hull}" stroke="#4a2c14" stroke-width="2"/>'
+            f'<path d="M0,5 L0,-20" stroke="#4a2c14" stroke-width="3"/>'
+            f'<path d="M2,-19 L17,-4 L2,-4 Z" fill="{sail}" stroke="#b03a2e" stroke-width="2"/>'
+            f'<path d="M-2,-16 L-13,-5 L-2,-5 Z" fill="#f2dfae" stroke="#8a6d3b" stroke-width="2"/>'
+            f'<animateMotion dur="{dur}s" repeatCount="indefinite" rotate="auto" path="{d}"/></g></g>')

@@ -120,14 +120,14 @@ if(!gl){fail('浏览器不支持 WebGL');return;}
 var VS='attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;attribute vec4 aCol;'+
  'uniform mat4 uMvp;varying vec3 vN;varying vec2 vUv;varying vec4 vC;varying vec3 vW;'+
  'void main(){vN=aNor;vUv=aUv;vC=aCol;vW=aPos;gl_Position=uMvp*vec4(aPos,1.0);}';
-var FS='precision mediump float;varying vec3 vN;varying vec2 vUv;varying vec4 vC;varying vec3 vW;'+
+var FS='precision highp float;varying vec3 vN;varying vec2 vUv;varying vec4 vC;varying vec3 vW;'+
  'uniform sampler2D uTex;uniform float uTexOn;uniform vec4 uBase;uniform float uDim;'+
  'uniform float uBoost;uniform float uShine;uniform vec3 uCam;'+
  'void main(){vec3 base=uBase.rgb*vC.rgb;'+
  'if(uTexOn>0.5)base*=texture2D(uTex,vUv).rgb;'+
  'vec3 N=normalize(vN);vec3 L=normalize(vec3(0.55,0.8,0.45));'+
  'float dif=max(dot(N,L),0.0);float hemi=0.55+0.45*N.y;'+
- 'vec3 col=base*(0.42*hemi+0.85*dif+0.22);'+
+ 'vec3 col=base*(0.34*hemi+1.02*dif+0.18);'+
  'vec3 V=normalize(uCam-vW);vec3 H=normalize(L+V);'+
  'col+=pow(max(dot(N,H),0.0),42.0)*uShine;'+
  'float lum=dot(col,vec3(0.35,0.45,0.20));'+
@@ -167,6 +167,9 @@ function buildItems(g){
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      var aniso=gl.getExtension('EXT_texture_filter_anisotropic');
+      if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(16,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       gl.generateMipmap(gl.TEXTURE_2D);};
     im.src=URL.createObjectURL(new Blob([bytes],{type:img.mimeType||'image/png'}));
     textures[i]=tex;
@@ -194,14 +197,14 @@ function buildItems(g){
 }
 
 /* ---------- 相机与矩阵 ---------- */
-var target=[0,5.2,0],theta=0.62,phi=1.16,dist=92,
+var target=[0,5.2,0],theta=0.62,phi=1.16,dist=84,
     cur={theta:theta,phi:phi,dist:dist},auto=true,interacted=false;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)auto=false;
 function stopAuto(){auto=false;}
 function fitDist(){
   var w=glCanvas.clientWidth||960,h=glCanvas.clientHeight||600,asp=w/h;
   var hfov=2*Math.atan(Math.tan(19*Math.PI/180)*asp);
-  return Math.max(58,Math.min(150,40/Math.tan(hfov/2)));
+  return Math.max(52,Math.min(140,36.5/Math.tan(hfov/2)));
 }
 function perspective(fovy,asp,near,far){
   var f=1/Math.tan(fovy/2),m=new Float32Array(16);
@@ -224,7 +227,7 @@ function eyePos(){return[target[0]+cur.dist*Math.sin(cur.phi)*Math.sin(cur.theta
   target[2]+cur.dist*Math.sin(cur.phi)*Math.cos(cur.theta)];}
 var mvp=null;
 function resize(){
-  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var dpr=Math.min(window.devicePixelRatio||1,3);
   var w=glCanvas.clientWidth,h=glCanvas.clientHeight;
   if(!w||!h)return;
   glCanvas.width=Math.round(w*dpr);glCanvas.height=Math.round(h*dpr);
@@ -249,7 +252,7 @@ function project(p){
 function drawDims(){
   var ctx=dimCanvas.getContext('2d');ctx.clearRect(0,0,dimCanvas.width,dimCanvas.height);
   if(step!==4||!mvp)return;
-  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var dpr=Math.min(window.devicePixelRatio||1,3);
   ctx.strokeStyle='#B23A2E';ctx.fillStyle='#B23A2E';ctx.lineWidth=1.6*dpr;
   ctx.font='700 '+(13*dpr)+'px sans-serif';ctx.textAlign='center';
   DIMS.forEach(function(d){
