@@ -15,18 +15,18 @@ _FRAGMENT = r"""
 <div class="jz3d" data-jz3d>
   <style>
     .jz3d{position:relative;font-family:inherit;color:#3a2c1c}
-    .jz-stage{position:relative;height:470px;perspective:1100px;cursor:grab;touch-action:none;
+    .jz-stage{position:relative;height:470px;perspective:1100px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
       background:radial-gradient(ellipse at 50% 42%,#fffaf0 0%,#f3e6c8 62%,#e9d8b4 100%);
       border:1px solid #c9b183;border-radius:14px;overflow:hidden}
     .jz-stage:active{cursor:grabbing}
-    .jz-note{position:absolute;left:50%;top:50%;width:280px;height:376px;margin:-188px 0 0 -140px;
+    .jz-note{pointer-events:none;position:absolute;left:50%;top:50%;width:280px;height:376px;margin:-188px 0 0 -140px;
       transform-style:preserve-3d;will-change:transform}
     .jz-strip{position:absolute;top:0;height:100%;transform-style:preserve-3d}
     .jz-face{position:absolute;inset:0;background-size:280px 376px;background-repeat:no-repeat;
       backface-visibility:hidden;-webkit-backface-visibility:hidden}
     .jz-back{transform:rotateY(180deg)}
-    .jz-fallback{position:absolute;left:50%;top:50%;width:280px;height:376px;margin:-188px 0 0 -140px;border-radius:4px;box-shadow:0 18px 34px rgba(74,52,28,.35)}
-    .jz-shadow{position:absolute;left:50%;bottom:26px;width:230px;height:26px;margin-left:-115px;
+    .jz-fallback{pointer-events:none;position:absolute;left:50%;top:50%;width:280px;height:376px;margin:-188px 0 0 -140px;border-radius:4px;box-shadow:0 18px 34px rgba(74,52,28,.35)}
+    .jz-shadow{pointer-events:none;position:absolute;left:50%;bottom:26px;width:230px;height:26px;margin-left:-115px;
       background:radial-gradient(ellipse,rgba(74,52,28,.42),rgba(74,52,28,0) 70%);border-radius:50%}
     .jz-badge{position:absolute;top:10px;left:12px;background:rgba(158,44,32,.92);color:#fff8e6;
       border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;pointer-events:none;z-index:3}
@@ -102,33 +102,42 @@ _FRAGMENT = r"""
       rx = 8 + Math.cos((performance.now() - t0) / 1250) * 3;
     }
     render(); requestAnimationFrame(tick);
+  }
   /* 章课件里本屏初始 display:none: 切到该屏可见时重启摆动,
-     从 -44° 起摆, 一进来就看得出是 3D, 不停在正对平直相位 */
+     从 -44° 起摆, 一进来就看得出是 3D, 不停在正对平直相位。
+     注意: 观察器只能建一次——旧版写在 tick() 里每帧新建,
+     回调不断把 interacted/target 重置, 拖动和按钮全被冲掉。 */
   if (window.IntersectionObserver) {
     var wasVisible = false;
     new IntersectionObserver(function (es) {
       var vis = es[0].isIntersecting;
-      if (vis && !wasVisible && !reduced) {
+      if (vis && !wasVisible && !reduced && !dragging) {
         interacted = false; target = null;
         t0 = performance.now() + 1250 * Math.PI / 2;  // sin 相位 -1 起
       }
       wasVisible = vis;
     }, {threshold: 0.15}).observe(stage);
   }
-  }
   render(); requestAnimationFrame(tick);
   stage.addEventListener('pointerdown', function (e) {
     dragging = true; interacted = true; target = null; lx = e.clientX; ly = e.clientY;
-    stage.setPointerCapture(e.pointerId);
+    if (e.cancelable) e.preventDefault();
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
   });
-  stage.addEventListener('pointermove', function (e) {
+  function onMove(e) {
     if (!dragging) return;
+    if (e.cancelable) e.preventDefault();
     ry += (e.clientX - lx) * 0.55; rx -= (e.clientY - ly) * 0.35;
     rx = Math.max(-42, Math.min(42, rx)); lx = e.clientX; ly = e.clientY;
-  });
+    render();
+  }
+  stage.addEventListener('pointermove', onMove);
+  window.addEventListener('pointermove', onMove, {passive: false});
   ['pointerup', 'pointercancel'].forEach(function (t) {
     stage.addEventListener(t, function () { dragging = false; });
+    window.addEventListener(t, function () { dragging = false; });
   });
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
   var btns = root.querySelectorAll('[data-jz]');
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
