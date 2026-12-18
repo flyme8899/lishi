@@ -1,0 +1,27 @@
+name: import-math7b
+on:
+  push:
+    branches: [math7b-source]
+    paths: ['.github/workflows/import-math7b.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: math7b-source
+          fetch-depth: 1
+      - name: Download and unpack source
+        run: |
+          curl -sSL -o /tmp/math7b_src.zip 'https://aka.doubaocdn.com/s/t4kXXt0CSP'
+          unzip -q /tmp/math7b_src.zip -d .
+      - name: Commit and push
+        run: |
+          git config user.name 'flyme8899'
+          git config user.email 'flyme8899@users.noreply.github.com'
+          git rm -f .github/workflows/import-math7b.yml
+          git add math7b
+          git commit -m 'feat(math7b): 新增浙教版七年级下册数学互动课件源码（6 份整章 + 31 个单课时 + 数学小册首页）'
+          git push origin HEAD:math7b-source
