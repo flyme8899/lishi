@@ -1,0 +1,4 @@
+__pycache__/
+source/unit/*.html
+source/*.html
+source/lesson/r*_raw.html
